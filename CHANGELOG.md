@@ -11,6 +11,7 @@ Every chain now says how many signatures one payment needs: a single one, a clas
 - Address check: the list of who receives an address now names the six other networks PublicNode is asked about when an address has sent nothing on Ethereum. The page asked them before and did not say so. A test now fails when the page's script asks a service the list does not name.
 - Updates: the tag of a stage change stands on the day the change happened; seven stood on a later entry with the same source.
 - Two chains are pending listing: Falcon PL (stage 3) and FrostBit (stage 4).
+- Sei: the pull request with keys for validators was merged into the v6.9 release branch on 28 December; the page had said it was not.
 - Ethereum: orb-devnet-1, a developer network for post-quantum consensus, is added; orb-devnet-0 was taken down on 26 December. Bitcoin: Anthropic's research notes of 22 December.
 - QoreChain: inside an open window an EVM transaction carries ECDSA alone; the page had said that both signatures are always needed.
 
