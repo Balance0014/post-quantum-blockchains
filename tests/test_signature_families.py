@@ -53,7 +53,7 @@ class Families(unittest.TestCase):
         for c in CHAINS:
             for f in by[c['id']]['sfam']:
                 roles = {r['role'] for r in c.get('sig_sets') or [] if r['family'] == f}
-                has = bool(roles & S.USE_ROLES) if c['stage'] >= 4 else 'testnet' in roles or bool(roles & S.USE_ROLES) if c['stage'] == 3 else True
+                has = bool(roles & S.USE_ROLES) if c['stage'] >= 4 else bool(roles & {'testnet', 'dedicated_testnet'}) or bool(roles & S.USE_ROLES) if c['stage'] == 3 else True
                 self.assertEqual(f in by[c['id']]['sfro'], not has and f != 'none', f"{c['id']} {f}")
 
     def test_the_page_names_a_role_for_every_mark(self):

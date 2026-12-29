@@ -28,7 +28,7 @@ test.describe('Compare: the steps, the marked differences and the moving columns
     for (const r of rows.slice(1, -1)) {
       const vs = r.v.map((x) => x[0]), same = new Set(vs).size === 1;
       expect(r.eq, r.t).toBe(same);
-      if (same) expect(r.t).toMatch(lang === 'zh' ? /都一样/ : /the same/);
+      if (same) expect(r.t).toMatch(lang === 'zh' ? /都一样/ : /Same for selected chains/);
       const cnt = (t) => vs.filter((x) => x === t).length, most = Math.max(...vs.map(cnt)), tie = new Set(vs.filter((t) => cnt(t) === most)).size > 1;
       r.v.forEach(([t, df]) => expect(df, `${r.t}: ${t}`).toBe(!same && (tie || cnt(t) < most)));
     }

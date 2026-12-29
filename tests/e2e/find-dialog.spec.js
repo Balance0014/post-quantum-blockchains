@@ -160,6 +160,22 @@ test.describe('Search from anywhere', () => {
     expect(page.url()).toBe(url);
   });
 
+  test('A link inside it (nothing found: how a project gets listed) shuts it before the page is left, so Back does not find it lying over the page', async ({ page, u }) => {
+    await page.goto(u('chains/bitcoin/'));
+    await page.keyboard.press(OPEN);
+    await page.locator('#fd-q').fill('zzqqxxyy');
+    const a = page.locator('#fd-l a[href*="/post-quantum-blockchains/"]:not([target="_blank"])').first();
+    await expect(a).toBeVisible();
+    await page.evaluate(() => addEventListener('pagehide', () => sessionStorage.setItem('zz-fd', String(document.getElementById('fd').hidden))));
+    const from = page.url();
+    await a.click();
+    await expect.poll(() => page.url()).not.toBe(from);
+    expect(await page.evaluate(() => sessionStorage.getItem('zz-fd'))).toBe('true');
+    await page.goBack();
+    await expect(page).toHaveURL(from);
+    await expect(dlg(page)).toBeHidden();
+  });
+
   test('On a phone it is a sheet across the top of the screen with the keyboard up; every row and button is 44 px', async ({ page, u, phone }) => {
     test.skip(!phone, 'phone only');
     await page.goto(u('chains/bitcoin/'));

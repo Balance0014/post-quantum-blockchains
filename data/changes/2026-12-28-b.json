@@ -1,0 +1,29 @@
+{
+ "date": "2026-12-28",
+ "kind": "corrections",
+ "title": {
+  "en": "QRL: Qrysm node discovery",
+  "zh": "QRL：Qrysm 节点发现"
+ },
+ "chains": [
+  {
+   "chain": "qrl",
+   "short": {
+    "en": "QRL reports Falcon-1024 node discovery in Qrysm",
+    "zh": "周报称 Qrysm 节点发现改用 Falcon-1024"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added the 25 Dec 2026 QRL weekly report on Qrysm node discovery.",
+     "zh": "补上 QRL 2026-12-25 周报关于 Qrysm 节点发现的记录。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 25 Dec 2026.",
+     "zh": "现为 2026-12-25。"
+    }
+   ]
+  }
+ ]
+}

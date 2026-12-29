@@ -456,6 +456,23 @@
    "note": "Read on nsa.gov in a browser on 2026-12-26 (the site refuses programs). This entry rests on the press release only; the advisory it announces is on a site that refuses programs and is not used here.",
    "quote_words": 13,
    "quote_verified_in_fetched_source": true
+  },
+  {
+   "date": "2026-12-28",
+   "body": "Financial Services Commission of South Korea (FSC)",
+   "title": "다가오는 양자시대, 질서 있는 양자내성암호(PQC) 전환을 통해 새로운 보안체계를 수립하겠습니다.",
+   "url": "https://www.fsc.go.kr/no010101/88474",
+   "quote": "양자내성암호 전환 로드맵 등을 갖추어 이행중인지",
+   "summary_en": "In Korean: a plan for crypto exchanges to weigh a coin's quantum risk, such as whether it follows a post-quantum roadmap, when they review listings. The industry body's code is to be revised in the second half of 2027. Exchanges' own systems are to move from late 2027 to 2030. The dates are proposed, and this is not law.",
+   "summary_zh": "韩文：计划让交易所在上币审查时评估量子风险，例如这个币有没有抗量子迁移路线图、是否在执行。行业协会的自律规范计划 2027 年下半年修订；交易所自己的系统计划从 2027 年底到 2030 年分步更换。日程还是草案，没有入法。",
+   "category": "deadline",
+   "deadline_years": [
+    2027,
+    2030
+   ],
+   "note": "Read on fsc.go.kr on 2026-12-29 (Beijing): attachment 3, on digital assets, in the site's own viewer. Self-regulation through the industry body DAXA, not a law. The attachment gives the second half of 2027 for the listing code on page 3 and the fourth quarter in its closing plan. The dates are marked as proposed.",
+   "quote_words": 7,
+   "quote_verified_in_fetched_source": true
   }
  ],
  "upcoming": [

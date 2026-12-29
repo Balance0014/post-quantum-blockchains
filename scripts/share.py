@@ -19,6 +19,7 @@ import answer as ANS
 import attention
 import steps as STEPS
 from sig_scatter import proof_only
+from sigline import DISPLAY_ROLES
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -497,6 +498,22 @@ def plain_word(t):
     return re.sub(r'\bopt-in\b', 'optional', t)
 
 
+def brief_goal(t, lang):
+    """The next step as a board row says it: what a plan still needs (a long note in brackets at its end, "requires an audit and a vote") is said
+    in full on the chain's page and as "not final" here, never left out in silence; a short note ("EIP-8141", "estimate") is kept (0.7.50: such
+    notes had pushed the letters under a phone's size)."""
+    m = re.search(r'（([^（）]*)）$' if lang == 'zh' else r' \(([^()]*)\)$', t)
+    if not m:
+        return t
+    zh = lang == 'zh'
+    first, *rest = re.split('；' if zh else '; ', m[1])
+    keep = [first] if len(first) <= (20 if zh else 36) else []
+    left = '；'.join(rest if keep else [first, *rest])
+    if re.search(r'需|须|前提|待' if zh else r'\b(?:requires?|needs?|pending|subject to|if|until|awaiting)\b', left):
+        keep.append('还没最后定' if zh else 'not final')
+    return t[:m.start()] + ((f'（{"；".join(keep)}）' if zh else f' ({"; ".join(keep)})') if keep else '')
+
+
 def board_facts(views, lang, asof, steps=None):
     """The post-quantum progress board (0.7.32): one picture that compares the largest chains, drawn at every deploy and in the image maker.
     Each row has the same cells for every chain: the step it has reached, its newest step on record in the plain words its page shows (or
@@ -509,7 +526,7 @@ def board_facts(views, lang, asof, steps=None):
         if lt.get('date'):
             r['l'] = [lt['date'], '' if lt.get('checked') else plain_word(after_name(_one(lt.get('news') or lt, lang), v, lang))]  # '': the day of a check that found nothing new
         if g:
-            r['g'] = {k: x for k, x in g.items() if k != 'u'}
+            r['g'] = {k: brief_goal(x, lang) if k == 's' else x for k, x in g.items() if k != 'u'}
         rows.append(r)
     return {'t': 'board', 'd': asof, 'rows': rows}
 
@@ -701,13 +718,13 @@ def sigs_facts(v, lang):
         f['pre'] = pre
     if use and all(r.get('conformance') for r in use):  # standard sizes, never shown to be the standard (Q-BitX): neither "standard" nor "non-standard"
         f['cf'] = 1
-    if rows and all(r.get('role') in ('proposed', 'experimental', 'testnet') for r in rows):
+    if rows and all(r.get('role') in ('proposed', 'scheduled', 'experimental', 'testnet', 'dedicated_testnet') for r in rows):
         f['nl'] = 1
         if 'not confirmed' in (hook_of(v, 'en') or ''):  # the project says it is live, we have not confirmed it (Canton): never "not live"
             f['cl'] = 1
-        if all(r.get('role') == 'proposed' for r in rows):
+        if all(r.get('role') in ('proposed', 'scheduled') for r in rows):
             f['pr'] = 1
-    if any(r.get('role') == 'verify' for r in rows) and all(r.get('role') in ('proposed', 'experimental', 'testnet', 'verify') for r in rows):
+    if any(r.get('role') == 'verify' for r in rows) and all(r.get('role') in ('proposed', 'scheduled', 'experimental', 'testnet', 'dedicated_testnet', 'verify') for r in rows):
         f['vf'] = 1  # mainnet only checks such signatures (Stellar, Cosmos Hub): "signs with ML-DSA" would be wrong
     if cur and all(r.get('role') in ('default', 'selectable') for r in cur):
         f['on'] = 1
@@ -726,7 +743,9 @@ def sigs_rows(v, lang):
     rows = v.get('sig_sets') or []
     out = []
     for r in rows:
-        bits = [ROLE[lang].get(r.get('role'), r.get('role') or '')]
+        role = r.get('role')
+        label = DISPLAY_ROLES[role][lang == 'en'] if role in DISPLAY_ROLES else ROLE[lang].get(role, role or '')
+        bits = [label]
         if r.get('break') and r.get('role') != 'legacy':
             bits.append(_day(r['break'].get('date'), lang))
         par = r.get('params', '')

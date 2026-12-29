@@ -144,7 +144,7 @@ class OnTheSite(Folder):
             h = B.version_stub(lang, '0.7.33', B.PUBLIC_BASE + to.split('?')[0])
             self.assertIn(f'content="0; url={B.PUBLIC_BASE}{to}"', h)
             self.assertIn('noindex', h)
-            self.assertLess(len(h.encode('utf-8')), 1024)
+            self.assertLess(len(h.encode('utf-8')), 1100)  # 0.7.50: 1,024 before four more words a reader can come by
 
     def test_the_newest_charts_have_one_address(self):
         self.assertEqual(B.chart_files(['C01', 'cards/bitcoin']), ['charts/C01.png', 'charts/C01.svg', 'charts/C01-zh.png', 'charts/C01-zh.svg'])

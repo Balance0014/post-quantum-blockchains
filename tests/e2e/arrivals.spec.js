@@ -6,7 +6,7 @@ const LEADS = [['chains/zcash/share/progress/', /chains\/zcash\/#d-prog$/], ['ch
   ['use/', /data\/#license$/], ['notes/', /edge-cases\/#lattice-2026-11-30$/], ['notes/lattice-papers-2026-11-30/', /edge-cases\/#lattice-2026-11-30$/], ['v/0.7.33/', /verify\/\?id=v0\.7\.33$/]];
 const FROM = [['?via=x', null, 'x'], ['?via=mail', null, 'mail'], ['', 'https://t.co/abc', 'x'], ['', 'https://t.me/', 'tg'], ['', 'https://www.linkedin.com/', 'linkedin'], ['', null, null]];
 
-const CODES = ['x', 'tg', 'mail', 'linkedin', 'research', 'author', 'team', 'news', 'xtag', 'xreply'];
+const CODES = ['x', 'tg', 'mail', 'linkedin', 'research', 'author', 'team', 'news', 'xtag', 'xreply', 'reddit', 'docs', 'video', 'chat'];
 
 test.describe('Where a reader came from', () => {
   // 0.7.45: every letter and post has a word of its own, so the owner can tell which of them brings readers

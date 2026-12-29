@@ -365,7 +365,7 @@ LIVE_ROLES = ('default', 'selectable', 'validators')  # a signature set's roles 
 LIVE_STATUS = re.compile(r'(?:Live|Mainnet running)\b')  # how a timeline row's status says that the event has happened
 SET_KEY = (('ml-dsa', 'mldsa'), ('dilithium', 'mldsa'), ('falcon', 'falcon'), ('slh-dsa', 'slhdsa'), ('sphincs', 'slhdsa'), ('xmss', 'xmss'), ('wots', 'wots'), ('winternitz', 'wots'),
            ('rainbow', 'rainbow'), ('uov', 'uov'), ('sqisign', 'sqisign'))
-ROLE_ORDER = {'default': 0, 'selectable': 1, 'validators': 2, 'verify': 3, 'testnet': 4, 'experimental': 5, 'proposed': 6, 'legacy': 7}
+ROLE_ORDER = {'default': 0, 'selectable': 1, 'validators': 2, 'verify': 3, 'testnet': 4, 'dedicated_testnet': 4, 'experimental': 5, 'proposed': 6, 'scheduled': 6, 'legacy': 7}
 
 
 def scheme_best_roles(c):
@@ -521,7 +521,7 @@ def algo_params(c, sizes):
     if c.get('sig_sets') is not None:
         by, params, levels, rows = {p['id']: p for p in sizes.values()}, [], set(), SIG.current_sets(c)
         # the category covers what an account can sign with now: on the mainnet, or, where nothing runs there, on the test network
-        counted = next((x for x in (('default', 'selectable'), ('testnet',)) if any(r['role'] in x for r in rows)), ())
+        counted = next((x for x in (('default', 'selectable'), SIG.TESTNET_ROLES) if any(r['role'] in x for r in rows)), ())
         given = {i for r in rows if re.search(r'\(\d+ B, [\d-]+ B', r.get('params') or '') for i in SIG.size_ids_of(r)}  # the table gives these bytes: not said twice
         for r in rows:
             for i in SIG.size_ids_of(r):
@@ -667,7 +667,7 @@ TEXT = {
            'data_desc': 'Download the data, read it as a JSON API, embed a live badge or card for any chain, and see the license. CC BY 4.0: free to republish with credit.',
            'changes_title': 'Updates: latest post-quantum blockchain milestones',
            'feed_title': 'Changes in post-quantum blockchains',
-           'changes_desc': 'What the daily patrol found: new releases, proposal status changes, network status changes and stage changes, each with its source; and the facts we corrected, by chain.',
+           'changes_desc': 'What the daily automated check found: new releases, proposal status changes, network status changes and stage changes, each with its source; and the facts we corrected, by chain.',
            'att_title': 'Quantum attention: posts on X about quantum and crypto, week by week',
            'att_desc': 'Posts on X mentioning quantum and crypto keywords, daily counts since 2018 from X’s official counts, with the peaks and what happened at the same time. CC BY 4.0: free to republish with credit.',
            'x_title': 'What blockchains say about their quantum plans on X',
@@ -2406,7 +2406,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
              'Three categories, from two facts (is there a mainnet; did it start with post-quantum signatures by default): '
              f'chains that need upgrading ({sum(1 for v in views if v["category"] == "needs_upgrade")}: mainnet launched with classical signatures, stage 0 to 4, or 5 once post-quantum becomes the default), '
              f'post-quantum native chains ({sum(1 for v in views if v["category"] == "native")}: post-quantum by default since the current mainnet\'s genesis, always stage 5) and '
-             f'pre-mainnet projects ({sum(1 for v in views if v["category"] == "pre_mainnet")}: testnet or devnet only, built post-quantum, stage 0 to 3). '
+             f'pre-mainnet projects ({sum(1 for v in views if v["category"] == "pre_mainnet")}: testnet or devnet only, designed for post-quantum signatures from the start, stage 0 to 3). '
              f'Chains that need upgrading are listed when they run their own network among the CoinGecko top {TOP_N} by market cap. {LST.RULE["en"]} '
              f'Outside the top {TOP_N}, a project is listed only when it meets the listing bar ({ORIGIN + base}listing/); until then it is pending listing, shown on its own page and in the watchlist and not counted anywhere above.', '',
              f'Chains that need upgrading among the CoinGecko top {TOP_N} by market cap ({len(top)} chains with their own network): {by_stage(top)}.', '',
@@ -3075,7 +3075,7 @@ def site_all():
 
 # what a corrected fact is, as the corrections table labels its rows
 CORR_FIELDS = {'timeline': {'en': 'Timeline', 'zh': '时间线'}, 'latest': {'en': 'Latest milestone', 'zh': '最新里程碑'},
-               'since': {'en': 'First usable date', 'zh': '抗量子首次可用日期'}, 'note': {'en': 'Note', 'zh': '备注'},
+               'since': {'en': 'Post-quantum mainnet start date', 'zh': '抗量子首次可用日期'}, 'note': {'en': 'Note', 'zh': '备注'},
                'stage': {'en': 'Stage', 'zh': '阶段'}, 'source': {'en': 'Source', 'zh': '出处'}, 'data': {'en': 'Data', 'zh': '数据'}}
 
 
@@ -3257,7 +3257,7 @@ def since_day(v, r):
     day that dates something else (the code, a README, when we saw it, a target) is not a start. A set known by its block only takes the day
     the chain's timeline gives for that block, and a chain's only default set the day the chain's own first usable date gives (P214)."""
     text = (r.get('since') or {}).get('en') or ''
-    live = r['role'] not in ('proposed', 'experimental')
+    live = r['role'] not in ('proposed', 'scheduled', 'experimental')
     if not NOT_A_START.search(text) and not (live and re.search(r'\bcommit', text, re.I)):
         days = (re.findall(r'\b(20\d\d-\d\d(?:-\d\d)?)\b', text) or [f'{y}-Q{q}' for y, q in re.findall(r'\b(20\d\d) Q([1-4])\b', text)]
                 or [f'{y}-{[x.lower() for x in calendar.month_name].index(m.lower()):02d}-{int(n):02d}' for n, m, y in re.findall(r'\b(\d{1,2}) (' + '|'.join(calendar.month_name[1:]) + r') (20\d\d)\b', text)])
@@ -3476,8 +3476,10 @@ def layer2_page(views):
 
     def chain_item(v):
         s = v['stage']
-        return of(item(f"{v['name']}: stage {s}, {STAGE_NAMES['en'][s].lower()}. {v['sigl']['en']}",
-                    f"{v['zh_name'] or v['name']}：阶段 {s}，{STAGE_NAMES['zh'][s]}。{v['sigl']['zh']}",
+        # none of these networks has it on mainnet, which the page says once above the list: not again in every line
+        sig = lambda lang: SGL.said([x for x in v['sigi'][lang] if x[0] not in SGL.LABEL['pq_not_live']], lang)
+        return of(item(f"{v['name']}: stage {s}, {STAGE_NAMES['en'][s].lower()}. {sig('en')}",
+                    f"{v['zh_name'] or v['name']}：阶段 {s}，{STAGE_NAMES['zh'][s]}。{sig('zh')}",
                     {'href': f"{site}chains/{v['id']}/", 'text': {lang: ANS.question(dict(v, ticker=''), lang) for lang in ('en', 'zh')}}), v)
     arb, base = a(ARB_PQ, 'Arbitrum, 17 December', 'Arbitrum，12-17'), a(BASE_PQ, 'Base, 4 December', 'Base，12-04')
     op, zks = a(OP_PQ, 'OP Labs, 16 December', 'OP Labs，12-16'), a(ZKSYNC_PQ, 'ZKsync, 8 December', 'ZKsync，12-08')
@@ -3713,7 +3715,7 @@ def answer_pages(views, head, asof, gov=None):
         'lede': {'en': f"{join([v['name'] for v in d5], 'en')} use post-quantum (quantum-resistant) signatures by default on mainnet"
                        + f": {dflt} of the {total} blockchains we track, as of {say_date(asof, 'en')}. "
                        + (f"On {len(d4_use)} more, holders can opt in with a wallet or command: {join([v['name'] for v in d4_use], 'en')}. " if d4_use else '')
-                       + (f"On another {len(d4_no)}, mainnet accepts these signatures but no wallet or command for holders is confirmed. " if d4_no else '')
+                       + (f"Another {len(d4_no)} chains accept these signatures on mainnet, but we haven’t verified a wallet or a command holders can run to use them. " if d4_no else '')
                        + f"That makes {use} with post-quantum signatures on mainnet. "
                        + (f"Of the {len(major)} major chains that need upgrading, {len(major_use)} {'offers' if len(major_use) == 1 else 'offer'} them. " if major_use else
                           f"None of the {len(major)} major chains that need upgrading offers them yet. ") + big_en,
@@ -3728,17 +3730,17 @@ def answer_pages(views, head, asof, gov=None):
         'bar': {'lead': {'en': f'{use} chains accept post-quantum signatures on mainnet', 'zh': f'主网上能用抗量子签名的有 {use} 条'}, 'text': {'en': 'The same list as one sentence', 'zh': '这份名单的文字版'},
                 'parts': [{'id': i, 'n': len(vs), 'a': a, 'b': b} for i, vs, a, b in (
                     ('default', d5, {'en': 'On by default', 'zh': '默认就是'}, {'en': 'new wallets use it', 'zh': '新钱包就在用'}),
-                    ('opt-in', d4_use, {'en': 'You turn it on', 'zh': '要自己打开'}, {'en': 'wallet or command', 'zh': '有钱包或命令'}),
-                    ('no-wallet', d4_no, {'en': 'Mainnet accepts it', 'zh': '主网已支持'}, {'en': 'no tool confirmed', 'zh': '没核实到工具'})) if vs]},
+                    ('opt-in', d4_use, {'en': 'Holders opt in', 'zh': '要自己打开'}, {'en': 'wallet or command', 'zh': '有钱包或命令'}),
+                    ('no-wallet', d4_no, {'en': 'Mainnet accepts it', 'zh': '主网已支持'}, {'en': 'No tool verified', 'zh': '没核实到工具'})) if vs]},
         'sections': [
-            {'id': 'largest', 'h': {'en': f'How far the {len(top)} largest coins have got', 'zh': f'市值最大的 {len(top)} 条链走到哪一步'},
+            {'id': 'largest', 'h': {'en': f'Where the {len(top)} largest coins stand on quantum resistance', 'zh': f'市值最大的 {len(top)} 条链走到哪一步'},
              'body': [{'p': can_of(top)},
                       {'cards': [{'chain': mark(v), 'name': nm(v), 'href': chain_u(v), 'sig': says(v)} for v in top]}]},
             {'id': 'default', 'h': {'en': f'On by default · {len(d5)}', 'zh': f'默认就是 · {len(d5)} 条'},
              'body': [{'p': {'en': 'New wallets use post-quantum signatures.', 'zh': '新钱包默认就用抗量子签名。'}}, {'cards': [card(v) for v in d5]}]},
-            *([{'id': 'opt-in', 'h': {'en': f'You turn it on · {len(d4_use)}', 'zh': f'要自己打开 · {len(d4_use)} 条'},
-                'body': [{'p': {'en': 'The default is still a classical signature; these tools have the post-quantum one.', 'zh': '默认还是传统签名，抗量子签名用下面的工具打开。'}}, {'rows': rows(d4_use)}]}] if d4_use else []),
-            *([{'id': 'no-wallet', 'h': {'en': f'Live on mainnet, no official wallet or command confirmed · {len(d4_no)}', 'zh': f'主网已支持，还没核实到官方钱包或命令 · {len(d4_no)} 条'},
+            *([{'id': 'opt-in', 'h': {'en': f'Holders opt in · {len(d4_use)}', 'zh': f'要自己打开 · {len(d4_use)} 条'},
+                'body': [{'p': {'en': 'Classical signatures are still the default. Use these tools to opt in.', 'zh': '默认还是传统签名，抗量子签名用下面的工具打开。'}}, {'rows': rows(d4_use)}]}] if d4_use else []),
+            *([{'id': 'no-wallet', 'h': {'en': f'Live on mainnet, no verified official wallet or command-line tool · {len(d4_no)}', 'zh': f'主网已支持，还没核实到官方钱包或命令 · {len(d4_no)} 条'},
                 'body': [{'p': {'en': 'Mainnet accepts these signatures. The tools named here are not the project’s own, or are only for developers.', 'zh': '主网接受这类签名。表里写的工具，不是项目官方出的，或者只有给开发者用的。'}}, {'rows': rows(d4_no)}]}] if d4_no else []),
             {'id': 'how', 'h': {'en': 'What the list counts', 'zh': '名单怎么收'},
              'body': [{'p': {'en': 'A chain is listed above when its mainnet offers post-quantum signatures (stage 4 or 5), shown by a primary source: code, a release, chain data or a merged proposal.',
@@ -3768,11 +3770,11 @@ def answer_pages(views, head, asof, gov=None):
     def on_test(v, r):
         """(word, day or None) where the chain's page has this set on a test network, else None: its row says so and the chain has come that far (stage 3,
         or stage 2 with contracts that check it on the testnet), or a testnet row of its timeline names the set."""
-        if r['role'] == 'testnet':
-            return ('testnet', None) if v['stage'] >= 3 or v.get('cchk') == 'testnet' else None
+        if r['role'] in SIG.TESTNET_ROLES:
+            return (r['role'], None) if v['stage'] >= 3 or v.get('cchk') == 'testnet' else None
         names = [x.strip() for x in re.sub(r'\([^()]*\)', '', r.get('params') or '').split(',') if len(x.strip()) > 5]
         for t in sorted(v['timeline'], key=lambda t: t.get('date') or ''):
-            for s in re.split(r'(?<=[.;:])\s', t['en']) if v['stage'] >= 3 and r['role'] in ('proposed', 'experimental') and t['type'] == 'testnet' and not t.get('np') and DAY.match(t.get('date') or '') else []:
+            for s in re.split(r'(?<=[.;:])\s', t['en']) if v['stage'] >= 3 and r['role'] in ('proposed', 'scheduled', 'experimental') and t['type'] == 'testnet' and not t.get('np') and DAY.match(t.get('date') or '') else []:
                 if any(n in s for n in names) and not re.search(r'\b(?:no|not|without|yet)\b', s, re.I):
                     return ('devnet' if re.search(r'devnet|developer network', s, re.I) else 'testnet', t['date'])
         return None
@@ -3795,6 +3797,7 @@ def answer_pages(views, head, asof, gov=None):
     ml = ml_live + ml_test + ml_plan
     ROLE_W = {'default': ('default', '默认'), 'selectable': ('opt-in', '自选'), 'validators': ('validators', '验证人'), 'testnet': ('testnet', '测试网'), 'devnet': ('developer network', '开发网'), 'released': ('in a release', '已随版本发布'),
               'proposed': ('planned', '打算用'), 'experimental': ('experimental build', '实验版本'), 'verify': ('verification only', '只做验证'), 'legacy': ('legacy', '旧版')}
+    ROLE_W.update({k: (en, zh) for k, (zh, en) in SGL.DISPLAY_ROLES.items()})
     PRE_W = {'pre2': ('NIST round 2', 'NIST 第二轮'), 'pre3': ('NIST round 3', 'NIST 第三轮')}
 
     def ml_item(v):
@@ -3808,7 +3811,7 @@ def answer_pages(views, head, asof, gov=None):
             ps = re.sub(r'\s*\([^()]*\)', '', r.get('params') or '').strip() or r['scheme']  # the sizes are on the designers page
             if is_dil(r) and not r.get('conformance') and not ps.lower().startswith('dilithium'):
                 ps = r['scheme']
-            d = since_day(v, r) or (named_day(v, r) if r['role'] in ('proposed', 'experimental') else None)
+            d = since_day(v, r) or (named_day(v, r) if r['role'] in ('proposed', 'scheduled', 'experimental') else None)
             if not d and re.search(r'20\d\d', (r.get('since') or {}).get('en') or ''):
                 en, zh = r['since']['en'].split('; start on mainnet')[0], r['since']['zh'].split('；主网从哪天')[0]
                 d = (re.sub(r'20\d\d-\d\d(?:-\d\d)?', lambda m: say_since(m.group(0), 'en'), en[:1].lower() + en[1:]), zh)  # a day of something else (a README, when it was read): the record's own words say of what
@@ -3824,7 +3827,7 @@ def answer_pages(views, head, asof, gov=None):
         def piece(role, d, sets, i):
             lang, w = ('en', 'zh')[i], ROLE_W.get(role, (role, role))[i]
             named = [SIG.params_zh(x).replace(', ', '、') if i else x for x in sets]
-            when = d[i][:1].lower() + d[i][1:] if isinstance(d, tuple) else ({'proposed': '{}', 'experimental': '{}', 'released': '{}'}.get(role) or ('{}起' if i and d[5] == 'Q' else '{} 起' if i else 'since {}')).format(say_since(d, lang)) if d else ('出处没写日期' if i else 'the source gives no date')
+            when = d[i][:1].lower() + d[i][1:] if isinstance(d, tuple) else ({'proposed': '{}', 'scheduled': '{}', 'experimental': '{}', 'released': '{}'}.get(role) or ('{}起' if i and d[5] == 'Q' else '{} 起' if i else 'since {}')).format(say_since(d, lang)) if d else ('出处没写日期' if i else 'the source gives no date')
             return ' · '.join([('、' if i else ', ').join(named), w, when])
         # the same sets in the same role twice (a second proposal, or a row without a day): the earliest day says it
         rows = {k: s for k, s in rows.items() if not any(o != k and o[0] == k[0] and isinstance(o[1], str) and set(s) <= set(t) and (not isinstance(k[1], str) or o[1] < k[1]) for o, t in rows.items())}
@@ -3894,7 +3897,7 @@ def answer_pages(views, head, asof, gov=None):
         'nav': {'en': 'What a quantum computer threatens', 'zh': '量子计算机威胁的是什么'},
         'tab_en': 'Will quantum computers break Bitcoin and crypto? What is exposed',
         'title': {'en': 'Quantum computer threat to crypto holders: what is exposed and where chains stand', 'zh': '量子计算机对持币人有什么威胁？'},
-        'desc': {'en': "No quantum computer that exists can break Bitcoin's signatures. What a large enough one could do, which coins are exposed and how far chains have got.",
+        'desc': {'en': "No quantum computer that exists can break Bitcoin's signatures. What a large enough one could do, and which coins are exposed.",
                  'zh': '现有的量子计算机破解不了比特币的签名。将来足够大的能做什么、哪些币的公钥已经公开、各条链走到哪一步，都附出处。'},
         # 0.7.30: the first sentence answers "will quantum computing break Bitcoin?"; both halves are the two sources of the first section
         'lede': {'en': "Quantum computers cannot break Bitcoin's signatures today, because none powerful enough exists (NIST, October 2026), but a large enough future one could work out a private key from its public key and sign for the coins (BIP-360). "
@@ -3920,7 +3923,7 @@ def answer_pages(views, head, asof, gov=None):
                  {'en': 'The same holds for every chain that signs with ECDSA, EdDSA or Schnorr.', 'zh': '用 ECDSA、EdDSA 或 Schnorr 签名的链都一样。'}]},
                       {'links': [{'href': site + 'did-ai-break-bitcoin/', 'text': {'en': "Did AI break Bitcoin's signatures?", 'zh': 'AI 攻破比特币的签名了吗？'}}]}]},
             {'id': 'exposed', 'h': {'en': 'Coins with a public key already on chain', 'zh': '公钥已经公开在链上的币'},
-             'tl': {'en': 'A public key shows on chain once an address has been spent from or reused, and in some output types from the start.',
+             'tl': {'en': 'A public key shows on chain when coins are spent from an address or the address is reused, and in some output types from the start.',
                     'zh': '地址转出过一次或被重复使用后，公钥就公开在链上；有些输出类型一开始就公开。'},
              'body': [{'list': [x for v in expo for x in [exp_item(v), *([
                  {'text': {'en': 'In the week to 6 December 2026, 341,000 BTC moved off exposed addresses, the largest weekly drop since 2011, mostly exchanges moving cold wallets.',
@@ -4771,7 +4774,7 @@ def main():
     # A21: /chains/ itself (a reader who trims a chain's address) opens the chain list on the home page instead of a 404
     for lang in ('en', 'zh'):
         write_share(lang, 'chains/', '全部链' if lang == 'zh' else 'All chains',
-                    '我们收录的每一条链，以及它们的抗量子进度。' if lang == 'zh' else 'Every chain we track, and how far each has got with post-quantum signatures.',
+                    '我们收录的每一条链，以及它们的抗量子进度。' if lang == 'zh' else 'Every chain we track and its progress on post-quantum signatures.',
                     '', f"og/{lang}/home.png", '#chains', '全部链' if lang == 'zh' else 'All chains')
     og_jobs += share_jobs
     og_files = {j['file'] for j in og_jobs}

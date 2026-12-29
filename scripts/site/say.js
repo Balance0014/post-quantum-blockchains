@@ -506,7 +506,7 @@ const PQSay = (() => {
         t: z(`${y} 年 ${mo} 月${f.so ? "到现在" : ""}，${f.n} 条区块链有抗量子动态，共 ${f.k} 条，每条都附出处。`, `${en}${f.so ? " so far" : ""}: post-quantum news from ${f.n} blockchain${one ? "" : "s"}, ${f.k} ${f.k === 1 ? "entry" : "entries"}, each with its source.`), q: z("是哪几条、各做了什么：", "Which ones, and what they did:") }; },
     /* 0.7.32: the post-quantum progress board (share.py board_facts): the largest chains side by side, the same cells for each */
     board: (f) => ({ tone: "v", h: z("抗量子进度榜", "Post-quantum progress board"), sub: z(`市值最大的 ${f.rows.length} 条链 · 数据截至 ${f.d}`, `The ${f.rows.length} largest blockchains by market cap · data as of ${day(f.d)}`), fig: { k: "board", rows: f.rows.map((r) => (r.cc ? { ...r, c: contractLine(r, true) } : r)), d: f.d },
-      t: z(`市值最大的 ${f.rows.length} 条链，抗量子各做到哪一步。`, `How far the ${f.rows.length} largest blockchains have got with quantum resistance.`), q: z("每条链最近一步和下一个日期：", "Each chain's latest step and next date:") }),
+      t: z(`市值最大的 ${f.rows.length} 条链，抗量子各做到哪一步。`, `How far along the ${f.rows.length} largest blockchains are with quantum resistance.`), q: z("每条链最近一步和下一个日期：", "Each chain's latest step and next date:") }),
     /* 0.7.39: the dates on one time axis; three rising steps read as amounts. y1: the year of the data, where the axis begins */
     of: (f) => ({ tone: "no", h: z(`NIST 标准：${f.y} 年后\n[不再允许 ECDSA 这类签名]`, `NIST standards: ECDSA-type signatures [disallowed after ${f.y}]`), sub: `${f.be ? z(`${f.be.join("、")}现在用的就是这类。`, `${join(f.be)} use this kind now. `) : ""}${z("规定只管美国政府系统，不管区块链", "The rule covers US government systems, not blockchains")}`,
       fig: { k: "when", y: [f.y1 || f.y0 - 4, f.y0, f.y], at: [z("现在", "Now"), z(`${f.y0} 年后`, `After ${f.y0}`), z(`${f.y} 年后`, `After ${f.y}`)], l: [z("在用", "In use"), z("不推荐", "Deprecated"), z("不再允许", "Disallowed")] },
@@ -515,8 +515,8 @@ const PQSay = (() => {
       t: z(`${f.n} 人设计了送美国标准局 NIST 评选的抗量子签名，方案一共 ${f.a} 套。`, `${f.n} people designed the ${f.a} quantum-resistant signatures sent to NIST, the US standards body.`), q: z("他们是谁、设计走到了哪一轮：", "Who they are, and how far each design got:") }),
     x: (f) => ({ tone: "v", h: z(`${f.c} 条链的团队\n[在 X 上怎么说]\n抗量子`, `What ${f.c} blockchain teams [say on X] about quantum computers`), sub: z("每条都链到原帖", "Each one links to the original post"), fig: { k: "grid", ids: f.ids || [], all: f.c },
       t: z(`${f.n} 条帖子，看 ${f.c} 条区块链的团队和研究者怎么说抗量子。`, `${f.n} posts on X show what the teams behind ${f.c} blockchains say about quantum computers.`), q: z("你的币的团队说了什么：", "What your coin's team said:") }),
-    questions: (f) => ({ tone: "v", h: z("[我的币]抗量子\n走到哪一步了？", "How far has [my coin] got with quantum resistance?"), sub: z(`${f.n} 个常见问题，几句话说清`, `${f.n} common questions, answered in a few lines`), fig: logo("?"),
-      t: z(`你的币，抗量子走到哪一步了？持币人最常问的 ${f.n} 个问题，几句话说清。`, `How far has your coin got with quantum resistance? ${f.n} questions holders ask most, answered in a few lines.`), q: z("先看第一个：", "Start with the first one:") }),
+    questions: (f) => ({ tone: "v", h: z("[我的币]抗量子\n走到哪一步了？", "How far along is [my coin] with quantum resistance?"), sub: z(`${f.n} 个常见问题，几句话说清`, `${f.n} common questions, answered in a few lines`), fig: logo("?"),
+      t: z(`你的币，抗量子走到哪一步了？持币人最常问的 ${f.n} 个问题，几句话说清。`, `How far along is your coin with quantum resistance? ${f.n} questions holders ask most, answered in a few lines.`), q: z("先看第一个：", "Start with the first one:") }),
     removedc: (f) => ({ tone: "v", h: z(`${f.n}\n[已移出]`, `${f.n}\n[Removed]`), sub: z("不再计入本站任何数字", "No longer counted anywhere on this site"), fig: logo(),
       t: z(`${f.n} 已移出本站，原因和出处写在页面上。`, `${f.n} was removed from this site. The page gives the reason and the source.`), q: z("原因和出处：", "The reason and the source:") }),
     /* 0.7.27: the answer pages (build_site.answer_pages), each with the counts it answers with */
@@ -563,7 +563,7 @@ const PQSay = (() => {
     method: (f) => ({ tone: "v", h: z("抗量子做到哪了\n[分六步看]", "Post-quantum progress, [in six steps]"), sub: z("只认公开证据，不收钱", "Public evidence only; no project can pay to move up"), fig: { k: "stairs", at: null }, /* B17: the six steps themselves */
       t: z(`${f.n} 条区块链的抗量子进度，按同一个标准分成六步。只认公开证据，不收钱。`, `${f.n} blockchains, six steps of post-quantum progress, set by public evidence only. No project can pay to move up.`), q: z("要有什么证据才能往上走一步：", "What it takes to move up a step:") }),
     about: (f) => ({ tone: "v", h: z(`${f.n} 条区块链\n[每条都有出处]`, `${f.n} blockchains,\n[each with sources]`), sub: z("公开、免费，谁都能来核对", "Open, free, and anyone can check it"), fig: logo(),
-      t: z(`${f.n} 条区块链抗量子做到哪了，每一条都附原始出处，谁都能来核对。`, `How far ${f.n} blockchains have got with quantum resistance, each with its original sources, so anyone can check.`), q: z("谁在做、守哪些规矩：", "Who runs it, and by which rules:") }),
+      t: z(`${f.n} 条区块链抗量子做到哪了，每一条都附原始出处，谁都能来核对。`, `How far along ${f.n} blockchains are with quantum resistance, each with its original sources, so anyone can check.`), q: z("谁在做、守哪些规矩：", "Who runs it, and by which rules:") }),
     watchc: (f) => ({ tone: "v", h: z(`${f.n}\n[待收录]`, `${f.n}\n[Pending listing]`), sub: z("还没正式收录，缺什么写在页面上", "Not listed yet; what is missing is on the page"), fig: logo(),
       t: z(`${f.n} 还在待收录名单里，没有正式收录。`, `${f.n} is pending listing and not listed yet.`),
       pl: { h: z(`${f.n} 还在待收录名单里，没有正式收录。`, `${f.n} is pending listing and not listed yet.`), m: [z("它不在主表，也不计入任何数字；收录不代表推荐。", "It is in no table or count here, and listing is not a recommendation.")], e: z("看看它还缺哪几条才能收录。", "See what it still lacks to be listed.") } }),
@@ -643,7 +643,7 @@ const PQSay = (() => {
   for (const k of Object.keys(ENDS)) if (PAGE[k]) withPl(k, (f, o) => { const ts = sents(o.t); return { h: ts[0] || o.t, m: ts.slice(1), e: f.n === 1 && k === "list" && f.c ? z("看看它走到哪一步、还差什么。", "See how far it has got and what is left.") : f.n === 1 && /^(view|list|group)$/.test(k) ? z("看看是哪一条。", "See which one.") : endOf(k) }; }); /* 0.7.36: one chain is not "which ones" */
   const POST_ROOM = 280 - 23 - 1 - 6;
   /* the board: which chains stand on which step, from the furthest */
-  withPl("board", (f) => ({ h: z(`市值最大的 ${f.rows.length} 条链，抗量子各做到哪一步了？截至 ${date(f.d)}。`, `How far have the ${f.rows.length} largest blockchains got with quantum resistance? As of ${date(f.d)}.`),
+  withPl("board", (f) => ({ h: z(`市值最大的 ${f.rows.length} 条链，抗量子各做到哪一步了？截至 ${date(f.d)}。`, `How far along are the ${f.rows.length} largest blockchains with quantum resistance? As of ${date(f.d)}.`),
     m: [...new Set(f.rows.map((r) => r.s))].sort((a, b) => b - a).map((s) => z(`${STEPS()[s]}：${join(f.rows.filter((r) => r.s === s).map((r) => r.n))}。`, `${STEPS()[s]}: ${join(f.rows.filter((r) => r.s === s).map((r) => r.n))}.`)),
     e: z("你的币呢？看看它最近一步和下一个日期。", "And your coin? See its latest step and next date.") }));
   /* 0.7.37: the count, then the first pair in full where it fits; for the time axis, the dates that have been published */

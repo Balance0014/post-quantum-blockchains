@@ -186,6 +186,8 @@ test.describe('Tap targets on a phone: every page type', () => {
       await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
       const small = await page.evaluate(() => [...document.querySelectorAll('a[href], button, summary')].filter((e) => e.offsetParent).map((e) => {
         const q = e.getBoundingClientRect(); if (!q.width) return null;
+        // 0.7.50: the logos of the milestones charts, packed by date. The first tap only shows whose it is and the day (home-interactions.spec.js), so a slip opens no page; each stays 24px
+        if (e.matches('#fig-since a.sl[data-card]') || (e.matches('#fig-since .goal-s a[data-card]') && q.width >= 24 && q.height >= 24)) return null;
         let par = e.parentElement; while (par.classList.contains('zh-keep') || par.classList.contains('nb-w') || par.classList.contains('nb-l')) par = par.parentElement; // (a line-break wrapper is not text of its own: the Chinese one, and 0.7.28 the one that keeps "〔source〕" on one line)
         if (e.tagName === 'A' && getComputedStyle(e).display === 'inline' && par.textContent.trim().length > e.textContent.trim().length + 2) return null;
         const a = getComputedStyle(e, '::after'); let h = q.height;

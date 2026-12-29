@@ -2,7 +2,7 @@
  "slug": "questions",
  "group": "about",
  "faq": true,
- "updated": "2026-12-24",
+ "updated": "2026-12-28",
  "nav": {
   "en": "Questions and glossary",
   "zh": "常见问题和术语表"
@@ -19,7 +19,7 @@
   {
    "id": "my-coin",
    "h": {
-    "en": "How far has my coin got with quantum resistance?",
+    "en": "Where does my coin stand on quantum resistance?",
     "zh": "我的币，抗量子走到哪一步了？"
    },
    "body": [
@@ -63,6 +63,129 @@
        "text": {
         "en": "Ethereum layer 2s",
         "zh": "以太坊 layer 2"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "exchange-upgrade",
+   "h": {
+    "en": "If my coins are on an exchange, who does the post-quantum upgrade?",
+    "zh": "币放在交易所，抗量子升级要我自己做什么吗？"
+   },
+   "body": [
+    {
+     "p": {
+      "en": "The exchange does. It holds the on-chain private keys, and its users do not have them. When those coins move to post-quantum signatures depends on the chain offering them and on the exchange adding support.",
+      "zh": "由交易所做。放在交易所的币，链上私钥由平台保管，用户自己没有这把钥匙。什么时候换，看这条链有没有上线抗量子账户，再看交易所接不接入。"
+     },
+     "faq": true
+    },
+    {
+     "links": [
+      {
+       "href": "https://help.coinbase.com/en-ca/coinbase/getting-started/crypto-education/exchanges-self-custody-wallets",
+       "text": {
+        "en": "Coinbase on exchanges and self-custody",
+        "zh": "Coinbase 的交易所托管说明"
+       }
+      },
+      {
+       "href": "https://www.coinbase.com/learn/your-crypto/custodial-and-non-custodial-wallets",
+       "text": {
+        "en": "Coinbase on custodial wallets",
+        "zh": "Coinbase 的托管钱包说明"
+       }
+      },
+      {
+       "href": "https://quantum.starkware.co/roadmap",
+       "text": {
+        "en": "StarkWare roadmap",
+        "zh": "StarkWare 路线图"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recovery-phrase-addresses",
+   "h": {
+    "en": "Can a quantum computer link all the addresses from one recovery phrase?",
+    "zh": "同一套助记词生成的地址，会被量子计算机连起来吗？"
+   },
+   "body": [
+    {
+     "p": {
+      "en": "Addresses alone do not show that they come from one phrase. A large quantum computer could work out the private key behind one exposed public key, but child keys are made with a hash, so that key does not lead back to the phrase. The exception, stated in BIP-32: with the extended public key (xpub) and one ordinary child private key, every key in that branch can be derived.",
+      "zh": "光凭地址，看不出它们来自同一套助记词。足够大的量子计算机能从已公开的公钥算出那一个地址的私钥，但子密钥是用哈希算出来的，不能靠它倒推助记词。例外：扩展公钥（xpub）也泄露了，再加上其中一个普通子私钥，就能算出这一支下面的全部密钥（BIP-32 写明）。"
+     },
+     "faq": true
+    },
+    {
+     "links": [
+      {
+       "href": "https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki",
+       "text": {
+        "en": "BIP-32",
+        "zh": "BIP-32"
+       }
+      },
+      {
+       "href": "https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki",
+       "text": {
+        "en": "BIP-39",
+        "zh": "BIP-39"
+       }
+      },
+      {
+       "href": "https://developer.bitcoin.org/devguide/transactions.html",
+       "text": {
+        "en": "Bitcoin developer guide",
+        "zh": "比特币开发者指南"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "old-bitcoin",
+   "h": {
+    "en": "Will old bitcoin that never moves be frozen?",
+    "zh": "比特币没迁移的旧币会被冻结吗？"
+   },
+   "body": [
+    {
+     "p": {
+      "en": "Not decided. Draft BIP-361 would first stop payments to addresses a quantum computer could break, then require a rescue method to spend with the old signatures. The evidence-graded settlement proposal freezes no coins. Both are still being discussed, and no activation date is set.",
+      "zh": "还没有定。草案 BIP-361 提议先禁止往量子计算机能攻破的地址转币，之后用旧签名转出要走救援办法；「证据分级结算」那份提案不冻结任何币。两边都还在讨论，没有启用日期。"
+     },
+     "faq": true
+    },
+    {
+     "links": [
+      {
+       "href": "https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki",
+       "text": {
+        "en": "Draft BIP-361",
+        "zh": "BIP-361 草案"
+       }
+      },
+      {
+       "href": "https://delvingbitcoin.org/t/evidence-graded-settlement-handling-quantum-vulnerable-coins-without-a-freeze-spec-prototype-second-implementation/3615",
+       "text": {
+        "en": "Evidence-graded settlement proposal",
+        "zh": "证据分级结算提案"
+       }
+      },
+      {
+       "href": "https://delvingbitcoin.org/t/unmigrated-coins-getting-the-data-on-the-table/3834",
+       "text": {
+        "en": "Discussion on unmigrated coins",
+        "zh": "未迁移旧币的讨论"
        }
       }
      ]
@@ -218,7 +341,7 @@
     },
     {
      "p": {
-      "en": "A stage changes only on a primary source, after a check against that source.",
+      "en": "We change a stage only after verifying the evidence against a primary source.",
       "zh": "阶段只按原始出处改，改之前先对照出处核过。"
      }
     },
@@ -244,13 +367,13 @@
    "body": [
     {
      "p": {
-      "en": "Every day, an automated patrol reads blocks, releases and market-cap ranks.",
+      "en": "A daily automated check collects block data, releases and market-cap ranks.",
       "zh": "每天自动巡查区块、发布版本和市值排名。"
      }
     },
     {
      "p": {
-      "en": "Every month, every row is re-checked from its sources.",
+      "en": "Every month, we check each row again against its sources.",
       "zh": "每月按出处逐行复核。"
      }
     },
@@ -358,7 +481,7 @@
    "body": [
     {
      "p": {
-      "en": "Yes, commercial use included, with a credit.",
+      "en": "Yes, including for commercial use, as long as you credit the source.",
       "zh": "可以，商用也可以，注明出处就行。"
      }
     },

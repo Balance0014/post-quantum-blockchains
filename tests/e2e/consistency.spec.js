@@ -85,7 +85,7 @@ const NAMES = [[/ML-DSA|Dilithium/i, 'mldsa'], [/Falcon|FN-DSA/i, 'falcon'], [/S
 const keyOf = (t) => (NAMES.find(([re]) => re.test(t)) || [])[1];
 const NOT_LIVE = /testnet|test network|proposed|experimental|verification only|测试网|提案|实验版本|只做验证/;
 const badTags = (c, tags) => {
-  const sets = c.sig_sets || [], live = ['default', 'selectable', 'validators'], use = c.stage >= 4 ? live : ['testnet'];
+  const sets = c.sig_sets || [], live = ['default', 'selectable', 'validators'], use = c.stage >= 4 ? live : ['testnet', 'dedicated_testnet'];
   const inUse = sets.filter((s) => use.includes(s.role)).map((s) => keyOf(s.scheme)), k0 = keyOf(tags[0] || ''), bad = [];
   if (!tags.length) return [`${c.id}: no tag`];
   const ks = tags.map(keyOf).filter(Boolean); if (new Set(ks).size < ks.length) bad.push(`${c.id}: one scheme named twice: ${tags.join(' | ')}`);

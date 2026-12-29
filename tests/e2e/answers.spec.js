@@ -34,6 +34,27 @@ test.describe('Search answers', () => {
     });
   }
 
+  test('Chain text links use the heading of the section they open', async ({ page, u, lang }) => {
+    const ids = ['pearl', 'starknet', 'nervos-ckb', 'xrp-ledger'];
+    if (lang === 'zh') ids.push('bnb-chain');
+    for (const id of ids) {
+      await page.goto(u(`chains/${id}/`));
+      if (id === 'bnb-chain') {
+        const fold = page.locator('#d-note details');
+        if (!(await fold.evaluate((d) => d.open))) await fold.locator('summary').click();
+      }
+      const links = page.locator('.answer a.wy-a[href="#d-prog"], .nt-b a.wy-a[href="#d-prog"]');
+      const heading = page.locator('#d-prog h2');
+      await expect(heading, id).toHaveCount(1);
+      const text = await heading.innerText();
+      expect(await links.count(), id).toBeGreaterThan(0);
+      for (const link of await links.all()) await expect(link, id).toHaveText(text);
+      await links.first().click();
+      await expect(page).toHaveURL(/#d-prog$/);
+      await expect(heading, id).toBeInViewport();
+    }
+  });
+
   test('Privacy coins: the answer comes first, then theft and past payments for each coin; reached from the coin and the list', async ({ page, u, lang }) => {
     const slug = 'quantum-resistant-privacy-coins/';
     await page.goto(u(slug));

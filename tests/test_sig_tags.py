@@ -50,10 +50,15 @@ class SigTags(Built):
                     if not g['t']:
                         self.assertEqual(text, '尚无' if lang == 'zh' else 'None yet')
                         continue
-                    for t in g['t']:
-                        self.assertIn(t['n'][lang] if t['n'] else '', text)
+                    names = [t['n'][lang] if t['n'] else '' for t in g['t']]
+                    # 0.7.50: two long names that are equally far wrap the tag; then the first stands alone and the second is counted in "+N", never lost
+                    one = len(names) == 2 and names[1] not in text
+                    self.assertIn(names[0], text)
+                    if one:
+                        self.assertEqual(g['t'][0]['r'], g['t'][1]['r'], 'two that are not equally far are both named')
+                        self.assertGreater(len(''.join(names)), 10, 'two short names fit and are both named')
                     self.assertEqual(cell.count('class="chip '), len({t['r'] for t in g['t']}), 'two that are equally far say it once')
-                    self.assertEqual(re.findall(r' \+(\d+)$', text), [str(g['m'])] if g['m'] else [])
+                    self.assertEqual(re.findall(r' \+(\d+)$', text), [str(g['m'] + one)] if g['m'] + one else [])
             for c in self.listed:  # nothing is lost: the sentence stands on the chain's page
                 self.assertIn(plain(c['algo'][lang])[:60], plain(self.html(f"{pre}chains/{c['id']}/index.html")), (lang, c['id']))
 

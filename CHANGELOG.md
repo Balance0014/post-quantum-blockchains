@@ -2,6 +2,20 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.50 — December 29, 2026
+
+MultiversX joins the list at stage 1, the English reads more naturally on every page, and five phone faults are fixed. No chain changes stage.
+
+- MultiversX is listed at stage 1, on the account upgrade plan it published on 29 October 2026.
+- The signature list says when a scheme runs only on a dedicated test network, or has a date but is not active yet.
+- Eight more chains show their later target dates: Conflux, Kaia, Cardano, Ethereum Classic, Monad, Mina, Provenance and Ozone.
+- New steps read on 29 December: Waves, Ethereum Classic and Dash; Polygon, Starknet and Naoris follow what the projects now say.
+- Questions: three more answers, on coins held at an exchange, addresses from one recovery phrase, and old bitcoin that never moves.
+- Phones: search suggestions stay above the keyboard, the filter sheet opens right after a stage is chosen, and the copy icon no longer covers "Compact".
+- Switching language keeps the same chain in the same place on the screen.
+- Milestones: each icon in the charts names its chain and date and opens its page. The address check has Bitcoin and Ethereum examples and stands in the first menu, next to the comparison.
+- Wording: sentences that said more than their source were narrowed, among them "nothing", "every" and "protects the money".
+
 ## 0.7.49 — December 28, 2026
 
 The daily X counts for 27 December, and three new posts. No chain changes stage.

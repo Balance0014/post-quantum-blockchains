@@ -549,6 +549,10 @@
   "jetsam": {
    "github": "jetsam-chain",
    "src": "https://github.com/jetsam-chain.png"
+  },
+  "multiversx": {
+   "github": "multiversx",
+   "src": "https://github.com/multiversx.png"
   }
  },
  "networks_note": "Marks of networks named on /ethereum-layer-2/ that have no page here, copied on 2026-12-23.",

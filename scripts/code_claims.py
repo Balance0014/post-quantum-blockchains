@@ -41,7 +41,7 @@ MIRRORED = {'bitcoin-cash': ('gitlab.com', 'bitcoin-cash-node/bitcoin-cash-node'
 PROPOSALS = {r.lower() for r in new_proposals.PROPOSAL_REPOS}
 
 DENIES = re.compile('|'.join((
-    r'\b(?:none|nothing)\b[^.;]{0,30}\b(?:merged|implemented)\b',
+    r'\b(?:none(?!\s+(?:live|on\s+mainnet)\s*\()|nothing)\b[^.;]{0,30}\b(?:merged|implemented)\b',  # a live/mainnet qualifier can be followed by evidence of a merge
     r'\bno (?:post-quantum |such |matching )?(?:signature )?(?:XIP or merged )?code\b(?! to (?:deploy|write|run)\b)',  # 12-26: "with no code to deploy" says what holders are spared, not that code is missing
     r'\bno post-quantum sign\w+ has been merged\b',
     r'\bimplements none\b',

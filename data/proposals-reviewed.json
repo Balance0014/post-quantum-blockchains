@@ -107,7 +107,7 @@
   "https://github.com/bsv-blockchain/bsv-wallet/pull/131": "2026-12-25: setup-screen and lookup-speed changes to the wallet vault already listed; no scheme change.",
   "https://github.com/tempoxyz/tempo/pull/10088": "2026-12-25: gas estimation fix for post-quantum account owners that arrive with T15, which is listed.",
   "https://github.com/ethereum/consensus-specs/pull/6092": "2026-12-25: open docstring fix for the key order of XMSSPubkey under EIP-8483, which is listed.",
-  "https://github.com/ethereum/EIPs/pull/13034": "2026-12-25: open draft by authors outside the core team, with no EIP number; it defines no new signature scheme (it reuses the verifiers of EIP-8141). Look again if it merges.",
+  "https://github.com/ethereum/EIPs/pull/13034": "2026-12-29: merged on 28 December 2026 as EIP-8585, status Draft. It is on the Ethereum timeline (24 December), defines no new signature scheme and is not in the Hegotá list (EIP-8081). Look again if its status changes.",
   "https://github.com/ethereum/eth-xmss-vrf/pull/3": "2026-12-25: port, rename, benchmark or formal-proof work in a new library for validators' leanXMSS and leanVRF; no change to a network rule or to holders' signatures.",
   "https://github.com/ethereum/eth-xmss-vrf/pull/9": "2026-12-25: port, rename, benchmark or formal-proof work in a new library for validators' leanXMSS and leanVRF; no change to a network rule or to holders' signatures.",
   "https://github.com/ethereum/eth-xmss-vrf/pull/12": "2026-12-25: port, rename, benchmark or formal-proof work in a new library for validators' leanXMSS and leanVRF; no change to a network rule or to holders' signatures.",
@@ -147,6 +147,19 @@
   "https://github.com/leanEthereum/leanPCS/pull/28": "2026-12-27: open; a benchmark that proves an ML-DSA-87 check with Lean proofs, in a research library. It changes nothing on Ethereum.",
   "https://github.com/ethereum/eth-xmss-vrf/pull/55": "2026-12-27: tests that this library agrees with leanVM and lean-xmss-specs; no new scheme or parameter.",
   "https://github.com/ethereum/eth-xmss-vrf/pull/43": "2026-12-27: renames the npm package and adds a release workflow; no new scheme or parameter.",
-  "https://github.com/near/near-signer-connector-rs/pull/3": "2026-12-27: automatic dependency update of the ml-dsa library from 0.1.2 to 0.1.3; no new scheme or parameter."
+  "https://github.com/near/near-signer-connector-rs/pull/3": "2026-12-27: automatic dependency update of the ml-dsa library from 0.1.2 to 0.1.3; no new scheme or parameter.",
+  "https://github.com/ethereum/EIPs/pull/13044": "2026-12-28: merged as draft EIP-8588. It would end, on a date not set, the registration of post-quantum keys that EIP-8483 opens for validators and builders; no change to holders' signatures.",
+  "https://github.com/ethereum/EIPs/pull/13052": "2026-12-28: open; corrects three cost figures in the rationale of EIP-8141, none of which this site quotes.",
+  "https://github.com/ethereum/consensus-specs/pull/6111": "2026-12-28: open; changes how the Izar draft derives a placeholder XMSS key for existing validators. No new scheme or parameter.",
+  "https://github.com/ethereum/eth-xmss-vrf/pull/57": "2026-12-28: open; faster key generation on graphics cards in a library for validators. No change to a network rule or to holders' signatures.",
+  "https://github.com/ethereum/eth-xmss-vrf/pull/66": "2026-12-28: open; faster key generation on graphics cards in a library for validators. No change to a network rule or to holders' signatures.",
+  "https://github.com/ethereum/eth-xmss-vrf/pull/67": "2026-12-28: closed without merging on 2026-12-27; faster key generation in a library for validators.",
+  "https://github.com/tron-nile-testnet/nile-testnet/pull/110": "2026-12-28: open; adds a scheme number when an address is derived from a post-quantum key, leaving present FN-DSA-512 addresses as they are. Look again if it merges.",
+  "https://github.com/tron-nile-testnet/nile-testnet/pull/111": "2026-12-28: closed without merging; it would have let a transaction refer to a registered post-quantum key by its address.",
+  "https://github.com/anza-xyz/kit/pull/2324": "2026-12-28: open; tests for v2 signing with an ML-DSA-44 sender. No change to the library itself.",
+  "https://github.com/anza-xyz/kit/pull/2325": "2026-12-28: open; tests for v2 transaction planning at the size limit. No change to the library itself.",
+  "https://github.com/anza-xyz/kit/pull/2326": "2026-12-28: open; a test vector for ML-DSA-44 address derivation. No change to the library itself.",
+  "https://github.com/iotexproject/iotex-core/pull/5139": "2026-12-28: merged; clears secret-key buffers and adds refusal tests in the signature package already on the timeline. No change to consensus or to checks on the chain.",
+  "https://github.com/sei-protocol/axion/pull/612": "2026-12-28: merged; the benchmark script checks that a cached result belongs to the same code and settings. No new scheme or parameter."
  }
 }

@@ -35,7 +35,7 @@
     },
     {
      "p": {
-      "en": "Outside the top 200 we ourselves add only: (1) post-quantum native projects; (2) chains that launched with classical signatures and have a post-quantum step of their own, backed by a first-hand source (a proposal, a testnet, code or an official roadmap); (3) chains that many people are searching for or talking about now. Anything else waits for someone to submit it. Every project outside the top 200 must pass the same three listing tests.",
+      "en": "Outside the top 200, we add only three kinds of projects on our own initiative: (1) post-quantum native projects; (2) chains that launched with classical signatures and have taken a documented post-quantum step of their own, with a primary source (a proposal, a testnet, code or an official roadmap); (3) chains that many people are searching for or talking about now. Other projects need to be submitted for consideration. Every project outside the top 200 must pass the same three listing tests.",
       "zh": "前 200 名以外，我们自己只主动加三类：（1）原生抗量子项目；（2）以传统签名上线、自己已经迈出抗量子一步的链，要有一手出处（提案、测试网、代码或官方路线图）；（3）现在很多人在搜、在谈的链。其余的等有人提交。前 200 名以外的项目，都要过同样的三项收录检验。"
      }
     },
@@ -85,7 +85,7 @@
     },
     {
      "p": {
-      "en": "An outside proof, a statement of who is responsible, presale and team coins, and an audit are not requirements. When one is missing, the chain's page says so in a note: \"Block data from a single source\" or \"Responsible party, presale or team coins not all stated\". Whoever submits for the project puts one line we give them on its website or in its official code repository; that decides only who may submit, never whether a project is listed.",
+      "en": "Listing doesn’t require independent evidence, disclosure of who’s responsible or of presale and team token allocations, or an audit. When one is missing, the chain's page says so in a note: \"Block data from a single source\" or \"Responsible party, presale or team coins not all stated\". Whoever submits for the project puts one line we give them on its website or in its official code repository; that decides only who may submit, never whether a project is listed.",
       "zh": "外部证明、写明谁负责以及预售和团队留币、审计都不是必须。缺的会在这条链的页面上写成一句说明：「区块数据只有一个来源」或「负责人、预售、团队留币没有都写明」。代表项目提交的人，把我们给的一句话放在官网或官方代码仓库；它只决定谁能提交，不影响是否收录。"
      }
     },
@@ -117,7 +117,7 @@
        "zh": "承诺收益。"
       },
       {
-       "en": "It rewards people with coins or deposits for each person they bring in, or pays through several levels of referrals. (Airdrop points for referrals are not that, but the page says so.) A share of trading fees paid in the project's own coin counts, also when an exchange or app run by the same team pays it; credit that only pays for a service does not.",
+       "en": "It rewards people with coins or deposits for each person they bring in, or pays through several levels of referrals. Referral airdrop points aren’t grounds for rejection, but we disclose them on the project page. A share of trading fees paid in the project’s own coin is grounds for rejection, even when an exchange or app run by the same team pays it. Credit that can only be used to pay for a service isn’t grounds for rejection.",
        "zh": "按拉来的人给币或存款奖励，或多层返利。（空投拉新送积分不算，但页面会如实写明。）按被邀请人的交易手续费返项目自己的币也算，由同一团队的交易所或应用来发也一样；只能抵服务费的额度不算。"
       },
       {
@@ -151,13 +151,13 @@
    "body": [
     {
      "p": {
-      "en": "A project that hits no decline rule but fails one of the three tests goes to the Pending listing block. Its page stays up and is marked \"Pending listing\", with what is missing. It is not counted in the table, the charts or any total.",
+      "en": "A project that doesn’t meet any of the criteria for rejection but fails one of the three tests goes to the Pending listing block. Its page stays up and is marked \"Pending listing\", with what is missing. It is not counted in the table, the charts or any total.",
       "zh": "没碰到拒绝条款、但没通过某项检验的项目，进待收录名单。它的页面保留，标「待收录」，写清缺哪一项；不进主表、图表和任何数字。"
      }
     },
     {
      "p": {
-      "en": "When the tests are met and we have checked them, the project is listed. A project still short after 90 days pending listing is checked once more against the three tests; a project is not removed for being short, only for the reasons under Removal.",
+      "en": "When the tests are met and we have checked them, the project is listed. After 90 days in Pending listing, we check any project that still falls short once more against all three tests. Falling short alone doesn’t lead to removal. The reasons for removal are listed under Removal.",
       "zh": "通过检验、复查过，转为正式收录。待收录满 90 天仍没通过，对照三项检验再核一次；不会因为没通过而被移出，只有「移出」一节里的原因才会移出。"
      }
     }
@@ -178,7 +178,7 @@
     },
     {
      "p": {
-      "en": "A listed project leaves the main table only when one of these is confirmed at its source, and data/removed.json records the date, the reason and the source: (a) there has been no new block for 30 days in a row, confirmed on two separate daily checks; (b) the project announces that the network is shut down; or (c) fraud is found. A project that hits a decline rule is removed the same day. The Changes page records it with the facts and the source, and the old address shows a short note instead of an error.",
+      "en": "A listed project leaves the main table only when one of these is confirmed at its source, and data/removed.json records the date, the reason and the source: (a) there has been no new block for 30 days in a row, confirmed on two separate daily checks; (b) the project announces that the network is shut down; or (c) fraud is found. A project that meets a criterion for rejection is removed the same day. The Changes page records it with the facts and the source, and the old address shows a short note instead of an error.",
       "zh": "已收录的项目只有出现下面三种情形之一、并对照出处核实后，才会移出主表，并记入 data/removed.json（日期、原因、出处）：（a）连续 30 天没有新区块，并在两次不同日期的每日检查中确认；（b）项目方宣布网络关闭；（c）发现欺诈。触犯直接拒绝规则的项目当天移出。动态页记录事实和出处，旧地址显示一条简短说明，不报错。"
      }
     }

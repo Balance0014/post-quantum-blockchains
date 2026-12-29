@@ -132,7 +132,7 @@
      "found": {
       "k": "plan",
       "zh": "这是目标；主网现在还没有。",
-      "en": "This is a target. Mainnet has nothing yet.",
+      "en": "This is a target. Mainnet doesn’t support post-quantum signing yet.",
       "url": "https://blog.ethereum.org/2026/09/07/protocol-priorities",
       "until": "2029-12-31"
      }
@@ -222,7 +222,7 @@
      "found": {
       "k": "part",
       "zh": "测试网接受这个操作，但我们没找到已经加了的地址。",
-      "en": "The testnet accepts the action, but we found no address that has done it.",
+      "en": "The testnet accepts requests to add the key, but we found no address with one.",
       "url": "https://github.com/hyperliquid-dex/slh-auth-example"
      }
     }
@@ -268,7 +268,7 @@
   "sui": {
    "stage": 4,
    "newest": "2026-12-22",
-   "steps": 12,
+   "steps": 13,
    "checked": "2026-12-26",
    "rows": [
     {
@@ -308,8 +308,8 @@
      },
      "found": {
       "k": "plan",
-      "zh": "现在只有给开发者用的早期版本。",
-      "en": "For now there is only an early version for developers.",
+      "zh": "Slush 开发者模式 alpha 版在 12 月 18 日推出。",
+      "en": "Slush released the Developer Mode alpha on 18 December.",
       "url": "https://www.sui.io/post-quantum",
       "until": "2027-01-31"
      }
@@ -394,9 +394,9 @@
   },
   "dash": {
    "stage": 1,
-   "newest": "2026-12-27",
-   "steps": 14,
-   "checked": "2026-12-28",
+   "newest": "2026-12-28",
+   "steps": 15,
+   "checked": "2026-12-29",
    "rows": [
     {
      "said": {
@@ -460,7 +460,7 @@
      "found": {
       "k": "none",
       "zh": "验证者投票定了这一天；有没有完成，没有公开接口能看出来。",
-      "en": "Validators voted for that day. No public interface shows whether it was done.",
+      "en": "Validators voted for that day. No public interface confirms the upgrade.",
       "url": "https://api.cantonnodes.com/v0/dso"
      }
     },

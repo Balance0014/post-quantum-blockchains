@@ -41,7 +41,7 @@
       "zh": "怎么判："
      },
      "p": {
-      "en": "Stage 2 needs a proposal merged into the official repository, and an open pull request is not merged, so the core developer's public proposal counts as stage 1, research. The outside contributor's #37 appears on the timeline but sets no stage. KIP-22 also only hides public keys until coins are spent and adds no post-quantum signature, so under rule 2 it could reach stage 2 at most, even once merged.",
+      "en": "Stage 2 needs a proposal merged into the official repository, and an open pull request is not merged, so the core developer's public proposal counts as stage 1, research. The outside contributor’s #37 appears on the timeline and doesn’t affect the stage. KIP-22 also only hides public keys until coins are spent and adds no post-quantum signature, so under rule 2 it could reach stage 2 at most, even once merged.",
       "zh": "阶段 2 要求提案合并进提案库；打开的 PR 还不算合并，所以核心开发者的公开提案只记阶段 1（研究）。外部贡献者的 #37 只放进时间线，不判定阶段。另外，KIP-22 只是让公钥在花钱之前不露出来，不带抗量子签名；按规则第 2 条，就算合并了也最多到阶段 2。"
      }
     }
@@ -95,7 +95,7 @@
       "zh": "事实："
      },
      "p": {
-      "en": "BIP-360 (P2MR, a new output type that keeps the public key hidden while coins sit) and BIP-361 (a migration and legacy-signature sunset plan) are merged into the BIPs repository as drafts. Neither adds a post-quantum signature.",
+      "en": "BIP-360 (P2MR, a new output type that keeps the public key hidden while the coins remain unspent) and BIP-361 (a migration and legacy-signature sunset plan) are merged into the BIPs repository as drafts. Neither adds a post-quantum signature.",
       "zh": "BIP-360（P2MR，一种钱存着时不暴露公钥的新输出类型）和 BIP-361（迁移和旧签名退役计划）已以草案状态合并进 BIPs 库。两者都不带抗量子签名。"
      }
     },
@@ -137,7 +137,7 @@
       "zh": "怎么判："
      },
      "p": {
-      "en": "A stage answers whether holders can protect their own coins with a post-quantum signature. Validator signatures protect block production and consensus, not holders' accounts, so this work counts as research (stage 1). Its page lists it, but our count of post-quantum steps in the last 90 days leaves it out.",
+      "en": "The stage indicates whether holders can protect their own coins with a post-quantum signature. Validator signatures protect block production and consensus, not holders' accounts, so this work counts as research (stage 1). Its page lists it, but our count of post-quantum steps in the last 90 days leaves it out.",
       "zh": "阶段回答的是「持币人能不能用抗量子签名保护自己的币」。验证者签名只保护出块和共识，不保护持币人的账户，所以这类工作记为研究（阶段 1）。链页的「进展」里照样列出，只是不算进近 90 天的进展条数。"
      }
     }
@@ -247,7 +247,7 @@
    "body": [
     {
      "p": {
-      "en": "Every chain is in one of three categories: chains that need upgrading, post-quantum native chains, and pre-mainnet projects. Two facts decide it: is there a mainnet, and did that mainnet start with post-quantum signatures as the default for new wallets. These are the cases where that needs a rule:",
+      "en": "Every chain is in one of three categories: chains that need upgrading, post-quantum native chains, and pre-mainnet projects. We group chains by whether they have a mainnet and whether new wallets used post-quantum signatures by default at launch. These are the cases where that needs a rule:",
       "zh": "每条链归入三类之一：需要升级的链、原生抗量子链、主网未上线的项目。只看两个事实：主网上线了没有，以及这条主网起步时新钱包默认用的是不是抗量子签名。下面几种情况需要专门的规则："
      }
     },
@@ -274,7 +274,7 @@
        "zh": "L2、侧链：按它自己这条链上的签名判，不看所在的 L1。"
       },
       {
-       "en": "Chains with classical signatures that have only a testnet are not listed; only pre-mainnet projects built post-quantum are.",
+       "en": "Chains with classical signatures that have only a testnet are not listed; only pre-mainnet projects designed for post-quantum signatures from the start are.",
        "zh": "只有测试网的传统签名链不收录；只收按抗量子设计、主网未上线的项目。"
       },
       {
@@ -327,7 +327,7 @@
     "zh": "2026-11-30 的格密码论文，会不会让 ML-DSA 链失效？"
    },
    "tl": {
-    "en": "Not now: the authors call them impractical against ML-DSA. Stages and NIST status stay.",
+    "en": "The authors call them impractical against ML-DSA. Stages and NIST status are unchanged.",
     "zh": "目前不会：作者写明，拿来对付 ML-DSA 不实用。阶段和 NIST 状态不变。"
    },
    "body": [

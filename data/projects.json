@@ -25,7 +25,7 @@
       "consensus_note": "PoW.",
       "signing_note": "RainbowPro and UOV configurations; multisig is a separate capability.",
       "agility_note": "Key configuration selects the signing scheme. Existing keys do not change automatically.",
-      "caveat": "Since the upgrade at fork height 267120, new keys default to Rainbow configuration 274, with no public break. Keys made before the upgrade use the legacy Rainbow(16,32,32,32) parameters, publicly broken in 2022 (Kannwischer and Panny). Nodes still verify signatures from those older keys so their coins can move; coins left on them are at risk and should move to new keys. Whether the official client's prebuilt signing library does the same was not checked. NIST UOV candidate parameters are not Raqcoin deployment parameters.",
+      "caveat": "Since the upgrade at fork height 267120, new keys default to Rainbow configuration 274, with no public break. Keys made before the upgrade use the legacy Rainbow(16,32,32,32) parameters, publicly broken in 2022 (Kannwischer and Panny). Nodes still verify signatures from those older keys so holders can move the associated coins. Coins still controlled by those keys are at risk and should be moved to new keys. We didn’t check whether the official client’s prebuilt signing library also supports the older keys. NIST UOV candidate parameters are not Raqcoin deployment parameters.",
       "sources": [
         "raq-info",
         "raq-guide",
@@ -57,7 +57,7 @@
       "consensus_note": "The public node repository (v3.1.0-beta, April 2026) still contains PoW code only. The project website says the network has moved from PoW to PoS and mining is retired, without a date or block height.",
       "signing_note": "WOTS+ transaction signatures.",
       "agility_note": "One active signing scheme in the reviewed material.",
-      "caveat": "The switch to proof of stake rests on the project's website alone; the public node repository still shows PoW code. The signing scheme remained WOTS+. No claim that a future protocol upgrade could never change it.",
+      "caveat": "The switch to proof of stake rests on the project's website alone; the public node repository still shows PoW code. The signing scheme remained WOTS+. A future protocol upgrade could still change the signing scheme.",
       "sources": [
         "mcm-home",
         "mcm-explorer",
@@ -137,7 +137,7 @@
       "timeline_year": 2020,
       "timeline_milestone": "Dec · Mainnet launch",
       "chart_cryptography": "Falcon-512 live; ML-DSA in upgrade code",
-      "chart_agility": "Agility: upgrade-gated scheme support",
+      "chart_agility": "Agility: more schemes after activation",
       "chart_note": "Multi-scheme upgrade not active on mainnet",
       "crypto_uses": [
         {
@@ -150,7 +150,7 @@
       "milestone_note": "Genesis was December 27, 2020.",
       "consensus_note": "PoW; the reviewed default mainnet parameters disable the AuxPoW activation gate.",
       "signing_note": "Falcon-512 active; Falcon-1024 and ML-DSA exist in upgrade code.",
-      "agility_note": "Multiple schemes are implemented behind an activation gate.",
+      "agility_note": "The code implements multiple schemes, but they require activation before they can be used.",
       "caveat": "Implemented upgrade support does not establish that it is active on mainnet.",
       "sources": [
         "tdc-readme",
@@ -352,7 +352,7 @@
       "consensus_note": "PoA on the reviewed public testnet; PoS is planned.",
       "signing_note": "XLINK pairs ML-DSA-65 with secp256k1.",
       "agility_note": "A fixed signature pairing in the reviewed XLINK path.",
-      "caveat": "The traded QANX token does not establish a live native post-quantum mainnet. The original 2024 announcement used the Dilithium name; do not backdate current parameters.",
+      "caveat": "The traded QANX token does not establish a live native post-quantum mainnet. The original 2024 announcement used the name Dilithium. It doesn’t establish that today’s parameters were in use then.",
       "sources": [
         "qan-launch",
         "qan-validation",
@@ -466,7 +466,7 @@
       "timeline_year": 2026,
       "timeline_milestone": "Sep 26 · Mainnet launch",
       "chart_cryptography": "ML-DSA-65; SLH-DSA fallback",
-      "chart_agility": "Agility: precommitted fallback leaves",
+      "chart_agility": "Agility: set up fallback options in advance",
       "chart_note": "Fallback key must be in the spending tree",
       "crypto_uses": [
         {
@@ -484,7 +484,7 @@
       "milestone_note": "The project whitepaper dates mainnet genesis to September 26, 2026.",
       "consensus_note": "PoW, using MetalDAG.",
       "signing_note": "ML-DSA-65 primary signing; SLH-DSA-SHA2-128s fallback leaves.",
-      "agility_note": "Cross-family fallback requires committing to the alternative spending leaf in advance.",
+      "agility_note": "To fall back to a different signature family, the alternative spending option must be committed to in the spending tree in advance.",
       "caveat": "This is not a claim that every spend carries both signatures or that a new fallback can be added after a key is compromised.",
       "sources": [
         "xid-whitepaper",
@@ -581,7 +581,7 @@
       ],
       "last_reviewed": "2026-11-27",
       "milestone_note": "The current mainnet genesis was minted on September 21, 2026, after earlier resets.",
-      "consensus_note": "BFT with ML-DSA-65 votes; at review one validator certified blocks and public admission had not opened.",
+      "consensus_note": "BFT with ML-DSA-65 votes. At the time of review, one validator certified blocks, and the network wasn’t yet accepting public validators.",
       "signing_note": "ML-DSA-65 for native transactions, blocks and validator votes; addresses are SHA3-256 of the public key.",
       "agility_note": "One account signing scheme; the SQVL module adds dual ML-DSA-65 + SLH-DSA instructions.",
       "caveat": "SPLD on the legacy Splendor EVM chain 2691 is a separate network until migrated. The repository states there is no third-party audit.",
@@ -611,10 +611,10 @@
       ],
       "last_reviewed": "2026-11-27",
       "milestone_note": "Mainnet genesis was July 15, 2026; Qbit Core v1.0.0 followed on July 16.",
-      "consensus_note": "SHA-256 PoW with an AuxPoW merge-mining lane feeding the same chain.",
+      "consensus_note": "The chain supports both SHA-256 proof of work and AuxPoW merge mining.",
       "signing_note": "OP_CHECKSIGPQC with a single SLH-DSA-SHA2-128s-bounded30 profile inside P2MR outputs.",
       "agility_note": "One active profile; reserved leaf versions allow a later soft fork to add another.",
-      "caveat": "The bounded profile is not a FIPS 205 parameter set and is safe only up to 2^30 signatures per key.",
+      "caveat": "The bounded profile is not a FIPS 205 parameter set. It has a limit of 2^30 signatures per key.",
       "sources": [
         "qbit-spec",
         "qbit-params",
@@ -751,7 +751,7 @@
       ],
       "last_reviewed": "2026-11-27",
       "milestone_note": "Type-0x50 ML-DSA transactions were enabled on chain 2800 from block 19,900,000 (September 23, 2026).",
-      "consensus_note": "QBFT with ten validators, all run by the Aere Foundation at review.",
+      "consensus_note": "QBFT with ten validators. At the time of review, the Aere Foundation ran all ten validators.",
       "signing_note": "Opt-in ML-DSA-44/65/87 transactions beside the default secp256k1 path; Falcon-512 and SLH-DSA validator seals.",
       "agility_note": "The ML-DSA parameter set is chosen per transaction by an algorithm identifier.",
       "caveat": "PQ accounts are opt-in; secp256k1 accounts, node transport and part of each consensus message remain classical. No completed third-party audit.",
@@ -771,7 +771,7 @@
       "timeline_milestone": "Jun 29 · Mainnet block 1",
       "chart_cryptography": "Hybrid classical + ML-DSA-87 (required)",
       "chart_agility": "Agility: governance-set enforcement mode",
-      "chart_note": "EVM lane uses PQ-opened windows",
+      "chart_note": "PQ signatures open windows for EVM transactions",
       "crypto_uses": [
         {
           "scheme": "ML-DSA-87 (hybrid with classical)",
@@ -781,10 +781,10 @@
       ],
       "last_reviewed": "2026-11-27",
       "milestone_note": "Mainnet block 1 is dated June 29, 2026.",
-      "consensus_note": "CometBFT PoS; validator consensus keys were Ed25519 at review.",
-      "signing_note": "Every Cosmos-lane transaction carries a classical and an ML-DSA-87 signature; mainnet parameters require the hybrid form.",
+      "consensus_note": "CometBFT PoS. At the time of review, validator consensus keys used Ed25519.",
+      "signing_note": "Every transaction on the Cosmos side carries both a classical signature and an ML-DSA-87 signature, as required by mainnet parameters.",
       "agility_note": "Enforcement mode (disabled/optional/required) and key migration are governed on chain.",
-      "caveat": "EVM transactions inside an open window are authorized by secp256k1 alone, and validator keys are classical.",
+      "caveat": "Once a window is open, EVM transactions use secp256k1 alone for authorization, and validator keys are classical.",
       "sources": [
         "qore-readme",
         "qore-params",
@@ -801,7 +801,7 @@
       "timeline_milestone": "Nov · Native coin launch (CMC date)",
       "chart_cryptography": "Winternitz OTS key tree",
       "chart_agility": "Agility: programmable scripts (KISS VM)",
-      "chart_note": "One-time keys; use counter matters",
+      "chart_note": "One-time keys: track which keys were used",
       "crypto_uses": [
         {
           "scheme": "Winternitz OTS (TreeKey)",
@@ -814,7 +814,7 @@
       "consensus_note": "TxPoW: transactions carry their own proof of work, and blocks are formed from them.",
       "signing_note": "KISS VM signature checks verify TreeKey signatures built from Winternitz one-time signatures (SHA3-256, w = 8).",
       "agility_note": "Coins are locked by scripts, so the locking logic is programmable; the signature primitive itself is fixed in the node.",
-      "caveat": "One-time keys depend on correct use tracking, and the Winternitz key-tree construction is not a standardized scheme.",
+      "caveat": "One-time keys require an accurate record of which keys have already been used. The Winternitz key-tree construction is not a standardized scheme.",
       "sources": [
         "mini-wots",
         "mini-treekey",
