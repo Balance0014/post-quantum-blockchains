@@ -12644,8 +12644,8 @@
    "stage": 5,
    "stage_label": "Mainnet default",
    "stage_basis": {
-    "en": "Mainnet transfers have used hybrid signatures since launch: from block 3,426,263 (3 February 2026) the default is Ed25519 + ML-DSA, with an SLH-DSA public key embedded in the signature.",
-    "zh": "主网转账从上线起就用混合签名：从第 3,426,263 个区块（2026-02-03）起，默认是 Ed25519 加 ML-DSA，签名里嵌入 SLH-DSA 公钥。"
+    "en": "Mainnet transfers have used hybrid signatures from launch; since block 3,426,263 (3 February 2026) they can use Ed25519 + ML-DSA, the default for new keys in the official SDK.",
+    "zh": "主网转账从上线起就用混合签名；从第 3,426,263 个区块（2026-02-03）起，可以用 Ed25519 加 ML-DSA，官方工具包新建密钥默认用它。"
    },
    "pq_mainnet_since": {
     "date": "2023-12-31",
@@ -12670,8 +12670,8 @@
     "zh": "权益证明（PoS）"
    },
    "holder_can_use_today": {
-    "en": "Since block 3,426,263 the default QuantumCoin signature is a hybrid of Ed25519 and ML-DSA with an embedded SLH-DSA key; the earlier hybrid, which the project calls Dilithium and SPHINCS+, is still accepted.",
-    "zh": "自第 3,426,263 个区块起，QuantumCoin 默认使用 Ed25519 加 ML-DSA 的混合签名，并嵌入 SLH-DSA 公钥；早期的混合签名（项目称之为 Dilithium 和 SPHINCS+）仍被接受。"
+    "en": "New keys from the official QuantumCoin SDK sign by default with a hybrid of Ed25519 and ML-DSA with an embedded SLH-DSA key, accepted since block 3,426,263. The earlier hybrid, which the project calls Dilithium and SPHINCS+, is still accepted, and most transactions in late December 2026 still used it.",
+    "zh": "QuantumCoin 官方工具包新建的密钥，默认用 Ed25519 加 ML-DSA 的混合签名，并嵌入 SLH-DSA 公钥；主网从第 3,426,263 个区块起接受。早期的混合签名（项目称之为 Dilithium 和 SPHINCS+）仍被接受，2026 年 12 月底的交易多数还在用它。"
    },
    "agility": "yes",
    "agility_note": {
@@ -12679,17 +12679,17 @@
     "zh": "每个签名里的方案编号选择算法组合。"
    },
    "note": {
-    "en": "Different versions of the protocol combine different signature components. ML-KEM node handshakes are not transaction signatures. Legacy scheme ID 1, the default before block 3,426,263, uses the same ML-DSA-44 and SLH-DSA-SHAKE-256f packages with a different compact construction (a 40-byte nonce and a SHA3-512 hybrid hash). Ed25519 must verify as well, so a forger would have to break both. About 15% of the maximum supply existed at launch, given to holders of an earlier token, DogeP.",
-    "zh": "不同协议阶段的签名组合不一定相同。节点间的 ML-KEM 握手不是交易签名。旧的方案编号 1 在第 3,426,263 个区块之前是默认方案，用的是同样的 ML-DSA-44 和 SLH-DSA-SHAKE-256f 软件包，只是紧凑模式的构造不同（40 字节随机数加 SHA3-512 混合哈希）。Ed25519 也必须验证通过，所以要两种都攻破才能伪造。上线时已有约 15% 的供应上限，分给了更早的代币 DogeP 的持有人。"
+    "en": "Different versions of the protocol combine different signature components. ML-KEM node handshakes are not transaction signatures. Legacy scheme ID 1, the only one accepted for transfers before block 3,426,263, uses the same ML-DSA-44 and SLH-DSA-SHAKE-256f packages with a different compact construction (a 40-byte nonce and a SHA3-512 hybrid hash). Ed25519 must verify as well, so a forger would have to break both. About 15% of the maximum supply existed at launch, given to holders of an earlier token, DogeP.",
+    "zh": "不同协议阶段的签名组合不一定相同。节点间的 ML-KEM 握手不是交易签名。在第 3,426,263 个区块之前，转账只收旧的方案编号 1，它用的是同样的 ML-DSA-44 和 SLH-DSA-SHAKE-256f 软件包，只是紧凑模式的构造不同（40 字节随机数加 SHA3-512 混合哈希）。Ed25519 也必须验证通过，所以要两种都攻破才能伪造。上线时已有约 15% 的供应上限，分给了更早的代币 DogeP 的持有人。"
    },
    "latest_step": {
     "date": "2026-02-03",
-    "text": "From block 3,426,263 validation uses the compact hybrid: Ed25519 + ML-DSA with an embedded SLH-DSA key.",
-    "zh": "自第 3,426,263 个区块起，验证使用紧凑混合签名：Ed25519 加 ML-DSA，并嵌入 SLH-DSA 公钥。",
+    "text": "From block 3,426,263 mainnet also accepts transfers signed with Ed25519 + ML-DSA, with an SLH-DSA public key embedded; the earlier hybrid is still accepted.",
+    "zh": "自第 3,426,263 个区块起，主网也接受用 Ed25519 加 ML-DSA 签名、并嵌入 SLH-DSA 公钥的转账；早期的混合签名照收。",
     "pq": "core",
     "news": {
-     "en": "QuantumCoin moved its hybrid validation to Ed25519 plus quantum-resistant ML-DSA with an embedded SLH-DSA key.",
-     "zh": "QuantumCoin 把混合验证换成 Ed25519 加抗量子 ML-DSA，并嵌入 SLH-DSA 公钥。"
+     "en": "QuantumCoin mainnet began accepting transfers signed with Ed25519 plus quantum-resistant ML-DSA; the earlier hybrid signature is still accepted.",
+     "zh": "QuantumCoin 主网开始接受 Ed25519 加抗量子 ML-DSA 签名的转账，早期的混合签名照收。"
     }
    },
    "milestones": [
@@ -12711,17 +12711,19 @@
      "date": "2026-02-03",
      "type": "code",
      "grade": "primary",
-     "name": "From block 3,426,263 (produced 2026-02-03), validation uses the compact hybrid: Ed25519 + ML-DSA with an embedded SLH-DSA key (switch block set in defaults/config.go).",
-     "zh": "从第 3,426,263 个区块（2026-02-03 产出）起，验证采用紧凑混合签名：Ed25519 加 ML-DSA，并嵌入 SLH-DSA 公钥（切换区块写在 defaults/config.go）。",
+     "name": "From block 3,426,263 (produced 2026-02-03), mainnet also accepts transfers signed with Ed25519 + ML-DSA, with an SLH-DSA public key embedded; transfers with the earlier hybrid are still accepted. Validators’ consensus messages (proposals and votes) must use the new signature from that block (switch block set in defaults/config.go).",
+     "zh": "从第 3,426,263 个区块（2026-02-03 产出）起，主网也接受用 Ed25519 加 ML-DSA 签名、并嵌入 SLH-DSA 公钥的转账；用早期混合签名的转账照收。验证者的共识消息（提案和投票）从这个区块起必须用新签名（切换区块写在 defaults/config.go）。",
      "source_url": "https://quantumscan.com/block/3426263",
      "verified": true,
      "pq": "core",
      "news": {
-      "en": "QuantumCoin moved its hybrid validation to Ed25519 plus quantum-resistant ML-DSA with an embedded SLH-DSA key.",
-      "zh": "QuantumCoin 把混合验证换成 Ed25519 加抗量子 ML-DSA，并嵌入 SLH-DSA 公钥。"
+      "en": "QuantumCoin mainnet began accepting transfers signed with Ed25519 plus quantum-resistant ML-DSA; the earlier hybrid signature is still accepted.",
+      "zh": "QuantumCoin 主网开始接受 Ed25519 加抗量子 ML-DSA 签名的转账，早期的混合签名照收。"
      },
      "extra_sources": [
-      "https://github.com/quantumcoinproject/quantum-coin-go/blob/v2.0.84/defaults/config.go#L323"
+      "https://github.com/quantumcoinproject/quantum-coin-go/blob/v2.0.84/defaults/config.go#L323",
+      "https://github.com/quantumcoinproject/quantum-coin-go/blob/a8952bb87e4d0bfe3c8d550662d0bcbbc40c2abd/crypto/cryptobase/cryptobase.go#L296-L303",
+      "https://github.com/quantumcoinproject/quantum-coin-go/blob/a8952bb87e4d0bfe3c8d550662d0bcbbc40c2abd/crypto/cryptobase/cryptobase.go#L309-L321"
      ]
     }
    ],
@@ -12827,7 +12829,7 @@
     "value": "native",
     "en": "QuantumCoin has only ever signed with post-quantum hybrids: Ed25519 with what the project first called Dilithium and SPHINCS+, now ML-DSA and SLH-DSA. So there are no classical-only coins. The network still accepts transactions signed with the earlier hybrid scheme.",
     "zh": "QuantumCoin 只用过抗量子混合签名：先是 Ed25519 加项目当时称为 Dilithium 和 SPHINCS+ 的签名，现在是 ML-DSA 和 SLH-DSA。没有只靠传统签名的币，早期混合签名下的币仍然有效。",
-    "source_url": "https://github.com/quantumcoinproject/quantum-coin-go/blob/a8952bb87e4d0bfe3c8d550662d0bcbbc40c2abd/crypto/cryptobase/cryptobase.go#L309-L320",
+    "source_url": "https://github.com/quantumcoinproject/quantum-coin-go/blob/a8952bb87e4d0bfe3c8d550662d0bcbbc40c2abd/crypto/cryptobase/cryptobase.go#L296-L303",
     "grade": "primary"
    },
    "audit": {
@@ -12846,7 +12848,8 @@
     "https://github.com/quantumcoinproject/qcip",
     "https://quantumcoin.org/faq.html",
     "https://github.com/quantumcoinproject/quantum-coin-go/blob/a8952bb87e4d0bfe3c8d550662d0bcbbc40c2abd/crypto/cryptobase/cryptobase.go",
-    "https://github.com/quantumcoinproject/quantum-coin-go/blob/v2.0.84/README.md#L103"
+    "https://github.com/quantumcoinproject/quantum-coin-go/blob/v2.0.84/README.md#L103",
+    "https://github.com/quantumcoinproject/quantum-coin-js-sdk/blob/ab339a28fa30200e146a84f8de7fa72f108c4732/index.js#L555-L571"
    ],
    "basis_cite": {
     "url": "https://github.com/quantumcoinproject/quantum-coin-go/blob/a8952bb87e4d0bfe3c8d550662d0bcbbc40c2abd/crypto/cryptobase/cryptobase.go",
@@ -12865,14 +12868,14 @@
      "track": "std",
      "role": "default",
      "since": {
-      "en": "Default from block 3,426,263, 2026-02-03",
-      "zh": "从第 3,426,263 个区块起默认，2026-02-03"
+      "en": "Accepted on mainnet from block 3,426,263, 2026-02-03",
+      "zh": "主网从第 3,426,263 个区块起接受，2026-02-03"
      },
      "break": null,
      "source": "https://github.com/quantumcoinproject/circl/blob/57ce7ca0b2eda9c9277790eb76ecacf16a3c28c9/sign/hybridedmldsaslhdsa/hybridedmldsaslhdsa.go#L519-L521",
      "note": {
-      "en": "Scheme ID 3, compact mode: Ed25519 and ML-DSA-44 both sign, and both must verify. An SLH-DSA-SHAKE-256f public key travels with the signature but does not sign. Full mode (scheme ID 4), for emergencies, adds an SLH-DSA signature. The combination is the project's own, not NIST-defined.",
-      "zh": "方案编号 3，紧凑模式：Ed25519 和 ML-DSA-44 都签，两个都要验证通过。签名里还带着 SLH-DSA-SHAKE-256f 的公钥，但不用它签。应急用的完整模式（方案编号 4）再加一个 SLH-DSA 签名。组合方式是项目自己的，不是 NIST 定义的。"
+      "en": "Scheme ID 3, compact mode, the default for new keys in the official SDK: Ed25519 and ML-DSA-44 both sign, and both must verify. An SLH-DSA-SHAKE-256f public key travels with the signature but does not sign. Full mode (scheme ID 4), for emergencies, adds an SLH-DSA signature. The combination is the project's own, not NIST-defined.",
+      "zh": "方案编号 3，紧凑模式，官方工具包新建密钥默认用它：Ed25519 和 ML-DSA-44 都签，两个都要验证通过。签名里还带着 SLH-DSA-SHAKE-256f 的公钥，但不用它签。应急用的完整模式（方案编号 4）再加一个 SLH-DSA 签名。组合方式是项目自己的，不是 NIST 定义的。"
      },
      "since_source": "https://quantumscan.com/block/3426263",
      "since_date": "2026-02-03",
@@ -12967,8 +12970,8 @@
      "break": null,
      "source": "https://github.com/quantumcoinproject/circl/blob/57ce7ca0b2eda9c9277790eb76ecacf16a3c28c9/sign/hybrideds/hybrideds.go#L558-L560",
      "note": {
-      "en": "Scheme ID 1, the default before block 3,426,263. The node still accepts it, with no end block in the code. It carries a SPHINCS+ public key but does not sign with it. The project calls it Dilithium; the code checks it with ML-DSA-44's routine, without the standard's context prefix. A full mode (scheme ID 2) adds a SPHINCS+ signature; the node refuses transfers signed with it.",
-      "zh": "方案编号 1，第 3,426,263 个区块之前的默认方案。节点现在仍接受，代码里没有写停用的区块。签名里带着 SPHINCS+ 公钥，但不用它签。项目称它为 Dilithium；代码用 ML-DSA-44 的验证函数，但没有标准规定的上下文前缀。另有完整模式（方案编号 2），再加一个 SPHINCS+ 签名；用它签的转账，节点不收。"
+      "en": "Scheme ID 1, the only one accepted for transfers before block 3,426,263. The node still accepts it, with no end block in the code. It signed 33 of the 38 transactions in blocks 5,314,741 to 5,331,180 (27 to 29 December 2026). It carries a SPHINCS+ public key but does not sign with it. The project calls it Dilithium; the code checks it with ML-DSA-44's routine, without the standard's context prefix. A full mode (scheme ID 2) adds a SPHINCS+ signature; the node refuses transfers signed with it.",
+      "zh": "方案编号 1，在第 3,426,263 个区块之前，转账只收这一种。节点现在仍接受，代码里没有写停用的区块。第 5,314,741 到 5,331,180 个区块（2026-12-27 到 12-29）的 38 笔交易里，33 笔用它签。签名里带着 SPHINCS+ 公钥，但不用它签。项目称它为 Dilithium；代码用 ML-DSA-44 的验证函数，但没有标准规定的上下文前缀。另有完整模式（方案编号 2），再加一个 SPHINCS+ 签名；用它签的转账，节点不收。"
      },
      "param_tag": "pre",
      "since_tag": "genesis",
@@ -13004,12 +13007,13 @@
     "2026-12-22: crypto/cryptobase/cryptobase.go read: IsSignatureTypeAllowedForTxn accepts the older Dilithium hybrid beside the ML-DSA ones",
     "2026-12-24: releases read: v2.0.82 (8 December), v2.0.83 and v2.0.84 (13 December); the proposal repository quantumcoinproject/qcip (QCIP-1 to 12) has no newer post-quantum entry",
     "2026-12-29: crypto/cryptobase/cryptobase.go read at a8952bb8 (the same file in v2.0.86): IsSignatureTypeAllowedForTxn accepts scheme IDs 1, 3, 4 and 5 from block 3,426,263 and ID 1 alone before it; ID 2 is never accepted for a transaction. It was the full signature of block proposals before that block (consensus/proofofstake/blockverifier.go)",
-    "2026-12-29: 9,000 mainnet blocks up to 5,330,849 read through public.rpc.quantumcoinapi.com: 32 of 36 transactions carry a signature whose first byte is scheme ID 1 (2,558 bytes), 4 carry ID 3; the newest with ID 1 is in block 5,328,339 (0xb23b8379), executed with status 1. So mainnet still accepts ID 1"
+    "2026-12-29: 9,000 mainnet blocks up to 5,330,849 read through public.rpc.quantumcoinapi.com: 32 of 36 transactions carry a signature whose first byte is scheme ID 1 (2,558 bytes), 4 carry ID 3; the newest with ID 1 is in block 5,328,339 (0xb23b8379), executed with status 1. So mainnet still accepts ID 1",
+    "2026-12-30: every block from 5,314,741 to 5,331,180 read through public.rpc.quantumcoinapi.com: 38 transactions, 33 with scheme ID 1 (19 addresses), 5 with scheme ID 3 (3 addresses), no address with both. quantum-coin-js-sdk ab339a28 (2.1.1): newWallet makes key type 3 by default, and such a key signs with scheme ID 3. The node program: new accounts get the same key type, and the signing mode in defaults/config.go is 1 unless set otherwise"
    ],
    "basis_parts": [
     {
-     "en": "Mainnet transfers have used hybrid signatures since launch:",
-     "zh": "主网转账从上线起就用混合签名：",
+     "en": "Mainnet transfers have used hybrid signatures from launch;",
+     "zh": "主网转账从上线起就用混合签名；",
      "url": "https://github.com/quantumcoinproject/quantum-coin-go/blob/a8952bb87e4d0bfe3c8d550662d0bcbbc40c2abd/crypto/cryptobase/cryptobase.go",
      "label": {
       "en": "Node code: signing modes",
@@ -13018,7 +13022,7 @@
      "supports": "Signing modes: the hybrid Ed25519 + ML-DSA signature with an embedded SLH-DSA key, and the conditions that switch modes."
     },
     {
-     "en": "from block 3,426,263 (3 February 2026)",
+     "en": "since block 3,426,263 (3 February 2026)",
      "zh": "从第 3,426,263 个区块（2026-02-03）起，",
      "url": "https://github.com/quantumcoinproject/quantum-coin-go/blob/v2.0.84/defaults/config.go#L323",
      "label": {
@@ -13028,14 +13032,14 @@
      "supports": "config.go: SigAlgSwitchBlock is 3426263."
     },
     {
-     "en": "the default is Ed25519 + ML-DSA, with an SLH-DSA public key embedded in the signature.",
-     "zh": "默认是 Ed25519 加 ML-DSA，签名里嵌入 SLH-DSA 公钥。",
-     "url": "https://github.com/quantumcoinproject/quantum-coin-go/blob/v2.0.84/README.md#L103",
+     "en": "they can use Ed25519 + ML-DSA, the default for new keys in the official SDK.",
+     "zh": "可以用 Ed25519 加 ML-DSA，官方工具包新建密钥默认用它。",
+     "url": "https://github.com/quantumcoinproject/quantum-coin-js-sdk/blob/ab339a28fa30200e146a84f8de7fa72f108c4732/index.js#L555-L571",
      "label": {
-      "en": "QuantumCoin README",
-      "zh": "QuantumCoin README"
+      "en": "QuantumCoin JavaScript SDK",
+      "zh": "QuantumCoin JavaScript 工具包"
      },
-     "supports": "README: compact mode is the default signing mode."
+     "supports": "index.js, newWallet: without a key type it creates type 3, which signs with scheme ID 3."
     }
    ]
   },
@@ -29545,8 +29549,8 @@
     "zh": "项目称，抗量子的节点连接在公开测试网上运行，两种节点软件都有。主网的连接仍是传统加密。",
     "pq": "core",
     "news": {
-     "en": "Aere Network says its testnet nodes now connect with quantum-resistant encryption.",
-     "zh": "Aere Network 称测试网节点之间已改用抗量子加密连接。"
+     "en": "Aere Network says post-quantum connections between nodes now run on its public testnet.",
+     "zh": "Aere Network 称公开测试网的节点之间已有抗量子连接。"
     },
     "is_check_date": false
    },
@@ -29801,8 +29805,8 @@
      "progress": false,
      "pq": "core",
      "news": {
-      "en": "Aere Network says its testnet nodes now connect with quantum-resistant encryption.",
-      "zh": "Aere Network 称测试网节点之间已改用抗量子加密连接。"
+      "en": "Aere Network says post-quantum connections between nodes now run on its public testnet.",
+      "zh": "Aere Network 称公开测试网的节点之间已有抗量子连接。"
      },
      "checked": false
     }

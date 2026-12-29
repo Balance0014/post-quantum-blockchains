@@ -918,8 +918,8 @@
  },
  "quantumcoin": {
   "today": {
-   "en": "Since block 3,426,263 the default QuantumCoin signature is a hybrid of Ed25519 and ML-DSA with an embedded SLH-DSA key; the earlier hybrid, which the project calls Dilithium and SPHINCS+, is still accepted.",
-   "zh": "自第 3,426,263 个区块起，QuantumCoin 默认使用 Ed25519 加 ML-DSA 的混合签名，并嵌入 SLH-DSA 公钥；早期的混合签名（项目称之为 Dilithium 和 SPHINCS+）仍被接受。"
+   "en": "New keys from the official QuantumCoin SDK sign by default with a hybrid of Ed25519 and ML-DSA with an embedded SLH-DSA key, accepted since block 3,426,263. The earlier hybrid, which the project calls Dilithium and SPHINCS+, is still accepted, and most transactions in late December 2026 still used it.",
+   "zh": "QuantumCoin 官方工具包新建的密钥，默认用 Ed25519 加 ML-DSA 的混合签名，并嵌入 SLH-DSA 公钥；主网从第 3,426,263 个区块起接受。早期的混合签名（项目称之为 Dilithium 和 SPHINCS+）仍被接受，2026 年 12 月底的交易多数还在用它。"
   },
   "signal": {
    "en": "Watch 6 January 2027, 10:00 UTC: nodes switch to a new version of their encrypted connections. It uses the same ML-KEM key exchange and does not change signatures.",
