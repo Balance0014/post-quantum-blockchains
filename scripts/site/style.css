@@ -3194,6 +3194,6 @@ html.js:not([data-app="failed"]) .page[data-v="s"] [data-rel]{display:none}
 /* 0.7.56: until the script has placed them, the names of the first launches and the months of the axis lay on top of one another */
 .cum:not([data-fit]) .sl,.cum:not([data-fit]) .xax .mt{visibility:hidden}
 /* 0.7.56: must, by default or by choice, on the two lists of chains that take more than one signature */
-.need{margin-bottom:4px}.need .chip{white-space:normal;border-radius:var(--r-md);font-size:var(--t-xs)}.need b{color:var(--ink);font-weight:600}
+.need{margin-bottom:4px}/* fit: a label in a dense table */.need .chip{white-space:normal;border-radius:var(--r-md);font-size:var(--t-xs)}/* end fit */.need b{color:var(--ink);font-weight:600}
 /* 0.7.56: at a large text size the columns of these rows, set in em, were wider than the phone: one under another */
 @media (max-width:760px){html.bt :is(.tb-ad,.tb-ml,.tb-as) tr,html.bt:lang(zh) .tb-ml tr{display:block}html.bt .tb-ml tr td:last-child{text-align:left!important}}
