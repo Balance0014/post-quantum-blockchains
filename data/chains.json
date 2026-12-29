@@ -18856,7 +18856,7 @@
      "near/near-cli-rs"
     ]
    },
-   "last_reviewed": "2026-12-25",
+   "last_reviewed": "2026-12-29",
    "migration": {
     "value": "available",
     "en": "A NEAR holder can add an ML-DSA-65 access key to an existing account with near-cli-rs and then delete the classical keys.",
@@ -18883,7 +18883,7 @@
      "en": "Mainnet block 207,762,734",
      "zh": "主网第 207,762,734 个区块"
     },
-    "supports": "Mainnet block 207,762,734 (2026-07-20 10:26:55 UTC) in the public NEAR block data, with latest_protocol_version 86."
+    "supports": "Mainnet block 207,762,734 (2026-07-20 10:26:55 UTC) opens a new epoch. Read again on 2026-12-29 from two archival nodes (EXPERIMENTAL_protocol_config): protocol version 84 at the block before it, 86 at this block. The field latest_protocol_version on the page is the newest version the block producer supports, not the version in force."
    },
    "sig_sets": [
     {

@@ -133,6 +133,20 @@
      "zh": "目标日已过的「试账户升级」旁边写明合约验签已启用：测试网 2026-12-12，主网 2026-12-23。"
     }
    ]
+  },
+  {
+   "chain": "bnb-chain",
+   "short": {
+    "en": "the first version named ML-DSA-44",
+    "zh": "最初的版本写 ML-DSA-44"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "The step now says that BEP-736 named ML-DSA-44 when it was first merged and ML-DSA-65 since 17 December 2026. Its source showed the first version, and the sentence did not say so.",
+     "zh": "这一步写明 BEP-736 首次合并时写 ML-DSA-44，2026-12-17 起改为 ML-DSA-65。原来的出处是最初那一版，句子没有说明。"
+    }
+   ]
   }
  ]
 }
