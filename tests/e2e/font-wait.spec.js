@@ -22,6 +22,10 @@ test.describe('Fonts that never answer', () => {
     await hangFonts(page);
     await page.goto(u('make/?k=chain&c=bitcoin'), { waitUntil: 'domcontentloaded' });
     await expect(page.locator('#mk-wait')).toHaveText(lang === 'zh' ? '正在画图…' : 'Drawing…', { timeout: 6000 });
+    // 0.7.55: a picture is there before the fonts are, with the note on it; it cannot be saved yet
+    await expect(page.locator('#mk-wait')).toHaveClass(/\bon\b/, { timeout: 2500 });
+    const early = await page.evaluate(() => { const c = document.getElementById('mk-cv'), p = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; const s = new Set(); for (let i = 0; i < p.length; i += 404) s.add(p[i] + ',' + p[i + 1] + ',' + p[i + 2]); return { colours: s.size, off: document.getElementById('mk-dl').disabled }; });
+    expect(early.colours).toBeGreaterThan(5); expect(early.off).toBe(true);
     await expect(page.locator('#mk-wait')).toBeHidden({ timeout: 6000 });
     expect(await page.evaluate(() => document.getElementById('mk-cv').width)).toBeGreaterThan(1000);
     await expect(page.locator('#mk-dl')).toBeEnabled();

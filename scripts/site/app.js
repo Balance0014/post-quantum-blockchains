@@ -2494,8 +2494,8 @@ const SH_DRAWN = new Map(); /* a view's drawn image, kept for the next time its 
 /* a job drawn and saved as a PNG, both checked to hold a picture: a browser short of memory hands back an empty canvas, or an empty file, without
    an error, and it was saved as an all-white image (0.7.39). One more try, then it fails aloud. `on`: is this picture still wanted */
 const inked = (cv) => { const c = document.createElement("canvas"); c.width = c.height = 24; const x = c.getContext("2d"); x.drawImage(cv, 0, 0, 24, 24); const p = x.getImageData(0, 0, 24, 24).data; let lo = 255, hi = 0; for (let i = 0; i < p.length; i += 4) { if (p[i + 3] < 250) return false; const v = (p[i] + p[i + 1] + p[i + 2]) / 3; lo = Math.min(lo, v); hi = Math.max(hi, v); } return hi - lo > 12; };
-async function drawnPNG(job, on = () => true) {
-  for (let i = 0; i < 2 && on(); i++) { const cv = document.createElement("canvas"); await window.PQCards.draw(job, cv); if (!on()) break; const b = inked(cv) && await new Promise((r) => cv.toBlob(r, "image/png")); if (b && b.size > 2000) return [cv, b]; }
+async function drawnPNG(job, on = () => true, first) {
+  for (let i = 0; i < 2 && on(); i++) { const cv = document.createElement("canvas"); await window.PQCards.draw(job, cv, first); if (!on()) break; const b = inked(cv) && await new Promise((r) => cv.toBlob(r, "image/png")); if (b && b.size > 2000) return [cv, b]; }
   if (on()) throw new Error("blank picture");
   return [];
 }
@@ -7432,15 +7432,18 @@ function renderMake() {
     if ($("mk-land").getAttribute("href") !== land) { $("mk-land").href = land; $("mk-land").textContent = land.replace(/^https?:\/\//, ""); }
     $("mk-x").href = `https://x.com/intent/post?text=${encodeURIComponent(text.replace(land, "").trim())}&url=${encodeURIComponent(land)}`; /* the address once, in its own url value */
     $("mk-tg").href = `https://t.me/share/url?url=${encodeURIComponent(land)}&text=${encodeURIComponent(text.replace(land, "").trim())}`;
-    $("mk-wait").hidden = false; $("mk-wait").textContent = L("mk_wait");
+    $("mk-wait").hidden = false; $("mk-wait").classList.remove("on"); $("mk-wait").textContent = L("mk_wait");
     await loadCards();
     if (me !== drawing) return;
     if (!window.PQCards) { $("mk-wait").textContent = L("mk_fail"); return; }
     const job = mkJob(st2), [w, h] = window.PQCards.SIZES[job.size];
     let tmp, png;
-    try { [tmp, png] = await drawnPNG(job, () => me === drawing); } catch (e) { if (me === drawing) { blob = null; $("mk-wait").textContent = L("mk_fail"); } return; }
+    const paint = (c) => { cv.width = w; cv.height = h; cv.getContext("2d").drawImage(c, 0, 0); cv.style.aspectRatio = `${w} / ${h}`; };
+    /* 0.7.55: the picture is there within a second, in the fonts at hand; the note stays on it until the finished one is */
+    const early = (c) => { if (me === drawing && inked(c)) { paint(c); $("mk-wait").classList.add("on"); } };
+    try { [tmp, png] = await drawnPNG(job, () => me === drawing, early); } catch (e) { if (me === drawing) { blob = null; $("mk-wait").textContent = L("mk_fail"); } return; }
     if (me !== drawing) return; /* also after the file was made: a second choice while it was being made got its buttons lit by the first, over a picture not drawn yet (0.7.39) */
-    cv.width = w; cv.height = h; cv.getContext("2d").drawImage(tmp, 0, 0); cv.style.aspectRatio = `${w} / ${h}`;
+    paint(tmp);
     cv.setAttribute("aria-label", mkThemed(st2.k) ? window.PQCards.alt : st2.k === "board" ? window.PQCards.board.rows.map((r) => `${r.name}: ${r.step}. ${r.lines.join(" ")}`).join(" ") : L("mk_title")); /* the board read aloud, cell by cell */
     $("mk-wait").hidden = true;
     blob = png;

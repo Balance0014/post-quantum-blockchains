@@ -1027,24 +1027,32 @@
   }
   const idsOf = (o) => [o.who, o.fig.id, ...(o.fig.ids || []), ...(o.fig.cols || []).flatMap((c) => c.ids), ...(o.fig.boxes || []).flatMap((b) => b.ids), ...(o.fig.rows || []).map((r) => r.id), ...(o.fig.pts || []).flatMap((p) => p.ids || [])].filter(Boolean);
   /* draw one image: job {f: facts for PQSay, size: og|x|tg, path: the page's address after the site's root, by}; returns the canvas */
-  async function draw(job, canvas) {
+  async function draw(job, canvas, first) {
     const until = Date.now() + api.fontWait; /* the fonts, the slices that arrive late and every redraw together wait this long, no longer */
     const ids = job.rows ? [job.rows.chain] : idsOf(PQSay.of(job.f));
     /* the icons are fetched together, before drawing: drawn one by one they were fetched one by one (20 chains took 4 s) */
-    await Promise.all([fonts(), ...ids.map(chainOf).filter(iconSrc).map((c) => img(iconSrc(c)).then((i) => { IC.set(c.id, i); dim(c.id, i); }))]);
+    let ready = false;
+    const all = Promise.all([fonts(), ...ids.map(chainOf).filter(iconSrc).map((c) => img(iconSrc(c)).then((i) => { IC.set(c.id, i); dim(c.id, i); }))]).then(() => { ready = true; });
     const lt = job.theme === "light"; /* the colours are set again before every pass: another picture may have been drawn while this one waited for a font */
     const [W, H] = SIZES[job.size] || SIZES.og, cv = canvas || document.createElement("canvas");
     /* the web fonts come in slices by character range (Noto Sans SC in about a hundred), and a slice loads only when a
        character from it is first drawn: until then the canvas draws that character in a fallback font (12-10: 14 of 788
        link-preview cards came out different between two identical builds). So when drawing started a font load, wait for it
        and draw again: the same card is then the same pixels every time */
-    const loaded = () => [...document.fonts].filter((f) => f.status === "loaded").length;
     let x;
-    for (let pass = 0; pass < 4; pass++) {
-      const had = loaded(); MIN = Infinity; CUTS = []; TEXTS = []; BOXES = []; BREAKS = []; FOOT = null; ECO = null; BOARD = null; MARKED = false; ALT = "";
+    const pass = () => {
+      MIN = Infinity; CUTS = []; TEXTS = []; BOXES = []; BREAKS = []; FOOT = null; ECO = null; BOARD = null; MARKED = false; ALT = "";
       C = lt ? LIGHT : DARK; TONE = lt ? TONE_L : TONE_D; LOGO = lt ? LOGO_L : LOGO_D;
       cv.width = W; cv.height = H; x = cv.getContext("2d"); x.textBaseline = "alphabetic"; x.textAlign = "left";
       card(x, W, H, job);
+    };
+    /* 0.7.55: the maker page showed "Drawing…" for as long as the fonts took (up to 3 s and more on a phone). After half a second it is
+       handed the picture as it is, in the fonts at hand; the finished one replaces it, and only that one can be saved */
+    if (first) { await within(all, 500); if (!ready) { try { pass(); first(cv); } catch { /* the finished one still comes */ } } }
+    await all;
+    const loaded = () => [...document.fonts].filter((f) => f.status === "loaded").length;
+    for (let n = 0; n < 4; n++) {
+      const had = loaded(); pass();
       await within(document.fonts.ready, Math.max(0, until - Date.now()));
       if (loaded() === had || Date.now() >= until) break;
     }
