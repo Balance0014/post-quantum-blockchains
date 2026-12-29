@@ -44,13 +44,11 @@
  ],
  "three-tests": [
   ".github/ISSUE_TEMPLATE/new-project-zh.yml 3ecb7590d389",
-  "data/pages/edge-cases.json 7167aebc18f5",
   "data/pages/listing.json 96a8d2347a89",
   "data/rules.json 0dc2ab729f09",
   "data/rules.json 184df655d2ed",
   "data/rules.json 64c56a3d3239",
-  "data/rules.json 9355e85a9d65",
-  "scripts/site/app.js 7167aebc18f5"
+  "data/rules.json 9355e85a9d65"
  ],
  "declined": [
   "data/rules.json 0175daf57ba3",
