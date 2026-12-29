@@ -990,6 +990,7 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
 /* cumulative step labels */
 /* F4: a step's label sits left of its dot with its baseline at the dot, clear of the lower step line */
 .cum .sl{--up:10px;position:absolute;transform:translate(calc(9px - 100%),calc(0px - var(--up)));font-size:11px;line-height:16px;color:var(--ink-2);white-space:nowrap;padding:0 2px}
+.cum:not([data-fit]) .sl{visibility:hidden} /* 0.7.55: shown once each has its place; before the script ran they lay in one heap */
 .cum .sl.r{transform:translate(-9px,calc(0px - var(--up)))}.cum .sl.ic{transform:translate(-50%,calc(0px - var(--up)))}.cum .sl.ic .chl>span:last-child{display:none}
 .cum .sl::after{content:"";position:absolute;top:100%;right:9px;height:var(--st,0px);border-left:1px solid var(--line-2);pointer-events:none}.cum .sl.r::after{right:auto;left:9px}.cum .sl.ic::after{right:auto;left:50%}
 /* how long on mainnet */
