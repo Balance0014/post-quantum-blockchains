@@ -2969,6 +2969,7 @@ def timeline_view(T, lab):
 NIST_IR8547 = 'https://csrc.nist.gov/pubs/ir/8547/final'
 DEADLINES = 'data/authority-deadlines.json'
 LADDER_KINDS = ('start', 'deprecated', 'complete', 'disallow')
+LADDER_FORCE = ('rule', 'guidance', 'advice', 'unstated')
 LADDER_FIRST = ('us', 'uk', 'eu')  # rows in this order (by the id's first part), then the rest in file order
 LADDER_YEARS = (2024, 2035)
 
@@ -3012,7 +3013,9 @@ def deadline_ladder(F):
                                           "kind": "start" | "deprecated" | "complete" | "disallow",
                                           "what_en": "...", "what_zh": "...", "body": "NIST", "doc_title": "...",
                                           "doc_title_zh": "..." (optional; the English title shows when missing),
-                                          "url": "https://...", "quote": "verbatim sentence", "verified": true}]}]}
+                                          "url": "https://...", "quote": "verbatim sentence", "verified": true,
+                                          "force": "rule" | "guidance" | "advice" | "unstated", "force_en", "force_zh", "who_en", "who_zh", "force_quote", "force_url" (all or none),
+                                          "source_note_en", "source_note_zh" (optional, shown by the source)}]}]}
     Returns {'rows': [{'id', 'group', 'name': {en, zh}, 'sub': {en, zh}, 'nodes': [{'year', 'date', 'at', 'says', 'kind', 'what': {en, zh},
     'body', 'doc', 'quote', 'url'}]}], 'checked', 'years': [first, last]}, or None when the file is missing."""
     if not F:
@@ -3029,8 +3032,15 @@ def deadline_ladder(F):
             d = m.get('date_if_exact')
             if d and (not re.fullmatch(r'\d{4}-\d{2}-\d{2}', d) or int(d[:4]) != m['year']):
                 sys.exit(f'{w} {m["year"]}: date_if_exact must be YYYY-MM-DD in that year')
+            # 0.7.55: how binding the date is, for whom, and the words that say so; all of it or none (a date not read for it yet shows no tag)
+            fk = ('force', 'force_en', 'force_zh', 'who_en', 'who_zh', 'force_quote', 'force_url')
+            if m.get('force') and (m['force'] not in LADDER_FORCE or not all(m.get(k) for k in fk)):
+                sys.exit(f'{w} {m["year"]}: force is one of {LADDER_FORCE} and comes with {", ".join(fk[1:])}')
+            bind = {'force': m['force'], 'fw': {'en': m['force_en'], 'zh': m['force_zh']}, 'who': {'en': m['who_en'], 'zh': m['who_zh']}, **({'fu': m['force_url']} if m['force_url'] != m['url'] else {})} if m.get('force') else {}
+            if m.get('source_note_en'):
+                bind['snote'] = {'en': m['source_note_en'], 'zh': m['source_note_zh']}
             nodes.append({'year': m['year'], 'date': d, **deadline_day(m), 'kind': m['kind'], 'what': {'en': m['what_en'], 'zh': m['what_zh']}, **({'part': {'en': m['part_en'], 'zh': m['part_zh']}} if m.get('part_en') else {}),
-                          'body': m.get('body', ''), 'doc': same_doc(m, j['milestones'][:i]), 'quote': m['quote'], 'url': m['url']})
+                          'body': m.get('body', ''), 'doc': same_doc(m, j['milestones'][:i]), 'quote': m['quote'], 'url': m['url'], **bind})
         if not nodes:
             continue
         nodes.sort(key=lambda n: (n['at'], LADDER_KINDS.index(n['kind'])))

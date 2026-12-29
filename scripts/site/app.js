@@ -369,7 +369,7 @@ const UI = {
     of_hero: "NIST's final transition plan (IR 8547, October 2026): quantum-vulnerable signatures like Bitcoin's and Ethereum's ECDSA are deprecated after 2030 and disallowed in NIST standards after 2035.",
     of_hero_src: (d) => `Source: NIST IR 8547, final version, ${d}`,
     of_lad_h: "Deadlines by country", of_chk: (d, more) => `Every quote checked against its original document on ${d}${more.map(([n, x]) => `; ${n}: ${x}`).join("")}.`,
-    of_done: (p, w) => `${p} · done by ${w}`, of_kind: { start: "Start migrating", deprecated: "Deprecated", complete: "Transition complete by", disallow: "Disallowed" }, of_this_year: "this year",
+    of_done: (p, w) => `${p} · done by ${w}`, of_kind: { start: "Start migrating", deprecated: "Deprecated", complete: "Transition complete", disallow: "Disallowed" }, of_solid: "Solid: a rule", of_hollow: "Outline: guidance, a recommendation or an expected date", of_for: "For", of_basis: "basis", of_this_year: "this year",
     of_tick: "Each column is one year", of_cap: (y, m, end) => end ? `End ${y}` : `${MONTHS_EN[m - 1].slice(0, 3)} ${y}`,
     of_day: { day: (d) => d, month: (d, y, m) => `${d} (the document says from ${MONTHS_EN[m - 1]} ${y})`, end: (d, y) => `${d} (the end of ${y})`, year: (d, y) => `${d} (the document says only ${y}; drawn at the end of it)` },
     of_lg_doc: "A circle is the day a document came out:", of_lg_mixed: "Several kinds that day", of_lg_n: "Number: how many came out within two weeks", of_lg_y: "A year that documents set a deadline in; choose it to see which",
@@ -788,7 +788,7 @@ const UI = {
     of_hero: "NIST 定稿迁移计划（IR 8547，2026 年 10 月）：ECDSA 等易受量子攻击的签名（比特币、以太坊使用的正是 ECDSA）2030 年后弃用（还能用，但不鼓励），2035 年后在 NIST 标准中禁用。",
     of_hero_src: (d) => `出处：NIST IR 8547 定稿，${d}`,
     of_lad_h: "各国的期限", of_chk: (d, more) => `引文均已对照原文核对：${d}${more.map(([n, x]) => `；${n} ${x}`).join("")}。`,
-    of_done: (p, w) => `${p} · ${w}前换完`, of_kind: { start: "开始迁移", deprecated: "弃用", complete: "迁移完成期限", disallow: "禁用" }, of_this_year: "今年",
+    of_done: (p, w) => `${p} · ${w}前换完`, of_kind: { start: "开始迁移", deprecated: "弃用", complete: "换完", disallow: "禁用" }, of_solid: "实心：规定", of_hollow: "空心：官方指南、建议或预期", of_for: "对象", of_basis: "依据", of_this_year: "今年",
     of_tick: "两条竖线之间是一年", of_cap: (y, m, end) => end ? `${y} 年底` : `${y} 年 ${m} 月`,
     of_day: { day: (d) => d, month: (d, y, m) => `${d}（文件写的是 ${y} 年 ${m} 月起）`, end: (d, y) => `${d}（${y} 年底）`, year: (d, y) => `${d}（文件只写了 ${y} 年，按年底画）` },
     of_lg_doc: "圆圈 = 文件发布的那天：", of_lg_mixed: "同一天有几类", of_lg_n: "圈里的数字 = 两周内发布了几份", of_lg_y: "有文件把期限定在那一年，点年份看是哪几份",
@@ -6186,12 +6186,18 @@ function renderOfficial() {
     /* 0.7.39: one scale for the year lines, the points and today: a year's line is its 1 January, a point is the day of its deadline */
     const tx = (d) => ((msUTC(d) - Date.UTC(ya, 0, 1)) / (Date.UTC(yb + 1, 0, 1) - Date.UTC(ya, 0, 1)) * 100).toFixed(2);
     LD.rows.forEach((r) => r.nodes.forEach((n) => nodes.push(Object.assign({ row: r, ix: nodes.length }, n))));
-    const lab = (n) => `${when(n)} · ${KD[n.kind]} · ${rowName(n.row)}${CO()}${T(n.what)}`;
+    const lab = (n) => `${when(n)} · ${KD[n.kind]}${n.fw ? ` · ${T(n.fw)}` : ""} · ${rowName(n.row)}${CO()}${T(n.what)}`;
     const cap = (n) => L("of_cap")(n.year, +n.at.slice(5, 7), n.at.endsWith("-12-31"));
-    const mk = (k) => `<i class="ld-mk k-${k}" aria-hidden="true"></i>`;
+    const mk = (k, f) => `<i class="ld-mk k-${k}${f === "rule" ? " f-rule" : ""}" aria-hidden="true"></i>`;
+    /* 0.7.55: how binding a date is and for whom, on a line of the row; a row whose dates differ says it per year */
+    const tag = (n) => n.fw ? `<em class="ld-f${n.force === "rule" ? " f-rule" : ""}">${esc(T(n.fw))}</em>` : "";
+    const tags = (ns) => { const gs = [];
+      ns.filter((n) => n.fw).forEach((n) => { const k = T(n.fw) + T(n.who), g = gs.find((x) => x.k === k); if (g) g.ys.push(n.year); else gs.push({ k, n, ys: [n.year] }); });
+      const all = gs.length === 1 && gs[0].ys.length === ns.length;
+      return gs.length ? `<p class="ld-fs">${gs.map((g) => `<span>${all ? "" : `${esc(g.ys.join(lang === "zh" ? "、" : ", "))} `}${tag(g.n)} ${esc(L("of_for"))}${CO()}${esc(T(g.n.who))}</span>`).join("")}</p>` : ""; };
     /* .ld-lo: the caption of a point less than a year and a half after the one before it drops a line where the years stand close (a tablet) */
-    const dot = (n, i, k, lo) => `<button type="button" class="ld-n k-${n.kind}${lo ? " ld-lo" : ""}" data-ld="${i}" style="left:${tx(n.at)}%;--k:${k}" aria-label="${esc(lab(n))}" data-tip="" data-title="${esc(`${rowName(n.row)} · ${n.part ? T(n.part) : KD[n.kind]}`)}" data-def="${esc(`${when(n)}${CO()}${T(n.what)}`)}">${mk(n.kind)}<span class="ld-y">${esc(cap(n))}</span></button>`;
-    const rowHTML = (r) => { const seen = {}; return `<div class="ld-row"><div class="ld-name"><b>${esc(T(r.name))}</b>${T(r.sub) ? `<span>${esc(T(r.sub))}</span>` : ""}</div><div class="ld-track">${nodes.filter((n) => n.row === r).map((n, i, all) => { const k = seen[n.at] = (seen[n.at] || 0) + 1, p = all[i - 1], lo = p && msUTC(n.at) - msUTC(p.at) < 550 * 864e5 && !(all[i - 2] && msUTC(p.at) - msUTC(all[i - 2].at) < 550 * 864e5); return dot(n, n.ix, k - 1, lo); }).join("")}</div></div>`; };
+    const dot = (n, i, k, lo) => `<button type="button" class="ld-n k-${n.kind}${lo ? " ld-lo" : ""}" data-ld="${i}" style="left:${tx(n.at)}%;--k:${k}" aria-label="${esc(lab(n))}" data-tip="" data-title="${esc(`${rowName(n.row)} · ${n.part ? T(n.part) : KD[n.kind]}`)}" data-def="${esc(`${n.fw ? `${T(n.fw)} · ${L("of_for")}${CO()}${T(n.who)}${lang === "zh" ? "。" : ". "}` : ""}${when(n)}${CO()}${T(n.what)}`)}">${mk(n.kind, n.force)}<span class="ld-y">${esc(cap(n))}</span></button>`;
+    const rowHTML = (r) => { const seen = {}; return `<div class="ld-row"><div class="ld-name"><b>${esc(T(r.name))}</b>${T(r.sub) ? `<span>${esc(T(r.sub))}</span>` : ""}</div><div class="ld-track">${nodes.filter((n) => n.row === r).map((n, i, all) => { const k = seen[n.at] = (seen[n.at] || 0) + 1, p = all[i - 1], lo = p && msUTC(n.at) - msUTC(p.at) < 550 * 864e5 && !(all[i - 2] && msUTC(p.at) - msUTC(all[i - 2].at) < 550 * 864e5); return dot(n, n.ix, k - 1, lo); }).join("")}</div>${tags(nodes.filter((n) => n.row === r))}</div>`; };
     const groups = [...new Set(LD.rows.map((r) => r.group))];
     const gname = (g) => T(LD.rows.find((r) => r.group === g).name);
     const years = [...new Set(nodes.map((n) => n.year))].sort();
@@ -6202,9 +6208,9 @@ function renderOfficial() {
     /* 0.7.40: a deadline for a part names the part ("Critical infrastructure · done by the end of 2030"): "Transition complete by" read as everything */
     const doneBy = (n) => L("of_done")(T(n.part), lang === "zh" ? cap(n) : cap(n).replace(/^End /, "the end of "));
     const what = (n) => n.part ? doneBy(n) : `${KD[n.kind]}${said(n) ? ` · ${said(n)}` : ""}`;
-    const item = (n) => `${n === first ? nowLine : ""}<details class="dsc ld-it" data-at="${n.at}" data-g="${esc(n.row.group)}"><summary>${mk(n.kind)}<span class="ld-it-h"><b>${esc(T(n.row.name))}</b> · ${esc(what(n))}</span><span class="ld-it-w">${esc(T(n.what))}</span>${ICON_CHEV}</summary>${quoteHTML(n, false)}</details>`;
+    const item = (n) => `${n === first ? nowLine : ""}<details class="dsc ld-it" data-at="${n.at}" data-g="${esc(n.row.group)}"><summary>${mk(n.kind, n.force)}<span class="ld-it-h"><b>${esc(T(n.row.name))}</b> ${tag(n)}${n.fw ? " " : "· "}${esc(what(n))}</span><span class="ld-it-w">${esc(T(n.what))}${n.who ? `<small>${esc(L("of_for"))}${CO()}${esc(T(n.who))}</small>` : ""}</span>${ICON_CHEV}</summary>${quoteHTML(n, false)}</details>`;
     ladder = `<h2 id="deadlines">${esc(L("of_lad_h"))}</h2>${LD.checked ? `<p class="note-small of-chk">${esc(L("of_chk")(fmtDate(LD.checked), LD.rows.filter((r) => r.checked).map((r) => [T(r.name), fmtDate(r.checked)])))}</p>` : ""}
-    <figure class="card of-lad"><div class="ld-legend">${Object.keys(KD).map((k) => `<span>${mk(k)}${esc(KD[k])}</span>`).join("")}<span class="ld-tk"><i aria-hidden="true"></i>${esc(L("of_tick"))}</span><span class="ld-lt"><i aria-hidden="true"></i>${esc(L("of_today"))}</span></div>
+    <figure class="card of-lad"><div class="ld-legend">${Object.keys(KD).map((k) => `<span>${mk(k)}${esc(KD[k])}</span>`).join("")}<span><i class="ld-mk k-complete f-rule" aria-hidden="true"></i>${esc(L("of_solid"))}</span><span><i class="ld-mk k-complete" aria-hidden="true"></i>${esc(L("of_hollow"))}</span><span class="ld-tk"><i aria-hidden="true"></i>${esc(L("of_tick"))}</span><span class="ld-lt"><i aria-hidden="true"></i>${esc(L("of_today"))}</span></div>
       <div class="ld-filter" role="group" aria-label="${esc(L("of_lad_h"))}">${["", ...groups].map((g) => `<button type="button" class="fbtn" data-ldg="${esc(g)}" aria-pressed="${!g}">${esc(g ? gname(g) : L("of_all"))}</button>`).join("")}</div>
       <div class="ld-grid" style="--tx:${tx(today)}">${WM_BOX}
         <div class="ld-ticks" aria-hidden="true">${Array.from({ length: span + 1 }, (_, k) => `<i style="left:${tx(`${ya + k}-01-01`)}%${k < span ? `;width:${(100 / span).toFixed(2)}%"><b>${ya + k}</b>` : '">'}</i>`).join("")}</div>
@@ -6217,8 +6223,8 @@ function renderOfficial() {
     </figure>`;
   }
   function quoteHTML(n, what = true) {
-    return `<div class="of-d">${what ? `<p class="of-pt">${esc(T(n.what))}</p>` : ""}${quoted(n.quote)}
-      <p class="note-small cite"><span lang="${T(n.doc) && n.doc.zh !== n.doc.en ? lang : "en"}">${esc(T(n.doc) || n.body)}</span> · <a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(L("of_open"))}\u00a0↗</a></p>${n.row && n.row.scope && once("scope:" + T(n.row.name)) ? `<p class="note-small">${esc(T(n.row.scope))}</p>` : ""}</div>`;
+    return `<div class="of-d">${what ? `<p class="of-pt">${esc(T(n.what))}</p>` : ""}${n.fw && (what || n.fu) ? `<p class="of-pt note-small">${what ? `<b>${esc(T(n.fw))}</b> · ${esc(L("of_for"))}${CO()}${esc(T(n.who))}` : `<b>${esc(T(n.fw))}</b>`}${n.fu ? ` · <a href="${esc(n.fu)}" target="_blank" rel="noopener">${esc(L("of_basis"))}\u00a0↗</a>` : ""}</p>` : ""}${quoted(n.quote)}
+      <p class="note-small cite"><span lang="${T(n.doc) && n.doc.zh !== n.doc.en ? lang : "en"}">${esc(T(n.doc) || n.body)}</span> · <a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(L("of_open"))}\u00a0↗</a></p>${n.snote ? `<p class="note-small">${esc(T(n.snote))}</p>` : ""}${n.row && n.row.scope && once("scope:" + T(n.row.name)) ? `<p class="note-small">${esc(T(n.row.scope))}</p>` : ""}</div>`;
   }
   /* 3. what it means for coins */
   const mean = `<h2 id="coins">${esc(L("of_mean_h"))}</h2><p><b>${esc(L("of_mean_a"))}</b></p><p class="of-scope">${esc(T(TL.scope))}</p>
