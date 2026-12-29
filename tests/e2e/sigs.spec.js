@@ -40,8 +40,8 @@ test.describe('Signature algorithms', () => {
     const sum = (await page.locator('#ha-sig').innerText()).replace(/\s+/g, ' ');
     expect(sum).toMatch(lang === 'zh' ? /默认 ?Rainbow 1 级（16,72,8,48）/ : /Default Rainbow level 1 \(16,72,8,48\)/);
     expect(sum).toMatch(lang === 'zh' ? /旧密钥.*Rainbow\(16,32,32,32\)，2023-02-01 前生成，2022/ : /Old keys Rainbow\(16,32,32,32\), made before 1 February 2023, publicly broken in 2022/);
-    expect(sum).toMatch(lang === 'zh' ? /非标准参数；没查到这些参数组?的?公开的?攻击|非标准参数；没查到/ : /non-standard parameters; no published break of these parameter sets found/);
-    await expect(page.locator('table.sigtab b[data-tip]').filter({ hasText: lang === 'zh' ? '复合签名' : 'Composite signature' })).toHaveAttribute('data-tip', lang === 'zh' ? '一笔交易同时带两个签名，两个都通过才有效。' : /both must verify/);
+    expect(sum).toMatch(lang === 'zh' ? /非标准参数；没查到这些参数组?的?公开的?攻击|非标准参数；没查到/ : /[Nn]on-standard parameters; no published break of these parameter sets found/);
+    await expect(page.locator('table.sigtab b[data-tip]').filter({ hasText: lang === 'zh' ? '两种抗量子一起签' : '2 post-quantum signatures' })).toHaveAttribute('data-tip', lang === 'zh' ? '一笔交易同时带两个签名，两个都通过才有效。' : /both must verify/);
   });
   test('a selected scheme whose parameter set the project has not named is called selected, not non-standard', async ({ page, u, lang }) => {
     await page.goto(u('chains/mantle/')); // proposes FN-DSA (FIPS 206, in development) without naming a set
@@ -99,7 +99,7 @@ expect(html.includes('id="d-sigs"'), id).toBe(true);
       expect(line, `${id}: not on mainnet`).not.toMatch(lang === 'zh' ? /(默认|可选) ?(ML-DSA|SLH-DSA|Falcon|XMSS)/ : /(Default|Optional) (ML-DSA|SLH-DSA|Falcon|XMSS)/);
       if (claims.includes(id)) expect(all, id).toMatch(lang === 'zh' ? /称主网[^。]{0,40}[，；]我们还没有核实/ : /not (yet )?(been )?(confirmed|verified)/);
     }
-    if (!/没有数字签名|no digital signature/.test(line)) expect(line, `${id}: whether an attack is published`).toMatch(lang === 'zh' ? /公开的?攻击|被公开攻破/ : /published (attack|break)|publicly broken/);
+    if (!/不用签名，用证明|proof, no signature/.test(line)) expect(line, `${id}: whether an attack is published`).toMatch(lang === 'zh' ? /公开的?攻击|被公开攻破/ : /published (attack|break)|publicly broken/);
     // the 起用 / Since cell (4th column) never shows one date twice, and no track line is an either-or
     for (const r of rows) {
       const t = r[3] || '';
