@@ -906,7 +906,7 @@ test.describe('All pages', () => {
     // /changes/ is in the menus once it has an issue (the 0.7.3 corrections are its first); /notes/ was withdrawn in 0.7.3
     await expect(page.locator(`a[href*="/notes/"]`)).toHaveCount(0);
     for (const p of ['attention/', 'method/', 'data/', 'about/', 'disclaimer/', 'official/', 'designers/', 'milestones/', 'changes/',
-      'compare/', 'quantum-resistant-blockchains/', 'quantum-resistant-privacy-coins/', 'ethereum-layer-2/' /* 0.7.32: until then only a link inside a page led to these four */]) {
+      'compare/', 'quantum-resistant-blockchains/' /* 0.7.32: until then only a link inside a page led to these */]) {
       const sel = `a[href$="/${u(p)}"]`;
       await expect(page.locator(`#nav ${sel}`), `header dropdown links to ${p}`).toHaveCount(1);
       await expect(page.locator(`#mnav ${sel}`), `menu button lists ${p}`).toHaveCount(1);
@@ -914,8 +914,13 @@ test.describe('All pages', () => {
     }
     // the header bar did not get longer for it: the lists stand under Tracker, and Tracker is marked while one of them is open
     await expect(page.locator('#nav > .ng')).toHaveCount(5);
-    for (const p of ['compare/', 'quantum-resistant-blockchains/', 'quantum-resistant-privacy-coins/', 'ethereum-layer-2/']) await expect(page.locator(`#ng-tracker a[href$="/${u(p)}"]`)).toHaveCount(1);
-    await page.goto(u('quantum-resistant-privacy-coins/'));
+    // 0.7.55: these two left the menu, the footer keeps them
+    for (const p of ['quantum-resistant-privacy-coins/', 'ethereum-layer-2/']) {
+      await expect(page.locator(`:is(#nav, #mnav) a[href$="/${u(p)}"]`)).toHaveCount(0);
+      expect(await page.locator(`#foot a[href$="/${u(p)}"]`).count(), `footer links to ${p}`).toBeGreaterThan(0);
+    }
+    for (const p of ['compare/', 'quantum-resistant-blockchains/']) await expect(page.locator(`#ng-tracker a[href$="/${u(p)}"]`)).toHaveCount(1);
+    await page.goto(u('quantum-resistant-blockchains/'));
     await expect(page.locator('[aria-controls="ng-tracker"]')).toHaveAttribute('data-cur', '');
     await expect(page.locator('#ng-tracker [aria-current="page"]')).toHaveCount(1);
     await page.goto(u(''));

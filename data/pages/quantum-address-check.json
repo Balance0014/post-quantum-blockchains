@@ -17,8 +17,8 @@
   "zh": "粘贴比特币、以太坊、Solana、XRP、波场、狗狗币或 TON 地址，看公钥是否已公开在链上。不用注册，不要助记词。"
  },
  "lede": {
-  "en": "A future quantum computer would start from your public key. On Bitcoin (except bc1p… addresses), Ethereum, XRP and TRON it goes on chain when you first send. It is public already in Bitcoin’s earliest payments (2009–2010, mostly) and on Ethereum accounts that delegate to a contract. With bc1p… addresses, and on Solana, Stellar and Kaspa, the address itself is the key, so it is public from the start. No publicly known quantum computer can work out a private key from a public one today.",
-  "zh": "将来的量子计算机要先拿到公钥才能下手。比特币（bc1p 开头的地址除外）、以太坊、XRP、波场，第一次转出时公钥才上链；比特币最早的付款（多为 2009、2010 年）和委托给合约的以太坊账户，已经公开；bc1p 地址和 Solana、Stellar、Kaspa 这类，地址本身就是公钥，从一开始就公开。目前已知的量子计算机，都还不能靠公钥算出私钥。"
+  "en": "A future quantum computer would need your public key to work out the private one; none publicly known can do that today. Most Bitcoin addresses and ordinary Ethereum accounts show the key once they first send, while a Solana wallet’s address is the key itself. This page checks addresses from {chains} blockchains.",
+  "zh": "将来的量子计算机要先拿到公钥，才可能算出私钥；目前已知的都还做不到。比特币的大多数地址和以太坊普通账户，第一次转出后公钥才公开；Solana 的钱包地址本身就是公钥。这里能查 {chains} 条链的地址。"
  },
  "ui": {
   "label": {
@@ -566,7 +566,21 @@
     },
     "a": "addr1qxrlkh6yh0km5m5n7923syel0yqqvc3pjrnqrzrz3gwpxd70prfqwehanuxzkwmv55ff9gr7tjx5vymykd2galr9chaqlwjwm9"
    }
-  ]
+  ],
+  "cov": {
+   "look": {
+    "en": "Looked up on chain · {k}",
+    "zh": "去链上查 · {k} 条"
+   },
+   "read": {
+    "en": "Read from the address itself · {k}",
+    "zh": "看地址就能判断 · {k} 条"
+   },
+   "rule": {
+    "en": "The rule only, no lookup · {k}",
+    "zh": "只讲规则，不去查 · {k} 条"
+   }
+  }
  },
  "sections": [
   {
@@ -1444,103 +1458,128 @@
  "chains": {
   "btc": {
    "id": "bitcoin",
-   "rule": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0360.mediawiki?plain=1#L60-L115"
+   "rule": "https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0360.mediawiki?plain=1#L60-L115",
+   "how": "look"
   },
   "eth": {
    "id": "ethereum",
-   "rule": "https://pq.ethereum.org/faq/"
+   "rule": "https://pq.ethereum.org/faq/",
+   "how": "look"
   },
   "xrp": {
    "id": "xrp-ledger",
-   "rule": "https://xrpl.org/docs/concepts/accounts/cryptographic-keys"
+   "rule": "https://xrpl.org/docs/concepts/accounts/cryptographic-keys",
+   "how": "look"
   },
   "trx": {
    "id": "tron",
-   "rule": "https://github.com/tronprotocol/tips/issues/899"
+   "rule": "https://github.com/tronprotocol/tips/issues/899",
+   "how": "look"
   },
   "ton": {
    "id": "ton",
-   "rule": "https://docs.ton.org/contracts/standard/wallets/how-it-works"
+   "rule": "https://docs.ton.org/contracts/standard/wallets/how-it-works",
+   "how": "look"
   },
   "apt": {
    "id": "aptos",
-   "rule": "https://aptos.dev/network/blockchain/accounts"
+   "rule": "https://aptos.dev/network/blockchain/accounts",
+   "how": "look"
   },
   "xtz": {
    "id": "tezos",
-   "rule": "https://docs.tezos.com/architecture/accounts"
+   "rule": "https://docs.tezos.com/architecture/accounts",
+   "how": "look"
   },
   "atom": {
    "id": "cosmos",
-   "rule": "https://docs.cosmos.network/sdk/latest/learn/concepts/accounts"
+   "rule": "https://docs.cosmos.network/sdk/latest/learn/concepts/accounts",
+   "how": "look"
   },
   "sui": {
    "id": "sui",
-   "rule": "https://docs.sui.io/develop/transactions/transaction-auth/post-quantum-signatures"
+   "rule": "https://docs.sui.io/develop/transactions/transaction-auth/post-quantum-signatures",
+   "how": "rule"
   },
   "doge": {
    "id": "dogecoin",
-   "rule": "https://github.com/dogecoin/dogecoin/blob/master/src/chainparams.cpp"
+   "rule": "https://github.com/dogecoin/dogecoin/blob/master/src/chainparams.cpp",
+   "how": "look"
   },
   "ltc": {
    "id": "litecoin",
-   "rule": "https://github.com/litecoin-project/litecoin/blob/master/src/key_io.cpp"
+   "rule": "https://github.com/litecoin-project/litecoin/blob/master/src/key_io.cpp",
+   "how": "look"
   },
   "dash": {
    "id": "dash",
-   "rule": "https://docs.dash.org/en/stable/docs/core/guide/transactions.html"
+   "rule": "https://docs.dash.org/en/stable/docs/core/guide/transactions.html",
+   "how": "look"
   },
   "zec": {
    "id": "zcash",
-   "rule": "https://zcash.readthedocs.io/en/latest/rtd_pages/addresses.html"
+   "rule": "https://zcash.readthedocs.io/en/latest/rtd_pages/addresses.html",
+   "how": "look"
   },
   "bch": {
    "id": "bitcoin-cash",
-   "rule": "https://github.com/bitcoincashorg/bitcoincash.org/blob/master/spec/cashaddr.md"
+   "rule": "https://github.com/bitcoincashorg/bitcoincash.org/blob/master/spec/cashaddr.md",
+   "how": "rule"
   },
   "ada": {
    "id": "cardano",
-   "rule": "https://github.com/cardano-foundation/CIPs/blob/master/CIP-0019/README.md"
+   "rule": "https://github.com/cardano-foundation/CIPs/blob/master/CIP-0019/README.md",
+   "how": "rule"
   },
   "sol": {
    "id": "solana",
-   "rule": "https://solana.com/docs/core/wallets"
+   "rule": "https://solana.com/docs/core/wallets",
+   "how": "read"
   },
   "xlm": {
    "id": "stellar",
-   "rule": "https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0023.md"
+   "rule": "https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0023.md",
+   "how": "read"
   },
   "dot": {
    "id": "polkadot",
-   "rule": "https://docs.polkadot.com/reference/parachains/accounts/"
+   "rule": "https://docs.polkadot.com/reference/parachains/accounts/",
+   "how": "read"
   },
   "ksm": {
    "id": "kusama",
-   "rule": "https://docs.polkadot.com/reference/parachains/accounts/"
+   "rule": "https://docs.polkadot.com/reference/parachains/accounts/",
+   "how": "read"
   },
   "tao": {
    "id": "bittensor",
-   "rule": "https://github.com/opentensor/subtensor/blob/main/docs/guides/post-quantum.mdx"
+   "rule": "https://github.com/opentensor/subtensor/blob/main/docs/guides/post-quantum.mdx",
+   "how": "read"
   },
   "kas": {
    "id": "kaspa",
-   "rule": "https://github.com/kaspanet/rusty-kaspa/blob/master/crypto/addresses/src/lib.rs"
+   "rule": "https://github.com/kaspanet/rusty-kaspa/blob/master/crypto/addresses/src/lib.rs",
+   "how": "read"
   },
   "algo": {
    "id": "algorand",
-   "rule": "https://dev.algorand.co/concepts/accounts/post-quantum"
+   "rule": "https://dev.algorand.co/concepts/accounts/post-quantum",
+   "how": "look"
   },
   "near": {
    "id": "near",
-   "rule": "https://docs.near.org/protocol/accounts-contracts/access-keys"
+   "rule": "https://docs.near.org/protocol/accounts-contracts/access-keys",
+   "how": "look"
   },
   "hbar": {
    "id": "hedera",
-   "rule": "https://docs.hedera.com/learn/core-concepts/accounts/auto-account-creation"
+   "rule": "https://docs.hedera.com/learn/core-concepts/accounts/auto-account-creation",
+   "how": "rule"
   },
   "qrl": {
    "id": "qrl",
-   "rule": "https://docs.theqrl.org/build/address/address-scheme/"
+   "rule": "https://docs.theqrl.org/build/address/address-scheme/",
+   "how": "read"
   }
  },
  "evm": [

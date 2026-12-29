@@ -3414,7 +3414,11 @@ def address_page(d, views, lang):
     # 0.7.41: chains with a way of their own to write an EVM address (xdc…, gno:0x…): their key follows Ethereum's rule, their rows are their own
     rule = d['chains'].get('eth', {}).get('rule', '')
     d['adr'].update({a: {'n': name(by[x]), 't': by[x]['ticker'], 'id': x, 's': by[x]['stage'], 'r': rule, 'own': 1} for a, x in d['own'].items() if x in by})
-    word = {'{evm}': ('、' if lang == 'zh' else ', ').join(name(by[x]) for x in d['evm'])}
+    # 0.7.55: which chains the check looks up, reads from the address alone, or only has the rule for ('how', held against address.js in tests/test_address_check.py), largest first
+    order = sorted(d['chains'].values(), key=lambda x: (by[x['id']]['rank'] is None, by[x['id']]['rank'] or 0, x['id']))
+    cov = [{'k': k, 't': t.replace('{k}', str(len(xs))), 'chains': [{'id': x['id'], 'name': name(by[x['id']]), 'icon': by[x['id']]['icon']} for x in xs]}
+           for k, t in d['ui']['cov'].items() if (xs := [x for x in order if x['how'] == k])]
+    word = {'{chains}': str(len(order)), '{evm}': ('、' if lang == 'zh' else ', ').join(name(by[x]) for x in d['evm'])}
 
     def walk(x, at=None):
         if isinstance(x, dict):
@@ -3430,7 +3434,7 @@ def address_page(d, views, lang):
         for a, b in word.items():
             x = x.replace(a, b)
         return x.replace('{c}', name(at)) if at else x
-    return {a: (walk(b) if a in ('sections', 'lede') else b.replace('{evm}', word['{evm}']) if isinstance(b, str) else b) for a, b in {**d, 'ui': {**d['ui'], 'evm': d['ui']['evm'].replace('{evm}', word['{evm}'])}}.items() if a not in ('chains', 'evm', 'own')}
+    return {a: (walk(b) if a in ('sections', 'lede') else b.replace('{evm}', word['{evm}']) if isinstance(b, str) else b) for a, b in {**d, 'ui': {**d['ui'], 'evm': d['ui']['evm'].replace('{evm}', word['{evm}']), 'cov': cov}}.items() if a not in ('chains', 'evm', 'own')}
 
 
 def ml_dsa_link(v):
@@ -3713,20 +3717,20 @@ def answer_pages(views, head, asof, gov=None):
         'tab_en': f"Quantum resistant crypto list: blockchains and coins ({ANS.month(asof, 'en')})",
         'title': {'en': f"Which cryptocurrencies are quantum resistant? The list ({ANS.month(asof, 'en')})",
                   'zh': f"抗量子币和区块链有哪些？名单（{month['zh']}）"},
-        'desc': {'en': f'{dflt} blockchains use post-quantum signatures by default and holders can opt in on {optin} more. The list, each with its scheme, start date and primary source.',
-                 'zh': f'{dflt} 条区块链默认用抗量子签名，如 {top3(d5)}；另有 {optin} 条可以自选，如 {top3(d4_use)}。每条都写明方案、起始日期和出处。'},
+        'desc': {'en': f'{dflt} blockchains use post-quantum signatures by default and holders can switch to them on {optin} more. The list, each with its scheme, start date and primary source.',
+                 'zh': f'{dflt} 条区块链默认用抗量子签名，如 {top3(d5)}；另有 {optin} 条能用，但要自己换，如 {top3(d4_use)}。每条都写明方案、起始日期和出处。'},
         # 0.7.30: people ask which coins, so the first sentence names them all, then the count (every coin the same way; what its page says after the
         # answer word stays on its page)
         'lede': {'en': f"{join([v['name'] for v in d5], 'en')} use post-quantum (quantum-resistant) signatures by default on mainnet"
                        + f": {dflt} of the {total} blockchains we track, as of {say_date(asof, 'en')}. "
-                       + (f"On {len(d4_use)} more, holders can opt in with a wallet or command: {join([v['name'] for v in d4_use], 'en')}. " if d4_use else '')
+                       + (f"On {len(d4_use)} more they work, but holders must switch with a wallet or command: {join([v['name'] for v in d4_use], 'en')}. " if d4_use else '')
                        + (f"Another {len(d4_no)} chains accept these signatures on mainnet, but we haven’t verified a wallet or a command holders can run to use them. " if d4_no else '')
                        + f"That makes {use} with post-quantum signatures on mainnet. "
                        + (f"Of the {len(major)} major chains that need upgrading, {len(major_use)} {'offers' if len(major_use) == 1 else 'offer'} them. " if major_use else
                           f"None of the {len(major)} major chains that need upgrading offers them yet. ") + big_en,
                  'zh': f"主网默认用抗量子签名的有 {join([nm(v)['zh'] for v in d5], 'zh')}"
                        + f"，在本站跟踪的 {total} 条区块链里共 {dflt} 条（截至 {asof}）。"
-                       + (f"另有 {len(d4_use)} 条，持币人能用钱包或命令自选：{join([nm(v)['zh'] for v in d4_use], 'zh')}。" if d4_use else '')
+                       + (f"另有 {len(d4_use)} 条能用，但要持币人自己用钱包或命令换：{join([nm(v)['zh'] for v in d4_use], 'zh')}。" if d4_use else '')
                        + (f"还有 {len(d4_no)} 条主网已接受这类签名，但没核实到持币人能用的钱包或命令。" if d4_no else '')
                        + f"主网能用抗量子签名的合计 {use} 条。"
                        + (f"需要升级的 {len(major)} 条主流链里，{len(major_use)} 条已经能用。" if major_use else
@@ -3735,7 +3739,7 @@ def answer_pages(views, head, asof, gov=None):
         'bar': {'lead': {'en': f'{use} chains accept post-quantum signatures on mainnet', 'zh': f'主网上能用抗量子签名的有 {use} 条'}, 'text': {'en': 'The same list as one sentence', 'zh': '这份名单的文字版'},
                 'parts': [{'id': i, 'n': len(vs), 'a': a, 'b': b} for i, vs, a, b in (
                     ('default', d5, {'en': 'On by default', 'zh': '默认就是'}, {'en': 'new wallets use it', 'zh': '新钱包就在用'}),
-                    ('opt-in', d4_use, {'en': 'Holders opt in', 'zh': '要自己打开'}, {'en': 'wallet or command', 'zh': '有钱包或命令'}),
+                    ('opt-in', d4_use, {'en': 'Holders must switch', 'zh': '要自己换'}, {'en': 'wallet or command', 'zh': '有钱包或命令'}),
                     ('no-wallet', d4_no, {'en': 'Mainnet accepts it', 'zh': '主网已支持'}, {'en': 'No tool verified', 'zh': '没核实到工具'})) if vs]},
         'sections': [
             {'id': 'largest', 'h': {'en': f'Where the {len(top)} largest coins stand on quantum resistance', 'zh': f'市值最大的 {len(top)} 条链走到哪一步'},
@@ -3743,8 +3747,8 @@ def answer_pages(views, head, asof, gov=None):
                       {'cards': [{'chain': mark(v), 'name': nm(v), 'href': chain_u(v), 'sig': says(v)} for v in top]}]},
             {'id': 'default', 'h': {'en': f'On by default · {len(d5)}', 'zh': f'默认就是 · {len(d5)} 条'},
              'body': [{'p': {'en': 'New wallets use post-quantum signatures.', 'zh': '新钱包默认就用抗量子签名。'}}, {'cards': [card(v) for v in d5]}]},
-            *([{'id': 'opt-in', 'h': {'en': f'Holders opt in · {len(d4_use)}', 'zh': f'要自己打开 · {len(d4_use)} 条'},
-                'body': [{'p': {'en': 'Classical signatures are still the default. Use these tools to opt in.', 'zh': '默认还是传统签名，抗量子签名用下面的工具打开。'}}, {'rows': rows(d4_use)}]}] if d4_use else []),
+            *([{'id': 'opt-in', 'h': {'en': f'Works on mainnet, but holders must switch · {len(d4_use)}', 'zh': f'能用，但要自己换 · {len(d4_use)} 条'},
+                'body': [{'p': {'en': 'Mainnet already supports post-quantum signatures, but coins stay on classical ones until their holder switches, with the wallet or command below.', 'zh': '主网已经支持抗量子签名，不换就还是传统签名。用下面的钱包或命令换。'}}, {'rows': rows(d4_use)}]}] if d4_use else []),
             *([{'id': 'no-wallet', 'h': {'en': f'Live on mainnet, no verified official wallet or command-line tool · {len(d4_no)}', 'zh': f'主网已支持，还没核实到官方钱包或命令 · {len(d4_no)} 条'},
                 'body': [{'p': {'en': 'Mainnet accepts these signatures. The tools named here are not the project’s own, or are only for developers.', 'zh': '主网接受这类签名。表里写的工具，不是项目官方出的，或者只有给开发者用的。'}}, {'rows': rows(d4_no)}]}] if d4_no else []),
             {'id': 'how', 'h': {'en': 'What the list counts', 'zh': '名单怎么收'},
@@ -4041,6 +4045,15 @@ def recent_events(views, upto, days=90, since=None):
     return sorted(rows, key=lambda x: (x['date'], x['id']), reverse=True)
 
 
+def stage_moves(views, lo, hi):
+    """The stage changes a chain made itself after lo and up to hi, dated by the day it happened (share.py event_date), newest first: the
+    /changes/ table and its week box. 0.7.55: a change without such a day only corrected our own record or followed a change of the
+    rules, and one that happened before lo was read by us late; both stay in the chain's stage history, not here."""
+    out = [{'id': v['id'], 'from': h['from'], 'to': h['to'], 'date': h['date'], 'url': h.get('url'), 'event': S.event_date(v, h)}
+           for v in views for h in v['history'] if h.get('from') is not None and h['from'] != h['to'] and h['date'] <= hi and not S.own_correction(v, h)]
+    return sorted((x for x in out if x['event'] and lo < x['event'] <= hi), key=lambda x: (x['event'], x['id']), reverse=True)
+
+
 def release_diff(views, release, hist):
     """What changed for holders in this data version against the last archived one (archive/v/<version>/data/chains.json):
     chains whose stage changed, with the dated, sourced step from stage-history.json, and chains added. None with no earlier archive."""
@@ -4174,11 +4187,7 @@ def main():
     # 0.7.27 (独立验收 0.7.26 #2): and up to the newest dated stage change in the data, so the page's own HTML holds every change
     # its readers and crawlers should see, never fewer rows than a later render (a change rated after the data date counts too)
     hi90 = stream_upto(views, checked, release['date'])
-    # 0.7.14 (A8): each change carries the day of the event that triggered it ('event': share.py event_date, or None) as well as the day we rated it ('date'); the page leads with the event's day
-    stage90 = sorted(({'id': v['id'], 'from': h['from'], 'to': h['to'], 'date': h['date'], 'url': h.get('url'),
-                       'event': S.event_date(v, h), **({'own': 1} if S.own_correction(v, h) else {})}
-                      for v in views for h in v['history'] if h.get('from') is not None and lo90 < h['date'] <= hi90),
-                     key=lambda x: (x['event'] or x['date'], x['id']), reverse=True)
+    stage90 = stage_moves(views, lo90, hi90)
     asof = data_as_of(views, checked)
     streams = {lang: stream(views, hi90, lang) for lang in ('en', 'zh')}
     kept = {lang: stream(views, hi90, lang, min(MONTHS_FROM + '-01', stream_since(hi90))) for lang in ('en', 'zh')}  # what the month pages hold

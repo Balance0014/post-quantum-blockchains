@@ -19,7 +19,7 @@ import json
 import re
 import sys
 import unittest
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from html import unescape
 from pathlib import Path
 
@@ -163,7 +163,7 @@ class AnswerPages(unittest.TestCase):
                             r = STEPS.load()['chains'][c['id']]
                             self.assertIn(r['tool'][lang], text_of(li))
                             self.assertIn(f'href="{r["tool"]["url"]}"', li)
-                            old = {'in_place': ('Change the key, keep the address', '原地换密钥'), 'new_address': ('Move to a new address', '转到新地址')}
+                            old = {'in_place': ('Change the key, keep the address', '地址不变，只换密钥'), 'new_address': ('Move to a new address', '转到新地址')}
                             for k, w in old.items():
                                 self.assertEqual(w[lang == 'zh'] in text_of(li), r['old_coins']['value'] in (k, 'both'), c['id'])
                 # 0.7.32: the coins most readers hold open the page, by market cap, each with the stage its own page has
@@ -348,12 +348,15 @@ class AnswerPages(unittest.TestCase):
         self.assertIn(f'href="{B.PUBLIC_BASE}quantum-threat/"', q)
 
     def test_the_lists_are_in_the_top_menu_the_two_explainers_are_not(self):
-        """0.7.32: the pages that list chains stand under Tracker by a short name (until then only a link inside a page led to them)"""
-        for lang, names in (('', ('Quantum-resistant blockchains', 'Privacy coins', 'Ethereum layer 2s')), ('zh/', ('抗量子区块链名单', '隐私币', '以太坊 layer 2'))):
+        """0.7.32: the list stands under Tracker by a short name. 0.7.55: privacy coins and Ethereum layer 2s left the menu; the footer of every page still links them"""
+        for lang, name in (('', 'Quantum-resistant blockchains'), ('zh/', '抗量子区块链名单')):
             h = self.page(lang, '')
             top = h[h.index('<header'):h.index('</header>')]
-            for slug, name in zip(('quantum-resistant-blockchains', 'quantum-resistant-privacy-coins', 'ethereum-layer-2'), names):
-                self.assertIn(f'{slug}/">{name}</a>', top, f'{lang or "en"}: the menu names the list')
+            self.assertIn(f'quantum-resistant-blockchains/">{name}</a>', top, f'{lang or "en"}: the menu names the list')
+            foot = h[h.index('id="foot"'):]
+            for slug in ('quantum-resistant-privacy-coins', 'ethereum-layer-2'):
+                self.assertNotIn(f'{slug}/"', top)
+                self.assertIn(f'{slug}/"', foot, f'{lang or "en"}: the footer links /{slug}/')
             for slug in ('ml-dsa', 'quantum-threat'):
                 self.assertNotIn(f'{slug}/"', top, 'an explainer is linked from the content and the footer, not the top menu')
 
@@ -363,14 +366,24 @@ class AnswerPages(unittest.TestCase):
         rel = json.loads((ROOT / 'data/release.json').read_text(encoding='utf-8'))['published_on']
         newest = max([rel] + [x['date'] for k, xs in hist.items() if k in listed for x in xs])
         lo = (date.fromisoformat(rel) - timedelta(days=90)).isoformat()
-        want = [(k, x['from'], x['to']) for k, xs in hist.items() if k in listed for x in xs if lo < x['date'] <= newest]
+        rated = {(k, x['from'], x['to']) for k, xs in hist.items() if k in listed for x in xs if x['date'] <= newest}
         h = self.page('', 'changes')
         table = h[h.index('class="rel-days"'):]
         table = table[:table.index('</section>')]
         rows = re.findall(r'chains/([a-z0-9-]+)/".*?<b class="mono">(\d)</b> <i aria-hidden="true">→</i> <b class="mono">(\d)</b>', table, re.S)
         got = {(k, int(a), int(b)) for k, a, b in rows}
-        for w in want:
-            self.assertIn(w, got, f'the static /changes/ table lists {w[0]} {w[1]}→{w[2]}')
+        self.assertEqual(len(rows), len(got), 'a change stands once')
+        self.assertLessEqual(got, rated, 'every row is in the stage history')
+        # 0.7.55: only steps the chain took itself in these 90 days, each by the day it happened and no second date
+        days = re.findall(r'class="rel-d mono">.*?</span>([^<]+)</span>', table, re.S)
+        self.assertEqual(len(days), len(rows), 'one date a row')
+        self.assertTrue(all(re.fullmatch(r'\d{1,2} [A-Z][a-z]{2} \d{4}', x) for x in days), days)
+        when = [datetime.strptime(x, '%d %b %Y').date().isoformat() for x in days]
+        self.assertTrue(all(lo < x <= newest for x in when), when)
+        self.assertEqual(when, sorted(when, reverse=True), 'newest first')
+        # our own corrections, rules that changed and a step of last spring stay in the chain's history, not here
+        for k, a, b in (('quantaureum', 2, 5), ('ozone-chain', 1, 0), ('litecoin', 1, 0), ('q-bitx', 4, 5), ('litecoin', 0, 1), ('pearl', 1, 4)):
+            self.assertNotIn((k, a, b), got)
 
 
 if __name__ == '__main__':

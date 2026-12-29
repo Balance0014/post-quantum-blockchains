@@ -146,7 +146,7 @@ test('/compare/ names the chains picked in the tab title and the description', a
 test('/changes/: the page writes its dates one way', async ({ page, u, lang }) => {
   await page.goto(u('changes/'));
   const days = await page.locator('.rel-days .rel-d').allInnerTexts();
-  for (const d of days) expect(d.trim(), d).toMatch(lang === 'zh' ? /^(事情发生：)?(\d{4}-\d{2}(-\d{2})?|出处没写日期|没有新动作)$/ : /^(Event date: )?((\d{1,2} )?[A-Z][a-z]{2} \d{4}|No date given|No new step)$/);
+  for (const d of days) expect(d.trim(), d).toMatch(lang === 'zh' ? /^(日期：)?\d{4}-\d{2}-\d{2}$/ : /^(Date: )?\d{1,2} [A-Z][a-z]{2} \d{4}$/);
 });
 
 test('the search knows the words readers type for pages', async ({ page, u, lang }) => {

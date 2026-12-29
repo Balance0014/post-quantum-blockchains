@@ -67,6 +67,18 @@ class Rules(unittest.TestCase):
             self.assertIn(why, u['src'])
 
 
+class Coverage(unittest.TestCase):
+    """0.7.55: the groups under the form (looked up, read from the address, the rule only) are what the script does with each chain's own sample addresses."""
+
+    def test_groups(self):
+        eg = json.loads((ROOT / 'tests/address_examples.json').read_text(encoding='utf-8'))['examples']
+        does = {x['chain']: 'look' if x['lookup'] else 'rule' if x['expect']['k'] in ('rule', 'ruleyes') else 'read' for x in eg}
+        self.assertEqual({k: x['how'] for k, x in DOC['chains'].items()}, does)
+        for lang in ('en', 'zh'):
+            self.assertIn('{chains}', DOC['lede'][lang], 'the number of chains is counted at the build, never typed')
+            self.assertEqual({'{k}'}, set(re.findall(r'\{k\}|\d+', ' '.join(x[lang] for x in DOC['ui']['cov'].values()))))
+
+
 class Privacy(unittest.TestCase):
     def test_the_policy_lists_exactly_the_hosts_the_script_asks(self):
         code, out = node('-e', "console.log(JSON.stringify(require('./scripts/site/address.js').HOSTS))")

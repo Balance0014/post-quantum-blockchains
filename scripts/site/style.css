@@ -408,7 +408,7 @@ main{padding-block:var(--sp-8) var(--sp-16)}
 .cum .pt.near,a.of-n.near{z-index:3}.cum .pt.s4{box-shadow:0 0 0 2px var(--surface),inset 0 0 0 2px var(--s5)}
 .cum .pt::after{content:"";position:absolute;inset:-7px;border-radius:50%} /* the 10px dot gets a 24px target on a desktop */
 .cum .pt:focus-visible{transform:scale(1.35);box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink);outline:none;z-index:2}@media (hover:hover){.cum .pt:hover{transform:scale(1.35);box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink);outline:none;z-index:2}}
-@media (min-width:761px){.goal-s{min-width:calc(var(--n)*28px + 4px);box-sizing:border-box}html:not(.bt) .goal-c.past{min-width:76px}html:not(.bt) .goal-c.past .goal-x{white-space:normal;line-height:1.2}}
+@media (min-width:761px){.goal-s{min-width:calc(var(--n)*28px + 4px);box-sizing:border-box}html:not(.bt) .goal-c.past{min-width:76px}html:not(.bt) .goal-c.past .goal-x{white-space:normal;line-height:1.2;font-family:var(--f-body);word-break:keep-all;overflow-wrap:normal}}
 /* the dates ahead, beside the line on a desktop and under it on a phone: a ringed logo per date, in its quarter or year */
 .cum-2{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:0 var(--sp-3)}
 .goal{padding-top:20px;min-width:0;position:relative}
@@ -2494,27 +2494,25 @@ html:not([data-app="ready"]) .fpick,html[data-app="ready"] .pk-nj{display:none}
 }
 
 /* "Stage changes in the last 90 days": a day's chains side by side, wrapping; each still a 44px target on a phone */
-/* 0.7.14: stage changes of the last 90 days are plain rows like the table below: event day, chain, from stage to stage, the rating day quiet */
+/* 0.7.14: stage changes of the last 90 days are plain rows like the table below: the day it happened, chain, from stage to stage */
 .rel-rows h2{font-size:var(--t-md,16px)}
 .rel-rows .rel-days{list-style:none;padding:0;gap:0;border-top:1px solid var(--line)}
 .rel-rows .rel-days > li,.rel-rows .rel-ch{list-style:none;padding:0;margin:0;display:block}
-.rel-rows .rel-ch li{display:grid;grid-template-areas:"d c t s r";grid-template-columns:7.5em minmax(7em,13em) 5em minmax(0,22em) minmax(0,1fr);align-items:center;column-gap:var(--sp-3);min-height:36px;padding:3px 0;border-bottom:1px solid var(--line);font-size:var(--t-sm)}
+.rel-rows .rel-ch li{display:grid;grid-template-areas:"d c t s";grid-template-columns:7.5em minmax(7em,13em) 5em minmax(0,1fr);align-items:center;column-gap:var(--sp-3);min-height:36px;padding:3px 0;border-bottom:1px solid var(--line);font-size:var(--t-sm)}
 .rel-rows .rel-d{grid-area:d;color:var(--ink-2);font-size:var(--t-xs);white-space:nowrap}
 .rel-rows .rel-c{grid-area:c}
 .rel-rows .rel-t{grid-area:t;color:var(--ink-3);font-size:var(--t-xs)}
 .rel-rows .rel-s{grid-area:s}
-.rel-rows .rel-r{grid-area:r}
 .rel-rows .rel-c a{position:relative;font-weight:600}
 .rel-rows .rel-c a::after{content:"";position:absolute;left:min(-4px,calc(50% - 22px));right:min(-4px,calc(50% - 22px));top:-8px;bottom:-8px}
 .rel-rows .rel-s i{font-style:normal;color:var(--ink-3);margin:0 2px}
-.rel-rows .rel-r{color:var(--ink-3);font-size:var(--t-xs);white-space:nowrap}
-.rel-rows .rel-hd{display:grid;grid-template-areas:"d c t s r";grid-template-columns:7.5em minmax(7em,13em) 5em minmax(0,22em) minmax(0,1fr);column-gap:var(--sp-3);font-size:var(--t-sm);padding:4px 0}.rel-rows .rel-hd span{color:var(--ink-3);font-size:var(--t-xs)}.rel-rl{display:none}@media (min-width:641px) and (max-width:900px){.rel-rows .rel-hd{grid-template-columns:7.5em minmax(7em,1fr) 4em minmax(0,1.6fr) 8em}}@media (max-width:640px){.rel-rows .rel-hd{display:none}.rel-rl{display:inline}}
+.rel-rows .rel-hd{display:grid;grid-template-areas:"d c t s";grid-template-columns:7.5em minmax(7em,13em) 5em minmax(0,1fr);column-gap:var(--sp-3);font-size:var(--t-sm);padding:4px 0}.rel-rows .rel-hd span{color:var(--ink-3);font-size:var(--t-xs)}@media (max-width:640px){.rel-rows .rel-hd{display:none}}
 .iss-v{font-weight:400;color:var(--ink-3)}
 .rel-rows .rel-add{padding:6px 0;font-size:var(--t-sm)}
 html.js:not([data-app="failed"]) .rel-days:not(.all) > .rel-d-x{display:none}
 html:is(:not(.js),[data-app="failed"]) .rel-more{display:none}
 .rel-more{justify-self:start}
-@media (max-width:640px){ .rel-rows .rel-ch li{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"d c t" "s s r";column-gap:var(--sp-3);row-gap:0;padding:0 0 6px;grid-template-rows:44px auto;min-height:0} .rel-rows .rel-c a::after{top:-12px;bottom:-12px} .rel-rows .rel-d,.rel-rows .rel-t,.rel-rows .rel-c{align-self:center} .rel-rows .rel-s{color:var(--ink-2)} .rel-more{min-height:44px} .rel-rows .rel-c a{display:inline-block;min-height:0;margin:0} }
+@media (max-width:640px){ .rel-rows .rel-ch li{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"d c t" "s s s";column-gap:var(--sp-3);row-gap:0;padding:0 0 6px;grid-template-rows:44px auto;min-height:0} .rel-rows .rel-c a::after{top:-12px;bottom:-12px} .rel-rows .rel-d,.rel-rows .rel-t,.rel-rows .rel-c{align-self:center} .rel-rows .rel-s{color:var(--ink-2)} .rel-more{min-height:44px} .rel-rows .rel-c a{display:inline-block;min-height:0;margin:0} }
 /* /x/ on a phone: its toolbar holds only the Filter button; the home page's two-column grid left an empty column and gap in front of it (the button sat 8px in from the heading) */
 @media (max-width:640px){ .xbar .toolbar{display:flex} }
 /* 0.7.14 (A1): on the home page the header's "Check a coin" waits until the search boxes have scrolled out of view */
@@ -2737,10 +2735,10 @@ table.cmp [data-c].cmp-out{opacity:0;transition:opacity 100ms ease}
 html.bt .top .wrap{flex-wrap:wrap}
 html.bt .fbtn{max-width:100%;white-space:normal;text-align:left}
 html.bt .fig-t .scope-l{white-space:normal;max-width:100%}
-html.bt .rel-rows .rel-r{white-space:normal}
+
 html.bt .upd-tabs{flex-wrap:wrap;border-radius:var(--r-lg)}html.bt .cr-t th{width:auto}html.bt .cr-t :is(th,td){overflow-wrap:anywhere}html.bt .news-h{flex-wrap:wrap}
-html.bt .rel-rows .rel-ch li{grid-template:"d c t" auto "s s r" auto/auto minmax(0,1fr) auto}
-@media (max-width:640px){html.bt .rel-rows .rel-ch li{grid-template:"d t" auto "c c" auto "s s" auto "r r" auto/minmax(0,1fr) auto}html.bt .rel-rows .rel-r{justify-self:start}}
+html.bt .rel-rows .rel-ch li{grid-template:"d c t" auto "s s s" auto/auto minmax(0,1fr) auto}
+@media (max-width:640px){html.bt .rel-rows .rel-ch li{grid-template:"d t" auto "c c" auto "s s" auto/minmax(0,1fr) auto}}
 html.bt .row-btns .btn{white-space:normal;max-width:100%}
 .goal-w .wy-past{white-space:nowrap}html.bt .since-s,html.bt .since-s .mono,html.bt .goal-w{white-space:normal}html.bt .goal-t li{grid-template-columns:minmax(0,1fr)}html.bt .goal-s{flex:1;min-width:0}html.bt .goal-p{height:auto;min-height:264px}html.bt .goal-c{min-width:0}html.bt .goal-x{height:auto;white-space:normal;overflow-wrap:anywhere;line-height:1.3}
 html.bt .frow{flex-wrap:wrap}html.bt .frow .lab{min-width:0}html.bt .fopts{row-gap:8px}
@@ -2935,6 +2933,8 @@ section.hs h2{font-size:var(--t-xl);line-height:1.35;margin:0 0 var(--sp-3)}
 .adr-row .btn{min-height:48px;padding:0 var(--sp-5)}
 .adr-row .btn[aria-busy]{opacity:.6}
 .adr-m:empty{display:none}
+/* the chains the check knows, as marks and names in three groups under the form */
+.adr-cov{display:grid;gap:var(--sp-2);max-width:76ch;margin-top:var(--sp-4)}.prose .adr-cov :is(p,ul){margin:0}.prose .adr-cov ul{list-style:none;padding:0 0 var(--sp-2);display:flex;flex-wrap:wrap;gap:0 var(--sp-4)}.prose .adr-cov li{margin:0;padding:0}.adr-cov .li-c{display:inline-flex;align-items:center;gap:6px;min-height:32px}@media (pointer:coarse),(max-width:640px){.adr-cov .li-c{min-height:44px}}
 .adr-m.bad{color:var(--bad)}
 .prose p.adr-key{font-weight:600}
 .adr-r{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-3);padding:var(--sp-4);background:var(--surface);border:1px solid var(--line-2);border-left:4px solid var(--unk);border-radius:var(--r-lg);max-width:76ch}
@@ -3157,7 +3157,7 @@ html.js:not([data-app="failed"]) .page[data-v="s"] [data-rel]{display:none}
 /* tablets (641 to 1180 px): three pages were wider than the screen */
 @media (min-width:761px) and (max-width:1199px){.cum-2{grid-template-columns:minmax(0,1fr)}.cum-h{grid-row:auto}.cum~.cum-h{margin-top:var(--sp-6)}}
 @media (max-width:900px){.qls-o .nb-w{white-space:normal}}
-@media (min-width:641px) and (max-width:900px){.rel-rows .rel-ch li{grid-template-columns:7.5em minmax(7em,1fr) 4em minmax(0,1.6fr) 8em}}
+@media (min-width:641px) and (max-width:900px){.rel-rows :is(.rel-ch li,.rel-hd){grid-template-columns:7.5em minmax(7em,1fr) 4em minmax(0,2fr)}}
 .top .find .fi path{stroke-width:1.6}@media (max-width:440px){.top .find .fi{width:16px;height:16px}} /* as heavy as its neighbours */
 @media (max-width:760px){.toc{--gut:var(--sp-4)}}
 /* 0.7.34: Chinese headings whose words are marked (words.html) break only between them */
