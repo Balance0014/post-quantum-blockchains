@@ -12,8 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 KINDS = ('one', 'classical_pq', 'pq_pq', 'classical_pq_pq', 'unknown')  # what the data may say; a new one gets its words, its filter option and its numbers below
 CLASSICAL = re.compile(r'^(?:ECDSA|EdDSA|Ed25519|Ed448|sr25519|Schnorr|RedDSA|BLS|RSA|secp256\w+|P-256)\b', re.I)
 COUNT = {'one': (0, 1), 'classical_pq': (1, 1), 'pq_pq': (0, 2), 'classical_pq_pq': (1, 2)}  # classical and post-quantum signatures of each kind
+MATH = {True: ('数学基础相同', 'same math'), False: ('数学基础不同', 'different math')}  # two post-quantum signatures: said beside the kind, as kind:same or kind:different
 ROLE = {'default': 'default', 'selectable': 'selectable', 'testnet': 'testnet', 'dedicated_testnet': 'testnet'}  # the roles a holder can sign with
 NEED = (*ROLE, 'legacy')  # the rows that must have the field; validators, verify, scheduled, experimental and proposed rows have none
+plain = lambda k: k.split(':')[0]  # the kind as the data names it
 LABEL = ('几个一起签', 'Per payment')
 WORDS = {'one': ('单一签', '1 post-quantum signature'), 'classical_pq': ('传统加抗量子一起签', 'classical + post-quantum'),
          'pq_pq': ('两种抗量子一起签', '2 post-quantum signatures'), 'classical_pq_pq': ('传统加两种抗量子一起签', 'classical + 2 post-quantum'),
@@ -29,7 +31,25 @@ def kinds(r):
     s = r.get('signed_by') or {'kind': 'unknown'}
     if r.get('family') == 'notsig':
         return ['proof']
-    return [s['kind']] + ([('classical_pq' if s['kind'] == 'one' else 'one')] if s.get('optional') else [])
+    k = s['kind'] + ({True: ':same', False: ':different'}[s['same_math']] if type(s.get('same_math')) is bool else '')
+    return [k] + ([('classical_pq' if s['kind'] == 'one' else 'one')] if s.get('optional') else [])
+
+
+def combo(r):
+    """The older field of a row that combines schemes ("and": every part must verify), kept for its readers. Worked out here, written by scripts/export.py."""
+    return 'and' if ' + ' in r['scheme'] and len((r.get('signed_by') or {}).get('with') or []) > 1 else None
+
+
+def with_combo(doc):
+    """data/chains.json with that field on the rows that have it and on no other."""
+    for c in doc['chains']:
+        for r in c.get('sig_sets') or []:
+            k = combo(r)
+            if k:
+                r['combo'] = k
+            else:
+                r.pop('combo', None)
+    return doc
 
 
 def groups(c, classic):
@@ -46,17 +66,18 @@ def groups(c, classic):
 
 def options(gs):
     """The filter options a chain is in. "Classical only" is the chain whose mainnet offers nothing else."""
-    on = {k for w, ks in gs for k in ks if k != 'classical' or w == 'mainnet'}
+    on = {plain(k) for w, ks in gs for k in ks if k != 'classical' or w == 'mainnet'}
     return [f for f, ks in FILTER.items() if on & set(ks)]
 
 
 def say(gs, lang):
     """默认：单一签；可选：传统加抗量子一起签. One word for all where every place has the same."""
     i = 0 if lang == 'zh' else 1
-    one = lambda ks: ('、', ' or ')[i].join(WORDS[k][i] for k in ks)
     live = {k for w, ks in gs if w in ('default', 'selectable') for k in ks} - {'classical'}
     if live:  # 0.7.53: a testnet that signs in no other way than mainnet already does adds nothing here (Aptos); the table and the CSV keep it
         gs = [[w, ks] for w, ks in gs if w != 'testnet' or not set(ks) <= live]
+    word = lambda k: WORDS[plain(k)][i] + (('（%s）', ' (%s)')[i] % MATH[k.endswith(':same')][i] if ':' in k else '')
+    one = lambda ks: ('、', ' or ')[i].join(map(word, ks)).replace('1 post-quantum signature or 2 post', '1 or 2 post')
     if [w for w, _ in gs] == ['mainnet']:
         t = ('主网只用传统签名', 'classical only on mainnet')[i]
     elif len({tuple(ks) for _, ks in gs}) == 1:
@@ -69,8 +90,18 @@ def say(gs, lang):
     return t if lang == 'zh' else t[:1].upper() + t[1:]
 
 
+def maths(gs):
+    """['same'], ['different'], both or none: what stands beside two post-quantum signatures of a chain, for the filter's explanation."""
+    return sorted({k.split(':')[1] for _, ks in gs for k in ks if ':' in k})
+
+
+def bare(gs):
+    """For the CSV file and the API: the kinds alone (same_math stands on the signature set itself)."""
+    return [[w, list(dict.fromkeys(map(plain, ks)))] for w, ks in gs]
+
+
 def csv_of(gs):
-    return '; '.join((f'{w}: ' if w else '') + ', '.join(ks) for w, ks in gs)
+    return '; '.join((f'{w}: ' if w else '') + ', '.join(ks) for w, ks in bare(gs))
 
 
 def errors(r, w):

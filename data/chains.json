@@ -10162,7 +10162,8 @@
       ],
       "same_math": true,
       "source": "https://github.com/RAQ-coin/Raqcoin/blob/12abb0cf9a12c34a324e48a55b358e973d36a8f4/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L1746-L1785"
-     }
+     },
+     "combo": "and"
     },
     {
      "scheme": "Rainbow",
@@ -12878,7 +12879,8 @@
        "ML-DSA-44"
       ],
       "source": "https://github.com/quantumcoinproject/circl/blob/57ce7ca0b2eda9c9277790eb76ecacf16a3c28c9/sign/hybridedmldsaslhdsa/hybridedmldsaslhdsa.go#L510-L525"
-     }
+     },
+     "combo": "and"
     },
     {
      "scheme": "Ed25519 + ML-DSA-87 + SLH-DSA",
@@ -12910,7 +12912,8 @@
       ],
       "same_math": false,
       "source": "https://github.com/quantumcoinproject/circl/blob/57ce7ca0b2eda9c9277790eb76ecacf16a3c28c9/sign/hybridedmldsaslhdsa5/hybridedmldsaslhdsa5.go#L361-L375"
-     }
+     },
+     "combo": "and"
     },
     {
      "scheme": "Ed25519 + ML-DSA-44 + SLH-DSA",
@@ -12941,7 +12944,8 @@
       ],
       "same_math": false,
       "source": "https://github.com/quantumcoinproject/circl/blob/57ce7ca0b2eda9c9277790eb76ecacf16a3c28c9/sign/hybridedmldsaslhdsa/hybridedmldsaslhdsa.go#L383-L396"
-     }
+     },
+     "combo": "and"
     },
     {
      "scheme": "Ed25519 + Dilithium2",
@@ -12972,7 +12976,8 @@
        "Dilithium2"
       ],
       "source": "https://github.com/quantumcoinproject/circl/blob/57ce7ca0b2eda9c9277790eb76ecacf16a3c28c9/sign/hybrideds/hybrideds.go#L553-L566"
-     }
+     },
+     "combo": "and"
     },
     {
      "scheme": "Ed25519 + Dilithium2 + SPHINCS+",
@@ -13002,7 +13007,8 @@
       ],
       "same_math": false,
       "source": "https://github.com/quantumcoinproject/circl/blob/57ce7ca0b2eda9c9277790eb76ecacf16a3c28c9/sign/hybrideds/hybrideds.go#L390-L406"
-     }
+     },
+     "combo": "and"
     }
    ],
    "intro": {
@@ -30506,7 +30512,8 @@
        "ML-DSA-87"
       ],
       "source": "https://github.com/qorechain/qorechain-core/blob/ce5fcd1ad3185ac70b75b3e85ee0950f02d69783/x/pqc/ante_hybrid.go#L307-L338"
-     }
+     },
+     "combo": "and"
     },
     {
      "scheme": "ML-DSA",
@@ -42562,7 +42569,8 @@
        "ML-DSA-44"
       ],
       "source": "https://github.com/pqch-core/pqch/blob/dc18ad2cba62a64b39b0cb058a298716557f0ff9/src/script/p2mr.cpp#L190-L193"
-     }
+     },
+     "combo": "and"
     },
     {
      "scheme": "SLH-DSA",
@@ -45233,7 +45241,8 @@
        "ML-DSA-65"
       ],
       "source": "https://github.com/SilasEigen/neb/blob/2640e4c43a8db5a168accf7191d5aa3693468fb3/node/crates/neb-chain/src/keys.rs#L55-L63"
-     }
+     },
+     "combo": "and"
     }
    ],
    "audit": {
