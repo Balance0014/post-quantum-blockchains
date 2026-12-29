@@ -2802,7 +2802,7 @@
  "en /chains/monad/": {
   "chips_card": 0,
   "ext_links": 38,
-  "long": 6,
+  "long": 7,
   "phrases": 3,
   "repeated": 0,
   "src_alone": 2
@@ -9201,7 +9201,7 @@
  },
  "en /milestones/": {
   "chips_card": 0,
-  "ext_links": 70,
+  "ext_links": 71,
   "long": 2,
   "phrases": 0,
   "repeated": 1,
@@ -11411,7 +11411,7 @@
   "chips_card": 0,
   "ext_links": 38,
   "long": 8,
-  "phrases": 9,
+  "phrases": 10,
   "repeated": 0,
   "src_alone": 2
  },
@@ -12707,7 +12707,7 @@
   "chips_card": 0,
   "ext_links": 27,
   "long": 7,
-  "phrases": 8,
+  "phrases": 10,
   "repeated": 0,
   "src_alone": 2
  },
@@ -17809,7 +17809,7 @@
  },
  "zh /milestones/": {
   "chips_card": 0,
-  "ext_links": 70,
+  "ext_links": 71,
   "long": 2,
   "phrases": 1,
   "repeated": 1,

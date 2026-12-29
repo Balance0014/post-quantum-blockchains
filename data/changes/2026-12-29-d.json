@@ -105,6 +105,34 @@
      "zh": "阶段依据写明：窗口打开后，EVM 交易只需 ECDSA。"
     }
    ]
+  },
+  {
+   "chain": "monad",
+   "short": {
+    "en": "a January target on mainnet added",
+    "zh": "补上 1 月主网的目标"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "A second January 2027 target added: contracts on mainnet can check post-quantum signatures. The page listed only the testnet one.",
+     "zh": "补上 2027 年 1 月的另一个目标：主网合约可验抗量子签名；原来只列了测试网那件。"
+    }
+   ]
+  },
+  {
+   "chain": "x-layer",
+   "short": {
+    "en": "what is already on is named",
+    "zh": "写明已经启用的"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "The passed target for account upgrades now says that contract checks are already on: testnet on 12 December, mainnet on 23 December 2026.",
+     "zh": "目标日已过的「试账户升级」旁边写明合约验签已启用：测试网 2026-12-12，主网 2026-12-23。"
+    }
+   ]
   }
  ]
 }

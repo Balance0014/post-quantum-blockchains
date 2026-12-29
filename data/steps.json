@@ -1316,8 +1316,8 @@
     {
      "date": "2026-12-23",
      "due": "testnet",
-     "zh": "测试网上试账户升级",
-     "en": "Account upgrades tried on testnet",
+     "zh": "测试网上试账户升级。合约验签已启用：测试网 2026-12-12，主网 2026-12-23",
+     "en": "Account upgrades tried on testnet. Contract checks are already on: testnet 12 December 2026, mainnet 23 December 2026",
      "set_by": "team",
      "url": "https://www.okx.com/learn/x-layer-post-quantum-verifiable",
      "checked": true,
@@ -1757,6 +1757,15 @@
      "due": "testnet",
      "zh": "账户认证上公开 alpha 测试网",
      "en": "Account authentication on the public alpha testnet",
+     "set_by": "team",
+     "url": "https://monad.xyz/post-quantum",
+     "checked": true
+    },
+    {
+     "date": "2027-01",
+     "due": "mainnet",
+     "zh": "主网合约可验抗量子签名，账户还不能用它签",
+     "en": "Contracts on mainnet can check post-quantum signatures; accounts still cannot sign with them",
      "set_by": "team",
      "url": "https://monad.xyz/post-quantum",
      "checked": true
