@@ -1,6 +1,6 @@
 {
  "checked_at": "2026-12-29",
- "scope_note": "Every quote was machine-checked as a verbatim substring of the text fetched from the listed official source (field quote_verified_in_fetched_source). Entries are sorted by date. The NSA CNSA 2.0 year-by-year table was read from the advisory PDF (Ver. 1.0, Sep 2022) and checked verbatim.",
+ "scope_note": "Every quote was machine-checked as a verbatim substring of the text fetched from the listed official source (field quote_verified_in_fetched_source). Where an official file could not be opened, an archived copy was used, and the entry's note says so. Entries are sorted by date. The NSA CNSA 2.0 year-by-year table was read from the advisory PDF (Ver. 1.0, Sep 2022) and checked verbatim.",
  "entries": [
   {
    "date": "2022-05-04",

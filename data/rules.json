@@ -42,8 +42,8 @@
    "zh": "第三方钱包、保险库和合约只做记录，不影响链的阶段。核心团队自己写的合约或脚本原型，最高只算到阶段 1。唯一例外：如果一条链的每个账户都是合约、协议本身没有内置账户签名（如 Starknet），那么主网上已声明的抗量子账户类计入阶段，不论作者是谁；该链页面会写明作者和是否经过审计。每枚币都由锁脚本看管、协议里没有内置签名的链（Nervos CKB）也一样：官方核心团队发布、已部署上主网的抗量子锁脚本算数。"
   },
   "rule-plans": {
-   "en": "Plans and target dates are shown and never rated. A roadmap or plan that the core developers, the foundation or a main client team publish on their own official channel is enough for stage 1, and never for more; \"we are evaluating\" or \"we are scoping a roadmap\" is not a roadmap. A protocol specification from the core team of a chain with no proposal process can support stage 2. A project's own statements can never establish stages 3 to 5; that takes working code or data from the chain.",
-   "zh": "计划和目标日期会列出，但不计入阶段判定。核心开发者、基金会或主要客户端团队在自己的官方渠道发布的路线图或计划，足以评为阶段 1，不能更高；「我们在评估」或「我们在拟路线图」不算路线图。没有提案流程的链，核心团队发布的协议规范可以支撑阶段 2。阶段 3 到 5 不能只凭项目自己的说法，要有代码、发布版本或链上数据。"
+   "en": "Target dates are shown and never rated. A roadmap or plan that the core developers, the foundation or a main client team publish on their own official channel is enough for stage 1, and never for more; \"we are evaluating\" or \"we are scoping a roadmap\" is not a roadmap. A protocol specification from the core team of a chain with no proposal process can support stage 2. A project's own statements can never establish stages 3 to 5; that takes working code or data from the chain.",
+   "zh": "目标日期会列出，但不计入阶段判定。核心开发者、基金会或主要客户端团队在自己的官方渠道发布的路线图或计划，足以评为阶段 1，不能更高；「我们在评估」或「我们在拟路线图」不算路线图。没有提案流程的链，核心团队发布的协议规范可以支撑阶段 2。阶段 3 到 5 不能只凭项目自己的说法，要有代码、发布版本或链上数据。"
   },
   "rule-public-testnet": {
    "en": "A public testnet is any test network of this chain's protocol that its core developers, foundation or a main client team run and that anyone can use without asking (a public endpoint, and a faucet or node software to join), whether it is the chain's standing testnet or one set up for the post-quantum work; a devnet open only to client teams, a local network, and a contract or account module deployed on a testnet are not. A stage 3 rating stands while the project keeps running such a network, that one or its successor, and the basis sentence of each chain names the network and says what kind it is. When such a network ends, the chain's page says so from that day; if the project opens no successor within 30 days, the rating goes back to what the remaining evidence supports. Each case is judged on its sources; no rating drops by itself. What counts is whether anyone can join and use it, not its name: a network called a devnet with a public endpoint and a faucet is a public testnet.",
@@ -74,8 +74,8 @@
    "zh": "和量子相关的协议改动已合并进提案库（草案状态及以上）；没有提案流程的链，看核心团队发布的协议规范"
   },
   "evidence-2-proof": {
-   "en": "The merged file, pinned to a commit",
-   "zh": "固定在某次提交（commit）上的合并文件"
+   "en": "The merged file, pinned to a commit; with no proposal process, the specification's address and its version or date",
+   "zh": "固定在某次提交（commit）上的合并文件；没有提案流程的，给协议规范的网址和版本或日期"
   },
   "evidence-2-not": {
    "en": "An open pull request; a passing mention inside another proposal",
@@ -106,8 +106,8 @@
    "zh": "只在测试网上可用；第三方的钱包、保险库或合约（规则 3）"
   },
   "evidence-5-show": {
-   "en": "Stage 4, plus: transfers require post-quantum signatures, or every official wallet, the node's own included, creates post-quantum addresses for new wallets by default",
-   "zh": "满足阶段 4，并且：转账必须用抗量子签名，或每个官方钱包（包括节点自带的）都给新钱包默认生成抗量子地址"
+   "en": "Post-quantum signatures authorize transfers on mainnet, and transfers require them or every official wallet, the node's own included, creates post-quantum addresses for new wallets by default",
+   "zh": "主网上能用抗量子签名授权转账，并且：转账必须用它，或每个官方钱包（包括节点自带的）都给新钱包默认生成抗量子地址"
   },
   "evidence-5-proof": {
    "en": "The consensus rule, or the code of each official wallet",
@@ -161,9 +161,13 @@
    "en": "It describes our listing as a certificate, an endorsement or proof of security.",
    "zh": "把我们的收录说成认证、背书，或说成项目没有风险的证明。"
   },
+  "scope-top": {
+   "en": "We list every coin in the CoinGecko top {top_n} by market cap that pays fees or secures consensus on a network of its own, layer 1 or layer 2.",
+   "zh": "CoinGecko 市值前 {top_n} 里，在自己的网络（L1 或 L2）上用来付手续费或维护共识的币都收。"
+  },
   "declined-short": {
-   "en": "it promises returns, rewards people with coins or deposits for bringing in others (airdrop points, or credit that only pays for a service, do not count), pretends to be another project, has a credible fraud record, or calls our listing a certificate or an endorsement",
-   "zh": "承诺收益、按拉来的人给币或存款奖励（只送空投积分或只能抵服务费的额度不算）、冒充别的项目、有可信的诈骗记录、把我们的收录说成认证或背书的"
+   "en": "it promises returns, rewards people with coins or deposits for bringing in others or pays through several levels of referrals (airdrop points, or credit that only pays for a service, do not count), pretends to be another project, has a credible fraud record, or calls our listing a certificate, an endorsement or proof of security",
+   "zh": "承诺收益、按拉来的人给币或存款奖励、多层返利（只送空投积分或只能抵服务费的额度不算）、冒充别的项目、有可信的诈骗记录、把我们的收录说成认证、背书或没有风险的证明的"
   }
  }
 }

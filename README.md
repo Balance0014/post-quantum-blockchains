@@ -1,6 +1,6 @@
 # Post-Quantum Blockchains
 
-How far is each blockchain with quantum-resistant signatures? This site rates the largest and the post-quantum chains from stage 0 to 5. Every claim links to its source, and the networks themselves are read every day.
+How far is each blockchain with quantum-resistant signatures? This site rates the largest and the post-quantum chains from stage 0 to 5. Every claim links to its source. We try to read every network each day and say so when one cannot be read.
 
 <a href="https://balance0014.github.io/post-quantum-blockchains/"><img src="https://balance0014.github.io/post-quantum-blockchains/og/en/home.png" width="840" alt="How many blockchains support quantum-resistant signatures on mainnet, and which ones. Opens the website."></a>
 

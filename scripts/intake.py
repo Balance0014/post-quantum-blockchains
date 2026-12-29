@@ -779,11 +779,11 @@ def review_lines(today=None):
     chains = load('chains.json').get('chains', [])
     out = []
     for c in listing.due(chains, today.isoformat()):  # every morning until a person has decided
-        out.append(f"- {c['name']} ({c['id']}): its mainnet could reach {BAR_DAYS} days on {c['listing']['eligible_on']}. Check at the source that it has run without a restart since it started, then list it, or move `eligible_on` in data/chains.json. Its page needs no edit until then.")
+        out.append(f"- {c['name']} ({c['id']}): its mainnet could reach {BAR_DAYS} days on {c['listing']['eligible_on']}. Check at the source that it has run without a restart since it started, then check the other two tests: it is listed only when all three pass. Otherwise move `eligible_on` in data/chains.json. Its page needs no edit until then.")
     for c in listing.watching(chains):
         since = date.fromisoformat(c['listing']['since'])  # listing.watching() = the chains still pending (a blocking test missing)
         if (today - since).days >= PENDING_DAYS:
-            out.append(f"- {c['name']}: pending listing for {(today - since).days} days (since {since}). Check it once more; move it out if nothing has changed.")
+            out.append(f"- {c['name']}: pending listing for {(today - since).days} days (since {since}). Check it once more against all three tests. If it still falls short it stays pending; it leaves only for a reason under Removal.")
     for cid, rank in listing.top_review(chains):
         out.append(f'- {cid}: pending listing and now #{rank} by market cap, inside the top {listing.TOP_N}. Review it; its status does not change by itself.')
     return out
