@@ -1170,7 +1170,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'sigl': {lang: SGL.line(c, (holders or {}).get(c['id']) or {}, lang) for lang in ('en', 'zh')},  # what it signs with, from its signature table
         'sigi': {lang: SGL.items(c, (holders or {}).get(c['id']) or {}, lang) for lang in ('en', 'zh')},
         'sigc': {lang: SGL.card(c, (holders or {}).get(c['id']) or {}, lang) for lang in ('en', 'zh')},
-        'sgg': sgg, 'sgn': SB.options(sgg), 'sgt': {lang: SB.say(sgg, lang) for lang in ('en', 'zh')},  # how many signatures one payment carries (scripts/signed_by.py)
+        'sgg': sgg, 'sgn': SB.options(sgg), **({'sgm': SB.maths(sgg)} if SB.maths(sgg) else {}), 'sgt': {lang: SB.say(sgg, lang) for lang in ('en', 'zh')},  # how many signatures one payment carries (scripts/signed_by.py)
     }
 
 
@@ -2127,7 +2127,7 @@ def one_per_chain(rows, n):
 
 # what the watchlist block and the search read of a chain pending listing; the rest of a chain's row is not sent (the home page has a size limit per chain)
 WATCH_KEYS = ('id', 'name', 'zh_name', 'ticker', 'aliases', 'pinyin', 'icon', 'category', 'rank', 'stage', 'listing',
-              'algo', 'sfam', 'ssf', 'sgn', 'mig', 'audit')  # the fields the filters and the search read
+              'algo', 'sfam', 'ssf', 'sgn', 'sgm', 'mig', 'audit')  # the fields the filters and the search read
 
 
 def home_view(v, lang):
@@ -2137,6 +2137,8 @@ def home_view(v, lang):
     keep = ('id', 'icon', 'name', 'zh_name', 'aliases', 'pinyin', 'ticker', 'kind', 'category', 'ht', 'rank', 'stage', 'algo', 'chips', 'fam', 'sfam', 'ssf', 'status', 'schemes', 'sgn',
             'cov', 'prog', 'scope', 'design', 'netw', 'claim', 'basis_grade', 'flags', 'econ')
     h = {k: v[k] for k in keep}
+    if v.get('sgm'):  # two post-quantum signatures: the same kind of mathematics or not (the filter's explanation names the chains)
+        h['sgm'] = v['sgm']
     if v['agility'] != 'unknown':  # the home page carries only a stated value (the client reads a missing one as 'unknown'): size limit
         h['agility'] = v['agility']
     # token economics: the table, filters and tooltips read only the values; each value's source, the note and the check date

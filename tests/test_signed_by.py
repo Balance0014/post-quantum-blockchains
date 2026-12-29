@@ -57,6 +57,15 @@ class SignedBy(unittest.TestCase):
     def test_three_signatures_count_under_both_kinds(self):
         self.assertEqual(SB.options([['default', ['classical_pq_pq']]]), ['both', 'pqs'])
 
+    def test_two_post_quantum_signatures_say_whether_they_share_their_math(self):
+        for same, zh, en in ((True, '数学基础相同', 'same math'), (False, '数学基础不同', 'different math')):
+            for kind in ('pq_pq', 'classical_pq_pq'):
+                gs = SB.groups({'sig_sets': [{'role': 'default', 'family': 'hash', 'signed_by': {'kind': kind, 'same_math': same}}]}, False)
+                self.assertIn(f'（{zh}）', SB.say(gs, 'zh'))
+                self.assertIn(f'({en})', SB.say(gs, 'en'))
+                self.assertEqual((SB.csv_of(gs), SB.maths(gs)), (f'default: {kind}', ['same' if same else 'different']))
+        self.assertEqual({c['id']: SB.maths(groups(c)) for c in CHAINS if SB.maths(groups(c))}.keys(), {c['id'] for c in CHAINS if 'pqs' in SB.options(groups(c))}, 'every chain under this option says it')
+
     def test_one_answer_everywhere(self):
         site = built.site()
         rows = {r['id']: r for r in csv.DictReader(io.StringIO((site / 'data/chains.csv').read_text(encoding='utf-8')))}
@@ -67,7 +76,7 @@ class SignedBy(unittest.TestCase):
             api = site / f"data/chains/{c['id']}.json"
             if api.exists():
                 got = json.loads(api.read_text(encoding='utf-8'))['signatures_per_payment']
-                self.assertEqual([[x['where'] or '', x['kinds']] for x in got], gs, c['id'])
+                self.assertEqual([[x['where'] or '', x['kinds']] for x in got], SB.bare(gs), c['id'])
             for lang, d in (('zh', 'zh/'), ('en', '')):
                 page = site / d / 'chains' / c['id'] / 'index.html'
                 if not page.exists():
