@@ -22056,8 +22056,8 @@
      "role": "founder_core",
      "type": "statement",
      "summary": {
-      "en": "Says Sui passed half a million post-quantum transactions in under 20 days, an estimated 70% of them from DeFi apps. We have not counted them on chain.",
-      "zh": "称 Sui 不到 20 天就有 50 万笔抗量子交易，其中估计约七成来自 DeFi 应用。这个数我们没有在链上数过。"
+      "en": "Says Sui passed 500,000 post-quantum transactions in under 20 days, an estimated 70% of them from DeFi apps. We have not counted them on chain.",
+      "zh": "称 Sui 不到 20 天就有 500,000 笔抗量子交易，其中估计约 70% 来自 DeFi 应用。这个数我们没有在链上数过。"
      },
      "url": "https://x.com/kostascrypto/status/2137527460136677439",
      "checked": "2026-12-29"
