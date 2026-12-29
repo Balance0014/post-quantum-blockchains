@@ -17,6 +17,8 @@ import json
 import re
 from pathlib import Path
 
+import rules
+
 ROOT = Path(__file__).resolve().parents[1]
 TOP_N = 200  # the market-cap cut, the same constant as scripts/rank.py (checked by tests/test_listing.py)
 
@@ -30,19 +32,19 @@ FOUND_BY = ('talked_about', 'submitted')
 LISTED, WATCH = 'listed', 'watch'
 STATUSES = (LISTED, WATCH)
 # The listing bar is three tests (1: the mainnet produces blocks with public block data, the project's own explorer counts;
-# 2: the node code is public; 3: mainnet has run 90 days in a row, a relaunch restarts the count). `missing` may still name the
+# 2: the node code is public; 3: mainnet has run without a break for the days in data/rules.json, a relaunch restarts the count). `missing` may still name the
 # older points (data written before 12-18 does), so CRITERIA keeps them; only BLOCKING keys keep a chain out of the list.
 # An outside proof, disclosure and an audit are not requirements: when missing they show as NOTES on a listed chain (NOTES below),
 # and 'represents' only matters for who may submit.
 CRITERIA = ('code', 'mainnet_90d', 'independent', 'represents', 'disclosure')
 BLOCKING = ('code', 'mainnet_90d')
-LABELS = {
+LABELS = rules.fill_doc({
     'code': {'en': 'Public node code that anyone can run', 'zh': '节点代码公开，任何人能自己跑节点'},
-    'mainnet_90d': {'en': 'Our check that mainnet has run for 90 days in a row', 'zh': '由我们核实主网已连续运行满 90 天'},
+    'mainnet_90d': {'en': 'Our check that mainnet has run for {{mainnet_days}} days in a row', 'zh': '由我们核实主网已连续运行满 {{mainnet_days}} 天'},
     'independent': {'en': 'Block data from more than one source', 'zh': '区块数据不止一个来源'},
     'represents': {'en': 'The submitter speaks for the project', 'zh': '提交人能代表项目'},
     'disclosure': {'en': 'Who is responsible, presale and team coins', 'zh': '谁负责、有没有预售、团队留币'},
-}
+})
 NOTES = {
     'independent': {'en': 'Block data from a single source', 'zh': '区块数据只有一个来源'},
     'disclosure': {'en': 'Responsible party, presale or team coins not all stated', 'zh': '负责人、预售、团队留币没有都写明'},
@@ -131,7 +133,7 @@ def missing(chain):
 def gates(listing, mainnet, quiet=False):
     """The three tests of a chain pending listing as its row on the home page shows them, from the same fields the decision is made from:
     code: the node code is public; main: the mainnet produces blocks ('yes', 'quiet': no recent blocks, 'no': there is no mainnet);
-    days: the 90 days in a row are 'met', counting to eligible_on ('count'), being checked ('check') or not begun ('no')."""
+    days: the days in a row are 'met', counting to eligible_on ('count'), being checked ('check') or not begun ('no')."""
     miss = (listing or {}).get('missing') or []
     days = 'no' if not mainnet else 'met' if 'mainnet_90d' not in miss else 'count' if listing.get('eligible_on') else 'check'
     return {'code': 'code' not in miss, 'main': 'no' if not mainnet else 'quiet' if quiet else 'yes', 'days': days}

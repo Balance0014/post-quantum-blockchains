@@ -19,6 +19,7 @@ import shrink_archive as SA
 import og_published as OGP
 import schema_check
 import listing as LST
+import rules
 import answer as ANS
 import sigline as SGL
 import signed_by as SB
@@ -1692,7 +1693,7 @@ def text_pages():
     (a row of buttons)]}]. A block with faq: true is the section's answer in the FAQPage data, without its label (else the whole body is). lede is optional. "{asof}" in any text becomes the data date, "{top_n}" the market-cap cut (TOP_N)."""
     out = []
     for f in sorted((ROOT / PAGES_DIR).glob('*.json')) if (ROOT / PAGES_DIR).is_dir() else []:
-        doc = json.loads(f.read_text(encoding='utf-8'))
+        doc = rules.fill_doc(json.loads(f.read_text(encoding='utf-8')))  # the words of a rule come from data/rules.json
         where = f'{PAGES_DIR}/{f.name}'
         slug = doc.get('slug', '')
         if not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', slug) or slug in {'chains', 'zh', 'data', 'method', 'about', 'disclaimer', 'x', 'changes',
@@ -2406,7 +2407,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
              'Three categories, from two facts (is there a mainnet; did it start with post-quantum signatures by default): '
              f'chains that need upgrading ({sum(1 for v in views if v["category"] == "needs_upgrade")}: mainnet launched with classical signatures, stage 0 to 4, or 5 once post-quantum becomes the default), '
              f'post-quantum native chains ({sum(1 for v in views if v["category"] == "native")}: post-quantum by default since the current mainnet\'s genesis, always stage 5) and '
-             f'pre-mainnet projects ({sum(1 for v in views if v["category"] == "pre_mainnet")}: testnet or devnet only, designed for post-quantum signatures from the start, stage 0 to 3; pending listing until the mainnet has run for 90 days in a row). '
+             f'pre-mainnet projects ({sum(1 for v in views if v["category"] == "pre_mainnet")}: testnet or devnet only, designed for post-quantum signatures from the start, stage 0 to 3; pending listing until the mainnet has run for {rules.words("mainnet_days")} days in a row). '
              f'Chains that need upgrading are listed when they run their own network among the CoinGecko top {TOP_N} by market cap. {LST.RULE["en"]} '
              f'Outside the top {TOP_N}, a project is listed only when it meets the listing bar ({ORIGIN + base}listing/); until then it is pending listing, shown on its own page and in the watchlist and not counted anywhere above.', '',
              f'Chains that need upgrading among the CoinGecko top {TOP_N} by market cap ({len(top)} chains with their own network): {by_stage(top)}.', '',
@@ -4203,6 +4204,7 @@ def main():
     asset_src = {name: (SITE_SRC / name).read_bytes() for name in ('app.js', 'style.css', 'cards.js', 'address.js')}
     # the one chain search (search.js, PQSearch) goes in front of app.js, which calls it; the 404 page inlines it
     left_js = 'const PQ_LEFT=' + json.dumps([tokens, tok_reasons], ensure_ascii=False, separators=(',', ':')) + ';'
+    asset_src['app.js'] = rules.fill_js(asset_src['app.js'].decode('utf-8')).encode('utf-8')  # {{id.en}}: data/rules.json
     asset_src['app.js'] = SEARCH_JS.encode('utf-8') + b'\n' + SAY_JS.encode('utf-8') + b'\n' + left_js.encode('utf-8') + b'\n' + asset_src['app.js']
     asset_src['style.css'] = min_css(asset_src['style.css'].decode('utf-8')).encode('utf-8')
     css_text = asset_src['style.css'].decode('utf-8')

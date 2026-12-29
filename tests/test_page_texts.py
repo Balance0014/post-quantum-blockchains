@@ -1,10 +1,12 @@
 """Every sentence written in data/pages/*.json is on its built page, in both languages. The three listing tests were written into the questions page
 as a list, and the build dropped every list of that section: the data had them, the page did not, and no check looked (0.7.53).
 Reads the built site (PQ_SITE)."""
-import html, json, os, re, unittest
+import html, json, os, re, sys, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+import rules  # noqa: E402
 SITE = Path(os.environ.get('PQ_SITE') or ROOT / 'site')
 flat = lambda t: re.sub(r'[\W_]+', '', html.unescape(t)).lower()
 
@@ -36,7 +38,7 @@ class PageTexts(unittest.TestCase):
     def test_every_sentence_is_on_its_page(self):
         bad, seen = [], 0
         for f in sorted((ROOT / 'data/pages').glob('*.json')):
-            doc = json.loads(f.read_text(encoding='utf-8'))
+            doc = rules.fill_doc(json.loads(f.read_text(encoding='utf-8')))
             for lang, pre in (('en', ''), ('zh', 'zh/')):
                 p = SITE / pre / doc['slug'] / 'index.html'
                 self.assertTrue(p.exists(), p)
