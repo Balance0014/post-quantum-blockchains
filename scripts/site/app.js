@@ -458,7 +458,7 @@ const UI = {
     cmp_lede: "Up to four chains side by side.",
     cmp_ex: "Example: Bitcoin, Ethereum and Solana. Remove a chain or add your own.", cmp_add: "Add a chain (up to 4)", cmp_full: "Four chains is the most this page compares. Remove one to add another.", cmp_rm: (n) => `Remove ${n}`, cmp_need: "Pick 2 to 4 chains to compare.", cmp_try: "For example:", cmp_change: "Change the chains", cmp_row: "Row", cmp_basis: "Evidence",
     lad_turned: (a, d, b, e) => `Reached out of order: ${a} (${d}) before ${b} (${e})`,
-    cmp_note: "See each chain page for details and line-by-line sources.",
+    cmp_note: "Each chain page has the details and every source.",
     c_stage: "Stage", c_use: "Use today", c_scheme: "Signatures", c_exp: "Exposure data", c_goal: "Target date", c_goal_k: { plan: "planned", set: "scheduled" }, c_goal_w: "For what, on what conditions", c_goal_on: "Usable on mainnet now", c_old5: "Nothing to move: post-quantum addresses since launch", c_old0: "No post-quantum address to move to yet", c_audit: "Outside audit of this code", c_same: "Same for selected chains", lad: { now: "here now", next: "next", none: "no separate date", skip: "not needed", open: "" },
     fx_title: "Missing a chain, or got one wrong?", fx_page: "Page", fx_now: "Listed now", fx_on: "About",
     fx_lede: "Tell us, and include a source. We reply within 2 days and usually decide within 3.",

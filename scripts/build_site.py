@@ -3524,7 +3524,7 @@ def topics_page(pages):
     """/topics/ (0.7.55): every answer page as one row: its question, the answer in one sentence, the day it was last checked. A page joins by carrying
     `topic`: (group, the sentence, the day); it then stays out of the top menu and gets a link back here (tests/test_topics.py)."""
     site, got = ORIGIN + PUBLIC_BASE, [p for p in pages if p.get('topic')]
-    cols = [{'en': 'Question', 'zh': '问题'}, {'en': 'Answer in one sentence', 'zh': '一句话答案'}, {'en': 'Last checked', 'zh': '最近核对'}]
+    cols = [{'en': 'Question', 'zh': '问题'}, {'en': 'Answer', 'zh': '答案'}, {'en': 'Last checked', 'zh': '最近核对'}]
     return {
         'slug': 'topics', 'group': 'research', 'foot': 'data', 'menu': {'en': 'Topics', 'zh': '专题'}, 'nav': {'en': 'Topics', 'zh': '专题'},
         'title': {'en': 'Topics: questions about quantum computers and crypto', 'zh': '专题：量子计算机和加密货币的常见疑问'},
@@ -4020,7 +4020,7 @@ def answer_pages(views, head, asof, gov=None):
     names = lambda cs, lang: join([nm(at[c['id']])[lang] for c in cs], lang)
     pages.append({
         'slug': 'quantum-resistant-privacy-coins', 'group': 'research', 'foot': 'data', 'menu': False,
-        'topic': ('coins', {'en': f'{len(p_new)} small coins were built with post-quantum signatures; Zcash has them only on addresses whose payments are public, Monero not yet.', 'zh': f'{len(p_new)} 个小币从一开始就用；Zcash 只在付款公开的地址上能用，门罗币还没有。'}, pc['reviewed']),
+        'topic': ('coins', {'en': f'{len(p_new)} small coins were built with post-quantum signatures; Zcash has them only on addresses whose payments are public, Monero not yet.', 'zh': f'{len(p_new)} 个小币一开始就用；Zcash 只限付款公开的地址，门罗币还没有。'}, pc['reviewed']),
         'checked': {'en': f"Last checked {say_date(pc['reviewed'], 'en')}. Breaking classical signatures takes a quantum computer far larger than today's.",
                     'zh': f"最近核对 {pc['reviewed']}。现有的量子计算机还破不了传统签名。"},
         'nav': {'en': 'Privacy coins and quantum computers', 'zh': '隐私币与量子计算机'},
