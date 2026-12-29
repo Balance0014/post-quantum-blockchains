@@ -35060,8 +35060,8 @@
    "stage": 2,
    "stage_label": "Proposal",
    "stage_basis": {
-    "en": "SIP-5 (ML-DSA-44) is Final in the official SIP repository. Its account code is merged only in the second client, Axion; nothing is merged in sei-chain, which runs the network.",
-    "zh": "SIP-5（ML-DSA-44）已在官方 SIP 库定为终稿。账户代码只并入了第二个客户端 Axion；运行现在网络的 sei-chain 还没有合并任何代码。"
+    "en": "SIP-5 (ML-DSA-44) is Final in the official SIP repository. Its account code is only in the second client, Axion; the live client, sei-chain, has merged validator keys only, not released.",
+    "zh": "SIP-5（ML-DSA-44）已在官方 SIP 库定为终稿。账户代码只并入了第二个客户端 Axion；现在网络用的 sei-chain 只合并了验证者密钥，还没发布。"
    },
    "algo": {
     "en": "SIP-5 (Final) specifies ML-DSA-44 (standard parameters) for EVM account authorization and validator consensus keys; SLH-DSA-SHA2-192s/192f are inactive pre-registration only, and classical signatures stay valid until a governance cutoff",
@@ -35574,14 +35574,14 @@
    ],
    "checks": [
     {
-     "date": "2026-12-02",
+     "date": "2026-12-29",
      "type": "code",
      "grade": "primary",
-     "name": "sei-chain: no ML-DSA or post-quantum code merged",
-     "zh": "sei-chain：没有合并 ML-DSA 或抗量子代码",
+     "name": "sei-chain: no code for post-quantum accounts",
+     "zh": "sei-chain：没有抗量子账户的代码",
      "status": {
-      "en": "SIP-5 not implemented in code",
-      "zh": "SIP-5 尚未落到代码"
+      "en": "Accounts not implemented",
+      "zh": "账户部分尚未落到代码"
      },
      "source_url": "https://github.com/sei-protocol/sei-chain",
      "nothing_found": true
@@ -35683,8 +35683,8 @@
     }
    ],
    "agility_note": {
-    "en": "Needs SIP-5 in a governance-approved upgrade; its validator code is in open pull requests, none merged.",
-    "zh": "需通过治理批准的升级来实现 SIP-5；验证者部分的代码还在未合并的 PR 中。"
+    "en": "Needs SIP-5 in a governance-approved upgrade; its validator code is merged but not released.",
+    "zh": "需通过治理批准的升级来实现 SIP-5；验证者部分的代码已合并，还没发布。"
    },
    "extra_sources": [
     {
@@ -35712,14 +35712,14 @@
      "supports": "SIP-5 \"Post-Quantum Authorization for EVM Accounts and Validators\" (ML-DSA-44); its status is Final since sips pull request #24, merged 2026-12-22."
     },
     {
-     "en": "Its account code is merged only in the second client, Axion; nothing is merged in sei-chain, which runs the network.",
-     "zh": "账户代码只并入了第二个客户端 Axion；运行现在网络的 sei-chain 还没有合并任何代码。",
+     "en": "Its account code is only in the second client, Axion; the live client, sei-chain, has merged validator keys only, not released.",
+     "zh": "账户代码只并入了第二个客户端 Axion；现在网络用的 sei-chain 只合并了验证者密钥，还没发布。",
      "url": "https://github.com/sei-protocol/axion/pull/370",
      "label": {
       "en": "Axion pull request #370",
       "zh": "Axion 的 PR #370"
      },
-     "supports": "Merged 2026-12-13: \"Add the SIP-5 and same-sender batching prototype\"."
+     "supports": "Merged 2026-12-13: \"Add the SIP-5 and same-sender batching prototype\". The validator keys in sei-chain: pull requests #5189 to #5194, merged 2026-12-28 into release/v6.9."
     }
    ]
   },
