@@ -42,6 +42,21 @@ class Sentence(unittest.TestCase):
         self.assertEqual(SGL.items(c, {}, 'zh')[1:], [('旧密钥', 'BLISS 和 Picnic，链上仍接受')])  # neither is "publicly broken"
         self.assertNotIn('级', SGL.names([rs[0], {**rs[1], 'level': None}], 'zh')[0], 'a level nobody recorded is not guessed')
 
+    def test_contracts_on_a_testnet_are_not_an_account_and_not_mainnet(self):
+        # 0.7.53: BNB Chain's two signatures can be checked by contracts on Chapel alone; "Testnet: ML-DSA" read as accounts, "Contracts can check" as mainnet
+        r = {'scheme': 'ML-DSA', 'params': 'ML-DSA-65', 'role': 'testnet', 'since': {'en': 'Chapel testnet, 2026-12-21'}, 'contracts_on': 'Chapel'}
+        c = {'id': 'x', 'stage': 2, 'kind': 'upgrading', 'network_status': 'mainnet', 'sig_sets': [r]}
+        h = {'classic': {'default': {'en': 'ECDSA', 'zh': 'ECDSA'}}}
+        self.assertIn(('合约能验证', 'Chapel 测试网上的 ML-DSA-65'), SGL.items(c, h, 'zh'))
+        self.assertIn(('Contracts can check', 'ML-DSA-65 on the Chapel testnet'), SGL.items(c, h, 'en'))
+        self.assertFalse([k for k, _ in SGL.items(c, h, 'zh') if k == '测试网'])
+        self.assertEqual(SGL.errors(c, h, DAY), [])
+
+    def test_a_numbered_testnet_is_a_name(self):
+        rs = [{'scheme': 'SLH-DSA', 'params': 'SLH-DSA', 'role': 'dedicated_testnet', 'since': {'en': 'TN14, 2026-12-24'}}]
+        self.assertEqual(SGL.on_nets(rs, 'zh'), 'TN14 上的 SLH-DSA')
+        self.assertEqual(SGL.on_nets(rs, 'en'), 'SLH-DSA on TN14')
+
     def test_the_default_is_classical_below_stage_5_and_post_quantum_at_it(self):
         # 0.7.45: Q-BitX (stage 4) said "Default: Dilithium3 in the desktop and Android wallets"
         c = {'id': 'x', 'stage': 4, 'kind': 'upgrading', 'network_status': 'mainnet', 'sig_sets': [{'scheme': 'ML-DSA', 'params': 'ML-DSA-65', 'role': 'selectable'}]}
