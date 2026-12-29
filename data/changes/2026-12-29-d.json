@@ -23,20 +23,6 @@
    ]
   },
   {
-   "chain": "bnb-chain",
-   "short": {
-    "en": "testnet checks are for contracts",
-    "zh": "测试网的验签只给合约用"
-   },
-   "items": [
-    {
-     "field": "data",
-     "en": "The two testnet signature checks are now listed as checks for contracts. They were listed like account signatures.",
-     "zh": "测试网的两种验签改列为「合约能验证」；原来列得像账户签名。"
-    }
-   ]
-  },
-  {
    "chain": "aptos",
    "short": {
     "en": "ML-DSA-44 is on in devnet",
@@ -61,20 +47,6 @@
      "field": "data",
      "en": "ML-DSA-87 is now listed as experimental code: on the hosted network only the operator can submit transactions. It was listed as a test network.",
      "zh": "ML-DSA-87 改列为实验代码：托管的网络上只有运营方能提交交易；原来列为测试网。"
-    }
-   ]
-  },
-  {
-   "chain": "canton-network",
-   "short": {
-    "en": "use on a test network not shown",
-    "zh": "测试网是否启用没有证据"
-   },
-   "items": [
-    {
-     "field": "data",
-     "en": "ML-DSA-65 is now listed as released code: we found nothing that shows it switched on in a test network. It was listed as testnet.",
-     "zh": "ML-DSA-65 改列为已发布的代码：没有找到测试网已启用的证据；原来列为测试网。"
     }
    ]
   },

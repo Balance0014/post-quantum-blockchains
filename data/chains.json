@@ -2802,7 +2802,7 @@
      "label": "BEP-736"
     }
    ],
-   "last_reviewed": "2026-12-29",
+   "last_reviewed": "2026-12-27",
    "x_talk": [
     {
      "date": "2026-12-27",
@@ -3072,8 +3072,7 @@
     "date": "2026-09-10"
    },
    "searched": [
-    "2026-12-16: BEPs #736 (merged 2026-12-03) and #743 (open), bsc #3917 (open draft) and #3927 (open), BEP-713 (open); BNB Chain blog posts of 2026-12-03, 2026-12-10 and 2026-12-11 read",
-    "2026-12-29: precompiles 0x71 and 0x72 are for contracts only, so the signature table lists them as checks for contracts, not as account signatures"
+    "2026-12-16: BEPs #736 (merged 2026-12-03) and #743 (open), bsc #3917 (open draft) and #3927 (open), BEP-713 (open); BNB Chain blog posts of 2026-12-03, 2026-12-10 and 2026-12-11 read"
    ],
    "sig_sets": [
     {
@@ -3082,7 +3081,7 @@
      "params": "ML-DSA-65 (1952 B, 3309 B)",
      "param_std": true,
      "track": "std",
-     "role": "verify",
+     "role": "testnet",
      "since": {
       "en": "Chapel testnet, 2026-12-21 (Hooke)",
       "zh": "Chapel 测试网，2026-12-21（Hooke）"
@@ -3095,7 +3094,8 @@
      "since_date": "2026-12-21",
      "since_source": "https://docs.bnbchain.org/announce/hooke-bsc/",
      "level": 3,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": null
     },
     {
      "scheme": "SLH-DSA",
@@ -3103,7 +3103,7 @@
      "params": "SHA2-128s (7856 B)",
      "param_std": true,
      "track": "std",
-     "role": "verify",
+     "role": "testnet",
      "since": {
       "en": "Chapel testnet, 2026-12-21 (Hooke)",
       "zh": "Chapel 测试网，2026-12-21（Hooke）"
@@ -3116,7 +3116,8 @@
      "since_date": "2026-12-21",
      "since_source": "https://docs.bnbchain.org/announce/hooke-bsc/",
      "level": 1,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": null
     }
    ],
    "agility_note": {
@@ -4484,7 +4485,7 @@
      "label": "solana-sdk PR #537"
     }
    ],
-   "last_reviewed": "2026-12-27",
+   "last_reviewed": "2026-12-29",
    "closed_unmerged": [
     {
      "name": "Firedancer #9446",
@@ -4525,8 +4526,8 @@
      },
      "source": "https://github.com/solana-foundation/solana-improvement-documents/blob/74c50984158b8fd7271cd4af95e274aa9b0e96e7/proposals/0759-typed-transaction-signers.md#L18",
      "note": {
-      "en": "Typed transaction signers (SIMD-0759, merged on 17 December, status still Idea). Edgenet runs them on a development build of Agave v5.0 under a temporary feature ID. Other code is in open pull requests (solana-sdk #1137, firedancer #13202). The Falcon-512 proposal SIMD-0461 was closed unmerged on 2026-06-17.",
-      "zh": "类型化交易签名者（SIMD-0759，12 月 17 日合并，状态仍是 Idea）。Edgenet 用 Agave v5.0 的开发版本和一个临时功能编号运行它。其他代码在未合并的 PR 里（solana-sdk #1137、firedancer #13202）。Falcon-512 提案 SIMD-0461 已于 2026-06-17 关闭，未合并。"
+      "en": "Typed transaction signers (SIMD-0759, merged on 17 December, status still Idea). Edgenet runs them on a development build of Agave v5.0 under a temporary feature ID. Other code is in open pull requests (solana-sdk #1137, firedancer #13202). The Falcon-512 proposal SIMD-0461 was closed unmerged on 2026-06-17. How many signatures a payment needs was read in solana-sdk at 276d032, not in the build Edgenet runs.",
+      "zh": "类型化交易签名者（SIMD-0759，12 月 17 日合并，状态仍是 Idea）。Edgenet 用 Agave v5.0 的开发版本和一个临时功能编号运行它。其他代码在未合并的 PR 里（solana-sdk #1137、firedancer #13202）。Falcon-512 提案 SIMD-0461 已于 2026-06-17 关闭，未合并。一笔付款要几个签名，读的是 solana-sdk 仓库 276d032 这一份代码，不是 Edgenet 正在跑的那一版。"
      },
      "since_date": "2026-12-17",
      "since_source": "https://web.archive.org/web/20261218030848/https://edgenet.solana.com/",
@@ -12060,7 +12061,7 @@
    "code": {
     "repo": "pqabelian/abec"
    },
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-29",
    "migration": {
     "value": "native",
     "en": "Abelian has used its own lattice-based PQRingCT/PQRingCTX schemes for transfers since the April 2022 genesis, so there are no classical-key coins to move.",
@@ -12120,8 +12121,8 @@
      "break": null,
      "source": "https://github.com/pqabelian/abec/blob/755698837cff63deced40072d6b96d71d663c98b/abecryptox/abecrypto.go#L274-L278",
      "note": {
-      "en": "The project's own design, set out in its white paper; not standardized by NIST. The code started from the PQRingCT library, v0.11.11. PQRingCT was used from genesis; its transactions are rejected from block 340,000. Address key encapsulation uses round-3 Kyber768.",
-      "zh": "项目自研的方案，写在它的白皮书里；不是 NIST 标准算法。代码从 PQRingCT 库 v0.11.11 改来。PQRingCT 从创世起使用，其交易自第 340,000 个区块起被拒绝。地址的密钥封装用第三轮的 Kyber768。"
+      "en": "The project's own design, set out in its white paper; not standardized by NIST. The code started from the PQRingCT library, v0.11.11. PQRingCT was used from genesis; its transactions are rejected from block 340,000. Address key encapsulation uses round-3 Kyber768. How many signatures a payment needs was read in pqringctx at a5290eb.",
+      "zh": "项目自研的方案，写在它的白皮书里；不是 NIST 标准算法。代码从 PQRingCT 库 v0.11.11 改来。PQRingCT 从创世起使用，其交易自第 340,000 个区块起被拒绝。地址的密钥封装用第三轮的 Kyber768。一笔付款要几个签名，读的是 pqringctx 仓库 a5290eb 这一份代码。"
      },
      "since_source": "https://explorer.pqabelian.io/block/300000",
      "level": null,
@@ -23495,7 +23496,7 @@
      "canton-foundation/cips"
     ]
    },
-   "last_reviewed": "2026-12-25",
+   "last_reviewed": "2026-12-29",
    "extra_sources": [
     {
      "label": "Canton v3.7.5: the JCE crypto provider lists ML-DSA-65; Ed25519 stays the default",
@@ -23594,7 +23595,7 @@
      "params": "ML-DSA-65 (1952 B, 3309 B)",
      "param_std": true,
      "track": "std",
-     "role": "experimental",
+     "role": "testnet",
      "since": {
       "en": "Release 3.7.7, 2026-12-08",
       "zh": "3.7.7 版，2026-12-08"
@@ -23602,12 +23603,19 @@
      "since_date": "2026-12-08",
      "source": "https://github.com/digital-asset/canton/blob/3694e3fb1cbb003008975ad4084381003e6e1af9/community/base/src/main/scala/com/digitalasset/canton/crypto/Signing.scala#L1018",
      "note": {
-      "en": "Generally available per the release notes, not the default; use on public networks is not confirmed. The public repository cannot confirm the release code. Incompatible with the experimental version of earlier builds.",
-      "zh": "据发布说明已正式可用，不是默认方案；公共网络上是否有人使用未确认。公开代码仓无法核对该版本的代码。与早期版本里的实验版本不兼容。"
+      "en": "Generally available per the release notes, not the default; use on public networks is not confirmed. The public repository cannot confirm the release code. Incompatible with the experimental version of earlier builds. A third party reported signing with ML-DSA-65 keys on a Canton test network on 15 December 2026, without naming it. How many signatures a payment needs was read in the public repository at 3694e3f.",
+      "zh": "据发布说明已正式可用，不是默认方案；公共网络上是否有人使用未确认。公开代码仓无法核对该版本的代码。与早期版本里的实验版本不兼容。第三方 2026-12-15 称用 ML-DSA-65 密钥在 Canton 的一个测试网上签了名，没说是哪一个。一笔付款要几个签名，读的是公开代码仓 3694e3f 这一份。"
      },
      "since_source": "https://docs.canton.network/global-synchronizer/release-notes/canton-releases/3-7-7",
      "level": 3,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-65"
+      ],
+      "source": "https://github.com/digital-asset/canton/blob/3694e3fb1cbb003008975ad4084381003e6e1af9/community/base/src/main/scala/com/digitalasset/canton/crypto/InteractiveSubmission.scala#L197-L260"
+     }
     }
    ],
    "agility_note": {
