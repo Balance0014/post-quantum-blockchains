@@ -35272,8 +35272,8 @@
      "date": "2026-12-22",
      "type": "proposal",
      "grade": "primary",
-     "name": "SIP-5's status changes from Draft to Final (sips pull request #24, \"Update statuses of SIPs 3,4,5,6\", merged at 17:34 UTC). No SIP-5 code is merged in sei-chain.",
-     "zh": "SIP-5 的状态由草案改为终稿（sips PR #24「Update statuses of SIPs 3,4,5,6」，17:34 UTC 合并）。sei-chain 里还没有合并任何 SIP-5 代码。",
+     "name": "SIP-5's status changes from Draft to Final (sips pull request #24, \"Update statuses of SIPs 3,4,5,6\", merged at 17:34 UTC). At the time, no SIP-5 code was merged in sei-chain.",
+     "zh": "SIP-5 的状态由草案改为终稿（sips PR #24「Update statuses of SIPs 3,4,5,6」，17:34 UTC 合并）。当时 sei-chain 里还没有合并任何 SIP-5 代码。",
      "status": {
       "en": "Merged; SIP-5 is Final, its account code is not in the node yet",
       "zh": "已合并；SIP-5 为终稿，节点里还没有账户那部分代码"
