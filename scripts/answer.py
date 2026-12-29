@@ -27,6 +27,12 @@ def limited(reason):
     return all(LIMIT.search(reason[lang]) for lang in ('en', 'zh'))
 
 
+def own_step(m):
+    """0.7.55: whether a timeline row is the chain's own work (its core developers, foundation, main clients or proposal repository). Only
+    such a row can be the chain's "latest step"; other people's work (type thirdparty, or own: false) stays on the timeline and in Updates."""
+    return m.get('type') != 'thirdparty' and m.get('own') is not False
+
+
 def has_tool(tool):
     """Whether a holder has a sourced wallet or command to switch with, not only a developer library."""
     return (tool or {}).get('use') in HOLDER_TOOLS

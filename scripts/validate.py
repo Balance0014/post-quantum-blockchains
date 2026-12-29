@@ -158,7 +158,8 @@ def timeline_errors(c):
             out.append(f'{w}: status {status!r} marks a negative statement or a closed-without-merge item: delete the row, fold it into its proposal row, or use closed_unmerged')
     # latest_step is the newest dated milestone; without one it has no date, or it is the date of our last check
     ls=c.get('latest_step') or {}
-    dated=[m for m in ms if m.get('date') and m.get('pq')!='none']
+    # 0.7.55: the chain's own step only (answer.own_step): a vault by another company read as if Bitcoin itself could sign that way
+    dated=[m for m in ms if m.get('date') and m.get('pq')!='none' and ANS.own_step(m)]
     if dated:
         top=max(sort_day(m['date']) for m in dated)
         if ls.get('date') not in {m['date'] for m in dated if sort_day(m['date'])==top}:
@@ -448,6 +449,7 @@ def validate_chains():
                 bilingual(m['status'],f'{w}.status')
             https(m.get('source_url'),w)
             require(isinstance(m.get('progress',True),bool),f'progress is true or false: {w}')
+            require(isinstance(m.get('own',True),bool),f'own is true or false: {w}')
             # 0.7.29: every milestone says how it relates to post-quantum: core (the work itself), usability (decides whether post-quantum features can be used) or none (kept in the data, shown nowhere)
             require(m.get('pq') in PQ_CLASSES,f'milestone needs pq core, usability or none: {w}')
             if m.get('pq') in ('core','usability'):

@@ -176,7 +176,7 @@ def flash_items(views, upto, recent=(), days=30, progress_days=7):
 
 # short names for the government timeline image (one line each at legible size); the page keeps the full names
 GOV_SHORT = {'us-nist': ('US · NIST', '美国 · NIST'), 'us-nsa': ('US · NSA', '美国 · NSA'), 'eu': ('EU', '欧盟'), 'uk': ('UK', '英国'),
-             'canada': ('Canada', '加拿大'), 'germany': ('Germany + 17 EU', '德国 + 17 国'), 'australia': ('Australia', '澳大利亚'),
+             'canada': ('Canada', '加拿大'), 'germany': ('Germany + 17 EU', '德国 + 17 国'), 'us-eo': ('US · EO 14412', '美国 · 行政令'), 'australia': ('Australia', '澳大利亚'),
              'india': ('India', '印度')}
 
 

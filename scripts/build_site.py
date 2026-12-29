@@ -594,7 +594,7 @@ def progress(c, checked):
               'url': last.get('source_url'), 'type': last['type']} if last else None
     # the "Latest milestone" column: the newest dated timeline row, our own checks excepted; a row that is not counted as
     # progress (progress: false) still shows there, marked as not counted
-    rows = [m for m in c.get('milestones', []) if m.get('verified', True) and m.get('pq') != 'none' and not m.get('checked') and DATED.match(m.get('date') or '')]
+    rows = [m for m in c.get('milestones', []) if m.get('verified', True) and m.get('pq') != 'none' and not m.get('checked') and ANS.own_step(m) and DATED.match(m.get('date') or '')]
     # 0.7.39: a post-quantum native chain's newest row is one about its post-quantum work, not upkeep, so that the table, the comparison and
     # the home card of native chains (native_activity) name the same one (Raqcoin and QRL had two "latest" on one page)
     if category_of(c) == 'native':
@@ -1054,7 +1054,7 @@ def own_checks(c):
     said "we checked on 2 December" under a header that said 24 December (0.7.41). validate.py check_day_errors compares the two."""
     day, ls, none = c['last_reviewed'], c['latest_step'], c.get('nothing_public')
     dated = lambda x: x and {k: OWN_DAY.sub(day, s) if isinstance(s, str) else s for k, s in x.items()}
-    own = none is not None or not any(m.get('date') for m in c.get('milestones') or [])  # the newest step is a check of ours, not an event
+    own = none is not None or not any(m.get('date') and ANS.own_step(m) for m in c.get('milestones') or [])  # the newest step is a check of ours, not an event
     return {'nothing': none and dict(none, checked=day), 'noview': dated((c.get('network') or {}).get('view_none')),
             'latest': {'date': day if own and ls.get('is_check_date') else ls.get('date'), **(dated if own else dict)({'en': ls.get('text'), 'zh': ls.get('zh')}),
                        'news': ls.get('news'), 'checked': bool(ls.get('is_check_date'))}}
@@ -1148,7 +1148,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'net': {'status': n.get('status', 'unknown'), 'q': (b.get('queried_at_utc') or net.get('checked_at_utc')), 'run': net.get('checked_at_utc'), 'threshold': n.get('threshold_min'), 'block': block, 'code': code,
                 'reason': c['network'].get('no_probe_reason'), 'own': c['network'].get('source_kind'), 'check': xchk},
         'timeline': [{'date': m.get('date'), 'type': m['type'], 'grade': m.get('grade', 'primary'), 'en': m['name'].replace('`', ''), 'zh': (m.get('zh') or '').replace('`', '') or None,
-                      'status': m.get('status'), 'news': m.get('news'), 'url': m.get('source_url'), 'arc': archived(m.get('source_url')), 'checked': bool(m.get('checked')), 'np': m.get('progress') is False,
+                      'status': m.get('status'), 'news': m.get('news'), 'url': m.get('source_url'), 'arc': archived(m.get('source_url')), 'checked': bool(m.get('checked')), 'np': m.get('progress') is False, **({'own': False} if m.get('own') is False else {}),
                       'grp': m.get('group'),
                       # 0.7.14 (A8): a mainnet step of a chain whose mainnet has no post-quantum signatures yet is a plan, and is tagged "Planned";
                       # 0.7.30: never one whose own status says it is live (contract-level checks on Stellar and X Layer, a mainnet's launch)
@@ -2065,7 +2065,7 @@ STREAM_TYPES = ('mainnet', 'testnet', 'wallet', 'code', 'proposal', 'thirdparty'
 def checked_step(v):
     """"Latest step on this chain", shown beside a post on X: the chain's newest step on record, something that exists (code, a proposal, a testnet,
     mainnet), not a plan or a statement; where the chain has only those, the newest of them. None when nothing is on record."""
-    rows = [t for t in v['timeline'] if DATED.match(t.get('date') or '') and not t.get('checked')]
+    rows = [t for t in v['timeline'] if DATED.match(t.get('date') or '') and not t.get('checked') and ANS.own_step(t)]
     t = max([t for t in rows if t['type'] != 'research'] or rows, key=lambda t: day_of(t['date']), default=None)
     return {'d': t['date'], 't': t.get('news') or {'en': t['en'], 'zh': t.get('zh') or t['en']}} if t else None
 
@@ -3959,7 +3959,7 @@ def answer_pages(views, head, asof, gov=None):
         # 0.7.30: the first sentence answers "will quantum computing break Bitcoin?"; both halves are the two sources of the first section
         'lede': {'en': "Today's quantum computers cannot break Bitcoin's signatures: none is powerful enough (NIST, October 2026). A large enough one could work out a private key from its public key (BIP-360), so coins whose public key is already on chain would be reached first.",
                  'zh': '现在的量子计算机还破解不了比特币的签名：足够强的还没造出来（NIST，2026 年 10 月）。以后够强了，能从公钥推出私钥（BIP-360），所以公钥已经公开的币最先受影响。'},
-        'nums': [{'n': {'en': 'None yet', 'zh': '还没有'}, 't': {'en': 'can break the signatures in use', 'zh': '能破解现用签名的量子计算机'}, 's': {'en': 'NIST, October 2026', 'zh': 'NIST，2026 年 10 月'}, 'href': IR8547_URL},
+        'nums': [{'n': {'en': 'None yet', 'zh': '目前没有'}, 't': {'en': 'can break the signatures in use', 'zh': '能破解现用签名的量子计算机'}, 's': {'en': 'NIST, October 2026', 'zh': 'NIST，2026 年 10 月'}, 'href': IR8547_URL},
                  {'n': {'en': f'{no_use} of {total}', 'zh': f'{no_use} 条'}, 't': {'en': 'chains have no post-quantum signatures on mainnet', 'zh': '链的主网还不能用抗量子签名'}, 's': {'en': f"as of {say_date(asof, 'en')}", 'zh': f'本站收录 {total} 条，截至 {asof}'}, 'href': site + 'quantum-resistant-blockchains/'},
                  *([{'n': {'en': btc_n[0], 'zh': btc_n[1]}, 't': {'en': 'BTC sit where the public key is already on chain', 'zh': 'BTC 的公钥已经公开'}, 's': {'en': f"{btc['expo']['publisher']}, {say_date(btc['expo']['date'], 'en')}", 'zh': f"{btc['expo'].get('publisher_zh') or btc['expo']['publisher']}，{btc['expo']['date']}"}, 'href': site + 'quantum-threat/#exposed'}] if btc_n else [])],
         'sections': [
