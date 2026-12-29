@@ -12896,8 +12896,8 @@
      "break": null,
      "source": "https://github.com/quantumcoinproject/circl/blob/57ce7ca0b2eda9c9277790eb76ecacf16a3c28c9/sign/hybridedmldsaslhdsa5/hybridedmldsaslhdsa5.go#L366-L374",
      "note": {
-      "en": "Scheme ID 5. Full mode only; NIST security category 5 for each post-quantum component. The classical Ed25519 signature must also verify.",
-      "zh": "方案编号 5。只有完整模式；每个抗量子组件都是 NIST 安全类别 5。传统的 Ed25519 签名也必须验证通过。"
+      "en": "Scheme ID 5. Full mode only; NIST security category 5 for each post-quantum component. The classical Ed25519 signature must also verify. Optional in normal use; in the emergency mode, only IDs 4 and 5 are accepted.",
+      "zh": "方案编号 5。只有完整模式；每个抗量子组件都是 NIST 安全类别 5。传统的 Ed25519 签名也必须验证通过。平时可以选；开了应急模式，就只收编号 4 和 5。"
      },
      "since_source": "https://github.com/quantumcoinproject/quantum-coin-go/blob/v2.0.86/crypto/cryptobase/cryptobase.go#L290-L307",
      "since_date": "2026-02-03",
@@ -12929,8 +12929,8 @@
      "break": null,
      "source": "https://github.com/quantumcoinproject/circl/blob/57ce7ca0b2eda9c9277790eb76ecacf16a3c28c9/sign/hybridedmldsaslhdsa/hybridedmldsaslhdsa.go#L388-L395",
      "note": {
-      "en": "Scheme ID 4, the full mode of the default scheme: Ed25519, ML-DSA-44 and SLH-DSA must all verify.",
-      "zh": "方案编号 4，默认方案的完整模式：Ed25519、ML-DSA-44 和 SLH-DSA 三个都要验证通过。"
+      "en": "Scheme ID 4, the full mode of the default scheme: Ed25519, ML-DSA-44 and SLH-DSA must all verify. Optional in normal use; in the emergency mode, only IDs 4 and 5 are accepted.",
+      "zh": "方案编号 4，默认方案的完整模式：Ed25519、ML-DSA-44 和 SLH-DSA 三个都要验证通过。平时可以选；开了应急模式，就只收编号 4 和 5。"
      },
      "since_source": "https://github.com/quantumcoinproject/quantum-coin-go/blob/v2.0.86/crypto/cryptobase/cryptobase.go#L290-L307",
      "since_date": "2026-02-03",
