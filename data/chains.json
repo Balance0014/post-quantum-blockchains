@@ -39,8 +39,8 @@
    "stage": 2,
    "stage_label": "Proposal",
    "stage_basis": {
-    "en": "BIP-360, a new output type hiding the public key, is merged as Draft and adds no post-quantum signature; BIP-361 (migration, retiring old signatures) is also merged as Draft.",
-    "zh": "BIP-360（隐藏公钥的新输出类型）已以草案状态合并，不含抗量子签名；BIP-361（迁移和旧签名退役）也已以草案状态合并。"
+    "en": "BIP-360, a new address type that hides the public key, is merged as Draft and adds no post-quantum signature; BIP-361 (migration, retiring old signatures) is also merged as Draft.",
+    "zh": "BIP-360（把公钥藏起来的新地址类型）已以草案状态合并，不含抗量子签名；BIP-361（迁移和停用旧签名）也已以草案状态合并。"
    },
    "algo": {
     "en": "No post-quantum account signatures yet; BIP-360 hides public keys but adds no signature scheme",
@@ -85,14 +85,13 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-25",
-    "text": "Starknet Innovation’s December 25 status note says its PQB vault was open on Bitcoin mainnet to users with a supported wallet. It lists two completed withdrawals, both in December and both with a Ledger, and no outside audit, and says to deposit only what you can afford to lose. On 26 December we read that deposits were switched on; the page gives no opening date.",
-    "zh": "Starknet Innovation 的 12 月 25 日状态文档称，其 PQB 金库已在比特币主网向使用兼容钱包的用户开放。有记录的完整取款有两笔，都在 12 月、都用 Ledger，没有外部审计，并提醒只存亏得起的数目。12 月 26 日我们读到存款开关是开着的；哪天开放的，原文没写。",
-    "is_check_date": false,
+    "date": "2026-12-19",
+    "text": "James O'Beirne posts Hashstone, a rival to Waystone: P2MR outputs that can use hash-based SHRINCS, secp521r1 (a larger classical curve), or today's secp256k1 on its own. Waystone would not allow secp256k1 alone in the new outputs.",
+    "zh": "James O'Beirne 发布 Hashstone，与 Waystone 是两套并列的方案：P2MR 输出可以用哈希签名 SHRINCS、secp521r1（更大的传统曲线），也可以单用现在的 secp256k1。Waystone 不允许在新输出里单用 secp256k1。",
     "pq": "core",
     "news": {
-     "en": "Starknet Innovation’s December 25 note says its quantum-resistant Bitcoin vault was open to supported wallets and gives no opening date.",
-     "zh": "Starknet Innovation 的 12 月 25 日文档称，比特币抗量子金库已向兼容钱包用户开放，未注明首次开放日期。"
+     "en": "A rival Bitcoin design would add quantum-resistant signatures and keep today's usable on their own. Forum draft only.",
+     "zh": "比特币又有一套方案：加入抗量子签名，现在的签名也能继续单独用；只是论坛上的草案。"
     }
    },
    "milestones": [
@@ -501,7 +500,8 @@
      "news": {
       "en": "AI research notes on an early Bitcoin quantum-resistant design suggest rules and report no break; the design had already been revised.",
       "zh": "一份 AI 写的研究笔记审了比特币抗量子设计的早期版本，提了规则建议，没有说被攻破；那份设计此前已经改版。"
-     }
+     },
+     "own": false
     },
     {
      "date": "2026-12-25",
@@ -523,8 +523,8 @@
      "checked": false,
      "pq": "core",
      "news": {
-      "en": "Starknet Innovation’s December 25 note says its quantum-resistant Bitcoin vault was open to supported wallets and gives no opening date.",
-      "zh": "Starknet Innovation 的 12 月 25 日文档称，比特币抗量子金库已向兼容钱包用户开放，未注明首次开放日期。"
+      "en": "Starknet Innovation says its own quantum-resistant vault takes bitcoin from supported wallets. It is a third-party product; Bitcoin itself is unchanged.",
+      "zh": "Starknet Innovation 说它做的抗量子金库已向兼容钱包开放。这是第三方产品，比特币本身没有变。"
      }
     }
    ],
@@ -948,8 +948,8 @@
    },
    "basis_parts": [
     {
-     "en": "BIP-360, a new output type hiding the public key, is merged as Draft and adds no post-quantum signature;",
-     "zh": "BIP-360（隐藏公钥的新输出类型）已以草案状态合并，不含抗量子签名；",
+     "en": "BIP-360, a new address type that hides the public key, is merged as Draft and adds no post-quantum signature;",
+     "zh": "BIP-360（把公钥藏起来的新地址类型）已以草案状态合并，不含抗量子签名；",
      "url": "https://github.com/bitcoin/bips/blob/e7263a4cfe500c89e4269889244606953691ca33/bip-0360.mediawiki",
      "label": {
       "en": "BIP-360 text",
@@ -959,7 +959,7 @@
     },
     {
      "en": "BIP-361 (migration, retiring old signatures) is also merged as Draft.",
-     "zh": "BIP-361（迁移和旧签名退役）也已以草案状态合并。",
+     "zh": "BIP-361（迁移和停用旧签名）也已以草案状态合并。",
      "url": "https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki",
      "label": {
       "en": "BIP-361 text",
@@ -1611,8 +1611,8 @@
      "progress": false,
      "pq": "core",
      "news": {
-      "en": "Circle opened a registry where Ethereum addresses can record a quantum-resistant public key; it does not protect funds.",
-      "zh": "Circle 开放登记处，以太坊地址可以登记抗量子公钥；它不保护资金。"
+      "en": "Circle opened a registry where Ethereum addresses can record a quantum-resistant public key; it does not protect funds, and Ethereum itself is unchanged.",
+      "zh": "Circle 开放登记处，以太坊地址可以登记抗量子公钥；它不保护资金，以太坊本身没有变。"
      }
     },
     {
@@ -1630,8 +1630,8 @@
      "progress": false,
      "pq": "core",
      "news": {
-      "en": "A third party made a quantum-resistant multi-signature wallet available on Ethereum; it is not audited.",
-      "zh": "第三方在以太坊上放了一个抗量子多签钱包，还没有审计。"
+      "en": "A third party, BermudaBay, put its quantum-resistant multi-signature wallet on Ethereum; it is not audited, and Ethereum itself is unchanged.",
+      "zh": "第三方 BermudaBay 在以太坊上放了自己做的抗量子多签钱包，还没有审计；以太坊本身没有变。"
      }
     },
     {
@@ -1693,8 +1693,8 @@
      "progress": false,
      "pq": "core",
      "news": {
-      "en": "Aragon, a third party, made a quantum-resistant multisig available to teams on Ethereum.",
-      "zh": "第三方 Aragon 在以太坊上线供团队使用的抗量子多签。"
+      "en": "Aragon, a third party, made its quantum-resistant multisig available to teams on Ethereum; Ethereum itself is unchanged.",
+      "zh": "第三方 Aragon 在以太坊上线供团队使用的抗量子多签；以太坊本身没有变。"
      }
     },
     {
@@ -5497,8 +5497,8 @@
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "stage_basis": {
-    "en": "Since NU8 (block 3,685,000, 2026-12-17), holders can move ZEC into post-quantum outputs that only a Bonsai signature can spend. Older addresses still use classical keys.",
-    "zh": "自 NU8（2026-12-17，第 3,685,000 个区块）起，持币人可把 ZEC 转入抗量子透明输出，只有 Bonsai 签名能花。原有地址仍用传统密钥。"
+    "en": "Since NU8 (2026-12-17), holders can move ZEC to a new post-quantum transparent address, where amounts are public. ZEC that is not moved still uses classical signatures.",
+    "zh": "自 NU8（2026-12-17）起，可以把 ZEC 转到新的抗量子透明地址，转过去后金额公开；不转的还是传统签名。"
    },
    "algo": {
     "en": "Bonsai: SPHINCS+-derived stateless hash-based signature, non-standard parameters (not FIPS 205); draft ZIP 274",
@@ -15078,13 +15078,13 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-18",
-    "text": "The author of the Universal Post-Quantum Vault, a third-party contract design, lists transactions that checked SLH-DSA-SHA2-128s signatures on mainnet; its revision of 18 December adds an experimental SHRINCS plug-in.",
-    "zh": "第三方合约设计 Universal Post-Quantum Vault 的作者列出了几笔在主网上验过 SLH-DSA-SHA2-128s 的交易；12 月 18 日的修订加入实验性的 SHRINCS 插件。",
+    "date": "2026-12-16",
+    "text": "CHIP-2026-12_PQR, a post-quantum readiness roadmap, is posted for discussion (version 1.0.1 followed on 18 December). It is informational: steps that need no upgrade, then native signatures (CHIP-2026-06) and a way to move existing keys (CHIP-2026-12_PQKM, active research). It sets no activation date.",
+    "zh": "抗量子准备路线图 CHIP-2026-12_PQR 发布讨论（12 月 18 日更新到 1.0.1 版）。它只供参考：先做不用升级网络的步骤，再做原生签名（CHIP-2026-06）和现有密钥的迁移办法（CHIP-2026-12_PQKM，仍在研究）。没有激活日期。",
     "pq": "core",
     "news": {
-     "en": "A third-party Bitcoin Cash vault design lists mainnet transactions that checked quantum-resistant SLH-DSA signatures.",
-     "zh": "比特币现金一套第三方保险库的作者，公布了主网上验过抗量子签名的几笔交易。"
+     "en": "Bitcoin Cash developers posted a roadmap for quantum-resistant signatures and for moving existing keys; no activation date.",
+     "zh": "比特币现金开发者发布抗量子签名和密钥迁移的路线图；没有激活日期。"
     }
    },
    "milestones": [
@@ -15236,8 +15236,8 @@
      "progress": false,
      "pq": "core",
      "news": {
-      "en": "A third-party Bitcoin Cash wallet, PQVault, keeps coins in contracts that need a quantum-resistant SLH-DSA signature; not audited.",
-      "zh": "第三方比特币现金钱包 PQVault 把币放进要抗量子 SLH-DSA 签名才能动用的合约；还没有审计。"
+      "en": "A third-party Bitcoin Cash wallet, PQVault, keeps coins in contracts that need a quantum-resistant SLH-DSA signature; not audited, not part of the protocol.",
+      "zh": "第三方比特币现金钱包 PQVault 把币放进要抗量子 SLH-DSA 签名才能动用的合约；还没有审计，也不属于协议。"
      }
     },
     {
@@ -15296,8 +15296,8 @@
      "verified": true,
      "pq": "core",
      "news": {
-      "en": "A third-party Bitcoin Cash vault design lists mainnet transactions that checked quantum-resistant SLH-DSA signatures.",
-      "zh": "比特币现金一套第三方保险库的作者，公布了主网上验过抗量子签名的几笔交易。"
+      "en": "A third-party Bitcoin Cash vault design lists mainnet transactions that checked quantum-resistant SLH-DSA signatures; Bitcoin Cash itself is unchanged.",
+      "zh": "比特币现金一套第三方保险库的作者，公布了主网上验过抗量子签名的几笔交易；比特币现金本身没有变。"
      },
      "progress": false
     }
@@ -20944,8 +20944,8 @@
      ],
      "progress": false,
      "news": {
-      "en": "A third-party Stellar wallet with quantum-resistant ML-DSA keys reached mainnet in beta, not yet audited.",
-      "zh": "一个用抗量子 ML-DSA 密钥的第三方 Stellar 钱包在主网推出测试版，尚未审计。"
+      "en": "A third-party Stellar wallet with quantum-resistant ML-DSA keys reached mainnet in beta, not yet audited; it is not part of the protocol.",
+      "zh": "一个用抗量子 ML-DSA 密钥的第三方 Stellar 钱包在主网推出测试版，尚未审计；它不属于协议。"
      },
      "verified": true,
      "pq": "core"
@@ -21055,8 +21055,8 @@
      ],
      "progress": false,
      "news": {
-      "en": "MoneyGram and Crossmint moved 1 MGUSD on Stellar's mainnet with a quantum-resistant ML-DSA-87 signature.",
-      "zh": "MoneyGram 和 Crossmint 在 Stellar 主网上用抗量子的 ML-DSA-87 签名转了 1 MGUSD。"
+      "en": "MoneyGram and Crossmint moved 1 MGUSD on Stellar's mainnet with a quantum-resistant ML-DSA-87 signature; Stellar itself is unchanged.",
+      "zh": "MoneyGram 和 Crossmint 在 Stellar 主网上用抗量子 ML-DSA-87 签名转了 1 MGUSD；Stellar 没有变。"
      },
      "verified": true,
      "pq": "core"
@@ -23245,8 +23245,8 @@
     "zh": "官方钱包开发包 Wallet SDK 1.9.0 可以用 ML-DSA-65 密钥开户并签交易（PR #3197）。",
     "pq": "core",
     "news": {
-     "en": "Canton's official wallet toolkit for developers can now sign with quantum-resistant ML-DSA-65 keys.",
-     "zh": "Canton 官方的钱包开发包现在能用抗量子的 ML-DSA-65 密钥签名。"
+     "en": "Canton's official wallet toolkit for developers can now sign with quantum-resistant ML-DSA-65 keys; use on MainNet is not confirmed.",
+     "zh": "Canton 官方的钱包开发包现在能用抗量子的 ML-DSA-65 密钥签名；主网上能不能用还没核实到。"
     }
    },
    "milestones": [
@@ -23443,8 +23443,8 @@
      "verified": true,
      "pq": "core",
      "news": {
-      "en": "Canton's official wallet toolkit for developers can now sign with quantum-resistant ML-DSA-65 keys.",
-      "zh": "Canton 官方的钱包开发包现在能用抗量子的 ML-DSA-65 密钥签名。"
+      "en": "Canton's official wallet toolkit for developers can now sign with quantum-resistant ML-DSA-65 keys; use on MainNet is not confirmed.",
+      "zh": "Canton 官方的钱包开发包现在能用抗量子的 ML-DSA-65 密钥签名；主网上能不能用还没核实到。"
      },
      "extra_sources": [
       "https://github.com/canton-network/wallet/releases/tag/%40canton-network%2Fwallet-sdk%401.9.0",
@@ -25158,13 +25158,13 @@
     "zh": "两个未合并的 PR 要给 Polygon 的节点软件 bor 分别加入 ML-DSA-65 和 SLH-DSA 验签预编译；Polygon Labs 称验证已在开发网上线，接下来是 Amoy 测试网。"
    },
    "latest_step": {
-    "date": "2026-12-22",
-    "text": "Aragon, a third party, says its post-quantum multisig is live on Polygon: a team adds a contract that checks a post-quantum signature beside its present ECDSA multisig. By default both must approve; a team can add a slower path that needs only the old multisig. Zama is the first user. It is not part of the protocol and does not change the stage.",
-    "zh": "第三方 Aragon 称它的抗量子多签已在 Polygon 上线：团队在现有的 ECDSA 多签旁加一个验证抗量子签名的合约，默认要两边都批准才能动用；团队也可以另开一条较慢的通道，只需原来的多签。Zama 是第一个使用者。它不属于协议，不改变阶段。",
+    "date": "2026-12-03",
+    "text": "Polygon Labs blog: verification live on a devnet",
+    "zh": "Polygon Labs 博客：验证已在开发网上线",
     "pq": "core",
     "news": {
-     "en": "Aragon, a third party, made a quantum-resistant multisig available to teams on Polygon.",
-     "zh": "第三方 Aragon 在 Polygon 上线供团队使用的抗量子多签。"
+     "en": "Polygon said quantum-resistant signature checks are live on a development network; a roadmap is promised.",
+     "zh": "Polygon 称抗量子签名验证已在开发网上线；并承诺发布路线图。"
     }
    },
    "milestones": [
@@ -25225,8 +25225,8 @@
      "progress": false,
      "pq": "core",
      "news": {
-      "en": "Aragon, a third party, made a quantum-resistant multisig available to teams on Polygon.",
-      "zh": "第三方 Aragon 在 Polygon 上线供团队使用的抗量子多签。"
+      "en": "Aragon, a third party, made its quantum-resistant multisig available to teams on Polygon; Polygon itself is unchanged.",
+      "zh": "第三方 Aragon 在 Polygon 上线供团队使用的抗量子多签；Polygon 本身没有变。"
      }
     }
    ],
@@ -26818,8 +26818,8 @@
     "zh": "v0.0.8.2 发布说明把主网升级高度列为第 79,227,000 个区块。合约可以验证 ML-DSA-65 和 SLH-DSA-SHA2-128s 签名；账户签名还是用 ECDSA。",
     "pq": "core",
     "news": {
-     "en": "X Layer's mainnet began to let contracts verify quantum-resistant signatures.",
-     "zh": "X Layer 主网上，合约可以验证抗量子签名了。"
+     "en": "X Layer contracts on mainnet can now check quantum-resistant signatures; account signatures did not change.",
+     "zh": "X Layer 主网上，合约可以验证抗量子签名了；账户签名没有变。"
     },
     "is_check_date": false
    },
@@ -26858,13 +26858,14 @@
      "name": "Node release xlayer-reth v0.0.8 carries the code of both signature checks, ML-DSA-65 and SLH-DSA-SHA2-128s, for contracts. Its notes do not mention them.",
      "zh": "节点版本 xlayer-reth v0.0.8 已带上 ML-DSA-65 和 SLH-DSA-SHA2-128s 两种验签的代码，供合约使用；发布说明没有提到。",
      "status": {
-      "en": "Released; switched on at the testnet the next day",
-      "zh": "已发布；第二天在测试网启用"
+      "en": "Released; the next day the testnet turned on signature checks for contracts, not for accounts",
+      "zh": "已发布；第二天测试网打开的是合约验签，账户还不能用"
      },
      "source_url": "https://github.com/okx/xlayer-reth/releases/tag/v0.0.8",
      "extra_sources": [
       "https://github.com/okx/xlayer-reth/commit/28955d748f30a675f4becef9b302812da5ed1483",
-      "https://github.com/okx/optimism/commit/120ff7348d96647b9404e779fdc77a734d9c706f"
+      "https://github.com/okx/optimism/commit/120ff7348d96647b9404e779fdc77a734d9c706f",
+      "https://www.okx.com/learn/x-layer-post-quantum-verifiable"
      ],
      "verified": true,
      "progress": false,
@@ -26953,8 +26954,8 @@
       "https://github.com/okx/xlayer-reth/releases/tag/v0.0.8.2"
      ],
      "news": {
-      "en": "X Layer's mainnet began to let contracts verify quantum-resistant signatures.",
-      "zh": "X Layer 主网上，合约可以验证抗量子签名了。"
+      "en": "X Layer contracts on mainnet can now check quantum-resistant signatures; account signatures did not change.",
+      "zh": "X Layer 主网上，合约可以验证抗量子签名了；账户签名没有变。"
      },
      "checked": false
     }
@@ -30954,8 +30955,8 @@
    },
    "agility": "unknown",
    "note": {
-    "en": "The project contradicts itself: its README, the most recently changed of the three, says mainnet is running, while its whitepaper and docs/NETWORK.md say it is in the testnet phase and that the launch will be announced. All network data comes from the project's own node and explorer; its README says the team operates all six validators. The node’s public interface returns truncated public keys and signatures, so we could not read a full signature, and block signatures could not be read from the public RPC. No responsible person is named. The published node code was not matched to the running program.",
-    "zh": "项目说法互相矛盾：README（改得最晚）写主网在运行，白皮书和 docs/NETWORK.md 写的是处于测试网阶段、主网上线另行公布。所有网络数据都来自项目自己的节点和浏览器；README 写明 6 个验证节点都由团队运行。节点 RPC 把公钥和签名截短显示，我们读不到完整签名，公开 RPC 也读不到区块签名。没有写明负责人。公开的节点代码还没有和运行中的程序对应起来。"
+    "en": "Mainnet is running: we read a transaction on it signed with Dilithium3 (block 535,877), so the stage is 5. The project's README also says mainnet is running; its whitepaper and docs/NETWORK.md still say testnet phase. All network data comes from the project's own node and explorer; its README says the team operates all six validators. The node’s public interface returns truncated public keys and signatures, so we could not read a full signature, and block signatures could not be read from the public RPC. No responsible person is named. The published node code was not matched to the running program.",
+    "zh": "主网在运行：我们读到了主网上用 Dilithium3 签名的交易（区块 535,877），所以是第 5 阶段。项目的 README 也写主网在运行；白皮书和 docs/NETWORK.md 还写着测试网阶段。所有网络数据都来自项目自己的节点和浏览器；README 写明 6 个验证节点都由团队运行。节点 RPC 把公钥和签名截短显示，我们读不到完整签名，公开 RPC 也读不到区块签名。没有写明负责人。公开的节点代码还没有和运行中的程序对应起来。"
    },
    "four": {
     "today": {
@@ -30963,8 +30964,8 @@
      "zh": "交易用 Dilithium3（第三轮版本）签名，节点只接受这一种。2026-12-15 的一笔主网交易（区块 535,877）转移 1,000 QAU，签名类型为 dilithium3。我们读到的交易都来自同一个地址（nonce 84），所以不能说明项目方以外的持币人在使用。"
     },
     "watch": {
-     "en": "The project contradicts itself: its README, the most recently changed of the three, says mainnet is running, while its whitepaper and docs/NETWORK.md say it is in the testnet phase and that the launch will be announced. All network data comes from the project's own node and explorer; its README says the team operates all six validators. The node’s public interface returns truncated public keys and signatures, so we could not read a full signature, and block signatures could not be read from the public RPC. No responsible person is named. The published node code was not matched to the running program.",
-     "zh": "项目说法互相矛盾：README（改得最晚）写主网在运行，白皮书和 docs/NETWORK.md 写的是处于测试网阶段、主网上线另行公布。所有网络数据都来自项目自己的节点和浏览器；README 写明 6 个验证节点都由团队运行。节点 RPC 把公钥和签名截短显示，我们读不到完整签名，公开 RPC 也读不到区块签名。没有写明负责人。公开的节点代码还没有和运行中的程序对应起来。"
+     "en": "Mainnet is running: we read a transaction on it signed with Dilithium3 (block 535,877), so the stage is 5. The project's README also says mainnet is running; its whitepaper and docs/NETWORK.md still say testnet phase. All network data comes from the project's own node and explorer; its README says the team operates all six validators. The node’s public interface returns truncated public keys and signatures, so we could not read a full signature, and block signatures could not be read from the public RPC. No responsible person is named. The published node code was not matched to the running program.",
+     "zh": "主网在运行：我们读到了主网上用 Dilithium3 签名的交易（区块 535,877），所以是第 5 阶段。项目的 README 也写主网在运行；白皮书和 docs/NETWORK.md 还写着测试网阶段。所有网络数据都来自项目自己的节点和浏览器；README 写明 6 个验证节点都由团队运行。节点 RPC 把公钥和签名截短显示，我们读不到完整签名，公开 RPC 也读不到区块签名。没有写明负责人。公开的节点代码还没有和运行中的程序对应起来。"
     },
     "can": {
      "en": "Nothing to move. The project's website offers an official wallet with Dilithium accounts (Android, Chrome, Edge, Firefox); we have not tried it. Developers can build the node or use the Go and TypeScript SDKs. Quantaureum has no public staking and no exchange listing. Do not send QAU to an address made the Ethereum way, for example by MetaMask. Coins there are lost for good.",
@@ -35903,14 +35904,11 @@
     "zh": "Gnosis 2026-11-04 的文章介绍了一个演示：在一条测试用的 rollup 上验证 Falcon 签名，再用于以太坊主网上的一个合约。它讲的是以太坊上的应用，不是 Gnosis Chain 自己签名的计划。治理论坛 12 月 11 日有一份申请经费的提案，还没有结果：清点能动用 DAO 钱包、跨链桥和质押合约的密钥，并在钱包的测试副本上演练抗量子签名。它不改链本身的签名。阶段仍为 0。"
    },
    "latest_step": {
-    "date": "2026-12-18",
-    "text": "BermudaBay, a third party, lists its wallet contract Safu on Gnosis Chain and Ethereum: an existing account of the “Safe” wallet can switch its owners to hash-based leanSPHINCS keys and keep its address. BermudaBay is still asking for audit quotes. It is not part of the protocol and does not change the stage.",
-    "zh": "第三方 BermudaBay 公布钱包合约 Safu 在 Gnosis Chain 和以太坊上的地址：现有的「Safe」多签账户可以把主人的密钥换成基于哈希的 leanSPHINCS，钱包地址不变。BermudaBay 还在为它找审计。它不属于协议，不改变阶段。",
+    "date": "2026-12-23",
+    "text": "As of 2026-12-23, no public post-quantum work found in Gnosis Chain's own code or documentation. Wallets made by other teams and a demo on another network do not change this chain.",
+    "zh": "截至 2026-12-23 未找到公开的抗量子工作（Gnosis Chain 自己的代码和文档）。别的团队做的钱包、在别的网络上做的演示，都不改变这条链。",
     "pq": "core",
-    "news": {
-     "en": "A third party made a quantum-resistant multi-signature wallet available on Gnosis Chain; it is not audited.",
-     "zh": "第三方在 Gnosis Chain 上放了一个抗量子多签钱包，还没有审计。"
-    }
+    "is_check_date": true
    },
    "milestones": [
     {
@@ -35948,8 +35946,8 @@
      "progress": false,
      "pq": "core",
      "news": {
-      "en": "A third party made a quantum-resistant multi-signature wallet available on Gnosis Chain; it is not audited.",
-      "zh": "第三方在 Gnosis Chain 上放了一个抗量子多签钱包，还没有审计。"
+      "en": "A third party, BermudaBay, put its quantum-resistant multi-signature wallet on Gnosis Chain; it is not audited, and Gnosis Chain itself is unchanged.",
+      "zh": "第三方 BermudaBay 在 Gnosis Chain 上放了自己做的抗量子多签钱包，还没有审计；Gnosis Chain 本身没有变。"
      }
     }
    ],
@@ -36276,8 +36274,8 @@
      "progress": false,
      "pq": "core",
      "news": {
-      "en": "Aragon, a third party, made a quantum-resistant multisig available to teams on Monad.",
-      "zh": "第三方 Aragon 在 Monad 上线供团队使用的抗量子多签。"
+      "en": "Aragon, a third party, made its quantum-resistant multisig available to teams on Monad; Monad itself is unchanged.",
+      "zh": "第三方 Aragon 在 Monad 上线供团队使用的抗量子多签；Monad 本身没有变。"
      }
     },
     {

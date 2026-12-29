@@ -2607,8 +2607,8 @@
    "zh": "Dilithium3（第三轮版本，不是 ML-DSA-65）"
   },
   "limit": {
-   "en": "The project contradicts itself: its README says mainnet is running, its whitepaper and docs/NETWORK.md say it is still in the testnet phase.",
-   "zh": "项目说法互相矛盾：README 写主网在运行，白皮书和 docs/NETWORK.md 写还在测试网阶段。",
+   "en": "Mainnet is running: we read a Dilithium3 transaction on it. The whitepaper and docs/NETWORK.md still say testnet phase.",
+   "zh": "主网在运行：我们读到了主网上 Dilithium3 签名的交易。白皮书和 docs/NETWORK.md 还写着测试网阶段。",
    "src": [
     {
      "n": "README",

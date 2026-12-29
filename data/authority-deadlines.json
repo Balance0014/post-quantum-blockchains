@@ -30,18 +30,28 @@
      "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
      "quote": "disallow their use under NIST standards and guidelines after 2035",
      "verified": true
-    },
+    }
+   ]
+  },
+  {
+   "id": "us-eo",
+   "checked_at": "2026-12-29",
+   "name_en": "United States (Executive Order 14412)",
+   "name_zh": "美国（第 14412 号行政令）",
+   "scope_note_en": "Binds federal agencies' high-value and high-impact systems, except national security systems.",
+   "scope_note_zh": "只管联邦机构的高价值、高影响系统，国家安全系统除外。",
+   "milestones": [
     {
      "year": 2031,
      "date_if_exact": "2031-12-31",
      "kind": "complete",
      "what_en": "US federal high-value and high-impact systems must use PQC digital signatures by Dec 31, 2031 (key establishment: Dec 31, 2030).",
      "what_zh": "美国联邦高价值/高影响系统须在 2031-12-31 前改用抗量子签名（密钥建立：2030-12-31）。",
-     "body": "NIST IR 8547 citing EO 14412 / OMB M-26-15",
-     "doc_title": "EO 14412, cited in NIST IR 8547 §4",
-     "doc_title_zh": "EO 14412，见 NIST IR 8547 §4 引用",
-     "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
-     "quote": "must adopt post-quantum cryptography for key establishment by December 31, 2030, and for digital signatures by December 31, 2031.",
+     "body": "The White House",
+     "doc_title": "Executive Order 14412, Securing the Nation Against Advanced Cryptographic Attacks (22 Jun 2026)",
+     "doc_title_zh": "第 14412 号行政令（2026-06-22）",
+     "url": "https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/",
+     "quote": "transition all HVAs and high impact systems to use PQC for digital signatures by December 31, 2031",
      "verified": true,
      "part_en": "Federal high-value and high-impact systems",
      "part_zh": "联邦高价值、高影响系统"
