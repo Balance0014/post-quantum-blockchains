@@ -2124,7 +2124,7 @@
      "label": "EIP-8141"
     }
    ],
-   "last_reviewed": "2026-12-27",
+   "last_reviewed": "2026-12-29",
    "migration": {
     "value": "testnet",
     "en": "On hegota-devnet-0, a developer network, accounts already authorize transfers with leanSPHINCS. For mainnet the plan is to keep the account and switch how it is secured, with the original key retired. The mainnet date is not set.",
@@ -2236,7 +2236,8 @@
    "searched": [
     "2026-12-16: ethereum/EIPs pull requests #12904 (EIP-8558, merged 2026-12-15) and #12896 (EIP-8483 update, merged 2026-12-10); ethereum/pm issue 2322 (ACDC 193, 2026-12-10: EIP-8483 moved to Scheduled for Inclusion; both Orbit and PQ-Gasper continue in parallel)",
     "2026-12-17: ethereum/EIPs commit c4f09a4 (EIP-8081, 2026-12-11 10:12 UTC) adds EIP-8483 to Scheduled for Inclusion; EIP-8081 on the default branch lists no EIP-8051 or EIP-8052; EIP-8483 at commit f34250b is Draft (created 2026-11-02).",
-    "2026-12-22: ethereum/go-ethereum pull requests #36137 (merged 2026-12-14), #36363 (EIP-8483 registration requests, merged 2026-12-13) and #36489 (merged 2026-12-22) read"
+    "2026-12-22: ethereum/go-ethereum pull requests #36137 (merged 2026-12-14), #36363 (EIP-8483 registration requests, merged 2026-12-13) and #36489 (merged 2026-12-22) read",
+    "2026-12-29: hegota-devnet-0 answers through its public RPC, explorer and faucet page. The transfer of block 61,218 read frame by frame: a leanSPHINCS check, the approval by the account, the payment; r, s and v are empty, and the account pays its own fee. The code of that account (48 bytes) checks one leanSPHINCS key and nothing else"
    ],
    "sig_sets": [
     {
@@ -2352,12 +2353,12 @@
      "since_source": "https://config.hegota-devnet-0.ethpandaops.io/cl/config.yaml",
      "level": null,
      "signed_by": {
-      "kind": "unknown",
-      "with": [],
-      "looked": {
-       "en": "Read on the test network's branch: a contract account can check this signature, and the contract decides what else a payment needs. We found no such contract to read.",
-       "zh": "读了这个测试网的代码分支：合约账户可以验证这种签名，付款还要不要别的签名由合约决定。没有找到这样的合约可读。"
-      }
+      "kind": "one",
+      "with": [
+       "leanSPHINCS"
+      ],
+      "optional": true,
+      "source": "https://dora.hegota-devnet-0.ethpandaops.io/tx/0xc139f7726972e3db0be8be24ab35a01446d900f30b86e439c9b0e861705176ec"
      }
     },
     {
@@ -2801,7 +2802,7 @@
      "label": "BEP-736"
     }
    ],
-   "last_reviewed": "2026-12-27",
+   "last_reviewed": "2026-12-29",
    "x_talk": [
     {
      "date": "2026-12-27",
@@ -3071,7 +3072,8 @@
     "date": "2026-09-10"
    },
    "searched": [
-    "2026-12-16: BEPs #736 (merged 2026-12-03) and #743 (open), bsc #3917 (open draft) and #3927 (open), BEP-713 (open); BNB Chain blog posts of 2026-12-03, 2026-12-10 and 2026-12-11 read"
+    "2026-12-16: BEPs #736 (merged 2026-12-03) and #743 (open), bsc #3917 (open draft) and #3927 (open), BEP-713 (open); BNB Chain blog posts of 2026-12-03, 2026-12-10 and 2026-12-11 read",
+    "2026-12-29: precompiles 0x71 and 0x72 are for contracts only, so the signature table lists them as checks for contracts, not as account signatures"
    ],
    "sig_sets": [
     {
@@ -3080,7 +3082,7 @@
      "params": "ML-DSA-65 (1952 B, 3309 B)",
      "param_std": true,
      "track": "std",
-     "role": "testnet",
+     "role": "verify",
      "since": {
       "en": "Chapel testnet, 2026-12-21 (Hooke)",
       "zh": "Chapel 测试网，2026-12-21（Hooke）"
@@ -3093,8 +3095,7 @@
      "since_date": "2026-12-21",
      "since_source": "https://docs.bnbchain.org/announce/hooke-bsc/",
      "level": 3,
-     "level_by": "standard",
-     "signed_by": null
+     "level_by": "standard"
     },
     {
      "scheme": "SLH-DSA",
@@ -3102,7 +3103,7 @@
      "params": "SHA2-128s (7856 B)",
      "param_std": true,
      "track": "std",
-     "role": "testnet",
+     "role": "verify",
      "since": {
       "en": "Chapel testnet, 2026-12-21 (Hooke)",
       "zh": "Chapel 测试网，2026-12-21（Hooke）"
@@ -3115,8 +3116,7 @@
      "since_date": "2026-12-21",
      "since_source": "https://docs.bnbchain.org/announce/hooke-bsc/",
      "level": 1,
-     "level_by": "standard",
-     "signed_by": null
+     "level_by": "standard"
     }
    ],
    "agility_note": {
@@ -14676,8 +14676,8 @@
     "zh": "权威证明（PoA）"
    },
    "holder_can_use_today": {
-    "en": "There is no post-quantum option on mainnet; the project documents ML-DSA-65 pairing with secp256k1 (XLINK) on its testnet only.",
-    "zh": "主网没有抗量子选项；项目文档写的 ML-DSA-65 与 secp256k1 配对（XLINK）只在测试网上。"
+    "en": "There is no post-quantum option on mainnet. The project documents ML-DSA-65 pairing with secp256k1 (XLINK) on its testnet only, and said on 22 December 2026 that the testnet becomes read-only.",
+    "zh": "主网没有抗量子选项。项目文档写的 ML-DSA-65 与 secp256k1 配对（XLINK）只在测试网上；项目 2026-12-22 说测试网转为只读。"
    },
    "agility": "fork",
    "note": {
@@ -23594,7 +23594,7 @@
      "params": "ML-DSA-65 (1952 B, 3309 B)",
      "param_std": true,
      "track": "std",
-     "role": "testnet",
+     "role": "experimental",
      "since": {
       "en": "Release 3.7.7, 2026-12-08",
       "zh": "3.7.7 版，2026-12-08"
@@ -23607,14 +23607,7 @@
      },
      "since_source": "https://docs.canton.network/global-synchronizer/release-notes/canton-releases/3-7-7",
      "level": 3,
-     "level_by": "standard",
-     "signed_by": {
-      "kind": "one",
-      "with": [
-       "ML-DSA-65"
-      ],
-      "source": "https://github.com/digital-asset/canton/blob/3694e3fb1cbb003008975ad4084381003e6e1af9/community/base/src/main/scala/com/digitalasset/canton/crypto/InteractiveSubmission.scala#L197-L260"
-     }
+     "level_by": "standard"
     }
    ],
    "agility_note": {
@@ -30128,8 +30121,8 @@
     }
    },
    "stage_basis": {
-    "en": "On mainnet, Cosmos-lane transactions need both a classical and an ML-DSA-87 signature. Since 25 September 2026, EVM transactions need an open window, which a post-quantum-signed message opens.",
-    "zh": "主网上 Cosmos 通道的交易要同时带传统签名和 ML-DSA-87 签名；自 2026-09-25 起，EVM 交易要先由抗量子签名的消息打开窗口才被接受。"
+    "en": "On mainnet, Cosmos-lane transactions need a classical and an ML-DSA-87 signature. EVM transactions need only ECDSA, inside a window that a transaction with both opens.",
+    "zh": "主网上 Cosmos 通道的交易要同时带传统签名和 ML-DSA-87 签名；EVM 交易只需 ECDSA，但要在限时窗口内，窗口先由带两个签名的交易打开。"
    },
    "pq_mainnet_since": {
     "date": "2026-06-29",
@@ -30422,7 +30415,7 @@
      "qorechain/qorechain-sdk"
     ]
    },
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-29",
    "projects_id": "qorechain",
    "migration": {
     "value": "native",
@@ -30582,7 +30575,7 @@
    },
    "basis_parts": [
     {
-     "en": "On mainnet, Cosmos-lane transactions need both a classical and an ML-DSA-87 signature.",
+     "en": "On mainnet, Cosmos-lane transactions need a classical and an ML-DSA-87 signature.",
      "zh": "主网上 Cosmos 通道的交易要同时带传统签名和 ML-DSA-87 签名；",
      "url": "https://github.com/qorechain/qorechain-core/blob/dbd55d11c125de066cd6958bd57c76023bd5bd93/README.md",
      "label": {
@@ -30592,8 +30585,8 @@
      "supports": "README: hybrid ML-DSA-87 signatures, enforcement modes and EVM windows."
     },
     {
-     "en": "Since 25 September 2026, EVM transactions need an open window, which a post-quantum-signed message opens.",
-     "zh": "自 2026-09-25 起，EVM 交易要先由抗量子签名的消息打开窗口才被接受。",
+     "en": "EVM transactions need only ECDSA, inside a window that a transaction with both opens.",
+     "zh": "EVM 交易只需 ECDSA，但要在限时窗口内，窗口先由带两个签名的交易打开。",
      "url": "https://api.qore.host/cosmos/gov/v1/proposals/6",
      "label": {
       "en": "Mainnet proposal 6 (v3.2.0)",
@@ -32522,7 +32515,8 @@
     "On-chain 0x1::features::Features read on mainnet and testnet via the official REST API: bit 107 not set on either",
     "2026-12-16: mainnet and testnet 0x1::features::Features read again through the official REST API (feature 107 on in testnet, off on mainnet); aptos-foundation/mainnet-proposals searched, no SLH-DSA proposal; on-chain VotingForum proposal count read",
     "2026-12-22: mainnet 0x1::features::Features read through the official REST API (feature 107 on, 133 off); the mainnet node reports git commit 60d1bfb4, the commit named in the notes of the private hotfix aptos-node-v1.50.2-hotfix; governance proposal 208 read from the on-chain voting table (resolved 2026-12-21 15:22:44 UTC, 30,991,379,182,564,147 yes, 0 no); mainnet-proposals pull request #239 (merged 2026-12-18) and its metadata file read",
-    "2026-12-24: aptos-core #21254 (open draft, 2026-12-14) and #21158 (hybrid key exchange between nodes, open) read"
+    "2026-12-24: aptos-core #21254 (open draft, 2026-12-14) and #21158 (hybrid key exchange between nodes, open) read",
+    "2026-12-29: feature flag 133 read on chain: on in devnet, off in testnet and mainnet"
    ],
    "sources": [
     "https://github.com/aptos-foundation/AIPs/blob/d21eb9fff5d1dee3936d76ad85a59f97c7d1cc5a/aips/aip-137-post-quantum-aptos-accounts-via-slh-dsa-sha2-128s.md",
@@ -32568,7 +32562,7 @@
    "code": {
     "repo": "aptos-labs/aptos-core"
    },
-   "last_reviewed": "2026-12-27",
+   "last_reviewed": "2026-12-29",
    "migration": {
     "value": "available",
     "en": "AIP-137 lets an account rotate its authentication key to an SLH-DSA key. The feature is on in mainnet and testnet; nothing moves by itself.",
@@ -32896,19 +32890,27 @@
      "params": "ML-DSA-44 (1312 B, 2420 B)",
      "param_std": true,
      "track": "std",
-     "role": "proposed",
+     "role": "dedicated_testnet",
      "since": {
-      "en": "Account support merged to main, 2026-12-17",
-      "zh": "账户支持 2026-12-17 合并进 main"
+      "en": "On in devnet, read 2026-12-24 and 2026-12-29",
+      "zh": "开发网已打开，2026-12-24 和 2026-12-29 读到"
      },
-     "since_date": "2026-12-17",
+     "since_date": "2026-12-24",
      "source": "https://github.com/aptos-labs/aptos-core/blob/8fa32c99b826e993e5958c7ea6a7b7f197bda84f/types/src/transaction/authenticator.rs#L1651-L1653",
      "note": {
       "en": "Behind a separate flag (133): on in devnet, off on testnet and mainnet.",
       "zh": "由另一个开关（133 号）控制：开发网已打开，测试网和主网未打开。"
      },
      "level": 2,
-     "level_by": "standard"
+     "level_by": "standard",
+     "since_source": "https://api.devnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-44"
+      ],
+      "source": "https://github.com/aptos-labs/aptos-core/blob/8fa32c99b826e993e5958c7ea6a7b7f197bda84f/types/src/transaction/authenticator.rs#L1651-L1653"
+     }
     }
    ],
    "agility_note": {
@@ -38783,7 +38785,7 @@
     "en": "Wallets sign with RSA by default; ECDSA (secp256k1) keys are also supported.",
     "zh": "钱包默认用 RSA 签名，也支持 ECDSA（secp256k1）密钥。"
    },
-   "agility": "unknown",
+   "agility": "fork",
    "note": {
     "en": "The post describes engineering discussions, not a finished design. The team is also following Bitcoin's work on SHRINCS, to see whether both could share a standard.",
     "zh": "这是工程讨论，设计没定稿；团队在看能否和比特币的 SHRINCS 共用标准。"
@@ -38823,7 +38825,8 @@
     "ArweaveTeam/arweave (shallow clone 2026-12-02): grepped quantum, ML-DSA, Dilithium, Falcon, FN-DSA, SLH-DSA, SPHINCS, XMSS, Winternitz, lattice, Lamport — hits only a code comment about simulated clock 'quantum' and a data file",
     "github.com/ArweaveTeam/arweave issue/PR search 'quantum': 0; org search: 1 unrelated bounty issue from 2019",
     "Arweave has no separate proposal repository found; protocol changes ship in node releases",
-    "docs.arweave.org/developers llms-full.txt (449 KB) searched for 'quantum': 0 hits"
+    "docs.arweave.org/developers llms-full.txt (449 KB) searched for 'quantum': 0 hits",
+    "2026-12-29: how signatures can be changed read again in the founder’s post"
    ],
    "sources": [
     "https://docs.arweave.org/developers/llms.txt",
@@ -38853,7 +38856,7 @@
    "code": {
     "repo": "ArweaveTeam/arweave"
    },
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-29",
    "checks": [
     {
      "date": "2026-12-26",
@@ -38906,7 +38909,11 @@
      "url": "https://x.com/samecwilliams/status/2131803251028697140",
      "checked": "2026-12-26"
     }
-   ]
+   ],
+   "agility_note": {
+    "en": "The founder’s plan of 12 December 2026 names a hard fork for post-quantum signatures.",
+    "zh": "创始人 2026-12-12 的计划写明，抗量子签名要靠硬分叉加入。"
+   }
   },
   {
    "id": "akash",
@@ -41327,7 +41334,8 @@
     "https://explorer.asentum.com",
     "https://asentum.com/docs/investors/token-overview",
     "https://asentum.com/roadmap",
-    "https://testnet.asentum.com/install/validator-release.json"
+    "https://testnet.asentum.com/install/validator-release.json",
+    "https://asentum.com/docs/concepts/post-quantum"
    ],
    "network": {
     "probe": {
@@ -41571,12 +41579,12 @@
    },
    "latest_step": {
     "date": "2026-10-29",
-    "text": "The public testnet restarts from a new first block with node release 3.0.31: each transaction uses a fresh ML-DSA-44 key, and the address stays the same.",
-    "zh": "公开测试网随节点 3.0.31 从新的创世块重启：每笔交易换用一把新的 ML-DSA-44 密钥，地址不变。",
+    "text": "The public testnet restarts from a new first block with node release 3.0.31. The project says each transaction uses a fresh ML-DSA-44 key, and the address stays the same.",
+    "zh": "公开测试网随节点 3.0.31 从新的创世块重启。项目称，每笔交易换用一把新的 ML-DSA-44 密钥，地址不变。",
     "pq": "core",
     "news": {
-     "en": "Retium restarted its testnet; each transaction now uses a fresh ML-DSA-44 key.",
-     "zh": "Retium 重启测试网：每笔交易换一把新的 ML-DSA-44 密钥。"
+     "en": "Retium restarted its testnet and says each transaction now uses a fresh ML-DSA-44 key.",
+     "zh": "Retium 重启测试网，称每笔交易换一把新的 ML-DSA-44 密钥。"
     }
    },
    "milestones": [
@@ -41627,8 +41635,8 @@
      "date": "2026-10-29",
      "type": "testnet",
      "grade": "official",
-     "name": "The public testnet restarts from a new first block with node release 3.0.31: each transaction uses a fresh ML-DSA-44 key, and the address stays the same.",
-     "zh": "公开测试网随节点 3.0.31 从新的创世块重启：每笔交易换用一把新的 ML-DSA-44 密钥，地址不变。",
+     "name": "The public testnet restarts from a new first block with node release 3.0.31. The project says each transaction uses a fresh ML-DSA-44 key, and the address stays the same.",
+     "zh": "公开测试网随节点 3.0.31 从新的创世块重启。项目称，每笔交易换用一把新的 ML-DSA-44 密钥，地址不变。",
      "status": {
       "en": "Project statement; node code not public",
       "zh": "项目方说法；节点代码不公开"
@@ -41636,8 +41644,8 @@
      "source_url": "https://docs.retium.org/developers/changelog",
      "pq": "core",
      "news": {
-      "en": "Retium restarted its testnet; each transaction now uses a fresh ML-DSA-44 key.",
-      "zh": "Retium 重启测试网：每笔交易换一把新的 ML-DSA-44 密钥。"
+      "en": "Retium restarted its testnet and says each transaction now uses a fresh ML-DSA-44 key.",
+      "zh": "Retium 重启测试网，称每笔交易换一把新的 ML-DSA-44 密钥。"
      },
      "verified": true,
      "progress": false
@@ -44178,7 +44186,7 @@
      "params": "ML-DSA-87 (2592 B, 4627 B)",
      "param_std": true,
      "track": "std",
-     "role": "dedicated_testnet",
+     "role": "experimental",
      "since": {
       "en": "Core 0.7 research network, reported 2026-12-16",
       "zh": "Core 0.7 研究网络，2026-12-16 报告"
@@ -44191,14 +44199,7 @@
      },
      "since_source": "https://qbxchain.org/news/progress",
      "level": 5,
-     "level_by": "standard",
-     "signed_by": {
-      "kind": "one",
-      "with": [
-       "ML-DSA-87"
-      ],
-      "source": "https://github.com/Rezamoradifar/Quantum-Bitcoin/blob/98e3b962ca2f7f99cdb384d9a74a14a657ba63c0/devnet/lab/protocol.mjs#L194-L202"
-     }
+     "level_by": "standard"
     }
    ],
    "intro": {
@@ -44665,8 +44666,8 @@
    },
    "agility": "fork",
    "agility_note": {
-    "en": "Testnet only. Older nodes accept unknown algorithm numbers as room for soft forks, so a new scheme would arrive by protocol upgrade.",
-    "zh": "仅测试网。旧节点放行未知的算法编号，为软分叉预留，所以新方案要靠协议升级引入。"
+    "en": "No mainnet yet. On the testnet an address can use ML-DSA or SLH-DSA in several sizes. A scheme that is not in the list yet needs a protocol upgrade.",
+    "zh": "还没有主网。测试网上，地址可以用几种大小的 ML-DSA 或 SLH-DSA。列表里还没有的方案，要靠协议升级加入。"
    },
    "note": {
     "en": "The dual signature is the official wallet's default, not a consensus rule. Consensus accepts whatever spending rule an output commits to, including a single signature or a branch with no signature at all (a hash lock or time lock). Only a testnet is available, and the code is unaudited. This review uses the project’s own explorer for block data. The project says connections between nodes use a hybrid key exchange, X25519 with ML-KEM-768.",
@@ -44729,7 +44730,8 @@
    "searched": [
     "github.com/rime-network/rime at c4690ca (node code, documents); not run",
     "The project-run explorer data on 2026-12-22: every block from 0 to 6351",
-    "CoinGecko search \"rime\" on 2026-12-22: no matching coin"
+    "CoinGecko search \"rime\" on 2026-12-22: no matching coin",
+    "2026-12-29: witness.rs accepts ML-DSA-65, ML-DSA-87 and SLH-DSA-SHAKE sets, so a holder already picks between them"
    ],
    "sources": [
     "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/README.md",
@@ -44950,7 +44952,7 @@
     "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/README.md",
     "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/docs/rfc/0003-mainnet-fair-launch.md"
    ],
-   "last_reviewed": "2026-12-24"
+   "last_reviewed": "2026-12-29"
   },
   {
    "id": "neural-engine-byte",
@@ -47008,7 +47010,7 @@
     "en": "Spends are authorized with hash-based one-time (WOTS) or Merkle (MSS) signatures.",
     "zh": "花费用基于哈希的一次性签名（WOTS）或默克尔签名（MSS）授权。"
    },
-   "agility": "fork",
+   "agility": "yes",
    "note": {
     "en": "On April 19, 2026, Midstate committed a change resetting the chain to genesis. A hard fork (bonded proof of work) is set for block 460,000. The notes of release 7.0.0 credit an external audit for some fixes, but name no auditor and link no report. Block data was found only on the project's own node.",
     "zh": "2026 年 4 月 19 日，Midstate 仓库提交了把链重置到创世状态的改动。区块 460,000 将硬分叉（引入保证金工作量证明）。7.0.0 版的说明称，有几处修复来自一次外部审计，但没写审计方，也没给报告。区块数据只在项目自己的节点上找到。"
@@ -47134,7 +47136,7 @@
    "code": {
     "repo": "ciphernom/midstate"
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-29",
    "intro": {
     "en": "Midstate (MDS) is a proof-of-work coin for peer-to-peer payments that signs with hash-based schemes.",
     "zh": "Midstate（MDS）是用于点对点支付的工作量证明币，用哈希签名。"
@@ -47267,6 +47269,13 @@
      "url": "https://x.com/cypherpunkgold/status/2130074692220494323",
      "checked": "2026-12-26"
     }
+   ],
+   "agility_note": {
+    "en": "An address can use a one-time WOTS key or an MSS key tree; mainnet accepts both.",
+    "zh": "地址可以用一次性的 WOTS 密钥，也可以用 MSS 密钥树，主网两种都接受。"
+   },
+   "searched": [
+    "2026-12-29: script.rs checks both WOTS and MSS keys, so a holder already picks between them without a fork"
    ]
   },
   {

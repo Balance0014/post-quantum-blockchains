@@ -1066,8 +1066,8 @@
  },
  "qanplatform": {
   "today": {
-   "en": "There is no post-quantum option on mainnet; the project documents ML-DSA-65 pairing with secp256k1 (XLINK) on its testnet only.",
-   "zh": "主网没有抗量子选项；项目文档写的 ML-DSA-65 与 secp256k1 配对（XLINK）只在测试网上。"
+   "en": "There is no post-quantum option on mainnet. The project documents ML-DSA-65 pairing with secp256k1 (XLINK) on its testnet only, and said on 22 December 2026 that the testnet becomes read-only.",
+   "zh": "主网没有抗量子选项。项目文档写的 ML-DSA-65 与 secp256k1 配对（XLINK）只在测试网上；项目 2026-12-22 说测试网转为只读。"
   },
   "signal": {
    "en": "Primary evidence of XLINK on the testnet, such as code or a checked transaction, the audit report, and then a mainnet launch.",
