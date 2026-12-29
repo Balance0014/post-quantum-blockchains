@@ -4533,15 +4533,15 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 1522645,
-    "time_utc": "2026-12-29T01:12:42Z",
-    "queried_at_utc": "2026-12-29T01:14:44Z",
+    "height": 1526201,
+    "time_utc": "2026-12-29T04:20:33Z",
+    "queried_at_utc": "2026-12-29T04:22:35Z",
     "age_minutes": 2.0,
     "source": "https://falcon-fpl.com/api/status",
     "reads": 2,
     "heights_seen": [
-     1522603,
-     1522645
+     1526162,
+     1526201
     ],
     "height_only": true
    },
@@ -4553,7 +4553,7 @@
     "branch": "main",
     "commits_90d": 228,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-29T01:15:09Z",
+    "queried_at_utc": "2026-12-29T04:23:00Z",
     "last_commit": "2026-12-28"
    },
    "code_also": [
@@ -4565,7 +4565,7 @@
      "branch": "main",
      "commits_90d": 9,
      "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-29T01:15:17Z",
+     "queried_at_utc": "2026-12-29T04:23:08Z",
      "last_commit": "2026-10-22"
     },
     {
@@ -4573,7 +4573,7 @@
      "branch": "main",
      "commits_90d": 257,
      "bot_commits_90d": 1,
-     "queried_at_utc": "2026-12-29T01:15:42Z",
+     "queried_at_utc": "2026-12-29T04:23:32Z",
      "last_commit": "2026-12-28"
     }
    ],
@@ -4583,15 +4583,15 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 261968,
-    "time_utc": "2026-12-29T02:15:03Z",
-    "queried_at_utc": "2026-12-29T02:17:04Z",
+    "height": 263315,
+    "time_utc": "2026-12-29T04:23:35Z",
+    "queried_at_utc": "2026-12-29T04:25:37Z",
     "age_minutes": 2.0,
     "source": "https://frostbit.io/rpc",
     "reads": 2,
     "heights_seen": [
-     261948,
-     261968
+     263294,
+     263315
     ],
     "height_only": true
    },
@@ -4603,7 +4603,7 @@
     "branch": "main",
     "commits_90d": 32,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-29T02:17:11Z",
+    "queried_at_utc": "2026-12-29T04:25:43Z",
     "last_commit": "2026-12-27"
    },
    "status": "ok"
