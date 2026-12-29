@@ -17030,7 +17030,7 @@
    "agility": "fork",
    "agility_note": {
     "en": "A network-wide switch turns the new opcodes on: always on in testnet 14, off in current mainnet releases.",
-    "zh": "新操作码由全网开关打开：测试网 14 始终开启，现在的主网版本没有启用。"
+    "zh": "新操作码由全网开关打开：测试网 14 始终开启，主网还关着。"
    },
    "note": {
     "en": "The date comes from a post by core developer Ori Newman, who writes that consensus changes need community discussion and adoption. By that post, existing Schnorr and ECDSA addresses would keep working after the fork, holders would move their KAS to a hash-based address later, and whether to phase the old signatures out is still to be discussed.",
