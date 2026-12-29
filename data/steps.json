@@ -647,8 +647,8 @@
   },
   "kaspa": {
    "need": {
-    "zh": "提案库（KIP）里出现加入抗量子签名的提案",
-    "en": "A proposal for a post-quantum signature in the KIP repository"
+    "en": "A mainnet release that sets a date for the switch",
+    "zh": "主网版本给开关定下启用日期"
    },
    "targets": [
     {
@@ -670,19 +670,33 @@
     }
    ],
    "code": {
-    "state": "test_branch",
+    "state": "running_testnet",
     "covers": "accounts",
-    "url": "https://github.com/kaspanet/rusty-kaspa/pull/1199"
+    "url": "https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.3.0-tn14.1"
    },
    "proposal": {
     "kind": "open",
     "url": "https://github.com/kaspanet/kips/pull/48"
    },
    "now": {
-    "date": "2025-11-15",
-    "url": "https://github.com/kaspanet/rusty-kaspa/pull/761",
-    "en": "A core developer submitted prototype code for Falcon-512 signatures. The roadmap of 13 December 2026 chooses hash-based signatures instead, with a hard fork targeted for the end of January 2027; it is not decided.",
-    "zh": "核心开发者提交了 Falcon-512 签名的原型代码。2026-12-13 的路线图改选哈希签名，目标 2027 年 1 月底硬分叉，还没有决定。"
+    "date": "2026-12-25",
+    "url": "https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.3.0-tn14.1",
+    "en": "A public testnet opened with hash-based signatures switched on. Mainnet is set to “never”; the roadmap’s hard fork at the end of January 2027 is not decided.",
+    "zh": "公开测试网开放，哈希签名从一开始就打开。主网设为「从不」；路线图里 2027 年 1 月底的硬分叉还没有定。"
+   },
+   "path": {
+    "1": {
+     "date": "2025-11-15",
+     "url": "https://github.com/kaspanet/rusty-kaspa/pull/761",
+     "en": "A core developer submitted prototype code for Falcon-512 signatures; later plans chose hash-based ones.",
+     "zh": "核心开发者提交了 Falcon-512 签名的原型代码；后来的方案改用哈希签名。"
+    }
+   },
+   "undated": {
+    "2": {
+     "en": "No proposal was merged; it went straight to a testnet.",
+     "zh": "没有合并进提案库的提案，直接上了测试网。"
+    }
    }
   },
   "cardano": {

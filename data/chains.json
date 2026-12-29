@@ -16912,32 +16912,32 @@
    "layer": "L1",
    "coingecko_id": "kaspa",
    "mcap_rank": 83,
-   "stage": 1,
-   "stage_label": "Research",
+   "stage": 3,
+   "stage_label": "Testnet",
    "stage_basis": {
-    "en": "A core developer's roadmap targets a hard fork at the end of January 2027 with hash-based signatures; it is not decided, and the code branch sets mainnet activation to never.",
-    "zh": "Kaspa 核心开发者的路线图，目标是 2027 年 1 月底硬分叉，加入基于哈希的签名；这还没有定，代码分支把主网激活设为「从不」。"
+    "en": "Scripts on TN14, Kaspa's public testnet 14, can require a hash-based signature: SLH-DSA or one-time WOTS+C; on mainnet the switch is set to “never”.",
+    "zh": "Kaspa 的公开测试网 TN14（测试网 14）上，脚本可以要求基于哈希的签名：SLH-DSA 或一次性的 WOTS+C；主网的开关设为「从不」。"
    },
    "algo": {
-    "en": "No post-quantum account signatures yet (none on mainnet or master). The pq branch has OpSphincs for all 12 FIPS 205 parameter sets and OpWotsC for one-time WOTS+C signatures, with mainnet activation set to never.",
-    "zh": "尚无抗量子账户签名（主网和 master 上尚无）。pq 分支有 OpSphincs（覆盖 FIPS 205 的 12 个参数集）和 OpWotsC（一次性签名 WOTS+C），主网激活设为从不。"
+    "en": "On testnet 14: script opcodes check SLH-DSA (all 12 FIPS 205 parameter sets) and one-time WOTS+C signatures. Off on mainnet.",
+    "zh": "测试网 14：脚本操作码可验证 SLH-DSA（FIPS 205 的全部 12 个参数集）和一次性签名 WOTS+C。主网没有打开。"
    },
    "algo_chips": [
     "fips205"
    ],
-   "pq_code": "branch",
+   "pq_code": null,
    "consensus": {
     "en": "Proof of Work (PoW)",
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
-    "en": "Nothing post-quantum at the protocol level.",
-    "zh": "协议层没有抗量子签名。"
+    "en": "Not on mainnet. On testnet 14, with test coins, a script can require a hash-based signature.",
+    "zh": "主网还不能。在测试网 14 上，可以用测试币和脚本试基于哈希的签名。"
    },
    "agility": "fork",
    "agility_note": {
-    "en": "The pq branch gates the new opcodes with pq_activation: always on the testnet 14 parameters, never on mainnet.",
-    "zh": "pq 分支用 pq_activation 开关控制新操作码：testnet 14 参数为始终开启，主网为从不开启。"
+    "en": "A network-wide switch turns the new opcodes on: always on in testnet 14, never on mainnet.",
+    "zh": "新操作码由全网开关打开：测试网 14 始终开启，主网为从不。"
    },
    "note": {
     "en": "The date comes from a post by core developer Ori Newman, who writes that consensus changes need community discussion and adoption. By that post, existing Schnorr and ECDSA addresses would keep working after the fork, holders would move their KAS to a hash-based address later, and whether to phase the old signatures out is still to be discussed.",
@@ -16945,8 +16945,8 @@
    },
    "four": {
     "today": {
-     "en": "Nothing post-quantum at the protocol level.",
-     "zh": "协议层没有抗量子签名。"
+     "en": "Not on mainnet. On testnet 14, with test coins, a script can require a hash-based signature.",
+     "zh": "主网还不能。在测试网 14 上，可以用测试币和脚本试基于哈希的签名。"
     },
     "watch": {
      "en": "The date comes from a post by core developer Ori Newman, who writes that consensus changes need community discussion and adoption. By that post, existing Schnorr and ECDSA addresses would keep working after the fork, holders would move their KAS to a hash-based address later, and whether to phase the old signatures out is still to be discussed.",
@@ -16957,14 +16957,14 @@
      "zh": "现在不需要持币人做什么。"
     },
     "next": {
-     "en": "A KIP that adds a post-quantum signature, in the KIP repository (stage 2). On 23 December 2026 there was none.",
-     "zh": "KIP 库里出现加入抗量子签名的 KIP（阶段 2）。2026-12-23 时还没有。"
+     "en": "A Kaspa mainnet release with an activation date for the hash-based signatures (stage 4 once it is reached). On 29 December 2026 the KIP repository had no proposal for them.",
+     "zh": "主网版本写进哈希签名的启用日期，到了那天就是阶段 4。2026-12-29 时，KIP 库里还没有这样的提案。"
     }
    },
    "latest_step": {
     "date": "2026-12-25",
-    "text": "Kaspa's developers opened testnet 14 to anyone, to try out post-quantum signatures: node software, an explorer and a faucet. We have not read a post-quantum transfer on it yet.",
-    "zh": "Kaspa 开发者向所有人开放 14 号测试网，用来试验抗量子签名，有节点软件、浏览器和水龙头。我们还没从链上读到抗量子转账。",
+    "text": "Kaspa's developers open testnet 14 to anyone, \"for experimenting with post-quantum signatures\": node software (v2.3.0-tn14.1); an explorer and a faucet were announced the next day. Its settings have the new hash-based opcodes on from the first block. We have not read a post-quantum transfer on it yet.",
+    "zh": "Kaspa 开发者向所有人开放 14 号测试网，写明用来试验抗量子签名：有节点软件（v2.3.0-tn14.1），次日又宣布了区块浏览器和水龙头。参数里，新的哈希签名操作码从第一个区块起就打开。我们还没从链上读到抗量子转账。",
     "is_check_date": false,
     "pq": "core",
     "news": {
@@ -17163,17 +17163,20 @@
      "name": "Kaspa's developers open testnet 14 to anyone, \"for experimenting with post-quantum signatures\": node software (v2.3.0-tn14.1); an explorer and a faucet were announced the next day. Its settings have the new hash-based opcodes on from the first block. We have not read a post-quantum transfer on it yet.",
      "zh": "Kaspa 开发者向所有人开放 14 号测试网，写明用来试验抗量子签名：有节点软件（v2.3.0-tn14.1），次日又宣布了区块浏览器和水龙头。参数里，新的哈希签名操作码从第一个区块起就打开。我们还没从链上读到抗量子转账。",
      "status": {
-      "en": "Open to anyone; a post-quantum transfer not confirmed by us",
-      "zh": "任何人可用；抗量子转账我们尚未核实"
+      "en": "Live testnet; switched on from the first block",
+      "zh": "测试网已开放；从第一个区块起打开"
      },
      "source_url": "https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.3.0-tn14.1",
      "extra_sources": [
       "https://github.com/kaspanet/rusty-kaspa/blob/tn14/docs/testnet14.md",
       "https://tn14.kaspa.stream",
-      "https://x.com/supertypo_kas/status/2136783724327149978"
+      "https://x.com/supertypo_kas/status/2136783724327149978",
+      "https://github.com/kaspanet/rusty-kaspa/blob/v2.3.0-tn14.1/consensus/core/src/config/params.rs#L727-L767",
+      "https://api-tn14.kaspa.stream/blocks/fe6e8ac33e85a50d8f400a6a6d61e06120027efbb23d303bedef8a3c36473ed9?includeTransactions=false",
+      "https://github.com/kaspanet/rusty-kaspa/blob/v2.3.0-tn14.1/consensus/core/src/config/params.rs#L666-L667"
      ],
      "verified": true,
-     "progress": false,
+     "progress": true,
      "pq": "core",
      "news": {
       "en": "Kaspa's developers opened a public test network for trying out hash-based, quantum-resistant signatures.",
@@ -17207,7 +17210,8 @@
     "GitHub Discussions org:kaspanet 'quantum' — none",
     "kaspanet/rusty-kaspa crypto/addresses/src/lib.rs: PubKey address (version 0) carries a 32-byte public key",
     "research.kas.pa thread for KIP-22 (PR #48), posted 2026-10-19, no replies; rusty-kaspa PRs 'quantum' / 'KIP-22': none (2026-11-28)",
-    "2026-12-23: contributor Ori Newman's roadmap of 2026-12-13 read; the KIP repository has no draft with a post-quantum signature"
+    "2026-12-23: contributor Ori Newman's roadmap of 2026-12-13 read; the KIP repository has no draft with a post-quantum signature",
+    "2026-12-29: node release v2.3.0-tn14.1 read (pq_activation: always for testnet 14, never for mainnet; passed to the script check in consensus/services.rs and tx_validation_in_utxo_context.rs; data elements up to 1,000,000 bytes; script-hash outputs are relayed by default). A testnet 14 block read through its public API has version 3. No hash-signed transfer found: the API has no search by signature. The KIP repository has no proposal for these signatures"
    ],
    "sources": [
     "https://github.com/bitcoinsSG/Kaspas-Phase-I-Towards-Quantum-Resiliency",
@@ -17251,7 +17255,7 @@
    "code": {
     "repo": "kaspanet/rusty-kaspa"
    },
-   "last_reviewed": "2026-12-25",
+   "last_reviewed": "2026-12-29",
    "extra_sources": [
     {
      "label": "Community draft KIP by bitcoinsSG: P2PKH-Blake2b-256-via-P2SH addresses that hide the public key (outside the KIP repository)",
@@ -17273,18 +17277,26 @@
      "params": "SHA2-128s, SHA2-128f, SHA2-192s, SHA2-192f, SHA2-256s, SHA2-256f, SHAKE-128s, SHAKE-128f, SHAKE-192s, SHAKE-192f, SHAKE-256s, SHAKE-256f",
      "param_std": true,
      "track": "std",
-     "role": "experimental",
+     "role": "dedicated_testnet",
      "since": {
-      "en": "Merged into the pq branch 2026-12-17",
-      "zh": "2026-12-17 合并进 pq 分支"
+      "en": "TN14, 2026-12-25",
+      "zh": "测试网 TN14，2026-12-25"
      },
-     "since_date": "2026-12-17",
-     "source": "https://github.com/kaspanet/rusty-kaspa/blob/2cfe2daa322d17cc87ff1409ea9cfc53fb8fc3d0/crypto/txscript/src/opcodes/sphincs_plus.rs#L8-L25",
+     "since_date": "2026-12-25",
+     "source": "https://github.com/kaspanet/rusty-kaspa/blob/v2.3.0-tn14.1/crypto/txscript/src/opcodes/mod.rs#L1564-L1579",
      "note": {
-      "en": "OpSphincs takes a tag for one of the 12 FIPS 205 sets. Testnet 14 parameters set pq_activation to always; mainnet sets it to never. master still treats opcode 0xdb as unknown. That testnet has been public since 25 December 2026; we have not read an OpSphincs signature on it yet. An SLH-DSA-128s signature is 7,856 bytes.",
-      "zh": "OpSphincs 用一个标签选择 FIPS 205 的 12 个参数集之一。testnet 14 参数把 pq_activation 设为始终开启，主网设为从不。master 仍把操作码 0xdb 当作未知。这个测试网 2026-12-25 起公开，我们还没从链上读到 OpSphincs 签名。SLH-DSA-128s 签名 7,856 字节。"
+      "en": "A script with OpSphincs checks the signature; its tag picks one of the 12 FIPS 205 sets. An SLH-DSA-128s signature is 7,856 bytes. We have not read such a transfer on the network yet.",
+      "zh": "脚本用 OpSphincs 验证签名，标签选定 FIPS 205 的 12 个参数集之一。SLH-DSA-128s 签名 7,856 字节。我们还没从链上读到这样的转账。"
      },
-     "level": null
+     "level": null,
+     "since_source": "https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.3.0-tn14.1",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "SLH-DSA"
+      ],
+      "source": "https://github.com/kaspanet/rusty-kaspa/blob/v2.3.0-tn14.1/crypto/txscript/src/opcodes/mod.rs#L1564-L1579"
+     }
     },
     {
      "scheme": "Winternitz",
@@ -17292,18 +17304,26 @@
      "params": "WOTS+C, BLAKE3, w=32, n=32 (1728 B)",
      "param_std": false,
      "track": "var",
-     "role": "experimental",
+     "role": "dedicated_testnet",
      "since": {
-      "en": "Merged into the pq branch 2026-12-24",
-      "zh": "2026-12-24 合并进 pq 分支"
+      "en": "TN14, 2026-12-25",
+      "zh": "测试网 TN14，2026-12-25"
      },
-     "since_date": "2026-12-24",
-     "source": "https://github.com/kaspanet/rusty-kaspa/pull/1201",
+     "since_date": "2026-12-25",
+     "source": "https://github.com/kaspanet/rusty-kaspa/blob/v2.3.0-tn14.1/crypto/txscript/src/opcodes/mod.rs#L1597-L1615",
      "note": {
-      "en": "One-time signature: a key signs once. Opcode OpWotsC, under the same switch as OpSphincs; mainnet activation is set to never.",
-      "zh": "一次性签名：一把密钥只签一次。操作码 OpWotsC，和 OpSphincs 用同一个开关；主网激活设为从不。"
+      "en": "One-time signature: a key signs once. A script with OpWotsC checks it.",
+      "zh": "一次性签名：一把密钥只签一次。脚本用 OpWotsC 验证。"
      },
-     "level": null
+     "level": null,
+     "since_source": "https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.3.0-tn14.1",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "WOTS+C"
+      ],
+      "source": "https://github.com/kaspanet/rusty-kaspa/blob/v2.3.0-tn14.1/crypto/txscript/src/opcodes/mod.rs#L1597-L1615"
+     }
     }
    ],
    "intro": {
@@ -17315,35 +17335,57 @@
     "https://kaspa.org/about-kaspa/"
    ],
    "basis_cite": {
-    "url": "https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e",
+    "url": "https://github.com/kaspanet/rusty-kaspa/blob/v2.3.0-tn14.1/consensus/core/src/config/params.rs#L727-L767",
     "label": {
-     "en": "Kaspa core developer's roadmap, 13 December 2026",
-     "zh": "Kaspa 核心开发者的路线图，2026-12-13"
+     "en": "Node release for testnet 14: network settings",
+     "zh": "测试网 14 的节点版本：网络参数"
     },
-    "supports": "Ori Newman's roadmap: a hard fork targeted for the end of January 2027, with SPHINCS+ and WOTS+C signatures. We found the end-of-January date only in this article."
+    "supports": "TESTNET14_PARAMS: pq_activation always. The same file gives block version 3 only when it is on; a testnet 14 block read on 29 December 2026 has version 3: https://api-tn14.kaspa.stream/blocks/fe6e8ac33e85a50d8f400a6a6d61e06120027efbb23d303bedef8a3c36473ed9?includeTransactions=false"
    },
    "basis_parts": [
     {
-     "en": "A core developer's roadmap targets a hard fork at the end of January 2027 with hash-based signatures;",
-     "zh": "Kaspa 核心开发者的路线图，目标是 2027 年 1 月底硬分叉，加入基于哈希的签名；",
-     "url": "https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e",
+     "en": "Scripts on TN14, Kaspa's public testnet 14, can require a hash-based signature: SLH-DSA or one-time WOTS+C;",
+     "zh": "Kaspa 的公开测试网 TN14（测试网 14）上，脚本可以要求基于哈希的签名：SLH-DSA 或一次性的 WOTS+C；",
+     "url": "https://github.com/kaspanet/rusty-kaspa/blob/v2.3.0-tn14.1/consensus/core/src/config/params.rs#L727-L767",
      "label": {
-      "en": "Kaspa core developer's roadmap, 13 December 2026",
-      "zh": "Kaspa 核心开发者的路线图，2026-12-13"
+      "en": "Node release for testnet 14: network settings",
+      "zh": "测试网 14 的节点版本：网络参数"
      },
-     "supports": "Ori Newman's roadmap: a hard fork targeted for the end of January 2027, with SPHINCS+ and WOTS+C signatures. We found the end-of-January date only in this article."
+     "supports": "TESTNET14_PARAMS: pq_activation always. The same file gives block version 3 only when it is on; a testnet 14 block read on 29 December 2026 has version 3: https://api-tn14.kaspa.stream/blocks/fe6e8ac33e85a50d8f400a6a6d61e06120027efbb23d303bedef8a3c36473ed9?includeTransactions=false"
     },
     {
-     "en": "it is not decided, and the code branch sets mainnet activation to never.",
-     "zh": "这还没有定，代码分支把主网激活设为「从不」。",
-     "url": "https://github.com/kaspanet/rusty-kaspa/blob/08c686251478ae7523ed8b6d5c994fa3eecf3c54/consensus/core/src/config/params.rs#L666-L667",
+     "en": "on mainnet the switch is set to “never”.",
+     "zh": "主网的开关设为「从不」。",
+     "url": "https://github.com/kaspanet/rusty-kaspa/blob/v2.3.0-tn14.1/consensus/core/src/config/params.rs#L666-L667",
      "label": {
-      "en": "rusty-kaspa, pq branch: mainnet parameters",
-      "zh": "rusty-kaspa 的 pq 分支：主网参数"
+      "en": "The same release: mainnet settings",
+      "zh": "同一版本：主网参数"
      },
-     "supports": "MAINNET_PARAMS: \"Resolve all TODO(PQ) and TODO(QuHash) items before scheduling mainnet activation.\", pq_activation set to never. Commit of 25 December 2026."
+     "supports": "MAINNET_PARAMS: \"Resolve all TODO(PQ) and TODO(QuHash) items before scheduling mainnet activation.\", pq_activation set to never."
     }
-   ]
+   ],
+   "migration": {
+    "value": "testnet",
+    "en": "On testnet 14, test coins can be sent to a script address that asks for a hash-based signature. On mainnet there is no such address yet.",
+    "zh": "在测试网 14 上，可以把测试币转到要求哈希签名的脚本地址。主网还没有这种地址。",
+    "source_url": "https://github.com/kaspanet/rusty-kaspa/blob/tn14/docs/testnet14.md",
+    "grade": "primary",
+    "date": "2026-12-25"
+   },
+   "audit": {
+    "value": "none_found",
+    "en": "No independent audit of the hash-based signature code was found on the release page or in the testnet guide.",
+    "zh": "在发布页和测试网说明里，没有找到对这部分哈希签名代码的独立审计。",
+    "source_url": "https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.3.0-tn14.1",
+    "grade": "primary"
+   },
+   "test_network": {
+    "name": "TN14",
+    "kind": {
+     "en": "a public test network for post-quantum signatures",
+     "zh": "试验抗量子签名的公开测试网"
+    }
+   }
   },
   {
    "id": "beldex",

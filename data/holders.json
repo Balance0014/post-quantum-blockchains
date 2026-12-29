@@ -1282,21 +1282,21 @@
  },
  "kaspa": {
   "today": {
-   "en": "Nothing post-quantum at the protocol level.",
-   "zh": "协议层没有抗量子签名。"
+   "en": "Not on mainnet. On testnet 14, with test coins, a script can require a hash-based signature.",
+   "zh": "主网还不能。在测试网 14 上，可以用测试币和脚本试基于哈希的签名。"
   },
   "signal": {
-   "en": "Watch for a KIP that adds a hash-based signature, the pq branch being merged into master, and an activation date for mainnet in the node code.",
-   "zh": "关注：加入哈希签名的 KIP、pq 分支合并进 master，以及节点代码里的主网激活日期。"
+   "en": "Watch for the pq branch being merged into master, a KIP for the new signatures, and an activation date for mainnet in the node code.",
+   "zh": "关注：pq 分支合并进 master、新签名的 KIP，以及节点代码里的主网启用日期。"
   },
   "action": {
    "en": "Nothing is asked of holders today.",
    "zh": "现在不需要持币人做什么。"
   },
-  "stage": 1,
+  "stage": 3,
   "answer": {
-   "en": "Addresses carry Schnorr keys; post-quantum code is being tried on a public testnet, not on mainnet.",
-   "zh": "地址用 Schnorr 公钥；抗量子代码正在公开测试网上试，主网没有启用。"
+   "en": "Hash-based signatures work only on a public testnet; mainnet addresses carry Schnorr keys.",
+   "zh": "哈希签名只在公开测试网能用；主网地址用的是 Schnorr 公钥。"
   },
   "signs": {
    "zh": "Schnorr（secp256k1）；也接受 ECDSA（secp256k1）",

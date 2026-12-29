@@ -1447,6 +1447,48 @@
   },
   "frostbit": {
    "none": "Stage 5 needs ordinary 0x addresses to stop being the default; the project says they stay unchanged and sets no date, so there is nothing a probe could watch for yet"
+  },
+  "kaspa": {
+   "probes": [
+    {
+     "type": "github_release",
+     "repo": "kaspanet/rusty-kaspa",
+     "pattern": "post-?\\s?quantum|SPHINCS|SLH-?DSA|WOTS|PQ hard\\s?fork",
+     "since": "2026-12-26",
+     "label": "rusty-kaspa release whose notes name post-quantum signatures",
+     "next": "read which network it is for; stage 4 only when the mainnet switch has been reached"
+    },
+    {
+     "type": "github_file",
+     "repo": "kaspanet/rusty-kaspa",
+     "path": "consensus/core/src/config/params.rs",
+     "pattern": "pq_activation",
+     "label": "the post-quantum switch is on rusty-kaspa's default branch",
+     "next": "read the value for mainnet: a date there is the stage 4 path"
+    }
+   ],
+   "holds": {
+    "network": "TN14",
+    "probes": [
+     {
+      "type": "json",
+      "url": "https://api-tn14.kaspa.stream/blocks/fe6e8ac33e85a50d8f400a6a6d61e06120027efbb23d303bedef8a3c36473ed9?includeTransactions=false",
+      "method": "GET",
+      "path": "header.version",
+      "op": "equals",
+      "value": 3,
+      "label": "the testnet 14 block with version 3 (post-quantum switch on) is still served"
+     },
+     {
+      "type": "block_age",
+      "url": "https://api-tn14.kaspa.stream/info/blockdag",
+      "path": "pastMedianTime",
+      "unit": "ms",
+      "max_h": 6,
+      "label": "testnet 14 produces blocks"
+     }
+    ]
+   }
   }
  }
 }
