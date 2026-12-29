@@ -1406,6 +1406,7 @@ META_TAILS = {  # page type -> (English, Chinese) sentences; {d} is the data dat
     'edge-cases/': ('Cases include which category a chain falls in and who counts as a core developer.',
                     '例如一条链归哪一类，谁算核心开发者。'),
     'fix/': ('Use it to correct a fact or report a missing one on any chain page.', '用这张表单更正某条链上的错误，或补上缺漏的事实。'),
+    'listing/': ('The three tests, what is declined, and what happens after you submit.', '三项检验怎么算过、哪些直接拒绝、提交之后怎样，都写在这页。'),
     'x/': ('Each post is dated and links to the original.', '每条都写明日期，并链到原帖。'),
     'method/': ('Stages run from 0, no public work, to 5, mainnet default, each tied to a source.',
                 '阶段从 0（暂无公开进展）到 5（主网默认），每个阶段都对应出处。'),
@@ -3613,12 +3614,12 @@ def layer2_page(views):
         'sections': [
             {'id': 'networks', 'h': {'en': 'What each layer 2 has said', 'zh': '各条 layer 2 自己说过什么'},
              'tl': {'en': 'Plans, none decided. On Scroll we found no statement.', 'zh': '都还是打算，没有定下来；Scroll 没找到表态。'},
-             'body': [{'table': {'cols': [{'en': 'Network', 'zh': '链'}, {'en': 'Target', 'zh': '目标日期'}, {'en': 'Conditions', 'zh': '要看什么'}, {'en': 'Source', 'zh': '出处'}], 'rows': [
-                 net('Arbitrum', '2027', '2027 年', ('Arbitrum DAO approval', 'Arbitrum DAO 批准'), a(ARB_PQ, '17 December 2026', '2026-12-17')),
-                 net('Base', 'First quarter of 2027; the whole stack, first half', '2027 年第一季度；整个协议栈是上半年', ('It calls these targets, not commitments', '自己写明是目标，不是承诺'), a(BASE_PQ, '4 December 2026', '2026-12-04')),
-                 net('Optimism', '2027; wallets moved by 2029', '2027 年；钱包 2029 年迁完', ('Governance approval; Ethereum’s upgrade comes first', '治理批准；先等以太坊升级'), a(OP_PQ, '16 December 2026', '2026-12-16'), a(OP_PQ_FIRST, 'January 2026', '2026 年 1 月')),
-                 net('ZKsync', 'No date', '没给日期', ('Ethereum’s roadmap', '以太坊的路线图'), a(ZKSYNC_LIVE, '23 December 2026', '2026-12-23'), a(ZKSYNC_PQ, '8 December', '12-08')),
-                 net('Linea', 'No date', '没给日期', ('Ethereum’s standards', '以太坊的标准定稿'), a(LINEA_PQ, '17 December 2026', '2026-12-17')),
+             'body': [{'table': {'cols': [{'en': 'Network', 'zh': '链'}, {'en': 'Target', 'zh': '目标日期'}, {'en': 'What it says', 'zh': '它怎么说'}, {'en': 'Source', 'zh': '出处'}], 'rows': [
+                 net('Arbitrum', '2027', '2027 年', ('Needs Arbitrum DAO approval', '要等 Arbitrum DAO 批准'), a(ARB_PQ, '17 December 2026', '2026-12-17')),
+                 net('Base', 'First quarter of 2027; the whole stack, first half', '2027 年第一季度；整个协议栈是上半年', ('Targets, not commitments', '是目标，不是承诺'), a(BASE_PQ, '4 December 2026', '2026-12-04')),
+                 net('Optimism', '2027; wallets moved by 2029', '2027 年；钱包 2029 年迁完', ('Needs governance approval; Ethereum’s upgrade comes first', '要等治理批准，也要等以太坊先升级'), a(OP_PQ, '16 December 2026', '2026-12-16'), a(OP_PQ_FIRST, 'January 2026', '2026 年 1 月')),
+                 net('ZKsync', 'No date', '没给日期', ('Depends on Ethereum’s roadmap', '要看以太坊的路线图'), a(ZKSYNC_LIVE, '23 December 2026', '2026-12-23'), a(ZKSYNC_PQ, '8 December', '12-08')),
+                 net('Linea', 'No date', '没给日期', ('Waits for Ethereum’s standards', '等以太坊的标准定稿'), a(LINEA_PQ, '17 December 2026', '2026-12-17')),
                  net('Scroll', 'No date', '没给日期', ('No statement found on its blog or forum (25 December 2026)', '博客和论坛上没找到表态（2026-12-25 查）'), a('https://scroll.io/blog', 'blog', '博客'), a('https://forum.scroll.io/', 'forum', '论坛'), a(SCROLL_DOC, 'account types', '账户类型'))]}},
                  {'list': [
                      item('Arbitrum: an existing account would register a post-quantum key and keep its address.', 'Arbitrum：现有账户登记一把抗量子密钥，地址不变。', a(ARB_PQ, 'source', '出处')),
@@ -4714,7 +4715,8 @@ def main():
             desc = lead
             # 0.7.30: an answer page whose first sentence is longer than a search result shows (sixteen coin names) has its own short description
             own = (d.get('doc') or {}).get('desc') if rel.strip('/') in ANSWER_SLUGS else None
-            if own and len(re.split(r'(?<=[.!?]) (?=[A-Z])|(?<=。)', lead)[0]) > DESC_MAX[lang]:
+            # 0.7.55: or whose whole sentences that fit are too few to say what the page is about ("No published method can break them": break what?)
+            if own and (len(re.split(r'(?<=[.!?]) (?=[A-Z])|(?<=。)', lead)[0]) > DESC_MAX[lang] or (len(lead) > META_RANGE[lang][1] and len(fit_text(lead, META_RANGE[lang][1], lang)) < META_RANGE[lang][0])):
                 desc = own
             if (d.get('doc') or {}).get('tool'):  # 0.7.41: a page that is a tool says what it does with what is typed; its intro is background
                 desc = d['doc']['desc']
