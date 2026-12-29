@@ -40,7 +40,7 @@ class Steps(Built):
             c = {**c, 'steps': views[c['id']]['steps']}
             for lang, pre in LANGS.items():
                 h = self.html(f"{pre}chains/{c['id']}/index.html")
-                m = re.findall(r'<section class="steps" id="ha-plan"[^>]*><h2>(.*?)</h2><ol class="wys">(.*?)</ol>(?:<p class="note-small">[^<]*</p>)*</section>', h, re.S)
+                m = re.findall(r'<section class="steps" id="ha-plan"[^>]*><h2>(.*?)</h2><ol class="wys">(.*?)</ol>(?:<p class="note-small">(?:(?!</p>).)*</p>)*</section>', h, re.S)
                 self.at = f"/{pre}chains/{c['id']}/"
                 self.assertEqual(len(m), 1, 'one card of steps')
                 # the steps still ahead stand in the third section, what comes next
@@ -131,8 +131,8 @@ class Steps(Built):
             days = [(lv, r['date']) for r in c['steps'] if r['k'] in ('done', 'now') and r.get('date') and not r.get('native') for lv in r['lv']]
             turned = any(d < e for i, (_, d) in enumerate(sorted(days)) for _, e in sorted(days)[:i])
             card = h[h.index('id="ha-plan"'):]
-            words = '先做到</p>' if lang == 'zh' else 'Reached out of order: '
-            self.assertEqual(words in card[:card.index('</section>')], turned)
+            card = plain(card[:card.index('</section>')])  # (the Chinese page wraps a day so that it does not break)
+            self.assertEqual('先做到' in card if lang == 'zh' else 'Reached out of order: ' in card, turned)
             said |= {c['id']} if turned else set()
         self.assertIn('near', said)
 

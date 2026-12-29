@@ -457,7 +457,7 @@ const UI = {
     cmp_eyebrow: "Compare", cmp_title: "Compare chains", cmp_t: (names) => `${names}: where each stands on post-quantum signatures`,
     cmp_lede: "Up to four chains side by side.",
     cmp_ex: "Example: Bitcoin, Ethereum and Solana. Remove a chain or add your own.", cmp_add: "Add a chain (up to 4)", cmp_full: "Four chains is the most this page compares. Remove one to add another.", cmp_rm: (n) => `Remove ${n}`, cmp_need: "Pick 2 to 4 chains to compare.", cmp_try: "For example:", cmp_change: "Change the chains", cmp_row: "Row", cmp_basis: "stage basis",
-    lad_turned: (a, d, b, e) => `Reached out of order: ${a.toLowerCase()} (${d}) before ${b.toLowerCase()} (${e})`,
+    lad_turned: (a, d, b, e) => `Reached out of order: ${a} (${d}) before ${b} (${e})`,
     cmp_note: "See each chain page for details and line-by-line sources.",
     c_stage: "Stage", c_use: "Use today", c_scheme: "Signatures", c_exp: "Exposure data", c_goal: "Target date", c_goal_on: "Usable on mainnet now", c_old5: "Nothing to move: post-quantum addresses since launch", c_old0: "No post-quantum address to move to yet", c_audit: "Outside audit of this code", c_same: "Same for selected chains", lad: { now: "here now", next: "next", none: "no separate date", skip: "not needed", open: "" },
     fx_title: "Missing or misplaced?", fx_page: "Page", fx_now: "Listed now", fx_on: "About",
@@ -3947,7 +3947,11 @@ function stepSrcs(parts) {
 const recentLink = () => `<a class="wy-a" href="#d-prog">${esc(L("d_prog_h"))}</a>`;
 /* a step reached before the one ahead of it (a test cluster opened before the proposal became a draft) reads like a slip: it is said, with both days, in the comparison (0.7.41) and on the chain's own page (0.7.51: NEAR's testnet, 1 July, stands under its proposal, 21 July) */
 const ladDay = (d, o) => d.slice(0, 4) !== o.slice(0, 4) ? fmtDate(d) : lang === "zh" ? d.slice(5) : fmtDate(d).replace(/ \d{4}$/, "");
-const ladTurned = (l) => l.flatMap(([, d], i) => { const j = d ? l.findIndex(([, e], n) => n < i && e && e > d) : -1; return j < 0 ? [] : [L("lad_turned")(stageName(i + 1), ladDay(d, l[j][1]), stageName(j + 1), ladDay(l[j][1], d))]; });
+const ladName = (i) => lang === "zh" ? stageName(i + 1) : stageName(i + 1).toLowerCase();
+const ladTurned = (l, one) => { const g = []; /* one: the steps that came before the same step share one sentence (the chain's page) */
+  l.forEach(([, d], i) => { const j = d ? l.findIndex(([, e], n) => n < i && e && e > d) : -1; if (j < 0) return; const p = one && g.find((x) => x.j === j); if (p) p.xs.push([i, d]); else g.push({ j, xs: [[i, d]] }); });
+  return g.map(({ j, xs }) => { const e = l[j][1], [i, d] = xs[xs.length - 1], before = xs.slice(0, -1).map(([n, x]) => lang === "zh" ? `${ladName(n)}（${ladDay(x, e)}）` : `${ladName(n)} (${ladDay(x, e)})`);
+    return L("lad_turned")([...before, ladName(i)].join(lang === "zh" ? "和" : " and "), ladDay(d, e), ladName(j), ladDay(e, d)); }); };
 const ladOf = (c) => [1, 2, 3, 4, 5].map((n) => { const r = c.steps.find((x) => x.lv.includes(n)); return ["", r && ["done", "now"].includes(r.k) && !r.native ? r.date : null]; });
 const stepSrc = (u, word, label) => (u ? `<a class="wy-a" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(word + CO() + (label || srcShort(u, true)))}">${esc(word)}\u00a0↗</a>` : "");
 /* two dates from one source say who set them, and link to it, once, after the second */
@@ -3984,7 +3988,7 @@ const stepLi = (r, c) => { const s = r.lv[0], word = r.k === "done" && !r.open ?
   return `<li class="wy-s ${r.k}${r.open ? " open" : ""} s${s}"><span class="no" aria-hidden="true">${r.k === "done" && !r.open ? "✓" : stepNo(r)}</span><b class="nm"><span class="vh">${esc(stepNo(r))} </span>${esc(stepName(r, c))}${word ? `<span class="vh">${esc(PAR(word))}</span>` : ""}</b><div class="wy-b">${stepBody(c, r)}</div></li>`; };
 const AHEAD = ["next", "later"];
 function stepsCard(c) {
-  return `<section class="steps" id="ha-plan"><h2>${esc(L("st_toc"))}${info(L("st_rule"), L("st_toc"))}</h2><ol class="wys">${c.steps.filter((r) => !AHEAD.includes(r.k) && !(r.k === "none" && r.native)).map((r) => stepLi(r, c)).join("")}</ol>${ladTurned(ladOf(c)).map((x) => `<p class="note-small">${esc(x)}</p>`).join("")}${limitLine(c)}</section>`;
+  return `<section class="steps" id="ha-plan"><h2>${esc(L("st_toc"))}${info(L("st_rule"), L("st_toc"))}</h2><ol class="wys">${c.steps.filter((r) => !AHEAD.includes(r.k) && !(r.k === "none" && r.native)).map((r) => stepLi(r, c)).join("")}</ol>${ladTurned(ladOf(c), true).map((x) => `<p class="note-small">${esc(x)}</p>`).join("")}${limitLine(c)}</section>`;
 }
 /* 0.7.46: a fact that changes what the stage means stands in the open right under it (holders.json `limit`); the rest of what we found is in the fold "Limits found while checking" */
 const limitLine = (c) => { const x = c.hold && c.hold.limit; return x ? `<p class="wy-lim">${esc(T(x))}${lang === "zh" ? "" : " "}${x.src.map((s) => stepSrc(s.url, s.n || L("source"))).join(" ")}</p>` : ""; };

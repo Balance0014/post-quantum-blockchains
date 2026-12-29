@@ -2,6 +2,15 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.51 — December 29, 2026
+
+Projects without a mainnet are described the same way on every page, and four pictures count every chain. No rule changes.
+
+- A project with no mainnet yet is pending listing until its mainnet has run for 90 days in a row; the method page, the boundary rules, the README and llms.txt now all say so.
+- Share pictures of four pages: the last tile counts every chain in the headline (it had counted only the first 20).
+- A chain's page says when a step was reached before the one above it, as the comparison already did: NEAR and Solana.
+- Starknet's own L1 is shown as in development in the deployment chart.
+
 ## 0.7.50 — December 29, 2026
 
 MultiversX joins the list at stage 1, the English reads more naturally on every page, and five phone faults are fixed. No chain changes stage.
