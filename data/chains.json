@@ -540,8 +540,8 @@
      "role": "researcher",
      "type": "statement",
      "summary": {
-      "en": "Opposes both Waystone and Hashstone. By his estimate, if every spend used the larger SHRINCS signatures, a block would hold 600 to 700 transactions, against 6,500 ordinary ones now.",
-      "zh": "反对 Waystone 和 Hashstone 两套方案。按他的估算，如果每笔都用较大的 SHRINCS 签名，一个区块只装得下 600 到 700 笔，现在普通交易是 6,500 笔。"
+      "en": "Jeremy Rubin, a Bitcoin developer, warns that adding the post-quantum SHRINCS signature would shrink what a block can hold: 600 to 700 transactions if every spend used its larger form, against 6,500 ordinary ones now.",
+      "zh": "比特币开发者 Jeremy Rubin 提醒：加入抗量子签名 SHRINCS 会让区块能装的交易变少。每笔都用较大的那种，只装得下 600 到 700 笔，现在普通交易是 6,500 笔。"
      },
      "url": "https://x.com/JeremyRubin/status/2137711992165282064",
      "checked": "2026-12-29"
@@ -556,8 +556,8 @@
      "role": "researcher",
      "type": "proposal",
      "summary": {
-      "en": "Releases RegScript, an alpha redesign of Bitcoin Script: wallets could add new signature schemes, SLH-DSA among them, without a further consensus upgrade. Bitcoin would first have to activate RegScript itself.",
-      "zh": "发布 RegScript（alpha 版），重新设计比特币脚本：钱包以后可以自己加新的签名方案，包括 SLH-DSA，不用每次再改共识。前提是比特币先启用 RegScript 本身。"
+      "en": "Jeremy Rubin, a Bitcoin developer, releases RegScript, an alpha redesign of Bitcoin Script: wallets could add new signature schemes, SLH-DSA among them, without a further consensus upgrade. Bitcoin would first have to activate RegScript itself.",
+      "zh": "比特币开发者 Jeremy Rubin 发布 RegScript（alpha 版）：钱包以后可以自己加 SLH-DSA 这类新签名，不用每次再改共识。前提是比特币先启用 RegScript。"
      },
      "url": "https://x.com/JeremyRubin/status/2137243894882406465",
      "checked": "2026-12-28"
@@ -572,8 +572,8 @@
      "role": "researcher",
      "type": "proposal",
      "summary": {
-      "en": "Says Blockstream Research began work on a post-quantum solution for Bitcoin 18 months ago and settled on hash-based SHRINCS, which went live on Liquid nine months ago and is now a draft BIP for Bitcoin, as a backstop against quantum and AI risk.",
-      "zh": "称 Blockstream Research 18 个月前开始研发比特币抗量子方案，选定基于哈希的 SHRINCS；9 个月前已在 Liquid 上线，现在是一份 BIP 草案，防范量子和 AI 风险。"
+      "en": "Adam Back, CEO of Blockstream, says its researchers began work on a post-quantum solution for Bitcoin 18 months ago and settled on hash-based SHRINCS. It went live on Liquid nine months ago and is now a draft BIP, a backstop against quantum and AI risk.",
+      "zh": "Blockstream CEO Adam Back 称公司 18 个月前开始研发比特币抗量子方案，选了基于哈希的 SHRINCS；9 个月前在 Liquid 上线，现在是 BIP 草案，防范量子和 AI 风险。"
      },
      "url": "https://x.com/adam3us/status/2135660808403390574",
      "checked": "2026-12-24"
@@ -588,8 +588,8 @@
      "role": "researcher",
      "type": "statement",
      "summary": {
-      "en": "Says what brought the post-quantum upgrade timeline forward was AI mathematics risk, not the expected arrival of a cryptographically relevant quantum computer: none may come soon, but a planned upgrade in good time also helps against classical attacks.",
-      "zh": "称抗量子升级时间表提前，原因是 AI 在数学上带来的风险，而不是能破解密码的量子计算机快要出现：这种量子计算机近期可能不会有，但按计划及时升级，对防范传统攻击也有好处。"
+      "en": "Adam Back, CEO of Blockstream, says AI mathematics risk brought the post-quantum upgrade timeline forward, not an expected quantum computer able to break keys. None may come soon, but a planned, timely upgrade also helps against classical attacks.",
+      "zh": "Blockstream CEO Adam Back 称抗量子升级提前是因为 AI 在数学上的风险，不是能破解密码的量子计算机快来了：它近期可能不会有，但按计划及时升级，也有助于防传统攻击。"
      },
      "url": "https://x.com/adam3us/status/2135606525221613886",
      "checked": "2026-12-24"
@@ -620,8 +620,8 @@
      "role": "founder_core",
      "type": "proposal",
      "summary": {
-      "en": "Updates the Bitcoin cryptography upgrade proposal, now Waystone: Tripwire is dropped and backup SHRINCS (post-quantum signature) branches become recommended, not required. It favours easy adoption of secp521r1, a larger classical curve.",
-      "zh": "更新比特币密码学升级提案并改名 Waystone：去掉 Tripwire，备用的 SHRINCS（抗量子签名）分支由必须改为建议；优先让更大的传统曲线 secp521r1 易于采用。"
+      "en": "Michael Ford, a Bitcoin Core maintainer, updates the cryptography proposal, now called Waystone. It drops Tripwire, recommends post-quantum SHRINCS backup branches but no longer requires them, and favours easy use of secp521r1, a larger classical curve.",
+      "zh": "Bitcoin Core 维护者 Michael Ford 更新密码学提案，改名 Waystone：去掉 Tripwire，备用的抗量子签名 SHRINCS 改为建议，优先让传统曲线 secp521r1 易用。"
      },
      "url": "https://x.com/fanquake/status/2133689015748682199",
      "checked": "2026-12-18"
@@ -2830,8 +2830,8 @@
      "role": "official",
      "type": "statement",
      "summary": {
-      "en": "Says that end-to-end post-quantum transfers now work on BSC Testnet, and that it is cutting their cost before the Hooke mainnet upgrade: larger signatures mean more data per transaction and bigger blocks.",
-      "zh": "称 BSC 测试网已能从头到尾走通抗量子转账，在 Hooke 主网升级前要先降低成本：签名变大，每笔交易的数据和区块都会变大。"
+      "en": "Says post-quantum transfers now work end to end on BSC Testnet, and that it is cutting their cost before the Hooke upgrade. In the two demo transfers we read, a contract checks the post-quantum signature; another account sends the outer transaction with ECDSA.",
+      "zh": "称 BSC 测试网已能从头到尾走通抗量子转账，Hooke 主网升级前先降低成本。我们读了两笔演示转账：抗量子签名由合约验证，外层交易仍由另一个账户用传统签名 ECDSA 发出。"
      },
      "url": "https://x.com/BNBCHAIN/status/2136612987452481748",
      "checked": "2026-12-26"
@@ -4238,8 +4238,8 @@
      "role": "community",
      "type": "release",
      "summary": {
-      "en": "Says a token swap ran on Solana's Edgenet with two post-quantum ML-DSA-44 signatures in one transaction; the program itself has no post-quantum code, because the validator does the checking.",
-      "zh": "称在 Solana 的 Edgenet 上完成一笔代币互换，一笔交易里有两个抗量子签名 ML-DSA-44；程序里没有抗量子代码，由验证节点验签。"
+      "en": "andrescorreia, who works on developer education at the Solana Foundation, says a token swap on Solana's Edgenet carried two post-quantum ML-DSA-44 signatures in one transaction; the validator checks them, so the program has no post-quantum code.",
+      "zh": "Solana 基金会的 andrescorreia 称在 Edgenet 上完成一笔代币互换，一笔交易里有两个抗量子签名 ML-DSA-44；由验证节点验签，程序里没有抗量子代码。"
      },
      "url": "https://x.com/andrescorreia/status/2136644062585425930",
      "checked": "2026-12-26"
@@ -4254,8 +4254,8 @@
      "role": "community",
      "type": "statement",
      "summary": {
-      "en": "Says that less than 48 hours after Solana's public post-quantum testnet went live, it had seen more than 430,000 post-quantum transactions, with 8 KB transactions confirming in 120 to 150 ms, plus post-quantum swaps, browser wallets and 2-of-3 multisigs.",
-      "zh": "称 Solana 公开的抗量子测试网上线不到 48 小时，已有超过 430,000 笔抗量子交易，8KB 交易在 120–150 毫秒内确认，还出现了抗量子兑换、浏览器钱包和 2/3 多签。"
+      "en": "brimigs, a developer at the Solana Foundation, says Solana's public post-quantum testnet saw over 430,000 such transactions in its first 48 hours, 8 KB ones confirming in 120 to 150 ms, plus post-quantum swaps, browser wallets and 2-of-3 multisigs.",
+      "zh": "Solana 基金会开发者 brimigs 称公开的抗量子测试网上线不到 48 小时就超过 430,000 笔抗量子交易，8KB 的在 120–150 毫秒内确认，还有抗量子兑换、浏览器钱包和 2/3 多签。"
      },
      "url": "https://x.com/brimigs/status/2135874647790878912",
      "checked": "2026-12-24"
@@ -4318,8 +4318,8 @@
      "role": "founder_core",
      "type": "release",
      "summary": {
-      "en": "Says post-quantum v2 transactions signed by ML-DSA-44, with no Ed25519 fee payer needed, are live on edgenet, a public Agave development test cluster, and that this is not a formal release.",
-      "zh": "称由 ML-DSA-44 签名、无需 Ed25519 付手续费账户的抗量子 v2 交易，已在公开的 Agave 开发测试集群 edgenet 上线，并非正式发布。"
+      "en": "Anza, a Solana core client team, says post-quantum v2 transactions signed by ML-DSA-44, with no Ed25519 fee payer needed, are live on edgenet, a public Agave development test cluster, and that this is not a formal release.",
+      "zh": "Solana 核心客户端团队 Anza 称由 ML-DSA-44 签名、无需 Ed25519 付手续费账户的抗量子 v2 交易，已在公开的 Agave 开发测试集群 edgenet 上线，并非正式发布。"
      },
      "url": "https://x.com/anza_xyz/status/2133947902955508031",
      "checked": "2026-12-19"
@@ -7889,8 +7889,8 @@
      "role": "founder_core",
      "type": "plan",
      "summary": {
-      "en": "Says a testnet for Starknet’s planned design against quantum computers and AI comes in three weeks.",
-      "zh": "称 Starknet 为抵御量子计算机和 AI 所做的新设计，三周后开测试网。"
+      "en": "Eli Ben-Sasson, CEO of StarkWare, says a testnet for Starknet’s planned design against quantum computers and AI comes in three weeks.",
+      "zh": "StarkWare CEO Eli Ben-Sasson 称 Starknet 为抵御量子计算机和 AI 所做的新设计，三周后开测试网。"
      },
      "url": "https://x.com/EliBenSasson/status/2137538608760312246",
      "checked": "2026-12-29"
@@ -20486,8 +20486,8 @@
      "role": "founder_core",
      "type": "plan",
      "summary": {
-      "zh": "讲了做法：AI 可能削弱新旧两类密码，所以要让攻击者两样都得破解；平时的结果仍用传统密钥签，约 5 小时换一把，由带抗量子的双重签名担保。下一个轮到 Internet Identity。",
-      "en": "Explains the plan: AI may weaken old and new cryptography alike, so an attacker should have to break both. Results would be signed by a classical key renewed about every 5 hours, which the double signature vouches for. Internet Identity comes next."
+      "zh": "DFINITY 创始人 Dominic Williams 讲计划：AI 可能削弱新旧密码，让攻击者两样都得破；结果用约 5 小时一换的传统密钥签，由抗量子双重签名担保。下个：Internet Identity。",
+      "en": "Dominic Williams, founder of DFINITY, says AI may weaken old and new cryptography alike, so an attacker should have to break both. A post-quantum double signature would vouch for a classical key, renewed about every 5 hours. Internet Identity is next."
      },
      "url": "https://x.com/dominic_w/status/2133958882758160823",
      "checked": "2026-12-25"
@@ -22101,8 +22101,8 @@
      "role": "founder_core",
      "type": "statement",
      "summary": {
-      "en": "Says Sui passed 500,000 post-quantum transactions in under 20 days, an estimated 70% of them from DeFi apps. We have not counted them on chain.",
-      "zh": "称 Sui 不到 20 天就有 500,000 笔抗量子交易，其中估计约 70% 来自 DeFi 应用。这个数我们没有在链上数过。"
+      "en": "Kostas Chalkias, chief cryptographer of Mysten Labs, says Sui passed 500,000 post-quantum transactions in under 20 days, an estimated 70% of them from DeFi apps. We have not counted them on chain.",
+      "zh": "Mysten Labs 首席密码学家 Kostas Chalkias 称 Sui 不到 20 天就有 500,000 笔抗量子交易，其中估计约 70% 来自 DeFi 应用。这个数我们没有在链上数过。"
      },
      "url": "https://x.com/kostascrypto/status/2137527460136677439",
      "checked": "2026-12-29"
@@ -27096,8 +27096,8 @@
      "role": "founder_core",
      "type": "release",
      "summary": {
-      "en": "Says anyone can now create a post-quantum wallet on X Layer with OKX Wallet, and that developers can start using post-quantum signatures in their apps there.",
-      "zh": "称现在任何人都能用 OKX 钱包在 X Layer 建抗量子钱包，开发者也可以开始在应用里接入抗量子签名。"
+      "en": "Star Xu, CEO of OKX, says anyone can now create a post-quantum wallet on X Layer with OKX Wallet, and that developers can start using post-quantum signatures in their apps there.",
+      "zh": "OKX CEO Star Xu 称现在任何人都能用 OKX 钱包在 X Layer 建抗量子钱包，开发者也可以开始在应用里接入抗量子签名。"
      },
      "url": "https://x.com/star_okx/status/2135745480038785067",
      "checked": "2026-12-26"
@@ -31326,8 +31326,8 @@
      "role": "founder_core",
      "type": "statement",
      "summary": {
-      "en": "Says the browser extension signs with Dilithium3 compiled from the same code the node runs, and the mobile app calls the same library, so post-quantum signatures go from wallet to transaction to validator.",
-      "zh": "称浏览器插件用的 Dilithium3 和节点是同一份代码，手机钱包也调用同一个库；从钱包、交易到验证节点都用抗量子签名。"
+      "en": "ldf1570073, a Quantaureum developer, says the browser extension signs with Dilithium3 compiled from the same code the node runs, and the mobile app calls the same library, so post-quantum signatures go from wallet to transaction to validator.",
+      "zh": "Quantaureum 开发者 ldf1570073 称浏览器插件用的 Dilithium3 和节点是同一份代码，手机钱包也调用同一个库；从钱包、交易到验证节点都用抗量子签名。"
      },
      "url": "https://x.com/ldf1570073/status/2133176293852336615",
      "checked": "2026-12-26"
@@ -34755,8 +34755,8 @@
      "role": "founder_core",
      "type": "proposal",
      "summary": {
-      "en": "Says it has submitted the Vienna A and Vienna B protocol proposals, which would let accounts switch to post-quantum keys without changing address; Vienna B would also simplify on-chain governance.",
-      "zh": "称已提交 Vienna A 和 Vienna B 协议提案，账户可在不改地址的情况下换成抗量子密钥；Vienna B 还会简化链上治理。"
+      "en": "Nomadic Labs, a Tezos core development team, says it has submitted the Vienna A and Vienna B protocol proposals, which would let accounts switch to post-quantum keys without changing address; Vienna B would also simplify on-chain governance.",
+      "zh": "Tezos 核心研发团队 Nomadic Labs 称已提交 Vienna A 和 Vienna B 协议提案，账户可在不改地址的情况下换成抗量子密钥；Vienna B 还会简化链上治理。"
      },
      "url": "https://x.com/LabosNomades/status/2133970444437053857",
      "checked": "2026-12-19"
@@ -46977,8 +46977,8 @@
      "role": "community",
      "type": "release",
      "summary": {
-      "en": "Says shared BTX wallets with post-quantum signatures, for 2 to 8 people, are in version 0.8.0 of its key software qID: each person makes a key file, and the files together form one wallet with one address.",
-      "zh": "称自家密钥软件 qID 0.8.0 加入 BTX 多人钱包，用抗量子签名，2 到 8 人共用：每人生成一份密钥文件，合成一个钱包、一个地址。"
+      "en": "easyBTX, a separate team that makes BTX wallets, says shared BTX wallets with post-quantum signatures, for 2 to 8 people, are in version 0.8.0 of its key software qID: each person makes a key file, and the files together form one wallet with one address.",
+      "zh": "别的团队 easyBTX（做 BTX 钱包）称自家密钥软件 qID 0.8.0 加入 BTX 多人钱包，用抗量子签名，2 到 8 人共用：每人生成一份密钥文件，合成一个钱包、一个地址。"
      },
      "url": "https://x.com/easybtx/status/2136479405408993555",
      "checked": "2026-12-26"
