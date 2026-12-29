@@ -9233,9 +9233,9 @@
  },
  "en /official/": {
   "chips_card": 0,
-  "ext_links": 64,
-  "long": 84,
-  "phrases": 54,
+  "ext_links": 65,
+  "long": 86,
+  "phrases": 55,
   "repeated": 4,
   "src_alone": 0
  },
@@ -17841,8 +17841,8 @@
  },
  "zh /official/": {
   "chips_card": 0,
-  "ext_links": 64,
-  "long": 105,
+  "ext_links": 65,
+  "long": 108,
   "phrases": 40,
   "repeated": 2,
   "src_alone": 0

@@ -487,6 +487,20 @@
    "note": "Read on fsc.go.kr on 2026-12-29 (Beijing): attachment 3, on digital assets, in the site's own viewer. Self-regulation through the industry body DAXA, not a law. The attachment gives the second half of 2027 for the listing code on page 3 and the fourth quarter in its closing plan. The dates are marked as proposed.",
    "quote_words": 7,
    "quote_verified_in_fetched_source": true
+  },
+  {
+   "date": "2026-12-28",
+   "body": "Reserve Bank of India (RBI)",
+   "title": "Report on Trend and Progress of Banking in India 2025-26",
+   "url": "https://rbidocs.rbi.org.in/rdocs/Publications/PDFs/RTP28122026FL57078AE9E02048F9AB3BCB6845175643.PDF",
+   "quote": "would require the financial sector to pre-emptively adopt quantum resistant cryptography",
+   "summary_en": "The central bank's yearly report says dealing with quantum risk would require the financial sector to adopt quantum-resistant cryptography ahead of time. It is a warning: it sets no date and binds nobody.",
+   "summary_zh": "印度央行的年度报告说，要应对量子风险，金融业需要提前采用抗量子密码。只是提醒，没定日子，也不强制。",
+   "category": "risk-warning",
+   "deadline_years": [],
+   "note": "Chapter II, paragraph II.20, printed page 16, page 38 of the PDF. The whole PDF was read on 2026-12-29 (Beijing) in the Internet Archive's copy of 2026-12-28, because the official file timed out. LiveMint quotes the same sentence. The report also names the bank's Q-SAFE committee, whose report of December 2026 makes 21 recommendations; that report was not read.",
+   "quote_words": 12,
+   "quote_verified_in_fetched_source": true
   }
  ],
  "upcoming": [
