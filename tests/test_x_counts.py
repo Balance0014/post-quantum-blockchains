@@ -71,7 +71,7 @@ class Maths(unittest.TestCase):
         doc = X.load()
         have = {c: {x['date'] for x in v['days']} for c, v in doc['chains'].items() if v['days']}
         end = max(d for d in set().union(*have.values()) if sum(d in h for h in have.values()) >= .8 * len(have))
-        by = lambda n: {c for c in have if min(have[c]) <= (dt.date.fromisoformat(end) - dt.timedelta(days=n - 1)).isoformat()}  # counted for n days when the week ends
+        by = lambda n: {c for c in have if all((dt.date.fromisoformat(end) - dt.timedelta(days=i)).isoformat() in have[c] for i in range(n))}  # counted on each of the n days to the week's end: a day missing in between is no full week
         due = by(5)
         self.assertGreaterEqual(len(due), .8 * len(have))
         self.assertEqual({c for c in doc['chains'] if X.of_chain(doc, c)}, due)

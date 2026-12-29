@@ -15,6 +15,8 @@ const MODES = [['503', { status: 503 }], ['429', { status: 429 }], ['no answer',
 const FRESH = '<p id="pq-test-fresh">live</p>';
 
 const ready = (page) => page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
+// the copy is stored after the answer: wait until the worker has it (P375)
+const stored = (page) => expect.poll(() => page.evaluate(async () => { for (const k of await caches.keys()) if (k.startsWith('pq-pages-') && await (await caches.open(k)).match(location.href.split('#')[0])) return true; return false; }).catch(() => false), { timeout: 15000 }).toBe(true);
 const logo = (page) => page.locator('a.brand').click({ noWaitAfter: true });
 
 test.describe('The host fails a page', () => {
@@ -25,11 +27,11 @@ test.describe('The host fails a page', () => {
       await page.goto(site.origin + home);
       await ready(page);
       await page.goto(site.origin + BASE + u('chains/bitcoin/'));
-      await page.waitForTimeout(800); // the copy is stored after the answer
+      await stored(page); // the copy is stored after the answer
       // (the home page was stored when it was visited; the worker was not yet active for that first visit in some engines, so visit it again)
       await logo(page);
       await page.waitForURL((x) => x.pathname === home);
-      await page.waitForTimeout(800);
+      await stored(page);
       await page.goto(site.origin + BASE + u('chains/bitcoin/'));
       site.rules.doc = { when: (url) => url.split('?')[0] === home, ...rule };
       await logo(page);
@@ -83,7 +85,7 @@ test.describe('The host fails a page', () => {
     await page.goto(site.origin + BASE + u(''));
     await ready(page);
     await page.goto(site.origin + BASE + u('chains/bitcoin/'));
-    await page.waitForTimeout(800);
+    await stored(page);
     const before = await page.evaluate(() => caches.keys());
     expect(before.some((n) => n.startsWith('pq-pages-'))).toBe(true);
     const src = await (await request.get(site.origin + BASE + 'sw.js')).text();
@@ -102,10 +104,10 @@ async function visit(page, site, u, stored) {
     await page.goto(site.origin + home);
     await ready(page);
     await page.goto(site.origin + BASE + u('chains/bitcoin/'));
-    await page.waitForTimeout(800);
+    await stored(page);
     await logo(page);
     await page.waitForURL((x) => x.pathname === home);
-    await page.waitForTimeout(800);
+    await stored(page);
     await page.goto(site.origin + BASE + u('chains/bitcoin/'));
   } else {
     await page.goto(site.origin + BASE + u('chains/bitcoin/'));
@@ -151,7 +153,7 @@ test.describe('The service worker can be switched off', () => {
     await page.goto(site.origin + BASE + u(''));
     await ready(page);
     await page.goto(site.origin + BASE + u('chains/bitcoin/'));
-    await page.waitForTimeout(800);
+    await stored(page);
     await page.evaluate(() => caches.open('other-project-cache'));
     expect(await page.evaluate(() => caches.keys().then((k) => k.length))).toBeGreaterThan(1);
     // what `build_site.py --no-sw` ships as sw.js

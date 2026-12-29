@@ -60,7 +60,7 @@ for (const [path, steps] of [...USED, ['make/?k=chain&c=bitcoin', [async (page) 
     const dead = [];
     for (let i = 0; i < n; i++) {
       const b = bs.nth(i), say = () => page.evaluate(() => [document.documentElement.dataset.theme, document.querySelectorAll('header.top [aria-expanded="true"], header.top details[open], dialog[open], [role="dialog"]:not([hidden])').length, [...document.querySelectorAll('.ng-pop, .menu-pop, dialog, [role="dialog"]')].filter((e) => e.checkVisibility()).length].join());
-      const x = await say(); await b.click({ timeout: 4000 }); await page.waitForTimeout(350); if ((await say()) === x) dead.push(((await b.getAttribute('aria-label')) || (await b.textContent())).trim().slice(0, 30));
+      const x = await say(); await b.click({ timeout: 4000 }); const did = await expect.poll(say, { timeout: 4000 }).not.toBe(x).then(() => true, () => false); if (!did) dead.push(((await b.getAttribute('aria-label')) || (await b.textContent())).trim().slice(0, 30));
       await page.keyboard.press('Escape'); await page.waitForTimeout(600);
     }
     expect(dead, 'pressed, and nothing happened').toEqual([]);

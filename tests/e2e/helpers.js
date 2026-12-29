@@ -64,16 +64,22 @@ const test = base.test.extend({
     // wait for the deferred script (up to 30 s, as a busy CI machine can take longer than 5 s).
     // page.noReadyWait = true keeps a test on the page before app.js arrives.
     // (a locator, not waitForFunction: that evaluates a string in the page, which the site's script policy rightly refuses)
-    const ready = () => (page.noReadyWait ? null : page.locator('html:not([data-app="wait"])').waitFor({ state: 'attached', timeout: 30000 }).catch(() => {}));
+    const ready = () => (page.noReadyWait ? null : page.locator('html:not([data-app="wait"])').waitFor({ state: 'attached', timeout: 30000 }).catch(async () => {
+      if (!page.isClosed() && await page.locator('html[data-app="wait"]').count().catch(() => 0)) errors.push(`the page never said it was ready: ${page.url()}`); // 12-29: this was swallowed, and the test failed later on something else
+    }));
     for (const m of ['goto', 'reload', 'goBack', 'goForward', 'waitForURL', 'waitForLoadState']) {
       const f = page[m].bind(page);
       page[m] = async (...a) => { leaving = true; const r = await f(...a).finally(() => { leaving = false; }); await ready(); return r; };
     }
     await use(page);
-    base.expect(errors, `no errors on ${info.title}`).toEqual([]);
+    base.expect(errors, `no errors on ${info.title}${errors.length ? `: ${errors.slice(0, 5).join(' | ').slice(0, 900)}` : ''}`).toEqual([]);
   },
 });
 const expect = base.expect;
+
+// Wait for ms on the page's own clock, then two frames. The page's timers run in order, so whatever it had set for an earlier moment has run by
+// then, however slow the machine; the test's own clock (waitForTimeout) can be ahead of a page that is still busy (P375).
+const onPageClock = (page, ms) => page.evaluate((n) => new Promise((done) => { setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(() => done())), n); }), ms);
 
 // A site page's own address, without the origin: "/post-quantum-blockchains/zh/method/"
 const pathOf = (page) => new URL(page.url()).pathname;
@@ -213,4 +219,4 @@ const settle = async (page) => { await page.waitForTimeout(300); await page.eval
   const end = performance.now() + 5000, at = () => [...document.querySelectorAll('#fsheet, .dd-pop, .dd-top, .menu-pop, .share-pop, .sp-top, #fd-l, main')].map((e) => { const r = e.getBoundingClientRect(); return `${Math.round(r.x)},${Math.round(r.y)},${Math.round(r.height)}`; }).join();
   let was = '', n = 0; const look = () => { const x = at(); n = x === was ? n + 1 : 0; was = x; if (n >= 8 || performance.now() > end) ok(); else requestAnimationFrame(look); }; look(); })); };
 
-module.exports = { settle, SORTS, pickSort, flipTheme, brokenPage, test, expect, ORIGIN, SITE, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks, visibleText, openEverything };
+module.exports = { onPageClock, settle, SORTS, pickSort, flipTheme, brokenPage, test, expect, ORIGIN, SITE, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks, visibleText, openEverything };

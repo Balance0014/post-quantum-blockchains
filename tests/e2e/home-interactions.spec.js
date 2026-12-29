@@ -1,4 +1,4 @@
-const { test, expect } = require('./helpers');
+const { test, expect, onPageClock } = require('./helpers');
 
 const frames = (page) => page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
 
@@ -22,7 +22,7 @@ test('language switch keeps the same filtered row within half its height', async
   await page.waitForURL((url) => url.pathname.endsWith(lang === 'en' ? '/zh/' : '/post-quantum-blockchains/'));
   expect(new URLSearchParams(new URL(page.url()).hash.slice(8)).get('stage')).toBe('0');
   await expect(page.locator('#showall button')).toHaveAttribute('aria-expanded', 'true');
-  await page.waitForTimeout(1700); // includes PLACE's last correction
+  await onPageClock(page, 1700); // includes PLACE's last correction
   await expect(at).toBeInViewport();
   const after = await at.boundingBox();
   expect(Math.abs(after.y - before.y)).toBeLessThanOrEqual(Math.min(before.height, after.height) / 2);
@@ -37,11 +37,11 @@ test('a news item opened from the Chinese home stays at the same height on reloa
   const top = () => card.evaluate((e) => e.getBoundingClientRect().top);
   await news.click();
   await page.waitForURL(url);
-  await page.waitForTimeout(2550); // the last correction on a fresh fragment navigation
+  await onPageClock(page, 2550); // the last correction on a fresh fragment navigation
   const before = await top();
   expect(Math.abs(before - 90)).toBeLessThan(12);
   await page.reload();
-  await page.waitForTimeout(1700);
+  await onPageClock(page, 1700);
   expect(Math.abs((await top()) - before)).toBeLessThan(8);
   await expect(card).toBeInViewport();
 });

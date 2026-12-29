@@ -2,12 +2,12 @@
 // scrolls, goes to another page and comes back, or reloads, finds the page as they left it. The rule is the site's (PLACE in app.js),
 // not a page's, so it is tested on one page of every kind with everything that page can open; a new kind of page goes into the list.
 // Until 0.7.33 the home page did it for itself and the other pages did not: the Updates page lost its tab and its opened list.
-const { test, expect } = require('./helpers');
+const { test, expect, onPageClock } = require('./helpers');
 
 const PAGES = ['', 'changes/', 'x/', 'milestones/', 'attention/', 'designers/', 'official/', 'compare/', 'method/', 'data/', 'listing/', 'make/', 'about/', 'chains/bitcoin/', 'chains/solana/', 'did-ai-break-bitcoin/'];
 // a reload as the reader's key makes it: the test tool's own reload counts as a new visit in Firefox (navigation type "navigate")
 const reload = async (page) => { await Promise.all([page.waitForNavigation(), page.evaluate(() => { setTimeout(() => location.reload(), 0); })]); await expect(page.locator('html')).toHaveAttribute('data-app', 'ready'); };
-const settled = (page) => page.waitForTimeout(1900); // the place is put back in steps for up to 1.6 s
+const settled = (page) => onPageClock(page, 1900); // the place is put back in steps for up to 1.6 s
 
 // everything on the page a reader can open or close where it stands (menus, sheets and tooltips are not kept: they close by design)
 const look = (page) => page.evaluate(() => {
