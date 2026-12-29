@@ -3622,10 +3622,10 @@ def layer2_page(views):
              'body': [{'table': {'cols': [{'en': 'Network', 'zh': '链'}, {'en': 'Target', 'zh': '目标日期'}, {'en': 'Notes', 'zh': '前提和备注'}, {'en': 'Source', 'zh': '出处'}], 'rows': [
                  net('Arbitrum', '2027: Offchain Labs finishes its own part', '2027 年：Offchain Labs 做完自己那部分', ('Needs Arbitrum DAO approval', '要等 Arbitrum DAO 批准'), a(ARB_PQ, '17 December 2026', '2026-12-17')),
                  net('Base', 'First quarter of 2027: post-quantum signatures and account migration; first half: the whole stack', '2027 年第一季度：抗量子签名和账户迁移；上半年：整个协议栈', ('Targets, not commitments', '是目标，不是承诺'), a(BASE_PQ, '4 December 2026', '2026-12-04')),
-                 net('Optimism', '2027; wallets moved by 2029', '2027 年；钱包 2029 年迁完', ('Governance approval; Ethereum must upgrade first', '要等治理批准，也要等以太坊先升级'), a(OP_PQ, '16 December 2026', '2026-12-16'), a(OP_PQ_FIRST, 'January 2026', '2026 年 1 月')),
+                 net('Optimism', 'OP Labs’ targets: native post-quantum accounts on OP Stack chains in 2027, wallets moved by 2029', 'OP Labs 的目标：OP Stack 链 2027 年原生支持抗量子账户，钱包 2029 年迁完', ('Governance approval; Ethereum must upgrade first', '要等治理批准，也要等以太坊先升级'), a(OP_PQ, '16 December 2026', '2026-12-16'), a(OP_PQ_FIRST, 'January 2026', '2026 年 1 月')),
                  net('ZKsync', 'No date', '没给日期', ('Depends on Ethereum’s roadmap', '要看以太坊的路线图'), a(ZKSYNC_LIVE, '23 December 2026', '2026-12-23'), a(ZKSYNC_PQ, '8 December', '12-08')),
                  net('Linea', 'No date', '没给日期', ('Waits for Ethereum’s standards', '等以太坊的标准定稿'), a(LINEA_PQ, '17 December 2026', '2026-12-17')),
-                 net('Scroll', 'No date', '没给日期', ('No statement found on its blog or forum (25 December 2026)', '博客和论坛上没找到表态（2026-12-25 查）'), a('https://scroll.io/blog', 'blog', '博客'), a('https://forum.scroll.io/', 'forum', '论坛'), a(SCROLL_DOC, 'account types', '账户类型'))]}},
+                 net('Scroll', 'No date', '没给日期', ('Same account types as Ethereum; no statement found on its blog or forum (25 December 2026)', '账户类型和以太坊一样；博客和论坛上没找到表态（2026-12-25 查）'), a('https://scroll.io/blog', 'blog', '博客'), a('https://forum.scroll.io/', 'forum', '论坛'), a(SCROLL_DOC, 'account types', '账户类型'))]}},
                  {'list': [
                      item('Arbitrum: an existing account would register a post-quantum key and keep its address.', 'Arbitrum：现有账户登记一把抗量子密钥，地址不变。', a(ARB_PQ, 'source', '出处')),
                      item('Base: a working group of 33 founding members, Coinbase, Ledger and Uniswap among them, announced on 17 December, starts in January.', 'Base：12-17 宣布的工作组 2027 年 1 月开始，33 个创始成员，包括 Coinbase、Ledger 和 Uniswap。', a(BASE_GROUP, 'source', '出处'))]}]},
@@ -3716,9 +3716,9 @@ def ai_page(views):
                  said('2026-12-02', ('US government (ONCD, NSA, CISA)', '美国政府（ONCD、NSA、CISA）'), ('AI companies’ discoveries affect some cryptography in use. No immediate, widespread threat; upgrade quickly.', 'AI 公司的发现影响部分现用的密码学算法。目前没有即时、大范围的威胁，要求尽快升级。'), a(AI_US)),
                  said('2026-12-02', ('UK (NCSC)', '英国（NCSC）'), ('Organisations should move to post-quantum cryptography promptly.', '各机构要尽快换成抗量子密码。'), a('https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography')),
                  said('2026-12-03', ('Germany (BSI)', '德国（BSI）'), ('The same, and no immediate, large-scale danger. Timelines may shorten a lot if AI makes further major progress.', '同样要求尽快换；目前没有即时、大范围的危险。AI 再有重大进展，时间表可能大幅提前。'), a('https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261203_Umstieg_quantensichere_Kryptografie.html', 'source, in German', '出处，德文')),
-                 said('2026-12-03', ('NIST', 'NIST'), ('It keeps its confidence in its post-quantum standards; a tighter timetable for retiring the old ones comes soon.', '对自己的抗量子标准仍有信心；很快公布旧算法更紧的停用时间表。'), a(AI_NIST)),
+                 said('2026-12-03', ('NIST', 'NIST'), ('It keeps its confidence in its post-quantum standards; a tighter timetable for retiring quantum-vulnerable cryptography comes soon.', '对自己的抗量子标准仍有信心；很快为易受量子攻击的算法公布更紧的停用时间表。'), a(AI_NIST)),
                  said('2026-12-05', ('OpenAI and Anthropic', 'OpenAI 和 Anthropic'), ('Each found weaknesses in the mathematics, with unreleased models. NIST’s post-quantum standards are not touched; no immediate threat to the public.', '各自用未发布的模型，在数学本身找到弱点。不影响 NIST 的抗量子标准，对公众没有即时威胁。'), a(AI_LABS, 'Anthropic', 'Anthropic'), a(AI_LABS2, 'OpenAI', 'OpenAI')),
-                 said('2026-12-06', ('Ethereum Foundation researchers', '以太坊基金会研究员'), ('Treat BN254, used by some proof systems and Tornado Cash, as insecure. Ordinary wallets are not affected.', 'BN254 应视为已经不可靠；它用在部分证明系统和 Tornado Cash 里。普通钱包不受影响。'), a(AI_BN254)),
+                 said('2026-12-06', ('Ethereum Foundation researchers', '以太坊基金会研究员'), ('Treat BN254, a curve used by some proof systems and by Tornado Cash, as insecure even without a quantum computer. Ordinary wallets are not affected.', 'BN254 应当视为已经不可靠，没有量子计算机也一样；它用在部分证明系统和 Tornado Cash 里。普通钱包不受影响。'), a(AI_BN254)),
                  said('2026-12-15', ('Two preprints, 15 and 16 December', '两篇预印本，12-15 和 12-16'), ('A faster method in theory. Mostly AI-generated text that no person has checked. The second names secp256k1: impractical for it at present.', '理论上更快的解法。文字主要由 AI 生成，没有人核验过。第二篇点名 secp256k1：目前不实用。'), a(AI_PAPER1, 'first', '第一篇'), a(AI_PAPER2, 'second', '第二篇'))]}}]},
             {'id': 'bitcoin', 'h': {'en': 'Does it reach Bitcoin and Ethereum signatures?', 'zh': '会影响比特币和以太坊的签名吗？'},
              'body': [{'list': [
@@ -3733,7 +3733,7 @@ def ai_page(views):
                  of('bitcoin', ('Waystone, from ten developers: an output that takes a P-521 signature, the hash-based SHRINCS, or both', '十位开发者提出 Waystone：新的输出类型，可用 P-521 签名、哈希签名 SHRINCS，或两者一起'), ('A design, not adopted', '设计稿，没有被采纳'), 'https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789'),
                  of('zcash', ('Freeze the shielded pools if an attack on their curves becomes imminent', '对所用曲线的攻击迫近时，冻结屏蔽池'), ('A draft held in reserve; nothing changes today', '备用草案，今天什么都不改变'), 'https://github.com/zcash/zips/pull/1540'),
                  of('monero', ('384-bit curves in the next hard fork', '下一次硬分叉改用 384 位曲线'), ('Under discussion', '研究人员在讨论，没有决定'), 'https://github.com/monero-project/research-lab/issues/170'),
-                 of('firo', ('A move to P-384; post-quantum transparent addresses separately', '换成 P-384；抗量子的透明地址另外做'), ('Planned by the end of March 2027', '计划 2027 年第一季度末前'), 'https://forum.firo.org/t/post-quantum-and-ecc-updates-requiring-community-feedback/4597')]}}]},
+                 of('firo', ('A move to P-384; post-quantum transparent addresses separately', '换成 P-384；抗量子的透明地址另外做'), ('P-384: planned by the end of March 2027', 'P-384：计划 2027 年第一季度末前'), 'https://forum.firo.org/t/post-quantum-and-ecc-updates-requiring-community-feedback/4597')]}}]},
             {'id': 'what-to-do', 'h': {'en': 'What the projects and researchers say to users', 'zh': '项目方和研究员对用户怎么说'},
              'body': [{'list': [
                  item('Bitcoin, Ethereum: there is no post-quantum signature to move to on mainnet yet, and no official advice to move coins.', '比特币、以太坊：主网上还没有可以换过去的抗量子签名，也没有官方建议转移币。'),
@@ -3897,6 +3897,9 @@ def answer_pages(views, head, asof, gov=None):
 
     ML_COLS = [{'en': 'Chain', 'zh': '链'}, {'en': 'Parameters', 'zh': '哪组参数'}, {'en': 'How it is used', 'zh': '怎么用'}, {'en': 'Date', 'zh': '日期'}, {'en': 'Source', 'zh': '出处'}]
 
+    # on a network of the project's own at stage 1: what it is and what it checks, or it reads as holders signing there
+    ML_STAGENET = {'waves': {'t': {'en': 'Stagenet', 'zh': '实验网 Stagenet'}, 'sub': {'en': 'Experimental; account scripts only', 'zh': '只验账户脚本'}}}
+
     def ml_rows(v):
         """The rows of one chain: one per role and day, its note under its name in the first (0.7.55; a list of long lines before)."""
         n, st, rs = nm(v), ml_of[v['id']], v.get('sig_sets') or []
@@ -3919,7 +3922,7 @@ def answer_pages(views, head, asof, gov=None):
             elif role == 'testnet':  # out in a release; the chain's page has no testnet of it
                 role = 'released'
             rows.setdefault((role, d), [])
-            row_src.setdefault((role, d), r.get('source'))
+            row_src.setdefault((role, d), (r.get('source'), r.get('since_source') if v['id'] in ML_STAGENET else None))
             if ps not in rows[role, d]:
                 rows[role, d].append(ps)
 
@@ -3941,7 +3944,7 @@ def answer_pages(views, head, asof, gov=None):
         rows = {k: s for k, s in rows.items() if not any(o != k and o[0] == k[0] and isinstance(o[1], str) and set(s) <= set(t) and (not isinstance(k[1], str) or o[1] < k[1]) for o, t in rows.items())}
         note = {'en': '', 'zh': ''}
         others = sorted({r['scheme'] for r in rs if r['role'] in LIVE and not is_ml(r)})
-        if st == 'plan':  # 0.7.39: "proposed" beside a chain at stage 1 read as stage 2, which has that name: the row says the stage itself
+        if st == 'plan' or v['id'] in ML_STAGENET:  # 0.7.39: "proposed" beside a chain at stage 1 read as stage 2, which has that name: the row says the stage itself
             note = {'en': f"Stage {v['stage']}, {STAGE_NAMES['en'][v['stage']]}", 'zh': f"阶段 {v['stage']}「{STAGE_NAMES['zh'][v['stage']]}」"}
         if st == 'pre':
             r0 = pick[0]
@@ -3950,12 +3953,13 @@ def answer_pages(views, head, asof, gov=None):
         elif st != 'live' and v['stage'] >= 4 and others:
             o = ', '.join(others)
             note = {'en': f'Its mainnet signs with {o}, not ML-DSA', 'zh': f"主网上用的是 {'、'.join(others)}，不是 ML-DSA"}
-        src = lambda u: {'src': [{'href': u, 'text': source_kind(u)}]} if u else {'en': '—', 'zh': '—'}
+        # the code shows the check exists, the network's own record since when: a source each
+        src = lambda u, day=None: {'src': [{'href': u, 'text': source_kind(u)}] + ([{'href': day, 'text': {'en': 'Record', 'zh': '启用记录'}}] if day else [])} if u else {'en': '—', 'zh': '—'}
         two = lambda f: {'en': f(0), 'zh': f(1)}
         first = {'t': n, 'chain': mark(v)}
         return [[dict(first, sub=note) if not k and note['en'] else first,
                  two(lambda i: set_names(sets, i)),
-                 two(lambda i: (lambda x: x[:1].upper() + x[1:])(ROLE_W.get(role, (role, role))[i])), two(lambda i: when(role, d, i)), src(row_src[role, d])] for k, ((role, d), sets) in enumerate(rows.items())]
+                 ML_STAGENET.get(v['id']) or two(lambda i: (lambda x: x[:1].upper() + x[1:])(ROLE_W.get(role, (role, role))[i])), two(lambda i: when(role, d, i)), src(*row_src[role, d])] for k, ((role, d), sets) in enumerate(rows.items())]
     ML_NOT = [ML_COLS[0], ML_COLS[1], {'en': 'How far', 'zh': '到哪一步'}, {'en': 'Date', 'zh': '日期'}, ML_COLS[4]]  # not on mainnet: nobody chooses it there
     pages.append({
         'slug': 'ml-dsa', 'group': 'research', 'foot': 'data', 'menu': False,
@@ -4024,8 +4028,8 @@ def answer_pages(views, head, asof, gov=None):
              'body': [{'table': {'cols': [{'en': 'Question', 'zh': '问题'}, {'en': 'Answer', 'zh': '答案'}, {'en': 'Who says so', 'zh': '谁说的'}, {'en': 'Date', 'zh': '日期'}], 'rows': [
                  qa_row(('Can one that exists do it?', '现有的能吗？'), ('No. None powerful enough exists.', '不能，足够强的还没有。'), ('NIST IR 8547', 'NIST IR 8547'), IR8547_URL, ('October 2026', '2026 年 10 月')),
                  qa_row(('And a large enough one?', '足够大的呢？'), ('Yes: it could work out the private key from the public key. When or if one will come is unclear.', '能从公钥推出私钥。什么时候出现、会不会出现，都还不清楚。'), ('BIP-360, draft', 'BIP-360（草案）'), BIP360_URL, ('December 2026', '2026 年 12 月')),
-                 qa_row(('How large?', '要多大？'), ('Fewer than 500,000 physical qubits, in a few minutes: about 20 times fewer than earlier estimates.', '不到 50 万个物理量子比特，几分钟；约为以前估算的二十分之一。'), ('Google Research', '谷歌研究院'), 'https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/', ('March 2026', '2026 年 3 月')),
-                 qa_row(('And a payment waiting to confirm?', '转账等待确认时呢？'), ('Its public key shows too. In the paper’s model, 13 to 37 networked machines need about 21 seconds and beat confirmation 96.6% of the time on Bitcoin, 9.8% on Ethereum. No such machine exists.', '公钥也是公开的。按论文的模型，13 到 37 台联网的机器约 21 秒算出私钥，赶在确认前得手的概率：比特币 96.6%，以太坊 9.8%。这样的机器还不存在。'), ('Paper led by Google researchers, table 1', '谷歌研究人员领衔的论文，表 1'), 'https://arxiv.org/abs/2612.13694', ('December 2026', '2026 年 12 月'))]}},
+                 qa_row(('How large?', '要多大？'), ('Google researchers estimate fewer than 500,000 physical qubits, in a few minutes: about one twentieth of earlier estimates.', '谷歌研究人员估算：不到 50 万个物理量子比特，几分钟；约为此前估算的二十分之一。'), ('Google Research', '谷歌研究院'), 'https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/', ('March 2026', '2026 年 3 月')),
+                 qa_row(('And a payment waiting to confirm?', '转账等待确认时呢？'), ('Its public key shows too. In the paper’s model, 13 to 37 networked machines derive the private key in about 21 seconds and beat confirmation 96.6% of the time on Bitcoin, 9.8% on Ethereum. No such machine exists.', '公钥也是公开的。按论文的模型，13 到 37 台联网的机器约 21 秒算出私钥，赶在确认前得手的概率：比特币 96.6%，以太坊 9.8%。这样的机器还不存在。'), ('Paper led by Google researchers, table 1', '谷歌研究人员领衔的论文，表 1'), 'https://arxiv.org/abs/2612.13694', ('December 2026', '2026 年 12 月'))]}},
                       {'p': {'en': 'The same holds for every chain that signs with ECDSA, EdDSA or Schnorr.', 'zh': '用 ECDSA、EdDSA 或 Schnorr 签名的链都一样。'}},
                       {'links': [{'href': 'https://arxiv.org/abs/2603.28846', 'text': {'en': 'Google’s March paper', 'zh': '谷歌 3 月的论文'}}]},
                       {'links': [{'href': site + 'did-ai-break-bitcoin/', 'text': {'en': "Did AI break Bitcoin's signatures?", 'zh': 'AI 攻破比特币的签名了吗？'}}]}]},

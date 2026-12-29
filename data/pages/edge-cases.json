@@ -123,8 +123,8 @@
          "zh": "1"
         },
         {
-         "en": "Only validator signatures change",
-         "zh": "只改验证者的签名"
+         "en": "Unmerged prototype for validator signatures",
+         "zh": "未合并的验证者签名原型"
         },
         {
          "en": "Something holders can sign with",
@@ -144,8 +144,8 @@
          "zh": "4"
         },
         {
-         "en": "Its accounts are contracts, and some use post-quantum signatures on mainnet",
-         "zh": "账户都是合约，主网上已有抗量子的"
+         "en": "Post-quantum account classes are available on mainnet",
+         "zh": "主网已有可选用的抗量子账户类"
         },
         {
          "en": "A post-quantum default for new accounts",
@@ -264,8 +264,8 @@
       "zh": "怎么判："
      },
      "p": {
-      "en": "Steps can be skipped. Stage 3 asks for a public testnet where holders can sign with it, shown by released node code and settings read from the chain. TN14 has both; today’s mainnet has it switched off, so not stage 4.",
-      "zh": "不要求一步步走。阶段 3 看的是：公开测试网上持币人能用，并有节点代码和链上设置为证。TN14 两样都有；现在的主网没有启用，所以不到阶段 4。"
+      "en": "Steps can be skipped. Stage 3 asks for a public testnet where holders can authorize transfers with it, shown by released node code and on-chain settings. TN14 has both; today’s mainnet has it switched off, so not stage 4.",
+      "zh": "不要求一步步走。阶段 3 看的是：持币人能在公开测试网上用它授权转账，有已发布的节点代码和链上设置为证。TN14 两样都有；现在的主网没有启用，所以不到阶段 4。"
      }
     }
    ],
@@ -340,8 +340,8 @@
   {
    "id": "validators",
    "h": {
-    "en": "XDC Network: only validator signatures change → holders' keys unchanged, stage 1",
-    "zh": "XDC Network：只改验证者签名 → 不算持币人的保护，阶段 1"
+    "en": "XDC Network: a prototype for validator signatures → holders' keys unchanged, stage 1",
+    "zh": "XDC Network：只是验证者签名的原型 → 不算持币人的保护，阶段 1"
    },
    "body": [
     {
@@ -406,8 +406,8 @@
       "zh": "和 Stellar 比："
      },
      "p": {
-      "en": "Stellar’s built-in accounts sign with Ed25519. Its contracts can check ML-DSA, but coins must first move into somebody’s contract, and that does not count. It moves up when an ordinary G… account can add a post-quantum signer, planned for 2027.",
-      "zh": "Stellar 的账户是协议自带的，用 Ed25519。合约能验证 ML-DSA，但要先把币转进别人写的合约，这不算。等 G 开头的普通账户能加抗量子签名（计划 2027 年），阶段才会上调。"
+      "en": "Stellar’s built-in accounts sign with Ed25519. Its contracts can check ML-DSA, but coins must first move into somebody’s contract, and that does not count. It moves up when an ordinary G… account can add a post-quantum signer; the Stellar Development Foundation aims for 2027.",
+      "zh": "Stellar 的账户是协议自带的，用 Ed25519。合约能验证 ML-DSA，但要先把币转进别人写的合约，这不算。等 G 开头的普通账户能加抗量子签名，阶段才会上调；Stellar 发展基金会的目标是 2027 年。"
      }
     }
    ],
@@ -629,8 +629,8 @@
       },
       {
        "text": {
-        "en": "Paper 1 gives a much faster quantum method for the mathematics behind lattice signatures, under the conditions in its abstract.",
-        "zh": "论文 1 给出一种快得多的量子算法，能解格密码所依赖的数学题；要满足摘要里列的条件。"
+        "en": "Paper 1 gives a much faster quantum method for specific lattice problems, under the conditions in its abstract.",
+        "zh": "论文 1 给出一种快得多的量子算法，只针对特定的格问题，还要满足摘要里列的条件。"
        },
        "src": [
         {

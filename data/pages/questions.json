@@ -167,7 +167,7 @@
    "body": [
     {
      "p": {
-      "en": "Not decided, and no date is set. Draft BIP-361 would first stop payments to exposed address types, then require a rescue method to spend with old signatures. Another draft, evidence-graded settlement, would freeze nothing.",
+      "en": "Not decided, and no date is set. Draft BIP-361 would first stop payments to quantum-vulnerable address types, then require a rescue method to spend with old signatures. Another draft, evidence-graded settlement, would freeze nothing.",
       "zh": "还没有定，也没有启用日期。草案 BIP-361 提议先禁止往量子计算机能攻破的地址转币，之后用旧签名转出要走救援办法；另一份草案「证据分级结算」主张不冻结任何币。"
      },
      "faq": true

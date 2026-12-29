@@ -16,8 +16,8 @@
   "zh": "公开的收录规则：正式收录要满足什么、哪些直接拒绝、待收录名单怎么运作，以及每种结果在哪里能看到。"
  },
  "lede": {
-  "en": "Pass three tests and a project is listed, free of charge. A listing is not a recommendation or a rating.",
-  "zh": "过三项检验就收录，免费，花钱也买不来。收录不代表推荐或评级。"
+  "en": "Outside the top {{top_n}}: first the reasons we decline, then three tests. Pass all three to be listed; short of one, you wait in Pending listing. Free, and not for sale; not a recommendation or a rating.",
+  "zh": "前 {{top_n}} 名以外：先看有没有碰到直接拒绝的几条；没有的，三项检验全过就收，差一项先进待收录。免费，花钱也买不来；不代表推荐或评级。"
  },
  "sections": [
   {
@@ -135,8 +135,8 @@
          }
         },
         {
-         "en": "Anyone may submit; free, and every submission gets a reply. For the project itself: put the line we give you on its website or in its code repository",
-         "zh": "谁都能提，免费，每份都回复。代表项目提交的，要把我们给的一句话放在官网或代码仓库"
+         "en": "Anyone may submit; free, and every submission gets a reply. For the project itself: put the line we give you on its official website or repository; it only confirms you represent the project",
+         "zh": "谁都能提，免费，每份都回复。代表项目提交的，要把我们给的一句话放在官网或官方代码仓库，只用来核实是不是项目方"
         }
        ],
        [

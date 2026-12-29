@@ -1020,8 +1020,8 @@
   {
    "c": "eth",
    "pre": {
-    "en": "0x… on other EVM networks. Looked up too: BNB Chain, Base, Arbitrum One, Polygon, OP Mainnet, Avalanche. The rule only: {evm-rule}, and others",
-    "zh": "其他 EVM 网络的 0x…。也去链上查：BNB Chain、Base、Arbitrum One、Polygon、OP Mainnet、Avalanche。只讲规则：{evm-rule} 等"
+    "en": "An ordinary 0x… account on other EVM networks. Looked up too: BNB Chain, Base, Arbitrum One, Polygon, OP Mainnet, Avalanche. The rule only: {evm-rule}, and others",
+    "zh": "其他 EVM 网络的普通账户 0x…。也去链上查：BNB Chain、Base、Arbitrum One、Polygon、OP Mainnet、Avalanche。只讲规则：{evm-rule} 等"
    },
    "when": "first",
    "note": {
@@ -1475,13 +1475,33 @@
   {
    "c": "kas",
    "pre": {
-    "en": "q…; p… stands for a script",
-    "zh": "q…；p… 是脚本"
+    "en": "q…",
+    "zh": "q…"
    },
    "when": "start",
    "note": {
-    "en": "q… holds the key",
-    "zh": "q… 里就有公钥"
+    "en": "The address holds the key",
+    "zh": "地址里就有公钥"
+   },
+   "src": [
+    {
+     "href": "https://github.com/kaspanet/rusty-kaspa/blob/master/crypto/addresses/src/lib.rs",
+     "text": {
+      "en": "Kaspa code",
+      "zh": "Kaspa 源码"
+     }
+    }
+   ]
+  },
+  {
+   "c": "kas",
+   "pre": {
+    "en": "p…, a script",
+    "zh": "p…，是脚本"
+   },
+   "w": {
+    "en": "Depends on the script",
+    "zh": "看脚本怎么写"
    },
    "src": [
     {
