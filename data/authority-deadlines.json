@@ -1,5 +1,5 @@
 {
- "about": "Official post-quantum migration deadlines by country or region, for the deadline ladder on /official/. Only milestones whose quote was checked word for word against the original (verified: true) are kept here; kind is start, deprecated, complete or disallow. Shape: jurisdictions[].milestones[] with year, date_if_exact (YYYY-MM-DD or null), kind, what_en, what_zh, part_en, part_zh (kind complete only: which systems the date is for), body, doc_title, url, quote, verified. A jurisdiction read on another day than checked_at says so in its own checked_at.",
+ "about": "Official post-quantum migration deadlines by country or region, for the deadline ladder on /official/. Only milestones whose quote was checked word for word against the original (verified: true) are kept here; kind is start, deprecated, complete or disallow. Shape: jurisdictions[].milestones[] with year, date_if_exact (YYYY-MM-DD or null), kind, what_en, what_zh, part_en, part_zh (kind complete only: which systems the date is for), body, doc_title, url, quote, verified. A jurisdiction read on another day than checked_at says so in its own checked_at. Every milestone also says how binding its date is, in the document's own words: force (rule: binds who_en / who_zh; guidance: official guidance; advice: a recommendation or an expected date; unstated: the original does not say), force_en / force_zh (the short word shown), who_en / who_zh (who it is for), force_quote and force_url (the sentence it rests on, which can be in another official document than url), force_checked_at.",
  "checked_at": "2026-12-02",
  "jurisdictions": [
   {
@@ -17,7 +17,15 @@
      "doc_title": "NIST IR 8547 (Final), Transition to Post-Quantum Cryptography Standards, Oct 2026",
      "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
      "quote": "NIST will instead deprecate all quantum-vulnerable digital signature algorithms after 2030 and disallow their use under NIST standards and guidelines after 2035.",
-     "verified": true
+     "verified": true,
+     "force": "guidance",
+     "force_en": "Official guidance",
+     "force_zh": "官方指南",
+     "who_en": "Systems that follow NIST standards",
+     "who_zh": "按 NIST 标准做的系统",
+     "force_quote": "NIST will deprecate quantum-vulnerable public-key cryptography after 2030",
+     "force_url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+     "force_checked_at": "2026-12-29"
     },
     {
      "year": 2035,
@@ -29,7 +37,15 @@
      "doc_title": "NIST IR 8547 (Final), Oct 2026",
      "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
      "quote": "disallow their use under NIST standards and guidelines after 2035",
-     "verified": true
+     "verified": true,
+     "force": "guidance",
+     "force_en": "Official guidance",
+     "force_zh": "官方指南",
+     "who_en": "Systems that follow NIST standards",
+     "who_zh": "按 NIST 标准做的系统",
+     "force_quote": "disallow their use under NIST standards and guidelines after 2035",
+     "force_url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+     "force_checked_at": "2026-12-29"
     }
    ]
   },
@@ -54,7 +70,15 @@
      "quote": "transition all HVAs and high impact systems to use PQC for digital signatures by December 31, 2031",
      "verified": true,
      "part_en": "Federal high-value and high-impact systems",
-     "part_zh": "联邦高价值、高影响系统"
+     "part_zh": "联邦高价值、高影响系统",
+     "force": "rule",
+     "force_en": "Rule",
+     "force_zh": "规定",
+     "who_en": "US federal agencies",
+     "who_zh": "美国联邦机构",
+     "force_quote": "issue guidance requiring each agency to",
+     "force_url": "https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/",
+     "force_checked_at": "2026-12-29"
     }
    ]
   },
@@ -77,7 +101,15 @@
      "quote": "Software and firmware signing: begin transitioning immediately, support and prefer CNSA 2.0 by 2025, and exclusively use CNSA 2.0 by 2030.",
      "verified": true,
      "part_en": "Software and firmware signing",
-     "part_zh": "软件和固件签名"
+     "part_zh": "软件和固件签名",
+     "force": "advice",
+     "force_en": "Expected",
+     "force_zh": "预期",
+     "who_en": "Owners, operators and suppliers of US national security systems",
+     "who_zh": "美国国家安全系统的所有者、运营方和供应商",
+     "force_quote": "plan and budget for the expected transition",
+     "force_url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/3148990/nsa-releases-future-quantum-resistant-qr-algorithm-requirements-for-national-se/",
+     "force_checked_at": "2026-12-29"
     },
     {
      "year": 2035,
@@ -91,7 +123,15 @@
      "quote": "NSA expects the transition to QR algorithms for NSS to be complete by 2035 in line with NSM-10.",
      "verified": true,
      "part_en": "All national security systems",
-     "part_zh": "全部国家安全系统"
+     "part_zh": "全部国家安全系统",
+     "force": "advice",
+     "force_en": "Expected",
+     "force_zh": "预期",
+     "who_en": "Owners, operators and suppliers of US national security systems",
+     "who_zh": "美国国家安全系统的所有者、运营方和供应商",
+     "force_quote": "NSA expects the transition to QR algorithms for NSS to be complete by 2035",
+     "force_url": "https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF",
+     "force_checked_at": "2026-12-02"
     }
    ]
   },
@@ -110,7 +150,15 @@
      "doc_title": "EU reinforces its cybersecurity with post-quantum cryptography (23 June 2025)",
      "url": "https://digital-strategy.ec.europa.eu/en/news/eu-reinforces-its-cybersecurity-post-quantum-cryptography",
      "quote": "All Member States should start transitioning to post-quantum cryptography by the end of 2026.",
-     "verified": true
+     "verified": true,
+     "force": "advice",
+     "force_en": "Recommendation",
+     "force_zh": "建议",
+     "who_en": "EU member states",
+     "who_zh": "欧盟成员国",
+     "force_quote": "it is recommended that all Member States initiate a national PQC transition strategy",
+     "force_url": "https://ec.europa.eu/newsroom/dae/redirection/document/117507",
+     "force_checked_at": "2026-12-29"
     },
     {
      "year": 2030,
@@ -124,7 +172,15 @@
      "quote": "the protection of critical infrastructures should be transitioned to PQC as soon as possible, no later than by the end of 2030.",
      "verified": true,
      "part_en": "Critical infrastructure",
-     "part_zh": "关键基础设施"
+     "part_zh": "关键基础设施",
+     "force": "advice",
+     "force_en": "Recommendation",
+     "force_zh": "建议",
+     "who_en": "EU member states",
+     "who_zh": "欧盟成员国",
+     "force_quote": "the protection of critical infrastructures should be transitioned to PQC as soon as possible, no later than by the end of 2030.",
+     "force_url": "https://digital-strategy.ec.europa.eu/en/news/eu-reinforces-its-cybersecurity-post-quantum-cryptography",
+     "force_checked_at": "2026-12-29"
     },
     {
      "year": 2035,
@@ -138,7 +194,15 @@
      "quote": "By 2035, the transition should be completed for as many systems as practically feasible.",
      "verified": true,
      "part_en": "Medium-risk uses",
-     "part_zh": "中风险场景"
+     "part_zh": "中风险场景",
+     "force": "advice",
+     "force_en": "Recommendation",
+     "force_zh": "建议",
+     "who_en": "EU member states",
+     "who_zh": "欧盟成员国",
+     "force_quote": "By 2035, the transition should be completed for as many systems as practically feasible.",
+     "force_url": "https://ec.europa.eu/newsroom/dae/redirection/document/117507",
+     "force_checked_at": "2026-12-29"
     }
    ]
   },
@@ -157,7 +221,15 @@
      "doc_title": "Timelines for migration to post-quantum cryptography (published 20 Mar 2025)",
      "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
      "quote": "Carry out a full discovery exercise",
-     "verified": true
+     "verified": true,
+     "force": "guidance",
+     "force_en": "Official guidance",
+     "force_zh": "官方指南",
+     "who_en": "UK organizations, mainly large ones, critical infrastructure and firms with bespoke IT",
+     "who_zh": "英国各机构，主要是大型机构、关键基础设施和用定制 IT 的公司",
+     "force_quote": "set some indicative timelines that UK industry, government and regulators can follow",
+     "force_url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+     "force_checked_at": "2026-12-29"
     },
     {
      "year": 2031,
@@ -171,7 +243,15 @@
      "quote": "Carry out your early, highest-priority PQC migration activities",
      "verified": true,
      "part_en": "Highest-priority systems",
-     "part_zh": "最优先的系统"
+     "part_zh": "最优先的系统",
+     "force": "guidance",
+     "force_en": "Official guidance",
+     "force_zh": "官方指南",
+     "who_en": "UK organizations, mainly large ones, critical infrastructure and firms with bespoke IT",
+     "who_zh": "英国各机构，主要是大型机构、关键基础设施和用定制 IT 的公司",
+     "force_quote": "set some indicative timelines that UK industry, government and regulators can follow",
+     "force_url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+     "force_checked_at": "2026-12-29"
     },
     {
      "year": 2035,
@@ -185,7 +265,15 @@
      "quote": "Complete migration to PQC of all your systems, services and products",
      "verified": true,
      "part_en": "All systems, services and products",
-     "part_zh": "所有系统、服务和产品"
+     "part_zh": "所有系统、服务和产品",
+     "force": "guidance",
+     "force_en": "Official guidance",
+     "force_zh": "官方指南",
+     "who_en": "UK organizations, mainly large ones, critical infrastructure and firms with bespoke IT",
+     "who_zh": "英国各机构，主要是大型机构、关键基础设施和用定制 IT 的公司",
+     "force_quote": "set some indicative timelines that UK industry, government and regulators can follow",
+     "force_url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+     "force_checked_at": "2026-12-29"
     }
    ]
   },
@@ -204,7 +292,15 @@
      "doc_title": "Roadmap for the migration to post-quantum cryptography for the Government of Canada (ITSM.40.001), June 2025",
      "url": "https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001",
      "quote": "Develop an initial departmental PQC migration plan",
-     "verified": true
+     "verified": true,
+     "force": "rule",
+     "force_en": "Rule",
+     "force_zh": "规定",
+     "who_en": "Canadian federal departments and agencies",
+     "who_zh": "加拿大联邦部门和机构",
+     "force_quote": "By April 1, 2026, departments and agencies will",
+     "force_url": "https://www.canada.ca/en/government/system/digital-government/policies-standards/spin/migrating-government-canada-post-quantum-cryptography.html",
+     "force_checked_at": "2026-12-29"
     },
     {
      "year": 2031,
@@ -218,7 +314,15 @@
      "quote": "Completion of PQC migration of high priority systems",
      "verified": true,
      "part_en": "High-priority systems",
-     "part_zh": "高优先级系统"
+     "part_zh": "高优先级系统",
+     "force": "rule",
+     "force_en": "Rule",
+     "force_zh": "规定",
+     "who_en": "Canadian federal departments and agencies",
+     "who_zh": "加拿大联邦部门和机构",
+     "force_quote": "By the end of 2031, departments and agencies, including SSC, will",
+     "force_url": "https://www.canada.ca/en/government/system/digital-government/policies-standards/spin/migrating-government-canada-post-quantum-cryptography.html",
+     "force_checked_at": "2026-12-29"
     },
     {
      "year": 2035,
@@ -232,7 +336,15 @@
      "quote": "Completion of PQC migration of remaining systems",
      "verified": true,
      "part_en": "All remaining systems",
-     "part_zh": "其余系统"
+     "part_zh": "其余系统",
+     "force": "rule",
+     "force_en": "Rule",
+     "force_zh": "规定",
+     "who_en": "Canadian federal departments and agencies",
+     "who_zh": "加拿大联邦部门和机构",
+     "force_quote": "By the end of 2035, departments and agencies, including SSC, will",
+     "force_url": "https://www.canada.ca/en/government/system/digital-government/policies-standards/spin/migrating-government-canada-post-quantum-cryptography.html",
+     "force_checked_at": "2026-12-29"
     }
    ]
   },
@@ -254,7 +366,15 @@
      "quote": "the most sensitive use-cases should be protected against these attacks as soon as possible, latest by the end of 2030.",
      "verified": true,
      "part_en": "Most sensitive uses",
-     "part_zh": "最敏感的场景"
+     "part_zh": "最敏感的场景",
+     "force": "advice",
+     "force_en": "Recommendation",
+     "force_zh": "建议",
+     "who_en": "Public administration, critical infrastructure and industry",
+     "who_zh": "公共部门、关键基础设施和企业",
+     "force_quote": "the statement recommends that the most sensitive use-cases should be protected against these attacks as soon as possible",
+     "force_url": "https://www.bsi.bund.de/EN/Service-Navi/Presse/Pressemitteilungen/Presse2024/241127_Post-Quantum_Cryptography.html",
+     "force_checked_at": "2026-12-29"
     }
    ]
   },
@@ -262,8 +382,8 @@
    "id": "australia",
    "name_en": "Australia (ASD / ISM)",
    "name_zh": "澳大利亚（ASD / ISM）",
-   "scope_note_en": "Planning page is ASD recommendation; ISM governs Australian government systems.",
-   "scope_note_zh": "澳大利亚信号局（ASD）的规划页是建议；「信息安全手册」（ISM）管政府系统。",
+   "scope_note_en": "ASD’s planning page is a recommendation; the ISM is for organizations that apply it.",
+   "scope_note_zh": "澳大利亚信号局（ASD）的规划页是建议；「信息安全手册」（ISM）面向采用它的机构。",
    "milestones": [
     {
      "year": 2026,
@@ -275,19 +395,35 @@
      "doc_title": "ASD: Planning for post-quantum cryptography (last updated 22 Sep 2025)",
      "url": "https://www.cyber.gov.au/publication/planning-for-post-quantum-cryptography",
      "quote": "By end of 2026: Organisations should have a refined plan for their transition to PQC.",
-     "verified": true
+     "verified": true,
+     "force": "advice",
+     "force_en": "Recommendation",
+     "force_zh": "建议",
+     "who_en": "Organizations that rely on cryptography",
+     "who_zh": "使用密码技术的机构",
+     "force_quote": "ASD recommends the following high-level milestones.",
+     "force_url": "https://www.cyber.gov.au/publication/planning-for-post-quantum-cryptography",
+     "force_checked_at": "2026-12-29"
     },
     {
      "year": 2030,
      "date_if_exact": null,
      "kind": "disallow",
-     "what_en": "Under the ISM, RSA will not be approved beyond 2030 for Australian government systems that follow the ISM (same wording for DH, ECDH and ECDSA).",
-     "what_zh": "按 ISM，遵循 ISM 的澳大利亚政府系统在 2030 年后不再批准使用 RSA（DH、ECDH、ECDSA 同样表述）。",
+     "what_en": "Under the ISM, RSA will not be approved beyond 2030 (same wording for DH, ECDH and ECDSA).",
+     "what_zh": "按 ISM，2030 年后不再批准使用 RSA（DH、ECDH、ECDSA 同样表述）。",
      "body": "Australian Signals Directorate (ACSC)",
      "doc_title": "ASD Information Security Manual (ISM), Guidelines for cryptography (web edition titled 'Information security manual (December 2026)')",
      "url": "https://www.cyber.gov.au/ism/latest/guidelines-for-cryptography",
      "quote": "Taking into account projected technological advances in quantum computing, RSA will not be approved beyond 2030.",
-     "verified": true
+     "verified": true,
+     "force": "guidance",
+     "force_en": "Official guidance",
+     "force_zh": "官方指南",
+     "who_en": "Organizations that apply the ISM, Australia’s information security manual",
+     "who_zh": "采用澳大利亚「信息安全手册」（ISM）的机构",
+     "force_quote": "RSA will not be approved beyond 2030",
+     "force_url": "https://www.cyber.gov.au/ism/latest/guidelines-for-cryptography",
+     "force_checked_at": "2026-12-29"
     }
    ]
   },
@@ -303,43 +439,67 @@
      "year": 2028,
      "date_if_exact": "2028-12-31",
      "kind": "complete",
-     "what_en": "High- and medium-priority systems of critical sectors should be moved by the end of 2028.",
-     "what_zh": "关键行业的高、中优先级系统应在 2028 年底前迁完。",
+     "what_en": "Recommended by a task force: critical sectors go first, two years before other enterprises.",
+     "what_zh": "工作组建议关键行业先换：这一步比其他企业早两年。",
      "body": "Department of Science and Technology, India (DST)",
      "doc_title": "“Quantum-Safe Ecosystem in India: Roadmap to Quantum Resiliency” (May 2026)",
      "url": "https://www.dst.gov.in/static/uploads/2026/07/dba5f97fa8f4c8db5ef668306548a470.pdf",
      "quote": "Completion of migration of high and medium priority systems is essential, latest by 31 December 2028",
      "verified": true,
      "part_en": "High- and medium-priority systems of critical sectors",
-     "part_zh": "关键行业的高、中优先级系统"
+     "part_zh": "关键行业的高、中优先级系统",
+     "force": "advice",
+     "force_en": "Recommendation",
+     "force_zh": "建议",
+     "who_en": "Critical sectors in India, banks included",
+     "who_zh": "印度关键行业，包括银行",
+     "force_quote": "recommends pathways for the secure and orderly transition of India's digital ecosystem to quantum-safe security",
+     "force_url": "https://www.dst.gov.in/static/uploads/2026/07/dba5f97fa8f4c8db5ef668306548a470.pdf",
+     "force_checked_at": "2026-12-29"
     },
     {
      "year": 2029,
      "date_if_exact": "2029-12-31",
      "kind": "complete",
-     "what_en": "Critical sectors, banks included, should finish the whole migration by the end of 2029.",
-     "what_zh": "银行等关键行业应在 2029 年底前全部迁完。",
+     "what_en": "A recommendation, not a rule: four years before other enterprises, because the risk is higher.",
+     "what_zh": "工作组建议，不是规定：比其他企业早四年，因为风险更高。",
      "body": "Department of Science and Technology, India (DST)",
      "doc_title": "“Quantum-Safe Ecosystem in India: Roadmap to Quantum Resiliency” (May 2026)",
      "url": "https://www.dst.gov.in/static/uploads/2026/07/dba5f97fa8f4c8db5ef668306548a470.pdf",
      "quote": "the full migration must be finished by 31 December 2029",
      "verified": true,
      "part_en": "Critical sectors, banks included",
-     "part_zh": "银行等关键行业"
+     "part_zh": "银行等关键行业",
+     "force": "advice",
+     "force_en": "Recommendation",
+     "force_zh": "建议",
+     "who_en": "Critical sectors in India, banks included",
+     "who_zh": "印度关键行业，包括银行",
+     "force_quote": "recommends pathways for the secure and orderly transition of India's digital ecosystem to quantum-safe security",
+     "force_url": "https://www.dst.gov.in/static/uploads/2026/07/dba5f97fa8f4c8db5ef668306548a470.pdf",
+     "force_checked_at": "2026-12-29"
     },
     {
      "year": 2033,
      "date_if_exact": "2033-12-31",
      "kind": "complete",
-     "what_en": "All other enterprises should finish by the end of 2033.",
-     "what_zh": "其他企业应在 2033 年底前迁完。",
+     "what_en": "By then, the task force advises, post-quantum cryptography should be the default.",
+     "what_zh": "工作组建议：到那时，抗量子密码应成为默认。",
      "body": "Department of Science and Technology, India (DST)",
      "doc_title": "“Quantum-Safe Ecosystem in India: Roadmap to Quantum Resiliency” (May 2026)",
      "url": "https://www.dst.gov.in/static/uploads/2026/07/dba5f97fa8f4c8db5ef668306548a470.pdf",
      "quote": "No later than 31 December 2033, organisations should have achieved quantum resiliency at scale",
      "verified": true,
      "part_en": "Other enterprises",
-     "part_zh": "其他企业"
+     "part_zh": "其他企业",
+     "force": "advice",
+     "force_en": "Recommendation",
+     "force_zh": "建议",
+     "who_en": "Other enterprises in India",
+     "who_zh": "印度的其他企业",
+     "force_quote": "recommends pathways for the secure and orderly transition of India's digital ecosystem to quantum-safe security",
+     "force_url": "https://www.dst.gov.in/static/uploads/2026/07/dba5f97fa8f4c8db5ef668306548a470.pdf",
+     "force_checked_at": "2026-12-29"
     }
    ]
   }
