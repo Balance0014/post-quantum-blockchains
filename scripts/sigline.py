@@ -170,10 +170,12 @@ def items(c, h, lang):
             hit = (f'，{y} 年已被公开攻破' if zh else f', publicly broken in {y}') if y else ''
             mb = made_before(c, r, lang)
             mb = (f'，{mb}' if zh else f', {mb}') if mb else ''
-            out.append(('legacy', f"{name(r)}{mb}{hit}{'，链上仍接受' if zh else ', still accepted'}"))
-        rest = [name(r) + ((f'（{mb}）' if zh else f' ({mb})') if mb else '') for r, mb in ((r, made_before(c, r, lang)) for r in old if r not in hits)]  # one line for them all
-        if rest:
-            out.append(('legacy', join(list(dict.fromkeys(rest)), lang) + ('，链上仍接受' if zh else ', still accepted')))
+            out.append(('legacy', f"{name(r)}{mb}{hit}{still(r, zh)}"))
+        for by in (None, 'code'):  # one line for them all; those only the code was read for have their own
+            rs = [r for r in old if r not in hits and r.get('accepted_in') == by]
+            rest = [name(r) + ((f'（{mb}）' if zh else f' ({mb})') if mb else '') for r, mb in ((r, made_before(c, r, lang)) for r in rs)]
+            if rest:
+                out.append(('legacy', join(list(dict.fromkeys(rest)), lang) + still(rs[0], zh)))
     else:
         if a[0]:
             out += [(k, x) for k, x in zip(('classic', 'also'), a) if x]  # which one is the default stays clear (0.7.45)
@@ -200,6 +202,13 @@ def items(c, h, lang):
         out += [(k, J(rows(c, k))) for k in ('experimental', 'proposed') if rows(c, k)]
     tidy = lambda t: re.sub(r' \(([^()]*[\u4e00-\u9fff][^()]*|[A-Z][\w-]+)\)', r'（\1）', re.sub(r'(?<=[\u4e00-\u9fff）]) (?=[\u4e00-\u9fff（])', '', t)).replace('） 和 ', '）和 ') if zh else t if re.match(r'secp|zk-|lean', t) else t[:1].upper() + t[1:]
     return [(LABEL[k][0 if zh else 1], tidy(t)) for k, t in out]
+
+
+def still(r, zh):
+    """An old signature is still accepted: by the chain, or by the node code alone where which version mainnet's nodes run is not known (accepted_in: code, 0.7.56)."""
+    if r.get('accepted_in') == 'code':
+        return '，节点代码仍接受' if zh else ', still accepted by the node code'
+    return '，链上仍接受' if zh else ', still accepted'
 
 
 def card(c, h, lang):

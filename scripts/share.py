@@ -746,6 +746,8 @@ def sigs_rows(v, lang):
     for r in rows:
         role = r.get('role')
         label = DISPLAY_ROLES[role][lang == 'en'] if role in DISPLAY_ROLES else ROLE[lang].get(role, role or '')
+        if r.get('accepted_in') == 'code':  # only the code was read (scripts/sigline.py still)
+            label = 'Legacy, still accepted by the node code' if lang == 'en' else '节点代码仍接受'
         bits = [label]
         if r.get('break') and r.get('role') != 'legacy':
             bits.append(_day(r['break'].get('date'), lang))

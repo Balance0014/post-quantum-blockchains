@@ -40,6 +40,8 @@ class Sentence(unittest.TestCase):
         old = [{'scheme': x, 'params': x, 'role': 'legacy', **k} for x, k in (('BLISS', {'attack': {'state': 'unchecked'}}), ('Picnic', {'attack': {'state': 'weakened', 'date': '2020-01-01'}}))]
         c = {'id': 'x', 'stage': 5, 'kind': 'native', 'network_status': 'mainnet', 'sig_sets': [{'scheme': 'Falcon', 'params': 'Falcon-512', 'role': 'default'}, *old]}
         self.assertEqual(SGL.items(c, {}, 'zh')[1:], [('旧密钥', 'BLISS 和 Picnic，链上仍接受')])  # neither is "publicly broken"
+        c['sig_sets'][1]['accepted_in'] = c['sig_sets'][2]['accepted_in'] = 'code'  # Cellframe: only the code was read
+        self.assertEqual([SGL.items(c, {}, x)[1:] for x in ('zh', 'en')], [[('旧密钥', 'BLISS 和 Picnic，节点代码仍接受')], [('Old keys', 'BLISS and Picnic, still accepted by the node code')]])
         self.assertNotIn('级', SGL.names([rs[0], {**rs[1], 'level': None}], 'zh')[0], 'a level nobody recorded is not guessed')
 
     def test_contracts_on_a_testnet_are_not_an_account_and_not_mainnet(self):

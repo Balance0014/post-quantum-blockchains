@@ -12530,6 +12530,7 @@
     {
      "param_std": false,
      "role": "legacy",
+     "accepted_in": "code",
      "since": {
       "en": "In the code since 2020-05; start on mainnet not found",
       "zh": "2020-05 起在代码中；主网从哪天可用没有查到"
@@ -12564,6 +12565,7 @@
     {
      "param_std": false,
      "role": "legacy",
+     "accepted_in": "code",
      "since": {
       "en": "In the code since 2020-05; start on mainnet not found",
       "zh": "2020-05 起在代码中；主网从哪天可用没有查到"
@@ -12595,6 +12597,7 @@
     {
      "param_std": false,
      "role": "legacy",
+     "accepted_in": "code",
      "since": {
       "en": "In the code since 2020-05; start on mainnet not found",
       "zh": "2020-05 起在代码中；主网从哪天可用没有查到"
