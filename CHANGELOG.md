@@ -2,19 +2,6 @@
 
 Each release opens with a short summary; the details follow.
 
-## 0.7.54 — December 29, 2026
-
-Three new chains are pending listing, each rule of the site is now written once, and the programs have a new licence. The data stays free to use with credit.
-
-- Nostra, Lataris and Scruple are pending listing: each has signed with post-quantum schemes since the first block of its mainnet in December 2026, and none has run for 90 days yet.
-- Licence: from this version the programs (scripts, tests and the website's own code) are under PolyForm Shield 1.0.0. Quote the site, embed it and build on the data with credit; don't use the code to run a competing site. Versions up to 0.7.53 stay under MIT. Data, charts and text stay under CC BY 4.0, commercial use included.
-- Rules: the six stages, the rating rules, the evidence for each stage, the three listing tests and the reasons for declining stand once, in `data/rules.json`. The method page, the listing page, the questions, the submission forms, the automatic reply and `docs/` take their words from there.
-- Method: a transfer signed only with a classical key also counts where it can run only inside a limited window that a post-quantum signature opened. That is QoreChain's case; its stage stays 5.
-- Questions: the three listing tests are written out. The build had left them off that page in 0.7.53.
-- Disclaimer: it now names what the author invests in and holds, in the same words as the page about us.
-- Government deadlines: India's dates are added.
-- README: the first screen says what the site is, shows it, and leads to it. The November list of 20 projects moves to the foot.
-
 ## 0.7.53 — December 29, 2026
 
 One question, one answer: the pages, the forms and the files were read side by side, and thirteen places that told a reader something else than the rule are corrected. Kaspa moves from stage 1 to 3.

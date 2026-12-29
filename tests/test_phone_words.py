@@ -21,12 +21,11 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 import built  # noqa: E402
 import validate as V  # noqa: E402
 
+TITLES = ('“Harvest Now Decrypt Later”',)  # a paper's own title
 
 
 def visible(page):
     page = page.split('window.PQ=')[0]
-    page = re.sub(r'<span class="nb-w">([^<]*)</span>', r'\1', page)
-    page = re.sub(r'<(\w+)\b[^>]*\blang="en"[^>]*>[^<]*</\1>', '', page)  # 0.7.54: an English document's own title, marked as English
     page = re.sub(r'<div class="sp-l"><pre class="mono">.*?</pre>', '', page, flags=re.S)
     return html.unescape(re.sub(r'<[^>]+>', '\n', re.sub(r'<(script|style)\b.*?</\1>', '', page, flags=re.S)))
 
@@ -38,6 +37,8 @@ class ChineseQuotes(unittest.TestCase):
             if '/v/' in f.as_posix():
                 continue  # published versions stay as they were
             t = visible(f.read_text(encoding='utf-8'))
+            for x in TITLES:
+                t = t.replace(x, '')
             bad += [f"{f.parent.name}: {m.group(0)}" for m in re.finditer(r'.{0,16}[“”].{0,16}', t)]
         self.assertEqual(bad[:20], [])
 

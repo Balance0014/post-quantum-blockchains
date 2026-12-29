@@ -12,6 +12,7 @@ from charts import charts, long_date, status
 ROOT = Path(__file__).resolve().parents[1]
 SUBMIT = 'https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=new-project.yml'
 SUMMARY = re.compile(r'(<!-- summary: [^\n]*-->\n).*?(\n<!-- /summary -->)', re.S)
+PROJECTS_SUMMARY = re.compile(r'(<!-- projects-summary: [^\n]*-->\n).*?(\n<!-- /projects-summary -->)', re.S)
 SITE = 'https://balance0014.github.io/post-quantum-blockchains/'
 PINNED = re.compile(r'(<!-- pinned: [^\n]*-->).*?(<!-- /pinned -->)', re.S)
 ZH_NETWORK = {'testnet': '测试网', 'devnet': '开发网', 'demo': '演示', 'planned': '计划中'}
@@ -31,7 +32,6 @@ def csv_text(rows, fields):
 
 def outputs():
     import listing
-    import rules
     import signed_by
     data = read('projects.json')
     every = data['projects']  # projects.csv keeps all of them, with a listing column
@@ -91,9 +91,8 @@ def outputs():
         'docs/signature-sizes.md': '\n'.join(sizes),
         **charts(),
         'data/chains.json': json.dumps(signed_by.with_combo(read('chains.json')), ensure_ascii=False, indent=1) + '\n',  # the older field `combo`, from signed_by
-        **rules.outputs(),
-        'README.md': readme('README.md', site_summary_en(), pinned_en(list(refs.values()))),
-        'README.zh-CN.md': readme('README.zh-CN.md', site_summary_zh(), pinned_zh(list(refs.values()))),
+        'README.md': readme('README.md', site_summary_en(), summary_en(projects), pinned_en(list(refs.values()))),
+        'README.zh-CN.md': readme('README.zh-CN.md', site_summary_zh(), summary_zh(projects), pinned_zh(list(refs.values()))),
     }
 
 def spell(n):
@@ -134,6 +133,34 @@ def site_summary_zh():
         f"- 收录的 **{n}** 条链里，**{h['use']}** 条已在主网可选或默认使用抗量子签名（默认 {h['default']} 条、可选 {h['optin']} 条）。",
         f"- 近 {x['days']} 天有 **{x['posts']}** 条 X 原帖是官方号或核心人物在谈抗量子，来自 {n} 条里的 {x['chains']} 条链，逐条核对：[看 X 上的讨论]({SITE}zh/x/)。"])
 
+def summary_en(projects):
+    g, n = groups(projects), len(projects)
+    out = [f'**The chains and projects list** ([docs/projects.md](docs/projects.md)) is the {long_date(as_of(projects))} list of {n} projects that already use post-quantum cryptography. It is kept for tools that read it and is not updated daily; for the current list, see [the website]({SITE}).', '']
+    if g['default']:
+        k = len(g['default'])
+        out.append(f"- **{k} of the {n}** {'uses' if k == 1 else 'use'} a post-quantum scheme on {'its' if k == 1 else 'their'} default transaction path.")
+    if g['optin']:
+        k = len(g['optin'])
+        out.append(f"- **{k}** {'offers' if k == 1 else 'offer'} it only as an opt-in account, lock or demo: {and_list([p['name'] for p in g['optin']])}.")
+    if g['offmain']:
+        k = len(g['offmain'])
+        names = [f"{p['name']} ({p['network_status']})" for p in g['offmain']]
+        out.append(f"- **{k}** {'isn' if k == 1 else 'aren'}'t on mainnet yet: {and_list(names)}.")
+    return '\n'.join(out)
+
+def summary_zh(projects):
+    g, n = groups(projects), len(projects)
+    d = date.fromisoformat(as_of(projects))
+    out = [f'**链与项目清单**（[docs/projects.md](docs/projects.md)）是 {d.year} 年 {d.month} 月 {d.day} 日的清单，收录 {n} 个已经用上抗量子密码的项目，留给读取它的工具使用，不每天更新；当前清单请看[网站]({SITE}zh/)。', '']
+    if g['default']:
+        out.append(f"- **{n} 个里有 {len(g['default'])} 个**，日常交易默认就走抗量子方案。")
+    if g['optin']:
+        out.append(f"- **{len(g['optin'])} 个**只把它做成可选账户、可选锁或演示：{'、'.join(p['name'] for p in g['optin'])}。")
+    if g['offmain']:
+        names = '、'.join(f"{p['name']}（{ZH_NETWORK.get(p['network_status'], p['network_status'])}）" for p in g['offmain'])
+        out.append(f"- **{len(g['offmain'])} 个**主网未上线：{names}。")
+    return '\n'.join(out)
+
 def pinned_count(sources):
     return sum(1 for s in sources if s['source_type'].startswith('pinned')), len(sources)
 
@@ -157,10 +184,11 @@ def with_block(text, pattern, block, relative, name):
         raise ValueError(f'{relative}: expected one <!-- {name}: ... --> block')
     return new
 
-def readme(relative, site, pinned):
-    """The README's generated parts: the site's figures at the top, and how many sources are pinned."""
+def readme(relative, site, projects, pinned):
+    """The README's generated parts: the site's figures at the top, the project list's summary under "What's in the map"."""
     text = (ROOT / relative).read_text(encoding='utf-8')
     text = with_block(text, SUMMARY, site, relative, 'summary')
+    text = with_block(text, PROJECTS_SUMMARY, projects, relative, 'projects-summary')
     return with_pinned(text, pinned)
 
 if __name__ == '__main__':

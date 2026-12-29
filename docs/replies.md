@@ -62,13 +62,13 @@ Use "Included" above, and add: "It was checked against the three tests of the li
 
 > Thanks. {name} is now pending listing: its page is up, marked "Pending listing", and it is in the Pending listing block below the main table: https://balance0014.github.io/post-quantum-blockchains/chains/{id}/
 >
-> Still missing: {the tests from the rules page, one line each} and the date it is eligible. When they are met and checked, it is listed; it is reviewed again after <!--r:pending_days-->90<!--/r--> days pending listing. Listing is free and is not a recommendation or a rating.
+> Still missing: {the tests from the rules page, one line each} and the date it is eligible. When they are met and checked, it is listed; it is reviewed again after 90 days pending listing. Listing is free and is not a recommendation or a rating.
 
 中文:
 
 > 谢谢。{名称} 现在进了待收录名单：页面已上线，标「待收录」，在主表下面的「待收录名单」里：https://balance0014.github.io/post-quantum-blockchains/zh/chains/{id}/
 >
-> 还缺：{逐条写规则页上的哪几点}。齐了并核过之后正式收录；待收录满 <!--r:pending_days-->90<!--/r--> 天会再核一次。收录免费，不代表推荐，也不是评级。
+> 还缺：{逐条写规则页上的哪几点}。齐了并核过之后正式收录；待收录满 90 天会再核一次。收录免费，不代表推荐，也不是评级。
 
 ### Declined
 

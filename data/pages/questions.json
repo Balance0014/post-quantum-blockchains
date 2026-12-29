@@ -394,28 +394,48 @@
    "body": [
     {
      "label": {
+      "en": "We list:",
+      "zh": "收录这三类："
+     },
+     "list": [
+      {
+       "en": "coins in the CoinGecko top {top_n} that run their own network",
+       "zh": "CoinGecko 市值前 {top_n} 里有自己网络的币"
+      },
+      {
+       "en": "smaller chains that already offer post-quantum signatures on mainnet",
+       "zh": "主网已能选用抗量子签名的小链"
+      },
+      {
+       "en": "post-quantum chains and projects",
+       "zh": "抗量子链和项目"
+      }
+     ]
+    },
+    {
+     "label": {
       "en": "The three tests:",
       "zh": "三项检验是："
      },
      "list": [
       {
-       "en": "{{test-blocks-short}}",
-       "zh": "{{test-blocks-short}}"
+       "en": "the mainnet produces blocks and its block data is public",
+       "zh": "主网在出块，区块数据公开"
       },
       {
-       "en": "{{test-code-short}}",
-       "zh": "{{test-code-short}}"
+       "en": "the node code is public",
+       "zh": "节点代码公开"
       },
       {
-       "en": "{{test-days-short}}",
-       "zh": "{{test-days-short}}"
+       "en": "the mainnet has run for 90 days in a row",
+       "zh": "主网连续运行满 90 天"
       }
      ]
     },
     {
      "p": {
-      "en": "A project short of one, such as the {{mainnet_days}} days, can wait in Pending listing.",
-      "zh": "只差某一项的（比如没满 {{mainnet_days}} 天），先进待收录。"
+      "en": "A project short of one, such as the 90 days, can wait in Pending listing.",
+      "zh": "只差某一项的（比如没满 90 天），先进待收录。"
      }
     },
     {

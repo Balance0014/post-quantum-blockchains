@@ -126,7 +126,6 @@
    ".ir8547.text_quote",
    ".ir8547.verified",
    ".jurisdictions",
-   ".jurisdictions[].checked_at",
    ".jurisdictions[].id",
    ".jurisdictions[].milestones",
    ".jurisdictions[].milestones[].body",

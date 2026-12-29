@@ -561,18 +561,6 @@
   "frostbit": {
    "github": "commonstate-labs",
    "src": "https://raw.githubusercontent.com/commonstate-labs/frostbit/68c7d65d080dc2527e077c908ee269fb854f9826/explorer/public/logo.png"
-  },
-  "nostra": {
-   "github": "NostraPQ",
-   "src": "https://github.com/NostraPQ.png"
-  },
-  "lataris": {
-   "github": "lataris-network",
-   "src": "https://raw.githubusercontent.com/lataris-network/lataris/3dc326036031d74efad3152d0451571161ec6247/brand/exports/icon-192.png"
-  },
-  "scruple": {
-   "github": "scruple-money",
-   "src": "https://raw.githubusercontent.com/scruple-money/scruple/e54a4699b98ab5d738e30fbc71b7ee8d8a492138/assets/scruple-icon-1024.png"
   }
  },
  "networks_note": "Marks of networks named on /ethereum-layer-2/ that have no page here, copied on 2026-12-23.",
