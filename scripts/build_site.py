@@ -19,6 +19,7 @@ import shrink_archive as SA
 import og_published as OGP
 import schema_check
 import listing as LST
+import rules
 import answer as ANS
 import sigline as SGL
 import signed_by as SB
@@ -1692,7 +1693,7 @@ def text_pages():
     (a row of buttons)]}]. A block with faq: true is the section's answer in the FAQPage data, without its label (else the whole body is). lede is optional. "{asof}" in any text becomes the data date, "{top_n}" the market-cap cut (TOP_N)."""
     out = []
     for f in sorted((ROOT / PAGES_DIR).glob('*.json')) if (ROOT / PAGES_DIR).is_dir() else []:
-        doc = json.loads(f.read_text(encoding='utf-8'))
+        doc = rules.fill_doc(json.loads(f.read_text(encoding='utf-8')))  # the words of a rule come from data/rules.json
         where = f'{PAGES_DIR}/{f.name}'
         slug = doc.get('slug', '')
         if not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', slug) or slug in {'chains', 'zh', 'data', 'method', 'about', 'disclaimer', 'x', 'changes',
@@ -1709,7 +1710,7 @@ def text_pages():
     if {'questions', 'listing'} <= set(by):
         why = next((s for s in by['questions']['sections'] if s['id'] == 'missing'), None)
         if why:
-            why['body'] = who_is_listed(by['listing']) + [b for b in why['body'] if 'list' not in b]
+            why['body'] = who_is_listed(by['listing']) + why['body']
     return out
 
 
@@ -1722,7 +1723,7 @@ def who_is_listed(listing):
     zh = re.fullmatch(r'(?P<lead>[^：]+)：（1）(.+?)；（2）(.+?)；（3）(.+?)。(?P<rest>.+)', p['zh']) if p else None
     if not en or not zh:
         sys.exit('data/pages/listing.json: the kinds of chains we add, "(1) ...; (2) ...; (3) ...", are not found; /questions/ takes them from there')
-    own = {'en': 'Every coin in the CoinGecko top {top_n} that runs its own network is listed.', 'zh': 'CoinGecko 市值前 {top_n} 里有自己网络的币都收。'}
+    own = {lang: rules.words('scope-top', lang) for lang in ('en', 'zh')}
     return [{'p': own}, {'label': {'en': en['lead'] + ':', 'zh': zh['lead'] + '：'}, 'list': [{'en': en[i], 'zh': zh[i]} for i in (2, 3, 4)]}, {'p': {'en': en['rest'], 'zh': zh['rest']}}]
 
 
@@ -2340,6 +2341,7 @@ def write_llms_zh(out, views, checked, release, base, asof, extra=(), watch=()):
              f'- [免责声明]({oz}disclaimer/)：不是投资建议，不是对链的整体评级，也不做预测',
              *[f'- [{d["nav"]["zh"]}]({oz}{d["slug"]}/)：{d["desc"]["zh"]}' for d in extra], '',
              '## 数据（CC BY 4.0：注明出处即可使用、转载和改编，商用也可以，无需申请；见 LICENSE）',
+             '引用、嵌入、用数据都欢迎，写明出处；不许拿程序去做同类网站。程序从 0.7.54 版起用 PolyForm Shield 1.0.0，之前是 MIT。', '',
              f'- [llms-full.txt]({o}llms-full.txt)：每条链一段（英文）：阶段、阶段依据的原句和出处、核对日期和页面',
              f'- [chains.csv]({o}data/chains.csv)：每条链一行：阶段、算法、标准状态、覆盖范围、迁移方式、审计、网络状态、出处和应显示的署名',
              f'- [chains.json]({o}data/chains.json)：每条链的阶段、证据、里程碑和出处', f'- [network.json]({o}data/network.json)：最近一次每日网络检查',
@@ -2406,7 +2408,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
              'Three categories, from two facts (is there a mainnet; did it start with post-quantum signatures by default): '
              f'chains that need upgrading ({sum(1 for v in views if v["category"] == "needs_upgrade")}: mainnet launched with classical signatures, stage 0 to 4, or 5 once post-quantum becomes the default), '
              f'post-quantum native chains ({sum(1 for v in views if v["category"] == "native")}: post-quantum by default since the current mainnet\'s genesis, always stage 5) and '
-             f'pre-mainnet projects ({sum(1 for v in views if v["category"] == "pre_mainnet")}: testnet or devnet only, designed for post-quantum signatures from the start, stage 0 to 3; pending listing until the mainnet has run for 90 days in a row). '
+             f'pre-mainnet projects ({sum(1 for v in views if v["category"] == "pre_mainnet")}: testnet or devnet only, designed for post-quantum signatures from the start, stage 0 to 3; pending listing until the mainnet has run for {rules.words("mainnet_days")} days in a row). '
              f'Chains that need upgrading are listed when they run their own network among the CoinGecko top {TOP_N} by market cap. {LST.RULE["en"]} '
              f'Outside the top {TOP_N}, a project is listed only when it meets the listing bar ({ORIGIN + base}listing/); until then it is pending listing, shown on its own page and in the watchlist and not counted anywhere above.', '',
              f'Chains that need upgrading among the CoinGecko top {TOP_N} by market cap ({len(top)} chains with their own network): {by_stage(top)}.', '',
@@ -2433,6 +2435,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
         lines.append(f"- [{d['nav']['en']}]({ORIGIN + base}{d['slug']}/): {d['desc']['en']}")
     lines += ['',
              '## Data (CC BY 4.0: use, republish and adapt, commercial use included, with the credit; no permission needed; see LICENSE)',
+             "Quote it, embed it, build on the data with credit. Don't use the code to run a competing site. The code is under PolyForm Shield 1.0.0 from version 0.7.54, MIT before.", '',
              f'- [llms-full.txt]({ORIGIN + base}llms-full.txt): every chain in one plain-text file: its stage, the sentence the stage rests on '
              f'and its source, the date its claims were checked and its page',
              f'- [chains.csv]({ORIGIN + base}data/chains.csv): one row per chain: stage, algorithm, default signature (post-quantum or classical), standard status per scheme '
@@ -2970,6 +2973,8 @@ def deadline_ladder(F):
         (ne, se), (nz, sz) = split(j['name_en'], ' ('), split(j['name_zh'], '（')
         rows.append({'id': j['id'], 'group': j['id'].split('-')[0], 'name': {'en': ne, 'zh': nz},
                      'sub': {'en': se.rstrip(')'), 'zh': sz.rstrip('）')}, 'nodes': nodes})
+        if j.get('checked_at', F.get('checked_at')) != F.get('checked_at'):  # added or read again on another day than the rest
+            rows[-1]['checked'] = j['checked_at']
         if j.get('scope_note_en') or j.get('scope_note_zh'):  # who the row binds, shown with each of its quotes
             if not (j.get('scope_note_en') and j.get('scope_note_zh')):
                 sys.exit(f'{w}: scope_note_en and scope_note_zh come together')
@@ -4062,15 +4067,18 @@ def prerender(datas):
         json.dump(datas, f, ensure_ascii=False)
         jobs = f.name
     try:
-        run = subprocess.run(['node', str(SITE_SRC / 'prerender.js'), jobs], capture_output=True, text=True)
+        app = jobs + '.app.js'  # with the words of data/rules.json in it, as it is served
+        Path(app).write_text(rules.fill_js((SITE_SRC / 'app.js').read_text(encoding='utf-8')), encoding='utf-8')
+        run = subprocess.run(['node', str(SITE_SRC / 'prerender.js'), jobs, app], capture_output=True, text=True)
         if run.returncode < 0:  # node was killed by a signal (seen under memory pressure, with no error of its own): try once more
             print(f'prerender was stopped by signal {-run.returncode}; running it again', file=sys.stderr)
-            run = subprocess.run(['node', str(SITE_SRC / 'prerender.js'), jobs], capture_output=True, text=True)
+            run = subprocess.run(['node', str(SITE_SRC / 'prerender.js'), jobs, app], capture_output=True, text=True)
         if run.returncode:
             sys.exit(f'prerender failed (exit code {run.returncode}):\n' + run.stderr[-3000:])
         return json.loads(run.stdout)
     finally:
         Path(jobs).unlink()
+        Path(jobs + '.app.js').unlink(missing_ok=True)
 
 
 # 0.7.5: pages that are many near-copies (one per filter value, one per pair of chains) are for sharing, not for search
@@ -4203,6 +4211,7 @@ def main():
     asset_src = {name: (SITE_SRC / name).read_bytes() for name in ('app.js', 'style.css', 'cards.js', 'address.js')}
     # the one chain search (search.js, PQSearch) goes in front of app.js, which calls it; the 404 page inlines it
     left_js = 'const PQ_LEFT=' + json.dumps([tokens, tok_reasons], ensure_ascii=False, separators=(',', ':')) + ';'
+    asset_src['app.js'] = rules.fill_js(asset_src['app.js'].decode('utf-8')).encode('utf-8')  # {{id.en}}: data/rules.json
     asset_src['app.js'] = SEARCH_JS.encode('utf-8') + b'\n' + SAY_JS.encode('utf-8') + b'\n' + left_js.encode('utf-8') + b'\n' + asset_src['app.js']
     asset_src['style.css'] = min_css(asset_src['style.css'].decode('utf-8')).encode('utf-8')
     css_text = asset_src['style.css'].decode('utf-8')

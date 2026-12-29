@@ -1,0 +1,174 @@
+{
+ "about": "The one place where a rule is written. How it reaches the pages, the forms and docs/: scripts/rules.py. After a change: python3 scripts/export.py, then build.",
+ "numbers": {
+  "mainnet_days": 90,
+  "pending_days": 90,
+  "top_n": 200
+ },
+ "texts": {
+  "stage-0": {
+   "en": "No public post-quantum research, roadmap or proposal from the core developers, the foundation or the main client teams.",
+   "zh": "核心开发者、基金会和主要客户端团队都没有公开的抗量子研究、路线图或提案。"
+  },
+  "stage-1": {
+   "en": "Research, an official roadmap or plan, an open proposal or prototype code from the core developers, the foundation or the main client teams exists; nothing is merged into the proposal repository yet. Outside contributors' proposals are shown on the timeline and do not set a stage.",
+   "zh": "核心开发者、基金会或主要客户端团队有研究、在自己官方渠道发布的路线图或计划、未合并的提案或原型代码，但还没有内容合并进提案库。外部贡献者的提案只列在时间线上，不计入阶段判定。"
+  },
+  "stage-2": {
+   "en": "A quantum-related protocol change is merged into the proposal repository (BIP, EIP, ZIP and so on) at Draft status or later. A chain with no public proposal process counts a protocol specification published by its core team. A passing mention in a proposal about something else does not count.",
+   "zh": "与量子相关的协议改动已合并进提案库（如 BIP、EIP、ZIP），状态为草案或更高。没有公开提案流程的链，以核心团队发布的协议规范为准。提案本身讲别的事、只顺带提到将来的量子措施，不算。"
+  },
+  "stage-3": {
+   "en": "On a public testnet of the chain, holders can authorize a transfer with a post-quantum signature. That can be the chain's standing testnet or one set up for the post-quantum work.",
+   "zh": "在该链的一个公共测试网上，持币人可以用抗量子签名授权转账。可以是常设的测试网，也可以是专为抗量子工作搭的。"
+  },
+  "stage-4": {
+   "en": "On mainnet, holders can choose post-quantum signatures for their funds (on Starknet, through account classes; see rule 3 on the method page).",
+   "zh": "在主网上，持币人可以为资产选用抗量子签名（Starknet 通过账户类实现，见方法页规则 3）。"
+  },
+  "stage-5": {
+   "en": "New accounts use post-quantum signatures by default, or transfers require them.",
+   "zh": "新账户默认使用抗量子签名，或转账必须使用抗量子签名。"
+  },
+  "rule-best": {
+   "en": "A chain gets the highest stage that primary sources support on the check date. Where one coin runs on two chains, the stage is the higher of the two and the basis sentence names the chain (Cronos). Where only some kinds of funds can use it, the page says which (Zcash).",
+   "zh": "按核对当日原始出处能支持的最高阶段评定。一个币有两条链的，按走得更远的那条算，依据里写明是哪条（Cronos）。只有一部分资金能用的，页面写明是哪些（Zcash）。"
+  },
+  "rule-holders": {
+   "en": "Stages 3 to 5 need a post-quantum way to authorize spending. Hiding public keys or making funds recoverable later is recorded, but caps a chain at stage 2. On chains without signatures, proving knowledge of a secret behind a hash inside a hash-based proof (Neptune Cash, Neptune Privacy) counts as authorizing a spend. A hybrid signature counts when the post-quantum part must be valid for the transfer to pass (QuantumCoin). A classical-only transfer also counts where it can run only inside a limited window that a post-quantum signature opened (QoreChain).",
+   "zh": "阶段 3 至 5 要求能以抗量子签名授权转账。仅隐藏公钥，或让资产将来可以恢复，会被记录，但最高只评定阶段 2。没有签名的链，用哈希类证明来证明自己知道哈希背后的秘密（Neptune Cash、Neptune Privacy），也算授权转账。混合签名里，抗量子那部分必须验过转账才放行的，算（QuantumCoin）。只带传统签名的转账，如果只能在抗量子签名打开的限时窗口里进行，也算（QoreChain）。"
+  },
+  "rule-third-party": {
+   "en": "Third-party wallets, vaults and contracts are listed but do not change a chain's stage. A contract or script prototype written by the core team itself counts for stage 1 and no higher. One exception: on a chain where every account is a contract and the protocol has no built-in account signature (Starknet), a post-quantum account class declared on mainnet counts, whoever wrote it. The chain's page names the author and whether it is audited. The same holds where every coin is guarded by a lock script and the protocol has no built-in signature (Nervos CKB): a post-quantum lock published by the chain's own core team and deployed on mainnet counts.",
+   "zh": "第三方钱包、保险库和合约只做记录，不影响链的阶段。核心团队自己写的合约或脚本原型，最高只算到阶段 1。唯一例外：如果一条链的每个账户都是合约、协议本身没有内置账户签名（如 Starknet），那么主网上已声明的抗量子账户类计入阶段，不论作者是谁；该链页面会写明作者和是否经过审计。每枚币都由锁脚本看管、协议里没有内置签名的链（Nervos CKB）也一样：官方核心团队发布、已部署上主网的抗量子锁脚本算数。"
+  },
+  "rule-plans": {
+   "en": "Target dates are shown and never rated. A roadmap or plan that the core developers, the foundation or a main client team publish on their own official channel is enough for stage 1, and never for more; \"we are evaluating\" or \"we are scoping a roadmap\" is not a roadmap. A protocol specification from the core team of a chain with no proposal process can support stage 2. A project's own statements can never establish stages 3 to 5; that takes working code or data from the chain.",
+   "zh": "目标日期会列出，但不计入阶段判定。核心开发者、基金会或主要客户端团队在自己的官方渠道发布的路线图或计划，足以评为阶段 1，不能更高；「我们在评估」或「我们在拟路线图」不算路线图。没有提案流程的链，核心团队发布的协议规范可以支撑阶段 2。阶段 3 到 5 不能只凭项目自己的说法，要有代码、发布版本或链上数据。"
+  },
+  "rule-public-testnet": {
+   "en": "A public testnet is any test network of this chain's protocol that its core developers, foundation or a main client team run and that anyone can use without asking (a public endpoint, and a faucet or node software to join), whether it is the chain's standing testnet or one set up for the post-quantum work; a devnet open only to client teams, a local network, and a contract or account module deployed on a testnet are not. A stage 3 rating stands while the project keeps running such a network, that one or its successor, and the basis sentence of each chain names the network and says what kind it is. When such a network ends, the chain's page says so from that day; if the project opens no successor within 30 days, the rating goes back to what the remaining evidence supports. Each case is judged on its sources; no rating drops by itself. What counts is whether anyone can join and use it, not its name: a network called a devnet with a public endpoint and a faucet is a public testnet.",
+   "zh": "公共测试网是指：跑这条链自己的协议，由核心开发者、基金会或主要客户端团队运行，任何人不用申请就能用的测试网（有公开接口，并有水龙头或能加入的节点软件）。它可以是这条链常设的测试网，也可以是专为抗量子工作搭的。只对客户端团队开放的开发网、本地网络，以及部署在测试网上的合约或账户模块，都不算。项目还在运行这样的网络（原来那个或它的后继），阶段 3 就成立；每条链的依据里写明是哪个网络、属于哪一种。这样的网络结束后，链的页面从当天起写明；项目 30 天内没有开出后继网络的，阶段退回到其余证据能支持的位置。逐个对着出处判断，阶段不会自动下调。看的是谁都能不能进来用，不看叫什么：名字叫开发网、但有公开接口和水龙头的，就是公开测试网。"
+  },
+  "rule-own-code": {
+   "en": "An account whose own code checks a signature counts only where the protocol defines the verifier and the whole transaction, fee included, is authorized with no classical signature (the exception in rule 3 is Starknet).",
+   "zh": "由账户自己的代码验签的，只有验签器由协议定义，并且整笔交易（含手续费）都不靠传统签名授权时才算；例外见规则 3（Starknet）。"
+  },
+  "rule-closed-code": {
+   "en": "Where a chain's node code is not public, the chain data must show both that a post-quantum key was set for the address and that the network accepted an action from that address after the key was set. We read the evidence through the network’s own API or explorer. The project’s documentation and example code tell us how to read it, but cannot establish either fact. The page says the node code is closed.",
+   "zh": "节点代码没有公开的链，要靠链上数据给出完整证明：一个已设置抗量子密钥的地址（从该网络自己的接口或浏览器读到），以及设置之后这个地址被接受的一笔操作。项目的文档和示例代码只告诉我们怎么读，不算证明；页面会写明代码没有公开。"
+  },
+  "evidence-1-show": {
+   "en": "Post-quantum research, a roadmap or plan on the team's own official channel, an open proposal or prototype code from the core developers, the foundation or the main client teams",
+   "zh": "核心开发者、基金会或主要客户端团队的抗量子研究、在自己官方渠道发布的路线图或计划、公开提案或原型代码"
+  },
+  "evidence-1-proof": {
+   "en": "A link to it and the author's role",
+   "zh": "链接，加上作者的身份"
+  },
+  "evidence-1-not": {
+   "en": "Work by outside contributors; a study of what an attack costs, with no plan for the chain",
+   "zh": "外部贡献者的工作；只研究攻击要多少量子资源、没写这条链怎么换算法的论文"
+  },
+  "evidence-2-show": {
+   "en": "A quantum-related protocol change merged into the proposal repository at Draft or later; with no proposal process, a protocol specification from the core team",
+   "zh": "和量子相关的协议改动已合并进提案库（草案状态及以上）；没有提案流程的链，看核心团队发布的协议规范"
+  },
+  "evidence-2-proof": {
+   "en": "The merged file, pinned to a commit; with no proposal process, the specification's address and its version or date",
+   "zh": "固定在某次提交（commit）上的合并文件；没有提案流程的，给协议规范的网址和版本或日期"
+  },
+  "evidence-2-not": {
+   "en": "An open pull request; a passing mention inside another proposal",
+   "zh": "尚未合并的 PR；别的提案里顺带的一句话"
+  },
+  "evidence-3-show": {
+   "en": "Holders can authorize a transfer with a post-quantum signature on a public testnet",
+   "zh": "在一个公共测试网上，持币人能用抗量子签名授权转账"
+  },
+  "evidence-3-proof": {
+   "en": "Node code or an official release with the feature, plus testnet data showing it is switched on (a protocol setting or enacted proposal read from the chain, or a post-quantum-signed transaction in an explorer)",
+   "zh": "含该功能的节点代码或官方发布版，加上证明测试网已开启它的数据（从链上读到的协议参数或已生效的提案，或区块浏览器里一笔抗量子签名的交易）"
+  },
+  "evidence-3-not": {
+   "en": "A blog post, an SDK or a demo",
+   "zh": "博客文章、SDK 或演示"
+  },
+  "evidence-4-show": {
+   "en": "Holders can authorize transfers on mainnet with post-quantum signatures and can choose that option at the protocol level: an address type, a key type, a lock script, or on a chain where every account is a contract, an account class",
+   "zh": "主网上同样可用，并且持币人能在协议层选择：地址类型、密钥类型、锁脚本，或在「每个账户都是合约」的链上选择账户类"
+  },
+  "evidence-4-proof": {
+   "en": "Node code or a release, plus the activation on mainnet (height, protocol version or chain setting), or a post-quantum-signed mainnet transaction",
+   "zh": "节点代码或发布版，加上主网上的开启位置（高度、协议版本或链上参数），或一笔主网上的抗量子签名交易"
+  },
+  "evidence-4-not": {
+   "en": "Testnet only; wallets, vaults or contracts by third parties (rule 3)",
+   "zh": "只在测试网上可用；第三方的钱包、保险库或合约（规则 3）"
+  },
+  "evidence-5-show": {
+   "en": "Post-quantum signatures authorize transfers on mainnet, and transfers require them or every official wallet, the node's own included, creates post-quantum addresses for new wallets by default",
+   "zh": "主网上能用抗量子签名授权转账，并且：转账必须用它，或每个官方钱包（包括节点自带的）都给新钱包默认生成抗量子地址"
+  },
+  "evidence-5-proof": {
+   "en": "The consensus rule, or the code of each official wallet",
+   "zh": "共识规则，或每个官方钱包的代码"
+  },
+  "evidence-5-not": {
+   "en": "A README or website that says \"default\"",
+   "zh": "README 或官网写着「默认」"
+  },
+  "test-blocks": {
+   "en": "The mainnet is producing blocks, and the block data is public. The project's own block explorer counts.",
+   "zh": "主网在出块，区块数据公开。项目方自己的区块浏览器也算。"
+  },
+  "test-code": {
+   "en": "The node code is public, so anyone can run a node and check.",
+   "zh": "节点代码公开，任何人能自己跑节点来核对。"
+  },
+  "test-days": {
+   "en": "Mainnet has run for {mainnet_days} days in a row. A relaunch restarts the count.",
+   "zh": "主网连续运行满 {mainnet_days} 天。重启主网从头算。"
+  },
+  "test-blocks-short": {
+   "en": "the mainnet produces blocks and its block data is public",
+   "zh": "主网在出块，区块数据公开"
+  },
+  "test-code-short": {
+   "en": "the node code is public",
+   "zh": "节点代码公开"
+  },
+  "test-days-short": {
+   "en": "the mainnet has run for {mainnet_days} days in a row",
+   "zh": "主网连续运行满 {mainnet_days} 天"
+  },
+  "declined-1": {
+   "en": "The project promises returns.",
+   "zh": "承诺收益。"
+  },
+  "declined-2": {
+   "en": "It rewards people with coins or deposits for each person they bring in, or pays through several levels of referrals. Referral airdrop points aren’t grounds for rejection, but we disclose them on the project page. A share of trading fees paid in the project’s own coin is grounds for rejection, even when an exchange or app run by the same team pays it. Credit that can only be used to pay for a service isn’t grounds for rejection.",
+   "zh": "按拉来的人给币或存款奖励，或多层返利。（空投拉新送积分不算，但页面会如实写明。）按被邀请人的交易手续费返项目自己的币也算，由同一团队的交易所或应用来发也一样；只能抵服务费的额度不算。"
+  },
+  "declined-3": {
+   "en": "It pretends to be another project.",
+   "zh": "冒充别的项目。"
+  },
+  "declined-4": {
+   "en": "It has a credible record of fraud.",
+   "zh": "有可信的诈骗记录。"
+  },
+  "declined-5": {
+   "en": "It describes our listing as a certificate, an endorsement or proof of security.",
+   "zh": "把我们的收录说成认证、背书，或说成项目没有风险的证明。"
+  },
+  "scope-top": {
+   "en": "We list every coin in the CoinGecko top {top_n} by market cap that pays fees or secures consensus on a network of its own, layer 1 or layer 2.",
+   "zh": "CoinGecko 市值前 {top_n} 里，在自己的网络（L1 或 L2）上用来付手续费或维护共识的币都收。"
+  },
+  "declined-short": {
+   "en": "it promises returns, rewards people with coins or deposits for bringing in others or pays through several levels of referrals (airdrop points, or credit that only pays for a service, do not count), pretends to be another project, has a credible fraud record, or calls our listing a certificate, an endorsement or proof of security",
+   "zh": "承诺收益、按拉来的人给币或存款奖励、多层返利（只送空投积分或只能抵服务费的额度不算）、冒充别的项目、有可信的诈骗记录、把我们的收录说成认证、背书或没有风险的证明的"
+  }
+ }
+}
