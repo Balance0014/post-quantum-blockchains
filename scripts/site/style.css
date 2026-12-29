@@ -2432,6 +2432,7 @@ a.dz-pl:focus-visible{color:var(--accent-ink);text-decoration-color:currentColor
   .tb-f td:not([data-l]){display:block}.tb-q td[data-l]{display:block;color:var(--ink-3)}.tb-q td[data-l]::before{margin-right:6px}.tb-q td div{display:inline}
   :is(.tb-ad,.tb-ml,.tb-as) tr{display:grid;gap:0 12px;padding:4px 0}.tb-f tbody tr.tb-c{border-top:0;padding-top:0}:is(.tb-ad,.tb-ml,.tb-as) td{margin:0}
   .tb-ad tr{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.tb-ad tbody th{grid-column:1/-1;display:flex;align-items:center;gap:8px}.tb-ad td:nth-last-child(2){grid-row:span 2}.tb-ad td:last-child{grid-column:1}.tb-ad .tb-w>td{grid-column:1/-1;grid-row:auto}
+  .tb-ad tbody th>a{min-height:40px;padding-block:0;margin-block:-4px} /* 40 px and no more: the link of the row above ends there */
   .tb-as tr{grid-template-columns:minmax(0,3fr) minmax(0,4fr)}.tb-as td{grid-column:2;align-self:center}
   .tb-ml tr{grid-template-columns:minmax(0,1fr) 6em 6.1em}.tb-q tbody th a{display:inline-block;padding:5px 0}.tb-ml td{overflow-wrap:break-word}.tb-ml tr:not(.tb-c) td:last-child{grid-column:2/-1;grid-row:1;line-height:32px;text-align:right}.tb-ml tbody th{grid-column:1}.tb-ml th:has(small){grid-column:1/-1;grid-row:1}.tb-ml .tb-c td:last-child{display:none}
 }
