@@ -37,6 +37,7 @@ test.describe('Room to read on a computer', () => {
     for (const p of [...TEXT, ...CHAINS]) {
       await page.goto(u(p));
       const got = await page.evaluate(lines);
+      if (p === 'topics/') { expect(await page.locator('#app article a').count(), 'the list of topics').toBeGreaterThanOrEqual(8); if (!got.length) continue; } // one line for each question: no running text on a wide screen
       expect(got.length, `/${p}: running text found`).toBeGreaterThan(0);
       expect(got.filter((x) => x[0] > READ + 1), `/${p}: text wider than ${READ} px`).toEqual([]);
       if (TEXT.includes(p) && p !== 'data/') expect(got[0][0], `/${p}: the text uses its column`).toBeGreaterThan(READ * 0.8);

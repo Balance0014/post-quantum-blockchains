@@ -4,7 +4,7 @@
 const { test, expect } = require('./helpers');
 
 test.describe('Motion', () => {
-  const NUMS = /<div class="att-big"><b>(.*?)<\/b>|<div class="att-line">|<div><b>(.*?)<\/b>/g;
+  const NUMS = /<div class="att-big"><b>(.*?)<\/b>|<div class="att-line">|<div>[^<]*<b>(.*?)<\/b>/g;
   test('the served HTML holds the final numbers of the main block', async ({ page, u }) => {
     const html = await (await page.request.get(u('attention/'))).text();
     const main = html.slice(html.indexOf('<div class="card att-main">'), html.indexOf('<section', html.indexOf('<div class="card att-main">')));
@@ -46,11 +46,14 @@ test.describe('Motion', () => {
     expect(await page.locator('#att-chart > svg').evaluate((e) => getComputedStyle(e).clipPath), 'the redrawn chart is whole at once').toMatch(/^inset\(0(px)?( 0(px)?){0,3}\)$|^none$/);
   });
 
-  test('the numbers of the three lines start at one left edge and share one size', async ({ page, u }) => {
+  test('the numbers of the three lines start at one left edge and share one size', async ({ page, u, lang }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(u('attention/'));
     const m = await page.locator('.att-main .att-line > div > b:first-child').evaluateAll((bs) => bs.filter((b) => b.parentElement.firstChild === b).map((b) => ({ x: Math.round(b.getBoundingClientRect().left), fs: getComputedStyle(b).fontSize })));
-    expect(m.length, 'three lines, each led by its number').toBeGreaterThanOrEqual(2);
+    // 0.7.55: in Chinese the yearly line reads as a sentence (what it is compared with, then the number), so its number does not lead
+    expect(m.length, 'lines led by their number').toBeGreaterThanOrEqual(lang === 'zh' ? 1 : 2);
+    const all = await page.locator('.att-main .att-line b').evaluateAll((bs) => bs.map((b) => getComputedStyle(b).fontSize));
+    expect(all.length, 'both comparisons').toBeGreaterThanOrEqual(2); expect(new Set(all).size, 'one size').toBe(1);
     for (const t of m) { expect(t.x, 'every number starts at the same place').toBe(m[0].x); expect(t.fs).toBe(m[0].fs); }
   });
 });

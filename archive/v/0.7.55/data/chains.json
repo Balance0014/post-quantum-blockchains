@@ -16436,8 +16436,8 @@
     "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "Dash Platform code now asks that a new master key be ML-DSA-65 with ECDSA P-384, or SLH-DSA; not released yet.",
-     "zh": "Dash Platform 的代码改为要求身份新加的主密钥用 ML-DSA-65 加 ECDSA P-384 的组合，或用 SLH-DSA；还没发布。"
+     "en": "Dash Platform code now asks that a new master key be ML-DSA-65 with ECDSA P-384, or SLH-DSA; in a test release only.",
+     "zh": "Dash Platform 的代码改为要求身份新加的主密钥用 ML-DSA-65 加 ECDSA P-384 的组合，或用 SLH-DSA；目前只在测试版里。"
     }
    },
    "milestones": [
@@ -16727,20 +16727,21 @@
      "name": "Dash Platform merges a stricter rule into its development branch: from protocol version 16, a new master key for an identity must be ML-DSA-65 combined with ECDSA P-384, or SLH-DSA. ML-DSA alone is no longer enough there. It is about Platform identities, not DASH coins.",
      "zh": "Dash Platform 往开发分支合入更严的规则：从协议版本 16 起，身份新加的主密钥必须是 ML-DSA-65 加 ECDSA P-384 的组合密钥，或 SLH-DSA 密钥，单用 ML-DSA 不再够。这只管 Platform 的身份，不管 DASH 币。",
      "status": {
-      "en": "Merged; in no release yet",
-      "zh": "已合并，还没进发布版本"
+      "en": "In prerelease v5.2.0-dev.3 (29 December); no stable release",
+      "zh": "已进预发布版 v5.2.0-dev.3（12 月 29 日）；没有正式版"
      },
      "source_url": "https://github.com/dashpay/platform/pull/7966",
      "extra_sources": [
-      "https://github.com/dashpay/platform/pull/7965"
+      "https://github.com/dashpay/platform/pull/7965",
+      "https://github.com/dashpay/platform/releases/tag/v5.2.0-dev.3"
      ],
      "verified": true,
      "checked": false,
      "progress": false,
      "pq": "core",
      "news": {
-      "en": "Dash Platform code now asks that a new master key be ML-DSA-65 with ECDSA P-384, or SLH-DSA; not released yet.",
-      "zh": "Dash Platform 的代码改为要求身份新加的主密钥用 ML-DSA-65 加 ECDSA P-384 的组合，或用 SLH-DSA；还没发布。"
+      "en": "Dash Platform code now asks that a new master key be ML-DSA-65 with ECDSA P-384, or SLH-DSA; in a test release only.",
+      "zh": "Dash Platform 的代码改为要求身份新加的主密钥用 ML-DSA-65 加 ECDSA P-384 的组合，或用 SLH-DSA；目前只在测试版里。"
      }
     }
    ],
