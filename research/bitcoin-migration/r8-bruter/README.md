@@ -83,4 +83,4 @@ The fourth panel retains his market and price forecasts exactly as published. Th
 
 ## Attribution and reuse
 
-Credit r8 for the BRUTE/BRUTER framework and his scenarios, and Balance Zhao for this explanation, visual arrangement and calculation code. Our original text and diagrams follow the repository's [CC BY 4.0 notice](../../../LICENSE); the scripts are MIT. Those grants cover our contribution only. Linked posts, papers and third-party ideas or artwork retain their own rights. No third-party source image is bundled here.
+Credit r8 for the BRUTE/BRUTER framework and his scenarios, and Balance Zhao for this explanation, visual arrangement and calculation code. Our original text and diagrams follow the repository's [CC BY 4.0 notice](../../../LICENSE); the scripts are under PolyForm Shield 1.0.0 from version 0.7.54, MIT before. Those grants cover our contribution only. Linked posts, papers and third-party ideas or artwork retain their own rights. No third-party source image is bundled here.

@@ -1,6 +1,11 @@
 {
  "evidence": [
   "data/pages/questions.json cdf091b6b23e",
+  "data/rules.json 32ec2a34bdab",
+  "data/rules.json 483aafd99e39",
+  "data/rules.json 5e8230261fb2",
+  "data/rules.json 99e5e1f91fa5",
+  "data/rules.json c60fe8a3f7e2",
   "docs/stages.md 9b29b820028c",
   "scripts/build_site.py 31a199c3858d",
   "scripts/build_site.py fe328e363a70",
@@ -11,6 +16,7 @@
  ],
  "what-a-stage-counts": [
   "data/pages/edge-cases.json 50946895a30d",
+  "data/rules.json 5c6b2c4e1ae0",
   "docs/stages.md 20b4c7ba4711",
   "scripts/site/app.js 33acab8b215f",
   "scripts/site/app.js 3d6ac473c8bc",
@@ -20,6 +26,9 @@
   "scripts/site/app.js f79636baeacd"
  ],
  "default": [
+  "data/rules.json 83568b5c56f5",
+  "data/rules.json 9dcbc2e2f689",
+  "data/rules.json aa7ca29b4cf6",
   "docs/stages.md 2dd8a34138cf",
   "scripts/site/app.js 56291cac9767",
   "scripts/site/app.js f35557a86b9f"
@@ -29,6 +38,10 @@
   "data/pages/edge-cases.json 4bda9df7222d",
   "data/pages/edge-cases.json a65d9b98ada6",
   "data/pages/edge-cases.json f71981ee9301",
+  "data/rules.json 2a386476738d",
+  "data/rules.json dc7e32db1b11",
+  "data/rules.json e3d1a4a11bcc",
+  "data/rules.json eb3c0a587d26",
   "scripts/site/app.js 836afe61eb9d"
  ],
  "three-tests": [
@@ -45,7 +58,14 @@
   "scripts/site/app.js a1e920d7a0f9",
   "scripts/site/app.js bdb6253e1b52"
  ],
- "declined": [],
+ "declined": [
+  "data/rules.json 1dd578cfc86c",
+  "data/rules.json 520e1e5386ec",
+  "data/rules.json b54aea48a6f2",
+  "data/rules.json c7657230ad34",
+  "data/rules.json c7785cf2be04",
+  "data/rules.json eea5decc884a"
+ ],
  "removal": [
   "data/pages/listing.json 3e631c24f1ec",
   "data/pages/listing.json 7db9636a886b",

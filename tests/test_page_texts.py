@@ -52,5 +52,12 @@ class PageTexts(unittest.TestCase):
         self.assertEqual(lost(doc, '<p>One <b>is</b> here.</p>', 'en'), ['Two is not.'])
 
 
+    def test_no_empty_place_on_the_site(self):
+        # {{stage-4.en}} is a place for a rule (scripts/rules.py); 0.7.54 first left them in every page drawn at build time
+        bad = [str(f.relative_to(SITE)) for f in SITE.rglob('*') if f.suffix in ('.html', '.js', '.txt', '.json', '.xml', '.md', '.csv') and 'v' not in f.relative_to(SITE).parts[:1]
+               and any(m.group(1) in rules.RULES['texts'] or m.group(1) in rules.RULES['numbers'] for m in rules.PLACE.finditer(f.read_text(encoding='utf-8')))]
+        self.assertEqual(bad[:10], [], f'{len(bad)} files')
+
+
 if __name__ == '__main__':
     unittest.main()

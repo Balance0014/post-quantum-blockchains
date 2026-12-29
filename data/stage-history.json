@@ -353,15 +353,15 @@
   },
   "nostra": {
    "date": "2026-12-29",
-   "version": "0.7.53"
+   "version": "0.7.54"
   },
   "lataris": {
    "date": "2026-12-29",
-   "version": "0.7.53"
+   "version": "0.7.54"
   },
   "scruple": {
    "date": "2026-12-29",
-   "version": "0.7.53"
+   "version": "0.7.54"
   }
  },
  "changes": {

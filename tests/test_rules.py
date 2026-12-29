@@ -31,6 +31,20 @@ class Rules(unittest.TestCase):
         bad = [f'{f}: {m.group(0)}' for f, t in texts().items() for m in BY_HAND.finditer(re.sub(r'(?m)^\s*(?:#|/\*).*$', '', outside(t)))]
         self.assertEqual(bad, [], 'take it from data/rules.json')
 
+    def test_sentences_about_a_chain_say_the_number_of_today(self):
+        # what the data says of one chain ("90 days in a row on mainnet, reached on 23 March 2027") stands beside a day counted from the number,
+        # so it is written with the day; after a change of the number every such sentence is named here, to be read again with its day
+        said = re.compile(r'(\d+)(?:[ -]days? in a row|-day mainnet rule)|连续运行满 ?(\d+) ?天')
+        day, bad, n = rules.words('mainnet_days'), [], 0
+        for f in ('data/chains.json', 'data/holders.json', 'data/network.json', 'data/schema/chain-v1.json'):
+            for i, line in enumerate((ROOT / f).read_text(encoding='utf-8').splitlines(), 1):
+                for m in said.finditer(line):
+                    n += 1
+                    if (m.group(1) or m.group(2)) != day:
+                        bad.append(f'{f}:{i}: {m.group(0)}')
+        self.assertGreater(n, 5, 'the pattern no longer finds these sentences')
+        self.assertEqual(bad, [], f'the rule says {day} days')
+
     def test_no_second_copy_of_a_rule(self):
         # a sentence of ten words or more (24 characters in Chinese) that stands in a page, a form or a script by itself, whatever its punctuation
         flat = {f: PLAIN.sub('', outside(t)) for f, t in texts().items()}

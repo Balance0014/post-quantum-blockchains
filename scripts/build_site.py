@@ -2341,6 +2341,7 @@ def write_llms_zh(out, views, checked, release, base, asof, extra=(), watch=()):
              f'- [免责声明]({oz}disclaimer/)：不是投资建议，不是对链的整体评级，也不做预测',
              *[f'- [{d["nav"]["zh"]}]({oz}{d["slug"]}/)：{d["desc"]["zh"]}' for d in extra], '',
              '## 数据（CC BY 4.0：注明出处即可使用、转载和改编，商用也可以，无需申请；见 LICENSE）',
+             '引用、嵌入、用数据都欢迎，写明出处；不许拿程序去做同类网站。程序从 0.7.54 版起用 PolyForm Shield 1.0.0，之前是 MIT。', '',
              f'- [llms-full.txt]({o}llms-full.txt)：每条链一段（英文）：阶段、阶段依据的原句和出处、核对日期和页面',
              f'- [chains.csv]({o}data/chains.csv)：每条链一行：阶段、算法、标准状态、覆盖范围、迁移方式、审计、网络状态、出处和应显示的署名',
              f'- [chains.json]({o}data/chains.json)：每条链的阶段、证据、里程碑和出处', f'- [network.json]({o}data/network.json)：最近一次每日网络检查',
@@ -2434,6 +2435,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
         lines.append(f"- [{d['nav']['en']}]({ORIGIN + base}{d['slug']}/): {d['desc']['en']}")
     lines += ['',
              '## Data (CC BY 4.0: use, republish and adapt, commercial use included, with the credit; no permission needed; see LICENSE)',
+             "Quote it, embed it, build on the data with credit. Don't use the code to run a competing site. The code is under PolyForm Shield 1.0.0 from version 0.7.54, MIT before.", '',
              f'- [llms-full.txt]({ORIGIN + base}llms-full.txt): every chain in one plain-text file: its stage, the sentence the stage rests on '
              f'and its source, the date its claims were checked and its page',
              f'- [chains.csv]({ORIGIN + base}data/chains.csv): one row per chain: stage, algorithm, default signature (post-quantum or classical), standard status per scheme '
@@ -4063,15 +4065,18 @@ def prerender(datas):
         json.dump(datas, f, ensure_ascii=False)
         jobs = f.name
     try:
-        run = subprocess.run(['node', str(SITE_SRC / 'prerender.js'), jobs], capture_output=True, text=True)
+        app = jobs + '.app.js'  # with the words of data/rules.json in it, as it is served
+        Path(app).write_text(rules.fill_js((SITE_SRC / 'app.js').read_text(encoding='utf-8')), encoding='utf-8')
+        run = subprocess.run(['node', str(SITE_SRC / 'prerender.js'), jobs, app], capture_output=True, text=True)
         if run.returncode < 0:  # node was killed by a signal (seen under memory pressure, with no error of its own): try once more
             print(f'prerender was stopped by signal {-run.returncode}; running it again', file=sys.stderr)
-            run = subprocess.run(['node', str(SITE_SRC / 'prerender.js'), jobs], capture_output=True, text=True)
+            run = subprocess.run(['node', str(SITE_SRC / 'prerender.js'), jobs, app], capture_output=True, text=True)
         if run.returncode:
             sys.exit(f'prerender failed (exit code {run.returncode}):\n' + run.stderr[-3000:])
         return json.loads(run.stdout)
     finally:
         Path(jobs).unlink()
+        Path(jobs + '.app.js').unlink(missing_ok=True)
 
 
 # 0.7.5: pages that are many near-copies (one per filter value, one per pair of chains) are for sharing, not for search

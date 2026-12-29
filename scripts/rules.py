@@ -6,6 +6,7 @@ forms, the README and docs/, and one was changed without the others.
                                        {{number}}; the build and the scripts put the words in
   docs/*.md, .github forms             are read on GitHub as they are, so scripts/export.py writes the words between
                                        <!--r:id.en--> and <!--/r-->; scripts/validate.py fails on a copy that was edited by hand
+                                       (a line that starts with a mark is shown as it is: no links or code after it on that line)
 """
 import json
 import re
