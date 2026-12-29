@@ -1,5 +1,5 @@
 {
- "about": "Official post-quantum migration deadlines by country or region, for the deadline ladder on /official/. Only milestones whose quote was checked word for word against the original (verified: true) are kept here; kind is start, deprecated, complete or disallow. Shape: jurisdictions[].milestones[] with year, date_if_exact (YYYY-MM-DD or null), kind, what_en, what_zh, part_en, part_zh (kind complete only: which systems the date is for), body, doc_title, url, quote, verified.",
+ "about": "Official post-quantum migration deadlines by country or region, for the deadline ladder on /official/. Only milestones whose quote was checked word for word against the original (verified: true) are kept here; kind is start, deprecated, complete or disallow. Shape: jurisdictions[].milestones[] with year, date_if_exact (YYYY-MM-DD or null), kind, what_en, what_zh, part_en, part_zh (kind complete only: which systems the date is for), body, doc_title, url, quote, verified. A jurisdiction read on another day than checked_at says so in its own checked_at.",
  "checked_at": "2026-12-02",
  "jurisdictions": [
   {
@@ -283,6 +283,7 @@
   },
   {
    "id": "india",
+   "checked_at": "2026-12-29",
    "name_en": "India (DST national roadmap)",
    "name_zh": "印度（科技部国家路线图）",
    "scope_note_en": "Recommendations of a government task force, not binding rules. Critical sectors include banks.",

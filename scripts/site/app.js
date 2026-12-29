@@ -367,7 +367,7 @@ const UI = {
     of_open: "Read the original", of_dl: "Download the timeline (JSON)",
     of_hero: "NIST's final transition plan (IR 8547, October 2026): quantum-vulnerable signatures like Bitcoin's and Ethereum's ECDSA are deprecated after 2030 and disallowed in NIST standards after 2035.",
     of_hero_src: (d) => `Source: NIST IR 8547, final version, ${d}`,
-    of_lad_h: "Deadlines by country", of_chk: (d) => `Every quote checked against its original document on ${d}.`,
+    of_lad_h: "Deadlines by country", of_chk: (d, more) => `Every quote checked against its original document on ${d}${more.map(([n, x]) => `; ${n}: ${x}`).join("")}.`,
     of_done: (p, w) => `${p} · done by ${w}`, of_kind: { start: "Start migrating", deprecated: "Deprecated", complete: "Transition complete by", disallow: "Disallowed" }, of_this_year: "this year",
     of_tick: "Each column is one year", of_cap: (y, m, end) => end ? `End ${y}` : `${MONTHS_EN[m - 1].slice(0, 3)} ${y}`,
     of_day: { day: (d) => d, month: (d, y, m) => `${d} (the document says from ${MONTHS_EN[m - 1]} ${y})`, end: (d, y) => `${d} (the end of ${y})`, year: (d, y) => `${d} (the document says only ${y}; drawn at the end of it)` },
@@ -786,7 +786,7 @@ const UI = {
     of_open: "看原文", of_dl: "下载时间线（JSON）",
     of_hero: "NIST 定稿迁移计划（IR 8547，2026 年 10 月）：ECDSA 等易受量子攻击的签名（比特币、以太坊使用的正是 ECDSA）2030 年后弃用（还能用，但不鼓励），2035 年后在 NIST 标准中禁用。",
     of_hero_src: (d) => `出处：NIST IR 8547 定稿，${d}`,
-    of_lad_h: "各国的期限", of_chk: (d) => `每条引文均已对照原文核对，核对日期 ${d}。`,
+    of_lad_h: "各国的期限", of_chk: (d, more) => `每条引文均已对照原文核对，核对日期 ${d}${more.map(([n, x]) => `；${n} ${x}`).join("")}。`,
     of_done: (p, w) => `${p} · ${w}前换完`, of_kind: { start: "开始迁移", deprecated: "弃用", complete: "迁移完成期限", disallow: "禁用" }, of_this_year: "今年",
     of_tick: "两条竖线之间是一年", of_cap: (y, m, end) => end ? `${y} 年底` : `${y} 年 ${m} 月`,
     of_day: { day: (d) => d, month: (d, y, m) => `${d}（文件写的是 ${y} 年 ${m} 月起）`, end: (d, y) => `${d}（${y} 年底）`, year: (d, y) => `${d}（文件只写了 ${y} 年，按年底画）` },
@@ -6187,7 +6187,7 @@ function renderOfficial() {
     const doneBy = (n) => L("of_done")(T(n.part), lang === "zh" ? cap(n) : cap(n).replace(/^End /, "the end of "));
     const what = (n) => n.part ? doneBy(n) : `${KD[n.kind]}${said(n) ? ` · ${said(n)}` : ""}`;
     const item = (n) => `${n === first ? nowLine : ""}<details class="dsc ld-it" data-at="${n.at}" data-g="${esc(n.row.group)}"><summary>${mk(n.kind)}<span class="ld-it-h"><b>${esc(T(n.row.name))}</b> · ${esc(what(n))}</span><span class="ld-it-w">${esc(T(n.what))}</span>${ICON_CHEV}</summary>${quoteHTML(n, false)}</details>`;
-    ladder = `<h2 id="deadlines">${esc(L("of_lad_h"))}</h2>${LD.checked ? `<p class="note-small of-chk">${esc(L("of_chk")(fmtDate(LD.checked)))}</p>` : ""}
+    ladder = `<h2 id="deadlines">${esc(L("of_lad_h"))}</h2>${LD.checked ? `<p class="note-small of-chk">${esc(L("of_chk")(fmtDate(LD.checked), LD.rows.filter((r) => r.checked).map((r) => [T(r.name), fmtDate(r.checked)])))}</p>` : ""}
     <figure class="card of-lad"><div class="ld-legend">${Object.keys(KD).map((k) => `<span>${mk(k)}${esc(KD[k])}</span>`).join("")}<span class="ld-tk"><i aria-hidden="true"></i>${esc(L("of_tick"))}</span><span class="ld-lt"><i aria-hidden="true"></i>${esc(L("of_today"))}</span></div>
       <div class="ld-filter" role="group" aria-label="${esc(L("of_lad_h"))}">${["", ...groups].map((g) => `<button type="button" class="fbtn" data-ldg="${esc(g)}" aria-pressed="${!g}">${esc(g ? gname(g) : L("of_all"))}</button>`).join("")}</div>
       <div class="ld-grid" style="--tx:${tx(today)}">${WM_BOX}

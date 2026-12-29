@@ -2973,6 +2973,8 @@ def deadline_ladder(F):
         (ne, se), (nz, sz) = split(j['name_en'], ' ('), split(j['name_zh'], '（')
         rows.append({'id': j['id'], 'group': j['id'].split('-')[0], 'name': {'en': ne, 'zh': nz},
                      'sub': {'en': se.rstrip(')'), 'zh': sz.rstrip('）')}, 'nodes': nodes})
+        if j.get('checked_at', F.get('checked_at')) != F.get('checked_at'):  # added or read again on another day than the rest
+            rows[-1]['checked'] = j['checked_at']
         if j.get('scope_note_en') or j.get('scope_note_zh'):  # who the row binds, shown with each of its quotes
             if not (j.get('scope_note_en') and j.get('scope_note_zh')):
                 sys.exit(f'{w}: scope_note_en and scope_note_zh come together')
