@@ -20486,7 +20486,7 @@
      "role": "founder_core",
      "type": "plan",
      "summary": {
-      "zh": "DFINITY 创始人 Dominic Williams 讲计划：AI 可能削弱新旧密码学算法，攻击者须两样都破；结果用约 5 小时一换的传统密钥签，抗量子双重签名担保。下一个是 Internet Identity。",
+      "zh": "DFINITY 创始人 Dominic Williams 计划：AI 可能削弱新旧密码学算法，攻击者须两样都破；约 5 小时一换的传统密钥签结果，抗量子双重签名担保。下个是 Internet Identity。",
       "en": "Dominic Williams, founder of DFINITY, says AI may weaken old and new cryptography alike, so an attacker should have to break both. A post-quantum double signature would vouch for a classical key, renewed about every 5 hours. Internet Identity is next."
      },
      "url": "https://x.com/dominic_w/status/2133958882758160823",

@@ -1551,7 +1551,8 @@ def chain_ld(v, nm, lang, card, url, home):
 OG_IMAGE = {'en': 'og.png', 'zh': 'og-zh.png'}  # scripts/og_image.py renders both
 PAGES_DIR = 'data/pages'  # text pages (how to use the data, edge cases, ...): one JSON file each, built only when the file exists
 PAGE_GROUPS = ('research', 'about')
-PAGE_FOOT = ('', 'about', 'data', 'cite')  # footer column: the menu group's own by default
+PAGE_FOOT = ('', 'about', 'data', 'cite', 'none')  # none: how we judge, not what a holder asks; one link, on the method page.
+# footer column: the menu group's own by default
 
 
 # Every data version keeps its data files for good in archive/v/<version>/ (scripts/archive.py); the first version of each month,
@@ -3708,7 +3709,7 @@ def ai_page(views):
         'lede': {'en': f"No published method can break them, as of {say_date(AI_CHECKED, 'en')}. "
                        'Two AI labs found weaknesses in some cryptography in use and told the US government, but published no method and named no curve, so nobody outside can say how far it reaches.',
                  'zh': f'目前没有公开的方法能破解（截至 {AI_CHECKED}）。'
-                       '两家 AI 公司在部分现用的密码学算法里找到了弱点，报告给了美国政府；方法没公开，也没点名是哪些曲线，外界还判断不了影响有多大。'},
+                       '两家 AI 公司在部分现用的密码学算法里找到了弱点，报给了美国政府；方法没公开，也没点名是哪些曲线，外界还判断不了影响有多大。'},
         'sections': [
             {'id': 'disclosed', 'h': {'en': 'What was disclosed', 'zh': '公布了什么'},
              'tl': {'en': 'Only the last entry names Bitcoin’s curve, secp256k1.', 'zh': '只有最后一条点名了比特币用的曲线 secp256k1。'},
@@ -3766,7 +3767,6 @@ def answer_pages(views, head, asof, gov=None):
     major = sorted((v for v in views if is_major(v)), key=lambda v: v['rank'])
     major_use = [v for v in major if v['stage'] >= 4]
     big = major[:2]
-    checked_note = {'en': f"Last checked {say_date(asof, 'en')}", 'zh': f'最近核对 {asof}'}
     checked_def = {'en': 'The newest review in the data. Each chain page shows the day its own sources were last checked.',
                    'zh': '数据里最近一次核对。每条链的页面写着它自己的出处最近核对的日期。'}
     # 0.7.55: a page's day is the newest review among what it lists, not the day of the site's data

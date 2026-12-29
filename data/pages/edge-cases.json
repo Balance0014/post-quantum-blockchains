@@ -1,7 +1,7 @@
 {
  "slug": "edge-cases",
  "group": "research",
- "foot": "about",
+ "foot": "none",
  "menu": false,
  "updated": "2026-12-29",
  "nav": {
@@ -406,8 +406,8 @@
       "zh": "和 Stellar 比："
      },
      "p": {
-      "en": "Stellar’s built-in accounts sign with Ed25519. Its contracts can check ML-DSA, but coins must first move into somebody’s contract, and that does not count. It moves up when an ordinary G… account can add a post-quantum signer; the Stellar Development Foundation aims for 2027.",
-      "zh": "Stellar 的账户是协议自带的，用 Ed25519。合约能验证 ML-DSA，但要先把币转进别人写的合约，这不算。等 G 开头的普通账户能加抗量子签名，阶段才会上调；Stellar 发展基金会的目标是 2027 年。"
+      "en": "Stellar’s built-in accounts sign with Ed25519. Its contracts can check ML-DSA, but coins must move into somebody’s contract, which does not count. It moves up when an ordinary G… account can add a post-quantum signer; the Stellar Development Foundation aims for 2027.",
+      "zh": "Stellar 的账户是协议自带的，用 Ed25519。合约能验证 ML-DSA，但要先把币转进别人写的合约，不算。等 G 开头的普通账户能加抗量子签名，阶段才会上调；Stellar 发展基金会的目标是 2027 年。"
      }
     }
    ],
