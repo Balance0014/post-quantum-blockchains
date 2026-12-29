@@ -9,6 +9,7 @@ const seen = (zh) => {
   const w = document.createTreeWalker(document.getElementById('app'), NodeFilter.SHOW_TEXT), out = [];
   while (w.nextNode()) {
     const n = w.currentNode, e = n.parentElement;
+    const th = e.closest('thead'), tb = th && th.getBoundingClientRect(); if (tb && (tb.width <= 2 || tb.height <= 2)) continue; // a table's head that only a screen reader gets
     if (!n.nodeValue.trim() || e.closest('script, style, svg, [hidden], [aria-hidden="true"], .sr') || !e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) continue;
     const g = document.createRange(); g.selectNodeContents(n);
     const all = [...g.getClientRects()], inView = all.filter((r) => r.top < innerHeight - 4 && r.bottom > 0 && r.left < innerWidth - 4 && r.right > 4);

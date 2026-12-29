@@ -167,6 +167,8 @@ test('axe finds nothing on one page of each kind', async ({ page, u }, info) => 
     await page.goto(u(p));
     // what a fold holds is looked at too (axe leaves closed content out), from the top of the page (a header over a link is not the link's fault)
     await page.evaluate(() => { document.querySelectorAll('details').forEach((d) => { d.open = true; }); window.scrollTo(0, 0); });
+    // /chains/ jumps to its table once it is drawn: back to the top until it stays there, or the links under the header are measured
+    await expect(async () => { await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(150); expect(await page.evaluate(() => window.scrollY)).toBe(0); }).toPass();
     const found = await page.evaluate(async (ignored) => {
       const r = await window.axe.run(document, {
         preload: false /* the fonts' style sheet is another site's: the page may not fetch it */, resultTypes: ['violations'],

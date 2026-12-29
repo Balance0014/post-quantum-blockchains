@@ -681,7 +681,7 @@ const UI = {
     foot_cite: (v, d) => `版本 ${v}，${d}。数据采用 CC BY 4.0 许可，程序采用 PolyForm Shield 1.0.0 许可。`, foot_cite_link: "如何引用", foot_log: "代码更新记录",
     how_h: "阶段判定方法", toc: "本页目录", gl_h: "术语表", gl_p: "", gl_cols: ["术语", "一句话解释"], gl_moved: "全站用到的术语，每个一句话解释，在常见问题页", ec_more: "难判的几条，我们怎么判", tp_updated: (d) => `更新于 ${d}`,
     nav_att: "量子关注度", flame_t: (x) => `X 上的量子帖子：近 7 天是过去 52 周平均的 ${x.toFixed(1)} 倍`, nav_att_s: "量子关注度", at_week: (a) => `${a} 起的一周`, at_span: (a, b) => `${a} 至 ${b}`,
-    at_h: (d) => `X 上的量子讨论，截至 ${d} 的 7 天`, at_sc_h: "有多少切题",
+    at_h: (d) => `X 上的量子讨论，截至\u00a0${d} 的 7 天`, at_sc_h: "有多少切题",
     at_risk: "它衡量的是关注度，不是风险。", at_cmp: (a, b) => `${a} 至 ${a.slice(0, 5) === b.slice(0, 5) ? b.slice(5) : b}`,
     at_sub: "",
     at_s1: "这 7 天谈量子和加密的帖子", at_s2: "比前 7 天", at_s2s: (n) => `前 7 天 ${n} 条`, at_s3: "是前 52 周平均的", at_s3s: (n) => `平均每周 ${n} 条`,
@@ -4965,7 +4965,7 @@ function howHTML() {
   const algo = Object.keys(D.chips).map((k) => `<tr><td><span class="chip ${D.chips[k].tone}">${esc(T(D.chips[k]))}</span></td><td>${esc(DF.chips[k])}</td></tr>`).join("")
     + `<tr id="hybrid"><td><span class="chip">${esc(L("hybrid"))}</span></td><td>${esc(DF.hybrid)}</td></tr>`;
   const grades = `<div class="grades">${M.grades.map(([h, g], i) => `<div class="card"><span class="grade ${g} grade-ic" aria-hidden="true">${["●", "◐", "○"][i]}</span><b>${esc(h)}</b><p>${esc(DF.grades[g])}</p></div>`).join("")}</div>`;
-  const dims = M.dims.map(([f, what, src, how, lim, scripts]) => `<tr><td>${esc(f)}</td><td>${esc(what)}</td><td>${esc(src)}</td><td>${esc(how)}</td><td>${esc(lim)}</td><td>${scripts.map((p) => `<a href="${blob(p)}" target="_blank" rel="noopener" class="mono">${esc(p)}</a>`).join("<br>")}</td></tr>`).join("");
+  const dims = M.dims.map(([f, what, src, how, lim, scripts]) => `<tr><td>${esc(f)}</td><td>${esc(what)}</td><td>${esc(src)}</td><td>${esc(how)}</td><td>${esc(lim)}</td><td>${scripts.map((p) => `<a href="${blob(p)}" target="_blank" rel="noopener" class="mono">${esc(p).replace(/\//g, "/<wbr>")}</a>`).join("<br>")}</td></tr>`).join("");
   return `<section class="how" id="how"><article class="prose">
     <h1>${esc(M.title)}</h1>
     <p class="lede" data-desc>${esc(M.lede)}</p>

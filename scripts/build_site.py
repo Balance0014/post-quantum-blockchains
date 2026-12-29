@@ -3589,7 +3589,7 @@ def topics_page(pages):
     """/topics/ (0.7.55): every answer page as one row: its question, the answer in one sentence, the day it was last checked. A page joins by carrying
     `topic`: (group, the sentence, the day); it then stays out of the top menu and gets a link back here (tests/test_topics.py)."""
     site, got = ORIGIN + PUBLIC_BASE, [p for p in pages if p.get('topic')]
-    cols = [{'en': 'Question', 'zh': '问题'}, {'en': 'Answer', 'zh': '答案'}, {'en': 'Last checked', 'zh': '最近核对'}]
+    cols = [{'en': 'Question', 'zh': '问题'}, {'en': 'Answer', 'zh': '答案'}, {'en': 'Last checked', 'zh': '核对'}]
     return {
         'slug': 'topics', 'group': 'research', 'foot': 'data', 'menu': {'en': 'Topics', 'zh': '专题'}, 'nav': {'en': 'Topics', 'zh': '专题'},
         'title': {'en': 'Topics: questions about quantum computers and crypto', 'zh': '专题：量子计算机和加密货币的常见疑问'},
@@ -3621,7 +3621,7 @@ def layer2_page(views):
         s = v['stage']
         # none of these networks has it on mainnet, which the page says once above the list: not again in every line
         # nor the NIST category, which the chain's own page gives (0.7.55)
-        sig = lambda lang: re.sub(r'（NIST 第 [\d、]+ 类）| \(NIST categor(?:y|ies) [\d, and]+\)', '', SGL.said([x for x in v['sigi'][lang] if x[0] not in SGL.LABEL['pq_not_live']], lang))
+        sig = lambda lang: re.sub(r'(?<=[A-Za-z0-9])和 ', ' 和 ', re.sub(r'（NIST 第 [\d、]+ 类）| \(NIST categor(?:y|ies) [\d, and]+\)', '', SGL.said([x for x in v['sigi'][lang] if x[0] not in SGL.LABEL['pq_not_live']], lang)))
         l1 = v['id'] == 'polygon'  # it settles nothing on Ethereum but checkpoints: its own page says so
         return of(item(f"{v['name']}{' (not an L2)' if l1 else ''}: stage {s}, {STAGE_NAMES['en'][s].lower()}. {sig('en')}",
                     f"{v['zh_name'] or v['name']}{'（不是 layer 2）' if l1 else ''}：阶段 {s}，{STAGE_NAMES['zh'][s]}。{sig('zh')}",
@@ -3634,7 +3634,7 @@ def layer2_page(views):
     lin = a(LINEA_PQ, 'Linea, 17 December', 'Linea，12-17')
     return {
         'slug': 'ethereum-layer-2', 'group': 'research', 'foot': 'data', 'menu': False,
-        'topic': ('coins', {'en': 'Ordinary accounts on Arbitrum, Base, Optimism and three others cannot use post-quantum signatures yet' + ('; on Starknet holders can opt in.' if can else '.'), 'zh': 'Arbitrum、Base 等六条的普通账户还不能用抗量子签名' + ('；Starknet 可以自选。' if can else '。')}, LAYER2_CHECKED),
+        'topic': ('coins', {'en': 'Ordinary accounts on Arbitrum, Base, Optimism and three others cannot use post-quantum signatures yet' + ('; on Starknet holders can opt in.' if can else '.'), 'zh': 'Arbitrum、Base 等六条的普通账户还不能用' + ('；Starknet 可以自选。' if can else '。')}, LAYER2_CHECKED),
         'checked': {'en': f"Last checked {say_date(LAYER2_CHECKED, 'en')}", 'zh': f'最近核对 {LAYER2_CHECKED}'},
         'checked_def': {'en': "Each network's own posts and documents, linked below.", 'zh': '下面链接的各项目自己的文章和文档。'},
         'nav': {'en': 'Ethereum layer 2s and quantum resistance', 'zh': '以太坊 layer 2 的抗量子进度'},
@@ -3837,7 +3837,7 @@ def answer_pages(views, head, asof, gov=None):
     top3 = lambda vs: '、'.join(nm(v)['zh'] if callable(nm) else v['name'] for v in sorted(vs, key=lambda v: v.get('rank') or 10 ** 6)[:3])  # the largest three, in the Chinese description
     pages.append({
         'slug': 'quantum-resistant-blockchains', 'group': 'research', 'foot': 'data', 'menu': False,
-        'topic': ('coins', {'en': f'{use} chains accept post-quantum signatures on mainnet; on {dflt} of them new wallets use one by default.', 'zh': f'{use} 条链的主网能用抗量子签名，其中 {dflt} 条的新钱包默认就用。'}, day_of([v for v in views if v['stage'] >= 4])), 'checked': note_of(day_of([v for v in views if v['stage'] >= 4])), 'checked_def': checked_def,
+        'topic': ('coins', {'en': f'{use} chains accept post-quantum signatures on mainnet; on {dflt} of them new wallets use one by default.', 'zh': f'{use} 条链的主网能用，其中 {dflt} 条的新钱包默认就用。'}, day_of([v for v in views if v['stage'] >= 4])), 'checked': note_of(day_of([v for v in views if v['stage'] >= 4])), 'checked_def': checked_def,
         'nav': {'en': 'Quantum-resistant blockchains: the list', 'zh': '抗量子区块链名单'},
         # 0.7.44: "tab_en" is the English page's <title> where people search in other words than its heading asks (searches read on 26 December)
         'tab_en': f"Quantum resistant crypto list: blockchains and coins ({ANS.month(asof, 'en')})",

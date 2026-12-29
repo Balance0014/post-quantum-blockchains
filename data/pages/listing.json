@@ -18,7 +18,7 @@
  },
  "lede": {
   "en": "Outside the top {{top_n}}: first the reasons we decline, then three tests. Pass all three to be listed; short of one, you wait in Pending listing. Free, and not for sale; not a recommendation or a rating.",
-  "zh": "前 {{top_n}} 名以外：先看有没有碰到直接拒绝的几条；没有的，三项检验全过就收，差一项先进待收录。免费，花钱也买不来；不代表推荐或评级。"
+  "zh": "前 {{top_n}} 名以外：没碰到直接拒绝的几条，三项检验又全过，就收；差一项先进待收录。免费，花钱买不来；不代表推荐或评级。"
  },
  "sections": [
   {
@@ -37,7 +37,7 @@
        },
        {
         "en": "What passes",
-        "zh": "怎样算过"
+        "zh": "要求"
        }
       ],
       "rows": [
@@ -77,7 +77,7 @@
     {
      "p": {
       "en": "A project that misses one goes to Pending listing first, and its page says which. Not required: outside evidence, an audit, or a statement of who is responsible and of presale and team coins. The chain’s page says when one is missing.",
-      "zh": "差哪一项，先进待收录名单，页面写明。外部证明、审计、谁负责、预售和团队留币，都不是必须；缺了，会在这条链的页面上写明。"
+      "zh": "差哪一项，页面写明。外部证明、审计、谁负责、预售和团队留币不是必须，缺了也会写明。"
      }
     }
    ]

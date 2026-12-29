@@ -649,8 +649,8 @@ html.sb #app{touch-action:pan-y pinch-zoom}html.sb-on main{overflow-x:clip}html.
 .tl-src>a:has(+.tl-d){display:inline-block;padding-right:38px}.tl-src>a:has(+.tl-d)+.tl-d>summary{margin-left:-38px;z-index:1}@media (max-width:640px){.tl-src>a:has(+.tl-d){position:relative}.tl-src>a:has(+.tl-d)::after{content:"";position:absolute;inset:-11px 0}} /* Safari set the arrow outside the column instead of moving the link down with it: the link keeps its room */
 .prose li>.nb-w{display:inline-block;max-width:100%;white-space:normal} /* Safari let the closing bracket stick out of the column */
 .wy-nx{margin:0;padding:8px var(--sp-4);border:1px dashed var(--accent);border-radius:var(--r-md);display:grid;gap:4px;color:var(--ink);line-height:1.6}
-.wy-nx>div{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:0 var(--sp-3)}
-.wy-nx dt{font-weight:600;color:var(--accent-ink)}
+.wy-nx>div{display:grid;grid-template-columns:minmax(min-content,4.2em) minmax(0,1fr);gap:0 var(--sp-3)}
+.wy-nx dt{font-weight:600;color:var(--accent-ink);overflow-wrap:break-word}
 .wy-nx dd{margin:0;min-width:0}
 .wy-s.later .wy-nx{padding:0;border:0;color:var(--ink-2)}.wy-s.later .wy-nx dt{color:inherit}
 .wy-t{margin:0}.wy-t .zh-keep{display:inline-block;max-width:100%;white-space:normal}/* whole on one line while there is room for it: at doubled text "2027 年第一季度：" is wider than a phone's column */.wy-t+.wy-t{margin-top:4px}.wy-by{color:var(--ink-3);font-size:var(--t-sm)}span.wy-by::before{content:"· "}
@@ -1940,7 +1940,7 @@ footer.site .fcredit > span{display:block;overflow-wrap:anywhere}
 @media (max-width:640px){footer.site .fmain{margin-left:0;flex-basis:100%}}
 /* data page field table: field names never break mid-word; a request address wraps at its slashes (12-09: it was held on one
    line and ran under its Copy button in Firefox and Safari) */
-@media (min-width:641px){.page.dp td[data-l]:first-child,.scalebox td:first-child code:not(.url){white-space:nowrap}.scalebox td:first-child{min-width:220px;white-space:normal}.scalebox td a.mono{white-space:normal;overflow-wrap:anywhere}} /* 0.7.32: a long name or a file's path takes a second line rather than push the last columns out of sight */
+@media (min-width:641px){.page.dp td[data-l]:first-child,.scalebox td:first-child code:not(.url){white-space:nowrap}.scalebox td:first-child{min-width:220px;white-space:normal}.scalebox td a.mono{white-space:normal;overflow-wrap:break-word}} /* 0.7.32: a long name or a file's path takes a second line rather than push the last columns out of sight */
 /* a caught script error: one bar at the foot of the screen with the report link */
 .errbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--sp-4) + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:var(--sp-3);max-width:calc(100% - 2 * var(--sp-4));padding:8px 8px 8px 14px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line-2);box-shadow:var(--sh-2);font-size:var(--t-sm);color:var(--ink)}
 .errbar a{white-space:nowrap;color:var(--accent-ink)}
@@ -2420,7 +2420,7 @@ a.dz-pl:focus-visible{color:var(--accent-ink);text-decoration-color:currentColor
 .nums b{font-size:28px;font-weight:600;line-height:1.2}.nums small{display:block;font-size:inherit;color:var(--ink-3)}@media (hover:hover){.nums a:hover{border-color:var(--accent)}}
 @media (max-width:640px){.prose .nums{grid-template-columns:minmax(0,1fr);gap:8px}.prose .nums a{grid-template-columns:7em minmax(0,1fr);align-items:center;gap:0 12px;padding:12px}.nums b{font-size:20px}}
 .prose .tb-f{width:100%;border-collapse:collapse;font-size:var(--t-sm);line-height:1.5;margin:0}
-.tb-f th,.tb-f td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-top:1px solid var(--line-2);font-weight:400;overflow-wrap:anywhere}.tb-f thead th,.tb-5 td,.tb-5 tbody th{overflow-wrap:break-word} /* a column is as wide as its longest word: 'source' stood on two lines */
+.tb-f th,.tb-f td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-top:1px solid var(--line-2);font-weight:400;overflow-wrap:break-word}.tb-f :is(td,th) *{overflow-wrap:inherit} /* a column is as wide as its longest word: 'source' stood on two lines */
 .tb-f thead th{border-top:0;padding-top:0;color:var(--ink-3)}
 @media (min-width:761px){.tb-5 td:nth-child(4),.tb-5 th:nth-child(4),.tb-3 tr>:last-child{min-width:7em}}.tb-f tbody th{font-weight:600;min-width:9em}.tb-3 tbody th{width:32%}.tb-f tr>:last-child{padding-right:0}.tb-f small{display:block;font-size:inherit;font-weight:400;color:var(--ink-3)}.tb-f tr:target{background:var(--accent-soft)}
 /* 0.7.55: tables of one coin or chain at a time (addresses, who receives them, ML-DSA) and the topics; their columns are set, so tables under each other line up */
@@ -2435,7 +2435,7 @@ a.dz-pl:focus-visible{color:var(--accent-ink);text-decoration-color:currentColor
   .tb-ad tr{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.tb-ad tbody th{grid-column:1/-1;display:flex;align-items:center;gap:8px}.tb-ad td:nth-last-child(2){grid-row:span 2}.tb-ad td:last-child{grid-column:1}.tb-ad .tb-w>td{grid-column:1/-1;grid-row:auto}
   .tb-ad tbody th>a{min-height:40px;padding-block:0;margin-block:-8px;vertical-align:top} /* 40 px and no more: the link of the row above ends there */
   .tb-as tr{grid-template-columns:minmax(0,3fr) minmax(0,4fr)}.tb-as td{grid-column:2;align-self:center}
-  .tb-ml tr{grid-template-columns:minmax(0,1fr) 5.6em 9.2em;column-gap:8px}:lang(zh) .tb-ml tr{grid-template-columns:minmax(0,1fr) 5.1em 8.5em}.tb-q tbody th a{display:inline-block;padding:5px 0}.tb-ml td{overflow-wrap:break-word}.tb-ml tr:not(.tb-c) td:last-child{grid-column:2/-1;grid-row:1;line-height:32px;text-align:right}.tb-ml tbody th{grid-column:1}.tb-ml th:has(small){grid-column:1/-1;grid-row:1}.tb-ml .tb-c td:first-child{grid-row:1/span 2}.tb-ml .tb-c td:last-child{grid-column:2/-1;grid-row:2;text-align:right}
+  .tb-ml tr{grid-template-columns:minmax(0,1fr) minmax(min-content,5.6em) 9.2em;column-gap:8px}:lang(zh) .tb-ml tr{grid-template-columns:minmax(0,1fr) 5.1em 8.5em}.tb-q tbody th a{display:inline-block;padding:5px 0}.tb-ml td{overflow-wrap:break-word}.tb-ml tr:not(.tb-c) td:last-child{grid-column:2/-1;grid-row:1;line-height:32px;text-align:right}.tb-ml tbody th{grid-column:1}.tb-ml th:has(small){grid-column:1/-1;grid-row:1}.tb-ml .tb-c td:first-child{grid-row:1/span 2}.tb-ml .tb-c td:last-child{grid-column:2/-1;grid-row:2;text-align:right}
 }
 /* a coin and the two answers about it (the privacy coins); lines that are each about one chain, its mark in the place of the bullet */
 .qa-coin{display:grid;grid-template-columns:minmax(0,24fr) minmax(0,76fr);gap:12px 16px;padding:16px 24px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface)}
@@ -2927,6 +2927,7 @@ section.hs h2{font-size:var(--t-xl);line-height:1.35;margin:0 0 var(--sp-3)}
   main :is(a,b,span,small,strong,em,li,p,dt,dd,td,th,summary,figcaption,label,code,h1,h2,h3,h4):not(.sr,.vh,.news *,.badge,.badge *,.btn,.btn *){white-space:normal!important;overflow-wrap:break-word}
   main :is(div,ul,ol,li,section,article,figure,p,button,summary,details,nav,form,header,dl,dt,dd,img,h1,h2,h3){min-width:0}
   main .btn{max-width:100%}
+  main .early td:not(:last-child)>.ea-l{white-space:pre!important}main .early td .chip{min-width:min-content}.share-b>span{flex:none;overflow-wrap:normal!important}.dz-g summary .dz-d{white-space:nowrap!important;overflow-wrap:normal!important} /* 0.7.56: a word is never cut inside (tests/e2e/whole-words.spec.js) */
   main .badge.pend{white-space:normal} /* 0.7.41: "Pending listing · 5 Mainnet default" ran 10 px past the page */
   .cr-t th{width:5em;padding-right:8px}.cr-t td,.xks .xk *,main .ct *{overflow-wrap:anywhere!important}.xks{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ledger tr.row{grid-template-columns:minmax(0,1fr)}.ledger tr.row td.c-stage{grid-column:1;grid-row:auto}.ledger tr.row td.c-stage .stagecell{justify-items:start}
