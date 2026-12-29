@@ -168,7 +168,7 @@
       "timeline_milestone": "Nov · L2 Mainnet Alpha",
       "chart_cryptography": "STARK proofs; opt-in Falcon-512 account classes",
       "chart_agility": "Agility: account abstraction / contract upgrades",
-      "chart_note": "Independent L1: research proposal stage",
+      "chart_note": "Independent L1: in development",
       "crypto_uses": [
         {
           "scheme": "Falcon-512",

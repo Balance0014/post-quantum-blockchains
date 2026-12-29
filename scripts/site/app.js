@@ -3945,6 +3945,10 @@ function stepSrcs(parts) {
   return say ? `<span class="wy-ss">${xs.map(([u, n]) => `<a class="wy-a" data-n href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(L("source") + CO() + n)}">${esc(n)}\u00a0↗</a>`).join(" ")}</span>` : xs.length ? stepSrc(xs[0][0], L("source"), xs[0][1]) : "";
 }
 const recentLink = () => `<a class="wy-a" href="#d-prog">${esc(L("d_prog_h"))}</a>`;
+/* a step reached before the one ahead of it (a test cluster opened before the proposal became a draft) reads like a slip: it is said, with both days, in the comparison (0.7.41) and on the chain's own page (0.7.51: NEAR's testnet, 1 July, stands under its proposal, 21 July) */
+const ladDay = (d, o) => d.slice(0, 4) !== o.slice(0, 4) ? fmtDate(d) : lang === "zh" ? d.slice(5) : fmtDate(d).replace(/ \d{4}$/, "");
+const ladTurned = (l) => l.flatMap(([, d], i) => { const j = d ? l.findIndex(([, e], n) => n < i && e && e > d) : -1; return j < 0 ? [] : [L("lad_turned")(stageName(i + 1), ladDay(d, l[j][1]), stageName(j + 1), ladDay(l[j][1], d))]; });
+const ladOf = (c) => [1, 2, 3, 4, 5].map((n) => { const r = c.steps.find((x) => x.lv.includes(n)); return ["", r && ["done", "now"].includes(r.k) && !r.native ? r.date : null]; });
 const stepSrc = (u, word, label) => (u ? `<a class="wy-a" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(word + CO() + (label || srcShort(u, true)))}">${esc(word)}\u00a0↗</a>` : "");
 /* two dates from one source say who set them, and link to it, once, after the second */
 /* the source stands once: at the last of a step's dates that share it, and a later step's date from the same record says "same source" (0.7.41) */
@@ -3980,7 +3984,7 @@ const stepLi = (r, c) => { const s = r.lv[0], word = r.k === "done" && !r.open ?
   return `<li class="wy-s ${r.k}${r.open ? " open" : ""} s${s}"><span class="no" aria-hidden="true">${r.k === "done" && !r.open ? "✓" : stepNo(r)}</span><b class="nm"><span class="vh">${esc(stepNo(r))} </span>${esc(stepName(r, c))}${word ? `<span class="vh">${esc(PAR(word))}</span>` : ""}</b><div class="wy-b">${stepBody(c, r)}</div></li>`; };
 const AHEAD = ["next", "later"];
 function stepsCard(c) {
-  return `<section class="steps" id="ha-plan"><h2>${esc(L("st_toc"))}${info(L("st_rule"), L("st_toc"))}</h2><ol class="wys">${c.steps.filter((r) => !AHEAD.includes(r.k) && !(r.k === "none" && r.native)).map((r) => stepLi(r, c)).join("")}</ol>${limitLine(c)}</section>`;
+  return `<section class="steps" id="ha-plan"><h2>${esc(L("st_toc"))}${info(L("st_rule"), L("st_toc"))}</h2><ol class="wys">${c.steps.filter((r) => !AHEAD.includes(r.k) && !(r.k === "none" && r.native)).map((r) => stepLi(r, c)).join("")}</ol>${ladTurned(ladOf(c)).map((x) => `<p class="note-small">${esc(x)}</p>`).join("")}${limitLine(c)}</section>`;
 }
 /* 0.7.46: a fact that changes what the stage means stands in the open right under it (holders.json `limit`); the rest of what we found is in the fold "Limits found while checking" */
 const limitLine = (c) => { const x = c.hold && c.hold.limit; return x ? `<p class="wy-lim">${esc(T(x))}${lang === "zh" ? "" : " "}${x.src.map((s) => stepSrc(s.url, s.n || L("source"))).join(" ")}</p>` : ""; };
@@ -7027,9 +7031,6 @@ function renderCompare() {
   /* 0.7.31 (P215): the steps of each chain side by side, one line a step, then what differs: a row that says the same for all is dimmed, and a cell that is not what most
      of the chains have is marked */
   const S = D.side || {};
-  /* a step reached before the one ahead of it (a test cluster opened before the proposal became a draft) reads like a slip: it is said, with both days (0.7.41) */
-  const day = (d, o) => d.slice(0, 4) !== o.slice(0, 4) ? fmtDate(d) : lang === "zh" ? d.slice(5) : fmtDate(d).replace(/ \d{4}$/, "");
-  const ladTurned = (l) => l.flatMap(([, d], i) => { const j = d ? l.findIndex(([, e], n) => n < i && e && e > d) : -1; return j < 0 ? [] : [L("lad_turned")(stageName(i + 1), day(d, l[j][1]), stageName(j + 1), day(l[j][1], d))]; });
   const lad = (c) => `${badgeTerm(c.stage)}<ol class="lad">${S[c.id].lad.map(([k, d], i) => `<li class="wy-s ${k === "open" ? "done open" : k === "skip" ? "none" : k} s${i + 1}"><span class="no" aria-hidden="true">${k === "done" ? "✓" : i + 1}</span><b class="nm">${esc(stageName(i + 1))}</b><span class="lad-d">${d ? esc(fmtDate(d)) : esc(L("lad")[k] || "")}</span></li>`).join("")}</ol>${ladTurned(S[c.id].lad).map((x) => `<span class="cmp-s">${esc(x)}</span>`).join("")}${c.card && c.card.src ? `<span class="cmp-s">${srcLink(c.card.src, L("cmp_basis"))}</span>` : ""}`;
   const rows = [
     ["c_stage", lad, (c) => c.stage],
