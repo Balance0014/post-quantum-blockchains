@@ -2,6 +2,7 @@
  "slug": "listing",
  "group": "about",
  "foot": "about",
+ "menu": false,
  "updated": "2026-12-29",
  "nav": {
   "en": "How a project gets listed",

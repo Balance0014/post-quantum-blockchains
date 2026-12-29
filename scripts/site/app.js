@@ -1573,7 +1573,8 @@ function chrome(view) {
     ["tracker", [["#chains", "ng_chains"], ["quantum-address-check/", "ac_go"], ["compare/", "cmp_title"], ["make/?k=board", "mk_title"],
       ex.milestones && ["milestones/", "ng_timeline"]]],
     ["research", [...(ex.pages || []).filter((x) => x.menu).map((x) => [x.slug + "/", null, x.menu]), ex.designers && ["designers/", "nav_designers"], ["method/", "nav_method"], ["data/", "ng_data"], ex.official && ["official/", "nav_official"]]],
-    ["about", [["about/", "nav_about"], ["disclaimer/", "nav_disc"]]],
+    /* 0.7.55: the disclaimer and the listing rules left the menu; the footer holds both */
+    ["about", [["about/", "nav_about"]]],
   ].map(([g, items]) => [g, items.concat(tpages(g).filter((x) => x.slug !== "quantum-address-check").map((x) => [x.slug + "/", null, x.nav])).filter(Boolean)]);
   const here = (p) => !p.startsWith("#") && view === p.replace(/\/(\?.*)?$/, "");
   const navA = ([p, k, raw]) => p.startsWith("#")
