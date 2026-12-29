@@ -2,6 +2,20 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.55 — December 30, 2026
+
+Pages that answer in seconds: long paragraphs become tables, and one page lists every topic. No chain's stage changes.
+
+- Topics: a new page lists the pages that answer one question, each with its answer in one sentence. The menu keeps one entry for all of them.
+- Tables in place of long paragraphs on the quantum threat, the AI disclosures, Ethereum layer 2s, ML-DSA, the address check, the hard cases and how a project gets listed. Every fact keeps its source.
+- Questions: each answer starts with the answer itself.
+- Words that were easy to misread are reworded: how many signatures a payment needs, what "checks" means against "signs", and how the attention figures are counted.
+- Signature standards and designers: chains are counted apart as on mainnet, on a test network only, and proposed. The ML-DSA count is now the same there and on the ML-DSA page.
+- Compare: the target date shows the date and whether it is planned or scheduled; what it is for stands on the chain's page.
+- Latest step: only the chain's own work counts. A product another company builds on a chain stays in Updates.
+- Government deadlines: South Korea's draft rule on wallet addresses is added, and the US 2031 deadline stands under Executive Order 14412.
+- Checks: one paragraph holds at most 70 Chinese characters or 45 English words on the pages rewritten here; the other pages can only get shorter.
+
 ## 0.7.54 — December 29, 2026
 
 Three new chains are pending listing, each rule of the site is now written once, and the programs have a new licence. The data stays free to use with credit.

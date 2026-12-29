@@ -396,7 +396,7 @@
       "zh": "怎么判："
      },
      "p": {
-      "en": "Rule 3: third-party contracts do not set a stage. Starknet is the exception: its protocol leaves signing to the account contract, so a class holders can use on mainnet makes stage 4. Its page names the author and says no audit was found.",
+      "en": "Rule 3: third-party contracts set no stage. Starknet is the exception: its protocol leaves signing to the account contract, so a class holders can use on mainnet makes stage 4. Its page names the author and says no audit was found.",
       "zh": "规则第 3 条：第三方合约不影响阶段。Starknet 是例外，因为协议本来就把签名交给账户合约，所以主网上能直接用的账户类算阶段 4。页面写明作者，并标「未找到审计」。"
      }
     },
@@ -449,7 +449,7 @@
       "zh": "怎么判："
      },
      "p": {
-      "en": "A running test network counts when it is the project's own, uses the chain's protocol and is open to anyone (rule 6): so Ethereum and Solana are at stage 3. Hyperliquid stays at 2 until its chain shows such a key in use (rule 8).",
+      "en": "A running test network counts if run by the project, on the chain's protocol and open to anyone (rule 6): Ethereum and Solana are at stage 3. Hyperliquid stays at 2 until its chain shows such keys in use (rule 8).",
       "zh": "测试网由项目方运行、用这条链自己的协议、对所有人开放，运行期间就算数（规则 6）。所以以太坊和 Solana 在阶段 3。Hyperliquid 留在阶段 2，等链上能看到这种密钥在用（规则 8）。"
      }
     }

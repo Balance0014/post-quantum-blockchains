@@ -37,10 +37,6 @@
        {
         "en": "What passes",
         "zh": "怎样算过"
-       },
-       {
-        "en": "If it does not",
-        "zh": "没过会怎样"
        }
       ],
       "rows": [
@@ -52,10 +48,6 @@
         {
          "en": "{{test-blocks}}",
          "zh": "{{test-blocks}}"
-        },
-        {
-         "en": "Goes to Pending listing first; its page says what is missing",
-         "zh": "先进待收录名单，页面写明缺哪一项"
         }
        ],
        [
@@ -66,10 +58,6 @@
         {
          "en": "{{test-code}}",
          "zh": "{{test-code}}"
-        },
-        {
-         "en": "Goes to Pending listing first; its page says what is missing",
-         "zh": "先进待收录名单，页面写明缺哪一项"
         }
        ],
        [
@@ -80,10 +68,6 @@
         {
          "en": "{{test-days}}",
          "zh": "{{test-days}}"
-        },
-        {
-         "en": "Goes to Pending listing first; its page says what is missing",
-         "zh": "先进待收录名单，页面写明缺哪一项"
         }
        ]
       ]
@@ -91,8 +75,8 @@
     },
     {
      "p": {
-      "en": "Not required: outside evidence, an audit, or a statement of who is responsible and of presale and team coins. The chain’s page says when one is missing.",
-      "zh": "外部证明、审计、谁负责、预售和团队留币，都不是必须；缺了，会在这条链的页面上写明。"
+      "en": "A project that misses one goes to Pending listing first, and its page says which. Not required: outside evidence, an audit, or a statement of who is responsible and of presale and team coins. The chain’s page says when one is missing.",
+      "zh": "差哪一项，先进待收录名单，页面写明。外部证明、审计、谁负责、预售和团队留币，都不是必须；缺了，会在这条链的页面上写明。"
      }
     }
    ]
