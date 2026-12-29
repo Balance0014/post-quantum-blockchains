@@ -2,6 +2,15 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.56 — December 30, 2026
+
+Chains that take two signatures in one payment now say whether that is required. No chain's stage changes.
+
+- The two lists of chains with two signatures: each chain has one of three words. Required for every payment means the chain accepts no other way to pay; wallet default means the wallet signs this way and the chain accepts others; optional means the holder has to turn it on. The signature details on each chain's page use the same words.
+- Data: a new field, `pair_rule`, gives the word and the line of code behind it. No older field changes.
+- IceRoot is no longer listed under a classical and a post-quantum signature together: its nodes accept ML-DSA-65 only.
+- QuantumCoin: signature scheme 2 is no longer listed as accepted. Its nodes do not take transfers signed with it.
+
 ## 0.7.55 — December 30, 2026
 
 Pages that answer in seconds: long paragraphs become tables, and one page lists every topic. No chain's stage changes.
