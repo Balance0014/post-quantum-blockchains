@@ -533,6 +533,22 @@
    "unverified": [],
    "x_talk": [
     {
+     "date": "2026-12-29",
+     "who": "Jeremy Rubin",
+     "relation": {
+      "en": "Bitcoin developer, author of BIP 119",
+      "zh": "比特币开发者，BIP 119 作者"
+     },
+     "role": "researcher",
+     "type": "statement",
+     "summary": {
+      "en": "Opposes both Waystone and Hashstone. By his estimate, if every spend used the larger SHRINCS signatures, a block would hold 600 to 700 transactions, against 6,500 ordinary ones now.",
+      "zh": "反对 Waystone 和 Hashstone 两套方案。按他的估算，如果每笔都用较大的 SHRINCS 签名，一个区块只装得下 600 到 700 笔，现在普通交易是 6,500 笔。"
+     },
+     "url": "https://x.com/JeremyRubin/status/2137711992165282064",
+     "checked": "2026-12-29"
+    },
+    {
      "date": "2026-12-27",
      "who": "Jeremy Rubin",
      "relation": {
@@ -1071,8 +1087,8 @@
     "zh": "账户抽象（ERC-4337）允许智能合约账户替换验证逻辑；基础协议里普通账户的密钥不变。"
    },
    "note": {
-    "en": "Three statements about timing, none of them an activation date: the Ethereum Foundation favours Hegotá on mainnet in Q1 2027; Ethlabs set H1 2027 as its target for a post-quantum base layer; core developers have not set a date. The Foundation's roadmap page puts the upgrade after it, Izar, in Q1/Q2 2027. Work on consensus clients covers validator signatures, not your account.",
-    "zh": "关于时间有三种说法，都不是激活日期：以太坊基金会倾向于 2027 年 Q1 在主网上线 Hegotá；Ethlabs 把 2027 年 H1 定为基础层抗量子的目标；核心开发者还没有定日期。基金会的路线图页把再下一次升级 Izar 排在 2027 年 Q1/Q2。共识客户端上的工作针对验证者签名，与你的账户无关。"
+    "en": "Three statements about timing, none of them an activation date: the Ethereum Foundation favours Hegotá on mainnet in Q1 2027; Ethlabs set H1 2027 as its target for a post-quantum base layer; core developers have not set a date. The Foundation's roadmap page places the upgrade after it, Izar, under Q1/Q2 2027 and marks its date as open. Work on consensus clients covers validator signatures, not your account.",
+    "zh": "关于时间有三种说法，都不是激活日期：以太坊基金会倾向于 2027 年 Q1 在主网上线 Hegotá；Ethlabs 把 2027 年 H1 定为基础层抗量子的目标；核心开发者还没有定日期。基金会的路线图页把再下一次升级 Izar 放在 2027 年 Q1/Q2 那一栏，并写明日期未定。共识客户端上的工作针对验证者签名，与你的账户无关。"
    },
    "four": {
     "today": {
@@ -1080,8 +1096,8 @@
      "zh": "主网协议层暂无抗量子签名：普通外部账户（EOA）仍用 secp256k1 签名（智能合约账户可自行定义验签逻辑）。leanSPHINCS 签名目前只能在 hegota-devnet-0 上用，那是为 Hegotá 升级搭的开发网，不在 Sepolia 或 Hoodi 测试网上。"
     },
     "watch": {
-     "en": "Three statements about timing, none of them an activation date: the Ethereum Foundation favours Hegotá on mainnet in Q1 2027; Ethlabs set H1 2027 as its target for a post-quantum base layer; core developers have not set a date. The Foundation's roadmap page puts the upgrade after it, Izar, in Q1/Q2 2027. Work on consensus clients covers validator signatures, not your account.",
-     "zh": "关于时间有三种说法，都不是激活日期：以太坊基金会倾向于 2027 年 Q1 在主网上线 Hegotá；Ethlabs 把 2027 年 H1 定为基础层抗量子的目标；核心开发者还没有定日期。基金会的路线图页把再下一次升级 Izar 排在 2027 年 Q1/Q2。共识客户端上的工作针对验证者签名，与你的账户无关。"
+     "en": "Three statements about timing, none of them an activation date: the Ethereum Foundation favours Hegotá on mainnet in Q1 2027; Ethlabs set H1 2027 as its target for a post-quantum base layer; core developers have not set a date. The Foundation's roadmap page places the upgrade after it, Izar, under Q1/Q2 2027 and marks its date as open. Work on consensus clients covers validator signatures, not your account.",
+     "zh": "关于时间有三种说法，都不是激活日期：以太坊基金会倾向于 2027 年 Q1 在主网上线 Hegotá；Ethlabs 把 2027 年 H1 定为基础层抗量子的目标；核心开发者还没有定日期。基金会的路线图页把再下一次升级 Izar 放在 2027 年 Q1/Q2 那一栏，并写明日期未定。共识客户端上的工作针对验证者签名，与你的账户无关。"
     },
     "can": {
      "en": "There is no post-quantum step to take now. ethereum.org says the aim is that you keep your account and switch how it is secured; the original key also has to be retired. Two changes that let an account retire that key are scheduled for Hegotá (EIP-7851, EIP-8151).",
@@ -7895,6 +7911,22 @@
    ],
    "unverified": [],
    "x_talk": [
+    {
+     "date": "2026-12-28",
+     "who": "Eli Ben-Sasson",
+     "relation": {
+      "en": "Co-founder and CEO of StarkWare",
+      "zh": "StarkWare 联合创始人兼 CEO"
+     },
+     "role": "founder_core",
+     "type": "plan",
+     "summary": {
+      "en": "Says a testnet for Starknet’s planned design against quantum computers and AI comes in three weeks.",
+      "zh": "称 Starknet 为抵御量子计算机和 AI 所做的新设计，三周后开测试网。"
+     },
+     "url": "https://x.com/EliBenSasson/status/2137538608760312246",
+     "checked": "2026-12-29"
+    },
     {
      "date": "2026-12-24",
      "who": "StarkWare",
@@ -18765,6 +18797,22 @@
    "unverified": [],
    "x_talk": [
     {
+     "date": "2026-12-28",
+     "who": "NEAR Protocol",
+     "relation": {
+      "en": "Official NEAR account",
+      "zh": "NEAR 官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "Restates its roadmap: post-quantum signing has been on mainnet since the 2.13 upgrade in July, and hybrid consensus comes next, in Q1 2027.",
+      "zh": "重申路线图：抗量子签名已随 7 月的 2.13 升级上主网，下一步是 2027 年第一季度的混合共识。"
+     },
+     "url": "https://x.com/NEARProtocol/status/2137669938508882048",
+     "checked": "2026-12-29"
+    },
+    {
      "date": "2026-12-16",
      "who": "NEAR Protocol",
      "relation": {
@@ -22112,6 +22160,22 @@
    ],
    "unverified": [],
    "x_talk": [
+    {
+     "date": "2026-12-28",
+     "who": "Kostas Chalkias",
+     "relation": {
+      "en": "Co-founder and chief cryptographer of Mysten Labs",
+      "zh": "Mysten Labs 联合创始人兼首席密码学家"
+     },
+     "role": "founder_core",
+     "type": "statement",
+     "summary": {
+      "en": "Says Sui passed 500,000 post-quantum transactions in under 20 days, an estimated 70% of them from DeFi apps. We have not counted them on chain.",
+      "zh": "称 Sui 不到 20 天就有 500,000 笔抗量子交易，其中估计约 70% 来自 DeFi 应用。这个数我们没有在链上数过。"
+     },
+     "url": "https://x.com/kostascrypto/status/2137527460136677439",
+     "checked": "2026-12-29"
+    },
     {
      "date": "2026-12-23",
      "who": "Sui",
@@ -32636,7 +32700,8 @@
     "https://github.com/aptos-labs/aptos-core/pull/21254",
     "https://petra.app/faq",
     "https://petra.app/docs/use",
-    "https://fullnode.mainnet.aptoslabs.com/v1"
+    "https://fullnode.mainnet.aptoslabs.com/v1",
+    "https://github.com/aptos-labs/aptos-core/pull/21331"
    ],
    "network": {
     "probe": {
@@ -32970,8 +33035,8 @@
      "since_date": "2026-12-21",
      "source": "https://github.com/aptos-labs/aptos-core/blob/74dacabf79704b88a91c6f3da218bfa1f6a50fe8/types/src/transaction/authenticator.rs#L1636-L1639",
      "note": {
-      "en": "Switched on in the testnet on 2026-12-09 and in mainnet on 2026-12-21.",
-      "zh": "测试网 2026-12-09 打开，主网 2026-12-21 打开。"
+      "en": "Switched on in the testnet on 2026-12-09 and in mainnet on 2026-12-21. The protocol accepts this signature alone. Aptos Labs says its Petra wallet makes accounts that need both Ed25519 and this signature.",
+      "zh": "测试网 2026-12-09 打开，主网 2026-12-21 打开。协议允许只用这一个签名；Aptos Labs 说，它的 Petra 钱包建的抗量子账户要 Ed25519 和这个签名两个都过。"
      },
      "since_source": "https://governance.aptosfoundation.org/proposal/208",
      "level": 1,
@@ -32981,7 +33046,8 @@
       "with": [
        "SLH-DSA-SHA2-128s"
       ],
-      "source": "https://github.com/aptos-labs/aptos-core/blob/74dacabf79704b88a91c6f3da218bfa1f6a50fe8/types/src/transaction/authenticator.rs#L1636-L1639"
+      "source": "https://github.com/aptos-labs/aptos-core/blob/74dacabf79704b88a91c6f3da218bfa1f6a50fe8/types/src/transaction/authenticator.rs#L1636-L1639",
+      "optional": true
      }
     },
     {
@@ -35182,8 +35248,8 @@
     "zh": "委托权益证明（DPoS）· Twin Turbo"
    },
    "holder_can_use_today": {
-    "en": "Not yet: SIP-5 is Final, but sei-chain, the software that runs the network, has none of its code. The second client, Axion, has account code that is off by default.",
-    "zh": "目前不能：SIP-5 已定为终稿，但运行网络的 sei-chain 里还没有它的代码。第二个客户端 Axion 有账户代码，默认关闭。"
+    "en": "Not yet: SIP-5 is Final, but sei-chain, the software that runs the network, has no code for quantum-resistant accounts. The second client, Axion, has account code that is off by default.",
+    "zh": "目前不能：SIP-5 已定为终稿，但运行网络的 sei-chain 里还没有抗量子账户的代码。第二个客户端 Axion 有账户代码，默认关闭。"
    },
    "agility": "fork",
    "note": {
@@ -35192,8 +35258,8 @@
    },
    "four": {
     "today": {
-     "en": "Not yet: SIP-5 is Final, but sei-chain, the software that runs the network, has none of its code. The second client, Axion, has account code that is off by default.",
-     "zh": "目前不能：SIP-5 已定为终稿，但运行网络的 sei-chain 里还没有它的代码。第二个客户端 Axion 有账户代码，默认关闭。"
+     "en": "Not yet: SIP-5 is Final, but sei-chain, the software that runs the network, has no code for quantum-resistant accounts. The second client, Axion, has account code that is off by default.",
+     "zh": "目前不能：SIP-5 已定为终稿，但运行网络的 sei-chain 里还没有抗量子账户的代码。第二个客户端 Axion 有账户代码，默认关闭。"
     },
     "watch": {
      "en": "SIP-5 alone does not make Sei quantum-resistant: bridges, oracles, governance and more migrate separately.",
@@ -35209,13 +35275,13 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-23",
-    "text": "SIP-8, by the Sei team, merged as a Draft: one post-quantum signature would cover 2 to 16 transactions from the same account, so the larger signatures take less room.",
-    "zh": "Sei 团队的 SIP-8 作为草案合并：同一账户的 2 到 16 笔交易共用一个抗量子签名，减少大签名占的空间。",
+    "date": "2026-12-28",
+    "text": "All six \"SIP-5 consensus\" pull requests (#5189 to #5194) are merged into sei-chain's release/v6.9 branch. Validators get ML-DSA and SLH-DSA key types, off until governance allows them. Not released yet; accounts are not covered.",
+    "zh": "六个「SIP-5 consensus」PR（#5189 至 #5194）全部合并进 sei-chain 的 release/v6.9 分支：验证者可用 ML-DSA 和 SLH-DSA 密钥，要等治理允许才打开。还没发布；不包括账户。",
     "pq": "core",
     "news": {
-     "en": "A Sei draft lets one quantum-resistant signature cover up to 16 transactions.",
-     "zh": "Sei 的一份草案：一个抗量子签名最多覆盖 16 笔交易。"
+     "en": "Sei merged quantum-resistant validator keys for its next release. They stay off until governance allows them, and holders cannot use them.",
+     "zh": "Sei 把验证者的抗量子密钥合并进下一版；要等治理允许才打开，账户还没有。"
     }
    },
    "milestones": [
@@ -35245,8 +35311,8 @@
      "name": "SIP-5 \"Post-Quantum Authorization for EVM Accounts\" merged (pull request #14), authors from the Sei team: ML-DSA-44 key binding, account-level cutover and a global cutoff for classical signatures.",
      "zh": "SIP-5「EVM 账户的抗量子授权」合并（PR #14），作者来自 Sei 团队：ML-DSA-44 密钥绑定、账户级切换，以及停用传统签名的全局截止。",
      "status": {
-      "en": "A draft at the time; Final since 22 December 2026, with no code in the node yet",
-      "zh": "当时是草案；2026-12-22 起是终稿，节点里还没有它的代码"
+      "en": "A draft at the time; Final since 22 December 2026, with no account code in the node yet",
+      "zh": "当时是草案；2026-12-22 起是终稿，节点里还没有账户那部分代码"
      },
      "source_url": "https://github.com/sei-protocol/sips/pull/14",
      "verified": true,
@@ -35357,8 +35423,8 @@
      "name": "On-chain text proposal 132, \"SIP-5: Post-Quantum Authorization for EVM Accounts and Validators\", passed when voting closed at 19:11 UTC with no votes against. It approves the direction; at that point the SIP file was still marked Draft and no code was in sei-chain.",
      "zh": "链上文本提案 132「SIP-5：EVM 账户和验证者的抗量子授权」于 19:11 UTC 投票结束时通过，无反对票。它认可这个方向；当时 SIP 文件仍标为草案，sei-chain 里还没有代码。",
      "status": {
-      "en": "Passed on-chain vote; code was opened on 22 December and is not merged",
-      "zh": "链上投票通过；代码 12 月 22 日提出，未合并"
+      "en": "Passed on-chain vote; validator code was merged on 28 December, not released",
+      "zh": "链上投票通过；验证者部分的代码 12 月 28 日合并，还没发布"
      },
      "source_url": "https://rest.sei-apis.com/cosmos/gov/v1beta1/proposals/132",
      "extra_sources": [
@@ -35378,8 +35444,8 @@
      "name": "SIP-5's status changes from Draft to Final (sips pull request #24, \"Update statuses of SIPs 3,4,5,6\", merged at 17:34 UTC). No SIP-5 code is merged in sei-chain.",
      "zh": "SIP-5 的状态由草案改为终稿（sips PR #24「Update statuses of SIPs 3,4,5,6」，17:34 UTC 合并）。sei-chain 里还没有合并任何 SIP-5 代码。",
      "status": {
-      "en": "Merged; SIP-5 is Final, its code is not in the node yet",
-      "zh": "已合并；SIP-5 为终稿，节点里还没有它的代码"
+      "en": "Merged; SIP-5 is Final, its account code is not in the node yet",
+      "zh": "已合并；SIP-5 为终稿，节点里还没有账户那部分代码"
      },
      "source_url": "https://github.com/sei-protocol/sips/pull/24",
      "extra_sources": [
@@ -35397,11 +35463,11 @@
      "date": "2026-12-22",
      "type": "code",
      "grade": "primary",
-     "name": "Six pull requests, \"SIP-5 consensus 1/6\" to \"6/6\" (#5189 to #5194), are opened into sei-chain's release/v6.9 branch: ML-DSA-44/65/87 and SLH-DSA-SHA2-128s validator key types, key rotation and governance key transitions, dormant until governance allows the new key types. None is merged; they do not cover EVM accounts.",
-     "zh": "六个 PR「SIP-5 consensus 1/6」至「6/6」（#5189 至 #5194）提交到 sei-chain 的 release/v6.9 分支：ML-DSA-44/65/87 和 SLH-DSA-SHA2-128s 验证者密钥类型、密钥轮换和治理换钥，在治理允许新密钥类型之前不起作用。均未合并；不涉及 EVM 账户。",
+     "name": "Six pull requests, \"SIP-5 consensus 1/6\" to \"6/6\" (#5189 to #5194), are opened into sei-chain's release/v6.9 branch: ML-DSA-44/65/87 and SLH-DSA-SHA2-128s validator key types, key rotation and governance key transitions, dormant until governance allows the new key types. They do not cover EVM accounts.",
+     "zh": "六个 PR「SIP-5 consensus 1/6」至「6/6」（#5189 至 #5194）提交到 sei-chain 的 release/v6.9 分支：ML-DSA-44/65/87 和 SLH-DSA-SHA2-128s 验证者密钥类型、密钥轮换和治理换钥，在治理允许新密钥类型之前不起作用。不涉及 EVM 账户。",
      "status": {
-      "en": "Open pull requests, not merged",
-      "zh": "PR 尚未合并"
+      "en": "Merged on 28 December 2026; not released",
+      "zh": "2026-12-28 已合并；还没发布"
      },
      "source_url": "https://github.com/sei-protocol/sei-chain/pull/5189",
      "extra_sources": [
@@ -35414,8 +35480,8 @@
      "verified": true,
      "progress": false,
      "news": {
-      "en": "Sei submitted code for quantum-resistant ML-DSA validator keys (SIP-5) in six pull requests; none is merged.",
-      "zh": "Sei 在六个 PR 中提交了抗量子 ML-DSA 验证者密钥代码（SIP-5）；均未合并。"
+      "en": "Sei submitted code for quantum-resistant ML-DSA validator keys (SIP-5) in six pull requests.",
+      "zh": "Sei 在六个 PR 中提交了抗量子 ML-DSA 验证者密钥代码（SIP-5）。"
      },
      "pq": "core",
      "checked": false
@@ -35483,6 +35549,27 @@
      "extra_sources": [
       "https://github.com/sei-protocol/sips/pull/25"
      ]
+    },
+    {
+     "date": "2026-12-28",
+     "type": "code",
+     "grade": "primary",
+     "name": "All six \"SIP-5 consensus\" pull requests (#5189 to #5194) are merged into sei-chain's release/v6.9 branch. Validators get ML-DSA and SLH-DSA key types, off until governance allows them. Not released yet; accounts are not covered.",
+     "zh": "六个「SIP-5 consensus」PR（#5189 至 #5194）全部合并进 sei-chain 的 release/v6.9 分支：验证者可用 ML-DSA 和 SLH-DSA 密钥，要等治理允许才打开。还没发布；不包括账户。",
+     "status": {
+      "en": "Merged, not released",
+      "zh": "已合并，还没发布"
+     },
+     "source_url": "https://github.com/sei-protocol/sei-chain/pull/5194",
+     "extra_sources": [
+      "https://github.com/sei-protocol/sei-chain/pull/5189"
+     ],
+     "verified": true,
+     "news": {
+      "en": "Sei merged quantum-resistant validator keys for its next release. They stay off until governance allows them, and holders cannot use them.",
+      "zh": "Sei 把验证者的抗量子密钥合并进下一版；要等治理允许才打开，账户还没有。"
+     },
+     "pq": "core"
     }
    ],
    "unverified": [],
@@ -35492,7 +35579,10 @@
     "sei-protocol org issues/PRs 'quantum', 'post-quantum', 'ML-DSA': sips #14 (merged SIP-5) and a sei-docs Giga page edit; nothing in sei-chain",
     "sei-protocol/sei-docs (cloned 2026-12-02): the Giga pages mention a post-quantum path in whitepaper v2, a plan, not rated",
     "2026-12-23: sei-protocol/sips pull request #24 read (SIP-5 Draft to Final, merged 2026-12-22 17:34 UTC); sei-protocol/sei-chain pull requests #5189 to #5194 read (SIP-5 consensus, open, none merged)",
-    "2026-12-24: sei-protocol/axion read (#370 merged 2026-12-13, opt-in build since #426, #473, #489); sei-protocol/sips #25 (SIP-8, merged 2026-12-23 17:17 UTC); sei-chain #5189 to #5194 still open"
+    "2026-12-24: sei-protocol/axion read (#370 merged 2026-12-13, opt-in build since #426, #473, #489); sei-protocol/sips #25 (SIP-8, merged 2026-12-23 17:17 UTC); sei-chain #5189 to #5194 still open",
+    "2026-12-29: sei-chain #5189 to #5194 read again: all merged into release/v6.9 on 2026-12-28; latest release is v6.8.1",
+    "2026-12-29: sei-chain #5189 to #5194 read again: all merged into release/v6.9 on 2026-12-28; latest release is v6.8.1",
+    "2026-12-29: sei-chain #5189 to #5194 read again: all merged into release/v6.9 on 2026-12-28; latest release is v6.8.1"
    ],
    "sources": [
     "https://github.com/sei-protocol/sips/blob/676d79f7cf8d8c7f4d72976829acbc2454004eaa/sips/sip-5.md",
@@ -35530,11 +35620,11 @@
      "sei-protocol/sips"
     ]
    },
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-29",
    "migration": {
     "value": "planned",
     "en": "SIP-5 (specification final, code not in the network yet) would let an address bind an ML-DSA-44 key without changing the address. After a cutoff that governance would set later, an account without such a key could receive but no longer send.",
-    "zh": "SIP-5（规范已定稿，网络里还没有它的代码）允许地址不变、绑定一把 ML-DSA-44 密钥。以后由治理定一个截止高度，过了它还没绑定的账户只能收、不能发。",
+    "zh": "SIP-5（规范已定稿，网络里还没有账户那部分代码）允许地址不变、绑定一把 ML-DSA-44 密钥。以后由治理定一个截止高度，过了它还没绑定的账户只能收、不能发。",
     "source_url": "https://github.com/sei-protocol/sips/blob/676d79f7cf8d8c7f4d72976829acbc2454004eaa/sips/sip-5.md",
     "grade": "primary",
     "date": "2026-07-27"
@@ -49374,7 +49464,7 @@
    "layer": "L1",
    "mcap_rank": null,
    "unverified": [],
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-29",
    "name": "IoTeX",
    "aliases": [
     "IOTX"
@@ -49412,8 +49502,8 @@
      "zh": "IoTeX 主网上还不能使用抗量子签名。五份提案是草案，已合并的代码尚未启用。交易用 ECDSA（secp256k1）签名。"
     },
     "watch": {
-     "en": "IoTeX's blog targets March 2027; IIP-63 calls such dates planning goals, not binding. On 21 December IoTeX closed its own account code unmerged (#5123 to #5125) to follow Ethereum's EIP-8141 instead; the matching change to IIP-64 (#98) is open. IIP-63 says governance approved an optional post-quantum lock for staked IOTX (Proposal #65) in November 2026; it is not live. Node software built with Go 1.26 can use a hybrid key exchange, X25519MLKEM768, when both nodes support it; that does not protect accounts.",
-     "zh": "IoTeX 博客的目标是 2027 年 3 月；IIP-63 说这类日期只是规划目标，不具约束力。12 月 21 日，IoTeX 关掉了自己写的账户代码（#5123 至 #5125，未合并），改为跟以太坊的 EIP-8141 一致；IIP-64 的对应改动（#98）还没合并。IIP-63 写明，治理投票在 2026 年 11 月通过了给质押的 IOTX 加抗量子锁的提案（Proposal #65，自愿使用）；还没上线。用 Go 1.26 编译的节点软件，在两边都支持时可用混合密钥交换 X25519MLKEM768；这不保护账户。"
+     "en": "IoTeX's blog targets March 2027; IIP-63 calls such dates planning goals, not binding. On 21 December IoTeX closed its own account code unmerged (#5123 to #5125) to follow Ethereum's EIP-8141 instead; the matching change to IIP-64 (#98) was merged on 28 December and is still a draft. IIP-63 says governance approved an optional post-quantum lock for staked IOTX (Proposal #65) in November 2026; it is not live. Node software built with Go 1.26 can use a hybrid key exchange, X25519MLKEM768, when both nodes support it; that does not protect accounts.",
+     "zh": "IoTeX 博客的目标是 2027 年 3 月；IIP-63 说这类日期只是规划目标，不具约束力。12 月 21 日，IoTeX 关掉了自己写的账户代码（#5123 至 #5125，未合并），改为跟以太坊的 EIP-8141 一致；IIP-64 的对应改动（#98）12 月 28 日已合并，仍是草案。IIP-63 写明，治理投票在 2026 年 11 月通过了给质押的 IOTX 加抗量子锁的提案（Proposal #65，自愿使用）；还没上线。用 Go 1.26 编译的节点软件，在两边都支持时可用混合密钥交换 X25519MLKEM768；这不保护账户。"
     },
     "can": {
      "en": "There is no post-quantum step to take now.",
@@ -49545,7 +49635,7 @@
     }
    ],
    "searched": [
-    "iotexproject/iips at 532d341: IIP-63 to IIP-67 (all Draft); PRs #72, #92, #94, #95, #97 merged 2026-12-16; #98 open",
+    "iotexproject/iips at 532d341: IIP-63 to IIP-67 (all Draft); PRs #72, #92, #94, #95, #97 merged 2026-12-16; #98 merged 2026-12-28, #101 on 2026-12-29 (UTC+8)",
     "iotexproject/iotex-core: #5106, #5108, #5110, #5111 merged; #5059, #5131 and others open; #5123 to #5125 closed unmerged on 2026-12-21; latest release v2.5.3 (2026-12-07) predates the precompile",
     "babel-api.testnet.iotex.io on 2026-12-24: client v2.5.3.2; no code at 0x64000B (a precompile would also return none, so this alone proves nothing)",
     "BunkerNet: IIP-67 describes it; bunkernet.iotex.io did not answer; no launch found"
@@ -49559,7 +49649,8 @@
     "https://github.com/iotexproject/iotex-core/pull/5111",
     "https://github.com/iotexproject/iotex-core/pull/5123",
     "https://iotex.io/blog/iotex-full-stack-post-quantum-inventory/",
-    "https://github.com/iotexproject/iips/blob/master/iip-63.md"
+    "https://github.com/iotexproject/iips/blob/master/iip-63.md",
+    "https://github.com/iotexproject/iips/pull/98"
    ],
    "basis_cite": {
     "url": "https://github.com/iotexproject/iips/blob/532d3416a055471cd64cc6fd0558719062f08d70/iip-64.md",
@@ -49655,8 +49746,8 @@
     }
    ],
    "note": {
-    "en": "IoTeX's blog targets March 2027; IIP-63 calls such dates planning goals, not binding. On 21 December IoTeX closed its own account code unmerged (#5123 to #5125) to follow Ethereum's EIP-8141 instead; the matching change to IIP-64 (#98) is open. IIP-63 says governance approved an optional post-quantum lock for staked IOTX (Proposal #65) in November 2026; it is not live. Node software built with Go 1.26 can use a hybrid key exchange, X25519MLKEM768, when both nodes support it; that does not protect accounts.",
-    "zh": "IoTeX 博客的目标是 2027 年 3 月；IIP-63 说这类日期只是规划目标，不具约束力。12 月 21 日，IoTeX 关掉了自己写的账户代码（#5123 至 #5125，未合并），改为跟以太坊的 EIP-8141 一致；IIP-64 的对应改动（#98）还没合并。IIP-63 写明，治理投票在 2026 年 11 月通过了给质押的 IOTX 加抗量子锁的提案（Proposal #65，自愿使用）；还没上线。用 Go 1.26 编译的节点软件，在两边都支持时可用混合密钥交换 X25519MLKEM768；这不保护账户。"
+    "en": "IoTeX's blog targets March 2027; IIP-63 calls such dates planning goals, not binding. On 21 December IoTeX closed its own account code unmerged (#5123 to #5125) to follow Ethereum's EIP-8141 instead; the matching change to IIP-64 (#98) was merged on 28 December and is still a draft. IIP-63 says governance approved an optional post-quantum lock for staked IOTX (Proposal #65) in November 2026; it is not live. Node software built with Go 1.26 can use a hybrid key exchange, X25519MLKEM768, when both nodes support it; that does not protect accounts.",
+    "zh": "IoTeX 博客的目标是 2027 年 3 月；IIP-63 说这类日期只是规划目标，不具约束力。12 月 21 日，IoTeX 关掉了自己写的账户代码（#5123 至 #5125，未合并），改为跟以太坊的 EIP-8141 一致；IIP-64 的对应改动（#98）12 月 28 日已合并，仍是草案。IIP-63 写明，治理投票在 2026 年 11 月通过了给质押的 IOTX 加抗量子锁的提案（Proposal #65，自愿使用）；还没上线。用 Go 1.26 编译的节点软件，在两边都支持时可用混合密钥交换 X25519MLKEM768；这不保护账户。"
    },
    "holder_can_use_today": {
     "en": "No post-quantum signature is available on IoTeX mainnet. The five proposals are drafts, and the merged code is not switched on. Transactions use ECDSA (secp256k1).",

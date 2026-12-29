@@ -140,6 +140,7 @@ class Sitemap(unittest.TestCase):
         s = net.read_text(encoding='utf-8')
         doc = json.loads(s)
         day = max(re.findall(r'(\d{4}-\d{2}-\d{2})T', s))
+        oldest = min(re.findall(r'"(?:queried_at|checked_at)_utc": "(\d{4}-\d{2}-\d{2})', s))  # the site goes by its oldest reading: after a partial patrol a target day between the two passes as well (0.7.52)
         recorded = max(v[0] for v in json.loads((root / 'data/page-dates.json').read_text(encoding='utf-8'))['pages'].values())
         # after both the last reading and the last recorded day: words recorded on a release day later than the last patrol moved no date on that same day
         nxt = (datetime.date.fromisoformat(max(day, recorded)) + datetime.timedelta(days=1)).isoformat()
@@ -167,7 +168,7 @@ class Sitemap(unittest.TestCase):
         # a chain whose own target day has just passed does change its page (0.7.48: Zano's testnet week ended on 28 December)
         steps = json.loads((root / 'data/steps.json').read_text(encoding='utf-8'))
         ends = {str(x['id'] if isinstance(x, dict) and 'id' in x else k) for box in steps.values() if isinstance(box, dict) for k, x in box.items() if isinstance(x, dict)
-                for t in x.get('targets', []) if min(day, recorded) <= t.get('date', '') < nxt and len(t['date']) == 10}
+                for t in x.get('targets', []) if min(oldest, recorded) <= t.get('date', '') < nxt and len(t['date']) == 10}
         due = {f'{lang}chains/{c}/' for c in ends for lang in ('', 'zh/')}
         self.assertEqual({p: (a[p], moved.get(p)) for p in a if moved.get(p) != a[p] and p not in {'', 'zh/', 'changes/', 'zh/changes/'} | due}, {})
         # one chain's sentence changes: only pages that show it move
