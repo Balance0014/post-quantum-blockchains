@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-26",
+ "checked_at": "2026-12-29",
  "scope_note": "Every quote was machine-checked as a verbatim substring of the text fetched from the listed official source (field quote_verified_in_fetched_source). Entries are sorted by date. The NSA CNSA 2.0 year-by-year table was read from the advisory PDF (Ver. 1.0, Sep 2022) and checked verbatim.",
  "entries": [
   {
@@ -455,6 +455,20 @@
    "deadline_years": [],
    "note": "Read on nsa.gov in a browser on 2026-12-26 (the site refuses programs). This entry rests on the press release only; the advisory it announces is on a site that refuses programs and is not used here.",
    "quote_words": 13,
+   "quote_verified_in_fetched_source": true
+  },
+  {
+   "date": "2026-12-22",
+   "body": "US House Financial Services and Intelligence committees",
+   "title": "Letter to Financial Services Leaders",
+   "url": "https://financialservices.house.gov/uploadedfiles/2026_12_22_house_letter_to_financial_services_leaders.pdf",
+   "quote": "We urge you to do so with speed",
+   "summary_en": "Urges financial firms to go post-quantum at once. No deadline, no legal force.",
+   "summary_zh": "敦促金融机构立即改用抗量子密码；没有期限，也没有强制力。",
+   "category": "risk-warning",
+   "deadline_years": [],
+   "note": "Read in full on 2026-12-29 (Beijing). The letter has no title of its own; the title here is its salutation. It is signed by the chairs and ranking members of both committees. Its text does not mention crypto; the copy list includes the Blockchain Association, the Crypto Council for Innovation and The Digital Chamber.",
+   "quote_words": 8,
    "quote_verified_in_fetched_source": true
   },
   {

@@ -867,13 +867,13 @@
     "date": "2026-04-14"
    },
    "exposure": {
-    "figure": "6.04 million BTC (30.2% of issued supply)",
-    "figure_zh": "604 万枚 BTC（占已发行量的 30.2%）",
-    "en": "Bitcoin in outputs whose public key is already visible on chain. Other published estimates differ, for example Google Quantum AI (arXiv 2603.28846, 2026-03-30). In the week to 6 December 2026, 341,000 BTC moved off exposed addresses, the largest weekly drop since 2011, mostly exchanges moving cold wallets (Glassnode).",
-    "zh": "指公钥已在链上公开的那些输出里的比特币。其他已发表的估算不尽相同，例如 Google Quantum AI（arXiv 2603.28846，2026-03-30）。截至 2026-12-06 的一周，34.1 万枚 BTC 从已暴露的地址转走，是 2011 年以来最大的单周降幅，多数是交易所转移冷钱包（Glassnode）。",
+    "figure": "5.45 million BTC (27.1% of issued supply)",
+    "figure_zh": "545 万枚 BTC（占已发行量的 27.1%）",
+    "en": "Bitcoin in outputs whose public key is already visible on chain, on 27 December 2026. That is 1.78 million BTC less than 30 days earlier, the largest 30-day drop on record (Glassnode). Glassnode can revise past figures. Other published estimates differ, for example Google Quantum AI (arXiv 2603.28846, 2026-03-30).",
+    "zh": "指 2026-12-27 公钥已在链上公开的那些输出里的比特币，比 30 天前少 178 万枚，是有记录以来最大的 30 天降幅（Glassnode）。Glassnode 可能会修订以前的数。其他已发表的估算不尽相同，例如 Google Quantum AI（arXiv 2603.28846，2026-03-30）。",
     "publisher": "Glassnode",
-    "date": "2026-05-20",
-    "source_url": "https://research.glassnode.com/measuring-bitcoins-quantum-exposed-supply/",
+    "date": "2026-12-27",
+    "source_url": "https://quantum.glassnode.com/",
     "grade": "primary",
     "explain": {
      "en": "Exposed public key: visible on chain. Always for old P2PK and for Taproot (P2TR) outputs; for P2PKH, P2WPKH and P2SH only once the address has sent coins. Until then only a hash of the key is visible.",
@@ -893,8 +893,11 @@
      "url": "https://delvingbitcoin.org/t/2158"
     },
     {
-     "label": "Glassnode, The Week Onchain, week 49, 2026: 341,000 BTC moved off exposed addresses",
-     "url": "https://research.glassnode.com/the-week-onchain-week-49-2026/"
+     "label": {
+      "en": "Glassnode: how it measures exposed bitcoin (May 2026)",
+      "zh": "Glassnode：已暴露的比特币怎么算（2026 年 5 月）"
+     },
+     "url": "https://research.glassnode.com/measuring-bitcoins-quantum-exposed-supply/"
     }
    ],
    "basis_cite": {
@@ -7233,6 +7236,10 @@
     {
      "label": "enum.h at release 5.1.6: Falcon signature type next to Brainpool and secp256k1",
      "url": "https://github.com/Nexusoft/LLL-TAO/blob/1185145534a20ed4d2288e4513c505f271be536d/src/TAO/Ledger/include/enum.h#L211-L215"
+    },
+    {
+     "label": "Wallet code: Brainpool unless another scheme is given",
+     "url": "https://github.com/Nexusoft/LLL-TAO/blob/8af9c3387244b4d396c0e00ee81cea78bb9c0177/src/TAO/API/extract.cpp#L424-L428"
     }
    ],
    "network": {
@@ -8753,6 +8760,10 @@
     {
      "label": "Pera Wallet support: create or upgrade to a Quantum Account",
      "url": "https://support.perawallet.app/en/article/create-or-upgrade-to-a-quantum-account-on-pera-wallet-19d53rn/"
+    },
+    {
+     "label": "goal: a new account is an Ed25519 key",
+     "url": "https://github.com/algorand/go-algorand/blob/d3f02196eff2bb5040c62902a77ff107c2ab45a7/daemon/kmd/wallet/driver/sqlite_crypto.go#L243-L252"
     }
    ],
    "network": {
@@ -9870,6 +9881,10 @@
     {
      "label": "key.h: RAINBOWFORkHEIGHT is 267120, the height of the fork",
      "url": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/key.h#L24"
+    },
+    {
+     "label": "Wallet code: the key pool uses the default Rainbow setting",
+     "url": "https://github.com/RAQ-coin/Raqcoin/blob/91946b74e96fde5eb6362a153c7c830446c71bb3/src/wallet.cpp#L1598-L1605"
     }
    ],
    "sources": [
@@ -12313,6 +12328,10 @@
     {
      "label": "cryptobase.go: signature algorithm by block",
      "url": "https://github.com/quantumcoinproject/quantum-coin-go/blob/a8952bb87e4d0bfe3c8d550662d0bcbbc40c2abd/crypto/cryptobase/cryptobase.go#L309-L320"
+    },
+    {
+     "label": "Wallet code: the type of a new account",
+     "url": "https://github.com/quantumcoinproject/quantum-coin-go/blob/6c1d0afdba43a13207245ac0dcce6c42ce3379f6/accounts/keystore/keystore.go#L449-L450"
     }
    ],
    "migration": {
@@ -13637,6 +13656,10 @@
     {
      "label": "Mainnet v2 block 1: 2,000,000 QTC to the project treasury (project explorer)",
      "url": "https://qtc.events/block/8f7632ddba14a8f941281880aa7bb0953f7cbaecb7468a91f2d48b009f985459"
+    },
+    {
+     "label": "Wallet code: a new address has an ML-DSA leaf and an SLH-DSA backup",
+     "url": "https://github.com/qtcchain/qtc/blob/5adbc7d5c2ac252804fd3c61fce3b9bbc3ad9c24/src/wallet/walletutil.cpp#L152-L153"
     }
    ],
    "sources": [
@@ -13945,6 +13968,10 @@
     {
      "label": "ECDSA_ELIMINATION.md: all transaction signing uses ML-DSA-44",
      "url": "https://github.com/soqucoin/soqucoin/blob/019f5ab3af10d49a3e1f386516fb821f54cd8b20/doc/ECDSA_ELIMINATION.md#L49"
+    },
+    {
+     "label": "Wallet code: a new key is ML-DSA-44",
+     "url": "https://github.com/soqucoin/soqucoin/blob/987f409465741f35fead83c5823b1e4fd3cd947c/src/key.cpp#L33-L43"
     }
    ],
    "basis_cite": {
@@ -14431,8 +14458,8 @@
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
-    "en": "No protocol-level post-quantum signature. On mainnet there is a third-party vault contract, PQVault (SLH-DSA beside the normal Schnorr key). Another, Quantumroot (one-time LM-OTS keys), was shown on the test network and is an experimental option in the OPTN wallet. They are not part of the protocol, and no outside audit has been published.",
-    "zh": "协议层没有抗量子签名。主网上有第三方保险库合约 PQVault（在普通 Schnorr 密钥之外加一个 SLH-DSA 签名）。另一个 Quantumroot（一次性的 LM-OTS 密钥）在测试网上演示过，OPTN 钱包里是实验选项。它们不属于协议，也没有公布过外部审计。"
+    "en": "No protocol-level post-quantum signature. On mainnet there is a third-party vault contract, PQVault (spent with Schnorr plus SLH-DSA, or with a separate SLH-DSA key alone). Another, Quantumroot (one-time LM-OTS keys), was shown on the test network and is an experimental option in the OPTN wallet. They are not part of the protocol, and no outside audit has been published.",
+    "zh": "协议层没有抗量子签名。主网上有第三方保险库合约 PQVault（用 Schnorr 加 SLH-DSA 一起签，或单用另一把 SLH-DSA 密钥签）。另一个 Quantumroot（一次性的 LM-OTS 密钥）在测试网上演示过，OPTN 钱包里是实验选项。它们不属于协议，也没有公布过外部审计。"
    },
    "agility": "fork",
    "note": {
@@ -14441,8 +14468,8 @@
    },
    "four": {
     "today": {
-     "en": "No protocol-level post-quantum signature. On mainnet there is a third-party vault contract, PQVault (SLH-DSA beside the normal Schnorr key). Another, Quantumroot (one-time LM-OTS keys), was shown on the test network and is an experimental option in the OPTN wallet. They are not part of the protocol, and no outside audit has been published.",
-     "zh": "协议层没有抗量子签名。主网上有第三方保险库合约 PQVault（在普通 Schnorr 密钥之外加一个 SLH-DSA 签名）。另一个 Quantumroot（一次性的 LM-OTS 密钥）在测试网上演示过，OPTN 钱包里是实验选项。它们不属于协议，也没有公布过外部审计。"
+     "en": "No protocol-level post-quantum signature. On mainnet there is a third-party vault contract, PQVault (spent with Schnorr plus SLH-DSA, or with a separate SLH-DSA key alone). Another, Quantumroot (one-time LM-OTS keys), was shown on the test network and is an experimental option in the OPTN wallet. They are not part of the protocol, and no outside audit has been published.",
+     "zh": "协议层没有抗量子签名。主网上有第三方保险库合约 PQVault（用 Schnorr 加 SLH-DSA 一起签，或单用另一把 SLH-DSA 密钥签）。另一个 Quantumroot（一次性的 LM-OTS 密钥）在测试网上演示过，OPTN 钱包里是实验选项。它们不属于协议，也没有公布过外部审计。"
     },
     "watch": {
      "en": "A readiness roadmap of 16 December 2026 (CHIP-2026-12_PQR) gathers the open proposals: CHIP-2026-06 for signatures, and CHIP-2026-12_PQKM, still research, for moving existing keys. It is informational and sets no activation date; none of them is adopted. The third-party vaults have not been audited from outside. The author of one of them, Quantumroot, advises against real funds in it until an audited wallet exists.",
@@ -14752,6 +14779,10 @@
     {
      "label": "PQVault: third-party vault wallet with SLH-DSA signatures (source code)",
      "url": "https://github.com/mainnet-pat/pq-vault"
+    },
+    {
+     "label": "PQVault's announcement on the Bitcoin Cash Research forum",
+     "url": "https://bitcoincashresearch.org/t/2745/7"
     }
    ],
    "sig_sets": [
@@ -18279,6 +18310,12 @@
      },
      "supports": "NEP-645 (Final): ML-DSA-65 access keys, opt-in per key; Ed25519 and secp256k1 are not deprecated."
     }
+   ],
+   "extra_sources": [
+    {
+     "label": "near-cli-rs: Ed25519 unless ML-DSA-65 is picked",
+     "url": "https://github.com/near/near-cli-rs/blob/019d939ed9c83433cbd3d4166836ea9ecd213f5e/src/common/mod.rs#L1331-L1346"
+    }
    ]
   },
   {
@@ -20646,7 +20683,17 @@
    "agility_note": {
     "en": "An account is separate from its keys, so signers can change while the address stays. Adding a post-quantum signer to an ordinary account needs a protocol upgrade, the second step of Stellar's plan.",
     "zh": "账户和密钥是分开的，换签名密钥时地址不变。普通账户要加抗量子密钥，需要协议升级，也就是 Stellar 计划的第二步。"
-   }
+   },
+   "extra_sources": [
+    {
+     "label": "Stellar docs: wallets that already use ML-DSA; Manatee is in beta and not audited by an outside firm",
+     "url": "https://github.com/stellar/stellar-docs/blob/5b2be57f924bde425ab4ee291d1877e809801dbe/docs/build/quantum-readiness/ecosystem.mdx"
+    },
+    {
+     "label": "Manatee wallet README: beta, contracts on mainnet, no outside audit yet",
+     "url": "https://github.com/lightsail-network/manatee-wallet/blob/a6887a363401be6c6fb03aae7928b8ab4b244165/README.md"
+    }
+   ]
   },
   {
    "id": "ton",
@@ -21724,6 +21771,10 @@
       "zh": "Sui 文档：抗量子签名"
      },
      "url": "https://docs.sui.io/develop/transactions/transaction-auth/post-quantum-signatures"
+    },
+    {
+     "label": "Sui CLI: the first key it makes is Ed25519",
+     "url": "https://github.com/MystenLabs/sui/blob/d2d28392eed1deddadf4a2c8c756b0ac5558ff51/crates/sui/src/sui_commands.rs#L1740-L1741"
     }
    ],
    "intro": {
@@ -22757,6 +22808,10 @@
     {
      "label": "Canton v3.7.5: the JCE crypto provider lists ML-DSA-65; Ed25519 stays the default",
      "url": "https://github.com/digital-asset/canton/blob/v3.7.5/community/base/src/main/scala/com/digitalasset/canton/config/CryptoProvider.scala"
+    },
+    {
+     "label": "Canton Network press release on its first post-quantum upgrade",
+     "url": "https://www.canton.network/canton-network-press-releases/canton-network-fast-tracks-its-first-post-quantum-upgrade"
     }
    ],
    "checks": [
@@ -23514,6 +23569,12 @@
       "zh": "主网第 9,484,619 个区块（归档节点）"
      },
      "supports": "Archive node: the block of 2026-11-11 17:46 UTC in which mainnet turned on hashed accounts, which allow ML-DSA-65 and Falcon keys."
+    }
+   ],
+   "extra_sources": [
+    {
+     "label": "btcli: a new wallet key is sr25519 unless another type is given",
+     "url": "https://github.com/RaoFoundation/subtensor/blob/a1b51b7a885d4bc8d04e8650d44f79394149b65d/sdk/python/bittensor/cli/commands/wallet.py#L523"
     }
    ]
   },
@@ -26650,13 +26711,13 @@
     "zh": "节点代码在共识层验证 XMSS 签名（OP_CHECKXMSSSIG），只接受 P2TR、P2MR 和 OP_RETURN 三种输出，持币人可以自选 P2MR 抗量子地址；主网上已确认这样的花费。"
    },
    "latest_step": {
-    "date": "2026-12-22",
-    "text": "PIP-4, a draft in an open pull request, proposes ML-DSA-44, -65 and -87 and four hash-based FXMSS profiles for P2MR outputs.",
-    "zh": "PIP-4（草案，未合并）提议在 P2MR 输出上增加 ML-DSA-44、-65、-87 和四种哈希签名 FXMSS。",
+    "date": "2026-12-28",
+    "text": "PIP-5 (draft, not merged) sets out how a wallet would make post-quantum addresses from one 24-word phrase: each takes an FXMSS or an ML-DSA-44 signature. A restored wallet would sign with ML-DSA.",
+    "zh": "PIP-5（草案，未合并）规定钱包怎么用一套 24 个词的助记词生成抗量子地址：每个地址可用 FXMSS 或 ML-DSA-44 签名；恢复出来的钱包改用 ML-DSA 签。",
     "pq": "core",
     "news": {
-     "en": "Pearl got a draft proposal for more quantum-resistant signatures: ML-DSA and new hash-based ones.",
-     "zh": "Pearl 有一份草案，想增加更多抗量子签名：ML-DSA 和新的哈希签名。"
+     "en": "A draft for Pearl describes wallets that make quantum-resistant addresses from a single recovery phrase.",
+     "zh": "Pearl 有了钱包草案：一套助记词就能生成抗量子地址。"
     },
     "is_check_date": false
    },
@@ -26767,6 +26828,28 @@
      "extra_sources": [
       "https://github.com/pearl-research-labs/pips/pull/20/files"
      ]
+    },
+    {
+     "date": "2026-12-28",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "PIP-5 (draft, not merged) sets out how a wallet would make post-quantum addresses from one 24-word phrase: each takes an FXMSS or an ML-DSA-44 signature. A restored wallet would sign with ML-DSA.",
+     "zh": "PIP-5（草案，未合并）规定钱包怎么用一套 24 个词的助记词生成抗量子地址：每个地址可用 FXMSS 或 ML-DSA-44 签名；恢复出来的钱包改用 ML-DSA 签。",
+     "status": {
+      "en": "Draft",
+      "zh": "草案"
+     },
+     "source_url": "https://github.com/pearl-research-labs/pips/pull/22",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "A draft for Pearl describes wallets that make quantum-resistant addresses from a single recovery phrase.",
+      "zh": "Pearl 有了钱包草案：一套助记词就能生成抗量子地址。"
+     },
+     "extra_sources": [
+      "https://github.com/pearl-research-labs/pips/pull/21"
+     ]
     }
    ],
    "unverified": [],
@@ -26817,7 +26900,7 @@
      "pearl-research-labs/pips"
     ]
    },
-   "last_reviewed": "2026-12-25",
+   "last_reviewed": "2026-12-29",
    "migration": {
     "value": "available",
     "en": "A holder can move coins to a P2MR address and spend them with an XMSS signature.",
@@ -26954,6 +27037,12 @@
     "https://github.com/pearl-research-labs/pearl/blob/master/README.md",
     "https://github.com/pearl-research-labs/pearl/blob/master/node/chaincfg/genesis.go",
     "https://github.com/pearl-research-labs/pips"
+   ],
+   "extra_sources": [
+    {
+     "label": "Official wallet: a new address is P2TR",
+     "url": "https://github.com/pearl-research-labs/pearl/blob/83d191d76dbbc73e088b71b0e6fc548e3a418b6c/wallet/rpc/jsonrpc/methods.go#L681-L690"
+    }
    ]
   },
   {
@@ -32005,6 +32094,12 @@
    "intro_sources": [
     "https://github.com/aptos-labs/aptos-core/blob/main/README.md",
     "https://aptos.dev/network/blockchain/aptos-white-paper"
+   ],
+   "extra_sources": [
+    {
+     "label": "Aptos CLI: a new account is an Ed25519 key",
+     "url": "https://github.com/aptos-labs/aptos-core/blob/1ce80041c1feed81f8e0547bb9712357a1955bd5/crates/aptos/src/common/init.rs#L287-L293"
+    }
    ]
   },
   {
@@ -39471,7 +39566,7 @@
      "en": "Block 1 of the mainnet, mined 2026-06-02 02:39:19 UTC. The genesis block fixed in the node code is dated 2026-05-29.",
      "zh": "主网第 1 个区块，2026-06-02 02:39:19 UTC 挖出。节点代码里写定的创世区块日期是 2026-05-29。"
     },
-    "source_url": "https://api.kvanta5.live/block/1",
+    "source_url": "https://kvanta5.org/explorer/api/block/1",
     "grade": "primary"
    },
    "algo": {
@@ -39610,8 +39705,8 @@
     "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/kernel/chainparams.cpp#L141",
     "https://github.com/Kvanta-Organization/Kvanta5-Core/releases/tag/1.0.3",
     "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/consensus/tx_check.cpp",
-    "https://api.kvanta5.live/block/1",
-    "https://api.kvanta5.live/block/225033",
+    "https://kvanta5.org/explorer/api/block/1",
+    "https://kvanta5.org/explorer/api/block/225033",
     "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/consensus/devfund.h",
     "https://kvanta5.org/"
    ],
@@ -39751,7 +39846,13 @@
     "zh": "没有找到审计报告。官网称代码经过审计，但没写审计方。",
     "source_url": "https://kvanta5.org/",
     "grade": "primary"
-   }
+   },
+   "extra_sources": [
+    {
+     "label": "Wallet code: a new address is P2QR (ML-DSA-87)",
+     "url": "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/wallet/rpc/addresses.cpp#L90-L97"
+    }
+   ]
   },
   {
    "id": "mercatura",
@@ -40844,7 +40945,7 @@
    ],
    "pinyin": [],
    "ticker": "QBX",
-   "kind": "upgrading",
+   "kind": "native",
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": null,
@@ -40861,25 +40962,25 @@
      "zh": "区块浏览器和矿池目录都是项目方关联的；没有找到审计，也没有 CoinGecko 收录交易所上的交易对。"
     }
    },
-   "stage": 4,
-   "stage_label": "Mainnet opt-in",
+   "stage": 5,
+   "stage_label": "Mainnet default",
    "stage_basis": {
-    "en": "Since block 230,000, consensus verifies ML-DSA-65 signatures. The desktop and Android wallets make post-quantum addresses, but the node's own wallet still makes classical ones by default, so holders opt in.",
-    "zh": "自第 230,000 个区块起，共识层检查 ML-DSA-65 签名。桌面钱包和安卓钱包生成抗量子地址，但节点自带钱包默认仍生成传统地址，所以持币人可自选。"
+    "en": "The node wallet makes ML-DSA-65 addresses by default, and so do the desktop and Android wallets. Mainnet has checked these signatures since its first block.",
+    "zh": "节点自带钱包默认生成 ML-DSA-65 地址，桌面钱包和安卓钱包也一样。主网从首个区块起就检查这种签名。"
    },
    "pq_mainnet_since": {
-    "date": "2026-09-24",
-    "basis": "activation",
+    "date": "2026-02-03",
+    "basis": "genesis",
     "event": {
-     "en": "Native post-quantum witness activated at block 230,000, mined 2026-09-24 13:49:33 UTC (block time read from the project explorer).",
-     "zh": "原生抗量子签名在第 230,000 个区块激活，该区块挖出于 2026-09-24 13:49:33 UTC（区块时间取自项目自己的区块浏览器）。"
+     "en": "Block 1 was mined on 2026-02-03 02:46:24 UTC and paid its reward to a Dilithium address. The code published four days earlier already made Dilithium addresses by default.",
+     "zh": "第 1 个区块挖出于 2026-02-03 02:46:24 UTC，奖励付给 Dilithium 地址；四天前公开的代码默认就生成 Dilithium 地址。"
     },
-    "source_url": "https://explorer.qbitx.org/block/230000",
+    "source_url": "https://explorer.qbitx.org/block/1",
     "grade": "primary"
    },
    "algo": {
-    "en": "Opt-in ML-DSA-65 (the pq-crystals reference code, unchanged; standard test vectors were not run)",
-    "zh": "可选用的 ML-DSA-65（用的是 pq-crystals 参考代码，没有改动；没有另跑标准测试向量）"
+    "en": "ML-DSA-65 by default (the pq-crystals reference code, unchanged; standard test vectors were not run)",
+    "zh": "默认 ML-DSA-65（用的是 pq-crystals 参考代码，没有改动；没有另跑标准测试向量）"
    },
    "algo_chips": [
     "fips204"
@@ -40889,8 +40990,8 @@
     "zh": "工作量证明（PoW）· SHA256d"
    },
    "holder_can_use_today": {
-    "en": "On mainnet, the desktop and Android wallets make post-quantum (ML-DSA-65) addresses. The node's own wallet still makes classical ones by default; there you type the command getnewaddress \"\" pq.",
-    "zh": "主网上，桌面钱包和安卓钱包生成抗量子（ML-DSA-65）地址。节点自带钱包默认仍生成传统地址，要在节点钱包里输入命令 getnewaddress \"\" pq 才行。"
+    "en": "New addresses in the node, desktop and Android wallets are post-quantum (ML-DSA-65) by default. The network still accepts classical signatures too.",
+    "zh": "节点自带钱包、桌面钱包和安卓钱包，新地址默认都是抗量子（ML-DSA-65）地址。网络仍同时接受传统签名。"
    },
    "agility": "yes",
    "agility_note": {
@@ -40898,25 +40999,25 @@
     "zh": "公钥的长度决定用 Dilithium 还是 ECDSA 验证。"
    },
    "note": {
-    "en": "The node’s own wallet still makes classical addresses by default. Q-BitX operates the project explorer and the wQBX bridge’s settlement layer. Node wallet backups from before v0.4.2 may hold Dilithium private keys unencrypted. The pool directory is linked to the project too. No market on an exchange CoinGecko tracks was found.",
-    "zh": "节点自带钱包默认仍生成传统地址。Q-BitX 运营项目区块浏览器和 wQBX 跨链桥的结算层。节点钱包 v0.4.2 以前的备份里，Dilithium 私钥可能没有加密。矿池目录也是项目方关联的。没有找到 CoinGecko 收录交易所上的交易对。"
+    "en": "The network still accepts classical signatures. Before v0.4.0 (26 October 2026), the node wallet could send change to a classical address. Q-BitX operates the project explorer and the wQBX bridge’s settlement layer. Node wallet backups from before v0.4.2 may hold Dilithium private keys unencrypted. The pool directory is linked to the project too. No market on an exchange CoinGecko tracks was found.",
+    "zh": "网络仍接受传统签名。v0.4.0（2026-10-26）以前，节点钱包付款时的找零可能进了传统地址。Q-BitX 运营项目区块浏览器和 wQBX 跨链桥的结算层。节点钱包 v0.4.2 以前的备份里，Dilithium 私钥可能没有加密。矿池目录也是项目方关联的。没有找到 CoinGecko 收录交易所上的交易对。"
    },
    "four": {
     "today": {
-     "en": "On mainnet, the desktop and Android wallets make post-quantum (ML-DSA-65) addresses. The node's own wallet still makes classical ones by default; there you type the command getnewaddress \"\" pq.",
-     "zh": "主网上，桌面钱包和安卓钱包生成抗量子（ML-DSA-65）地址。节点自带钱包默认仍生成传统地址，要在节点钱包里输入命令 getnewaddress \"\" pq 才行。"
+     "en": "New addresses in the node, desktop and Android wallets are post-quantum (ML-DSA-65) by default. The network still accepts classical signatures too.",
+     "zh": "节点自带钱包、桌面钱包和安卓钱包，新地址默认都是抗量子（ML-DSA-65）地址。网络仍同时接受传统签名。"
     },
     "watch": {
-     "en": "The node’s own wallet still makes classical addresses by default. Q-BitX operates the project explorer and the wQBX bridge’s settlement layer. Node wallet backups from before v0.4.2 may hold Dilithium private keys unencrypted. The pool directory is linked to the project too. No market on an exchange CoinGecko tracks was found.",
-     "zh": "节点自带钱包默认仍生成传统地址。Q-BitX 运营项目区块浏览器和 wQBX 跨链桥的结算层。节点钱包 v0.4.2 以前的备份里，Dilithium 私钥可能没有加密。矿池目录也是项目方关联的。没有找到 CoinGecko 收录交易所上的交易对。"
+     "en": "The network still accepts classical signatures. Before v0.4.0 (26 October 2026), the node wallet could send change to a classical address. Q-BitX operates the project explorer and the wQBX bridge’s settlement layer. Node wallet backups from before v0.4.2 may hold Dilithium private keys unencrypted. The pool directory is linked to the project too. No market on an exchange CoinGecko tracks was found.",
+     "zh": "网络仍接受传统签名。v0.4.0（2026-10-26）以前，节点钱包付款时的找零可能进了传统地址。Q-BitX 运营项目区块浏览器和 wQBX 跨链桥的结算层。节点钱包 v0.4.2 以前的备份里，Dilithium 私钥可能没有加密。矿池目录也是项目方关联的。没有找到 CoinGecko 收录交易所上的交易对。"
     },
     "can": {
-     "en": "Optional. To switch, make a post-quantum address in the desktop or Android wallet (node wallet: command getnewaddress \"\" pq) and send coins there; coins at classical addresses stay exposed until moved. With the node wallet, make a new backup after creating new addresses.",
-     "zh": "可换可不换。要换，在桌面或安卓钱包里生成抗量子地址（节点钱包要输入命令 getnewaddress \"\" pq），把币转过去；传统地址里的币转走前仍暴露。用节点钱包的，每次新建地址后都要重新备份。"
+     "en": "New addresses need no switch. If you paid from a node wallet older than v0.4.0, change may sit at a classical address: send it to a new address. With the node wallet, make a new backup after creating new addresses.",
+     "zh": "新地址不用换。用过 v0.4.0 以前的节点钱包付款的，找零可能在传统地址里，转到新地址即可。用节点钱包的，每次新建地址后都要重新备份。"
     },
     "next": {
-     "en": "The node's own wallet making post-quantum addresses by default too (stage 5), and an independent audit.",
-     "zh": "节点自带钱包也默认生成抗量子地址（阶段 5），以及独立审计。"
+     "en": "An independent audit.",
+     "zh": "独立审计。"
     }
    },
    "latest_step": {
@@ -40950,6 +41051,24 @@
      }
     },
     {
+     "date": "2026-02-03",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "Mainnet starts. The first block reward goes to a Dilithium address.",
+     "zh": "主网开始出块，首个区块奖励就付给 Dilithium 地址。",
+     "status": {
+      "en": "Live",
+      "zh": "运行中"
+     },
+     "source_url": "https://explorer.qbitx.org/block/1",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Q-BitX's mainnet started, with quantum-resistant addresses as the wallet default.",
+      "zh": "Q-BitX 主网开始出块，钱包默认就是抗量子地址。"
+     }
+    },
+    {
      "date": "2026-05-03",
      "type": "code",
      "grade": "primary",
@@ -40972,17 +41091,17 @@
      "date": "2026-09-24",
      "type": "mainnet",
      "grade": "primary",
-     "name": "Native post-quantum witness activated at block 230,000; Dilithium signatures verified by consensus, opt-in.",
-     "zh": "原生抗量子签名在第 230,000 个区块激活；共识验证 Dilithium 签名，可选用。",
+     "name": "Block 230,000 turns on a second Dilithium address format, which takes less block space. The first one had worked since the start.",
+     "zh": "第 230,000 个区块启用第二种 Dilithium 地址格式，更省区块空间；第一种从开始就能用。",
      "status": {
-      "en": "Live, opt-in",
-      "zh": "已上线，可选用"
+      "en": "Live",
+      "zh": "已上线"
      },
      "source_url": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/src/kernel/chainparams_main.cpp#L113-L115",
      "verified": true,
      "news": {
-      "en": "Q-BitX's mainnet began accepting optional quantum-resistant Dilithium signatures.",
-      "zh": "Q-BitX 主网开始接受可选用的抗量子 Dilithium 签名。"
+      "en": "A second, more compact kind of quantum-resistant address went live on Q-BitX.",
+      "zh": "Q-BitX 启用第二种更省空间的抗量子地址。"
      },
      "pq": "core",
      "extra_sources": [
@@ -41012,6 +41131,27 @@
      ]
     },
     {
+     "date": "2026-10-26",
+     "type": "wallet",
+     "grade": "primary",
+     "name": "Release v0.4.0: the node wallet makes post-quantum addresses only, for change as well. Before it, change could go to a classical address.",
+     "zh": "发布 v0.4.0：节点钱包只生成抗量子地址，找零也是。在此之前，找零可能进传统地址。",
+     "status": {
+      "en": "Released",
+      "zh": "已发布"
+     },
+     "source_url": "https://github.com/q-bitx/Source-/releases/tag/v0.4.0",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "The Q-BitX node wallet now keeps change quantum-resistant as well.",
+      "zh": "用 Q-BitX 节点软件付款，找零现在也进抗量子地址。"
+     },
+     "extra_sources": [
+      "https://github.com/q-bitx/Source-/blob/109ca426124d1533616383168365ea2ba3d2cd01/src/wallet/wallet.cpp#L2629-L2638"
+     ]
+    },
+    {
      "date": "2026-12-06",
      "type": "wallet",
      "grade": "primary",
@@ -41032,21 +41172,25 @@
    ],
    "unverified": [],
    "searched": [
-    "q-bitx/Source- at f8d7ecd: src/script/interpreter.cpp (CheckDilithiumSignature, SCRIPT_VERIFY_PQ_WITNESS), src/kernel/chainparams_main.cpp (nPQSigopsHeight and nPQWitnessHeight 230000), src/wallet/wallet.h (DEFAULT_ADDRESS_TYPE bech32), crypto/dilithium/CMakeLists.txt (DILITHIUM_MODE=3), README.md (getnewaddress \"\" pq)",
+    "q-bitx/Source- at f8d7ecd: src/script/interpreter.cpp (CheckDilithiumSignature, SCRIPT_VERIFY_PQ_WITNESS), src/kernel/chainparams_main.cpp (nPQSigopsHeight and nPQWitnessHeight 230000), crypto/dilithium/CMakeLists.txt (DILITHIUM_MODE=3), README.md (getnewaddress \"\" pq)",
     "explorer.qbitx.org/api on 2026-12-02: network (height 260,207) and the header of block 230,000",
     "Third-party activity: github.com/artschekoff/qbitx-pool",
     "CoinGecko: no listing",
-    "2026-12-22: the desktop wallet's Receive page (v0.4.2 and 109ca42) calls getnewaddress with the type pq; the Android wallet's README (v0.1.2, dbf82c0) says a new wallet starts with two native PQ accounts. Neither wallet was run"
+    "2026-12-22: the desktop wallet's Receive page (v0.4.2 and 109ca42) calls getnewaddress with the type pq; the Android wallet's README (v0.1.2, dbf82c0) says a new wallet starts with two native PQ accounts. Neither wallet was run",
+    "2026-12-29: src/wallet/rpc/addresses.cpp and wallet.cpp at f272012, v0.3.3, v0.4.0, v0.4.2 and 109ca42 (what a new address and change use; wallet.h DEFAULT_ADDRESS_TYPE is not used for new addresses); blocks 1 to 271,900 sampled on the project explorer. No wallet was run"
    ],
    "sources": [
-    "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/src/script/interpreter.cpp#L338-L346",
     "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/src/kernel/chainparams_main.cpp#L113-L115",
-    "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/src/wallet/wallet.h#L152",
     "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/README.md#L218-L224",
     "https://github.com/q-bitx/Source-/blob/109ca426124d1533616383168365ea2ba3d2cd01/qbitx-gui/qml/pages/Receive.qml",
-    "https://github.com/q-bitx/Android-wallet/blob/dbf82c0488bc2ca8745d0cafe458b5192b60efc3/README.md",
     "https://github.com/q-bitx/Source-/releases/tag/v0.4.2",
-    "https://exchange.qbitx.org/base"
+    "https://exchange.qbitx.org/base",
+    "https://github.com/q-bitx/Source-/blob/f272012637d885b92485f9d62cc5bab6b312aff4/src/script/interpreter.cpp#L403-L424",
+    "https://github.com/q-bitx/Source-/blob/109ca426124d1533616383168365ea2ba3d2cd01/src/wallet/rpc/addresses.cpp#L68-L72",
+    "https://github.com/q-bitx/Android-wallet/blob/b74b22cc4195f43101b80ef78db703059fa1930a/app/src/main/java/org/qbitx/wallet/data/KeyManager.kt#L155-L171",
+    "https://github.com/q-bitx/Source-/blob/f272012637d885b92485f9d62cc5bab6b312aff4/src/wallet/rpc/addresses.cpp#L59-L60",
+    "https://github.com/q-bitx/Source-/blob/c8cedfd44ed9644b5588f1ae5c954a3ecb5c7e14/src/wallet/wallet.cpp#L2442-L2501",
+    "https://explorer.qbitx.org/block/1"
    ],
    "network": {
     "probe": {
@@ -41071,38 +41215,28 @@
    "code": {
     "repo": "q-bitx/Source-"
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-29",
    "migration": {
     "value": "available",
-    "en": "Coins under classical addresses move by sending them to a post-quantum address made with getnewaddress \"\" pq; classical scripts stay valid.",
-    "zh": "传统地址里的币，转到用 getnewaddress \"\" pq 生成的抗量子地址即可迁移；传统脚本继续有效。",
-    "source_url": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/README.md#L218-L224",
+    "en": "New addresses are post-quantum. Coins at classical addresses, such as change from node wallets older than v0.4.0, move by sending them to a new address; classical scripts stay valid.",
+    "zh": "新地址都是抗量子地址。传统地址里的币（例如 v0.4.0 以前节点钱包的找零），转到新地址即可；传统脚本继续有效。",
+    "source_url": "https://github.com/q-bitx/Source-/blob/c8cedfd44ed9644b5588f1ae5c954a3ecb5c7e14/src/wallet/wallet.cpp#L2442-L2501",
     "grade": "primary",
-    "date": "2026-09-24"
-   },
-   "pq_tool": {
-    "name": "Q-BitX desktop wallet (Receive page)",
-    "zh": "Q-BitX 桌面钱包（收款页）",
-    "url": "https://github.com/q-bitx/Source-/blob/109ca426124d1533616383168365ea2ba3d2cd01/qbitx-gui/qml/pages/Receive.qml",
-    "use": "wallet"
+    "date": "2026-02-03"
    },
    "algo_note": {
-    "en": "A SHA256d proof-of-work chain derived from Bitcoin Core. From block 230,000 (2026-09-24) the check runs on native post-quantum witness outputs (src/script/interpreter.cpp, SCRIPT_VERIFY_PQ_WITNESS); the node wallet's default address type is the classical bech32 one.",
-    "zh": "源自 Bitcoin Core 的 SHA256d 工作量证明链。从第 230,000 个区块（2026-09-24）起，这项检查作用于原生抗量子地址的输出（src/script/interpreter.cpp，SCRIPT_VERIFY_PQ_WITNESS）；节点自带钱包的默认地址类型是传统的 bech32。"
+    "en": "A SHA256d proof-of-work chain derived from Bitcoin Core, with its own opcode for Dilithium signatures from the start.",
+    "zh": "源自 Bitcoin Core 的 SHA256d 工作量证明链，从一开始就有自己的 Dilithium 验签指令。"
    },
    "basis_cite": {
-    "url": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/src/kernel/chainparams_main.cpp#L113-L115",
+    "url": "https://github.com/q-bitx/Source-/blob/109ca426124d1533616383168365ea2ba3d2cd01/src/wallet/rpc/addresses.cpp#L68-L72",
     "label": {
-     "en": "Mainnet parameters: activation height",
-     "zh": "主网参数：启用高度"
+     "en": "Node wallet: creating an address",
+     "zh": "节点钱包：生成新地址的代码"
     },
-    "supports": "Mainnet parameters: consensus.nPQWitnessHeight = 230000, the post-quantum witness activation height."
+    "supports": "getnewaddress with no type given returns a Dilithium address; other types are refused."
    },
    "extra_sources": [
-    {
-     "label": "Consensus verifies Dilithium signatures on post-quantum witness addresses (script/interpreter.cpp)",
-     "url": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/src/script/interpreter.cpp#L338-L346"
-    },
     {
      "label": "Block 230,000 on the project explorer: 2026-09-24 13:49:33 UTC",
      "url": "https://explorer.qbitx.org/block/230000"
@@ -41114,6 +41248,18 @@
     {
      "label": "crypto/dilithium/sign.c: the signing code, with the context prefix of FIPS 204",
      "url": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/crypto/dilithium/sign.c#L206-L235"
+    },
+    {
+     "label": "A payment on 28 February 2026 (block 120,002) with a Dilithium signature and key: 5,268 bytes",
+     "url": "https://explorer.qbitx.org/tx/d069b871a4776aac685ef666b250a5d6bc03cdb928e687014432f0be87cae34f"
+    },
+    {
+     "label": "First public code: a new address is Dilithium unless another type is asked for",
+     "url": "https://github.com/q-bitx/Source-/blob/f272012637d885b92485f9d62cc5bab6b312aff4/src/wallet/rpc/addresses.cpp#L59-L60"
+    },
+    {
+     "label": "Node wallet v0.3.3: change could go to a classical address",
+     "url": "https://github.com/q-bitx/Source-/blob/c8cedfd44ed9644b5588f1ae5c954a3ecb5c7e14/src/wallet/wallet.cpp#L2442-L2501"
     }
    ],
    "sig_sets": [
@@ -41123,10 +41269,10 @@
      "params": "ML-DSA-65 (1952 B, 3309 B)",
      "param_std": true,
      "track": "std",
-     "role": "selectable",
+     "role": "default",
      "since": {
-      "en": "Activation block 230,000 (2026-09-24)",
-      "zh": "启用于第 230,000 个区块（2026-09-24）"
+      "en": "Mainnet block 1, 2026-02-03",
+      "zh": "主网第 1 个区块，2026-02-03"
      },
      "break": null,
      "source": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/crypto/dilithium/sign.c#L206-L235",
@@ -41138,9 +41284,11 @@
       "en": "same code as the reference implementation; test vectors not run",
       "zh": "与参考代码相同，未跑测试向量"
      },
-     "since_source": "https://explorer.qbitx.org/block/230000",
+     "since_source": "https://explorer.qbitx.org/block/1",
      "level": 3,
-     "level_by": "standard"
+     "level_by": "standard",
+     "since_date": "2026-02-03",
+     "since_tag": "genesis"
     }
    ],
    "intro": {
@@ -41152,17 +41300,17 @@
    ],
    "basis_parts": [
     {
-     "en": "Since block 230,000, consensus verifies ML-DSA-65 signatures.",
-     "zh": "自第 230,000 个区块起，共识层检查 ML-DSA-65 签名。",
-     "url": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/src/kernel/chainparams_main.cpp#L113-L115",
+     "en": "The node wallet makes ML-DSA-65 addresses by default,",
+     "zh": "节点自带钱包默认生成 ML-DSA-65 地址，",
+     "url": "https://github.com/q-bitx/Source-/blob/109ca426124d1533616383168365ea2ba3d2cd01/src/wallet/rpc/addresses.cpp#L68-L72",
      "label": {
-      "en": "Mainnet parameters: activation height",
-      "zh": "主网参数：启用高度"
+      "en": "Node wallet: creating an address",
+      "zh": "节点钱包：生成新地址的代码"
      },
-     "supports": "Mainnet parameters: consensus.nPQWitnessHeight = 230000, the post-quantum witness activation height."
+     "supports": "getnewaddress with no type given returns a Dilithium address; other types are refused."
     },
     {
-     "en": "The desktop",
+     "en": "and so do the desktop",
      "zh": "桌面钱包",
      "url": "https://github.com/q-bitx/Source-/blob/109ca426124d1533616383168365ea2ba3d2cd01/qbitx-gui/qml/pages/Receive.qml",
      "label": {
@@ -41172,24 +41320,24 @@
      "supports": "The Receive page makes an address with getnewaddress \"\" pq."
     },
     {
-     "en": "and Android wallets make post-quantum addresses,",
-     "zh": "和安卓钱包生成抗量子地址，",
-     "url": "https://github.com/q-bitx/Android-wallet/blob/dbf82c0488bc2ca8745d0cafe458b5192b60efc3/README.md",
+     "en": "and Android wallets.",
+     "zh": "和安卓钱包也一样。",
+     "url": "https://github.com/q-bitx/Android-wallet/blob/b74b22cc4195f43101b80ef78db703059fa1930a/app/src/main/java/org/qbitx/wallet/data/KeyManager.kt#L155-L171",
      "label": {
-      "en": "Android wallet README",
-      "zh": "安卓钱包说明"
+      "en": "Android wallet: creating a wallet",
+      "zh": "安卓钱包：新建钱包的代码"
      },
-     "supports": "README: a new wallet \"starts with two native PQ accounts\"."
+     "supports": "createWallet makes Dilithium key pairs only."
     },
     {
-     "en": "but the node's own wallet still makes classical ones by default, so holders opt in.",
-     "zh": "但节点自带钱包默认仍生成传统地址，所以持币人可自选。",
-     "url": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/src/wallet/wallet.h#L152",
+     "en": "Mainnet has checked these signatures since its first block.",
+     "zh": "主网从首个区块起就检查这种签名。",
+     "url": "https://github.com/q-bitx/Source-/blob/f272012637d885b92485f9d62cc5bab6b312aff4/src/script/interpreter.cpp#L403-L424",
      "label": {
-      "en": "Node wallet: default address type",
-      "zh": "节点钱包：默认地址类型"
+      "en": "Signature check in the first public code",
+      "zh": "第一版公开代码里的验签"
      },
-     "supports": "wallet.h: the default address type is BECH32, a classical one."
+     "supports": "Published 30 January 2026, four days before block 1: the check for Dilithium outputs calls CheckPQSignature."
     }
    ],
    "x_talk": [
@@ -41823,6 +41971,10 @@
     {
      "label": "burnt-labs/cosmos-sdk v0.55.2-xion.1 (the SDK of release v34.0.0) sigverify.go: ML-DSA-65 account signatures verified (pinned commit)",
      "url": "https://github.com/burnt-labs/cosmos-sdk/blob/6fdd9b6d78ee806a1869b05a551551a7009196b2/x/auth/ante/sigverify.go#L593-L594"
+    },
+    {
+     "label": "Command line: a new key is secp256k1 unless another type is given",
+     "url": "https://github.com/burnt-labs/cosmos-sdk/blob/857f96de442faaf57145c50f6d4b8d229d9998cb/client/keys/add.go#L94"
     }
    ],
    "checks": [
@@ -42289,6 +42441,10 @@
     {
      "label": "Node code: quantum lock, ECDSA refused after the lock (pinned commit)",
      "url": "https://github.com/pospos191-alt/zetaphy/blob/372a5e6ab8d488d1496aee4b3c7c28457f5ba4a9/zetaphy-chain/setup-node.sh#L10119-L10320"
+    },
+    {
+     "label": "Node command line: a new key is eth_secp256k1 unless another type is given",
+     "url": "https://github.com/cosmos/evm/blob/c3ae9067a7eadcdea55a5192226916deb44c71c4/client/keys.go#L55-L61"
     }
    ],
    "checks": [
@@ -43970,6 +44126,10 @@
     {
      "label": "Consensus code: mainnet switch heights",
      "url": "https://github.com/SilasEigen/neb/blob/9ee2cdc19d1665cdfcb6b55f4e2ec24766d75c63/node/crates/neb-node/src/mainnet.rs#L52"
+    },
+    {
+     "label": "Wallet code: a new wallet starts with an ordinary key",
+     "url": "https://github.com/SilasEigen/neb/blob/2640e4c43a8db5a168accf7191d5aa3693468fb3/node/crates/neb-wallet/src/wallet.rs#L229-L236"
     }
    ],
    "sig_sets": [

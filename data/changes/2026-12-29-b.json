@@ -1,0 +1,111 @@
+{
+ "date": "2026-12-29",
+ "kind": "corrections",
+ "title": {
+  "en": "Q-BitX raised to stage 5; newer Bitcoin figure",
+  "zh": "Q-BitX 升到阶段 5；比特币换成新数"
+ },
+ "about": "The exposed-coins figure was read on Glassnode's own page. The letter from two US House committees was read in full; it is on the official timeline. For the chains that say what a new wallet uses by default, the code that creates the address was read and linked. Not written by the patrol.",
+ "chains": [
+  {
+   "chain": "q-bitx",
+   "short": {
+    "en": "stage 4 raised to 5",
+    "zh": "阶段 4 升到 5"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "The page said the node wallet makes classical addresses by default. That was wrong: we had cited a setting that the address code does not use. New addresses have been post-quantum by default since before the first block, so Q-BitX is stage 5 and post-quantum native.",
+     "zh": "原来写节点钱包默认生成传统地址，写错了：引用的那项设置，生成地址的代码并没有用到。第 1 个区块之前，新地址默认就是抗量子的，所以改为阶段 5，归「原生抗量子」。"
+    },
+    {
+     "field": "since",
+     "en": "First usable on mainnet on 3 February 2026 (block 1), not 24 September. Block 230,000 only added a second address format; a payment signed with Dilithium is in block 120,002.",
+     "zh": "主网起始日改为 2026-02-03（第 1 个区块），原来写 09-24。第 230,000 个区块只是加了第二种地址格式；第 120,002 个区块里就有用 Dilithium 签名的付款。"
+    },
+    {
+     "field": "note",
+     "en": "Added: before v0.4.0 the node wallet could send change to a classical address.",
+     "zh": "补上：v0.4.0 以前，节点钱包的找零可能进了传统地址。"
+    }
+   ]
+  },
+  {
+   "chain": "bitcoin",
+   "short": {
+    "en": "newer figure for exposed coins",
+    "zh": "已暴露的币换成新数"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Coins with a visible public key: 5.45 million BTC (27.1%) on 27 December 2026. The page showed 6.04 million (30.2%), from Glassnode's May 2026 study. Glassnode can revise past figures, so the two are not a like-for-like change.",
+     "zh": "公钥已公开的币：2026-12-27 是 545 万枚（27.1%）。原来写 604 万枚（30.2%），出自 Glassnode 2026 年 5 月的研究。Glassnode 可能会修订以前的数，两个数不能直接相减当成变化。"
+    }
+   ]
+  },
+  {
+   "chain": "kvanta5",
+   "short": {
+    "en": "source link that opens",
+    "zh": "换成打得开的出处"
+   },
+   "items": [
+    {
+     "field": "source",
+     "en": "Block 1 now links to the project's own explorer. The address used before answered with an error. The date is unchanged.",
+     "zh": "第 1 个区块的出处换成项目自己的区块浏览器，原来的网址打不开。日期没有变。"
+    }
+   ]
+  },
+  {
+   "chain": "bitcoin-cash",
+   "short": {
+    "en": "PQVault described more exactly",
+    "zh": "PQVault 写得更准"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "PQVault coins can be spent with both signatures or with SLH-DSA alone. The page read as if both were always needed.",
+     "zh": "PQVault 里的币，两种签名一起能花，单用 SLH-DSA 也能花；原来的写法像是两个都必须有。"
+    }
+   ]
+  },
+  {
+   "chain": "tempo",
+   "short": {
+    "en": "first step made clear",
+    "zh": "第一步写清楚"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "The ML-DSA prototype of 8 October was closed unmerged; the plan of 3 December starts with SLH-DSA. The page read as if the plan followed from the prototype.",
+     "zh": "10 月 8 日的 ML-DSA 原型没有合并就关闭了；12 月 3 日的计划先上 SLH-DSA。原来的写法像是计划沿用了那份原型。"
+    }
+   ]
+  },
+  {
+   "chain": "pearl",
+   "short": {
+    "en": "a wallet draft",
+    "zh": "一份钱包草案"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 28 December: PIP-5, a draft for wallets that make post-quantum addresses.",
+     "zh": "补上 12 月 28 日：PIP-5，能生成抗量子地址的钱包草案。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 28 Dec 2026.",
+     "zh": "现为 2026-12-28。"
+    }
+   ]
+  }
+ ],
+ "version": "0.7.51"
+}
