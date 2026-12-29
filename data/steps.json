@@ -2906,6 +2906,16 @@
     "kind": "plan",
     "url": "https://x.com/MultiversX/status/2115833933409796474"
    }
+  },
+  "falcon-pl": {
+   "now": {
+    "date": "2026-10-09",
+    "url": "https://github.com/ScottDog-dev/falcon-pl-releases/releases/tag/v2.9.63"
+   },
+   "need": {
+    "en": "Mainnet launches using the same signatures",
+    "zh": "主网上线，用同样的签名"
+   }
   }
  }
 }

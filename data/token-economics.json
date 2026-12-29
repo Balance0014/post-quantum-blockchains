@@ -4833,6 +4833,34 @@
     "https://github.com/multiversx/mx-chain-mainnet-config/blob/b7a4215ce61dbbaaf00410166e8fdd5c2199ae3a/economics.toml#L3-L26",
     "https://gateway.multiversx.com/network/economics"
    ]
+  },
+  "falcon-pl": {
+   "name": "Falcon PL",
+   "basis": "fetched",
+   "checked_at": "2026-12-29",
+   "consensus": "PoS",
+   "consensus_detail": "A lottery picks 6 bonded validators for each block and 4 of them must sign; new validators need approval and a 50,000 FPL bond",
+   "supply_cap": 200000000000,
+   "issuance": "capped-emission",
+   "burn": true,
+   "issuance_detail": "Hard cap of 200 billion FPL; 2% exists at genesis and the rest is paid out by the protocol over time. Testnet terms; the project says mainnet figures may change.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://github.com/ScottDog-dev/Falcon-PL/blob/386b1e81938201c8eb196ea42528d25a93118ef6/README.md",
+     "quote": "deterministic committee lottery + 4-of-6 Falcon-512 QC"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://github.com/ScottDog-dev/Falcon-PL/blob/386b1e81938201c8eb196ea42528d25a93118ef6/falcon-pl-rs/crates/fd-pl/docs/FEATURES_AND_TOKENOMICS.md",
+     "quote": "**200,000,000,000** FPL (200B)"
+    },
+    {
+     "field": "burn",
+     "url": "https://falcon-fpl.com/whitepaper",
+     "quote": "50% of each fee is burned"
+    }
+   ]
   }
  }
 }

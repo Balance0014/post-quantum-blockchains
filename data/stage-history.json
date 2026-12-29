@@ -342,6 +342,10 @@
   "multiversx": {
    "date": "2026-12-29",
    "version": "0.7.50"
+  },
+  "falcon-pl": {
+   "date": "2026-12-30",
+   "version": "0.7.52"
   }
  },
  "changes": {

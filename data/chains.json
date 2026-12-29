@@ -1066,14 +1066,14 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-24",
-    "text": "Kushal Babel and Jan Camenisch open a draft EIP, \"Codeless Post-Quantum EOAs\" (EIP-8585, #13034), built on EIP-8141. Someone could open an ordinary account with any signature scheme that has a verifier, and existing accounts could swap keys at the same address, with no code to deploy.",
-    "zh": "Kushal Babel 和 Jan Camenisch 提交 EIP 草案「Codeless Post-Quantum EOAs」（EIP-8585，#13034），以 EIP-8141 为基础：新开普通账户时，可以选任何有验证器的签名方案；老账户在原地址上直接换密钥，不用部署代码。",
+    "date": "2026-12-28",
+    "text": "orb-devnet-1 starts, the second public developer network for post-quantum consensus (draft EIP-8558). It runs the Izar upgrade's rules from its first block, with validators signing with leanXMSS. It covers validators, not holder accounts, and is not Sepolia, Hoodi or mainnet.",
+    "zh": "开发网络 orb-devnet-1 启动，这是第二个测试抗量子共识（EIP-8558 草案）的公开开发网络：从第一个区块起就按 Izar 升级的规则运行，验证者用 leanXMSS 签名。它只涉及验证者，不涉及持币人账户，也不是 Sepolia、Hoodi 或主网。",
     "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "A new draft proposal would let ordinary Ethereum accounts take a quantum-resistant key without a new address; no upgrade includes it yet.",
-     "zh": "一份新草案提议让以太坊普通账户直接换上抗量子密钥，不用换地址；还没排进任何升级。"
+     "en": "Ethereum developers started a second network whose validators sign with quantum-resistant leanXMSS; holder accounts are not part of it.",
+     "zh": "以太坊开发者启动第二个开发网络，验证者用抗量子的 leanXMSS 签名，不涉及持币人账户。"
     }
    },
    "milestones": [
@@ -1542,12 +1542,13 @@
      "name": "orb-devnet-0 starts, a public developer network for post-quantum consensus (draft EIP-8558): its validators sign with leanXMSS from the first block. It covers validators, not holder accounts, and is not Sepolia, Hoodi or mainnet.",
      "zh": "开发网络 orb-devnet-0 启动，用来测试抗量子共识（EIP-8558 草案）：验证者从第一个区块起就用 leanXMSS 签名。它只涉及验证者，不涉及持币人账户，也不是 Sepolia、Hoodi 或主网。",
      "status": {
-      "en": "Running; developer network",
-      "zh": "运行中；开发网络"
+      "en": "Taken down on 26 December 2026; developer network",
+      "zh": "2026-12-26 已撤下；开发网络"
      },
      "source_url": "https://pq.ethereum.org/updates",
      "extra_sources": [
-      "https://notes.ethereum.org/@ethpandaops/orb-devnet-0"
+      "https://notes.ethereum.org/@ethpandaops/orb-devnet-0",
+      "https://github.com/ethpandaops/ethereum-devnets/commit/c659dfae47f53db0c05df07e8212c87422f82d0c"
      ],
      "pq": "core",
      "news": {
@@ -1748,6 +1749,29 @@
       "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-8585.md",
       "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-8081.md"
      ]
+    },
+    {
+     "date": "2026-12-28",
+     "type": "testnet",
+     "grade": "official",
+     "name": "orb-devnet-1 starts, the second public developer network for post-quantum consensus (draft EIP-8558). It runs the Izar upgrade's rules from its first block, with validators signing with leanXMSS. It covers validators, not holder accounts, and is not Sepolia, Hoodi or mainnet.",
+     "zh": "开发网络 orb-devnet-1 启动，这是第二个测试抗量子共识（EIP-8558 草案）的公开开发网络：从第一个区块起就按 Izar 升级的规则运行，验证者用 leanXMSS 签名。它只涉及验证者，不涉及持币人账户，也不是 Sepolia、Hoodi 或主网。",
+     "status": {
+      "en": "Running; developer network",
+      "zh": "运行中；开发网络"
+     },
+     "source_url": "https://notes.ethereum.org/@ethpandaops/orb-devnet-1",
+     "extra_sources": [
+      "https://orb-devnet-1.ethpandaops.io/",
+      "https://config.orb-devnet-1.ethpandaops.io/cl/config.yaml"
+     ],
+     "pq": "core",
+     "news": {
+      "en": "Ethereum developers started a second network whose validators sign with quantum-resistant leanXMSS; holder accounts are not part of it.",
+      "zh": "以太坊开发者启动第二个开发网络，验证者用抗量子的 leanXMSS 签名，不涉及持币人账户。"
+     },
+     "verified": true,
+     "progress": false
     }
    ],
    "unverified": [],
@@ -2298,8 +2322,8 @@
      "track": "var",
      "role": "dedicated_testnet",
      "since": {
-      "en": "EIP-8483 created 2026-11-02; orb-devnet-0 since 2026-12-17",
-      "zh": "EIP-8483 提出于 2026-11-02；2026-12-17 起用在 orb-devnet-0"
+      "en": "EIP-8483 created 2026-11-02; on developer networks since 2026-12-17, now orb-devnet-1",
+      "zh": "EIP-8483 提出于 2026-11-02；2026-12-17 起用在开发网络上，现在是 orb-devnet-1"
      },
      "source": "https://github.com/ethereum/lean-xmss/blob/e3885cfd669b0dc6fbd6f219c026932e815cfc18/README.md?plain=1#L12",
      "note": {
@@ -51782,6 +51806,240 @@
      "checked": "2026-12-27"
     }
    ]
+  },
+  {
+   "id": "falcon-pl",
+   "zh_name": null,
+   "pinyin": [],
+   "network_status": "testnet",
+   "layer": "L1",
+   "mcap_rank": null,
+   "unverified": [],
+   "last_reviewed": "2026-12-29",
+   "name": "Falcon PL",
+   "aliases": [
+    "Falcon Participation Ledger",
+    "FalconPL",
+    "FPL"
+   ],
+   "ticker": "FPL",
+   "kind": "native",
+   "coingecko_id": null,
+   "stage": 3,
+   "stage_basis": {
+    "en": "On Falcon testnet, Falcon PL's public testnet, the wallet signs transfers with Falcon-512 and the node code checks them. There is no mainnet yet.",
+    "zh": "在 Falcon PL 的公开测试网 Falcon testnet 上，钱包用 Falcon-512 签转账，节点代码验证这个签名。主网还没有上线。"
+   },
+   "algo": {
+    "en": "Falcon-512 (the original Falcon; FIPS 206 is not final yet): transfers, validator votes and block seals, on the testnet",
+    "zh": "Falcon-512（原版 Falcon；FIPS 206 还没定稿）：测试网上的转账、验证者投票和区块封签"
+   },
+   "algo_chips": [
+    "falcon"
+   ],
+   "consensus": {
+    "en": "Proof of Stake (PoS) · Falcon Consensus",
+    "zh": "权益证明（PoS）· Falcon Consensus"
+   },
+   "agility": "fork",
+   "agility_note": {
+    "en": "The testnet checks one signature scheme; changing it would need a protocol upgrade.",
+    "zh": "测试网只验证一种签名方案；更换需要协议升级。"
+   },
+   "four": {
+    "today": {
+     "en": "On the public testnet, accounts sign transfers with Falcon-512. There is no mainnet yet, and testnet coins have no value.",
+     "zh": "公开测试网上的账户用 Falcon-512 签转账。主网还没有上线，测试币没有价值。"
+    },
+    "watch": {
+     "en": "There is no mainnet and no date for one. The public explorer doesn't show the signatures on transfers. The node code can be read on GitHub, but its license reserves all rights.",
+     "zh": "主网还没有上线，也没有公布日期。公开浏览器看不到转账的签名。节点代码在 GitHub 上可以看，但许可写明保留所有权利。"
+    },
+    "can": {
+     "en": "There is nothing to move. The wallet can be tried on the testnet with free test coins.",
+     "zh": "没有需要迁移的币。可以用免费测试币在测试网上试用钱包。"
+    },
+    "next": {
+     "en": "Mainnet. The whitepaper puts an external audit before it and gives no date.",
+     "zh": "主网。白皮书写明主网之前要先做外部审计，没有给出日期。"
+    }
+   },
+   "test_network": {
+    "name": "Falcon testnet",
+    "kind": {
+     "en": "its public testnet",
+     "zh": "公开测试网"
+    }
+   },
+   "milestones": [
+    {
+     "date": "2026-10-09",
+     "type": "testnet",
+     "grade": "primary",
+     "name": "Falcon PL publishes node software that anyone can install to join its public testnet.",
+     "zh": "Falcon PL 发布节点软件，任何人都可以安装并加入它的公开测试网。",
+     "status": {
+      "en": "Public testnet",
+      "zh": "公开测试网"
+     },
+     "source_url": "https://github.com/ScottDog-dev/falcon-pl-releases/releases/tag/v2.9.63",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Falcon PL released software to run a node on its quantum-resistant testnet.",
+      "zh": "Falcon PL 发布节点软件，可以加入它的抗量子测试网。"
+     }
+    },
+    {
+     "date": "2026-10-24",
+     "type": "code",
+     "grade": "primary",
+     "name": "Falcon PL puts its node code on GitHub; the code checks transfers against Falcon-512 signatures.",
+     "zh": "Falcon PL 把节点代码放上 GitHub；代码用 Falcon-512 验证转账签名。",
+     "status": {
+      "en": "Code published",
+      "zh": "代码已公开"
+     },
+     "source_url": "https://github.com/ScottDog-dev/Falcon-PL/commit/00785b0d35fcd965685b2465bb2a7c1540349a08",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Falcon PL published its node code, which checks transfers with quantum-resistant Falcon-512 signatures.",
+      "zh": "Falcon PL 公开节点代码，转账用抗量子的 Falcon-512 签名验证。"
+     }
+    }
+   ],
+   "searched": [
+    "ScottDog-dev/Falcon-PL at 386b1e8 and ScottDog-dev/Falcon-faucet-wallet at f1a55c8 (both all rights reserved; the old beartec-jpg addresses redirect here); not run. The passkey only encrypts the Falcon-512 key kept on the device",
+    "The testnet node at 5.78.142.246, ports 19301 and 19303, on 2026-12-29: a read-only status request returned scheme falcon-512, network id 2300, version 2.11.29, heights 1,522,513 and 1,522,514, validator public keys of 897 bytes",
+    "falcon-fpl.com on 2026-12-29: explorer interface (no transfer signatures or account keys shown), whitepaper, airdrop, arcade and terms pages: no referral reward and no presale found"
+   ],
+   "sources": [
+    "https://github.com/ScottDog-dev/Falcon-faucet-wallet/blob/f1a55c88d1d46ef23dc1ce882797376a8dabff4b/src/lib/pl-wallet-sign.ts#L147",
+    "https://github.com/ScottDog-dev/Falcon-PL/blob/386b1e81938201c8eb196ea42528d25a93118ef6/falcon-pl-rs/crates/fd-pl/src/lib.rs#L13694",
+    "https://falcon-fpl.com/scan"
+   ],
+   "extra_sources": [
+    {
+     "label": "Wallet code: the Falcon-512 key pair is made on the device",
+     "url": "https://github.com/ScottDog-dev/Falcon-faucet-wallet/blob/f1a55c88d1d46ef23dc1ce882797376a8dabff4b/src/lib/wallet-sign-client.ts#L77"
+    },
+    {
+     "label": "Node code: the Falcon-512 check",
+     "url": "https://github.com/ScottDog-dev/Falcon-PL/blob/386b1e81938201c8eb196ea42528d25a93118ef6/falcon-pl-rs/crates/fd-pl/src/crypto.rs#L609"
+    }
+   ],
+   "basis_cite": {
+    "url": "https://github.com/ScottDog-dev/Falcon-PL/blob/386b1e81938201c8eb196ea42528d25a93118ef6/falcon-pl-rs/crates/fd-pl/src/lib.rs#L13694",
+    "label": {
+     "en": "Node code: the check of an account's transfer",
+     "zh": "节点代码：验证账户的转账"
+    },
+    "supports": "verify_account_tx checks a transfer against the account's Falcon-512 public key."
+   },
+   "code": {
+    "repo": "ScottDog-dev/Falcon-PL",
+    "also": [
+     "ScottDog-dev/falcon-pl-releases",
+     "ScottDog-dev/Falcon-faucet-wallet"
+    ]
+   },
+   "intro": {
+    "en": "Falcon PL (FPL) is a new layer 1 whose accounts, votes and blocks are signed with Falcon-512. It is run by one developer in the United Kingdom, and only a public testnet is running. The project plans an airdrop of mainnet coins for testnet activity, under terms that promise nothing.",
+    "zh": "Falcon PL（FPL）是一条新的一层链，账户、投票和区块都用 Falcon-512 签名。项目由英国的一位开发者运营，目前只有公开测试网。项目提出按测试网活动空投主网币，并写明不作保证。"
+   },
+   "intro_sources": [
+    "https://falcon-fpl.com/whitepaper",
+    "https://falcon-fpl.com/terms"
+   ],
+   "sig_sets": [
+    {
+     "scheme": "Falcon",
+     "family": "lattice",
+     "params": "Falcon-512 (897 B)",
+     "param_std": false,
+     "param_tag": "pre",
+     "track": "pre3",
+     "role": "testnet",
+     "since": {
+      "en": "Public testnet, 2026-10-09",
+      "zh": "公开测试网，2026-10-09"
+     },
+     "since_date": "2026-10-09",
+     "source": "https://github.com/ScottDog-dev/Falcon-PL/blob/386b1e81938201c8eb196ea42528d25a93118ef6/falcon-pl-rs/crates/fd-pl/src/crypto.rs#L609",
+     "note": {
+      "en": "Original Falcon from PQClean, not FIPS 206.",
+      "zh": "来自 PQClean 的原版 Falcon，不是 FIPS 206。"
+     },
+     "since_source": "https://github.com/ScottDog-dev/falcon-pl-releases/releases/tag/v2.9.63",
+     "level": 1,
+     "level_by": "standard"
+    }
+   ],
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-30",
+    "missing": [
+     "mainnet_90d"
+    ],
+    "source": "https://falcon-fpl.com/whitepaper",
+    "note": {
+     "en": "There is no mainnet yet; only the public testnet is running.",
+     "zh": "主网还没有上线；目前只有公开测试网在运行。"
+    }
+   },
+   "note": {
+    "en": "There is no mainnet and no date for one. The public explorer doesn't show the signatures on transfers. The node code can be read on GitHub, but its license reserves all rights.",
+    "zh": "主网还没有上线，也没有公布日期。公开浏览器看不到转账的签名。节点代码在 GitHub 上可以看，但许可写明保留所有权利。"
+   },
+   "holder_can_use_today": {
+    "en": "On the public testnet, accounts sign transfers with Falcon-512. There is no mainnet yet, and testnet coins have no value.",
+    "zh": "公开测试网上的账户用 Falcon-512 签转账。主网还没有上线，测试币没有价值。"
+   },
+   "stage_label": "Testnet",
+   "latest_step": {
+    "date": "2026-10-24",
+    "text": "Falcon PL puts its node code on GitHub; the code checks transfers against Falcon-512 signatures.",
+    "zh": "Falcon PL 把节点代码放上 GitHub；代码用 Falcon-512 验证转账签名。",
+    "pq": "core",
+    "news": {
+     "en": "Falcon PL published its node code, which checks transfers with quantum-resistant Falcon-512 signatures.",
+     "zh": "Falcon PL 公开节点代码，转账用抗量子的 Falcon-512 签名验证。"
+    }
+   },
+   "network": {
+    "probe": {
+     "url": "https://falcon-fpl.com/api/status",
+     "steps": [
+      {
+       "url": "https://falcon-fpl.com/api/status",
+       "extract": {
+        "height": "height"
+       }
+      }
+     ],
+     "height_only": true
+    },
+    "block_interval_s": null,
+    "block_interval_source": null,
+    "source_kind": "project",
+    "probe_source": "The status interface of the project's own website; it gives no block time.",
+    "view_url": "https://falcon-fpl.com/scan"
+   },
+   "migration": {
+    "value": "native",
+    "en": "Transfers on the testnet are signed only with Falcon-512, so there are no classical-key coins to move; testnet only so far.",
+    "zh": "测试网上的转账只用 Falcon-512 签名，因此没有传统密钥下的币需要迁移；目前只有测试网。",
+    "source_url": "https://github.com/ScottDog-dev/Falcon-PL/blob/386b1e81938201c8eb196ea42528d25a93118ef6/falcon-pl-rs/crates/fd-pl/src/lib.rs#L13694",
+    "grade": "primary"
+   },
+   "audit": {
+    "value": "none_found",
+    "en": "The whitepaper says it does not claim an external audit, and puts one before mainnet.",
+    "zh": "白皮书写明不声称做过外部审计，并把外部审计排在主网之前。",
+    "source_url": "https://falcon-fpl.com/whitepaper",
+    "grade": "official"
+   }
   }
  ],
  "not_listed_reasons": {

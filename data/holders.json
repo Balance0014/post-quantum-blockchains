@@ -4959,5 +4959,29 @@
     "url": "https://x.com/MultiversX/status/2115833933409796474"
    }
   ]
+ },
+ "falcon-pl": {
+  "today": {
+   "en": "On the public testnet, accounts sign transfers with Falcon-512. There is no mainnet yet, and testnet coins have no value.",
+   "zh": "公开测试网上的账户用 Falcon-512 签转账。主网还没有上线，测试币没有价值。"
+  },
+  "signal": {
+   "en": "Mainnet. The whitepaper puts an external audit before it and gives no date.",
+   "zh": "主网。白皮书写明主网之前要先做外部审计，没有给出日期。"
+  },
+  "action": {
+   "en": "There is nothing to move. The wallet can be tried on the testnet with free test coins.",
+   "zh": "没有需要迁移的币。可以用免费测试币在测试网上试用钱包。"
+  },
+  "stage": 3,
+  "answer": {
+   "en": "Only its public testnet accepts post-quantum signatures; there is no mainnet.",
+   "zh": "只有公开测试网接受抗量子签名，还没有主网。"
+  },
+  "signs": {
+   "en": "Falcon-512 (testnet)",
+   "zh": "Falcon-512（测试网）"
+  },
+  "classic": null
  }
 }
