@@ -42,6 +42,8 @@
   --read:680px; /* the widest line of running text (0.7.32): about 85 letters; tables, charts and cards take the room they need */
   --page:1200px;
 }
+/* 0.7.55: on a phone the smallest text is 14 px. A fifth of the home page was 13 px or less there, against 6 % on six leading sites (12-29, measured) */
+@media (max-width:640px){:root{--t-xs:14px}}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0d0c13; --surface:#15141c; --sunk:#1c1b25; --line:#34333f; --line-2:#4b4a59; --line-3:#6f6e80;
   --ink:#f2f2f8; --ink-2:#d2d1dd; --ink-3:#b6b5c3;
@@ -2575,7 +2577,7 @@ details.dref > summary h2{font-size:var(--t-md,16px)}
 .dcb-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3)}
 .dcb-l{font-size:var(--t-xs);font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;min-width:92px}
 .dcb-credit{flex:1 1 320px;min-width:0;display:flex;gap:var(--sp-2);align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:var(--r-md);background:var(--sunk);padding:6px 6px 6px var(--sp-3)}
-.dcb-credit pre{margin:0;font:12px/1.6 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+.dcb-credit pre{margin:0;font:var(--t-xs)/1.6 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
 /* 0.7.14: the entry card's count sits beside its heading, not alone on a line under it */
 .entries .entry{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--sp-2);row-gap:var(--sp-2);align-items:baseline}
 .entries .entry > *{grid-column:1 / -1}
@@ -2726,7 +2728,7 @@ table.cmp [data-c].cmp-out{opacity:0;transition:opacity 100ms ease}
 .grp i{font-style:normal;font-size:var(--t-sm);color:var(--ink-3);margin-left:10px;white-space:nowrap}.grp i::before{content:"· "}.grp .gt + i::before{content:none} /* a sorted list's heading has no definition before its order */
 @media (max-width:600px){.grp i{display:block;margin:2px 0 0;white-space:normal}.grp i::before{content:none}}
 /* 0.7.15 fixes: the strip's handles sit outside the window in a gutter of their own (never over each other, never over the window), the presets fit one row, the download row lines up with the rest */
-.att-ctl .btn{min-width:0}
+.att-ctl .btn{min-width:0}.dcb-credit .btn{flex:none}
 @media (max-width:640px){.att-ctl{flex-wrap:nowrap;gap:4px}.att-g{gap:4px}.att-ctl .btn.sm{padding-inline:9px}.att-menu>summary .att-sc,.att-menu>summary .att-co{display:none}.att-ctl .att-reset{margin-inline-start:0}}
 .att-fig > .fig-f.att-f{padding-inline:0;border-top:0;margin-top:0}
 /* 12-17 large text (a browser's minimum font size, a raised root size): app.js sets html.bt then, so none of this touches a page at normal size.
@@ -2915,7 +2917,7 @@ section.hs h2{font-size:var(--t-xl);line-height:1.35;margin:0 0 var(--sp-3)}
   .hero .hero-lede:lang(zh){word-break:normal}.hero .hero-lede .nw,.hero .hero-lede .nw .v-k{white-space:nowrap!important}
   main :is(.src,.sources,.scale,.tl,.ev-b) a{overflow-wrap:anywhere}.nv-yrs span:nth-child(odd){display:none}
 }
-@media (max-width:300px){.att-ctl,.att-g{flex-wrap:wrap}}
+@media (max-width:350px){.att-ctl .btn.sm{padding-inline:6px}}@media (max-width:300px){.att-ctl,.att-g{flex-wrap:wrap}}
 @media (max-width:760px){table.sigtab .sig-n{margin-top:0}table.sigtab .sig-n td,table.sigtab .sig-n:last-child td{padding:4px 12px 8px}table.sigtab td{grid-template-columns:6.4rem 1fr}}
 @media (max-width:640px){
   table.sigtab td .v a:not([href^="#"]){display:inline;min-height:0;position:relative}table.sigtab td .v a::after{content:"";position:absolute;inset:50% -4px auto;height:44px;transform:translateY(-50%)}
@@ -2958,7 +2960,7 @@ section.hs h2{font-size:var(--t-xl);line-height:1.35;margin:0 0 var(--sp-3)}
 /* 0.7.32: words that carry a sentence are never set in the smallest size, and the hint in a field reads as well as the label beside it (measured against seven other sites) */
 ::placeholder{color:var(--ink-3);opacity:1}
 /* fit: 0.7.32, the larger words of buttons and narrow tables stay on one line on machines whose letters are a little wider than ours */
-@media (max-width:400px){.row-btns .btn{font-size:13px;padding-inline:10px}}
+@media (max-width:400px){.row-btns .btn{padding-inline:8px}}
 @media (min-width:1200px){#largest ~ .row-btns{gap:4px}#largest ~ .row-btns .btn{padding-inline:6px;font-size:13.5px}}
 @media (min-width:641px) and (max-width:900px){.watch-t.watch-t:not(.wnote-t),.watch-t:not(.wnote-t) :is(a,span,b){font-size:13px}.watch-t:not(.wnote-t) :is(th,td){padding-inline:4px}.watch-t:not(.wnote-t) td:not(.w-90){white-space:nowrap}.watch-t:not(.wnote-t) .watch-n{width:auto;min-width:180px}.watch-t:not(.wnote-t) .watch-n a{margin-right:0}.watch-t:not(.wnote-t) thead th{white-space:normal}.watch-t:not(.wnote-t) .w-bar{display:none}}
 @media (max-width:640px){.scale.dims td{white-space:normal}} /* end fit */
