@@ -155,8 +155,8 @@
          }
         },
         {
-         "en": "Choose “Existing chain adding post-quantum signatures”; the days count from its mainnet, not from the feature",
-         "zh": "选「已上线的老链，正在加入抗量子签名」；天数从主网上线算，不从新功能算"
+         "en": "Choose \"Existing chain adding post-quantum signatures (launched with classical signatures)\"; the days count from its mainnet, not from the feature",
+         "zh": "选「已上线的老链，正在加入抗量子签名（上线时用传统签名）」；天数从主网上线算，不从新功能算"
         }
        ],
        [
@@ -532,7 +532,7 @@
         "zh": "https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=new-project-zh.yml"
        },
        "text": {
-        "en": "Submit a project",
+        "en": "Submit a chain",
         "zh": "申请收录"
        }
       }

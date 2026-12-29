@@ -16,7 +16,7 @@ MATH = {True: ('数学基础相同', 'same math'), False: ('数学基础不同',
 ROLE = {'default': 'default', 'selectable': 'selectable', 'testnet': 'testnet', 'dedicated_testnet': 'testnet'}  # the roles a holder can sign with
 NEED = (*ROLE, 'legacy')  # the rows that must have the field; validators, verify, scheduled, experimental and proposed rows have none
 plain = lambda k: k.split(':')[0]  # the kind as the data names it
-LABEL = ('一笔转账要几种签名', 'Per payment')
+LABEL = ('一笔转账要几种签名', 'Signatures per payment')
 WORDS = {'one': ('一种抗量子签名', '1 post-quantum signature'), 'classical_pq': ('传统和抗量子两种都要', 'classical + post-quantum'),
          'pq_pq': ('两种抗量子都要', '2 post-quantum signatures'), 'classical_pq_pq': ('传统的和两种抗量子的都要', 'classical + 2 post-quantum'),
          'proof': ('不用签名，用证明', 'a proof, no signature'), 'classical': ('只用传统签名', 'classical only'),

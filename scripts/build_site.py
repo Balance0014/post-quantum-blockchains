@@ -1022,7 +1022,7 @@ def limits_text(v, lang):
     return t if lang == 'zh' else re.sub(r'(?<![\w/.-])\d{4}-\d\d-\d\d(?![\w/]|-\w)', lambda m: S._day(m.group(), 'en'), t)
 
 
-LIMITS_H = {'en': 'Limits found while checking', 'zh': '核对时发现的限制'}  # the heading over a chain's `note`, as on its page (nt_h in site/app.js)
+LIMITS_H = {'en': 'Caveats we found', 'zh': '核对时发现的限制'}  # the heading over a chain's `note`, as on its page (nt_h in site/app.js)
 
 
 _XC_DOC = {}

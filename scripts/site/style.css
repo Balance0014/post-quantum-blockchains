@@ -687,8 +687,7 @@ html.sb #app{touch-action:pan-y pinch-zoom}html.sb-on main{overflow-x:clip}html.
 .tl .when{font:var(--t-xs) var(--f-mono);color:var(--ink-3);padding-top:3px;text-align:right;padding-right:14px}
 .tl .when small{display:block;font:inherit;color:var(--ink-3);letter-spacing:.02em}
 .tl .pin{position:relative}
-.tl .pin::before{content:"";position:absolute;left:7px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--sc);box-shadow:0 0 0 3px var(--bg)}
-.tl.s0 .pin::before{background:var(--surface);box-shadow:0 0 0 3px var(--bg),inset 0 0 0 2px var(--ink-3)}
+.tl .pin::before{content:"";position:absolute;left:7px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--ink-3);box-shadow:0 0 0 3px var(--bg)}
 .tl .body{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:0 0 22px var(--sp-2)}
 .tl .tags{display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center}
 .ttag{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--si);background:var(--sc);border-radius:5px;padding:2px 7px}
@@ -1037,7 +1036,6 @@ tbody.enter tr{animation:rowin 250ms ease both}
 .progress-context > p{margin:0;line-height:1.55}
 .progress-context .xtalk{margin:0}
 
-.tl.off .pin::before{background:var(--surface);box-shadow:0 0 0 3px var(--bg),inset 0 0 0 2px var(--sc)}
 .legend .off i{background:var(--surface);box-shadow:inset 0 0 0 2px var(--ink-3)}
 @media (max-width:760px){.kvgrid{grid-template-columns:minmax(0,1fr)}}
 
@@ -1981,7 +1979,6 @@ footer.site .fcredit > span{display:block;overflow-wrap:anywhere}
 .ttag.s0::before{box-shadow:inset 0 0 0 1px var(--ink-3)}
 .xtalk .ttag::before{display:none}
 .nptag{font-size:12px;font-weight:600;letter-spacing:.03em;color:var(--ink-2);border:1px dashed var(--line-2);border-radius:5px;padding:1px 6px}
-.tl.np .pin::before{border-radius:2px;background:var(--surface);box-shadow:0 0 0 3px var(--bg),inset 0 0 0 2px var(--ink-3)}
 .tl .txt sup.dg{font-size:.75em;vertical-align:super;line-height:0}
 .tl .when.nd{font-style:italic}
 .tl-key{display:flex;flex-wrap:wrap;gap:6px var(--sp-4);margin:0 0 var(--sp-3)}
@@ -3182,3 +3179,5 @@ html.js:not([data-app="failed"]) .page[data-v="s"] [data-rel]{display:none}
 /* 0.7.41 (axe): two links one under the other in a table cell each keep 24 px of their own */
 @media (min-width:641px){.scale td>a[target]:has(+br),.scale td>br+a[target]{display:inline-block;line-height:24px}.dz-use a,.dz-apart a{line-height:24px}}
 /* fit: the finger areas of stacked links */@media (max-width:640px){.scale td>br+a[target]:not([href^="#"]){margin-top:-12px}}/* end fit */
+/* 0.7.55: until the script has placed them, the names of the first launches and the months of the axis lay on top of one another */
+.cum:not([data-fit]) .sl,.cum:not([data-fit]) .xax .mt{visibility:hidden}
