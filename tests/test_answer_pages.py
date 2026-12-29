@@ -75,6 +75,16 @@ class AnswerPages(unittest.TestCase):
         self.assertIsNotNone(m, f'section {sec}')
         return re.findall(r'<li>(.*?)</li>', m.group(1), re.S)
 
+    def test_the_plain_list_is_the_sitemap(self):
+        raw = (self.site / 'pages.txt').read_bytes()
+        self.assertFalse(raw.startswith(b'\xef\xbb\xbf'), 'plain UTF-8, nothing before the first address')
+        got = raw.decode('utf-8').splitlines()
+        self.assertEqual(got, re.findall(r'<loc>([^<]+)</loc>', self.sitemap), 'the same pages, one address a line')
+        self.assertEqual(len(got), len(set(got)))
+        self.assertGreater(len(got), 200)
+        self.assertNotRegex('\n'.join(got), r'-vs-|/designers/[^/\s]+/|/view/', 'no page about one person or one pair')
+        self.assertNotIn('pages.txt', (self.site / 'robots.txt').read_text(encoding='utf-8'))
+
     def test_head_sitemap_and_links(self):
         home = {lang: self.page(pre, '') for lang, pre in LANGS}
         for slug in SLUGS:
@@ -176,7 +186,7 @@ class AnswerPages(unittest.TestCase):
     def test_ml_dsa_numbers(self):
         """0.7.27 acceptance: grouped by where ML-DSA itself stands on each chain, read here from its signature sets (sig_sets), not
         from the chain's stage: QRL (XMSS), Tidecoin (Falcon) and Cellframe (round-2 Dilithium) sign with something else on mainnet."""
-        # a set counts as ML-DSA only when its source shows FIPS 204 ML-DSA itself; `conformance` marks one that is not shown to be (Q-BitX)
+        # a set counts as ML-DSA only when its source shows FIPS 204 ML-DSA itself; `conformance` marks one that is not shown to be (XRP Ledger's test network)
         ml = lambda r: 'ml-dsa' in r['scheme'].lower() and r.get('track') == 'std' and not r.get('conformance')
         dil = lambda r: ('dilithium' in r['scheme'].lower() or 'ml-dsa' in r['scheme'].lower()) and not ml(r)
         live_roles = ('default', 'selectable', 'validators')
@@ -196,8 +206,8 @@ class AnswerPages(unittest.TestCase):
                 want['proposals'].add(c['id'])
             elif c['stage'] >= 4 and any(dil(r) and r['role'] in live_roles for r in rs):
                 want['dilithium-family'].add(c['id'])
-        self.assertIn('q-bitx', want['dilithium-family'], 'Q-BitX: ML-DSA-65 by size and interface only, conformance not tested')
-        for cid in ('qrl', 'tidecoin', 'cellframe', 'q-bitx'):
+        self.assertIn('q-bitx', want['mainnet'], '29 December: its signing code is the FIPS 204 reference code, compared file by file')
+        for cid in ('qrl', 'tidecoin', 'cellframe'):
             self.assertNotIn(cid, want['mainnet'], f'{cid} does not sign with ML-DSA on mainnet')
         n = sum(len(want[k]) for k in ('mainnet', 'testnet', 'proposals'))
         L, T, P, D = (len(want[k]) for k in ('mainnet', 'testnet', 'proposals', 'dilithium-family'))
@@ -205,12 +215,12 @@ class AnswerPages(unittest.TestCase):
             with self.subTest(lang=lang):
                 # 0.7.32 acceptance: this page said 44 chains and the ML-DSA card of the designers page 40, from two sources; one list now
                 card = self.page(pre, 'designers').split('id="a-crystals-dilithium"')[1].split('<details class="dsc dz-who"')[0]
-                # 0.7.39: the card counts them, and names what is not shown to be FIPS 204 on a line of its own (Q-BitX was in the count, marked)
+                # 0.7.39: the card counts them, and names what is not shown to be FIPS 204 on a line of its own (Q-BitX was in the count, marked, until its code was compared on 29 December)
                 card, _, odd = card.partition('class="dz-apart"')
                 chains = lambda t: set(re.findall(r'/chains/([a-z0-9-]+)/" translate="no">', t))
                 self.assertEqual(chains(card), want['mainnet'] | want['testnet'] | want['proposals'])
                 self.assertRegex(text_of(card), rf'· {n}(?!\d)')
-                self.assertIn('q-bitx', chains(odd))
+                self.assertNotIn('q-bitx', chains(odd))
                 self.assertLessEqual(chains(odd), want['dilithium-family'])
                 h = self.page(pre, 'ml-dsa')
                 lede = self.lede(h)
@@ -233,9 +243,11 @@ class AnswerPages(unittest.TestCase):
                     self.assertEqual(got, ids, f'{sec}: exactly the chains whose ML-DSA status puts them there')
                     for li in items:
                         self.assertNotRegex(text_of(li), r'[(（][^()（）]*[(（]阶段|\(stage', 'no nested brackets around the stage')
-                qb = next(x for x in self.section_items(h, 'dilithium-family') if '/chains/q-bitx/' in x)
-                why = next(r['conformance'][lang] for c in json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains'] if c['id'] == 'q-bitx' for r in c['sig_sets'] if r.get('conformance'))
-                self.assertIn(why.lower(), text_of(qb).lower(), 'the reason, from its data')
+                for c in self.chains:
+                    why = next((r['conformance'][lang] for r in c.get('sig_sets') or [] if r.get('conformance') and r['role'] in live_roles), None)
+                    if why and c['id'] in want['dilithium-family']:
+                        li = next(x for x in self.section_items(h, 'dilithium-family') if f"/chains/{c['id']}/" in x)
+                        self.assertIn(why.lower(), text_of(li).lower(), 'the reason, from its data')
                 for cid, other in (('qrl', 'XMSS'), ('tidecoin', 'Falcon')):
                     li = next(x for x in self.section_items(h, 'testnet') if f'/chains/{cid}/' in x)
                     self.assertIn(other, text_of(li), f'{cid}: the note names the scheme its mainnet uses')

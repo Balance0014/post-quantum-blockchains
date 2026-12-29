@@ -55,7 +55,7 @@ Node code means the software that validates blocks and transactions on the offic
 | 4 Mainnet opt-in | Holders can authorize transfers on mainnet with post-quantum signatures and can choose that option at the protocol level: an address type, a key type, a lock script, or on a chain where every account is a contract, an account class | Node code or a release, plus the activation on mainnet (height, protocol version or chain setting), or a post-quantum-signed mainnet transaction | Testnet only; wallets, vaults or contracts by third parties (rule 3) |
 | 5 Mainnet default | Stage 4, plus: transfers require post-quantum signatures, or every official wallet, the node's own included, creates post-quantum addresses for new wallets by default | The consensus rule, or the code of each official wallet | A README or website that says "default" |
 
-"Default" means what the protocol or the official wallets do for a new wallet, not how many holders have moved. Where stage 5 rests on the wallet and not on a consensus rule, it means every official wallet: each wallet the project itself publishes, the one built into the node included. A chain whose wallet still makes classical addresses unless asked, with a post-quantum option, is stage 4. So is a chain whose official wallets differ, because stage 5 needs all of them: Q-BitX's desktop and Android wallets make post-quantum addresses, but the node's own wallet still makes classical ones by default. To ask for a higher stage, open a correction with the links above.
+"Default" means what the protocol or the official wallets do for a new wallet, not how many holders have moved. Where stage 5 rests on the wallet and not on a consensus rule, it means every official wallet: each wallet the project itself publishes, the one built into the node included. A chain whose wallet still makes classical addresses unless asked, with a post-quantum option, is stage 4. So is a chain whose official wallets differ, because stage 5 needs all of them. To ask for a higher stage, open a correction with the links above.
 
 ## Evidence grades
 
@@ -95,17 +95,17 @@ Every chain is in one of three categories, decided by two facts and nothing else
 |---|---|---|
 | **Chains that need upgrading** (`needs_upgrade`) | A mainnet that launched with classical signatures (ECDSA, EdDSA and the like) | 0 to 4; stage 5, marked “Upgrade complete”, once post-quantum signatures become the default for new wallets; the chain stays in this category |
 | **Post-quantum native** (`native`) | A mainnet whose new wallets have used post-quantum signatures by default since its genesis | Always 5 |
-| **Pre-mainnet** (`pre_mainnet`) | No mainnet yet, only a testnet or devnet, designed for post-quantum signatures from the start | 0 to 3 |
+| **Pre-mainnet** (`pre_mainnet`) | No mainnet yet, only a testnet or devnet, designed for post-quantum signatures from the start. Pending listing: on a page of its own, not counted in any total, table or chart | 0 to 3 |
 
 The category is worked out from `kind` and `network_status` in `data/chains.json`, not stored; the API carries it as `category`, and the older `group` field stays for existing users.
 
 Edge cases:
 - A relaunch counts from the new genesis: an old chain that starts again from a new genesis with post-quantum signatures by default is post-quantum native.
 - Where both kinds of signature exist, the default for new wallets decides: classical by default with a post-quantum option is a chain that needs upgrading, at stage 4.
-- A pre-mainnet project becomes post-quantum native on the day of its mainnet genesis, with a primary source, recorded in the stage history.
+- A project with no mainnet yet becomes post-quantum native on the day of its mainnet genesis, with a primary source, recorded in the stage history. It is listed once that mainnet has also run for 90 days in a row.
 - A mainnet that stops producing blocks keeps its category; its network status shows that blocks have stopped.
 - Layer 2s and sidechains are judged by the signatures on their own chain, not by the layer 1 under them.
-- Chains with classical signatures that have only a testnet are not listed; only pre-mainnet projects designed for post-quantum signatures from the start are.
+- A project that has only a testnet is not listed yet. If it was designed for post-quantum signatures from the start, it can be pending listing, on a page of its own that says what is missing.
 - The category ignores the market cap and the project's own claims. The market cap decides only which chains that need upgrading are listed.
 
 ## Which chains are listed
@@ -114,7 +114,7 @@ The market-cap cut-off is `TOP_N` in [`scripts/rank.py`](../scripts/rank.py) (no
 
 - **Chains that need upgrading, among the largest coins.** Every coin in the CoinGecko top `TOP_N` by market cap that pays fees or secures consensus on a network of its own, layer 1 or layer 2. Stablecoins, tokenized funds and commodities, wrapped and staked tokens, and exchange, app, governance or meme tokens without their own network are left out. Each coin left out is in `not_listed` in `data/chains.json` with its reason, and [`scripts/rank.py`](../scripts/rank.py) and `validate.py` fail CI when a top-`TOP_N` coin is in neither list.
 - **Outside the largest coins.** Outside the top 200, we add only three kinds of projects on our own initiative: (1) post-quantum native projects; (2) chains that launched with classical signatures and have taken a documented post-quantum step of their own, with a primary source (a proposal, a testnet, code or an official roadmap); (3) chains that many people are searching for or talking about now. Other projects need to be submitted for consideration. Every project outside the top 200 must pass the same three listing tests. The three tests are in [the listing bar](methodology.md#the-listing-bar); `validate.py` fails a listed chain that needs upgrading, is outside the top `TOP_N` and is at stage 0, unless it was in the top `TOP_N` before or `data/chains.json` records why it is listed (`found_by`: many people searching or talking, or submitted).
-- **Post-quantum native and pre-mainnet projects.** Projects with public code or a running network, plus at least one sign of activity: a CoinGecko or CoinMarketCap listing, 50 or more stars on the main GitHub repository, or posts from the project or its community in the last 30 days. Commits by the project's own team do not count as activity. A project without a running mainnet is listed as pre-mainnet. Projects with only a white paper are kept as leads, not listed.
+- **Post-quantum native and pre-mainnet projects.** Projects with public code or a running network, plus at least one sign of activity: a CoinGecko or CoinMarketCap listing, 50 or more stars on the main GitHub repository, or posts from the project or its community in the last 30 days. Commits by the project's own team do not count as activity. A project without a running mainnet is pending listing until its mainnet has run for 90 days in a row ([the three tests](methodology.md)). Projects with only a white paper are kept as leads, not listed.
 
 ## Network status
 

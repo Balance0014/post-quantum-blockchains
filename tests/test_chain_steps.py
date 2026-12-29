@@ -40,7 +40,7 @@ class Steps(Built):
             c = {**c, 'steps': views[c['id']]['steps']}
             for lang, pre in LANGS.items():
                 h = self.html(f"{pre}chains/{c['id']}/index.html")
-                m = re.findall(r'<section class="steps" id="ha-plan"[^>]*><h2>(.*?)</h2><ol class="wys">(.*?)</ol></section>', h, re.S)
+                m = re.findall(r'<section class="steps" id="ha-plan"[^>]*><h2>(.*?)</h2><ol class="wys">(.*?)</ol>(?:<p class="note-small">(?:(?!</p>).)*</p>)*</section>', h, re.S)
                 self.at = f"/{pre}chains/{c['id']}/"
                 self.assertEqual(len(m), 1, 'one card of steps')
                 # the steps still ahead stand in the third section, what comes next
@@ -123,6 +123,18 @@ class Steps(Built):
                     rated = [x['date'] for x in S.load(ROOT / 'data/stage-history.json')['changes'].get(c['id'], []) if x['to'] == r['lv'][0]]
                     if rated:
                         self.assertIn(rated[0] if lang == 'zh' else B.say_date(rated[0], 'en'), plain(body), 'the day we rated it')
+
+    def test_a_step_reached_before_the_one_above_it_is_said(self):
+        """0.7.51: NEAR's testnet (1 July) stood under its proposal (21 July) and read like a slip; the comparison said so, the chain's page did not."""
+        said = set()
+        for c, lang, h, _, _ in self.pages():
+            days = [(lv, r['date']) for r in c['steps'] if r['k'] in ('done', 'now') and r.get('date') and not r.get('native') for lv in r['lv']]
+            turned = any(d < e for i, (_, d) in enumerate(sorted(days)) for _, e in sorted(days)[:i])
+            card = h[h.index('id="ha-plan"'):]
+            card = plain(card[:card.index('</section>')])  # (the Chinese page wraps a day so that it does not break)
+            self.assertEqual('先做到' in card if lang == 'zh' else 'Reached out of order: ' in card, turned)
+            said |= {c['id']} if turned else set()
+        self.assertIn('near', said)
 
     def test_the_next_step_says_what_is_missing_and_whose_date(self):
         for c, lang, h, head, rows in self.pages():

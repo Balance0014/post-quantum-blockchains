@@ -468,18 +468,6 @@
     }
    ]
   },
-  "q-bitx": {
-   "probes": [
-    {
-     "type": "github_file",
-     "repo": "q-bitx/Source-",
-     "path": "src/wallet/wallet.h",
-     "pattern": "DEFAULT_ADDRESS_TYPE\\{OutputType::(?!BECH32\\}|BECH32M\\}|LEGACY\\}|P2SH_SEGWIT\\})\\w+\\}",
-     "label": "wallet DEFAULT_ADDRESS_TYPE is no longer a classical type (today OutputType::BECH32)",
-     "next": "stage 5 candidate: the official wallet creates post-quantum addresses by default"
-    }
-   ]
-  },
   "qanplatform": {
    "probes": [
     {

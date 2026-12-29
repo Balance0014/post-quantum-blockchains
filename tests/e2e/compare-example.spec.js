@@ -70,6 +70,14 @@ test.describe('/compare/: an example when nothing is picked', () => {
       }
     }
   });
+
+  test('a native chain that still has coins at classical addresses is not said to have nothing to move (0.7.51)', async ({ page, u, lang }) => {
+    await page.goto(u('compare/?c=q-bitx,qrl'));
+    const cell = (id) => page.locator(`table.cmp td[data-c="${id}"]`), none = lang === 'zh' ? '不用动，上线起就是抗量子地址' : 'Nothing to move: post-quantum addresses since launch';
+    await expect(cell('qrl').filter({ hasText: none }).first()).toBeVisible();
+    await expect(cell('q-bitx').filter({ hasText: none })).toHaveCount(0);
+    await expect(cell('q-bitx').filter({ hasText: lang === 'zh' ? '传统地址里的币要转' : 'coins at classical ones need moving' }).first()).toBeVisible();
+  });
 });
 
 // 0.7.33: from a chain's page to a table of two chains took nine taps and typing; now "Compare" and one press on the other chain

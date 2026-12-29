@@ -112,7 +112,7 @@ class SearchAnswers(unittest.TestCase):
     def test_bitcoin_says_what_is_and_is_not_there(self):
         en = shown(read(self.site, 'chains/bitcoin'))
         self.assertIn('Coins with exposed public keys', en)
-        self.assertIn('6.04 million BTC (30.2% of issued supply)', en)
+        self.assertIn('5.45 million BTC (27.1% of issued supply)', en)
         self.assertNotIn('量子安全吗', shown(read(self.site, 'zh/chains/bitcoin')))
 
     def test_a_chain_page_still_has_one_description_and_title(self):

@@ -6,7 +6,6 @@ against today; what is missing is our check, possible from `eligible_on`, and th
   python3 -B tests/test_listing_days.py
 """
 import json
-import re
 import sys
 import tempfile
 import unittest
@@ -76,15 +75,16 @@ class Days(unittest.TestCase):
         self.assertTrue(listing.is_watch(pending(eligible_on='2020-01-01')), 'only a person lists it')
 
     def test_q_bitx_says_the_same_everywhere(self):
+        # 29 Dec 2026: the page cited wallet.h DEFAULT_ADDRESS_TYPE, which the code that creates addresses never reads, and said the wrong default
         c = next(c for c in CHAINS if c['id'] == 'q-bitx'); h = HOLDERS['q-bitx']
-        self.assertEqual(c['stage'], 4)
-        for en, zh in ((x['en'], x['zh']) for x in (c['stage_basis'], c['holder_can_use_today'], c['four']['today'], h['today'])):
-            self.assertRegex(en, r'desktop and Android wallets'); self.assertRegex(en, r"node's own wallet still makes classical ones by default")
-            self.assertRegex(zh, r'桌面钱包和安卓钱包'); self.assertRegex(zh, r'节点自带钱包默认仍生成传统地址')
-        self.assertRegex(h['answer']['en'], r'desktop and Android wallets make .*; the node defaults to classical')  # the short line at the top
-        self.assertRegex(h['answer']['zh'], r'桌面和安卓钱包生成.*节点自带钱包默认仍是传统地址')
-        doc = (ROOT / 'docs/stages.md').read_text(encoding='utf-8')
-        self.assertTrue(re.search(r"Q-BitX's desktop and Android wallets make post-quantum addresses, but the node's own wallet still makes classical ones by default", doc))
+        self.assertEqual((c['stage'], c['kind'], h['stage'], c['sig_sets'][0]['role']), (5, 'native', 5, 'default'))
+        for en, zh in ((x['en'], x['zh']) for x in (c['holder_can_use_today'], c['four']['today'], h['today'])):
+            self.assertRegex(en, r'node, desktop and Android wallets are post-quantum \(ML-DSA-65\) by default')
+            self.assertRegex(zh, r'节点自带钱包、桌面钱包和安卓钱包，新地址默认都是抗量子')
+        self.assertRegex(c['stage_basis']['en'], r'node wallet makes ML-DSA-65 addresses by default, and so do the desktop and Android wallets')
+        self.assertNotIn('wallet.h', ' '.join([c['basis_cite']['url'], *c['sources'], *(p['url'] for p in c['basis_parts'])]))
+        self.assertIn('rpc/addresses.cpp', c['basis_cite']['url'])
+        self.assertNotIn('Q-BitX', (ROOT / 'docs/stages.md').read_text(encoding='utf-8'))
 
 
 if __name__ == '__main__':

@@ -449,7 +449,7 @@ def scheme_labels(c):
         if st == 'var' and sets and all(s.get('param_tag') == 'pre' for s in sets):
             out[k] = {'en': sets[0]['scheme'] + ' · pre-standard version', 'zh': sets[0]['scheme'] + ' · 标准前版本'}
     ml = [s for s in c.get('sig_sets') or [] if s['scheme'].startswith('ML-DSA')]
-    if ml and all(s.get('conformance') for s in ml):  # 0.7.40: the sizes of ML-DSA, never shown to be FIPS 204 (Q-BitX)
+    if ml and all(s.get('conformance') for s in ml):  # 0.7.40: the sizes of ML-DSA, never shown to be FIPS 204
         out['mldsa'] = {'en': 'Sizes and API match ML-DSA-65, not shown to be FIPS 204', 'zh': '长度和接口与 ML-DSA-65 相符，没有证据表明就是 FIPS 204'}
     out.update(c.get('scheme_label') or {})
     return out
@@ -2410,7 +2410,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
              'Three categories, from two facts (is there a mainnet; did it start with post-quantum signatures by default): '
              f'chains that need upgrading ({sum(1 for v in views if v["category"] == "needs_upgrade")}: mainnet launched with classical signatures, stage 0 to 4, or 5 once post-quantum becomes the default), '
              f'post-quantum native chains ({sum(1 for v in views if v["category"] == "native")}: post-quantum by default since the current mainnet\'s genesis, always stage 5) and '
-             f'pre-mainnet projects ({sum(1 for v in views if v["category"] == "pre_mainnet")}: testnet or devnet only, designed for post-quantum signatures from the start, stage 0 to 3). '
+             f'pre-mainnet projects ({sum(1 for v in views if v["category"] == "pre_mainnet")}: testnet or devnet only, designed for post-quantum signatures from the start, stage 0 to 3; pending listing until the mainnet has run for 90 days in a row). '
              f'Chains that need upgrading are listed when they run their own network among the CoinGecko top {TOP_N} by market cap. {LST.RULE["en"]} '
              f'Outside the top {TOP_N}, a project is listed only when it meets the listing bar ({ORIGIN + base}listing/); until then it is pending listing, shown on its own page and in the watchlist and not counted anywhere above.', '',
              f'Chains that need upgrading among the CoinGecko top {TOP_N} by market cap ({len(top)} chains with their own network): {by_stage(top)}.', '',
@@ -2825,7 +2825,7 @@ def person_slugs(people):
 def designer_uses(views, people):
     """({NIST submission id: the chains that use, test or propose it}, {the same id: the chains whose set is named after it but not shown to be
     it}), biggest first, as in the table. 0.7.39: the second list is said apart and never counted, so the ML-DSA card and /ml-dsa/ hold the same
-    chains (Q-BitX: its source says only that the sizes match)."""
+    chains."""
     uses, apart = {}, {}
     mini = lambda v: {'id': v['id'], 'name': v['name'], 'zh_name': v['zh_name'], 'icon': v['icon']}
     for v in sorted(views, key=lambda v: (v['rank'] is None, v['rank'] or 0, v['name'])):
@@ -4854,13 +4854,14 @@ def main():
     # sitemap with language alternates. Each page's lastmod is the day its own words last changed (0.7.30, scripts/page_dates.py):
     # the day recorded in data/page-dates.json, so a rebuild, a release or new block heights move no date. A page whose change is
     # not recorded yet (scripts/page_dates.py --check, in the checks, says so) gives the data date
-    urls, ledger = [], PD.load()
+    urls, plain, ledger = [], [], PD.load()
     for lang, rel, d, *_ in pages:
         if not in_search(d, rel):
             continue
         page = path_for(lang, rel)[len(base):]
         alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{ORIGIN + path_for(l, rel)}"/>'
                        for l, h in (('en', 'en'), ('zh', 'zh-Hans'), ('en', 'x-default')))  # as each page's own head says
+        plain.append(ORIGIN + path_for(lang, rel))
         urls.append(
             f'<url><loc>{ORIGIN + path_for(lang, rel)}</loc><lastmod>{PD.lastmod(page, (out / page / "index.html").read_text(encoding="utf-8"), ledger, asof)}</lastmod>{alts}</url>')
     # sitemap.xml stays a plain urlset (the index at balance0014.github.io/sitemap.xml points to it, and an index cannot hold an index).
@@ -4869,6 +4870,9 @@ def main():
     for name, group in (('sitemap.xml', urls),):
         (out / name).write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                                 'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(group) + '\n</urlset>\n', encoding='utf-8')
+    # the same addresses as plain text, one a line (a form of sitemap Google reads too), under a name no search engine has met: Google had not
+    # read sitemap.xml in three weeks. Named in no robots.txt until the SEO page hands it in (0.7.51)
+    (out / 'pages.txt').write_text('\n'.join(plain) + '\n', encoding='utf-8')
     # beside the sitemap, the signature of each page's words: the next deploy compares it with its own and tells search engines
     # about the pages that differ, not about all of them (scripts/indexnow.py)
     if PD.LEDGER.exists():

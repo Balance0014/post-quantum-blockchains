@@ -57,6 +57,16 @@ class ProgressBoard(unittest.TestCase):
         app = (ROOT / 'scripts/site/app.js').read_text(encoding='utf-8')
         self.assertIn('const BOARD_IMG = `board/${lang}.png`', app, 'the maker names the address the deploy draws')
 
+    def test_a_picture_with_more_chains_than_fit_knows_how_many_there_are(self):
+        """12-29: the card of /quantum-resistant-blockchains/ said 33 blockchains, showed 17 and "+3 more": share.py hands over at most
+        GRID_MAX names, and the card counted those. A card that is given a cut list has to be given the whole count (say.js fig.all)."""
+        for lang in ('en', 'zh'):
+            jobs = [j for j in self.jobs.values() if j['lang'] == lang and j['job']['kind'] == 'page']
+            for j, o in zip(jobs, say(lang, [j['job']['f'] for j in jobs])):
+                fig = o.get('fig') or {}
+                if fig.get('k') == 'grid' and len(fig['ids']) == S.GRID_MAX:
+                    self.assertTrue(fig.get('all'), f"{j['file']}: the list was cut at {S.GRID_MAX} and the card is not told the whole count")
+
     def test_the_chains_are_the_largest_by_market_cap_and_nothing_else(self):
         ranked = [v['id'] for v in sorted((v for v in self.views if v.get('rank') is not None), key=lambda v: v['rank'])]
         for lang in ('en', 'zh'):

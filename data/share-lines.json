@@ -175,12 +175,6 @@
   "zh": "账户密钥还不抗量子。Parity 的目标是 2027 年第一季度末前让平行链能用上。",
   "src": "hold.today, hold.when"
  },
- "q-bitx": {
-  "stage": 4,
-  "en": "You can create a quantum-resistant address and move coins to it. Default addresses stay ordinary.",
-  "zh": "可以生成抗量子地址并把币转过去，默认地址仍是普通的。",
-  "src": "hold.today"
- },
  "quantaureum": {
   "stage": 5,
   "en": "",

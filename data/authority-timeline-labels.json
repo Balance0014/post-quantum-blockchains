@@ -23,7 +23,8 @@
   "EU PQC Workstream (NIS Cooperation Group)": "欧盟抗量子工作组（NIS 合作小组）",
   "Office of the National Cyber Director (ONCD), National Security Agency (NSA) and Cybersecurity and Infrastructure Security Agency (CISA)": "美国国家网络总监办公室（ONCD）、美国国家安全局（NSA）和美国网络安全与基础设施安全局（CISA）",
   "German Federal Office for Information Security (BSI)": "德国「联邦信息安全办公室」（BSI）",
-  "Financial Services Commission of South Korea (FSC)": "韩国金融委员会（FSC）"
+  "Financial Services Commission of South Korea (FSC)": "韩国金融委员会（FSC）",
+  "US House Financial Services and Intelligence committees": "美国众议院金融服务委员会和情报委员会"
  },
  "labels": {
   "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2022/05/04/national-security-memorandum-on-promoting-united-states-leadership-in-quantum-computing-while-mitigating-risks-to-vulnerable-cryptographic-systems/": {
@@ -61,6 +62,10 @@
   "https://www.fsc.go.kr/no010101/88474": {
    "en": "FSC plan",
    "zh": "FSC 计划"
+  },
+  "https://financialservices.house.gov/uploadedfiles/2026_12_22_house_letter_to_financial_services_leaders.pdf": {
+   "en": "House letter",
+   "zh": "众议院联名信"
   }
  },
  "schedule": {
