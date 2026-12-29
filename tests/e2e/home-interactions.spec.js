@@ -1,4 +1,4 @@
-const { test, expect, onPageClock } = require('./helpers');
+const { test, expect, onPageClock, settle } = require('./helpers');
 
 const frames = (page) => page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
 
@@ -148,6 +148,15 @@ test('the count and its copy icon have room beside Compact at phone widths', asy
   }
 });
 
+/* 12-30: the sheet grows once its list is scrolled; a key the finger was already on slid from under it, and nothing was chosen */
+test('a key pressed just before the filter sheet grows is chosen all the same', async ({ page, u, phone }) => {
+  test.skip(!phone, 'the filters are a sheet on a phone only');
+  await page.goto(u('')); await page.locator('#fopen').click(); await settle(page);
+  const b = page.locator('#fsheet .fbtn[data-k="cons"]:not([data-v=""]):not([hidden])').last();
+  await expect(page.locator('#fsheet')).not.toHaveClass(/tall/);
+  await b.click({ delay: 300 });
+  await expect(page.locator('#fsheet')).toHaveClass(/tall/); await expect(b).toHaveAttribute('aria-pressed', 'true');
+});
 test('a key pressed while the filter sheet is still moving is the key that counts', async ({ page, u, phone }) => {
   test.skip(!phone, 'phone only');
   await page.goto(u('#chains'));

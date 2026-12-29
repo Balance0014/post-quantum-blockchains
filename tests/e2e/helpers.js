@@ -45,6 +45,10 @@ const test = base.test.extend({
     // back to it by itself. page.ownFonts = true, set before the first goto, keeps the real files (own-fonts.spec.js)
     await context.route(/\/assets\/fonts\/[^/]+\.woff2$/, (route) => (page.ownFonts ? route.continue() : route.abort()));
     if (FB) await page.addInitScript((css) => { document.addEventListener('DOMContentLoaded', () => { if (window.__ownFonts) return; const s = document.createElement('style'); s.textContent = css; document.head.appendChild(s); }); }, FB_CSS);
+    // E2E_SLOW=<ms>: the page's frames and timers come that much late, as on a crowded machine (the cloud drew no frame for 400 ms between two scrolls).
+    // A test that is right passes with it too: E2E_SLOW=400 shows in a minute what the cloud shows once in three runs (12-30, P375)
+    if (+process.env.E2E_SLOW) await page.addInitScript((ms) => { const raf = window.requestAnimationFrame.bind(window), later = window.setTimeout.bind(window);
+      window.requestAnimationFrame = (f) => raf(() => later(() => f(performance.now()), ms)); window.setTimeout = (f, n, ...a) => later(f, (+n || 0) + ms, ...a); }, +process.env.E2E_SLOW);
     // (an empty 200 with the right type, not a 204: WebKit logs an error for a stylesheet that is not text/css)
     // (WebKit on Linux writes "<address> due to access control checks" when the test opens the next page while the old one is just asking for a file
     // of our own, which needs no such check. Left out only between that step and the new page's arrival. 0.7.41's sixth cloud run: find.json)
@@ -69,7 +73,9 @@ const test = base.test.extend({
     }));
     for (const m of ['goto', 'reload', 'goBack', 'goForward', 'waitForURL', 'waitForLoadState']) {
       const f = page[m].bind(page);
-      page[m] = async (...a) => { leaving = true; const r = await f(...a).finally(() => { leaving = false; }); await ready(); return r; };
+      // (WebKit on Linux now and then fails to open a page with "WebKit encountered an internal error" (one of the three cloud runs of 12-30): asked once more, for these words only, and each time noted: table-reporter.js counts them)
+      const go = (...a) => f(...a).catch((e) => { if (browserName === 'webkit' && m === 'goto' && /WebKit encountered an internal error/.test(e.message)) { info.annotations.push({ type: 'reopened', description: String(a[0]) }); return f(...a); } throw e; });
+      page[m] = async (...a) => { leaving = true; const r = await go(...a).finally(() => { leaving = false; }); await ready(); return r; };
     }
     await use(page);
     base.expect(errors, `no errors on ${info.title}${errors.length ? `: ${errors.slice(0, 5).join(' | ').slice(0, 900)}` : ''}`).toEqual([]);

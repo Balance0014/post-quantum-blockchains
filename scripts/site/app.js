@@ -1897,15 +1897,17 @@ function offTap(el, shut) {
   el.addEventListener("touchend", (e) => { const t = e.changedTouches[0]; if (s && e.target === el && Math.hypot(t.clientX - s[0], t.clientY - s[1]) < 10) { if (e.cancelable) e.preventDefault(); shut(); } s = null; });
 }
 /* 0.7.50: a key of the filter sheet pressed while the sheet is still moving counts as the key the finger went down on. The sheet slides on under the finger, so the
-   browser gives the click to whatever has come there by the time it lifts */
+   browser gives the click to whatever has come there by the time it lifts. 0.7.57: also when it starts to move only after the finger went down (the sheet grows a moment
+   after its list was scrolled): the key was then left unpressed */
 function initMovingPress() {
   let p = null;
   const moving = (el) => { for (let x = el; x && x !== document.body; x = x.parentElement) if (x.getAnimations && x.getAnimations().some((a) => a.playState === "running" && a.effect && a.effect.getKeyframes().some((k) => k.transform))) return true; return false; };
-  document.addEventListener("pointerdown", (e) => { const b = e.isPrimary && !e.button && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) && e.target.closest("#fsheet button, #fsheet summary"); p = b && moving(b) ? { b, x: e.clientX, y: e.clientY, t: e.timeStamp } : null; }, true);
+  document.addEventListener("pointerdown", (e) => { const b = e.isPrimary && !e.button && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) && e.target.closest("#fsheet button, #fsheet summary"); p = b ? { b, m: moving(b), top: b.getBoundingClientRect().top, x: e.clientX, y: e.clientY, t: e.timeStamp } : null; }, true);
   document.addEventListener("pointercancel", () => { p = null; }, true);
   document.addEventListener("click", (e) => {
     const q = p; p = null;
     if (!q || !e.isTrusted || !e.detail || q.b.contains(e.target) || !q.b.isConnected || e.timeStamp - q.t > 700 || Math.hypot(e.clientX - q.x, e.clientY - q.y) > 10) return;
+    if (!q.m && Math.abs(q.b.getBoundingClientRect().top - q.top) < 3) return; /* it stayed where it was: the finger itself left it */
     e.preventDefault(); e.stopImmediatePropagation(); q.b.click();
   }, true);
 }

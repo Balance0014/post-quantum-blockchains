@@ -1,5 +1,5 @@
 // The home page: every control, in each language, on desktop and phone.
-const { test, expect, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks, SORTS, pickSort, flipTheme } = require('./helpers');
+const { test, expect, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks, SORTS, pickSort, flipTheme, onPageClock } = require('./helpers');
 
 const rows = (page) => page.locator('#tbody tr.row');
 const hash = (page) => decodeURIComponent(new URL(page.url()).hash);
@@ -698,7 +698,7 @@ test.describe('Back to top', () => {
       await expect(b).toBeHidden();
       await page.evaluate(() => scrollTo(0, innerHeight * 1.5));
       if (phone) {
-        await page.waitForTimeout(150);
+        await onPageClock(page, 150); // the page has drawn this scroll: with no frame between the two it sees only one, downwards (12-30)
         await expect(b, 'hidden while reading down').toBeHidden();
         await page.evaluate(() => scrollTo(0, innerHeight * 1.2));
       }
