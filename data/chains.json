@@ -29717,8 +29717,8 @@
      "date": "2026-10-30",
      "type": "mainnet",
      "grade": "official",
-     "name": "AIP-22 stage 5 at block 25,080,000: every block header carries the proposer's Falcon-512 seal and no longer an ECDSA signature (validator layer).",
-     "zh": "AIP-22 自己的第 5 步（第 25,080,000 个区块）：每个区块头都带提议者的 Falcon-512 封印，不再带 ECDSA 签名（验证者层）。",
+     "name": "AIP-22 stage 5 at block 25,080,000: every block header carries the proposer's Falcon-512 seal and no longer an ECDSA signature (validator layer). Anyone can count them: the header of block 25,079,999 has 7 ECDSA signatures, that of block 25,080,000 has none.",
+     "zh": "AIP-22 自己的第 5 步（第 25,080,000 个区块）：每个区块头都带提议者的 Falcon-512 封印，不再带 ECDSA 签名（验证者层）。区块头里读得到：第 25,079,999 个区块有 7 个 ECDSA 签名，第 25,080,000 个区块是 0 个。",
      "status": {
       "en": "Live (validator layer)",
       "zh": "已上线（验证者层）"
@@ -29732,7 +29732,8 @@
       "zh": "Aere Network 的每个区块现带出块者的抗量子 Falcon-512 封印；验证者层。"
      },
      "extra_sources": [
-      "https://aere.network/press-release-consensus-without-ecdsa.html"
+      "https://aere.network/press-release-consensus-without-ecdsa.html",
+      "https://aere.network/tools/header-seals.mjs"
      ]
     },
     {
@@ -29823,7 +29824,8 @@
     "aere.network press release (status 2026-11-16) and verifiable-claims.json (block interval, validator set, notClaimed limits)",
     "git.aere.network/aere-network: repo list (aere-node, aere-client2, aere-research, aere-docs), AIP-20",
     "rpc.aere.network: eth_chainId (0xaf0 = 2800), latest block, block 19,900,028 full transactions (type 0x50 present)",
-    "CoinGecko search 'aere': no listing; GitHub: no repos (code is on Gitea)"
+    "CoinGecko search 'aere': no listing; GitHub: no repos (code is on Gitea)",
+    "2026-12-30: block headers decoded from rpc.aere.network with our own reader. Blocks 24,300,000, 25,079,990, 25,079,998 and 25,079,999: 7 signatures of 65 bytes, no proposer seal. Blocks 25,080,000 to 25,080,002, 28,000,000, 31,992,199 to 31,992,201 and 33,720,229: no 65-byte signature, one proposer seal of 652 to 658 bytes starting with 0x39, the header byte of a Falcon-512 signature. Node code (PqHeaderSealRule.java at 17c109b6): from the header block on, a header with an ECDSA seal is refused and the proposer seal is checked with Falcon-512. A second reader who had not written the entry decoded 12,700 consecutive blocks up to 33,720,398 and 82 others: no exception. We did not verify the signatures ourselves. The messages of the 17 December stage are not stored on chain"
    ],
    "sources": [
     "https://aere.network/press-release-post-quantum-identity.html",
@@ -30001,8 +30003,8 @@
      "since_date": "2026-08-09",
      "source": "https://git.aere.network/aere-network/aere-node/src/commit/17c109b6e74eae375b6a4de4576e4735d2953ec8/anchor/consensus/common/src/main/java/org/hyperledger/besu/consensus/common/bft/FalconSealScheme.java#L19-L20",
      "note": {
-      "en": "Validator seals and anchor certificates. The code uses Bouncy Castle's Falcon-512; FIPS 206 is not final.",
-      "zh": "验证者封印和锚点证书。代码用 Bouncy Castle 的 Falcon-512；FIPS 206 还没有定稿。"
+      "en": "Validator seals and anchor certificates. Since block 25,080,000 (30 October 2026) every block header carries one proposer's seal, where anyone can read it. The code uses Bouncy Castle's Falcon-512; FIPS 206 is not final.",
+      "zh": "验证者封印和锚点证书。从第 25,080,000 个区块（2026-10-30）起，每个区块头都带一个提议者的封印，在链上读得到。代码用 Bouncy Castle 的 Falcon-512；FIPS 206 还没有定稿。"
      },
      "since_source": "https://aere.network/docs/network/forks",
      "level": 1,
