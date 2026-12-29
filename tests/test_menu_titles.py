@@ -13,7 +13,7 @@ ROOT_PATH = '/post-quantum-blockchains/'
 SHORT = {
     'attention/': (('Attention', 'Quantum attention on X, '), ('量子关注度', 'X 上的量子讨论，')),
     'quantum-address-check/': (('Quantum address check', "Quantum address checker: is my wallet's public key exposed?"), ('地址公钥自查', '地址公钥自查：我的钱包地址公开公钥了吗？')),
-    'quantum-resistant-blockchains/': (('Quantum-resistant blockchains', 'Which cryptocurrencies are quantum resistant? The list ('), ('抗量子区块链名单', '抗量子币和区块链有哪些？名单（')),
+    'topics/': (('Topics', 'Topics: questions about quantum computers and crypto'), ('专题', '专题：量子计算机和加密货币的常见疑问')),
     'milestones/': (('Mainnet timeline', 'When post-quantum signatures reached mainnet'), ('主网时间线', '抗量子签名哪天上了主网')),
     'data/': (('Data', 'Data, API and embeds'), ('数据', '数据、接口和嵌入')),
     'about/': (('About', 'About this tracker'), ('关于我们', '关于这份进度表')),

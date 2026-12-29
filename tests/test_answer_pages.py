@@ -347,19 +347,6 @@ class AnswerPages(unittest.TestCase):
         self.assertIn(f'href="{B.PUBLIC_BASE}quantum-resistant-blockchains/"', q)
         self.assertIn(f'href="{B.PUBLIC_BASE}quantum-threat/"', q)
 
-    def test_the_lists_are_in_the_top_menu_the_two_explainers_are_not(self):
-        """0.7.32: the list stands under Tracker by a short name. 0.7.55: privacy coins and Ethereum layer 2s left the menu; the footer of every page still links them"""
-        for lang, name in (('', 'Quantum-resistant blockchains'), ('zh/', '抗量子区块链名单')):
-            h = self.page(lang, '')
-            top = h[h.index('<header'):h.index('</header>')]
-            self.assertIn(f'quantum-resistant-blockchains/">{name}</a>', top, f'{lang or "en"}: the menu names the list')
-            foot = h[h.index('id="foot"'):]
-            for slug in ('quantum-resistant-privacy-coins', 'ethereum-layer-2'):
-                self.assertNotIn(f'{slug}/"', top)
-                self.assertIn(f'{slug}/"', foot, f'{lang or "en"}: the footer links /{slug}/')
-            for slug in ('ml-dsa', 'quantum-threat'):
-                self.assertNotIn(f'{slug}/"', top, 'an explainer is linked from the content and the footer, not the top menu')
-
     def test_changes_static_stage_table(self):
         hist = json.loads((ROOT / 'data/stage-history.json').read_text(encoding='utf-8'))['changes']
         listed = {c['id'] for c in self.chains}

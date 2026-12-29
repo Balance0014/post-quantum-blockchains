@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 KINDS = ['', 'chains', 'chains/bitcoin', 'compare', 'compare/bitcoin-vs-ethereum', 'designers', 'milestones', 'official', 'questions',
          'attention', 'x', 'data', 'make', 'use', 'view/cov-testnet', 'method', 'about', 'changes', 'quantum-address-check', 'listing',
          'verify', 'fix', 'disclaimer', 'edge-cases', 'ethereum-layer-2', 'quantum-threat', 'ml-dsa', 'quantum-resistant-blockchains',
-         'quantum-resistant-privacy-coins', 'did-ai-break-bitcoin', 'notes']
+         'quantum-resistant-privacy-coins', 'did-ai-break-bitcoin', 'topics', 'notes']
 
 
 def pages(site):

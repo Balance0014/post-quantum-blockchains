@@ -2416,6 +2416,19 @@ a.dz-pl:focus-visible{color:var(--accent-ink);text-decoration-color:currentColor
   .qls-t li{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface)}
   .qls-c{min-height:44px}.qls-w a{display:inline-flex;align-items:center;min-height:44px}.qls-ol{display:inline}
 }
+/* 0.7.55: up to three figures that answer the page's question, under its answer; then a table on a text page */
+.prose .nums{list-style:none;padding:0;margin:0;max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.prose .nums li{max-width:none;display:grid}
+.prose .nums a{display:grid;align-content:start;gap:4px;padding:16px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);color:var(--ink);text-decoration:none;font-size:var(--t-sm);line-height:1.5}
+.nums b{font-size:28px;font-weight:600;line-height:1.2}.nums small{display:block;font-size:inherit;color:var(--ink-3)}@media (hover:hover){.nums a:hover{border-color:var(--accent)}}
+@media (max-width:640px){.prose .nums{grid-template-columns:minmax(0,1fr);gap:8px}.prose .nums a{grid-template-columns:7em minmax(0,1fr);align-items:center;gap:0 12px;padding:12px}.nums b{font-size:20px}}
+.prose .tb{width:100%;border-collapse:collapse;font-size:var(--t-sm);line-height:1.5;margin:0}
+.tb th,.tb td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-top:1px solid var(--line-2);font-weight:400;overflow-wrap:anywhere}.tb thead th{border-top:0;padding-top:0;color:var(--ink-3)}
+.tb tbody th{font-weight:600;min-width:9em}.tb-3 tbody th{width:32%}.tb tr>:last-child{padding-right:0}.tb small{display:block;font-size:inherit;font-weight:400;color:var(--ink-3)}.tb tr:target{background:var(--accent-soft)}
+@media (max-width:760px){
+  .tb,.tb tbody,.tb tr,.tb tbody th,.tb td{display:block}.tb thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.prose .tb{position:relative}
+  .tb tr{padding:12px 0;border-top:1px solid var(--line-2)}.tb tbody tr:first-child{border-top:0;padding-top:0}.tb tbody th,.tb td{width:auto!important;padding:0;border:0}
+  .tb td{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:0 8px;margin-top:4px}.tb td::before{content:attr(data-l);color:var(--ink-3)}.tb tbody th a{display:inline-flex;align-items:center;min-height:32px}
+}
 /* a coin and the two answers about it (the privacy coins); lines that are each about one chain, its mark in the place of the bullet */
 .qa-coin{display:grid;grid-template-columns:minmax(0,24fr) minmax(0,76fr);gap:12px 16px;padding:16px 24px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface)}
 /* 0.7.32: with the larger type the phone home page keeps to eight screens: four native chains there, all of them one tap away ("See all"); figures and set names in the scheme table stay whole */
@@ -2934,7 +2947,6 @@ section.hs h2{font-size:var(--t-xl);line-height:1.35;margin:0 0 var(--sp-3)}
 .adr-row .btn[aria-busy]{opacity:.6}
 .adr-m:empty{display:none}
 /* the chains the check knows, as marks and names in three groups under the form */
-.adr-cov{display:grid;gap:var(--sp-2);max-width:76ch;margin-top:var(--sp-4)}.prose .adr-cov :is(p,ul){margin:0}.prose .adr-cov ul{list-style:none;padding:0 0 var(--sp-2);display:flex;flex-wrap:wrap;gap:0 var(--sp-4)}.prose .adr-cov li{margin:0;padding:0}.adr-cov .li-c{display:inline-flex;align-items:center;gap:6px;min-height:32px}@media (pointer:coarse),(max-width:640px){.adr-cov .li-c{min-height:44px}}
 .adr-m.bad{color:var(--bad)}
 .prose p.adr-key{font-weight:600}
 .adr-r{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-3);padding:var(--sp-4);background:var(--surface);border:1px solid var(--line-2);border-left:4px solid var(--unk);border-radius:var(--r-lg);max-width:76ch}

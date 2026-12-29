@@ -153,7 +153,7 @@ test.describe('Structure for assistive technology', () => {
 const AXE_PAGES = ['', 'chains/', 'chains/bitcoin/', 'compare/', 'compare/bitcoin-vs-ethereum/', 'designers/', 'milestones/', 'official/',
   'questions/', 'attention/', 'x/', 'data/', 'make/', 'use/', 'view/cov-testnet/', 'method/', 'about/', 'changes/', 'quantum-address-check/',
   'listing/', 'verify/', 'fix/', 'disclaimer/', 'edge-cases/', 'ethereum-layer-2/', 'quantum-threat/', 'ml-dsa/',
-  'quantum-resistant-blockchains/', 'quantum-resistant-privacy-coins/', 'did-ai-break-bitcoin/', 'notes/', 'no-such-page/'];
+  'quantum-resistant-blockchains/', 'quantum-resistant-privacy-coins/', 'topics/', 'did-ai-break-bitcoin/', 'notes/', 'no-such-page/'];
 const AXE_IGNORED = require('fs').readFileSync(require('path').join(__dirname, '..', 'check_ignore.tsv'), 'utf8').split('\n')
   .map((l) => l.split('\t')).filter((c) => c[0] === 'axe').map((c) => [c[1].split(' ')[0], c[1].slice(c[1].indexOf(' ') + 1)]);
 

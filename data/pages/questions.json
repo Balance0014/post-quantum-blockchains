@@ -25,8 +25,8 @@
    "body": [
     {
      "p": {
-      "en": "Only chains at stage 4 or 5 offer post-quantum signatures on mainnet; at stage 4 the holder has to opt in.",
-      "zh": "只有阶段 4、5 的链，主网支持抗量子签名；阶段 4 要持币人自己选用。"
+      "en": "Its stage says so: at 4 or 5 mainnet has post-quantum signatures, below 4 it does not. At stage 4 the holder has to opt in.",
+      "zh": "看它的阶段：4 和 5，主网能用抗量子签名；3 和以下，还不能。阶段 4 要持币人自己选用。"
      }
     },
     {
@@ -78,8 +78,8 @@
    "body": [
     {
      "p": {
-      "en": "The exchange does. It holds the on-chain private keys, and its users do not have them. When those coins move to post-quantum signatures depends on the chain offering them and on the exchange adding support.",
-      "zh": "由交易所做。放在交易所的币，链上私钥由平台保管，用户自己没有这把钥匙。什么时候换，看这条链有没有上线抗量子账户，再看交易所接不接入。"
+      "en": "No, the exchange does it: it holds the private keys, not you. When depends on the chain offering post-quantum accounts and on the exchange adding support.",
+      "zh": "不用，由交易所做：私钥在平台手里，不在你手里。什么时候换，看这条链有没有抗量子账户，再看交易所接不接入。"
      },
      "faq": true
     },
@@ -119,8 +119,15 @@
    "body": [
     {
      "p": {
-      "en": "Addresses alone do not show that they come from one phrase. A large quantum computer could work out the private key behind one exposed public key, but child keys are made with a hash, so that key does not lead back to the phrase. The exception, stated in BIP-32: with the extended public key (xpub) and one ordinary child private key, every key in that branch can be derived.",
-      "zh": "光凭地址，看不出它们来自同一套助记词。足够大的量子计算机能从已公开的公钥算出那一个地址的私钥，但子密钥是用哈希算出来的，不能靠它倒推助记词。例外：扩展公钥（xpub）也泄露了，再加上其中一个普通子私钥，就能算出这一支下面的全部密钥（BIP-32 写明）。"
+      "en": "Not from the addresses alone. A large quantum computer could work out the private key behind one exposed public key, but child keys are made with a hash, so it does not lead back to the phrase.",
+      "zh": "光凭地址不会。足够大的量子计算机能从已公开的公钥算出那一个地址的私钥，但子密钥是哈希算出来的，倒推不出助记词。"
+     },
+     "faq": true
+    },
+    {
+     "p": {
+      "en": "The exception, stated in BIP-32: with the extended public key (xpub) and one ordinary child private key, every key in that branch can be derived.",
+      "zh": "例外（BIP-32 写明）：扩展公钥（xpub）泄露了，再加上其中一个普通子私钥，就能算出这一支的全部密钥。"
      },
      "faq": true
     },
@@ -160,8 +167,8 @@
    "body": [
     {
      "p": {
-      "en": "Not decided. Draft BIP-361 would first stop payments to addresses a quantum computer could break, then require a rescue method to spend with the old signatures. The evidence-graded settlement proposal freezes no coins. Both are still being discussed, and no activation date is set.",
-      "zh": "还没有定。草案 BIP-361 提议先禁止往量子计算机能攻破的地址转币，之后用旧签名转出要走救援办法；「证据分级结算」那份提案不冻结任何币。两边都还在讨论，没有启用日期。"
+      "en": "Not decided, and no date is set. Draft BIP-361 would first stop payments to exposed address types, then require a rescue method to spend with old signatures. The evidence-graded settlement proposal freezes nothing.",
+      "zh": "还没有定，也没有启用日期。草案 BIP-361 提议先禁止往量子计算机能攻破的地址转币，之后用旧签名转出要走救援办法；「证据分级结算」提案不冻结任何币。"
      },
      "faq": true
     },
@@ -255,8 +262,8 @@
    "body": [
     {
      "p": {
-      "en": "We do not forecast that. BIP-360, the draft that would hide public keys on Bitcoin, says it is unclear when or if such machines will arrive. Dated government deadlines, each with a source:",
-      "zh": "本站不做这种预测。BIP-360（提议在比特币上隐藏公钥的草案）写明：这种机器什么时候出现、会不会出现，都还不清楚。下面只列有出处、有日期的政府期限："
+      "en": "We do not forecast a year. BIP-360, a draft for Bitcoin, says it is unclear when or if such machines will come. Governments have set dates for their own systems:",
+      "zh": "本站不预测年份。比特币草案 BIP-360 写明，这种机器什么时候出现、会不会出现，都还不清楚。各国政府给自己的系统定了期限："
      }
     },
     {
@@ -309,8 +316,8 @@
    "body": [
     {
      "p": {
-      "en": "A March 2026 paper by Google researchers and others says such machines pose “no direct threat to Bitcoin mining”. What they could break is the signatures that protect coins.",
-      "zh": "谷歌研究人员等 2026 年 3 月的论文写明，这种机器对比特币挖矿「没有直接威胁」。它们能破解的是保护币的签名。"
+      "en": "Not directly: a March 2026 paper by Google researchers and others says “no direct threat to Bitcoin mining”. What such machines could break is the signatures that protect coins.",
+      "zh": "没有直接威胁，谷歌研究人员等 2026 年 3 月的论文这样写。它们能破解的是保护币的签名。"
      }
     },
     {

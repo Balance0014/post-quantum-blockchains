@@ -236,7 +236,7 @@ test.describe('one touch, one thing', () => {
     await q.tap(); await expect(q).toBeFocused(); await page.keyboard.type('l'); await expect(q).toHaveValue('al');
   });
   test('the mark and the name of a line about a chain open its page', async ({ page, u }) => {
-    for (const p of ['ml-dsa/', 'quantum-resistant-privacy-coins/', 'did-ai-break-bitcoin/', 'edge-cases/', 'quantum-threat/']) {
+    for (const p of ['ml-dsa/', 'quantum-resistant-privacy-coins/', 'topics/', 'did-ai-break-bitcoin/', 'edge-cases/', 'quantum-threat/']) {
       await page.goto(u(p)); await page.evaluate(() => document.querySelectorAll('details.fold-l').forEach((d) => { d.open = true; }));
       const off = await page.evaluate(() => [...document.querySelectorAll('.prose :is(ul,ol) img.cic, .qa-coin img.cic')].filter((i) => !(i.closest('a') || { getAttribute: () => '' }).getAttribute('href').includes('/chains/')).map((i) => i.closest('li, .qa-coin').textContent.trim().slice(0, 50)));
       expect(off, p).toEqual([]);
