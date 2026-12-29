@@ -482,6 +482,28 @@
      }
     },
     {
+     "date": "2026-12-22",
+     "type": "research",
+     "grade": "primary",
+     "name": "Anthropic publishes research notes, by its AI model Claude, on the ten developers' first design, which still had the Tripwire rule dropped on 17 December. They report no break of SHRINCS itself. They follow up a known risk: one seed phrase used both with and without pruning, a shortcut for slow devices, can let an observer forge signatures; they describe a repair. They also suggest rules for backups, contracts and signing devices. The repository calls its contents rough notes.",
+     "zh": "Anthropic 公开一份研究笔记，由它的 AI 模型 Claude 写成，审的是十位开发者的第一版设计，当时还带着 12 月 17 日已去掉的 Tripwire 规则。笔记没有说 SHRINCS 方案本身被攻破，但跟进了一个已知风险：同一组助记词既用「剪枝」（给慢设备的省时做法）又不用剪枝，旁观者可能伪造签名；笔记写了修法。它还对备用密钥、合约和签名设备提了规则建议。代码库写明这些是粗略的笔记。",
+     "status": {
+      "en": "Research note; Bitcoin unchanged",
+      "zh": "研究笔记；比特币没有变"
+     },
+     "source_url": "https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000011-bitcoin-upgrade/README.md",
+     "extra_sources": [
+      "https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/README.md"
+     ],
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "AI research notes on an early Bitcoin quantum-resistant design suggest rules and report no break; the design had already been revised.",
+      "zh": "一份 AI 写的研究笔记审了比特币抗量子设计的早期版本，提了规则建议，没有说被攻破；那份设计此前已经改版。"
+     }
+    },
+    {
      "date": "2026-12-25",
      "type": "thirdparty",
      "grade": "primary",
@@ -2312,7 +2334,15 @@
      },
      "since_date": "2026-12-14",
      "since_source": "https://config.hegota-devnet-0.ethpandaops.io/cl/config.yaml",
-     "level": null
+     "level": null,
+     "signed_by": {
+      "kind": "unknown",
+      "with": [],
+      "looked": {
+       "en": "Read on the test network's branch: a contract account can check this signature, and the contract decides what else a payment needs. We found no such contract to read.",
+       "zh": "读了这个测试网的代码分支：合约账户可以验证这种签名，付款还要不要别的签名由合约决定。没有找到这样的合约可读。"
+      }
+     }
     },
     {
      "scheme": "leanXMSS",
@@ -2330,7 +2360,8 @@
       "en": "Validator and builder keys only (EIP-8483 registers the key; EIP-8530 proposes replacing BLS). The parameters are still moving: key size differs between EIPs.",
       "zh": "只用于验证者和构建者密钥（EIP-8483 登记公钥，EIP-8530 提议取代 BLS）。参数还在变：各 EIP 里的公钥长度不一致。"
      },
-     "level": null
+     "level": null,
+     "signed_by": null
     }
    ],
    "scheme_label": {
@@ -3046,7 +3077,8 @@
      "since_date": "2026-12-21",
      "since_source": "https://docs.bnbchain.org/announce/hooke-bsc/",
      "level": 3,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": null
     },
     {
      "scheme": "SLH-DSA",
@@ -3067,7 +3099,8 @@
      "since_date": "2026-12-21",
      "since_source": "https://docs.bnbchain.org/announce/hooke-bsc/",
      "level": 1,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": null
     }
    ],
    "agility_note": {
@@ -3510,7 +3543,14 @@
      "since_source": "https://github.com/Transia-RnD/rippled/commit/f5d78179c9d1fbaf8bff8b77a052e263df90faa1",
      "since_date": "2025-12-23",
      "level": 2,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-44"
+      ],
+      "source": "https://github.com/XRPLF/rippled/blob/a867de5e66d72f8fd404f32614f850d9ff4a14fc/src/libxrpl/protocol/PublicKey.cpp#L588-L592"
+     }
     },
     {
      "scheme": "ML-DSA",
@@ -3531,7 +3571,14 @@
      "since_date": "2026-12-13",
      "since_source": "https://pages.xrpl.foundation/quantum-migration/",
      "level": 3,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-65"
+      ],
+      "source": "https://github.com/XRPLF/rippled/blob/a867de5e66d72f8fd404f32614f850d9ff4a14fc/src/libxrpl/protocol/PublicKey.cpp#L615-L619"
+     }
     },
     {
      "scheme": "Falcon",
@@ -3552,7 +3599,14 @@
      },
      "since_date": "2026-12-07",
      "since_source": "https://pages.xrpl.foundation/quantum-migration/",
-     "level": null
+     "level": null,
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "Falcon-512"
+      ],
+      "source": "https://github.com/XRPLF/rippled/blob/a867de5e66d72f8fd404f32614f850d9ff4a14fc/src/libxrpl/protocol/PublicKey.cpp#L608-L609"
+     }
     },
     {
      "scheme": "SLH-DSA",
@@ -3573,7 +3627,14 @@
      "since_date": "2026-12-13",
      "since_source": "https://pages.xrpl.foundation/quantum-migration/",
      "level": 1,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "SLH-DSA-SHA2-128s"
+      ],
+      "source": "https://github.com/XRPLF/rippled/blob/a867de5e66d72f8fd404f32614f850d9ff4a14fc/src/libxrpl/protocol/PublicKey.cpp#L613-L614"
+     }
     },
     {
      "scheme": "UOV",
@@ -3593,7 +3654,14 @@
      },
      "since_date": "2026-12-04",
      "since_source": "https://pages.xrpl.foundation/quantum-migration/",
-     "level": null
+     "level": null,
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "UOV OV-Ip"
+      ],
+      "source": "https://github.com/XRPLF/rippled/blob/a867de5e66d72f8fd404f32614f850d9ff4a14fc/src/libxrpl/protocol/STTx.cpp#L562-L584"
+     }
     },
     {
      "scheme": "SHRINCS",
@@ -3613,7 +3681,14 @@
      },
      "since_date": "2026-12-11",
      "since_source": "https://pages.xrpl.foundation/quantum-migration/",
-     "level": null
+     "level": null,
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "SHRINCS"
+      ],
+      "source": "https://github.com/XRPLF/rippled/blob/a867de5e66d72f8fd404f32614f850d9ff4a14fc/src/libxrpl/protocol/PublicKey.cpp#L610-L612"
+     }
     }
    ],
    "agility_note": {
@@ -4440,7 +4515,14 @@
      "since_date": "2026-12-17",
      "since_source": "https://web.archive.org/web/20261218030848/https://edgenet.solana.com/",
      "level": 2,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-44"
+      ],
+      "source": "https://github.com/anza-xyz/solana-sdk/blob/276d032afa7b3e7f09a44fd4671293a39043100a/signature/src/typed.rs#L95-L125"
+     }
     }
    ],
    "agility_note": {
@@ -4966,7 +5048,14 @@
       "zh": "Bouncy Castle 里的原版 Falcon；项目称它为 FN-DSA，但 FIPS 206 尚未定稿。主网没有抗量子参数。"
      },
      "since_source": "https://nile.trongrid.io/wallet/getproposalbyid?id=20628",
-     "level": null
+     "level": null,
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "Falcon-512"
+      ],
+      "source": "https://github.com/tronprotocol/java-tron/blob/a921858fafb30ed9804f8f99da3a8d64116822d2/chainbase/src/main/java/org/tron/core/capsule/TransactionCapsule.java#L502-L517"
+     }
     },
     {
      "scheme": "ML-DSA",
@@ -6246,7 +6335,14 @@
      },
      "basis": "FIPS 205",
      "since_source": "https://api.blockchair.com/zcash/dashboards/block/3685000",
-     "level": null
+     "level": null,
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "Bonsai"
+      ],
+      "source": "https://github.com/ZcashFoundation/zebra/blob/55fd7f7536649fa1dda1fb5dd61523ceb9c306cc/zebra-script/src/lib.rs#L584-L601"
+     }
     }
    ],
    "extra_sources": [
@@ -7363,7 +7459,14 @@
      },
      "since_source": "https://github.com/Nexusoft/LLL-TAO/blob/1185145534a20ed4d2288e4513c505f271be536d/src/TAO/Ledger/timelocks.cpp#L76",
      "level": 1,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "Falcon-512"
+      ],
+      "source": "https://github.com/Nexusoft/LLL-TAO/blob/8af9c3387244b4d396c0e00ee81cea78bb9c0177/src/TAO/Ledger/transaction.cpp#L515-L553"
+     }
     }
    ],
    "intro": {
@@ -8053,7 +8156,14 @@
      "since_date": "2026-11-23",
      "since_source": "https://voyager.online/class/0x014660ce3739fbde6e33d994cebd6a9fb20e800516b2e1b6c253d4d09baa9ae0",
      "level": 1,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "Falcon-512 (SHAKE-256)"
+      ],
+      "source": "https://github.com/OpenZeppelin/cairo-contracts/blob/37b0ce066755a68ee7af44bccb746d02cb0da8a9/packages/account/src/falcon_512/account.cairo#L376-L382"
+     }
     },
     {
      "scheme": "S2morrow",
@@ -8072,7 +8182,14 @@
       "zh": "一个是个人开发者的账户类；另一个以 OpenZeppelin 的账户组件为基础，密钥可以更换。哈希步骤用 Poseidon 代替 SHAKE-256，是 Falcon 的非标准变体。没有审计。"
      },
      "since_source": "https://voyager.online/class/0x37c7626b50ba517835c9556b53bce57cb6633704bb702f8c2f13a44cf151d5",
-     "level": null
+     "level": null,
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "Falcon-512 (Poseidon)"
+      ],
+      "source": "https://github.com/feltroidprime/s2morrow/blob/4eff9ab9f5a4eb3d65ea0570dc53813bf9acb12b/packages/falcon_account/src/account.cairo#L152-L166"
+     }
     },
     {
      "scheme": "SLH-DSA (BLAKE2s)",
@@ -8092,7 +8209,16 @@
       "zh": "Bramble 账户类（默认方案）。默认是混合签名：每笔交易还要 Stark 密钥一起签。不是 FIPS 205；其说明写明没有密码学评审，也没有审计。"
      },
      "since_source": "https://voyager.online/class/0xa60c75061c9650d7f15e11e1bb687917da5bddf23a36eeddee24b2611d6754",
-     "level": null
+     "level": null,
+     "signed_by": {
+      "kind": "classical_pq",
+      "with": [
+       "ECDSA (Stark curve)",
+       "SLH-DSA-128s (BLAKE2s)"
+      ],
+      "optional": true,
+      "source": "https://github.com/starknet-innovation/bramble/blob/00fbc0a337dfcdd5602e0b4de4e7b43b78acc8e8/contracts/pq-account/crates/account/src/signature.cairo#L101-L119"
+     }
     },
     {
      "scheme": "Falcon",
@@ -8114,7 +8240,16 @@
      },
      "since_source": "https://voyager.online/class/0xa60c75061c9650d7f15e11e1bb687917da5bddf23a36eeddee24b2611d6754",
      "level": 1,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "classical_pq",
+      "with": [
+       "ECDSA (Stark curve)",
+       "Falcon-512"
+      ],
+      "optional": true,
+      "source": "https://github.com/starknet-innovation/bramble/blob/00fbc0a337dfcdd5602e0b4de4e7b43b78acc8e8/contracts/pq-account/crates/account/src/signature.cairo#L101-L119"
+     }
     },
     {
      "scheme": "SLH-DSA (BLAKE2s)",
@@ -8134,7 +8269,14 @@
       "zh": "starknet.js 支持签名的两个账户类。不是 FIPS 205：哈希函数换成了 BLAKE2s。没有审计。"
      },
      "since_source": "https://voyager.online/class/0x07447ab103ca93652ba42729ff22f60f68784a7b57ac4383b71be5a159b3bd9",
-     "level": null
+     "level": null,
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "SLH-DSA-128s (BLAKE2s)"
+      ],
+      "source": "https://github.com/starknet-foundation/starknet.js/blob/1f3f22c5f10782c66d6c280728f0bab5f6fa96b8/__mocks__/cairo/slhDsaAccount/OZslhBlake2s128sCode.tar.gz"
+     }
     }
    ],
    "intro": {
@@ -8859,7 +9001,14 @@
      "since_source": "https://lora.algokit.io/mainnet/block/64318659",
      "since_date": "2026-08-22",
      "level": 5,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "Falcon-1024"
+      ],
+      "source": "https://github.com/algorand/go-algorand/blob/395260b9073211c64c0d45d33f4dc9e0c92c2a27/data/transactions/verify/txn.go#L447-L457"
+     }
     },
     {
      "scheme": "ML-DSA",
@@ -8879,7 +9028,14 @@
       "zh": "预览网络 FNet 上的原生账户。主网没有。"
      },
      "since_source": "https://lora.algokit.io/fnet/block/27796324",
-     "level": null
+     "level": null,
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA"
+      ],
+      "source": "https://github.com/algorand/go-algorand/blob/395260b9073211c64c0d45d33f4dc9e0c92c2a27/data/transactions/verify/txn.go#L447-L457"
+     }
     },
     {
      "scheme": "Falcon",
@@ -8900,7 +9056,14 @@
       "zh": "预览网络 FNet 上的原生账户。主网没有；也不是 FN-DSA。"
      },
      "since_source": "https://lora.algokit.io/fnet/block/27796324",
-     "level": null
+     "level": null,
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "Falcon-512"
+      ],
+      "source": "https://github.com/algorand/go-algorand/blob/395260b9073211c64c0d45d33f4dc9e0c92c2a27/data/transactions/verify/txn.go#L447-L457"
+     }
     }
    ],
    "intro": {
@@ -9246,7 +9409,14 @@
      },
      "since_source": "https://explorer.nervos.org/transaction/0x4598d00df2f3dc8bc40eee38689a539c94f6cc3720b7a2a6746736daa60f500a",
      "level": 1,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "SLH-DSA-SHA2-128s"
+      ],
+      "source": "https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/a4c988a3ca2165581469b440f99aa4c8835abe35/contracts/c-sphincs-all-in-one-lock/ckb-sphincsplus-root-lock.c#L152-L186"
+     }
     },
     {
      "scheme": "SLH-DSA",
@@ -9264,7 +9434,14 @@
      "source": "https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/a4c988a3ca2165581469b440f99aa4c8835abe35/crates/ckb-fips205-utils/src/verifying.rs#L60-L76",
      "since_source": "https://explorer.nervos.org/transaction/0x4598d00df2f3dc8bc40eee38689a539c94f6cc3720b7a2a6746736daa60f500a",
      "level": 1,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "SLH-DSA-SHA2-128f"
+      ],
+      "source": "https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/a4c988a3ca2165581469b440f99aa4c8835abe35/contracts/c-sphincs-all-in-one-lock/ckb-sphincsplus-root-lock.c#L152-L186"
+     }
     },
     {
      "scheme": "SLH-DSA",
@@ -9282,7 +9459,14 @@
      "source": "https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/a4c988a3ca2165581469b440f99aa4c8835abe35/crates/ckb-fips205-utils/src/verifying.rs#L111-L127",
      "since_source": "https://explorer.nervos.org/transaction/0x4598d00df2f3dc8bc40eee38689a539c94f6cc3720b7a2a6746736daa60f500a",
      "level": 3,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "SLH-DSA-SHA2-192s"
+      ],
+      "source": "https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/a4c988a3ca2165581469b440f99aa4c8835abe35/contracts/c-sphincs-all-in-one-lock/ckb-sphincsplus-root-lock.c#L152-L186"
+     }
     },
     {
      "scheme": "SLH-DSA",
@@ -9300,7 +9484,14 @@
      "source": "https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/a4c988a3ca2165581469b440f99aa4c8835abe35/crates/ckb-fips205-utils/src/verifying.rs#L94-L110",
      "since_source": "https://explorer.nervos.org/transaction/0x4598d00df2f3dc8bc40eee38689a539c94f6cc3720b7a2a6746736daa60f500a",
      "level": 3,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "SLH-DSA-SHA2-192f"
+      ],
+      "source": "https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/a4c988a3ca2165581469b440f99aa4c8835abe35/contracts/c-sphincs-all-in-one-lock/ckb-sphincsplus-root-lock.c#L152-L186"
+     }
     },
     {
      "scheme": "SLH-DSA",
@@ -9318,7 +9509,14 @@
      "source": "https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/a4c988a3ca2165581469b440f99aa4c8835abe35/crates/ckb-fips205-utils/src/verifying.rs#L145-L161",
      "since_source": "https://explorer.nervos.org/transaction/0x4598d00df2f3dc8bc40eee38689a539c94f6cc3720b7a2a6746736daa60f500a",
      "level": 5,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "SLH-DSA-SHA2-256s"
+      ],
+      "source": "https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/a4c988a3ca2165581469b440f99aa4c8835abe35/contracts/c-sphincs-all-in-one-lock/ckb-sphincsplus-root-lock.c#L152-L186"
+     }
     },
     {
      "scheme": "SLH-DSA",
@@ -9336,7 +9534,14 @@
      "source": "https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/a4c988a3ca2165581469b440f99aa4c8835abe35/crates/ckb-fips205-utils/src/verifying.rs#L128-L144",
      "since_source": "https://explorer.nervos.org/transaction/0x4598d00df2f3dc8bc40eee38689a539c94f6cc3720b7a2a6746736daa60f500a",
      "level": 5,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "SLH-DSA-SHA2-256f"
+      ],
+      "source": "https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/a4c988a3ca2165581469b440f99aa4c8835abe35/contracts/c-sphincs-all-in-one-lock/ckb-sphincsplus-root-lock.c#L152-L186"
+     }
     },
     {
      "scheme": "SLH-DSA",
@@ -9354,7 +9559,14 @@
      "source": "https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/a4c988a3ca2165581469b440f99aa4c8835abe35/crates/ckb-fips205-utils/src/verifying.rs#L179-L195",
      "since_source": "https://explorer.nervos.org/transaction/0x4598d00df2f3dc8bc40eee38689a539c94f6cc3720b7a2a6746736daa60f500a",
      "level": 1,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "SLH-DSA-SHAKE-128s"
+      ],
+      "source": "https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/a4c988a3ca2165581469b440f99aa4c8835abe35/contracts/c-sphincs-all-in-one-lock/ckb-sphincsplus-root-lock.c#L152-L186"
+     }
     },
     {
      "scheme": "SLH-DSA",
@@ -9372,7 +9584,14 @@
      "source": "https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/a4c988a3ca2165581469b440f99aa4c8835abe35/crates/ckb-fips205-utils/src/verifying.rs#L162-L178",
      "since_source": "https://explorer.nervos.org/transaction/0x4598d00df2f3dc8bc40eee38689a539c94f6cc3720b7a2a6746736daa60f500a",
      "level": 1,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "SLH-DSA-SHAKE-128f"
+      ],
+      "source": "https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/a4c988a3ca2165581469b440f99aa4c8835abe35/contracts/c-sphincs-all-in-one-lock/ckb-sphincsplus-root-lock.c#L152-L186"
+     }
     },
     {
      "scheme": "SLH-DSA",
@@ -9390,7 +9609,14 @@
      "source": "https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/a4c988a3ca2165581469b440f99aa4c8835abe35/crates/ckb-fips205-utils/src/verifying.rs#L213-L229",
      "since_source": "https://explorer.nervos.org/transaction/0x4598d00df2f3dc8bc40eee38689a539c94f6cc3720b7a2a6746736daa60f500a",
      "level": 3,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "SLH-DSA-SHAKE-192s"
+      ],
+      "source": "https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/a4c988a3ca2165581469b440f99aa4c8835abe35/contracts/c-sphincs-all-in-one-lock/ckb-sphincsplus-root-lock.c#L152-L186"
+     }
     },
     {
      "scheme": "SLH-DSA",
@@ -9408,7 +9634,14 @@
      "source": "https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/a4c988a3ca2165581469b440f99aa4c8835abe35/crates/ckb-fips205-utils/src/verifying.rs#L196-L212",
      "since_source": "https://explorer.nervos.org/transaction/0x4598d00df2f3dc8bc40eee38689a539c94f6cc3720b7a2a6746736daa60f500a",
      "level": 3,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "SLH-DSA-SHAKE-192f"
+      ],
+      "source": "https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/a4c988a3ca2165581469b440f99aa4c8835abe35/contracts/c-sphincs-all-in-one-lock/ckb-sphincsplus-root-lock.c#L152-L186"
+     }
     },
     {
      "scheme": "SLH-DSA",
@@ -9426,7 +9659,14 @@
      "source": "https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/a4c988a3ca2165581469b440f99aa4c8835abe35/crates/ckb-fips205-utils/src/verifying.rs#L247-L263",
      "since_source": "https://explorer.nervos.org/transaction/0x4598d00df2f3dc8bc40eee38689a539c94f6cc3720b7a2a6746736daa60f500a",
      "level": 5,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "SLH-DSA-SHAKE-256s"
+      ],
+      "source": "https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/a4c988a3ca2165581469b440f99aa4c8835abe35/contracts/c-sphincs-all-in-one-lock/ckb-sphincsplus-root-lock.c#L152-L186"
+     }
     },
     {
      "scheme": "SLH-DSA",
@@ -9444,7 +9684,14 @@
      "source": "https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/a4c988a3ca2165581469b440f99aa4c8835abe35/crates/ckb-fips205-utils/src/verifying.rs#L230-L246",
      "since_source": "https://explorer.nervos.org/transaction/0x4598d00df2f3dc8bc40eee38689a539c94f6cc3720b7a2a6746736daa60f500a",
      "level": 5,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "SLH-DSA-SHAKE-256f"
+      ],
+      "source": "https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/a4c988a3ca2165581469b440f99aa4c8835abe35/contracts/c-sphincs-all-in-one-lock/ckb-sphincsplus-root-lock.c#L152-L186"
+     }
     }
    ],
    "agility_note": {
@@ -9706,7 +9953,14 @@
      "since_tag": "fork",
      "since_source": "https://api.abcscan.io/api/abc/v1/web/blockinfo?blocknum=267120",
      "level": 1,
-     "level_by": "project"
+     "level_by": "project",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "Rainbow(16,72,8,48)"
+      ],
+      "source": "https://github.com/RAQ-coin/Raqcoin/blob/12abb0cf9a12c34a324e48a55b358e973d36a8f4/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L1786-L1797"
+     }
     },
     {
      "scheme": "Rainbow",
@@ -9726,7 +9980,14 @@
      "since_tag": "fork",
      "since_source": "https://api.abcscan.io/api/abc/v1/web/blockinfo?blocknum=267120",
      "level": 3,
-     "level_by": "project"
+     "level_by": "project",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "Rainbow(256,104,8,64)"
+      ],
+      "source": "https://github.com/RAQ-coin/Raqcoin/blob/12abb0cf9a12c34a324e48a55b358e973d36a8f4/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L1786-L1797"
+     }
     },
     {
      "scheme": "Rainbow",
@@ -9746,7 +10007,14 @@
      "since_tag": "fork",
      "since_source": "https://api.abcscan.io/api/abc/v1/web/blockinfo?blocknum=267120",
      "level": 5,
-     "level_by": "project"
+     "level_by": "project",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "Rainbow(256,148,8,96)"
+      ],
+      "source": "https://github.com/RAQ-coin/Raqcoin/blob/12abb0cf9a12c34a324e48a55b358e973d36a8f4/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L1786-L1797"
+     }
     },
     {
      "scheme": "UOV",
@@ -9766,7 +10034,14 @@
      "since_tag": "fork",
      "since_source": "https://api.abcscan.io/api/abc/v1/web/blockinfo?blocknum=267120",
      "level": 1,
-     "level_by": "project"
+     "level_by": "project",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "UOV(256,112,44)"
+      ],
+      "source": "https://github.com/RAQ-coin/Raqcoin/blob/12abb0cf9a12c34a324e48a55b358e973d36a8f4/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L1786-L1797"
+     }
     },
     {
      "scheme": "UOV",
@@ -9786,7 +10061,14 @@
      "since_tag": "fork",
      "since_source": "https://api.abcscan.io/api/abc/v1/web/blockinfo?blocknum=267120",
      "level": 3,
-     "level_by": "project"
+     "level_by": "project",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "UOV(256,184,72)"
+      ],
+      "source": "https://github.com/RAQ-coin/Raqcoin/blob/12abb0cf9a12c34a324e48a55b358e973d36a8f4/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L1786-L1797"
+     }
     },
     {
      "scheme": "UOV",
@@ -9806,7 +10088,14 @@
      "since_tag": "fork",
      "since_source": "https://api.abcscan.io/api/abc/v1/web/blockinfo?blocknum=267120",
      "level": 5,
-     "level_by": "project"
+     "level_by": "project",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "UOV(256,244,96)"
+      ],
+      "source": "https://github.com/RAQ-coin/Raqcoin/blob/12abb0cf9a12c34a324e48a55b358e973d36a8f4/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L1786-L1797"
+     }
     },
     {
      "scheme": "Rainbow + UOV",
@@ -9830,7 +10119,16 @@
      "combo": "and",
      "since_source": "https://api.abcscan.io/api/abc/v1/web/blockinfo?blocknum=267120",
      "level": 5,
-     "level_by": "project"
+     "level_by": "project",
+     "signed_by": {
+      "kind": "pq_pq",
+      "with": [
+       "Rainbow(256,148,8,96)",
+       "UOV(256,244,96)"
+      ],
+      "same_math": true,
+      "source": "https://github.com/RAQ-coin/Raqcoin/blob/12abb0cf9a12c34a324e48a55b358e973d36a8f4/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L1746-L1785"
+     }
     },
     {
      "scheme": "Rainbow",
@@ -9862,7 +10160,14 @@
      "since_tag": "genesis",
      "param_tag": "r2",
      "since_source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/main.cpp#L2840",
-     "level": null
+     "level": null,
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "Rainbow(16,32,32,32)"
+      ],
+      "source": "https://github.com/RAQ-coin/Raqcoin/blob/12abb0cf9a12c34a324e48a55b358e973d36a8f4/src/key.cpp#L110-L115"
+     }
     }
    ],
    "scheme_label": {
@@ -10190,7 +10495,14 @@
       "zh": "一次性：每次花费都要把找零转到新地址。源自 XMSS 参考代码，编码为 Mochimo 专用格式；是否与 RFC 8391 字节兼容未确认。"
      },
      "since_source": "https://github.com/mochimodev/mochimo/wiki",
-     "level": null
+     "level": null,
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "WOTS+"
+      ],
+      "source": "https://github.com/mochimodev/mochimo/blob/bbbaceabe5c21b5d8a094cf34c050d28e4ae93f4/src/tx.c#L667-L694"
+     }
     }
    ],
    "intro": {
@@ -10887,7 +11199,14 @@
       "zh": "早于 RFC 8391 与 SP 800-208 的 XMSS，非标准参数"
      },
      "since_source": "https://github.com/theQRL/QRL/blob/0c2b205d3798a72e84ec4ddd9f8d8fa9ea17df9b/src/qrl/core/genesis.yml#L5",
-     "level": null
+     "level": null,
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "XMSS (SHAKE-128)"
+      ],
+      "source": "https://github.com/theQRL/QRL/blob/0c2b205d3798a72e84ec4ddd9f8d8fa9ea17df9b/src/qrl/core/txs/Transaction.py#L333-L336"
+     }
     },
     {
      "scheme": "XMSS",
@@ -10912,7 +11231,14 @@
       "zh": "早于 RFC 8391 与 SP 800-208 的 XMSS，非标准参数"
      },
      "since_source": "https://github.com/theQRL/QRL/blob/0c2b205d3798a72e84ec4ddd9f8d8fa9ea17df9b/src/qrl/core/genesis.yml#L5",
-     "level": null
+     "level": null,
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "XMSS (SHA2-256 or SHAKE-256)"
+      ],
+      "source": "https://github.com/theQRL/QRL/blob/0c2b205d3798a72e84ec4ddd9f8d8fa9ea17df9b/src/qrl/core/txs/Transaction.py#L333-L336"
+     }
     },
     {
      "scheme": "ML-DSA",
@@ -10932,7 +11258,14 @@
      },
      "since_source": "https://www.theqrl.org/2/",
      "level": 5,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-87"
+      ],
+      "source": "https://github.com/theQRL/go-zond/blob/7fc537503648d6008f36ab9a8e34bd8ced1c2733/core/types/transaction_signing.go#L150-L178"
+     }
     }
    ],
    "intro": {
@@ -11272,7 +11605,14 @@
      },
      "since_source": "https://explorer.tidecoin.org/block/480ecc7602d8989f32483377ed66381c391dda6215aeef9e80486a7fd3018075",
      "level": 1,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "Falcon-512"
+      ],
+      "source": "https://github.com/tidecoin/tidecoin/blob/e4d42b37913c7cfc89e507130724e90dff466328/src/script/interpreter.cpp#L1487-L1531"
+     }
     },
     {
      "scheme": "Falcon",
@@ -11294,7 +11634,14 @@
      },
      "since_source": "https://github.com/tidecoin/tidecoin/releases/tag/v1.0.0rc1",
      "level": 5,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "Falcon-1024"
+      ],
+      "source": "https://github.com/tidecoin/tidecoin/blob/e4d42b37913c7cfc89e507130724e90dff466328/src/script/interpreter.cpp#L1487-L1531"
+     }
     },
     {
      "scheme": "ML-DSA",
@@ -11315,7 +11662,14 @@
      },
      "since_source": "https://github.com/tidecoin/tidecoin/releases/tag/v1.0.0rc1",
      "level": 2,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-44"
+      ],
+      "source": "https://github.com/tidecoin/tidecoin/blob/e4d42b37913c7cfc89e507130724e90dff466328/src/script/interpreter.cpp#L1487-L1531"
+     }
     },
     {
      "scheme": "ML-DSA",
@@ -11332,7 +11686,14 @@
      "source": "https://github.com/tidecoin/tidecoin/blob/e4d42b37913c7cfc89e507130724e90dff466328/src/pq/pq_scheme.h#L38",
      "since_source": "https://github.com/tidecoin/tidecoin/releases/tag/v1.0.0rc1",
      "level": 3,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-65"
+      ],
+      "source": "https://github.com/tidecoin/tidecoin/blob/e4d42b37913c7cfc89e507130724e90dff466328/src/script/interpreter.cpp#L1487-L1531"
+     }
     },
     {
      "scheme": "ML-DSA",
@@ -11349,7 +11710,14 @@
      "source": "https://github.com/tidecoin/tidecoin/blob/e4d42b37913c7cfc89e507130724e90dff466328/src/pq/pq_scheme.h#L39",
      "since_source": "https://github.com/tidecoin/tidecoin/releases/tag/v1.0.0rc1",
      "level": 5,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-87"
+      ],
+      "source": "https://github.com/tidecoin/tidecoin/blob/e4d42b37913c7cfc89e507130724e90dff466328/src/script/interpreter.cpp#L1487-L1531"
+     }
     }
    ],
    "agility_note": {
@@ -11724,7 +12092,14 @@
       "zh": "项目自研的方案，写在它的白皮书里；不是 NIST 标准算法。代码从 PQRingCT 库 v0.11.11 改来。PQRingCT 从创世起使用，其交易自第 340,000 个区块起被拒绝。地址的密钥封装用第三轮的 Kyber768。"
      },
      "since_source": "https://explorer.pqabelian.io/block/300000",
-     "level": null
+     "level": null,
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "PQRingCTX"
+      ],
+      "source": "https://github.com/pqabelian/pqringctx/blob/a5290eb8e5b8e6f9e58e53042d63df65874a080e/mlptransaction.go#L905-L962"
+     }
     }
    ],
    "intro": {
@@ -11996,7 +12371,14 @@
      },
      "param_tag": "pre",
      "since_source": "https://github.com/demlabs-cellframe/dap-sdk/commit/e21427404c90042ba61f2149ab6c1a69e2de802d",
-     "level": null
+     "level": null,
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "Dilithium"
+      ],
+      "source": "https://github.com/demlabs-cellframe/cellframe-sdk/blob/8b51359dd72820e3d192b2d37a24e78334a654a2/modules/net/dap_chain_ledger.c#L8191-L8193"
+     }
     },
     {
      "scheme": "Falcon",
@@ -12018,7 +12400,14 @@
      "param_tag": "pre",
      "since_source": "https://github.com/demlabs-cellframe/dap-sdk/commit/09541430ef5ddeae0a8c2b46633ab38baddb95a1",
      "level": 1,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "Falcon-512"
+      ],
+      "source": "https://github.com/demlabs-cellframe/cellframe-sdk/blob/8b51359dd72820e3d192b2d37a24e78334a654a2/modules/net/dap_chain_ledger.c#L8191-L8193"
+     }
     },
     {
      "scheme": "Falcon",
@@ -12040,7 +12429,14 @@
      "param_tag": "pre",
      "since_source": "https://github.com/demlabs-cellframe/dap-sdk/commit/09541430ef5ddeae0a8c2b46633ab38baddb95a1",
      "level": 5,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "Falcon-1024"
+      ],
+      "source": "https://github.com/demlabs-cellframe/cellframe-sdk/blob/8b51359dd72820e3d192b2d37a24e78334a654a2/modules/net/dap_chain_ledger.c#L8191-L8193"
+     }
     },
     {
      "scheme": "SPHINCS+",
@@ -12061,7 +12457,14 @@
      },
      "param_tag": "pre",
      "since_source": "https://github.com/demlabs-cellframe/dap-sdk/commit/0b944197f30354f1190ee01ed3a751c4399d356f",
-     "level": null
+     "level": null,
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "SPHINCS+"
+      ],
+      "source": "https://github.com/demlabs-cellframe/cellframe-sdk/blob/8b51359dd72820e3d192b2d37a24e78334a654a2/modules/net/dap_chain_ledger.c#L8191-L8193"
+     }
     },
     {
      "param_std": false,
@@ -12088,6 +12491,13 @@
      "track_text": {
       "en": "published in 2013, never in the NIST competition",
       "zh": "2013 年公开发表，没有参加 NIST 评选"
+     },
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "BLISS"
+      ],
+      "source": "https://github.com/demlabs-cellframe/cellframe-sdk/blob/8b51359dd72820e3d192b2d37a24e78334a654a2/modules/net/dap_chain_ledger.c#L8191-L8193"
      }
     },
     {
@@ -12112,6 +12522,13 @@
      "track_text": {
       "en": "NIST round 2 candidate, not advanced (2020)",
       "zh": "NIST 第 2 轮候选，2020 年没有进入第 3 轮"
+     },
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "qTESLA"
+      ],
+      "source": "https://github.com/demlabs-cellframe/cellframe-sdk/blob/8b51359dd72820e3d192b2d37a24e78334a654a2/modules/net/dap_chain_ledger.c#L8191-L8193"
      }
     },
     {
@@ -12146,6 +12563,13 @@
      "track_text": {
       "en": "NIST round 3 alternate, not selected (2022)",
       "zh": "NIST 第 3 轮备选，2022 年未被选用"
+     },
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "Picnic"
+      ],
+      "source": "https://github.com/demlabs-cellframe/cellframe-sdk/blob/8b51359dd72820e3d192b2d37a24e78334a654a2/modules/net/dap_chain_ledger.c#L8191-L8193"
      }
     }
    ],
@@ -12413,7 +12837,15 @@
      "since_source": "https://quantumscan.com/block/3426263",
      "since_date": "2026-02-03",
      "level": 2,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "classical_pq",
+      "with": [
+       "Ed25519",
+       "ML-DSA-44"
+      ],
+      "source": "https://github.com/quantumcoinproject/circl/blob/57ce7ca0b2eda9c9277790eb76ecacf16a3c28c9/sign/hybridedmldsaslhdsa/hybridedmldsaslhdsa.go#L510-L525"
+     }
     },
     {
      "scheme": "Ed25519 + ML-DSA-87 + SLH-DSA",
@@ -12436,7 +12868,17 @@
      "since_source": "https://github.com/quantumcoinproject/quantum-coin-go/blob/v2.0.86/crypto/cryptobase/cryptobase.go#L290-L307",
      "since_date": "2026-02-03",
      "level": 5,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "classical_pq_pq",
+      "with": [
+       "Ed25519",
+       "ML-DSA-87",
+       "SLH-DSA-SHAKE-256s"
+      ],
+      "same_math": false,
+      "source": "https://github.com/quantumcoinproject/circl/blob/57ce7ca0b2eda9c9277790eb76ecacf16a3c28c9/sign/hybridedmldsaslhdsa5/hybridedmldsaslhdsa5.go#L361-L375"
+     }
     },
     {
      "scheme": "Ed25519 + ML-DSA-44 + SLH-DSA",
@@ -12458,7 +12900,17 @@
      "combo": "and",
      "since_source": "https://github.com/quantumcoinproject/quantum-coin-go/blob/v2.0.86/crypto/cryptobase/cryptobase.go#L290-L307",
      "since_date": "2026-02-03",
-     "level": null
+     "level": null,
+     "signed_by": {
+      "kind": "classical_pq_pq",
+      "with": [
+       "Ed25519",
+       "ML-DSA-44",
+       "SLH-DSA-SHAKE-256f"
+      ],
+      "same_math": false,
+      "source": "https://github.com/quantumcoinproject/circl/blob/57ce7ca0b2eda9c9277790eb76ecacf16a3c28c9/sign/hybridedmldsaslhdsa/hybridedmldsaslhdsa.go#L383-L396"
+     }
     },
     {
      "scheme": "Ed25519 + Dilithium2",
@@ -12482,7 +12934,15 @@
      "since_tag": "genesis",
      "since_date": "2023-12-31",
      "since_source": "https://quantumscan.com/block/1/txn/page",
-     "level": null
+     "level": null,
+     "signed_by": {
+      "kind": "classical_pq",
+      "with": [
+       "Ed25519",
+       "Dilithium2"
+      ],
+      "source": "https://github.com/quantumcoinproject/circl/blob/57ce7ca0b2eda9c9277790eb76ecacf16a3c28c9/sign/hybrideds/hybrideds.go#L553-L566"
+     }
     },
     {
      "scheme": "Ed25519 + Dilithium2 + SPHINCS+",
@@ -12503,7 +12963,17 @@
      },
      "combo": "and",
      "param_tag": "pre",
-     "level": null
+     "level": null,
+     "signed_by": {
+      "kind": "classical_pq_pq",
+      "with": [
+       "Ed25519",
+       "Dilithium2",
+       "SPHINCS+-SHAKE-256f"
+      ],
+      "same_math": false,
+      "source": "https://github.com/quantumcoinproject/circl/blob/57ce7ca0b2eda9c9277790eb76ecacf16a3c28c9/sign/hybrideds/hybrideds.go#L390-L406"
+     }
     }
    ],
    "intro": {
@@ -12853,7 +13323,14 @@
       "en": "Not a signature scheme: a lock proven in a STARK. The design is the project's own.",
       "zh": "不是签名算法：用 STARK 证明的锁，设计是项目自己的。"
      },
-     "level": null
+     "level": null,
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "STARK proof"
+      ],
+      "source": "https://github.com/Neptune-Crypto/neptune-core/blob/3fa9546b047f60a70ea6f515c147a21d7593bcdc/neptune-consensus/src/proof_abstractions/verifier.rs#L88-L93"
+     }
     }
    ],
    "intro": {
@@ -13195,7 +13672,14 @@
      },
      "since_source": "https://github.com/Quantus-Network/chain/releases/tag/v1.0.0-gm",
      "level": 5,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-87"
+      ],
+      "source": "https://github.com/Quantus-Network/chain/blob/156772db039e78ab6abd3f330edb78a62ce658e6/primitives/dilithium-crypto/src/traits.rs#L161-L171"
+     }
     },
     {
      "scheme": "ML-DSA",
@@ -13217,7 +13701,14 @@
      },
      "since_source": "https://github.com/Quantus-Network/chain/releases/tag/v1.0.0-gm",
      "level": 3,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-65"
+      ],
+      "source": "https://github.com/Quantus-Network/chain/blob/156772db039e78ab6abd3f330edb78a62ce658e6/primitives/dilithium-crypto/src/traits.rs#L172-L182"
+     }
     },
     {
      "scheme": "SLH-DSA",
@@ -13481,7 +13972,14 @@
      },
      "since_source": "https://github.com/SystemThreat/xCoin/blob/4e81e950d73e273011594cb7a93babb601b3357b/src/kernel/chainparams.cpp#L82-L86",
      "level": 3,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-65"
+      ],
+      "source": "https://github.com/SystemThreat/xCoin/blob/4e81e950d73e273011594cb7a93babb601b3357b/src/script/interpreter.cpp#L2107-L2118"
+     }
     },
     {
      "scheme": "SLH-DSA",
@@ -13504,7 +14002,14 @@
      },
      "since_source": "https://github.com/SystemThreat/xCoin/blob/4e81e950d73e273011594cb7a93babb601b3357b/src/kernel/chainparams.cpp#L82-L86",
      "level": 1,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "SLH-DSA-SHA2-128s"
+      ],
+      "source": "https://github.com/SystemThreat/xCoin/blob/4e81e950d73e273011594cb7a93babb601b3357b/src/script/interpreter.cpp#L2529-L2538"
+     }
     }
    ],
    "agility_note": {
@@ -13741,7 +14246,14 @@
      },
      "since_source": "https://github.com/qtcchain/qtc/releases/tag/v0.2.0",
      "level": 2,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-44"
+      ],
+      "source": "https://github.com/qtcchain/qtc/blob/0fcae58a017b10d5c0a5793cef39373bca0898c1/src/script/interpreter.cpp#L1173-L1228"
+     }
     },
     {
      "scheme": "SLH-DSA",
@@ -13764,7 +14276,14 @@
      },
      "since_source": "https://github.com/qtcchain/qtc/releases/tag/v0.2.0",
      "level": 1,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "SLH-DSA-SHAKE-128s"
+      ],
+      "source": "https://github.com/qtcchain/qtc/blob/0fcae58a017b10d5c0a5793cef39373bca0898c1/src/script/interpreter.cpp#L1173-L1228"
+     }
     }
    ],
    "agility_note": {
@@ -14040,7 +14559,14 @@
      },
      "since_source": "https://explorer.soqu.org/block-height/1",
      "level": 2,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-44"
+      ],
+      "source": "https://github.com/soqucoin/soqucoin/blob/c7944d8e14e9e50f9e98b61dd72e316408099c51/src/script/interpreter.cpp#L2626-L2683"
+     }
     },
     {
      "scheme": "ML-DSA",
@@ -14401,7 +14927,15 @@
      },
      "since_source": "https://github.com/QANplatform/docs/commit/88be85c98ca254b4fd20ec07df996593cfba94b9",
      "level": 3,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "unknown",
+      "with": [],
+      "looked": {
+       "en": "The node code is not public.",
+       "zh": "节点代码没有公开。"
+      }
+     }
     },
     {
      "scheme": "ML-DSA",
@@ -14849,7 +15383,14 @@
       "zh": "只有第三方 Quantumroot 保险库合约用，协议本身不用。RFC 8554 的一次性签名，不带 LMS 树。演示在测试网上；OPTN 钱包里有实验选项。"
      },
      "since_source": "https://blog.bitjson.com/quantumroot-on-chipnet/",
-     "level": null
+     "level": null,
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "LM-OTS"
+      ],
+      "source": "https://github.com/bitjson/quantumroot/blob/4c512ad16c04aac68defd99ae8e4afd742c06196/quantumroot-schnorr-lm-ots-vault.json#L1167-L1191"
+     }
     }
    ],
    "agility_note": {
@@ -18278,7 +18819,14 @@
      },
      "since_source": "https://www.near.org/blog/near-2026-milestones",
      "level": 3,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-65"
+      ],
+      "source": "https://github.com/near/nearcore/blob/05eea002db4001577d5784b1eda10c1a113ad72b/core/primitives/src/transaction.rs#L1475-L1482"
+     }
     },
     {
      "scheme": "ML-DSA",
@@ -21076,7 +21624,14 @@
       "zh": "项目自述：XMSS 式的默克尔树加 WOTS+，实验性质，没有审计。"
      },
      "since_source": "https://github.com/ton-blockchain/TEPs/issues/618",
-     "level": null
+     "level": null,
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "XMSS"
+      ],
+      "source": "https://github.com/egor-ml-research/ton-xmss-wallet/blob/dd2057d477d16cf5051045db93b9ea25a4a6c3cb/contracts/xmss_wallet.fc#L471"
+     }
     }
    ],
    "agility_note": {
@@ -21756,7 +22311,14 @@
      },
      "since_source": "https://www.sui.io/post-quantum",
      "level": 3,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-65"
+      ],
+      "source": "https://github.com/MystenLabs/sui/blob/a303423c935923b65499483aaf0a6c53b376cf37/crates/sui-types/src/crypto.rs#L1158-L1188"
+     }
     },
     {
      "scheme": "SLH-DSA",
@@ -22939,7 +23501,14 @@
      },
      "since_source": "https://docs.canton.network/global-synchronizer/release-notes/canton-releases/3-7-7",
      "level": 3,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-65"
+      ],
+      "source": "https://github.com/digital-asset/canton/blob/3694e3fb1cbb003008975ad4084381003e6e1af9/community/base/src/main/scala/com/digitalasset/canton/crypto/InteractiveSubmission.scala#L197-L260"
+     }
     }
    ],
    "agility_note": {
@@ -23457,7 +24026,14 @@
      "since_date": "2026-11-11",
      "since_source": "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9484619",
      "level": 3,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-65"
+      ],
+      "source": "https://github.com/RaoFoundation/subtensor/blob/2b776f21d01eab2c6bab28d8157d764448fa9040/runtime/src/hashed_extrinsic.rs#L706-L751"
+     }
     },
     {
      "scheme": "Falcon",
@@ -23479,7 +24055,14 @@
      "since_date": "2026-11-11",
      "since_source": "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9484619",
      "level": 1,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "Falcon-512"
+      ],
+      "source": "https://github.com/RaoFoundation/subtensor/blob/2b776f21d01eab2c6bab28d8157d764448fa9040/runtime/src/hashed_extrinsic.rs#L652-L699"
+     }
     },
     {
      "scheme": "Falcon",
@@ -23497,7 +24080,14 @@
      "since_date": "2026-11-11",
      "since_source": "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9484619",
      "level": 5,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "Falcon-1024"
+      ],
+      "source": "https://github.com/RaoFoundation/subtensor/blob/2b776f21d01eab2c6bab28d8157d764448fa9040/runtime/src/hashed_extrinsic.rs#L652-L699"
+     }
     },
     {
      "scheme": "ML-DSA",
@@ -23518,7 +24108,14 @@
      },
      "since_source": "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9750673",
      "level": 2,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-44"
+      ],
+      "source": "https://github.com/RaoFoundation/subtensor/blob/2b776f21d01eab2c6bab28d8157d764448fa9040/runtime/src/hashed_extrinsic.rs#L333-L360"
+     }
     },
     {
      "scheme": "SLH-DSA",
@@ -23537,7 +24134,14 @@
       "zh": "挂到现有账户上，地址不变。"
      },
      "level": 1,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "SLH-DSA-SHAKE-128s"
+      ],
+      "source": "https://github.com/RaoFoundation/subtensor/blob/2b776f21d01eab2c6bab28d8157d764448fa9040/runtime/src/hashed_extrinsic.rs#L333-L360"
+     }
     },
     {
      "scheme": "ML-DSA",
@@ -23889,7 +24493,14 @@
      },
      "since_source": "https://testnet-croeseid-4.crypto.org:1317/cosmos/base/tendermint/v1beta1/blocks/31227300",
      "level": 3,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-65"
+      ],
+      "source": "https://github.com/crypto-org-chain/cosmos-sdk/blob/1067f555bebf/crypto/keys/mldsa65/key.go#L147-L156"
+     }
     }
    ],
    "agility_note": {
@@ -27050,7 +27661,14 @@
       "zh": "基于 RFC 8391 的参考代码；代码注释写明这个参数集不在 RFC 8391 里。有状态：每把密钥 32 个一次性名额，重复使用编号会失效；目前最后一个名额签出的签名无效（议题 #389）。P2TR 的脚本里也能验，但只有 P2MR 没有椭圆曲线密钥这条路。默认仍是 P2TR。"
      },
      "since_source": "https://blockbook.pearlresearch.ai/api/v2/tx/1fc2168472af90dfbcd9cd6392b914c40150ce5eedaefa5d0bd60a02fbaa2b53",
-     "level": null
+     "level": null,
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "XMSS-SHAKE256_5_256"
+      ],
+      "source": "https://github.com/pearl-research-labs/pearl/blob/c205b5e5737f4ba5a82b37464a9b46d1860519a9/node/txscript/opcode.go#L2094-L2103"
+     }
     }
    ],
    "intro": {
@@ -27447,7 +28065,14 @@
      },
      "since_source": "https://quantum-rpc.splendor.org/block/1",
      "level": 3,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-65"
+      ],
+      "source": "https://github.com/Splendor-Protocol/splendor-quantum-blockchain/blob/9321102e9f19d480d94adb68a6cdc1eafc00ede9/core/types/transaction.go#L254-L266"
+     }
     },
     {
      "scheme": "SLH-DSA",
@@ -27786,7 +28411,14 @@
      },
      "basis": "FIPS 205",
      "since_source": "https://github.com/Qbit-Org/qbit/blob/d868462af42b38820c22ecf3d9016e775d922bb6/src/kernel/chainparams.cpp#L152-L199",
-     "level": null
+     "level": null,
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "SLH-DSA-SHA2-128s-bounded30"
+      ],
+      "source": "https://github.com/Qbit-Org/qbit/blob/0439a7e5b37fb3f7e4ddfb735b68961445a882c8/src/script/interpreter.cpp#L413-L445"
+     }
     }
    ],
    "intro": {
@@ -28070,7 +28702,14 @@
      },
      "since_source": "https://discrete.cash/",
      "level": 3,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-65"
+      ],
+      "source": "https://github.com/discretecoin/discrete/blob/104032ead03515def3283d313fa69880fb8d8349/src/CryptoNoteCore/PqValidation.cpp#L504-L512"
+     }
     }
    ],
    "intro": {
@@ -28346,7 +28985,14 @@
      },
      "since_source": "https://github.com/dilithion/dilithion/blob/c4771b50798ef7be7c3bf8d7355187d7f5f417c2/README.md",
      "level": 3,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-65"
+      ],
+      "source": "https://github.com/dilithion/dilithion/blob/1a1615daa3d575bbe68dcee771aba074d040f596/src/script/interpreter.cpp#L105-L114"
+     }
     }
    ],
    "intro": {
@@ -28695,7 +29341,14 @@
       "zh": "不是签名算法：花费时带一份新的 256 位秘密值原像证明。FROST-GKR 是项目自己的，建立在已发表的部件（sumcheck、GKR、FRI-Binius、Poseidon2b 哈希）上。节点身份只用 Ed25519。"
      },
      "since_source": "https://github.com/ignotusnemo/parano1d/blob/bf9175a2aa8a95998e8b25c8ae9ce7ac03eed1f2/noid_chain/src/consensus/genesis.rs#L23",
-     "level": null
+     "level": null,
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "FROST-GKR proof"
+      ],
+      "source": "https://github.com/ignotusnemo/parano1d/blob/6a483f5d9510a7cceec9dbc9df73793f5eda38d2/noid_gkr/src/zk_authorization.rs#L1314-L1318"
+     }
     }
    ],
    "intro": {
@@ -29188,7 +29841,14 @@
       "zh": "交易类型 0x50，推荐使用；账户默认仍是 secp256k1。"
      },
      "level": 3,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-65"
+      ],
+      "source": "https://git.aere.network/aere-network/aere-node/src/commit/17c109b6e74eae375b6a4de4576e4735d2953ec8/anchor/ethereum/core/src/main/java/org/hyperledger/besu/ethereum/mainnet/MainnetTransactionValidator.java#L369-L372"
+     }
     },
     {
      "scheme": "ML-DSA",
@@ -29205,7 +29865,14 @@
      "since_tag": "fork",
      "source": "https://git.aere.network/aere-network/aere-node/src/commit/17c109b6e74eae375b6a4de4576e4735d2953ec8/anchor/datatypes/src/main/java/org/hyperledger/besu/datatypes/AerePqAlgorithm.java#L29",
      "level": 2,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-44"
+      ],
+      "source": "https://git.aere.network/aere-network/aere-node/src/commit/17c109b6e74eae375b6a4de4576e4735d2953ec8/anchor/ethereum/core/src/main/java/org/hyperledger/besu/ethereum/mainnet/MainnetTransactionValidator.java#L369-L372"
+     }
     },
     {
      "scheme": "ML-DSA",
@@ -29222,7 +29889,14 @@
      "since_tag": "fork",
      "source": "https://git.aere.network/aere-network/aere-node/src/commit/17c109b6e74eae375b6a4de4576e4735d2953ec8/anchor/datatypes/src/main/java/org/hyperledger/besu/datatypes/AerePqAlgorithm.java#L33",
      "level": 5,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-87"
+      ],
+      "source": "https://git.aere.network/aere-network/aere-node/src/commit/17c109b6e74eae375b6a4de4576e4735d2953ec8/anchor/ethereum/core/src/main/java/org/hyperledger/besu/ethereum/mainnet/MainnetTransactionValidator.java#L369-L372"
+     }
     },
     {
      "scheme": "Falcon",
@@ -29309,8 +29983,8 @@
    "stage": 5,
    "stage_label": "Mainnet default",
    "algo": {
-    "en": "Hybrid: classical + ML-DSA-87 (FIPS 204), both required",
-    "zh": "混合签名：经典签名 + ML-DSA-87（FIPS 204），两者都必需"
+    "en": "Hybrid: classical + ML-DSA-87 (FIPS 204), both required on the Cosmos lane; EVM transactions use ECDSA alone inside a window that both signatures open",
+    "zh": "混合签名：经典签名 + ML-DSA-87（FIPS 204），Cosmos 通道两者都必需；EVM 交易在由两个签名打开的窗口内只用 ECDSA"
    },
    "algo_chips": [
     "fips204",
@@ -29716,13 +30390,21 @@
      "since_tag": "genesis",
      "source": "https://github.com/qorechain/qorechain-core/blob/ce5fcd1ad3185ac70b75b3e85ee0950f02d69783/pqc/src/dilithium.rs#L63-L66",
      "note": {
-      "en": "Required together with the classical signature. EVM transactions need it only since v3.2.0 (2026-09-25); before that the EVM lane did not check it.",
-      "zh": "要和传统签名一起提供。EVM 交易自 v3.2.0（2026-09-25）起才要求；此前 EVM 通道不检查。"
+      "en": "On the Cosmos lane every transfer needs both. EVM transactions are signed with ECDSA alone inside a time-limited window, which a transaction signed with both opens (since 2026-09-25).",
+      "zh": "Cosmos 通道的每笔转账两个签名都要。EVM 交易在限时窗口内只用 ECDSA 签，窗口要先由带两个签名的交易打开（2026-09-25 起）。"
      },
      "since_source": "https://rpc.qore.host/block?height=1",
      "combo": "and",
      "level": 5,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "classical_pq",
+      "with": [
+       "ECDSA (secp256k1)",
+       "ML-DSA-87"
+      ],
+      "source": "https://github.com/qorechain/qorechain-core/blob/ce5fcd1ad3185ac70b75b3e85ee0950f02d69783/x/pqc/ante_hybrid.go#L307-L338"
+     }
     },
     {
      "scheme": "ML-DSA",
@@ -29763,7 +30445,15 @@
       "zh": "只用作量子保险库的备用密钥。主网已有这部分代码，还不能新建保险库。"
      },
      "level": 1,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "unknown",
+      "with": [],
+      "looked": {
+       "en": "The vault module is not in the project's public repository; only its documents describe the recovery key.",
+       "zh": "金库模块不在项目的公开代码库里，只有文档写到这把恢复密钥。"
+      }
+     }
     }
    ],
    "intro": {
@@ -30050,7 +30740,14 @@
       "zh": "BouncyCastle GMSS 的普通 Winternitz 一次性签名，不是 WOTS+。"
      },
      "since_source": "https://minimaglobal.substack.com/p/the-quantum-reckoning-has-a-deadline",
-     "level": null
+     "level": null,
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "TreeKey (Winternitz)"
+      ],
+      "source": "https://github.com/minima-global/Minima/blob/52542f25605a28a776e9b3b43b0808a05dceab01/src/org/minima/objects/keys/TreeKey.java#L185-L212"
+     }
     },
     {
      "scheme": "TreeKey",
@@ -30069,7 +30766,14 @@
       "en": "The project's own key tree over the one-time keys: 262,144 signatures per default key.",
       "zh": "项目自己在一次性密钥之上设计的密钥树：默认每把密钥可签 262,144 次。"
      },
-     "level": null
+     "level": null,
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "TreeKey (Winternitz)"
+      ],
+      "source": "https://github.com/minima-global/Minima/blob/52542f25605a28a776e9b3b43b0808a05dceab01/src/org/minima/objects/keys/TreeKey.java#L185-L212"
+     }
     }
    ],
    "intro": {
@@ -30451,7 +31155,14 @@
      },
      "param_tag": "pre",
      "since_source": "https://quantaureum.com/explorer/block/0/",
-     "level": null
+     "level": null,
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "Dilithium3"
+      ],
+      "source": "https://github.com/Quantaureum/qau/blob/09ddf8eb9b1261df8c67e7c2799ea7734e3faad9/encoding/transaction_authorization.go#L121-L143"
+     }
     }
    ],
    "intro": {
@@ -32062,7 +32773,14 @@
      },
      "since_source": "https://governance.aptosfoundation.org/proposal/208",
      "level": 1,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "SLH-DSA-SHA2-128s"
+      ],
+      "source": "https://github.com/aptos-labs/aptos-core/blob/74dacabf79704b88a91c6f3da218bfa1f6a50fe8/types/src/transaction/authenticator.rs#L1636-L1639"
+     }
     },
     {
      "scheme": "ML-DSA",
@@ -34104,7 +34822,14 @@
      },
      "since_source": "https://spotlight.tezos.com/introducing-quantumnet/",
      "level": 2,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-44"
+      ],
+      "source": "https://gitlab.com/tezos/tezos/-/blob/3a99dd82721f2db6ff78e4af5db35ff19b0e0e95/src/lib_crypto/signature_v4.ml#L1113-L1114"
+     }
     },
     {
      "scheme": "SLH-DSA",
@@ -34125,7 +34850,14 @@
       "zh": "tz6 密钥；每个升级后的账户都要登记的救援密钥也用它。属于 Vienna 提案，主网协议里还没有。"
      },
      "level": 1,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "SLH-DSA-SHA2-128s"
+      ],
+      "source": "https://gitlab.com/tezos/tezos/-/blob/3a99dd82721f2db6ff78e4af5db35ff19b0e0e95/src/proto_027_PtVienna/lib_protocol/authenticator_contract.ml#L233-L242"
+     }
     },
     {
      "scheme": "XMSS",
@@ -34145,7 +34877,8 @@
       "zh": "验证者证明配合 STARK 聚合。不是 RFC 8391 或 SP 800-208。"
      },
      "since_source": "https://spotlight.tezos.com/introducing-quantumnet/",
-     "level": null
+     "level": null,
+     "signed_by": null
     }
    ],
    "agility_note": {
@@ -37106,7 +37839,14 @@
      },
      "since_source": "https://net8888cfx.confluxscan.org/transaction/0xf679d792125e8bf398fa32c7362d274e805ed30ecbb107563ed8960911284243",
      "level": 2,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-44"
+      ],
+      "source": "https://github.com/Conflux-Chain/conflux-rust/blob/8d264dc6795fa26c43df087deb1524df1a21d153/crates/primitives/src/transaction/mod.rs#L1256-L1267"
+     }
     },
     {
      "scheme": "FN-DSA",
@@ -37127,7 +37867,14 @@
      },
      "since_source": "https://net8888cfx.confluxscan.org/transaction/0x6e560e1123419fd0e30ccbdbe5fb9ea639007750cce28b1cfd38d31a4f2756d0",
      "level": 1,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "FN-DSA-512"
+      ],
+      "source": "https://github.com/Conflux-Chain/conflux-rust/blob/8d264dc6795fa26c43df087deb1524df1a21d153/crates/primitives/src/transaction/mod.rs#L1256-L1267"
+     }
     },
     {
      "scheme": "SLH-DSA",
@@ -37149,7 +37896,14 @@
      },
      "since_source": "https://net8888cfx.confluxscan.org/transaction/0x7a7c28afef768a847a36c30d7eb40a51589e52019444207a8f6378dfba861e46",
      "level": 1,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "SLH-DSA-SHA2-128s"
+      ],
+      "source": "https://github.com/Conflux-Chain/conflux-rust/blob/8d264dc6795fa26c43df087deb1524df1a21d153/crates/primitives/src/transaction/mod.rs#L1256-L1267"
+     }
     },
     {
      "scheme": "LMS",
@@ -37169,7 +37923,14 @@
       "zh": "方案编号 4；单棵树，没有 HSS。"
      },
      "since_source": "https://net8888cfx.confluxscan.org/transaction/0x3335cdce2c8af505c2dce5cbc5464926617ca858fe5c6879d1c3994da1a5f022",
-     "level": null
+     "level": null,
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "LMS"
+      ],
+      "source": "https://github.com/Conflux-Chain/conflux-rust/blob/8d264dc6795fa26c43df087deb1524df1a21d153/crates/primitives/src/transaction/mod.rs#L1256-L1267"
+     }
     }
    ],
    "agility_note": {
@@ -38683,7 +39444,14 @@
       "zh": "不是签名算法：花费时证明知道哈希原像，没有签名字段。由发行方用 ML-DSA-87 签名的代币还在计划中，主网没有。"
      },
      "since_source": "https://github.com/genoryn/genoryn/blob/6b985fa038fdfb6f05c98cfe3745b85e74b8460c/docs/launch.md#L3",
-     "level": null
+     "level": null,
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "zk-STARK proof"
+      ],
+      "source": "https://github.com/genoryn/genoryn/blob/b0bfd44db341f1cb07ed0391f16101a9beb6cd4e/crates/krypton-core/src/consensus.rs#L257-L271"
+     }
     }
    ],
    "intro": {
@@ -39003,7 +39771,14 @@
       "zh": "不是签名算法。与 Neptune Cash 相同的哈希锁；2026-12-01 新增的查看地址用 192 位强度的变体。"
      },
      "since_source": "https://github.com/neptuneprivacy/xnt-core/blob/626a221196cd3bced1361041780d12cac3b04dc2/xnt-core/src/application/config/network.rs#L52-L55",
-     "level": null
+     "level": null,
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "STARK proof"
+      ],
+      "source": "https://github.com/neptuneprivacy/xnt-core/blob/626a221196cd3bced1361041780d12cac3b04dc2/xnt-core/src/protocol/consensus/transaction/lock_script.rs#L128-L135"
+     }
     }
    ],
    "intro": {
@@ -39853,7 +40628,14 @@
       "zh": "P2QR 输出，单签和多签。代码取自 pq-crystals 参考实现；源码可读，但不是开源许可。"
      },
      "level": 5,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-87"
+      ],
+      "source": "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/consensus/kvanta5p2qr.cpp#L164-L200"
+     }
     }
    ],
    "intro": {
@@ -40194,7 +40976,14 @@
      },
      "since_source": "https://github.com/Mercatura-Official/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/doc/mainnet-v1.0.0.md",
      "level": 3,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-65"
+      ],
+      "source": "https://github.com/Mercatura-Official/Mercatura-Core/blob/b841ad792a4f200d446d655ba2e4547ee815d51a/src/script/interpreter.cpp#L1801-L1815"
+     }
     },
     {
      "scheme": "ML-DSA",
@@ -40216,7 +41005,14 @@
      },
      "since_source": "https://github.com/Mercatura-Official/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/doc/mainnet-v1.0.0.md",
      "level": 3,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-65"
+      ],
+      "source": "https://github.com/Mercatura-Official/Mercatura-Core/blob/b841ad792a4f200d446d655ba2e4547ee815d51a/src/script/pqgroup.cpp#L322-L327"
+     }
     }
    ],
    "intro": {
@@ -40555,7 +41351,15 @@
      },
      "since_source": "https://asentum.com/roadmap",
      "level": 3,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "unknown",
+      "with": [],
+      "looked": {
+       "en": "Only a client kit is public, not the node code that checks a payment.",
+       "zh": "公开的只有客户端工具包，没有验证付款的节点代码。"
+      }
+     }
     }
    ],
    "agility_note": {
@@ -40831,7 +41635,15 @@
      },
      "since_source": "https://medium.com/@retiumchain/retium-moved-to-post-quantum-signatures-6a5ca1ea3fe0",
      "level": 2,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "unknown",
+      "with": [],
+      "looked": {
+       "en": "The node code is not public.",
+       "zh": "节点代码没有公开。"
+      }
+     }
     }
    ],
    "agility_note": {
@@ -41312,7 +42124,14 @@
      "level": 3,
      "level_by": "standard",
      "since_date": "2026-02-03",
-     "since_tag": "genesis"
+     "since_tag": "genesis",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-65"
+      ],
+      "source": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/src/script/interpreter.cpp#L2227-L2275"
+     }
     }
    ],
    "intro": {
@@ -41597,7 +42416,15 @@
      "since_source": "https://github.com/pqch-core/pqch/releases/tag/v1.0.0",
      "combo": "and",
      "level": 2,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "classical_pq",
+      "with": [
+       "Schnorr",
+       "ML-DSA-44"
+      ],
+      "source": "https://github.com/pqch-core/pqch/blob/dc18ad2cba62a64b39b0cb058a298716557f0ff9/src/script/p2mr.cpp#L190-L193"
+     }
     },
     {
      "scheme": "SLH-DSA",
@@ -41620,7 +42447,14 @@
      },
      "since_source": "https://github.com/pqch-core/pqch/releases/tag/v1.0.0",
      "level": 1,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "SLH-DSA-SHA2-128s"
+      ],
+      "source": "https://github.com/pqch-core/pqch/blob/dc18ad2cba62a64b39b0cb058a298716557f0ff9/src/script/p2mr.cpp#L195-L200"
+     }
     }
    ],
    "intro": {
@@ -42089,7 +42923,14 @@
      },
      "since_source": "https://rpc.xion-mainnet-1.burnt.com/block?height=24718000",
      "level": 3,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-65"
+      ],
+      "source": "https://github.com/burnt-labs/cosmos-sdk/blob/857f96de442faaf57145c50f6d4b8d229d9998cb/x/auth/ante/sigverify.go#L405"
+     }
     },
     {
      "scheme": "ML-DSA",
@@ -42515,7 +43356,14 @@
      },
      "since_source": "https://129-221-199-191.sslip.io/rest/cosmos/base/tendermint/v1beta1/blocks/1",
      "level": 2,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-44"
+      ],
+      "source": "https://github.com/pospos191-alt/zetaphy/blob/29fa7d3b14296ceeabc739b5b57f8d3203d54a37/zetaphy-chain/setup-node.sh#L10347-L10350"
+     }
     },
     {
      "scheme": "ML-DSA",
@@ -43215,7 +44063,14 @@
      },
      "since_source": "https://qbxchain.org/news/progress",
      "level": 5,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-87"
+      ],
+      "source": "https://github.com/Rezamoradifar/Quantum-Bitcoin/blob/98e3b962ca2f7f99cdb384d9a74a14a657ba63c0/devnet/lab/protocol.mjs#L194-L202"
+     }
     }
    ],
    "intro": {
@@ -43813,12 +44668,22 @@
      "since_date": "2026-12-14",
      "source": "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/crates/rime-core/src/alg.rs",
      "note": {
-      "en": "In the official wallet's default vault address together with SLH-DSA-128s.",
-      "zh": "官方钱包默认的 vault 地址里与 SLH-DSA-128s 一起使用。"
+      "en": "In the official wallet's default vault address, ML-DSA-65 and SLH-DSA-128s must both sign. In its standard address either one is enough.",
+      "zh": "官方钱包默认的金库地址要 ML-DSA-65 和 SLH-DSA-128s 两个签名都通过；普通地址任选一个就行。"
      },
      "since_source": "https://github.com/rime-network/rime/releases/tag/v0.3.0-t0r1",
      "level": 3,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "pq_pq",
+      "with": [
+       "ML-DSA-65",
+       "SLH-DSA-SHAKE-128s"
+      ],
+      "same_math": false,
+      "optional": true,
+      "source": "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/crates/rime-core/src/keys.rs#L95-L106"
+     }
     },
     {
      "scheme": "SLH-DSA",
@@ -43834,12 +44699,22 @@
      "since_date": "2026-12-14",
      "source": "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/crates/rime-core/src/alg.rs",
      "note": {
-      "en": "In the official wallet's default vault address together with ML-DSA-65.",
-      "zh": "官方钱包默认的 vault 地址里与 ML-DSA-65 一起使用。"
+      "en": "In the official wallet's default vault address, ML-DSA-65 and SLH-DSA-128s must both sign. In its standard address either one is enough.",
+      "zh": "官方钱包默认的金库地址要 ML-DSA-65 和 SLH-DSA-128s 两个签名都通过；普通地址任选一个就行。"
      },
      "since_source": "https://github.com/rime-network/rime/releases/tag/v0.3.0-t0r1",
      "level": 1,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "pq_pq",
+      "with": [
+       "ML-DSA-65",
+       "SLH-DSA-SHAKE-128s"
+      ],
+      "same_math": false,
+      "optional": true,
+      "source": "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/crates/rime-core/src/keys.rs#L95-L106"
+     }
     },
     {
      "scheme": "ML-DSA",
@@ -43860,7 +44735,14 @@
      },
      "since_source": "https://github.com/rime-network/rime/releases/tag/v0.3.0-t0r1",
      "level": 5,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-87"
+      ],
+      "source": "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/crates/rime-core/src/witness.rs#L105-L118"
+     }
     },
     {
      "scheme": "SLH-DSA",
@@ -43881,7 +44763,14 @@
      },
      "since_source": "https://github.com/rime-network/rime/releases/tag/v0.3.0-t0r1",
      "level": 3,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "SLH-DSA-SHAKE-192s / 256s"
+      ],
+      "source": "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/crates/rime-core/src/witness.rs#L105-L118"
+     }
     }
    ],
    "audit": {
@@ -44176,7 +45065,14 @@
      },
      "since_source": "https://neuralenginebyte.org/#/explorer/block/41940",
      "level": 1,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "SLH-DSA-SHA2-128s"
+      ],
+      "source": "https://github.com/SilasEigen/neb/blob/2640e4c43a8db5a168accf7191d5aa3693468fb3/node/crates/neb-chain/src/keys.rs#L52-L54"
+     }
     },
     {
      "scheme": "Ed25519 + ML-DSA-65",
@@ -44198,7 +45094,15 @@
      "since_source": "https://neuralenginebyte.org/#/explorer/block/41940",
      "level": 3,
      "level_by": "standard",
-     "combo": "and"
+     "combo": "and",
+     "signed_by": {
+      "kind": "classical_pq",
+      "with": [
+       "Ed25519",
+       "ML-DSA-65"
+      ],
+      "source": "https://github.com/SilasEigen/neb/blob/2640e4c43a8db5a168accf7191d5aa3693468fb3/node/crates/neb-chain/src/keys.rs#L55-L63"
+     }
     }
    ],
    "audit": {
@@ -45864,7 +46768,14 @@
      "since_tag": "genesis",
      "since_source": "https://btxscan.io/block/1",
      "level": 2,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-44"
+      ],
+      "source": "https://github.com/btxchain/btx/blob/92c2a3dee5506cc10908a860c32967eec6884a00/src/script/interpreter.cpp#L1185-L1218"
+     }
     },
     {
      "scheme": "SLH-DSA",
@@ -45886,7 +46797,14 @@
      "since_tag": "genesis",
      "since_source": "https://btxscan.io/block/1",
      "level": 1,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "SLH-DSA-SHAKE-128s"
+      ],
+      "source": "https://github.com/btxchain/btx/blob/92c2a3dee5506cc10908a860c32967eec6884a00/src/script/interpreter.cpp#L1185-L1218"
+     }
     }
    ],
    "algo_note": {
@@ -46149,7 +47067,14 @@
      },
      "since_tag": "genesis",
      "since_source": "https://rpc.cypherpunk.gold/batch/1",
-     "level": null
+     "level": null,
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "MSS (Merkle-WOTS)"
+      ],
+      "source": "https://github.com/ciphernom/midstate/blob/d7dab18d3b33ae3736208b5249b6435483a372a0/src/core/script.rs#L379-L395"
+     }
     },
     {
      "scheme": "WOTS",
@@ -46170,7 +47095,14 @@
      },
      "since_tag": "genesis",
      "since_source": "https://rpc.cypherpunk.gold/batch/1",
-     "level": null
+     "level": null,
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "WOTS"
+      ],
+      "source": "https://github.com/ciphernom/midstate/blob/d7dab18d3b33ae3736208b5249b6435483a372a0/src/core/script.rs#L379-L395"
+     }
     }
    ],
    "algo_note": {
@@ -46762,7 +47694,14 @@
      },
      "since_source": "https://github.com/cannergtfo-commits/blazar-bot-chain/releases/tag/v0.1.0-beta.1",
      "level": 3,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-65"
+      ],
+      "source": "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/ff794a2d80e2c28119a126bf8519588a7aa487ed/crates/bbc-crypto/src/sig.rs#L92-L142"
+     }
     }
    ],
    "listing": {
@@ -47993,12 +48932,20 @@
      "since_date": "2026-12-11",
      "source": "https://github.com/iceroot-network/heartwood-core/blob/7852c2011b573b1d2f66a1e9921946c69cb4ad0f/packages/primitives/src/mldsa/mod.rs",
      "note": {
-      "en": "The only signature the protocol accepts.",
-      "zh": "协议唯一接受的签名。"
+      "en": "The only signature the protocol accepts. An account can register a second ML-DSA-65 key; both keys must then sign.",
+      "zh": "协议唯一接受的签名。账户可以再登记一把 ML-DSA-65 密钥，之后两把都要签。"
      },
      "since_source": "https://docs.iceroot.com/network/status/",
      "level": 3,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-65"
+      ],
+      "optional": true,
+      "source": "https://github.com/iceroot-network/heartwood-core/blob/7852c2011b573b1d2f66a1e9921946c69cb4ad0f/packages/crypto/src/transactions/verifier.rs#L55-L68"
+     }
     }
    ],
    "listing": {
@@ -50028,7 +50975,14 @@
       "zh": "由账户脚本验证；Testnet 和主网都没有启用。"
      },
      "level": 2,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-44"
+      ],
+      "source": "https://github.com/wavesplatform/Waves/blob/132437ddd1719ec2f80dde6e07a9ca46763b5e33/node/src/main/scala/com/wavesplatform/transaction/smart/Verifier.scala#L48-L77"
+     }
     },
     {
      "scheme": "ML-DSA",
@@ -50049,7 +51003,14 @@
       "zh": "由账户脚本验证；Testnet 和主网都没有启用。"
      },
      "level": 3,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-65"
+      ],
+      "source": "https://github.com/wavesplatform/Waves/blob/132437ddd1719ec2f80dde6e07a9ca46763b5e33/node/src/main/scala/com/wavesplatform/transaction/smart/Verifier.scala#L48-L77"
+     }
     },
     {
      "scheme": "ML-DSA",
@@ -50070,7 +51031,14 @@
       "zh": "由账户脚本验证；Testnet 和主网都没有启用。"
      },
      "level": 5,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-87"
+      ],
+      "source": "https://github.com/wavesplatform/Waves/blob/132437ddd1719ec2f80dde6e07a9ca46763b5e33/node/src/main/scala/com/wavesplatform/transaction/smart/Verifier.scala#L48-L77"
+     }
     }
    ],
    "basis_cite": {
@@ -51338,7 +52306,14 @@
      },
      "since_source": "https://explorer.lmeow.org/explorer/block/0",
      "level": 3,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-65"
+      ],
+      "source": "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/src/core/tx.ts#L309-L324"
+     }
     },
     {
      "scheme": "SLH-DSA",
@@ -51584,7 +52559,14 @@
       "zh": "不是签名算法：花费时带一份新的 256 位秘密值原像证明。证明系统来自 Parano1d。Ed25519 只用来认节点。"
      },
      "since_source": "https://explorer.jetsamchain.com/#/block/1",
-     "level": null
+     "level": null,
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "FROST-GKR proof"
+      ],
+      "source": "https://github.com/jetsam-chain/jetsam/blob/936642365e5eb88f22bd27b662bc063f9acbf7b0/jetsam_gkr/src/zk_authorization.rs#L1233-L1240"
+     }
     }
    ],
    "agility_note": null,
@@ -51973,12 +52955,19 @@
      },
      "since_source": "https://github.com/ScottDog-dev/falcon-pl-releases/releases/tag/v2.9.63",
      "level": 1,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "Falcon-512"
+      ],
+      "source": "https://github.com/ScottDog-dev/Falcon-PL/blob/386b1e81938201c8eb196ea42528d25a93118ef6/falcon-pl-rs/crates/fd-pl/src/lib.rs#L13694"
+     }
     }
    ],
    "listing": {
     "status": "watch",
-    "since": "2026-12-30",
+    "since": "2026-12-29",
     "missing": [
      "mainnet_90d"
     ],
@@ -52218,7 +53207,14 @@
      },
      "since_source": "https://frostbit.io/block/200000",
      "level": 3,
-     "level_by": "standard"
+     "level_by": "standard",
+     "signed_by": {
+      "kind": "one",
+      "with": [
+       "ML-DSA-65"
+      ],
+      "source": "https://github.com/commonstate-labs/frostbit/blob/68c7d65d080dc2527e077c908ee269fb854f9826/txverify/verify.go#L199-L215"
+     }
     }
    ],
    "code": {
@@ -52234,7 +53230,7 @@
    ],
    "listing": {
     "status": "watch",
-    "since": "2026-12-30",
+    "since": "2026-12-29",
     "missing": [
      "mainnet_90d",
      "independent",
