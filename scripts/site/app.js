@@ -2934,7 +2934,7 @@ function goalsList() {
   const { goals, plan, none } = D.ahead, live = D.chains.filter((c) => c.stage >= 4).length, isMain = (g) => ["mainnet", "default"].includes(g.due), set = new Set(goals.map((g) => g.id)).size, onMain = new Set(goals.filter(isMain).map((g) => g.id)).size, st0 = (id) => D.chains.find((c) => c.id === id).stage === 0, ch = (ids) => chainList(ids.map((id) => D.chains.find((c) => c.id === id)));
   const fold = (k, ids) => ids.length ? `<details class="dsc goal-f"><summary>${esc(L(k)(ids.length))}${ICON_CHEV}</summary><p class="note-small">${esc(L(k + "_p"))}</p>${ch(ids)}</details>` : "";
   return `<div class="goal-l" id="goals"><i id="fig-run"></i><h3>${esc(L("gz_h"))}</h3><p class="note-small">${esc(L("gz_note"))}</p>
-    <ul class="goal-t" id="goal-rows">${goals.map((g, i) => `<li${i >= GOAL_N ? ' class="x"' : ""}><b class="goal-w">${esc(T(g.when))}</b>${chainLink(goalChain(g), 20)}<span class="goal-k"><span class="goal-kd${isMain(g) ? "" : " pre"}"><i class="goal-d${isMain(g) ? "" : " pre"}" aria-hidden="true"></i>${esc(L("gz_key")[isMain(g) ? 0 : 1])}</span>${esc(T(g))}${g.past ? `${CO()}<b class="wy-past">${esc(L("st_past"))}</b>` : ""} <a class="wy-by" href="${esc(g.url)}" target="_blank" rel="noopener">${esc(T(g.by))}\u00a0↗</a>${g.done ? `<span class="goal-dn">${esc(L("gz_done"))}${CO()}${esc(T(g.done))}</span>` : ""}</span></li>`).join("")}</ul>
+    <ul class="goal-t" id="goal-rows">${goals.map((g, i) => `<li${i >= GOAL_N ? ' class="x"' : ""}><b class="goal-w">${esc(T(g.when))}</b>${chainLink(goalChain(g), 20)}<span class="goal-k"><span class="goal-kd${isMain(g) ? "" : " pre"}"><i class="goal-d${isMain(g) ? "" : " pre"}" aria-hidden="true"></i>${esc(L("gz_key")[isMain(g) ? 0 : 1])}</span>${esc(T(g))}${g.past ? `${CO()}<b class="wy-past">${esc(L("st_past"))}</b>` : ""} <a class="wy-by" href="${esc(g.url)}" target="_blank" rel="noopener">${esc(T(g.by))}\u00a0↗</a>${g.done ? `<span class="goal-dn">${goalDone(g)}</span>` : ""}</span></li>`).join("")}</ul>
     ${goals.length > GOAL_N ? `<button type="button" class="link-btn run-more" data-run aria-expanded="false">${esc(L("gz_all")(goals.length))}</button>` : ""}
     <p class="goal-sum">${esc(L("gz_sum")(D.chains.length, live, set, onMain))}</p>${fold("gz_plan", plan)}${fold("gz_work", none.filter((id) => !st0(id)))}${fold("gz_none", none.filter(st0))}</div>`;
 }
@@ -3993,7 +3993,7 @@ const stepSrc = (u, word, label) => (u ? `<a class="wy-a" href="${esc(u)}" targe
 /* two dates from one source say who set them, and link to it, once, after the second */
 /* the source stands once: at the last of a step's dates that share it, and a later step's date from the same record says "same source" (0.7.41) */
 const stepTarget = (t, i, all, up) => { const as = (n) => n && n.url === t.url && T(n.by) === T(t.by), again = up.some(as), same = again ? i < all.length - 1 : as(all[i + 1]);
-  return `<p class="wy-t"><b>${esc(T(t.when))}</b>${CO()}${esc(T(t))}${t.only ? esc(lang === "zh" ? `（${T(t.only)}）` : ` (${T(t.only)})`) : ""}${same ? "" : ` <span class="wy-by">${esc(again ? L("st_same") : T(t.by))}</span>`}${t.past ? ` <b class="wy-past">${esc(L("st_past"))}</b>` : ""}${same || again ? "" : ` ${stepSrc(t.url, L("source"))}`}</p>${t.done ? `<p class="wy-t">${esc(L("gz_done"))}${CO()}${esc(T(t.done))}</p>` : ""}`; };
+  return `<p class="wy-t"><b>${esc(T(t.when))}</b>${CO()}${esc(T(t))}${t.only ? esc(lang === "zh" ? `（${T(t.only)}）` : ` (${T(t.only)})`) : ""}${same ? "" : ` <span class="wy-by">${esc(again ? L("st_same") : T(t.by))}</span>`}${t.past ? ` <b class="wy-past">${esc(L("st_past"))}</b>` : ""}${same || again ? "" : ` ${stepSrc(t.url, L("source"))}`}</p>${t.done ? `<p class="wy-t">${goalDone(t)}</p>` : ""}`; };
 /* 0.7.41: a chain that puts a proof where others put a signature never had a signature at all, post-quantum or classical */
 /* oldKeys: native, and some coins still sit at classical addresses (Q-BitX's change before v0.4.0): "post-quantum from the first block, nothing to move" is not said of it (0.7.51) */
 const oldKeys = (c) => c.stage === 5 && !!c.mig && c.mig.value === "available";
@@ -7087,6 +7087,8 @@ function cmpTry() {
   const ex = [[r[0], r[1]], [r[0], u]].filter(([a, b]) => a && b && a !== b);
   return ex.length ? `<p class="cmp-ex">${esc(L("cmp_try"))}${lang === "zh" ? "" : " "}${ex.map((p) => `<a href="${href("compare/")}?c=${p.map((c) => c.id).join(",")}">${p.map((c) => chainLab(c)).join(lang === "zh" ? "&nbsp;对比&nbsp;" : "&nbsp;vs&nbsp;")}</a>`).join(" · ")}</p>` : "";
 }
+/* what a target has already reached: a fact per network, each with its own source (0.7.55) */
+const goalDone = (t) => `${esc(L("gz_done"))}${CO()}${esc(T(t.done))}${(t.done.src || []).map((a) => ` <a class="wy-by" href="${esc(a.url)}" target="_blank" rel="noopener">${esc(T(a))}\u00a0↗</a>`).join("")}`;
 /* the date a chain has set for its next step, who set it and where */
 function cmpGoal(c) {
   const g = D.side && D.side[c.id] && D.side[c.id].goal;
