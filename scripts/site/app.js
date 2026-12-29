@@ -963,7 +963,7 @@ const UI = {
     sigs_pre: { rb: "这项攻击也削弱了 Rainbow 的其他参数集，但针对 RAQ 现用参数的攻击尚未公开。", dil: "NIST 以 CRYSTALS-Dilithium 为基础制定了 ML-DSA（FIPS 204）。这个版本早于标准，与 ML-DSA 不兼容。", fal: "NIST 正以 Falcon 为基础制定 FN-DSA（FIPS 206）。这个版本早于标准，与 FN-DSA 不兼容。", sph: "NIST 以 SPHINCS+ 为基础制定了 SLH-DSA（FIPS 205）。这个版本早于标准，与 SLH-DSA 不兼容。" }, sigs_pre_sum: (n) => `现用的 ${n} 个参数集都是标准前版本，与 NIST 正式标准不兼容`,
     sigs_none_impl: "未找到可核实的抗量子签名实现。",
     nt_h: "核对时发现的限制", k_where: "哪里能用", k_which: "指哪种币", k_std: "标准和攻击", std_off: { test: "还在测试", plan: "主网还没启用" }, std_is: "NIST 标准", std_nopar: "参数没写明", std_conf: "长度同标准，没有证据表明就是 FIPS 204", std_none: "没查到公开的攻击", std_none_p: "没查到针对这几组参数的公开破解", std_none_o: "其余没查到公开的攻击", std_hit: "已有公开的攻击", tl_own: "项目自己说的", tl_tech: "技术细节", sigs_more: (n) => `显示其余 ${n} 组`,
-    sgn_t: { one: "一种抗量子签名就够", both: "传统和抗量子两种签名都要（能用）", pqs: "两种抗量子签名都要（能用）", proof: "付款用证明，不用签名", classical: "主网只用传统签名", unknown: "一笔转账要几种签名，没查到" },
+    sgn_t: { one: "一种抗量子签名就够", both: "付款能用传统和抗量子两种签名一起签", pqs: "付款能用两种抗量子签名一起签", proof: "付款用证明，不用签名", classical: "主网只用传统签名", unknown: "一笔转账要几种签名，没查到" },
     need: { every: "每笔必须", wallet: "钱包默认", choice: "可以选" }, need_c: "，另要一个传统签名", need_b: "两种都签", need_l: { choice: "标「可以选」的，自己没选就没有这层保护。", every: "「每笔必须」：这条链不接受别的签法。", wallet: "「钱包默认」：不改就是这样签，但链也接受别的。" },
     sgn_math: "这两种的数学基础相同还是不同，链页上写明。", sgn_same: (l) => `数学基础相同的：${l}。`, sgn_diff: (l) => `数学基础不同的：${l}。`,
     sgn_looked: (t) => `一笔转账要几种签名，没查到。${t}`,
