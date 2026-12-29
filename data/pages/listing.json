@@ -218,8 +218,8 @@
        "zh": "{{declined-1}}"
       },
       {
-       "en": "{{declined-2}} {{declined-2-more}}",
-       "zh": "{{declined-2}}{{declined-2-more}}"
+       "en": "{{declined-2}}",
+       "zh": "{{declined-2}}"
       },
       {
        "en": "{{declined-3}}",
@@ -237,6 +237,18 @@
      "label": {
       "en": "Any one of these is enough",
       "zh": "出现任一条就拒绝"
+     }
+    },
+    {
+     "p": {
+      "en": "{{declined-2-more}}",
+      "zh": "{{declined-2-more}}"
+     }
+    },
+    {
+     "p": {
+      "en": "{{declined-2-not}}",
+      "zh": "{{declined-2-not}}"
      }
     },
     {

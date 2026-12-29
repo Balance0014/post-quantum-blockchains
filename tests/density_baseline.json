@@ -10982,7 +10982,7 @@
  "en /listing/": {
   "chips_card": 0,
   "ext_links": 2,
-  "long": 10,
+  "long": 13,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -11053,7 +11053,7 @@
  },
  "en /quantum-address-check/": {
   "chips_card": 0,
-  "ext_links": 60,
+  "ext_links": 61,
   "long": 5,
   "over": 0,
   "phrases": 0,
@@ -21377,7 +21377,7 @@
  "zh /listing/": {
   "chips_card": 0,
   "ext_links": 2,
-  "long": 7,
+  "long": 8,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -21448,7 +21448,7 @@
  },
  "zh /quantum-address-check/": {
   "chips_card": 0,
-  "ext_links": 60,
+  "ext_links": 61,
   "long": 3,
   "over": 0,
   "phrases": 0,

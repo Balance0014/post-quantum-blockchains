@@ -25,7 +25,7 @@ Listing doesn’t require independent evidence, disclosure of who’s responsibl
 **Declined at once**, any one of these:
 
 - <!--r:declined-1.en-->The project promises returns.<!--/r-->
-- <!--r:declined-2.en-->It rewards people with coins or deposits for each person they bring in, or pays through several levels of referrals.<!--/r--> <!--r:declined-2-more.en-->A share of trading fees paid in the project’s own coin is grounds for rejection, even when an exchange or app run by the same team pays it. Referral airdrop points aren’t, but we disclose them on the project page. Credit that can only be used to pay for a service isn’t grounds for rejection.<!--/r-->
+- <!--r:declined-2.en-->It rewards people with coins or deposits for each person they bring in, or pays through several levels of referrals.<!--/r--> <!--r:declined-2-more.en-->A referral reward includes a share of trading fees paid in the project’s own coin, even when an exchange or app run by the same team pays it.<!--/r-->
 - <!--r:declined-3.en-->It pretends to be another project.<!--/r-->
 - <!--r:declined-4.en-->It has a credible record of fraud.<!--/r-->
 - <!--r:declined-5.en-->It describes our listing as a certificate, an endorsement or proof of security.<!--/r-->

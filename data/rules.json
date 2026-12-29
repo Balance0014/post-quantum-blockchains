@@ -155,8 +155,12 @@
    "zh": "按拉来的人给币或存款奖励，或多层返利。"
   },
   "declined-2-more": {
-   "en": "A share of trading fees paid in the project’s own coin is grounds for rejection, even when an exchange or app run by the same team pays it. Referral airdrop points aren’t, but we disclose them on the project page. Credit that can only be used to pay for a service isn’t grounds for rejection.",
-   "zh": "按被邀请人的交易手续费返项目自己的币也算，由同一团队的交易所或应用来发也一样。空投拉新送积分不算，但页面会如实写明；只能抵服务费的额度不算。"
+   "en": "A referral reward includes a share of trading fees paid in the project’s own coin, even when an exchange or app run by the same team pays it.",
+   "zh": "按被邀请人的交易手续费返项目自己的币，也算拉人奖励；由同一团队的交易所或应用来发也一样。"
+  },
+  "declined-2-not": {
+   "en": "Not a reason to decline: referral airdrop points, which we disclose on the project page, and credit that can only be used to pay for a service.",
+   "zh": "不算的有两样：空投拉新送积分（页面会如实写明），和只能抵服务费的额度。"
   },
   "declined-3": {
    "en": "It pretends to be another project.",

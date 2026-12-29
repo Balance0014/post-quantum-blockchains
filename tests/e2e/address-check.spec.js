@@ -363,7 +363,7 @@ test.describe('The address check', () => {
     await expect(page.locator('h1')).toHaveText(DOC.title[lang]);
     await expect(page.locator('#adr noscript p')).toHaveText(U.nojs[lang]);
     await expect(page.locator('#adr noscript p')).toBeVisible();
-    for (const s of DOC.sections) await expect(page.locator(`#${s.id}`)).toHaveText(s.h[lang]);
+    for (const s of DOC.sections) await expect(page.locator(`#${s.id}`)).toHaveText(s.h[lang].replace('{chains}', new Set(Object.values(DOC.chains).map((c) => c.id)).size));
     await box(page).fill(by('eth-sent').input);
     await box(page).press('Enter');
     expect(page.url()).not.toContain('0x');
