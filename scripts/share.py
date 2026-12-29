@@ -716,7 +716,7 @@ def sigs_facts(v, lang):
     pre = sum(1 for r in use if r.get('param_tag') == 'pre')  # pre-standard versions (Dilithium round 3 and the like): the page says "pre-standard", never "non-standard"
     if pre:
         f['pre'] = pre
-    if use and all(r.get('conformance') for r in use):  # standard sizes, never shown to be the standard (Q-BitX): neither "standard" nor "non-standard"
+    if use and all(r.get('conformance') for r in use):  # standard sizes, never shown to be the standard: neither "standard" nor "non-standard"
         f['cf'] = 1
     if rows and all(r.get('role') in ('proposed', 'scheduled', 'experimental', 'testnet', 'dedicated_testnet') for r in rows):
         f['nl'] = 1

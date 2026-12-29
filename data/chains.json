@@ -41280,10 +41280,6 @@
       "en": "The code is the pq-crystals reference code, unchanged; standard test vectors were not run.",
       "zh": "代码与 pq-crystals 参考代码相同；没有另跑标准测试向量。"
      },
-     "conformance": {
-      "en": "same code as the reference implementation; test vectors not run",
-      "zh": "与参考代码相同，未跑测试向量"
-     },
      "since_source": "https://explorer.qbitx.org/block/1",
      "level": 3,
      "level_by": "standard",

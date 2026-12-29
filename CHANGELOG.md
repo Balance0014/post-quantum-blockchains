@@ -6,7 +6,7 @@ Each release opens with a short summary; the details follow.
 
 Q-BitX moves from stage 4 to stage 5, Bitcoin's exposed coins have a newer figure, and projects without a mainnet are described the same way on every page. No rule changes.
 
-- Q-BitX is stage 5 and post-quantum native: new addresses have been post-quantum by default since its first block. We had read a setting the address code does not use.
+- Q-BitX is stage 5 and post-quantum native: new addresses have been post-quantum by default since its first block. We had read a setting the address code does not use. Its ML-DSA-65 is now shown as the NIST standard: the signing code matches the FIPS 204 reference code.
 - Bitcoin: 5.45 million BTC (27.1%) had a visible public key on 27 December 2026, by Glassnode's daily count.
 - Official timeline: the letter of 22 December from two US House committees to financial firms.
 - Bitcoin Cash, Tempo and Pearl: three entries made more exact or brought up to date. Fifteen chains link the code that decides what a new address uses.

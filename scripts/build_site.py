@@ -449,7 +449,7 @@ def scheme_labels(c):
         if st == 'var' and sets and all(s.get('param_tag') == 'pre' for s in sets):
             out[k] = {'en': sets[0]['scheme'] + ' · pre-standard version', 'zh': sets[0]['scheme'] + ' · 标准前版本'}
     ml = [s for s in c.get('sig_sets') or [] if s['scheme'].startswith('ML-DSA')]
-    if ml and all(s.get('conformance') for s in ml):  # 0.7.40: the sizes of ML-DSA, never shown to be FIPS 204 (Q-BitX)
+    if ml and all(s.get('conformance') for s in ml):  # 0.7.40: the sizes of ML-DSA, never shown to be FIPS 204
         out['mldsa'] = {'en': 'Sizes and API match ML-DSA-65, not shown to be FIPS 204', 'zh': '长度和接口与 ML-DSA-65 相符，没有证据表明就是 FIPS 204'}
     out.update(c.get('scheme_label') or {})
     return out
@@ -2825,7 +2825,7 @@ def person_slugs(people):
 def designer_uses(views, people):
     """({NIST submission id: the chains that use, test or propose it}, {the same id: the chains whose set is named after it but not shown to be
     it}), biggest first, as in the table. 0.7.39: the second list is said apart and never counted, so the ML-DSA card and /ml-dsa/ hold the same
-    chains (Q-BitX: its source says only that the sizes match)."""
+    chains."""
     uses, apart = {}, {}
     mini = lambda v: {'id': v['id'], 'name': v['name'], 'zh_name': v['zh_name'], 'icon': v['icon']}
     for v in sorted(views, key=lambda v: (v['rank'] is None, v['rank'] or 0, v['name'])):
