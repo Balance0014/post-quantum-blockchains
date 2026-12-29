@@ -54,6 +54,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # PolyForm Shield: the name of the code's licence (0.7.54).
 # A and Z: the name sort "名称 A–Z" (it passed before only because a data timestamp ended in "Z"; 0.7.4).
 ALLOWED = set('''
+UQ EQ
 A Z AI API CSV algokey LogicSig Balance Zhao ChenxingLi JaredTate Pages meme JSON JSONL HTML SVG PNG Markdown README UTC X GitHub Discussions Issues CC BY NC MIT PolyForm Shield BibTeX CFF RSS
 OpenAI Tornado Cash ETHFALCON PRNG OV NIST FIPS SP CSWP IETF RFC ISO IR CNSA NSA PQC BSI ANSSI ETSI QR
 ML DSA KEM SLH FN Falcon Dilithium CRYSTALS Kyber SPHINCS SHA SHA2 SHA3 SHAKE XMSS XMSSMT MT LMS HSS LM OTS WOTS CLSAG RedDSA NLSAG
