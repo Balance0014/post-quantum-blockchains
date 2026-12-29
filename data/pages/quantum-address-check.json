@@ -1081,7 +1081,7 @@
     {
      "href": "https://ethereum.org/en/developers/docs/accounts/",
      "text": {
-      "en": "ethereum.org",
+      "en": "Ethereum docs",
       "zh": "以太坊官网"
      }
     }
@@ -1614,15 +1614,15 @@
     {
      "href": "https://mempool.space/privacy-policy",
      "text": {
-      "en": "mempool.space",
-      "zh": "mempool.space"
+      "en": "mempool.space privacy policy",
+      "zh": "mempool.space 隐私条款"
      }
     },
     {
      "href": "https://blockstream.com/privacy/",
      "text": {
-      "en": "blockstream.info",
-      "zh": "blockstream.info"
+      "en": "Blockstream privacy policy",
+      "zh": "Blockstream 隐私条款"
      }
     },
     {

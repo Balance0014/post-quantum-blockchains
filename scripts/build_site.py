@@ -902,7 +902,7 @@ def link_label(u):
 
 
 def source_kind(u):
-    """A source in one or two words, for a table's source column (0.7.55: every row said "source"): PR #12, SIP-5, code, or the site's name."""
+    """A source in one or two words, for a table's source column (0.7.55: every row said "source"): PR #12, SIP-5, code, or what kind of page it is."""
     lb, (hst, path) = link_label(u) or {}, re.match(r'https?://(?:www\.)?([^/]+)(/[^?#]*)?', u).groups()
     m = re.search(r'/merge_requests/(\d+)', path or '')
     p = re.search(r'\b(bip|eip|cip|sip|tip|zip|nep|aip|cap|xls|sep|kip|mip|bep|aep|iip)-?0*(\d+)\b', path or '', re.I)
@@ -916,7 +916,19 @@ def source_kind(u):
         return {'en': 'Code', 'zh': '代码'}
     if hst in ('github.com', 'gitlab.com') or (path or '').endswith('.pdf'):
         return {'en': 'Document', 'zh': '文档'}
-    return {'en': hst, 'zh': hst}
+    # a link is never named by its raw address (scripts/validate.py link_text_errors)
+    if hst == 'x.com':
+        return {'en': 'X post', 'zh': 'X 帖子'}
+    m = re.search(r'/proposals?/(\d+)', path or '')
+    if m:
+        return {'en': f'Proposal {m.group(1)}', 'zh': f'提案 {m.group(1)}'}
+    if re.match(r'(forum|gov|governance|research)\.', hst) or hst == 'delvingbitcoin.org' or '/t/' in (path or ''):
+        return {'en': 'Forum', 'zh': '论坛'}
+    if hst.startswith('blog.') or re.match(r'/(blog|news)/', path or ''):
+        return {'en': 'Blog', 'zh': '博客'}
+    if hst.startswith('docs.') or re.match(r'/docs/', path or ''):
+        return {'en': 'Docs', 'zh': '文档'}
+    return {'en': 'Website', 'zh': '官网'}
 
 
 # The three categories the whole site uses, from two facts and nothing else (not the stage, not the market cap):
