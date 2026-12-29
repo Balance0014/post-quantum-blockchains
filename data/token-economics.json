@@ -4889,6 +4889,85 @@
      "quote": "A final FAIL burns it"
     }
    ]
+  },
+  "nostra": {
+   "name": "Nostra",
+   "basis": "fetched",
+   "checked_at": "2026-12-29",
+   "consensus": "PoW",
+   "consensus_detail": "RandomX proof of work since block 17,180; scrypt before",
+   "supply_cap": 1000000000,
+   "issuance": "capped-emission",
+   "burn": true,
+   "issuance_detail": "500 million coins are mined, halving about every 4 years, with a quarter of each reward burned; 500 million are set aside for the bridge from the $NOSTRA token.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://github.com/NostraPQ/nostra-chain/blob/6c29084fdb286620e7c1985ad67643ca87d11f7d/README.md",
+     "quote": "RandomX from block 17,180"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://github.com/NostraPQ/nostra-chain/blob/6c29084fdb286620e7c1985ad67643ca87d11f7d/README.md",
+     "quote": "At most 1,000,000,000 N"
+    },
+    {
+     "field": "burn",
+     "url": "https://github.com/NostraPQ/nostra-chain/blob/6c29084fdb286620e7c1985ad67643ca87d11f7d/README.md",
+     "quote": "A quarter of every block's scheduled reward is burned"
+    }
+   ]
+  },
+  "lataris": {
+   "name": "Lataris",
+   "basis": "fetched",
+   "checked_at": "2026-12-29",
+   "consensus": "PoW",
+   "consensus_detail": "RandomX proof of work for ordinary processors",
+   "supply_cap": 20978395,
+   "issuance": "capped-emission",
+   "burn": false,
+   "issuance_detail": "5 LTR a block, halving every 2,100,000 blocks, about 4 years; blocks 1 to 4,320 paid nothing. No coins were made in advance.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://lataris.com/faq",
+     "quote": "The proof of work is RandomX"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://lataris.com/monetary-policy",
+     "quote": "at most 20 978 394.727 LTR"
+    },
+    {
+     "field": "burn",
+     "url": "https://lataris.com/monetary-policy",
+     "quote": "Miners earn the subsidy and the fees."
+    }
+   ]
+  },
+  "scruple": {
+   "name": "Scruple",
+   "basis": "fetched",
+   "checked_at": "2026-12-29",
+   "consensus": "PoW",
+   "consensus_detail": "RandomX proof of work for ordinary processors",
+   "supply_cap": null,
+   "issuance": "inflationary",
+   "burn": false,
+   "issuance_detail": "1 XSL a block forever, about 105,120 a year, with no halvings and no coins made in advance.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://github.com/scruple-money/scruple/blob/e54a4699b98ab5d738e30fbc71b7ee8d8a492138/README.md",
+     "quote": "RandomX (CPU-first"
+    },
+    {
+     "field": "issuance",
+     "url": "https://github.com/scruple-money/scruple/blob/e54a4699b98ab5d738e30fbc71b7ee8d8a492138/SPEC.md",
+     "quote": "Fixed tail emission forever; no halvings, no premine"
+    }
+   ]
   }
  }
 }
