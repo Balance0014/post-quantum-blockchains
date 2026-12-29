@@ -42362,8 +42362,8 @@
     "eligible_on": "2027-02-25",
     "source": "https://pqch.org/",
     "note": {
-     "en": "Mainnet started on 27 November 2026; only the project's own explorer was listed. The site names no responsible person; it states no premine, no sale and no founder or team reserve.",
-     "zh": "主网 2026 年 11 月 27 日上线；只列出项目方自己的区块浏览器。官网没有写明负责人，但写明无预挖、无预售、无创始人或团队预留。"
+     "en": "Mainnet started on 27 November 2026. Block data comes from the project's own explorer and the two public nodes it runs. Both nodes serve every block header since then; up to 29 December, block times show no gap longer than 20 minutes. The site names no responsible person; it states no premine, no sale and no founder or team reserve.",
+     "zh": "主网 2026 年 11 月 27 日上线。区块数据来自项目自己的区块浏览器和它运行的两个公开节点。从两个节点都能读到上线以来的全部区块头；到 12 月 29 日，按区块时间，最长间隔不到 20 分钟。官网没有写明负责人，但写明无预挖、无预售、无创始人或团队预留。"
     }
    },
    "stage": 5,
@@ -42400,8 +42400,8 @@
    },
    "agility": "yes",
    "note": {
-    "en": "The mainnet launched on 2026-11-27. The repository has one star, the coin is not on CoinGecko or CoinMarketCap, and the only block data comes from the project's own explorer. Activity found: posts on the project's Telegram channel (30 Nov 2026) and release v1.0.0.",
-    "zh": "主网 2026-11-27 上线。代码库有 1 颗星，币未被 CoinGecko 和 CoinMarketCap 收录，区块数据只有项目自己的区块浏览器。找到的活跃迹象：项目 Telegram 频道的发帖（2026-11-30）和 v1.0.0 发布。"
+    "en": "The mainnet launched on 2026-11-27. The repository has one star, the coin is not on CoinGecko or CoinMarketCap, and block data comes from the project's own explorer and the two public nodes it runs. Activity found: posts on the project's Telegram channel (30 Nov 2026) and release v1.0.0.",
+    "zh": "主网 2026-11-27 上线。代码库有 1 颗星，币未被 CoinGecko 和 CoinMarketCap 收录，区块数据来自项目自己的区块浏览器和它运行的两个公开节点。找到的活跃迹象：项目 Telegram 频道的发帖（2026-11-30）和 v1.0.0 发布。"
    },
    "latest_step": {
     "date": "2026-11-27",
@@ -42466,7 +42466,8 @@
     "https://github.com/pqch-core/pqch/releases/tag/v1.0.0",
     "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/script/interpreter.cpp#L1962-L1967",
     "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/wallet/wallet.cpp#L3831",
-    "https://t.me/s/pqch_official"
+    "https://t.me/s/pqch_official",
+    "https://github.com/pqch-core/pqch/blob/v1.0.0/contrib/seeds/nodes_main.txt"
    ],
    "network": {
     "probe": {
