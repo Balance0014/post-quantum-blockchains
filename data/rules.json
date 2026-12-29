@@ -2,7 +2,12 @@
  "about": "The one place where a rule is written. How it reaches the pages, the forms and docs/: scripts/rules.py. After a change: python3 scripts/export.py, then build.",
  "numbers": {
   "mainnet_days": 90,
-  "pending_days": 90
+  "pending_days": 90,
+  "top_n": 200,
+  "gone_days": 30,
+  "answer_days": 3,
+  "active_days": 30,
+  "active_stars": 50
  },
  "texts": {
   "stage-0": {
@@ -164,6 +169,42 @@
   "declined-short": {
    "en": "it promises returns, rewards people with coins or deposits for bringing in others (airdrop points, or credit that only pays for a service, do not count), pretends to be another project, has a credible fraud record, or calls our listing a certificate or an endorsement",
    "zh": "承诺收益、按拉来的人给币或存款奖励（只送空投积分或只能抵服务费的额度不算）、冒充别的项目、有可信的诈骗记录、把我们的收录说成认证或背书的"
+  },
+  "scope": {
+   "en": "Every project outside the top {top_n} coins by market cap on CoinGecko, whether it was submitted by its team, by someone else or found by us, and whether it is new or already listed. Projects in the top {top_n} are collected by us and do not go through this. A project listed while it was in the top {top_n} keeps its place if it later drops out.",
+   "zh": "市值（CoinGecko）前 {top_n} 以外的所有项目，不管是项目方自己提交的、别人代提的，还是我们自己发现的，也不管是新的还是已收录的。前 {top_n} 由我们主动收录，不走这套规则。因为当时在前 {top_n} 而收录、后来掉出去的，保留。"
+  },
+  "own-initiative": {
+   "en": "Outside the top {top_n}, we add only three kinds of projects on our own initiative: (1) post-quantum native projects; (2) chains that launched with classical signatures and have taken a documented post-quantum step of their own, with a primary source (a proposal, a testnet, code or an official roadmap); (3) chains that many people are searching for or talking about now. Other projects need to be submitted for consideration. Every project outside the top {top_n} must pass the same three listing tests.",
+   "zh": "前 {top_n} 名以外，我们自己只主动加三类：（1）原生抗量子项目；（2）以传统签名上线、自己已经迈出抗量子一步的链，要有一手出处（提案、测试网、代码或官方路线图）；（3）现在很多人在搜、在谈的链。其余的等有人提交。前 {top_n} 名以外的项目，都要过同样的三项收录检验。"
+  },
+  "activity": {
+   "en": "public code or a running network and at least one sign of activity: a CoinGecko or CoinMarketCap listing, {active_stars} or more stars on the main GitHub repository, or posts from the project or its community in the last {active_days} days (the team's own commits do not count). A submitted project needs no sign of activity, only the three tests.",
+   "zh": "公开代码或在跑的网络，还要至少有一项活跃迹象：CoinGecko 或 CoinMarketCap 已收录，GitHub 主代码库收藏数不少于 {active_stars}，或项目方、社区最近 {active_days} 天有发帖（团队自己提交代码不算）。来申请的项目不看活跃迹象，只看三项检验。"
+  },
+  "not-networks": {
+   "en": "Wallets, code libraries and papers are not networks. The {mainnet_days}-day rule does not apply to them; they go to the resources list instead.",
+   "zh": "钱包、代码库和论文不是网络，不适用 {mainnet_days} 天规则，归入资源清单。"
+  },
+  "appeal": {
+   "en": "After a decline you can appeal once with a new source, and we answer within {answer_days} days.",
+   "zh": "被拒后可以申诉一次，要带新出处，{answer_days} 天内答复。"
+  },
+  "pending": {
+   "en": "A project that doesn’t meet any of the criteria for rejection but fails one of the three tests goes to the Pending listing block. Its page stays up and is marked \"Pending listing\", with what is missing.",
+   "zh": "没碰到拒绝条款、但没通过某项检验的项目，进待收录名单。它的页面保留，标「待收录」，写清缺哪一项。"
+  },
+  "not-counted": {
+   "en": "It is not counted in the table, the charts or any total.",
+   "zh": "它不计入主表、图表和任何总数。"
+  },
+  "pending-after": {
+   "en": "When the tests are met and we have checked them, the project is listed. After {pending_days} days in Pending listing, we check any project that still falls short once more against all three tests. Falling short alone doesn’t lead to removal. The reasons for removal are listed under Removal.",
+   "zh": "通过检验、复查过，转为正式收录。待收录满 {pending_days} 天仍没通过，对照三项检验再核一次；不会因为没通过而被移出，只有「移出」一节里的原因才会移出。"
+  },
+  "removal": {
+   "en": "A listed project leaves the main table only when one of these is confirmed at its source: (a) there has been no new block for {gone_days} days in a row, confirmed on two separate daily checks; (b) the project announces that the network is shut down; or (c) it meets any of the criteria for being declined at once, fraud included, and then it is removed the same day.",
+   "zh": "已收录的项目只有出现下面三种情形之一、并对照出处核实后，才会移出主表：（a）连续 {gone_days} 天没有新区块，并在两次不同日期的每日检查中确认；（b）项目方宣布网络关闭；（c）碰到「直接拒绝的情况」里的任何一条（欺诈也在内），当天移出。"
   }
  }
 }

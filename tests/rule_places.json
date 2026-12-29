@@ -45,18 +45,11 @@
   "scripts/site/app.js 836afe61eb9d"
  ],
  "three-tests": [
-  ".github/ISSUE_TEMPLATE/new-project-zh.yml 0c64d4003d28",
-  "data/pages/listing.json 49fbb7326940",
-  "data/pages/listing.json 6087ef2408ce",
-  "docs/methodology.md 5b4edf48a008",
-  "docs/stages.md 0ac5fc2a4f17",
-  "docs/stages.md 6f1b5a14dc02",
-  "scripts/listing.py 4949cb87ba90",
-  "scripts/listing.py f0e4855d41a0",
-  "scripts/site/app.js 3e52a1e57675",
-  "scripts/site/app.js 4660d2700851",
-  "scripts/site/app.js a1e920d7a0f9",
-  "scripts/site/app.js bdb6253e1b52"
+  ".github/ISSUE_TEMPLATE/new-project-zh.yml e97947ddd59b",
+  "data/rules.json 0dc2ab729f09",
+  "data/rules.json 184df655d2ed",
+  "data/rules.json 64c56a3d3239",
+  "data/rules.json 9355e85a9d65"
  ],
  "declined": [
   "data/rules.json 1dd578cfc86c",
@@ -67,9 +60,8 @@
   "data/rules.json eea5decc884a"
  ],
  "removal": [
-  "data/pages/listing.json 3e631c24f1ec",
-  "data/pages/listing.json 7db9636a886b",
-  "docs/methodology.md 728d71c02f11"
+  "data/rules.json 85f383d48a97",
+  "data/rules.json 9ea6c1361fc5"
  ],
  "only-a-testnet": [
   ".github/ISSUE_TEMPLATE/new-project-zh.yml b426f1b8f2c3",

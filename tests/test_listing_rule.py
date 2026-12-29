@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 import listing as LST  # noqa: E402
+import rules  # noqa: E402
 
 
 class Rule(unittest.TestCase):
@@ -18,7 +19,7 @@ class Rule(unittest.TestCase):
         for f in ('docs/stages.md', 'docs/methodology.md'):
             self.assertIn(LST.RULE['en'], (ROOT / f).read_text(encoding='utf-8'), f)
         page = json.loads((ROOT / 'data/pages/listing.json').read_text(encoding='utf-8'))
-        self.assertIn(LST.RULE, [b['p'] for s in page['sections'] for b in s['body'] if 'p' in b])
+        self.assertIn(LST.RULE, [rules.fill_doc(b['p']) for s in page['sections'] for b in s['body'] if 'p' in b])
         build = (ROOT / 'scripts/build_site.py').read_text(encoding='utf-8')
         for lang in ('en', 'zh'):
             self.assertIn('LST.RULE["%s"]' % lang, build)

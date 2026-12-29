@@ -56,6 +56,12 @@ class Rules(unittest.TestCase):
                         bad += [f'{f}: {name}.{lang}: {s[:70]}' for f, x in flat.items() if PLAIN.sub('', s) in x]
         self.assertEqual(bad, [], 'written by hand beside data/rules.json')
 
+    def test_the_market_cap_cut_said_by_hand_in_the_share_texts(self):
+        # say.js is read by the pictures' program as it is, so its words hold the number itself
+        said = re.findall(r'(?:top |前 )(\d{3})', (ROOT / 'scripts/site/say.js').read_text(encoding='utf-8'))
+        self.assertGreater(len(said), 3)
+        self.assertEqual(set(said), {str(rules.RULES['numbers']['top_n'])})
+
     def test_every_place_has_its_words_and_every_rule_a_place(self):
         used = set()
         for f, t in texts().items():
@@ -66,6 +72,8 @@ class Rules(unittest.TestCase):
                     continue  # {{x}} is also how a program writes a brace; a wrong name stops the build
                 self.assertTrue(name in rules.RULES['numbers'] or name in rules.RULES['texts'], f'{f}: {name}')
                 used.add(name)
+        for t in rules.RULES['texts'].values():
+            used |= set(re.findall(r'\{([a-z_]+)\}', t['en'] + t['zh']))
         self.assertEqual(sorted((set(rules.RULES['texts']) | set(rules.RULES['numbers'])) - used), [], 'in data/rules.json, shown nowhere')
 
     def test_a_change_reaches_every_reader(self):
