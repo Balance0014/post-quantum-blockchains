@@ -7576,17 +7576,17 @@
     "zh": "每个账户都是合约，账户可以替换自己的验证逻辑；基础协议自身的密钥不变。"
    },
    "note": {
-    "en": "The post-quantum account classes are pre-release or experimental, have no published audit, cost far more gas than ECDSA accounts, and existing accounts must move to them one by one. StarkWare targets full post-quantum security in 2027; settlement, the bridge and messages still depend on Ethereum. StarkWare's roadmap of 28 December says Starknet is building its own base layer with hash-based signatures only: it aims to open it for public testing in mid-January 2027 and as a mainnet in Q1 2027. What mainnet needs still goes to governance votes; October's poll was non-binding. One class comes from the Bramble wallet, whose website says \"Built by the Starknet Foundation.\"; none is published by the protocol. The code of the new base layer, public since 9 December, is unaudited and runs only on development networks. It does not change this stage.",
-    "zh": "这些抗量子账户类是预发布版或实验性的，没有公开的审计报告，手续费远高于 ECDSA 账户，现有账户要逐个迁移过去。StarkWare 的目标是 2027 年全部改为抗量子；结算、跨链桥和消息仍依赖以太坊。StarkWare 12 月 28 日的路线图写着：Starknet 正在建自己的底层链，只用基于哈希的签名；目标是 2027 年 1 月中开放公开测试、第一季度上主网。上主网要做的决定还要治理投票，10 月那次投票不具约束力。其中一个账户类来自 Bramble 钱包，其官网写着 \"Built by the Starknet Foundation.\"；都不是协议自带的。新底层链的代码 12 月 9 日公开，未经审计，只在开发网络上运行。这不改变本阶段。"
+    "en": "The post-quantum account classes are pre-release or experimental, have no published audit, cost far more gas than ECDSA accounts, and existing accounts must move to them one by one. StarkWare targets full post-quantum security in 2027; settlement, the bridge and messages still depend on Ethereum. StarkWare's roadmap of 28 December says Starknet is building its own base layer with hash-based signatures only: it aims to open it for public testing in mid-January 2027 and as a mainnet in Q1 2027. Decisions needed for mainnet still go to governance votes; the polls of October and December were non-binding. One class comes from the Bramble wallet, whose website says \"Built by the Starknet Foundation.\"; none is published by the protocol. The code of the new base layer, public since 9 December, is unaudited and runs only on development networks. It does not change this stage.",
+    "zh": "这些抗量子账户类是预发布版或实验性的，没有公开的审计报告，手续费远高于 ECDSA 账户，现有账户要逐个迁移过去。StarkWare 的目标是 2027 年全部改为抗量子；结算、跨链桥和消息仍依赖以太坊。StarkWare 12 月 28 日的路线图写着：Starknet 正在建自己的底层链，只用基于哈希的签名；目标是 2027 年 1 月中开放公开测试、第一季度上主网。上主网要做的决定还要治理投票，10 月和 12 月两次投票都不具约束力。其中一个账户类来自 Bramble 钱包，其官网写着 \"Built by the Starknet Foundation.\"；都不是协议自带的。新底层链的代码 12 月 9 日公开，未经审计，只在开发网络上运行。这不改变本阶段。"
    },
    "latest_step": {
-    "date": "2026-12-22",
-    "text": "A governance poll opens on the consensus design of a possible Starknet L1, a separate base layer: proof of work, merged-mined with Bitcoin. StarkWare published its early, unaudited node code on 9 December. No decision to move has been made.",
-    "zh": "就可能的 Starknet L1（一条独立的底层链）的共识设计开始治理投票：采用工作量证明，与比特币合并挖矿。StarkWare 12 月 9 日公开了早期、未经审计的节点代码。是否迁移还没有决定。",
+    "date": "2026-12-29",
+    "text": "In a non-binding Snapshot poll, 94.08% of the STRK voting power cast backed the consensus and finality design of the planned Starknet L1, a separate base layer: proof of work, merge-mined with Bitcoin. Decisions needed for mainnet still go to governance votes.",
+    "zh": "在一次不具约束力的 Snapshot 投票中，投出的 STRK 投票权有 94.08% 支持计划中的 Starknet L1（一条独立的底层链）的共识与最终性设计：采用工作量证明，与比特币合并挖矿。上主网要做的决定还要治理投票。",
     "pq": "core",
     "news": {
-     "en": "Starknet opened a poll on how a possible quantum-resistant base layer of its own would reach consensus.",
-     "zh": "Starknet 开始投票：如果建自己的抗量子底层链，用什么共识。"
+     "en": "Starknet's planned quantum-resistant base layer won a non-binding poll on its consensus and finality design, with most of the STRK voting power cast in favor.",
+     "zh": "在一次不具约束力的投票中，投出的 STRK 投票权大多支持 Starknet 计划中的抗量子底层链的共识与最终性设计。"
     }
    },
    "milestones": [
@@ -7865,26 +7865,27 @@
      ]
     },
     {
-     "date": "2026-12-22",
+     "date": "2026-12-29",
      "type": "proposal",
-     "grade": "official",
-     "name": "A governance poll opens on the consensus design of a possible Starknet L1, a separate base layer: proof of work, merged-mined with Bitcoin. StarkWare published its early, unaudited node code on 9 December. No decision to move has been made.",
-     "zh": "就可能的 Starknet L1（一条独立的底层链）的共识设计开始治理投票：采用工作量证明，与比特币合并挖矿。StarkWare 12 月 9 日公开了早期、未经审计的节点代码。是否迁移还没有决定。",
+     "grade": "primary",
+     "name": "In a non-binding Snapshot poll, 94.08% of the STRK voting power cast backed the consensus and finality design of the planned Starknet L1, a separate base layer: proof of work, merge-mined with Bitcoin. Decisions needed for mainnet still go to governance votes.",
+     "zh": "在一次不具约束力的 Snapshot 投票中，投出的 STRK 投票权有 94.08% 支持计划中的 Starknet L1（一条独立的底层链）的共识与最终性设计：采用工作量证明，与比特币合并挖矿。上主网要做的决定还要治理投票。",
      "status": {
-      "en": "Poll open; no decision to move",
-      "zh": "投票进行中；是否迁移还没有决定"
+      "en": "Poll closed; non-binding",
+      "zh": "投票已结束，不具约束力"
      },
-     "source_url": "https://community.starknet.io/t/starknet-l1-consensus-and-finality-discussion-and-governance-poll/116585",
+     "source_url": "https://governance.starknet.io/#/s:starknet.eth/proposal/0xe894b5f35717a8486f0368d232af711b1dbe266de192e3b246794182217fd3e5",
      "verified": true,
      "pq": "core",
      "extra_sources": [
+      "https://community.starknet.io/t/starknet-l1-consensus-and-finality-discussion-and-governance-poll/116585",
       "https://community.starknet.io/t/starknet-l1-code-is-now-public/116538",
       "https://quantum.starkware.co/roadmap"
      ],
      "progress": false,
      "news": {
-      "en": "Starknet opened a poll on how a possible quantum-resistant base layer of its own would reach consensus.",
-      "zh": "Starknet 开始投票：如果建自己的抗量子底层链，用什么共识。"
+      "en": "Starknet's planned quantum-resistant base layer won a non-binding poll on its consensus and finality design, with most of the STRK voting power cast in favor.",
+      "zh": "在一次不具约束力的投票中，投出的 STRK 投票权大多支持 Starknet 计划中的抗量子底层链的共识与最终性设计。"
      }
     }
    ],
@@ -8341,7 +8342,8 @@
     "https://www.starknet.io/blog/starknet-alpha-now-on-mainnet/"
    ],
    "searched": [
-    "2026-12-24: starknet_getClass read from two public nodes for seven classes, all declared; declaring blocks 19,230,961, 19,231,687 and 19,283,048 read; starknet.js guide and src/falcon, src/slh-dsa accountType.ts; starknet.io/l1"
+    "2026-12-24: starknet_getClass read from two public nodes for seven classes, all declared; declaring blocks 19,230,961, 19,231,687 and 19,283,048 read; starknet.js guide and src/falcon, src/slh-dsa accountType.ts; starknet.io/l1",
+    "2026-12-29: Snapshot API (hub.snapshot.org), proposal 0xe894b5f3, closed 29 December 15:35 UTC, scores final: For 973,207,361, Against 34,521,228, Abstain 26,769,878 STRK voting power, 150 votes; For is 94.08% of all votes cast, abstentions included. The proposal says it is non-binding"
    ],
    "basis_parts": [
     {
