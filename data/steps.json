@@ -1331,8 +1331,8 @@
     "1": {
      "date": "2026-12-11",
      "url": "https://github.com/okx/xlayer-reth/releases/tag/v0.0.8",
-     "zh": "节点软件带上两个供合约用的抗量子验签功能，第二天在测试网打开。",
-     "en": "Node software carried two post-quantum signature checks for contracts; the testnet turned them on the next day."
+     "zh": "节点软件带上两个供合约用的抗量子验签功能。第二天测试网打开的是合约验签，账户还不能用。",
+     "en": "Node software carried two post-quantum signature checks for contracts. The testnet turned on those contract checks the next day; accounts cannot sign with them."
     }
    }
   },
