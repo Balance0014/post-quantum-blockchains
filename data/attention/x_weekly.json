@@ -5626,5 +5626,17 @@
   "base8": 34998.5,
   "ratio": 2.77,
   "rank": 4
+ },
+ {
+  "week": "2026-12-28",
+  "all": 12430,
+  "en": 9361,
+  "zh": 1681,
+  "other": 1388,
+  "complete": false,
+  "flag": null,
+  "base8": 64721.0,
+  "ratio": null,
+  "rank": null
  }
 ]
