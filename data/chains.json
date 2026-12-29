@@ -20486,7 +20486,7 @@
      "role": "founder_core",
      "type": "plan",
      "summary": {
-      "zh": "DFINITY 创始人 Dominic Williams 讲计划：AI 可能削弱新旧密码，让攻击者两样都得破；结果用约 5 小时一换的传统密钥签，由抗量子双重签名担保。下个：Internet Identity。",
+      "zh": "DFINITY 创始人 Dominic Williams 讲计划：AI 可能削弱新旧密码，攻击者须两样都破；结果用约 5 小时一换的传统密钥签，抗量子双重签名担保。下一个是 Internet Identity。",
       "en": "Dominic Williams, founder of DFINITY, says AI may weaken old and new cryptography alike, so an attacker should have to break both. A post-quantum double signature would vouch for a classical key, renewed about every 5 hours. Internet Identity is next."
      },
      "url": "https://x.com/dominic_w/status/2133958882758160823",
@@ -21055,8 +21055,8 @@
      ],
      "progress": false,
      "news": {
-      "en": "MoneyGram and Crossmint moved 1 MGUSD on Stellar's mainnet with a quantum-resistant ML-DSA-87 signature; Stellar itself is unchanged.",
-      "zh": "MoneyGram 和 Crossmint 在 Stellar 主网上用抗量子 ML-DSA-87 签名转了 1 MGUSD；Stellar 没有变。"
+      "en": "MoneyGram and Crossmint moved 1 MGUSD on Stellar's mainnet with a quantum-resistant ML-DSA-87 signature; Stellar's protocol is unchanged.",
+      "zh": "MoneyGram 和 Crossmint 在 Stellar 主网上用抗量子 ML-DSA-87 签名转了 1 MGUSD；Stellar 协议没有变。"
      },
      "verified": true,
      "pq": "core"
@@ -26814,7 +26814,7 @@
    },
    "latest_step": {
     "date": "2026-12-23",
-    "text": "The v0.0.8.2 release notes give mainnet block 79,227,000 for the upgrade. Contracts can check ML-DSA-65 and SLH-DSA-SHA2-128s signatures; accounts still sign with ECDSA.",
+    "text": "The v0.0.8.2 release notes set the upgrade at mainnet block 79,227,000. Contracts can check ML-DSA-65 and SLH-DSA-SHA2-128s signatures; accounts still sign with ECDSA.",
     "zh": "v0.0.8.2 发布说明把主网升级高度列为第 79,227,000 个区块。合约可以验证 ML-DSA-65 和 SLH-DSA-SHA2-128s 签名；账户签名还是用 ECDSA。",
     "pq": "core",
     "news": {
@@ -26911,7 +26911,7 @@
      "verified": true,
      "pq": "core",
      "news": {
-      "en": "X Layer released node software with quantum-resistant ML-DSA-65 and SLH-DSA signature checks for contracts.",
+      "en": "X Layer released node software that lets contracts check quantum-resistant ML-DSA-65 and SLH-DSA signatures.",
       "zh": "X Layer 发布节点软件，带有供合约使用的抗量子 ML-DSA-65 和 SLH-DSA 验签。"
      }
     },
@@ -26940,7 +26940,7 @@
      "date": "2026-12-23",
      "type": "mainnet",
      "grade": "primary",
-     "name": "The v0.0.8.2 release notes give mainnet block 79,227,000 for the upgrade. Contracts can check ML-DSA-65 and SLH-DSA-SHA2-128s signatures; accounts still sign with ECDSA.",
+     "name": "The v0.0.8.2 release notes set the upgrade at mainnet block 79,227,000. Contracts can check ML-DSA-65 and SLH-DSA-SHA2-128s signatures; accounts still sign with ECDSA.",
      "zh": "v0.0.8.2 发布说明把主网升级高度列为第 79,227,000 个区块。合约可以验证 ML-DSA-65 和 SLH-DSA-SHA2-128s 签名；账户签名还是用 ECDSA。",
      "status": {
       "en": "Live on mainnet, contract level only (does not raise the stage)",
@@ -35936,7 +35936,7 @@
      "type": "thirdparty",
      "grade": "primary",
      "name": "BermudaBay, a third party, lists its wallet contract Safu on Gnosis Chain and Ethereum: an existing account of the “Safe” wallet can switch its owners to hash-based leanSPHINCS keys and keep its address. BermudaBay is still asking for audit quotes. It is not part of the protocol and does not change the stage.",
-     "zh": "第三方 BermudaBay 公布钱包合约 Safu 在 Gnosis Chain 和以太坊上的地址：现有的「Safe」多签账户可以把主人的密钥换成基于哈希的 leanSPHINCS，钱包地址不变。BermudaBay 还在为它找审计。它不属于协议，不改变阶段。",
+     "zh": "BermudaBay（第三方）公布钱包合约 Safu 在 Gnosis Chain 和以太坊上的地址：现有的「Safe」多签账户可以把主人的密钥换成基于哈希的 leanSPHINCS，钱包地址不变。BermudaBay 还在为它找审计。它不属于协议，不改变阶段。",
      "status": {
       "en": "Mainnet; third party, not audited",
       "zh": "主网；第三方，未经审计"
