@@ -16,6 +16,7 @@ window.pqE = function (k, u) {
     return;
   }
   pqN("no-" + (k === "old" ? "run" : k));
+  d.documentElement.classList.remove("q-wait"); /* the list as it was built is better than none */
   if (k === "js") d.documentElement.setAttribute("data-app", "failed");
   if (R.shown) return;
   R.shown = 1;

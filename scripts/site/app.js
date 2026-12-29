@@ -7120,7 +7120,6 @@ function renderCompare() {
   const picked = cs.length >= 2 && !ex, desc = picked ? `${title} ${L("cmp_lede")}` : null;
   document.title = picked ? title : CMP_HEAD.t;
   metas.forEach((m, i) => { m.content = picked ? (/title/.test(m.getAttribute("name") || m.getAttribute("property")) ? title : desc) : CMP_HEAD.m[i]; });
-  document.documentElement.classList.remove("cmp-wait");
   const mainT = cs.length >= 2 && document.querySelector("table.cmp"); /* the first table is the comparison; the summary comes after it */
   if (mainT) mainT.querySelectorAll("thead th[scope=col]").forEach((th, i) => { if (ids[i]) th.dataset.c = ids[i]; }); /* names each column for the glide (the static pages keep their markup) */
   /* a chain added or removed is a choice (setURL): Back puts the comparison as it was on arrival back.
@@ -7669,7 +7668,7 @@ if (!PRE) initDDSel();
 if (!PRE) initSwipeBack();
 /* page.html asks for this script after the first paint: text typed into a search box before it arrived is read now, as if
    just typed (every box is autocomplete="off", so the browser never refills one on Back), and the page says it is ready (data-app, which the browser tests wait for) */
-if (!PRE) { document.querySelectorAll('input:not([type]), input[type="search"], input[type="text"]').forEach((i) => { if (i.value) i.dispatchEvent(new Event("input", { bubbles: true })); }); document.documentElement.setAttribute("data-app", "ready");
+if (!PRE) { document.querySelectorAll('input:not([type]), input[type="search"], input[type="text"]').forEach((i) => { if (i.value) i.dispatchEvent(new Event("input", { bubbles: true })); }); document.documentElement.classList.remove("q-wait"); document.documentElement.setAttribute("data-app", "ready");
   /* the last button pressed (or select changed) from the first line of the page on, kept by page.html: done now, once, unless it is over 8 s old
      or the reader has moved the page since. 0.7.45: the page's own jump to a section (#chains) is not the reader's, and a button drawn again is found
      by its words, so the first press counts there too; links are never held (they work without the script) */

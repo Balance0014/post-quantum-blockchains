@@ -2202,7 +2202,7 @@ main:focus{outline:none}
 /* the reader's place (12-03): while a page is scrolled back to where the reader was, it is not shown, and lazily drawn
    sections are drawn in full so their heights are exact; cross-document view transitions make the swap a fade where supported */
 html.pq-hold body{visibility:hidden}
-html.cmp-wait #app{visibility:hidden}html.cmp-wait #app .dhead>:is(h1,.vw-d){visibility:visible} /* /compare/?c=…: held until app.js has drawn the chains picked (page.html) */
+html.q-wait #app{visibility:hidden}html.q-wait.q-h1 #app h1{visibility:visible} /* an address with a choice in it: held until app.js has made it (page.html) */
 html.pq-cv :is(.layer + .layer,.figs,#fig-algo,footer.site){content-visibility:visible}
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 

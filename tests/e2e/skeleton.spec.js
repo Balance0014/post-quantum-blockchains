@@ -138,7 +138,7 @@ test('/compare/ names the chains picked in the tab title and the description', a
   await page.goto(u('compare/?c=ethereum,solana'));
   await expect(page).toHaveTitle(lang === 'zh' ? /以太坊/ : /Ethereum/);
   expect(await page.locator('meta[name="description"]').getAttribute('content')).toMatch(lang === 'zh' ? /以太坊/ : /Ethereum/);
-  expect(await page.evaluate(() => document.documentElement.classList.contains('cmp-wait'))).toBe(false);
+  expect(await page.evaluate(() => document.documentElement.classList.contains('q-wait'))).toBe(false);
   await page.goto(u('compare/'));
   await expect(page).not.toHaveTitle(lang === 'zh' ? /以太坊、/ : /Ethereum, /);
 });

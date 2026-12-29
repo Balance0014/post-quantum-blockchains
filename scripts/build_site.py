@@ -1236,7 +1236,7 @@ def split_top(sel):
 # classes the script adds before or right after the first paint; pq-hold and pq-cv are set on <html> by the early script in
 # the page head, so their rules (the page held hidden until the reader's place is back) must be in the inline style: Firefox
 # can lay out and paint before the full stylesheet arrives, and then showed the top for a frame (12-10, CI Firefox)
-RUNTIME_CLASSES = {'js', 'anim', 'in', 'enter', 'open', 'act', 'pinned', 'later', 'pq-hold', 'pq-cv', 'cmp-wait'}
+RUNTIME_CLASSES = {'js', 'anim', 'in', 'enter', 'open', 'act', 'pinned', 'later', 'pq-hold', 'pq-cv', 'q-wait', 'q-h1'}
 
 
 def sel_needs(sel):

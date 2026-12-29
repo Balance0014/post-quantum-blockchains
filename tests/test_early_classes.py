@@ -26,8 +26,9 @@ def load_build():
 def first_screen():
     """The page template's body, as the build gives critical_css the first screen of every page."""
     page = (ROOT / 'scripts/site/page.html').read_text(encoding='utf-8')
+    # with a page's heading, which stays while an address with a choice in it is held (0.7.53), and
     # with the parts of /changes/ that .js shortens before its script is there (0.7.44)
-    return page[page.index('<body'):] + '<div class="page st-f"><div class="stream"><p class="st-x st-xp"></p></div><button class="st-more rel-more"></button><ul class="rel-days rel-rows"><li class="rel-d-x"></li></ul></div>'
+    return page[page.index('<body'):] + '<header class="dhead"><h1></h1></header><div class="page st-f"><div class="stream"><p class="st-x st-xp"></p></div><button class="st-more rel-more"></button><ul class="rel-days rel-rows"><li class="rel-d-x"></li></ul></div>'
 
 
 def head_classes():

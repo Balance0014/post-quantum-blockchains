@@ -19,6 +19,8 @@ One question, one answer: the pages, the forms and the files were read side by s
 - Government deadlines: "Today" and the years to 2035 follow the reader's day; they stood still at the day the page was written.
 - Privacy coins: the page names the signature that spends the coins, in place of "Possible".
 - README: of the 20 projects of 28 November, 15 use post-quantum signatures by default and 5 as an option; Aere Network was counted on the wrong side.
+- Sei: the code for validators' keys in the live client is merged, not in open pull requests. It is not released; the stage stays 2.
+- A shared address with a choice in it (a filtered list, a comparison, a tab of the updates) opens on that choice. It showed the whole list for a second or two first.
 
 ## 0.7.52 — December 29, 2026
 
