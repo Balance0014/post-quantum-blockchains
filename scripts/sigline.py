@@ -12,7 +12,7 @@ from pathlib import Path
 import signed_by as SB
 
 ROOT = Path(__file__).resolve().parents[1]
-PAIR = re.compile(r' (?:[两\d] ?个一起签|as a pair|together)')
+PAIR = re.compile(r' (?:[两\d] ?个一起签|as a pair|together)|，没有数字签名$|, no digital signature$')
 FULL = re.compile(r'^(?:(?:ML-DSA|Falcon|FN-DSA)-\d+|SLH-DSA(?:-\w+)*-\d+\w*|Dilithium\d)')
 PQ = re.compile(r'ML-DSA|Dilithium|Falcon|FN-DSA|SLH-DSA|SPHINCS|XMSS|WOTS|Winternitz|Rainbow|UOV|SQIsign|LM-OTS|LMS|SHRIN|Raccoon|HAWK|MAYO', re.I)
 CLASSICAL = re.compile(r'ECDSA|EdDSA|Ed25519|sr25519|secp256\w+|Schnorr|RedDSA|BLS|RSA|P-256')
@@ -199,7 +199,7 @@ def items(c, h, lang):
 
 def card(c, h, lang):
     """The rows of the chain page's card: items(), with how many signatures one payment carries on a line of its own (scripts/signed_by.py). That line
-    takes the place of "as a pair" behind each name, and of "none on mainnet", which it says in other words."""
+    takes the place of "as a pair" behind each name, of "no digital signature" behind a proof and of "none on mainnet": it says the same."""
     i, gs = 0 if lang == 'zh' else 1, SB.groups(c, bool(classic(h, lang)[0]))
     drop = gs[0][0] == 'mainnet' and not (c.get('avail_note') and c['stage'] < 3)
     rows_ = [(k, re.sub(r'(?<=[A-Za-z0-9+])和 ', ' 和 ', PAIR.sub('', t))) for k, t in items(c, h, lang) if not (drop and k == LABEL['pq_not_live'][i])]
