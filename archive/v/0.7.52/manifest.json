@@ -144,13 +144,13 @@
   "x-posts-daily.csv"
  ],
  "sha256": {
-  "SHA256SUMS": "1632a6c3813cc0f4b28e729a1f49f49c3bd5047b968b3b830c538e12f8f74349",
-  "data/chains.csv": "f3ba9d836c07eb614cc391a9b6c435c1b3477a166aad3da33511f66aa74a578c",
-  "data/chains.json": "43e690ebd3e29a3cc5881f001bd148573c0dd9c5bafc10798b03cbb6826480b9",
+  "SHA256SUMS": "166647a79e7c3eff54478dd7e11372ce7752a1106f1c4ad1b1564de83769a364",
+  "data/chains.csv": "3756155381205671f95a55b6917df054b6aab21827b727baea124f1d9750c64e",
+  "data/chains.json": "78b2a9e436e44c8dd52ea3ed7c48da7ece8e2bdb3f4e3d5485c4c41be65ce4c9",
   "data/chart-algorithm-map.csv": "dfc3237b79bf3b40d09e59086f233811976494d8a8a01a88c613e1f4641e7598",
   "data/chart-mainnet-since.csv": "a8774e8a2305e0428d707302cc158da6c16ab02f17d9a66dbdd65605643723d0",
   "data/chart-milestones-month.csv": "f92d0c45634adce1c904cf5885ec011c9849e5cafc5cf141dc231a8c7debac82",
-  "data/chart-top-stages.csv": "3944bb0e00e717a9fc134ae7fa798f9824a4bd0f1df46078e60d2f57ac2d9f07",
+  "data/chart-top-stages.csv": "e6655a03c47a790b112d1cc4c2dcce36921d95a8ef43cc3de1f49b4d29dabfad",
   "data/stage-history.csv": "9a6cb2fd2e8ccb339d74771d398b56935bcfd10dd79de4b5d09ca83f95fd8785",
   "data/x-posts-daily.csv": "74b695ff6b7d6018a870f7e8bb92bb98140a51c9d274e3693d2dc79918450e3a"
  }
