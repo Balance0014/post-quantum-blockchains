@@ -46,7 +46,7 @@ const CHECK = (sort) => {
 // what each filter value means, written from the data fields (the page's ss, consensus and issuance tests are checked by count)
 const PRED = {
   cat: (c, v) => c.category === v, stage: (c, v) => c.stage === +v, scope: (c, v) => c.scope === v, design: (c, v) => c.design === v,
-  cov: (c, v) => c.cov === v, agility: (c, v) => (c.agility || 'unknown') === v, net: (c, v) => c.net.status === v,
+  cov: (c, v) => c.cov === v, agility: (c, v) => (c.agility || 'unknown') === v, sgn: (c, v) => c.sgn.includes(v), net: (c, v) => c.net.status === v,
   // 12-18: the partitions follow the schemes a chain has: no scheme is its own option in migration (noscheme) and audit (na); a missing value is "unknown"
   audit: (c, v) => (c.audit || (c.stage >= 3 ? 'unknown' : 'na')) === v,
   mig: (c, v) => (c.mig ? c.mig.value : (c.ssf || []).includes('none') ? 'noscheme' : 'unknown') === v, fam: (c, v) => (c.sfam || []).includes(v),
@@ -135,7 +135,7 @@ test.describe('Chains table: sorting', () => {
 // the filter groups in the sheet, each checked in its own test so they run in parallel and each stays far from the time
 // limit (12-10: one test for all 55 options took 8.4 min in WebKit on the CI machine). The first test fails if the page has a
 // group this list lacks, so no option goes unchecked.
-const FILTER_GROUPS = ['cat', 'stage', 'view', 'cons', 'ss', 'fam', 'mig', 'audit', 'agility', 'net', 'issue']; // 0.7.25: no availability row
+const FILTER_GROUPS = ['cat', 'stage', 'view', 'cons', 'ss', 'fam', 'sgn', 'mig', 'audit', 'agility', 'net', 'issue']; // 0.7.25: no availability row
 const addr = (page) => decodeURIComponent(new URL(page.url()).hash);
 async function openFilters(page, u) {
   await go(page, u);

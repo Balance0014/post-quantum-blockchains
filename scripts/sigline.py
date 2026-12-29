@@ -9,7 +9,10 @@ import re
 import sys
 from pathlib import Path
 
+import signed_by as SB
+
 ROOT = Path(__file__).resolve().parents[1]
+PAIR = re.compile(r' (?:[两\d] ?个一起签|as a pair|together)')
 FULL = re.compile(r'^(?:(?:ML-DSA|Falcon|FN-DSA)-\d+|SLH-DSA(?:-\w+)*-\d+\w*|Dilithium\d)')
 PQ = re.compile(r'ML-DSA|Dilithium|Falcon|FN-DSA|SLH-DSA|SPHINCS|XMSS|WOTS|Winternitz|Rainbow|UOV|SQIsign|LM-OTS|LMS|SHRIN|Raccoon|HAWK|MAYO', re.I)
 CLASSICAL = re.compile(r'ECDSA|EdDSA|Ed25519|sr25519|secp256\w+|Schnorr|RedDSA|BLS|RSA|P-256')
@@ -192,6 +195,17 @@ def items(c, h, lang):
         out += [(k, J(rows(c, k))) for k in ('experimental', 'proposed') if rows(c, k)]
     tidy = lambda t: re.sub(r' \(([^()]*[\u4e00-\u9fff][^()]*|[A-Z][\w-]+)\)', r'（\1）', re.sub(r'(?<=[\u4e00-\u9fff）]) (?=[\u4e00-\u9fff（])', '', t)).replace('） 和 ', '）和 ') if zh else t if re.match(r'secp|zk-|lean', t) else t[:1].upper() + t[1:]
     return [(LABEL[k][0 if zh else 1], tidy(t)) for k, t in out]
+
+
+def card(c, h, lang):
+    """The rows of the chain page's card: items(), with how many signatures one payment carries on a line of its own (scripts/signed_by.py). That line
+    takes the place of "as a pair" behind each name, and of "none on mainnet", which it says in other words."""
+    i, gs = 0 if lang == 'zh' else 1, SB.groups(c, bool(classic(h, lang)[0]))
+    drop = gs[0][0] == 'mainnet' and not (c.get('avail_note') and c['stage'] < 3)
+    rows_ = [(k, re.sub(r'(?<=[A-Za-z0-9+])和 ', ' 和 ', PAIR.sub('', t))) for k, t in items(c, h, lang) if not (drop and k == LABEL['pq_not_live'][i])]
+    use = {LABEL[x][i] for x in ('default', 'also', 'selectable', 'classic', 'testnet', 'dedicated_testnet')}
+    at = max([n + 1 for n, (k, _) in enumerate(rows_) if k in use] or [0])
+    return rows_[:at] + [(SB.LABEL[i], SB.say(gs, lang))] + rows_[at:]
 
 
 def line(c, h, lang, say_date=None):

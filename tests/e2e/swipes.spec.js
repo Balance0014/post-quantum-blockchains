@@ -26,6 +26,8 @@ async function finger(page, pts, { ms = 16, lift = true, hold = 0 } = {}) {
 }
 const line = (x0, y0, x1, y1, n = 12) => Array.from({ length: n + 1 }, (_, i) => [Math.round(x0 + (x1 - x0) * i / n), Math.round(y0 + (y1 - y0) * i / n)]);
 const shift = (page, sel) => page.evaluate((s) => { const m = getComputedStyle(document.querySelector(s)).transform; return m === 'none' ? 0 : Math.round(new DOMMatrix(m).m41 || new DOMMatrix(m).m42); }, sel);
+/* back in its place: waited for, red when it never gets there. 0.7.51: a fixed 450 ms read the page 2 px short on a slow machine */
+const rest = (page, sel) => expect.poll(() => shift(page, sel), { timeout: 5000 }).toBe(0);
 /* a height on the screen where a swipe is the page's own: plain text under the finger, nothing that slides by itself */
 const plain0 = (page) => page.evaluate(() => { for (let y = innerHeight - 90; y > 120; y -= 12) { const e = document.elementFromPoint(120, y);
   if (e && e.closest('#app') && !e.closest('svg, input, select, textarea, button, a, .term')) { let ok = true; for (let x = e; x && x.id !== 'app'; x = x.parentElement) if (x.scrollWidth > x.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(x).overflowX)) ok = false; if (ok) return y; } } return 0; });
@@ -78,7 +80,7 @@ test.describe('a swipe to the right goes back', () => {
         send('touchstart', 100); for (let x = 110; x <= 190; x += 10) send('touchmove', x); return new DOMMatrix(getComputedStyle(document.getElementById('app')).transform).m41; });
       expect(at).toBeGreaterThan(60);
       await page.evaluate(then); await page.waitForTimeout(450);
-      expect(await shift(page, '#app')).toBe(0); await expect(page.locator('.sb-m')).toBeHidden(); expect(page.url()).toBe(from); };
+      await rest(page, '#app'); await expect(page.locator('.sb-m')).toBeHidden(); expect(page.url()).toBe(from); };
     await gone(() => { const e = document.querySelector('footer.site'), v = new Event('touchstart', { bubbles: true }); v.touches = v.changedTouches = [{ clientX: 60, clientY: 500, identifier: 2, target: e }]; e.dispatchEvent(v); }); // the next touch, anywhere
     await gone(() => document.dispatchEvent(new Event('visibilitychange'))); // or coming back to the page
   });
@@ -86,7 +88,7 @@ test.describe('a swipe to the right goes back', () => {
     await page.goto(u('chains/bitcoin/'));
     const from = page.url(), y = await plain(page);
     const moves = [line(120, 560, 200, 160), line(120, 560, 260, 400), line(300, y, 60, y), line(8, y, 330, y), [...line(120, 520, 120, 400), ...line(120, 400, 350, 400)]];
-    for (const m of moves) { await finger(page, m); await page.waitForTimeout(260); expect(page.url(), JSON.stringify([m[0], m[m.length - 1]])).toBe(from); expect(await shift(page, '#app')).toBe(0); }
+    for (const m of moves) { await finger(page, m); await page.waitForTimeout(260); expect(page.url(), JSON.stringify([m[0], m[m.length - 1]])).toBe(from); await rest(page, '#app'); }
     await finger(page, line(100, y, 320, y), { hold: 700 }); await page.waitForTimeout(260); expect(page.url()).toBe(from);
   });
   test('never from a table, a row of buttons or a chart that moves sideways itself, on every kind of page with a way up', async ({ page, u }) => {
@@ -153,7 +155,7 @@ test.describe('the sheets from the bottom', () => {
     await page.locator('#fsheet .fbtn[data-k="stage"][data-v="4"]').tap(); await settle(page);
     const t = await box(page, '#fsheet .fs-h'), mid = t.y + t.h / 2;
     await finger(page, [...line(150, mid, 150, mid + 220), ...line(150, mid + 220, 150, mid + 6)]); await settle(page);
-    await expect(page.locator('#fsheet'), 'brought back it stays').toHaveClass(/open/); expect(await shift(page, '#fsheet')).toBe(0);
+    await expect(page.locator('#fsheet'), 'brought back it stays').toHaveClass(/open/); await rest(page, '#fsheet');
     await finger(page, line(150, b.vh - 130, 150, b.vh - 330)); await settle(page);
     await expect(page.locator('#fsheet'), 'a finger on the options scrolls them').toHaveClass(/open/);
     const c = await box(page, '#fsheet .fs-h');
@@ -177,7 +179,7 @@ test.describe('the sheets from the bottom', () => {
       await expect(pop.locator('.sp-x'), 'the close button stays while the rest scrolls').toBeInViewport({ ratio: 1 });
       await pop.evaluate((e) => { e.scrollTop = 0; }); await settle(page);
       b = await box(page, sel); let t = await box(page, `${sel} .sp-top`); const mid = t.y + t.h / 2;
-      await finger(page, [...line(90, mid, 90, mid + 220), ...line(90, mid + 220, 90, mid + 6)]); await settle(page); await expect(pop, 'brought back it stays').toBeVisible(); expect(await shift(page, sel)).toBe(0);
+      await finger(page, [...line(90, mid, 90, mid + 220), ...line(90, mid + 220, 90, mid + 6)]); await settle(page); await expect(pop, 'brought back it stays').toBeVisible(); await rest(page, sel);
       await finger(page, line(90, mid, 90, Math.min(mid + 420, b.vh - 4))); await expect(pop).toHaveCount(0); await expect(btn).toHaveAttribute('aria-expanded', 'false');
       expect(await page.evaluate(() => [scrollY, getComputedStyle(document.documentElement).overflowY]), 'the page behind has not moved and scrolls again').toEqual([y, 'visible']);
       await open(); await page.touchscreen.tap(150, 40); await expect(pop, 'a tap outside').toHaveCount(0);

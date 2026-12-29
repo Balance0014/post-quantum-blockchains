@@ -1,0 +1,90 @@
+"""0.7.52: how many signatures one payment carries, the same answer on the chain page, in the comparison, the home filter, the CSV file and the API."""
+import copy
+import csv
+import io
+import json
+import re
+import sys
+import unittest
+from html import unescape
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / 'scripts'), str(ROOT / 'tests')]
+import signed_by as SB  # noqa: E402
+import sigline as SGL  # noqa: E402
+import built  # noqa: E402
+
+CHAINS = json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains']
+HOLD = json.loads((ROOT / 'data/holders.json').read_text(encoding='utf-8'))
+BY = {c['id']: c for c in CHAINS}
+groups = lambda c: SB.groups(c, bool((HOLD.get(c['id']) or {}).get('classic')))
+
+
+class SignedBy(unittest.TestCase):
+    def test_the_field_is_checked(self):
+        row = {'scheme': 'Ed25519 + ML-DSA-44', 'family': 'lattice', 'role': 'default', 'signed_by': {'kind': 'classical_pq', 'with': ['Ed25519', 'ML-DSA-44'], 'source': 'https://example.org/verify'}}
+        self.assertEqual(SB.errors(row, 'x'), [])
+        for change in ({'kind': 'one'}, {'kind': 'pq_pq', 'same_math': True}, {'with': ['Ed25519']}, {'source': ''}, {'kind': 'three'}, {'kind': 'unknown'}, {'same_math': True}, {'optional': 'yes'}):
+            bad = copy.deepcopy(row)
+            bad['signed_by'].update(change)
+            self.assertTrue(SB.errors(bad, 'x'), change)
+        self.assertTrue(SB.errors({**row, 'signed_by': None}, 'x'), 'a row holders sign with needs the field')
+        self.assertTrue(SB.errors({**row, 'role': 'proposed'}, 'x'), 'a proposal has none')
+
+    def test_every_chain_has_an_answer(self):
+        for c in CHAINS:
+            gs = groups(c)
+            self.assertTrue(SB.options(gs), c['id'])
+            for lang in ('zh', 'en'):
+                self.assertTrue(SB.say(gs, lang), c['id'])
+            if all(r['role'] in ('proposed', 'experimental', 'scheduled', 'validators', 'verify') for r in c.get('sig_sets') or []) and (HOLD[c['id']] or {}).get('classic'):
+                self.assertEqual(SB.options(gs), ['classical'], f"{c['id']}: a plan is not a signature in use")
+
+    def test_a_proof_is_never_called_a_single_signature(self):
+        proofs = [c for c in CHAINS if c.get('sig_sets') and all(r['family'] == 'notsig' for r in c['sig_sets'])]
+        self.assertGreaterEqual(len(proofs), 4)
+        for c in proofs:
+            self.assertEqual(SB.options(groups(c)), ['proof'], c['id'])
+            self.assertEqual((SB.say(groups(c), 'zh'), SB.say(groups(c), 'en')), ('不用签名，用证明', 'A proof, no signature'))
+
+    def test_a_rule_the_holder_can_change_counts_under_both(self):
+        r = {'role': 'selectable', 'family': 'hash', 'signed_by': {'kind': 'classical_pq', 'optional': True}}
+        self.assertEqual(SB.options(SB.groups({'sig_sets': [r]}, True)), ['one', 'both'])
+
+    def test_three_signatures_count_under_both_kinds(self):
+        self.assertEqual(SB.options([['default', ['classical_pq_pq']]]), ['both', 'pqs'])
+
+    def test_one_answer_everywhere(self):
+        site = built.site()
+        rows = {r['id']: r for r in csv.DictReader(io.StringIO((site / 'data/chains.csv').read_text(encoding='utf-8')))}
+        text = lambda h: re.sub(r'\s', '', unescape(re.sub(r'<[^>]+>', '', h)))
+        for c in CHAINS:
+            gs = groups(c)
+            self.assertEqual(rows[c['id']]['signatures_per_payment'], SB.csv_of(gs), c['id'])
+            api = site / f"data/chains/{c['id']}.json"
+            if api.exists():
+                got = json.loads(api.read_text(encoding='utf-8'))['signatures_per_payment']
+                self.assertEqual([[x['where'] or '', x['kinds']] for x in got], gs, c['id'])
+            for lang, d in (('zh', 'zh/'), ('en', '')):
+                page = site / d / 'chains' / c['id'] / 'index.html'
+                if not page.exists():
+                    continue
+                h = page.read_text(encoding='utf-8')
+                card = text(re.search(r'<section class="hs" id="ha-sig">(.*?)</section>', h, re.S)[1])
+                want = text(SB.LABEL[0 if lang == 'zh' else 1] + SB.say(gs, lang))
+                self.assertEqual(card.count(want), 1, f"{lang} {c['id']}: {want}")
+                self.assertNotRegex(card, r'个一起签(?!，|；|$|标准|哪里|旧|验证|公开|实验|提案|已排期|专用)|asapair', c['id'])
+
+    def test_the_card_grew_no_longer(self):
+        """The line takes the place of words the card had: over all chains the card is no longer than the rows it is made of were."""
+        for lang, i in (('zh', 0), ('en', 1)):
+            size = lambda xs: sum(len(k + t) for k, t in xs)
+            for c in CHAINS:
+                card = SGL.card(c, HOLD[c['id']], lang)
+                self.assertEqual([k for k, _ in card].count(SB.LABEL[i]), 1)
+                self.assertLess(size(card) - size(SGL.items(c, HOLD[c['id']], lang)), 110 if lang == 'en' else 45, c['id'])
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -58,6 +58,10 @@ The algorithm map's signature families are lattice-based, hash-based and multiva
 
 `crypto_uses` records the role as well as the family. Neptune's hash-preimage spending conditions and Triton STARKs are not ordinary signature schemes. Starknet's proof system does not establish that all user accounts use post-quantum signatures.
 
+## Signatures per payment
+
+How many signatures one payment needs today, read from the code that checks them (`signed_by` in each row of `sig_sets`): one; a classical and a post-quantum one together, where both must verify; or two post-quantum ones together. Where a holder may use either of two signatures, those are two single signatures, not a pair. The answer is given apart for mainnet's default, for what a holder can choose and for a public testnet; proposals, experimental code and keys only validators use are left out. A chain that spends with a proof and no signature is recorded as that. Whether a chain can change its signature later is a different question, answered under crypto-agility.
+
 ## Crypto-agility
 
 Record the actual mechanism: choosing a parameter set, rotating to a different scheme, deploying a verification script or activating a protocol upgrade. These provide different flexibility and have different conditions. A hybrid signature or multisig feature alone does not establish the ability to replace an algorithm.

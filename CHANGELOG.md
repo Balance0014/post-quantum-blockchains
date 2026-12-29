@@ -2,6 +2,13 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.52 — December 29, 2026
+
+Every chain now says how many signatures one payment needs: a single one, a classical and a post-quantum one together, or two post-quantum ones together. No chain changes stage.
+
+- The line stands on each chain's page under its signatures, apart for what mainnet uses by default, what a holder can choose and what runs on a testnet. A chain whose mainnet takes classical signatures only says that; one that uses a proof in place of a signature says that too.
+- The same answer is a filter on the home page, a row in the comparison, the column `signatures_per_payment` in `chains.csv` and a field of the same name in the API. In `chains.json` each signature set has `signed_by`: the signatures that must verify and the code that checks them. It replaces `combo`, and the yes or no line "Hybrid signature" in the algorithm details.
+
 ## 0.7.51 — December 29, 2026
 
 Q-BitX moves from stage 4 to stage 5, Bitcoin's exposed coins have a newer figure, and projects without a mainnet are described the same way on every page. No rule changes.

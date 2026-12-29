@@ -37,7 +37,7 @@ test.describe('Filters and search: partitions, empty options, words', () => {
       }
       return { out, keys, nAll: all.length };
     });
-    expect(r.keys.sort()).toEqual(expect.arrayContaining(['cat', 'stage', 'ss', 'fam', 'mig', 'audit', 'net']));
+    expect(r.keys.sort()).toEqual(expect.arrayContaining(['cat', 'stage', 'ss', 'fam', 'sgn', 'mig', 'audit', 'net']));
     expect(r.keys).not.toContain('netw');
     for (const o of r.out) {
       expect(o.none, `${o.k}: chains in no option`).toEqual([]);
@@ -49,7 +49,7 @@ test.describe('Filters and search: partitions, empty options, words', () => {
         expect(o.sum, `${o.k}: options add up to the total`).toBe(o.total);
       }
     }
-    expect(r.out.filter((o) => o.multi).map((o) => o.k).sort()).toEqual(['fam', 'ss']);
+    expect(r.out.filter((o) => o.multi).map((o) => o.k).sort()).toEqual(['fam', 'sgn', 'ss']);
   });
 
   test('(b) no option with no chain is drawn, except the network-status states', async ({ page }) => {

@@ -181,6 +181,7 @@ def chain_api(v, names_all, checked, version, page, badge, card):
         'category': v['category'], 'group': v['group'], 'market_cap_rank': v['rank'],
         'algorithm': v['algo'], 'schemes': [{'scheme': k, 'status': st} for k, st in v['schemes']],
         **({'signature_sets': v['sig_sets']} if v.get('sig_sets') else {}),
+        'signatures_per_payment': [{'where': w or None, 'kinds': ks} for w, ks in v['sgg']],
         'coverage': v['cov'], 'migration': (v['mig'] or {}).get('value'), 'audit': (v['audit'] or {}).get('value'),
         'post_quantum_mainnet_since': (v['since'] or {}).get('date'),
         'basis': v['basis'], 'basis_source': v['basis_src'], 'last_reviewed': v['reviewed'],

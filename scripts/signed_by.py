@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""How many signatures one payment carries, on mainnet by default, as an option and on a testnet (0.7.52). Read from `signed_by` of each row of
+data/chains.json sig_sets and nowhere else: {"kind", "with": [every signature that must verify], "source"}. A chain whose mainnet still signs with a
+classical signature by default says so. The chain page, the comparison, the home filter, the CSV file and the API all take their words from here.
+`python3 -B scripts/signed_by.py` prints every chain."""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+KINDS = ('one', 'classical_pq', 'pq_pq', 'classical_pq_pq', 'unknown')  # what the data may say; a new one gets its words, its filter option and its numbers below
+CLASSICAL = re.compile(r'^(?:ECDSA|EdDSA|Ed25519|Ed448|sr25519|Schnorr|RedDSA|BLS|RSA|secp256\w+|P-256|Stark)\b', re.I)
+COUNT = {'one': (0, 1), 'classical_pq': (1, 1), 'pq_pq': (0, 2), 'classical_pq_pq': (1, 2)}  # classical and post-quantum signatures of each kind
+ROLE = {'default': 'default', 'selectable': 'selectable', 'testnet': 'testnet', 'dedicated_testnet': 'testnet'}  # the roles a holder can sign with
+NEED = (*ROLE, 'legacy')  # the rows that must have the field; validators, verify, scheduled, experimental and proposed rows have none
+LABEL = ('几个一起签', 'Per payment')
+WORDS = {'one': ('单一签', '1 post-quantum signature'), 'classical_pq': ('传统加抗量子一起签', 'classical + post-quantum together'),
+         'pq_pq': ('两种抗量子一起签', '2 post-quantum together'), 'classical_pq_pq': ('传统加两种抗量子一起签', 'classical + 2 post-quantum together'),
+         'proof': ('不用签名，用证明', 'a proof, no signature'), 'classical': ('只用传统签名', 'classical only'),
+         'unknown': ('没查到', 'not confirmed'), 'none': ('还没有能用的签名', 'nothing to sign with yet')}
+WHERE = {'default': ('默认', 'default'), 'mainnet': ('主网', 'mainnet'), 'selectable': ('可选', 'optional'), 'testnet': ('测试网', 'testnet')}
+# the options of the home filter and the kinds each holds; a chain is in every one it fits
+FILTER = {'one': ('one',), 'both': ('classical_pq', 'classical_pq_pq'), 'pqs': ('pq_pq', 'classical_pq_pq'), 'proof': ('proof',), 'classical': ('classical',), 'unknown': ('unknown', 'none')}
+
+
+def kinds(r):
+    """The kinds of one row: its own, and a single signature beside it where the holder may change the rule (optional)."""
+    s = r.get('signed_by') or {'kind': 'unknown'}
+    if r.get('family') == 'notsig':
+        return ['proof']
+    return [s['kind']] + ([('classical_pq' if s['kind'] == 'one' else 'one')] if s.get('optional') else [])
+
+
+def groups(c, classic):
+    """[[where, [kinds]]] in the order a reader asks. classic: mainnet's default is a classical signature (data/holders.json)."""
+    by = {}
+    for r in c.get('sig_sets') or []:
+        if r['role'] in ROLE:
+            by.setdefault(ROLE[r['role']], []).extend(kinds(r))
+    out = [[k, list(dict.fromkeys(by[k]))] for k in ('default', 'selectable', 'testnet') if k in by]
+    if classic and 'default' not in by:
+        out.insert(0, ['default' if 'selectable' in by else 'mainnet', ['classical']])
+    return out or [['', ['none']]]
+
+
+def options(gs):
+    """The filter options a chain is in. "Classical only" is the chain whose mainnet offers nothing else."""
+    on = {k for w, ks in gs for k in ks if k != 'classical' or w == 'mainnet'}
+    return [f for f, ks in FILTER.items() if on & set(ks)]
+
+
+def say(gs, lang):
+    """默认：单一签；可选：传统加抗量子一起签. One word for all where every place has the same."""
+    i = 0 if lang == 'zh' else 1
+    one = lambda ks: ('、', ' or ')[i].join(WORDS[k][i] for k in ks)
+    if [w for w, _ in gs] == ['mainnet']:
+        t = ('主网只用传统签名', 'classical only on mainnet')[i]
+    elif len({tuple(ks) for _, ks in gs}) == 1:
+        t = one(gs[0][1])
+    else:  # places that say the same stand together: "optional and testnet: ..."
+        by = {}
+        for w, ks in gs:
+            by.setdefault(tuple(ks), []).append(WHERE[w][i])
+        t = ('；', '; ')[i].join(f"{('和', ' and ')[i].join(ws)}{('：', ': ')[i]}{one(ks)}" for ks, ws in by.items())
+    return t if lang == 'zh' else t[:1].upper() + t[1:]
+
+
+def csv_of(gs):
+    return '; '.join((f'{w}: ' if w else '') + ', '.join(ks) for w, ks in gs)
+
+
+def errors(r, w):
+    """What is wrong with the field on one row of sig_sets."""
+    s, out = r.get('signed_by'), []
+    if s is None:
+        return [f'{w}: signed_by is missing (how many signatures one payment needs)'] if r['role'] in NEED else []
+    if r['role'] not in NEED:
+        return [f"{w}: signed_by stands on a {r['role']} row, which no holder signs with"]
+    if set(s) - {'kind', 'with', 'source', 'same_math', 'optional', 'looked'} or s.get('kind') not in KINDS:
+        return [f'{w}: signed_by has an unknown kind or key']
+    k, names = s['kind'], s.get('with') or []
+    if k == 'unknown':
+        looked = s.get('looked') or {}
+        return [] if looked.get('en') and looked.get('zh') else [f'{w}: signed_by unknown says where we looked (looked: en, zh)']
+    if not str(s.get('source') or '').startswith('https://'):
+        out.append(f'{w}: signed_by needs the line that checks the signatures (source)')
+    old = sum(bool(CLASSICAL.search(n)) for n in names)
+    if (old, len(names) - old) != COUNT[k]:
+        out.append(f'{w}: signed_by is {k}, but `with` names {old} classical and {len(names) - old} post-quantum: {names}')
+    if (type(s.get('same_math')) is bool) != (k in ('pq_pq', 'classical_pq_pq')):
+        out.append(f'{w}: same_math (true or false) goes with two post-quantum signatures, and with nothing else')
+    if s.get('optional') not in (None, True) or s.get('looked'):
+        out.append(f'{w}: optional is true or absent; looked goes with unknown')
+    if ' + ' in r['scheme'] and k == 'one':
+        out.append(f"{w}: {r['scheme']} is one signature by signed_by")
+    return out
+
+
+if __name__ == '__main__':
+    H = json.loads((ROOT / 'data/holders.json').read_text(encoding='utf-8'))
+    for c in json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains']:
+        g = groups(c, bool((H.get(c['id']) or {}).get('classic')))
+        print(c['id'], c['stage'], say(g, 'zh'), say(g, 'en'), ','.join(options(g)), sep='\t')
+    sys.exit(0)
