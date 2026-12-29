@@ -66,7 +66,14 @@ class Rules(unittest.TestCase):
                     continue  # {{x}} is also how a program writes a brace; a wrong name stops the build
                 self.assertTrue(name in rules.RULES['numbers'] or name in rules.RULES['texts'], f'{f}: {name}')
                 used.add(name)
+        for t in rules.RULES['texts'].values():
+            used |= set(re.findall(r'\{([a-z_]+)\}', t['en'] + t['zh']))
         self.assertEqual(sorted((set(rules.RULES['texts']) | set(rules.RULES['numbers'])) - used), [], 'in data/rules.json, shown nowhere')
+
+    def test_a_number_nobody_gives_stops_the_build(self):
+        r = {'numbers': {'days': 90}, 'texts': {'a': {'en': 'Top {no_such}', 'zh': '前 {days}'}}}
+        self.assertEqual(rules.words('a', 'zh', r), '前 90')
+        self.assertRaises(SystemExit, rules.words, 'a', 'en', r)
 
     def test_a_change_reaches_every_reader(self):
         new = copy.deepcopy(rules.RULES)
@@ -80,8 +87,8 @@ class Rules(unittest.TestCase):
         self.assertIn('91', rules.outputs(new)['docs/methodology.md'])
 
     def test_words_fit_any_quote(self):
-        r = {'numbers': {'n': 3}, 'texts': {'a': {'en': 'He said "no" `x` ${y} {n}', 'zh': '甲'}}}
-        self.assertEqual(rules.fill_js('"{{a.en}}"', r), '"He said \\"no\\" \\`x\\` \\${y} 3"')
+        r = {'numbers': {'n': 3}, 'texts': {'a': {'en': 'He said "no" `x` ${Y} {n}', 'zh': '甲'}}}
+        self.assertEqual(rules.fill_js('"{{a.en}}"', r), '"He said \\"no\\" \\`x\\` \\${Y} 3"')
         with self.assertRaises(SystemExit):
             rules.fill('{{b.en}}', rules=r)
         with self.assertRaises(SystemExit):

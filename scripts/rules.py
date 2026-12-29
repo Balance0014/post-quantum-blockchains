@@ -28,7 +28,11 @@ def words(name, lang=None, rules=None):
         return str(r['numbers'][name])
     if name not in r['texts'] or lang not in ('en', 'zh'):
         raise SystemExit(f'data/rules.json has no "{name}"' + ('' if lang else ' that can be used without a language'))
-    return re.sub(r'\{([a-z_]+)\}', lambda m: str(r['numbers'].get(m.group(1), m.group(0))), r['texts'][name][lang])
+    def number(m):
+        if m.group(1) not in r['numbers']:  # 0.7.54: left as it was, "{top_n}" stood on the method page where the 200 belongs
+            raise SystemExit(f'data/rules.json: "{name}" names {m.group(0)}, which is not in "numbers"')
+        return str(r['numbers'][m.group(1)])
+    return re.sub(r'\{([a-z_]+)\}', number, r['texts'][name][lang])
 
 
 def fill(text, lang=None, rules=None):

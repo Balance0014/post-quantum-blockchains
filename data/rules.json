@@ -2,7 +2,8 @@
  "about": "The one place where a rule is written. How it reaches the pages, the forms and docs/: scripts/rules.py. After a change: python3 scripts/export.py, then build.",
  "numbers": {
   "mainnet_days": 90,
-  "pending_days": 90
+  "pending_days": 90,
+  "top_n": 200
  },
  "texts": {
   "stage-0": {

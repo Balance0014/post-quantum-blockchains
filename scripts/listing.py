@@ -20,7 +20,7 @@ from pathlib import Path
 import rules
 
 ROOT = Path(__file__).resolve().parents[1]
-TOP_N = 200  # the market-cap cut, the same constant as scripts/rank.py (checked by tests/test_listing.py)
+TOP_N = rules.RULES['numbers']['top_n']  # the market-cap cut (data/rules.json)
 
 # Which chains outside the top TOP_N we add ourselves (12-23). One wording: llms.txt prints it, and docs/stages.md, docs/methodology.md and
 # data/pages/listing.json carry the same sentences (tests/test_listing_rule.py).
