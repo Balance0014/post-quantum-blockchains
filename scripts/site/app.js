@@ -138,7 +138,7 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
 const UI = {
   en: {
-    nav_chains: "Chains", nav_changes: "Updates", nav_x: "What projects say on X", nav_method: "Method", gh: "Data on GitHub",
+    nav_chains: "Chains", nav_changes: "Updates", nav_x: "Projects' posts on X", nav_method: "Method", gh: "Data on GitHub",
     eyebrow: (d) => `Post-quantum signatures · data as of ${d}`,
     /* 0.7.26 (A5): one count per claim: all listed chains first (the figure the table and the share card give), split into default and
        opt-in, then the major chains that need upgrading, each number saying what it counts */

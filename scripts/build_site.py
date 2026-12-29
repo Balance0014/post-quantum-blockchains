@@ -2843,6 +2843,21 @@ def person_slugs(people):
     return out
 
 
+# 0.7.41: where ML-DSA stands is what the chain's own page says. Canton (stage 1, no testnet on its page) stood here as "on a testnet only", and
+# Aptos as "planned" a day after its page said the developer network has it
+def on_test(v, r):
+    """(word, day or None) where the chain's page has this set on a test network, else None: its row says so and the chain has come that far (stage 3,
+    or stage 2 with contracts that check it on the testnet), or a testnet row of its timeline names the set."""
+    if r['role'] in SIG.TESTNET_ROLES:
+        return (r['role'], None) if v['stage'] >= 3 or v.get('cchk') == 'testnet' else None
+    names = [x.strip() for x in re.sub(r'\([^()]*\)', '', r.get('params') or '').split(',') if len(x.strip()) > 5]
+    for t in sorted(v['timeline'], key=lambda t: t.get('date') or ''):
+        for s in re.split(r'(?<=[.;:])\s', t['en']) if v['stage'] >= 3 and r['role'] in ('proposed', 'scheduled', 'experimental') and t['type'] == 'testnet' and not t.get('np') and DAY.match(t.get('date') or '') else []:
+            if any(n in s for n in names) and not re.search(r'\b(?:no|not|without|yet)\b', s, re.I):
+                return ('devnet' if re.search(r'devnet|developer network', s, re.I) else 'testnet', t['date'])
+    return None
+
+
 def designer_uses(views, people):
     """({NIST submission id: the chains that use, test or propose it}, {the same id: the chains whose set is named after it but not shown to be
     it}), biggest first, as in the table. 0.7.39: the second list is said apart and never counted, so the ML-DSA card and /ml-dsa/ hold the same
@@ -2852,8 +2867,8 @@ def designer_uses(views, people):
     KEY = {'crystals-dilithium': 'mldsa', 'falcon': 'falcon', 'sphincs-plus': 'slhdsa', 'rainbow': 'rainbow', 'uov': 'uov', 'sqisign': 'sqisign'}
 
     def where(v, aid):  # 0.7.55: "56 chains" read as 56 in use; the card counts mainnet, testnet and plans apart, on /ml-dsa/'s terms
-        best = scheme_best_roles(dict(v, sig_sets=[r for r in v.get('sig_sets') or [] if aid != 'crystals-dilithium' or SIG.is_mldsa(r)])).get(KEY.get(aid, 'xmss'))
-        return 'live' if v['stage'] >= 4 and best in ('default', 'selectable', 'validators') else 'test' if v['stage'] >= 3 and best in SIG.TESTNET_ROLES else 'plan'
+        rs = [r for r in v.get('sig_sets') or [] if (SIG.is_mldsa(r) if aid == 'crystals-dilithium' else KEY.get(aid, 'xmss') in scheme_best_roles(dict(v, sig_sets=[r])))]
+        return 'live' if v['stage'] >= 4 and any(r['role'] in ('default', 'selectable', 'validators') for r in rs) else 'test' if any(on_test(v, r) for r in rs) else 'plan'
     for v in sorted(views, key=lambda v: (v['rank'] is None, v['rank'] or 0, v['name'])):
         # the scheme chips, and (0.7.8 §6) the schemes the algorithm map names outside them: Raqcoin's Rainbow and UOV
         # (a variant, as the map marks it, says so: Raqcoin's UOV has its own parameters, not evaluated by NIST)
@@ -3815,20 +3830,6 @@ def answer_pages(views, head, asof, gov=None):
     is_dil = lambda r: bool(re.search(r'dilithium|ml-dsa', r['scheme'], re.I)) and not is_ml(r)
     LIVE = ('default', 'selectable', 'validators')
 
-    # 0.7.41: where ML-DSA stands is what the chain's own page says. Canton (stage 1, no testnet on its page) stood here as "on a testnet only", and
-    # Aptos as "planned" a day after its page said the developer network has it
-    def on_test(v, r):
-        """(word, day or None) where the chain's page has this set on a test network, else None: its row says so and the chain has come that far (stage 3,
-        or stage 2 with contracts that check it on the testnet), or a testnet row of its timeline names the set."""
-        if r['role'] in SIG.TESTNET_ROLES:
-            return (r['role'], None) if v['stage'] >= 3 or v.get('cchk') == 'testnet' else None
-        names = [x.strip() for x in re.sub(r'\([^()]*\)', '', r.get('params') or '').split(',') if len(x.strip()) > 5]
-        for t in sorted(v['timeline'], key=lambda t: t.get('date') or ''):
-            for s in re.split(r'(?<=[.;:])\s', t['en']) if v['stage'] >= 3 and r['role'] in ('proposed', 'scheduled', 'experimental') and t['type'] == 'testnet' and not t.get('np') and DAY.match(t.get('date') or '') else []:
-                if any(n in s for n in names) and not re.search(r'\b(?:no|not|without|yet)\b', s, re.I):
-                    return ('devnet' if re.search(r'devnet|developer network', s, re.I) else 'testnet', t['date'])
-        return None
-
     def ml_status(v):
         rs = v.get('sig_sets') or []
         ms = [r for r in rs if is_ml(r)]
@@ -3908,8 +3909,8 @@ def answer_pages(views, head, asof, gov=None):
                   'zh': f"哪些区块链用 ML-DSA 签名？主网能用 {len(ml_live)} 条（{month['zh']}）"},
         'desc': {'en': f'The {len(ml)} blockchains that use or propose ML-DSA (FIPS 204, formerly CRYSTALS-Dilithium), grouped by where ML-DSA stands on each, with its parameter sets and source.',
                  'zh': f'用或提议用 ML-DSA（FIPS 204，前身是 CRYSTALS-Dilithium）的 {len(ml)} 条区块链，按 ML-DSA 在每条链上走到哪一步分组，每条写明参数集和出处。'},
-        'lede': {'en': f"ML-DSA signatures work on mainnet on {len(ml_live)} of the {total} blockchains we track; on {len(ml_test)} they run only on a test network, and on {len(ml_plan)} they are proposed, in research, or can only be checked (as of {say_date(asof, 'en')}). "
-                       'ML-DSA is the NIST standard FIPS 204, formerly CRYSTALS-Dilithium.',
+        'lede': {'en': f"ML-DSA signatures work on mainnet on {len(ml_live)} of the {total} blockchains we track; on {len(ml_test)} they run only on a test network, and on {len(ml_plan)} they are proposed, in research or verification only (as of {say_date(asof, 'en')}). "
+                       'It is NIST’s FIPS 204, formerly CRYSTALS-Dilithium.',
                  'zh': f'主网能用 ML-DSA 签名的有 {len(ml_live)} 条；只在测试网的有 {len(ml_test)} 条；还在提案、研究，或只能验证的有 {len(ml_plan)} 条（本站跟踪 {total} 条，截至 {asof}）。'
                        'ML-DSA 是 NIST 的 FIPS 204 标准，前身是 CRYSTALS-Dilithium。'},
         'sections': [
@@ -4591,7 +4592,7 @@ def main():
         for l in ('en', 'zh'):
             to = path_for(l, target)
             name = next(sec['h'][l] for sec in ec['sections'] if sec['id'] == anchor)
-            line = (f'这一页已撤下，内容见边界案例：<a href="{to}">{esc(name)}</a>' if l == 'zh' else
+            line = (f'这一页已撤下，内容见「难判的几条」：<a href="{to}">{esc(name)}</a>' if l == 'zh' else
                     f'This page has been withdrawn. See the edge case: <a href="{to}">{esc(name)}</a>')
             dest = out / ('zh' if l == 'zh' else '') / rel / 'index.html'
             dest.parent.mkdir(parents=True, exist_ok=True)

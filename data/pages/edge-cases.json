@@ -6,7 +6,7 @@
  "updated": "2026-12-29",
  "nav": {
   "en": "Edge cases",
-  "zh": "边界案例"
+  "zh": "难判的几条"
  },
  "title": {
   "en": "Edge cases: how we rate the hard ones",
@@ -396,7 +396,7 @@
       "zh": "怎么判："
      },
      "p": {
-      "en": "Rule 3: third-party contracts do not set a stage. Starknet is the exception, because the protocol leaves signing to the account contract. So a class that holders can use on mainnet makes stage 4. The page names the author and says no audit was found.",
+      "en": "Rule 3: third-party contracts do not set a stage. Starknet is the exception: its protocol leaves signing to the account contract, so a class holders can use on mainnet makes stage 4. Its page names the author and says no audit was found.",
       "zh": "规则第 3 条：第三方合约不影响阶段。Starknet 是例外，因为协议本来就把签名交给账户合约，所以主网上能直接用的账户类算阶段 4。页面写明作者，并标「未找到审计」。"
      }
     },
@@ -406,8 +406,8 @@
       "zh": "和 Stellar 比："
      },
      "p": {
-      "en": "Stellar’s accounts are built in and sign with Ed25519. Since Protocol 30 its contracts can check ML-DSA, but coins must first move into somebody’s contract, which rule 3 does not count. It moves up when an ordinary G… account can add a post-quantum signer; its foundation plans that for 2027.",
-      "zh": "Stellar 的账户是协议自带的，用 Ed25519。Protocol 30 之后合约能验证 ML-DSA，但要先把币转进别人写的合约，按规则 3 不算。等 G 开头的普通账户能加抗量子签名（基金会计划 2027 年），阶段才会上调。"
+      "en": "Stellar’s built-in accounts sign with Ed25519. Its contracts can check ML-DSA, but coins must first move into somebody’s contract, which rule 3 does not count. It moves up when an ordinary G… account can add a post-quantum signer, planned for 2027.",
+      "zh": "Stellar 的账户是协议自带的，用 Ed25519。合约能验证 ML-DSA，但要先把币转进别人写的合约，按规则 3 不算。等 G 开头的普通账户能加抗量子签名（计划 2027 年），阶段才会上调。"
      }
     }
    ],
@@ -449,8 +449,8 @@
       "zh": "怎么判："
      },
      "p": {
-      "en": "A test network counts when the project runs it on the chain's own protocol and anyone can use it, for as long as it runs (rule 6). So Ethereum and Solana are at stage 3. Hyperliquid stays at stage 2 until the chain itself shows such a key in use (rule 8).",
-      "zh": "测试网由项目方运行、跑这条链自己的协议、任何人都能用，就算数，前提是它还在运行（规则 6）。所以以太坊和 Solana 在阶段 3。Hyperliquid 留在阶段 2，等链上能看到这种密钥真的在用（规则 8）。"
+      "en": "A running test network counts when it is the project's own, uses the chain's protocol and is open to anyone (rule 6): so Ethereum and Solana are at stage 3. Hyperliquid stays at 2 until its chain shows such a key in use (rule 8).",
+      "zh": "测试网由项目方运行、用这条链自己的协议、对所有人开放，运行期间就算数（规则 6）。所以以太坊和 Solana 在阶段 3。Hyperliquid 留在阶段 2，等链上能看到这种密钥在用（规则 8）。"
      }
     }
    ],

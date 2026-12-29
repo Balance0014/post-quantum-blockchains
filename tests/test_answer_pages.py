@@ -75,6 +75,12 @@ class AnswerPages(unittest.TestCase):
         self.assertIsNotNone(m, f'section {sec}')
         return re.findall(r'<li>(.*?)</li>', m.group(1), re.S)
 
+    def section_rows(self, h, sec):
+        """The rows of the tables under a heading, without their column heads (0.7.55)."""
+        m = re.search(rf'<h2 id="{sec}">.*?</h2>(.*?)(?=<h2 |<p class="note-small"><a)', h, re.S)
+        self.assertIsNotNone(m, f'section {sec}')
+        return [r for b in re.findall(r'<tbody\b[^>]*>(.*?)</tbody>', m.group(1), re.S) for r in re.findall(r'<tr\b[^>]*>(.*?)</tr>', b, re.S)]
+
     def test_the_plain_list_is_the_sitemap(self):
         raw = (self.site / 'pages.txt').read_bytes()
         self.assertFalse(raw.startswith(b'\xef\xbb\xbf'), 'plain UTF-8, nothing before the first address')
@@ -219,26 +225,20 @@ class AnswerPages(unittest.TestCase):
                 card, _, odd = card.partition('class="dz-apart"')
                 chains = lambda t: set(re.findall(r'/chains/([a-z0-9-]+)/" translate="no">', t))
                 self.assertEqual(chains(card), want['mainnet'] | want['testnet'] | want['proposals'])
-                self.assertRegex(text_of(card), rf'· {n}(?!\d)')
+                # 0.7.55: the card counts the same three groups as the page (BNB Chain stood under "proposed" here and on a test network there)
+                groups = [chains(x) for x in card.split('class="dz-use"')[1:]]
+                self.assertEqual(groups, [want['mainnet'], want['testnet'], want['proposals']])
                 self.assertNotIn('q-bitx', chains(odd))
                 self.assertLessEqual(chains(odd), want['dilithium-family'])
                 h = self.page(pre, 'ml-dsa')
                 lede = self.lede(h)
-                if lang == 'en':
-                    self.assertTrue(lede.startswith(f'As of {say(self.asof, "en")}, {n} of the {len(self.chains)} blockchains we track use or propose ML-DSA'), lede)
-                    self.assertIn(f'On {L} of them, ML-DSA signatures are live on mainnet; on {T}, ML-DSA runs only on a test network; on {P}, it is proposed or in research, or the chain can only check such signatures (holders cannot sign with them).', lede)
-                    if D:
-                        self.assertIn(f'{D} more, not counted in the {n}, sign on mainnet with Dilithium-family signatures not shown to be FIPS 204 ML-DSA.', lede)
-                else:
-                    self.assertTrue(lede.startswith(f'截至 {self.asof}，本站跟踪的 {len(self.chains)} 条区块链里，有 {n} 条在用或提议用 ML-DSA'), lede)
-                    self.assertIn(f'其中 {L} 条的主网支持 ML-DSA 签名，{T} 条的 ML-DSA 只在测试网上，{P} 条还在提案、研究阶段，或只能验这种签名（持币人不能用它签）。', lede)
-                    if D:
-                        self.assertIn(f'另有 {D} 条（不在这 {n} 条里）在主网上用 Dilithium 系签名，但没有证据表明是 FIPS 204 的 ML-DSA。', lede)
-                self.assertIn(f'{n} ', text_of(re.search(r'<title>(.*?)</title>', h).group(1)))
+                self.assertIn(f'work on mainnet on {L} of the {len(self.chains)} blockchains we track; on {T} they run only on a test network, and on {P} they are proposed, in research or verification only (as of {say(self.asof, "en")})' if lang == 'en' else
+                              f'主网能用 ML-DSA 签名的有 {L} 条；只在测试网的有 {T} 条；还在提案、研究，或只能验证的有 {P} 条（本站跟踪 {len(self.chains)} 条，截至 {self.asof}）', lede)
+                self.assertIn(f'{L} ', text_of(re.search(r'<title>(.*?)</title>', h).group(1)), 'the number in the title is the one on mainnet')
                 for sec, ids in want.items():
                     if not ids:
                         continue
-                    items = self.section_items(h, sec)
+                    items = self.section_rows(h, sec)
                     got = {m for li in items for m in re.findall(r'/chains/([a-z0-9-]+)/', li)}
                     self.assertEqual(got, ids, f'{sec}: exactly the chains whose ML-DSA status puts them there')
                     for li in items:
@@ -246,10 +246,10 @@ class AnswerPages(unittest.TestCase):
                 for c in self.chains:
                     why = next((r['conformance'][lang] for r in c.get('sig_sets') or [] if r.get('conformance') and r['role'] in live_roles), None)
                     if why and c['id'] in want['dilithium-family']:
-                        li = next(x for x in self.section_items(h, 'dilithium-family') if f"/chains/{c['id']}/" in x)
+                        li = next(x for x in self.section_rows(h, 'dilithium-family') if f"/chains/{c['id']}/" in x)
                         self.assertIn(why.lower(), text_of(li).lower(), 'the reason, from its data')
                 for cid, other in (('qrl', 'XMSS'), ('tidecoin', 'Falcon')):
-                    li = next(x for x in self.section_items(h, 'testnet') if f'/chains/{cid}/' in x)
+                    li = next(x for x in self.section_rows(h, 'testnet') if f'/chains/{cid}/' in x)
                     self.assertIn(other, text_of(li), f'{cid}: the note names the scheme its mainnet uses')
                 il = next(x for x in self.lds(h) if x['@type'] == 'ItemList')
                 self.assertEqual(il['numberOfItems'], n)
@@ -281,14 +281,13 @@ class AnswerPages(unittest.TestCase):
             with self.subTest(lang=lang):
                 h = self.page(pre, 'quantum-threat')
                 lede = self.lede(h)
-                if lang == 'en':
-                    self.assertIn(f'holders cannot use post-quantum signatures today: {total - use} do not accept them on mainnet', lede)
-                    self.assertIn(f'(as of {say(self.asof, "en")})', lede)
-                    self.assertIn(btc['exposure']['figure'], lede)
-                else:
-                    self.assertIn(f'持币人今天还用不上抗量子签名：{total - use} 条主网不接受', lede)
-                    self.assertIn(f'（截至 {self.asof}）', lede)
-                    self.assertIn(btc['exposure']['figure_zh'], lede)
+                nums = text_of(re.search(r'<ul class="nums">(.*?)</ul>', h, re.S).group(1))  # 0.7.55: the numbers stand on three cards under the answer
+                self.assertIn(f'{total - use} of {total}' if lang == 'en' else f'{total - use} 条', nums)
+                self.assertIn(say(self.asof, 'en') if lang == 'en' else f'截至 {self.asof}', nums)
+                fig = btc['exposure']['figure' if lang == 'en' else 'figure_zh']
+                self.assertIn(re.search(r'[\d.,]+', fig).group(0), nums)
+                self.assertIn(fig, h)
+                self.assertIn('NIST', lede)
                 self.assertIn(btc['exposure']['source_url'], h)
                 self.assertIn('nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf', h)
 

@@ -3,14 +3,18 @@
 The menu keeps the same number of entries whatever pages are added; a page with `topic` has a row on /topics/ and a link back to it, and is
 never an entry of its own. The words of every menu entry and footer link share a word with the heading of the page they open."""
 import re
+import sys
 import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 
 import built  # tests/built.py: the one built site
 from test_menu_titles import ROOT_PATH, menu, text
 
 import build_site as B
 
-ENTRIES = 13  # of the menu, on every page and in both languages; one more needs a reason, and usually a row on /topics/ instead
+ENTRIES = 15  # of the menu, on every page and in both languages; one more needs a reason, and usually a row on /topics/ instead
 # a link whose words share none with its heading on purpose
 OTHER = {}
 

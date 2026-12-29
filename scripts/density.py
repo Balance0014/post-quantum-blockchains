@@ -25,6 +25,11 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 LIMIT = {'zh': 40, 'en': 90}
+# 0.7.55: the most one paragraph may hold: 70 Chinese characters or 45 English words. In Chinese a Latin word or a number counts as one, as it is
+# read. The pages in WITHIN have no paragraph over it, ever; elsewhere the baseline holds the count until each is rewritten.
+PARA = {'zh': 70, 'en': 45}
+WITHIN = {'topics/', 'quantum-threat/', 'did-ai-break-bitcoin/', 'listing/', 'quantum-address-check/', 'edge-cases/', 'ethereum-layer-2/', 'ml-dsa/',
+          'quantum-resistant-privacy-coins/', 'questions/'}
 MIN_REPEAT = 12
 DEFAULT_PAGES = ['', 'chains/bitcoin/', 'chains/raqcoin/', 'attention/', 'method/', 'about/', 'data/', 'disclaimer/']
 JUDGE_ZH = ['正式', '官方', '首个', '唯一', '最', '全部', '已采纳', '已上线', '已完成', '能用', '被攻破', '安全']
@@ -159,6 +164,11 @@ class Page(HTMLParser):
             self.cur_wm = self.cur_wm or (self.wm > 0 and bool(data.strip()))
 
 
+def size(text, lang):
+    """How long a paragraph is to read: characters and Latin words in Chinese, words in English."""
+    return len(re.findall(r'[\u4e00-\u9fff]|[A-Za-z0-9][\w.,%’\'-]*', text) if lang == 'zh' else text.split())
+
+
 def sentences(text, lang):
     parts = re.split(r'(?<=[。！？；!?;])|(?<=\.)\s+', text)
     return [p.strip() for p in parts if p and p.strip()]
@@ -271,6 +281,7 @@ def check_page(path, lang):
                                 for s in sentences(t, lang) if len(s) >= MIN_REPEAT)
     repeated = [(s, n) for s, n in sents.items() if n > 1 and not DATE_NAME.fullmatch(s.strip()) and not ROW_LABEL.fullmatch(s.strip())]
     long = sorted((t for t in explain if len(t) > LIMIT[lang]), key=len, reverse=True)
+    over = [t for tag, t, wm, kind in p.out if tag in EXPLAIN and not wm and kind not in ('post', *LABEL) and size(t, lang) > PARA[lang]]
     words = JUDGE_ZH if lang == 'zh' else JUDGE_EN
     text = '\n'.join(blocks)
     judge = {}
@@ -279,11 +290,11 @@ def check_page(path, lang):
         found = [m.start() for m in re.finditer(pat, text, re.I if lang == 'en' else 0)]
         if found:
             judge[w] = [text[max(0, i - 14):i + len(w) + 14].replace('\n', ' ') for i in found]
-    return {'blocks': len(blocks), 'chars': sum(map(len, blocks)), 'explain': len(explain), 'long': long, 'repeated': repeated, 'phrases': phrases, 'judge': judge,
+    return {'blocks': len(blocks), 'chars': sum(map(len, blocks)), 'explain': len(explain), 'long': long, 'over': over, 'repeated': repeated, 'phrases': phrases, 'judge': judge,
             'posts': len(p.posts), 'post_over': post_over, 'layout': lay}
 
 
-KINDS = ('long', 'repeated', 'phrases', 'ext_links', 'src_alone', 'chips_card')
+KINDS = ('over', 'long', 'repeated', 'phrases', 'ext_links', 'src_alone', 'chips_card')
 
 
 def raised(base, counts):
@@ -340,9 +351,11 @@ def main():
                 jtotal[(lang, w)] += len(v)
             total_long += len(r['long']); total_rep += len(r['repeated'])
             post_bad += [f'{lang} /{rel}: X post summary or answer sentence of {len(x["text"])} characters is over its limit: {x["text"][:80]}' for x in r['post_over']]
+            if rel in WITHIN:
+                post_bad += [f'{lang} /{rel}: a paragraph of {size(t, lang)} is over {PARA[lang]} (PARA): {t[:120]}' for t in r['over']]
             over += bool(r['long'] or r['repeated'])
-            counts[f'{lang} /{rel}'] = {'long': len(r['long']), 'repeated': len(r['repeated']), 'phrases': len(r['phrases']), **r['layout']}
-            found[f'{lang} /{rel}'] = {'long': r['long'], 'repeated': [s for s, _ in r['repeated']], 'phrases': r['phrases']}
+            counts[f'{lang} /{rel}'] = {'over': len(r['over']), 'long': len(r['long']), 'repeated': len(r['repeated']), 'phrases': len(r['phrases']), **r['layout']}
+            found[f'{lang} /{rel}'] = {'over': r['over'], 'long': r['long'], 'repeated': [s for s, _ in r['repeated']], 'phrases': r['phrases']}
             print(f'{("/" + rel):34} {lang:4} {r["blocks"]:>6} {r["chars"]:>6} {len(r["long"]):>5} {len(r["repeated"]):>6} {len(r["phrases"]):>6} {nj:>14}')
             if args.verbose:
                 for t in r['long']:
@@ -354,7 +367,7 @@ def main():
                 for w, v in r['judge'].items():
                     print(f'    word "{w}" x{len(v)}: ' + ' | '.join(v[:4]))
     for b in post_bad:
-        print('X POST TOO LONG ' + b)
+        print('TOO LONG ' + b)
     print(f'\ntotal: {total_long} long blocks, {total_rep} repeated sentences, on {over} page(s) over the limits')
     print('judgment words across the pages checked (report only): ' + ', '.join(f'{l}:{w}={n}' for (l, w), n in sorted(jtotal.items())))
     if args.write_baseline:
@@ -371,7 +384,7 @@ def main():
             f.write_text(json.dumps(old, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
         print('\n'.join(['raised ' + u for u in up] or ['no count to raise']))
     if post_bad and (base is not None or args.strict):
-        print(f'FAILED: {len(post_bad)} X post summary(ies) or answer sentence(s) over the hard limit (XPOST_LIMIT, ANSWER_LIMIT); shorten them')
+        print(f'FAILED: {len(post_bad)} text(s) over a hard limit (XPOST_LIMIT, ANSWER_LIMIT, PARA); shorten them')
         return 1
     if base is not None:
         worse = [f'{k}: {kind} {v[kind]} > {base[k][kind]}' for k, v in counts.items() if k in base

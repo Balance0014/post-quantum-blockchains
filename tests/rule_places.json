@@ -34,10 +34,8 @@
   "scripts/site/app.js f35557a86b9f"
  ],
  "contract-accounts": [
-  "data/pages/edge-cases.json 2756c90c6277",
-  "data/pages/edge-cases.json 4bda9df7222d",
-  "data/pages/edge-cases.json a65d9b98ada6",
-  "data/pages/edge-cases.json f71981ee9301",
+  "data/pages/edge-cases.json 03cb9bcbed1f",
+  "data/pages/edge-cases.json 783991523889",
   "data/rules.json 2a386476738d",
   "data/rules.json dc7e32db1b11",
   "data/rules.json e3d1a4a11bcc",
@@ -46,6 +44,7 @@
  ],
  "three-tests": [
   ".github/ISSUE_TEMPLATE/new-project-zh.yml e97947ddd59b",
+  "data/pages/listing.json 96a8d2347a89",
   "data/rules.json 0dc2ab729f09",
   "data/rules.json 184df655d2ed",
   "data/rules.json 64c56a3d3239",
@@ -53,13 +52,15 @@
  ],
  "declined": [
   "data/rules.json 1dd578cfc86c",
+  "data/rules.json 4ecb0d01848a",
   "data/rules.json 520e1e5386ec",
-  "data/rules.json b54aea48a6f2",
-  "data/rules.json c7657230ad34",
+  "data/rules.json 5aeb75cc8bba",
   "data/rules.json c7785cf2be04",
   "data/rules.json eea5decc884a"
  ],
  "removal": [
+  "data/pages/listing.json 28ee1b63d71b",
+  "data/pages/listing.json abf09bcf0a56",
   "data/rules.json 85f383d48a97",
   "data/rules.json 9ea6c1361fc5"
  ],

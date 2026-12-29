@@ -195,7 +195,7 @@
    "zh": "被拒后可以申诉一次，要带新出处，{answer_days} 天内答复。"
   },
   "pending": {
-   "en": "A project that doesn’t meet any of the criteria for rejection but fails one of the three tests goes to the Pending listing block. Its page stays up and is marked \"Pending listing\", with what is missing.",
+   "en": "A project that fails one of the three tests but meets no rule for rejection goes to the Pending listing block. Its page stays up, marked \"Pending listing\", with what is missing.",
    "zh": "没碰到拒绝条款、但没通过某项检验的项目，进待收录名单。它的页面保留，标「待收录」，写清缺哪一项。"
   },
   "not-counted": {
@@ -203,7 +203,7 @@
    "zh": "它不计入主表、图表和任何总数。"
   },
   "pending-after": {
-   "en": "When the tests are met and we have checked them, the project is listed. After {pending_days} days in Pending listing, we check any project that still falls short once more against all three tests. Falling short alone doesn’t lead to removal. The reasons for removal are listed under Removal.",
+   "en": "When the tests are met and we have checked them, the project is listed. A project still short after {pending_days} days in Pending listing is checked once more against all three tests. Falling short alone is no reason for removal; those are listed under Removal.",
    "zh": "通过检验、复查过，转为正式收录。待收录满 {pending_days} 天仍没通过，对照三项检验再核一次；不会因为没通过而被移出，只有「移出」一节里的原因才会移出。"
   },
   "removal": {
