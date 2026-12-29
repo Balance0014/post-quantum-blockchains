@@ -1320,7 +1320,8 @@
      "en": "Account upgrades, tried on testnet first",
      "done": {
       "zh": "合约验签：测试网 2026-12-12、主网 2026-12-23 已启用",
-      "en": "Signature checks in contracts: on since 12 December 2026 on testnet, 23 December on mainnet"
+      "en": "Signature checks in contracts: on since 12 December 2026 on testnet, 23 December on mainnet",
+      "url": "https://github.com/okx/xlayer-reth/releases/tag/v0.0.8.2"
      },
      "set_by": "team",
      "url": "https://www.okx.com/learn/x-layer-post-quantum-verifiable",

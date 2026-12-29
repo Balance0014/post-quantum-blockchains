@@ -206,7 +206,8 @@ class AnswerPages(unittest.TestCase):
             rs = c.get('sig_sets') or []
             if c['stage'] >= 4 and any(ml(r) and r['role'] in live_roles for r in rs):
                 want['mainnet'].add(c['id'])
-            elif any(ml(r) and r['role'] in ('testnet', 'dedicated_testnet') for r in rs) and own_testnet(c) or c['stage'] >= 3 and any(ml(r) for r in rs) and named_on_testnet(c):
+            # 0.7.55: Waves is at stage 1, and its own network's record says the set has been on there since 25 December
+            elif any(ml(r) and r['role'] in ('testnet', 'dedicated_testnet') and (own_testnet(c) or r['role'] == 'dedicated_testnet' and r.get('since_date')) for r in rs) or c['stage'] >= 3 and any(ml(r) for r in rs) and named_on_testnet(c):
                 want['testnet'].add(c['id'])
             elif any(ml(r) for r in rs):
                 want['proposals'].add(c['id'])

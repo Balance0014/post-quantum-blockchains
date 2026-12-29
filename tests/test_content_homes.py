@@ -41,8 +41,8 @@ class SignatureRows(unittest.TestCase):
         for r in self.rows:
             self.assertEqual(len(r), 5)
             self.assertTrue(r[1]['en'] and r[2]['en'] and r[4].get('src'), r)
-            self.assertRegex(r[3]['en'], r'^(?:In the (?:README|code) since )?(?:(\d{1,2} )?[A-Z][a-z]{2} 20\d\d|Q[1-4] 20\d\d)$|^The source gives no date$')
-            self.assertRegex(r[3]['zh'], r'^(20\d\d-\d\d(-\d\d)?( 起(?:写入说明文档|在代码中)?)?|20\d\d 年第.季度起?|出处没写日期)$')
+            self.assertRegex(r[3]['en'], r'^(?:Since |In the (?:README|code) since )?(?:(\d{1,2} )?[A-Z][a-z]{2} 20\d\d|Q[1-4] 20\d\d)$|^The source gives no date$')
+            self.assertRegex(r[3]['zh'], r'^(20\d\d-\d\d(-\d\d)?( 提出| 起(?:写入说明文档|在代码中)?)?|20\d\d 年第.季度起?|出处没写日期)$')
 
     def test_a_day_is_a_start_not_something_else(self):
         v = {'timeline': [{'date': '2026-02-03', 'en': 'New rules from block 3,426,263.'}], 'since': {'date': '2020-01-01'}}

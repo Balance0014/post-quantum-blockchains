@@ -455,7 +455,7 @@
      "progress": false,
      "pq": "core",
      "news": {
-      "en": "Waystone, a forum draft by ten developers, now keeps Bitcoin's current signatures and makes quantum-resistant ones optional. Nothing changed on mainnet.",
+      "en": "Waystone, a forum draft by ten developers, no longer switches off classical signatures and makes quantum-resistant ones optional. Nothing changed on mainnet.",
       "zh": "Waystone（十位开发者的论坛草案）改了：不再停用传统签名，抗量子签名变成可选。主网没变。"
      }
     },
@@ -9980,8 +9980,8 @@
      "break": null,
      "source": "https://github.com/RAQ-coin/Raqcoin/blob/12abb0cf9a12c34a324e48a55b358e973d36a8f4/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L179",
      "note": {
-      "en": "Configuration 274, the default for new keys. We found no published attack on, or analysis of, the parameter sets Raqcoin uses now (searched to 27 December 2026). Beullens's 2022 attack broke the category 1 Rainbow set submitted to NIST in practice, and cut categories 3 and 5 to about 2^131 and 2^164 operations, which is not a practical break. Raqcoin's sets differ from these.",
-      "zh": "配置 274，新密钥的默认配置。没找到针对 Raqcoin 现用这几组参数的公开攻击或分析（查到 2026-12-27）。Beullens 2022 年的攻击实际攻破了提交给 NIST 的第 1 类 Rainbow，把第 3、5 类降到约 2^131 和 2^164 次运算，后两类没有实际攻破。Raqcoin 现用的参数和那几组不同。"
+      "en": "Configuration 274, the default for new keys. We found no published attack on, or analysis of, the parameter sets Raqcoin uses now (searched to 27 December 2026). Beullens's 2022 attack broke the level 1 Rainbow set submitted to NIST in practice, and cut levels 3 and 5 to about 2^131 and 2^164 operations, which is not a practical break. Raqcoin's sets differ from these.",
+      "zh": "配置 274，新密钥的默认配置。没找到针对 Raqcoin 现用这几组参数的公开攻击或分析（查到 2026-12-27）。Beullens 2022 年的攻击实际攻破了提交给 NIST 的 1 级 Rainbow，把 3、5 级降到约 2^131 和 2^164 次运算，后两级没有实际攻破。Raqcoin 现用的参数和那几组不同。"
      },
      "zh_name": "彩虹",
      "since_date": "2023-02-01",
@@ -16735,8 +16735,8 @@
      "since_date": "2026-12-05",
      "source": "https://github.com/dashpay/dips/blob/058f4148765c8da6785a1fad5e4b355ed17ba232/dip-pq-outputs.md#L99",
      "note": {
-      "en": "For user outputs. The library (#8395), the script-tree groundwork (#8420) and the spending rules (#8421) are merged; the pull request that would switch them on (#8422) is open.",
-      "zh": "用于持币人的输出。算法库（#8395）、脚本树的基础代码（#8420）和付款时的验签规则（#8421）都已合入；到时打开这套规则的 PR（#8422）还没合并。"
+      "en": "For user outputs. The library (#8395), the script-tree groundwork (#8420) and the spending rules (#8421) are merged, and so is the rule that turns them on once the network activates it (#8422, 29 December).",
+      "zh": "用于持币人的输出。算法库（#8395）、脚本树的基础代码（#8420）和付款时的验签规则（#8421）都已合入；网络启用后打开这套规则的 #8422 也在 12-29 合入。"
      },
      "since_source": "https://www.dash.org/blog/dash-post-quantum-cryptography/",
      "level": 3,
@@ -16757,8 +16757,8 @@
      "since_date": "2026-12-05",
      "source": "https://github.com/dashpay/dips/blob/058f4148765c8da6785a1fad5e4b355ed17ba232/dip-pq-outputs.md#L100",
      "note": {
-      "en": "For user outputs. SLH-DSA checking (#8419) is merged, and so are the outputs' script trees (#8420) and spending rules (#8421); the switch for them (#8422) is still an open pull request.",
-      "zh": "用于持币人的输出。SLH-DSA 验签代码（#8419）、这类输出的脚本树（#8420）和付款规则（#8421）都已合并；负责打开它们的 #8422 还没合并。"
+      "en": "For user outputs. SLH-DSA checking (#8419) is merged, and so are the outputs' script trees (#8420) and spending rules (#8421). The rule that turns them on once the network activates it (#8422) was merged on 29 December.",
+      "zh": "用于持币人的输出。SLH-DSA 验签代码（#8419）、这类输出的脚本树（#8420）和付款规则（#8421）都已合并；网络启用后打开它们的 #8422 也在 12-29 合并。"
      },
      "since_source": "https://www.dash.org/blog/dash-post-quantum-cryptography/",
      "level": 1,
@@ -39537,8 +39537,8 @@
     "grade": "primary"
    },
    "algo_note": {
-    "en": "Rescue-Prime hash (Winterfell Rp64_256) inside the STARK statement, SHA3-256 Merkle commitments, FRI low-degree test. Payment data uses hybrid X25519 + ML-KEM-1024 (FIPS 203). Asset tokens, whose issuers sign with ML-DSA-87, are not enabled on mainnet. The consensus check is consensus.rs lines 257–272, calling krypton_zk::verify; no ECDSA or EdDSA path exists in the core, proof or crypto crates, and curve code appears only in the Bitcoin atomic-swap crate.",
-    "zh": "STARK 语句里用 Rescue-Prime 哈希（Winterfell 的 Rp64_256），Merkle 承诺用 SHA3-256，并用 FRI 低次测试。付款数据用 X25519 加 ML-KEM-1024 混合加密（FIPS 203）。资产代币由发行方用 ML-DSA-87 签名，主网还没有启用。共识检查在 consensus.rs 第 257–272 行，调用 krypton_zk 的 verify 函数；核心、证明和密码学三个 crate 里没有 ECDSA 或 EdDSA 路径，曲线代码只出现在比特币原子互换的 crate 里。"
+    "en": "Rescue-Prime hash (Winterfell Rp64_256) inside the STARK statement, SHA3-256 Merkle commitments, FRI low-degree test. Payment data uses hybrid X25519 + ML-KEM-1024 (FIPS 203). Asset tokens, whose issuers sign with ML-DSA-87, are not enabled on mainnet. The consensus check is consensus.rs lines 257–272, calling krypton_zk::verify; no ECDSA or EdDSA path exists in the core, proof or crypto crates.",
+    "zh": "STARK 语句里用 Rescue-Prime 哈希（Winterfell 的 Rp64_256），Merkle 承诺用 SHA3-256，并用 FRI 低次测试。付款数据用 X25519 加 ML-KEM-1024 混合加密（FIPS 203）。资产代币由发行方用 ML-DSA-87 签名，主网还没有启用。共识检查在 consensus.rs 第 257–272 行，调用 krypton_zk 的 verify 函数；核心、证明和密码学三个 crate 里没有 ECDSA 或 EdDSA 路径。"
    },
    "searched": [
     "genoryn/genoryn source: consensus.rs, types.rs, krypton-zk, krypton-crypto, params.rs, difficulty.rs, docs/launch.md, docs/audit",
@@ -39616,8 +39616,8 @@
     "url": "https://github.com/genoryn/genoryn/releases/tag/v1.0.82"
    },
    "agility_note": {
-    "en": "Changing what nodes accept needs a consensus upgrade; none is scheduled. Release 1.0.82 (17 December 2026) only added an offline tool that lists the cryptography in use.",
-    "zh": "要改节点接受的算法，须做共识升级，目前没有排期。1.0.82 版（2026-12-17）只加了一个列出所用密码学算法的离线工具。"
+    "en": "Changing what nodes accept needs a consensus upgrade; none is scheduled. Release 1.0.82 (17 December 2026) added an offline tool that lists the cryptography in use.",
+    "zh": "要改节点接受的算法，须做共识升级，目前没有排期。1.0.82 版（2026-12-17）加了一个列出所用密码学算法的离线工具。"
    },
    "basis_parts": [
     {
@@ -47361,8 +47361,8 @@
      "date": "2026-04-02",
      "type": "research",
      "grade": "official",
-     "name": "The project announces an invite-only pre-mainnet whose transactions are signed with FIPS 204 signatures, NIST category 5. Its roadmap says the chain began to produce blocks in August.",
-     "zh": "项目公布只限邀请的预主网，称交易用 FIPS 204 的签名，NIST 第 5 类。它的路线图写的是 8 月开始出块。",
+     "name": "The project announces an invite-only pre-mainnet whose transactions carry hybrid signatures with FIPS 204, NIST category 5. Its roadmap says the chain began to produce blocks in August.",
+     "zh": "项目公布只限邀请的预主网，称交易用混合签名，其中一种是 FIPS 204（NIST 第 5 类）。它的路线图写的是 8 月开始出块。",
      "status": {
       "en": "Project statement; nothing publicly verifiable",
       "zh": "项目自述；没有可公开核查的内容"
@@ -53922,8 +53922,8 @@
    "stage": 5,
    "stage_label": "Mainnet default",
    "algo": {
-    "en": "SQIsign Level 1, a NIST round 3 candidate, not a standard",
-    "zh": "SQIsign，NIST 第 1 类；NIST 第三轮候选，还不是标准"
+    "en": "SQIsign (NIST category 1), a NIST round 3 candidate, not a standard",
+    "zh": "SQIsign（NIST 第 1 类），NIST 第三轮候选，还不是标准"
    },
    "algo_chips": [
     "family"
