@@ -263,7 +263,7 @@
       },
       {
        "en": "A project with no mainnet yet becomes post-quantum native on the day of its mainnet genesis, with a primary source, recorded in the stage history. It can be listed once it passes the three listing tests, {{mainnet_days}} days in a row among them.",
-       "zh": "主网创世那天转为原生抗量子链，原始出处记进阶段历史；过了三项收录检验（含连续运行满 {{mainnet_days}} 天）才收录。"
+       "zh": "主网创世即为原生抗量子链，出处记进阶段历史；过三项检验（含满 {{mainnet_days}} 天）才收录。"
       },
       {
        "en": "A mainnet that stops producing blocks keeps its category; its network status shows that blocks have stopped.",
