@@ -4,8 +4,12 @@ Each release opens with a short summary; the details follow.
 
 ## 0.7.51 — December 29, 2026
 
-Projects without a mainnet are described the same way on every page, and four pictures count every chain. No rule changes.
+Q-BitX moves from stage 4 to stage 5, Bitcoin's exposed coins have a newer figure, and projects without a mainnet are described the same way on every page. No rule changes.
 
+- Q-BitX is stage 5 and post-quantum native: new addresses have been post-quantum by default since its first block. We had read a setting the address code does not use.
+- Bitcoin: 5.45 million BTC (27.1%) had a visible public key on 27 December 2026, by Glassnode's daily count.
+- Official timeline: the letter of 22 December from two US House committees to financial firms.
+- Bitcoin Cash, Tempo and Pearl: three entries made more exact or brought up to date. Fifteen chains link the code that decides what a new address uses.
 - A project with no mainnet yet is pending listing until its mainnet has run for 90 days in a row; the method page, the boundary rules, the README and llms.txt now all say so.
 - Share pictures of four pages: the last tile counts every chain in the headline (it had counted only the first 20).
 - A chain's page says when a step was reached before the one above it, as the comparison already did: NEAR and Solana.
