@@ -2938,7 +2938,7 @@ section.hs h2{font-size:var(--t-xl);line-height:1.35;margin:0 0 var(--sp-3)}
   main :is(.src,.sources,.scale,.tl,.ev-b) a{overflow-wrap:anywhere}.nv-yrs span:nth-child(odd){display:none}
 }
 @media (max-width:350px){.att-ctl .btn.sm{padding-inline:6px}}@media (max-width:300px){.att-ctl,.att-g{flex-wrap:wrap}}
-@media (max-width:760px){table.sigtab .sig-n{margin-top:0}table.sigtab .sig-n td,table.sigtab .sig-n:last-child td{padding:4px 12px 8px}table.sigtab td{grid-template-columns:6.4rem 1fr}}
+@media (max-width:760px){table.sigtab .sig-n{margin-top:0}table.sigtab .sig-n td,table.sigtab .sig-n:last-child td{padding:4px 12px 8px}table.sigtab td{grid-template-columns:6.6rem 1fr}:lang(en) table.sigtab .sig-r td::before{letter-spacing:0}}
 @media (max-width:640px){
   table.sigtab td .v a:not([href^="#"]){display:inline;min-height:0;position:relative}table.sigtab td .v a::after{content:"";position:absolute;inset:50% -4px auto;height:44px;transform:translateY(-50%)}
   .dcard-b .dcode{flex-basis:100%;order:-1}
@@ -3192,3 +3192,5 @@ html.js:not([data-app="failed"]) .page[data-v="s"] [data-rel]{display:none}
 /* fit: the finger areas of stacked links */@media (max-width:640px){.scale td>br+a[target]:not([href^="#"]){margin-top:-12px}}/* end fit */
 /* 0.7.55: until the script has placed them, the names of the first launches and the months of the axis lay on top of one another */
 .cum:not([data-fit]) .sl,.cum:not([data-fit]) .xax .mt{visibility:hidden}
+/* 0.7.56: must, by default or by choice, on the two lists of chains that take more than one signature */
+.need{margin-bottom:4px}.need .chip{white-space:normal;border-radius:var(--r-md);font-size:var(--t-xs)}.need b{color:var(--ink);font-weight:600}

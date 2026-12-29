@@ -1189,7 +1189,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'sigl': {lang: SGL.line(c, (holders or {}).get(c['id']) or {}, lang) for lang in ('en', 'zh')},  # what it signs with, from its signature table
         'sigi': {lang: SGL.items(c, (holders or {}).get(c['id']) or {}, lang) for lang in ('en', 'zh')},
         'sigc': {lang: SGL.card(c, (holders or {}).get(c['id']) or {}, lang) for lang in ('en', 'zh')},
-        'sgg': sgg, 'sgn': SB.options(sgg), **({'sgm': SB.maths(sgg)} if SB.maths(sgg) else {}), 'sgt': {lang: SB.say(sgg, lang) for lang in ('en', 'zh')},  # how many signatures one payment carries (scripts/signed_by.py)
+        'sgg': sgg, 'sgn': SB.options(sgg), **({'pr': SB.needs(c), 'pair_rule': c['pair_rule']} if c.get('pair_rule') else {}), **({'sgm': SB.maths(sgg)} if SB.maths(sgg) else {}), 'sgt': {lang: SB.say(sgg, lang) for lang in ('en', 'zh')},  # how many signatures one payment carries (scripts/signed_by.py)
     }
 
 
@@ -2188,7 +2188,7 @@ def one_per_chain(rows, n):
 
 # what the watchlist block and the search read of a chain pending listing; the rest of a chain's row is not sent (the home page has a size limit per chain)
 WATCH_KEYS = ('id', 'name', 'zh_name', 'ticker', 'aliases', 'pinyin', 'icon', 'category', 'rank', 'stage', 'listing',
-              'algo', 'sfam', 'ssf', 'sgn', 'sgm', 'mig', 'audit')  # the fields the filters and the search read
+              'algo', 'sfam', 'ssf', 'sgn', 'sgm', 'pr', 'mig', 'audit')  # the fields the filters and the search read
 
 
 def home_view(v, lang):
@@ -2200,6 +2200,8 @@ def home_view(v, lang):
     h = {k: v[k] for k in keep}
     if v.get('sgm'):  # two post-quantum signatures: the same kind of mathematics or not (the filter's explanation names the chains)
         h['sgm'] = v['sgm']
+    if v.get('pr'):  # how binding a pair of signatures is
+        h['pr'] = v['pr']
     if v['agility'] != 'unknown':  # the home page carries only a stated value (the client reads a missing one as 'unknown'): size limit
         h['agility'] = v['agility']
     # token economics: the table, filters and tooltips read only the values; each value's source, the note and the check date

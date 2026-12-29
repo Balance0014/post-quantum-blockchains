@@ -655,6 +655,7 @@ def validate_chains():
         for k,lab in (c.get('scheme_label') or {}).items():
             require(k in ('mldsa','falcon','slhdsa','xmss','wots','rainbow','uov','sqisign','other'),f'scheme_label key is a scheme (mldsa, falcon, slhdsa, xmss, wots, rainbow, uov, sqisign, other): {cid}')
             bilingual(lab,f'{cid}.scheme_label.{k}')
+        for e in SB.rule_errors(c,bool((read('holders.json').get(cid) or {}).get('classic'))): require(False,e)  # required, wallet default or optional (0.7.56)
         sets=c.get('sig_sets')  # one row per signature configuration the chain accepts (0.7.19)
         if sets is not None:
             require(isinstance(sets,list),f'sig_sets is a list (empty = no verifiable implementation found): {cid}')

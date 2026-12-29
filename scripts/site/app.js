@@ -546,6 +546,7 @@ const UI = {
     sigs_none_impl: "No verifiable post-quantum signature implementation found.",
     nt_h: "Caveats we found", k_where: "Where it works", k_which: "Which coin", k_std: "Standard and attacks", std_off: { test: "testing only", plan: "not on mainnet" }, std_is: "NIST standard", std_nopar: "parameters not stated", std_conf: "Standard sizes, unverified FIPS 204 conformance", std_none: "no published attack found", std_none_p: "no published break of these parameter sets found", std_none_o: "no published attack found on the others", std_hit: "a published attack exists", tl_own: "Project statement", tl_tech: "Technical details", sigs_more: (n) => `Show ${n} more sets`,
     sgn_t: { one: "a payment can take 1 post-quantum signature", both: "a payment can take a classical and a post-quantum signature", pqs: "a payment can take 2 post-quantum signatures", proof: "a payment can take a proof, not a signature", classical: "classical signatures only on mainnet", unknown: "signatures per payment not confirmed" },
+    need: { every: "Required for every payment", wallet: "Wallet default", choice: "Optional" }, need_c: ", plus a classical one", need_b: "Both", need_l: { choice: "“Optional”: unless you turned it on yourself, you do not have it.", every: "“Required”: the chain accepts no other way to pay.", wallet: "“Wallet default”: you sign this way unless you change it, and the chain accepts others." },
     sgn_math: " The chain's page says whether the two rest on the same kind of math.", sgn_same: (l) => ` Same math: ${l}.`, sgn_diff: (l) => ` Different math: ${l}.`,
     sgn_looked: (t) => `How many signatures one payment needs is not confirmed. ${t}`,
     sigs_h: "Signature details", sigs_ds: "Source of the date", sigs_prop: "Proposed", sigs_when: "Schedule", sigs_date_when: "Date or schedule", sigs_cols: ["Scheme", "Parameters", "Role", "Since", "Published break", "Source"], sigs_notsig: "Not a signature scheme", sigs_tip_mv: "First number: field size. Then the variable counts.", sigs_tip_and: "One transaction carries both signatures, and both must verify.", sigs_tip_hy: "One transaction carries all the signatures, and all must verify.", sigs_combo: { classical_pq: "Classical + post-quantum", pq_pq: "2 post-quantum signatures", classical_pq_pq: "Classical + 2 post-quantum", math: (same) => same ? " (same math)" : " (different math)", un: "Combination (verification rule unconfirmed)" }, sigs_tag: { genesis: "Genesis", fork: "Network upgrade" }, src_w: "Source", sigs_src: { code: "Code", paper: "Paper", doc: "Docs" },
@@ -963,6 +964,7 @@ const UI = {
     sigs_none_impl: "未找到可核实的抗量子签名实现。",
     nt_h: "核对时发现的限制", k_where: "哪里能用", k_which: "指哪种币", k_std: "标准和攻击", std_off: { test: "还在测试", plan: "主网还没启用" }, std_is: "NIST 标准", std_nopar: "参数没写明", std_conf: "长度同标准，没有证据表明就是 FIPS 204", std_none: "没查到公开的攻击", std_none_p: "没查到针对这几组参数的公开破解", std_none_o: "其余没查到公开的攻击", std_hit: "已有公开的攻击", tl_own: "项目自己说的", tl_tech: "技术细节", sigs_more: (n) => `显示其余 ${n} 组`,
     sgn_t: { one: "一种抗量子签名就够", both: "传统和抗量子两种签名都要（能用）", pqs: "两种抗量子签名都要（能用）", proof: "付款用证明，不用签名", classical: "主网只用传统签名", unknown: "一笔转账要几种签名，没查到" },
+    need: { every: "每笔必须", wallet: "钱包默认", choice: "可以选" }, need_c: "，另要一个传统签名", need_b: "两种都签", need_l: { choice: "标「可以选」的，自己没选就没有这层保护。", every: "「每笔必须」：这条链不接受别的签法。", wallet: "「钱包默认」：不改就是这样签，但链也接受别的。" },
     sgn_math: "这两种的数学基础相同还是不同，链页上写明。", sgn_same: (l) => `数学基础相同的：${l}。`, sgn_diff: (l) => `数学基础不同的：${l}。`,
     sgn_looked: (t) => `一笔转账要几种签名，没查到。${t}`,
     sigs_h: "签名算法明细", sigs_ds: "日期出处", sigs_prop: "提出", sigs_when: "排期", sigs_date_when: "日期或排期", sigs_cols: ["算法", "参数集", "角色", "起用", "已公开的攻击", "出处"], sigs_notsig: "不是签名算法", sigs_tip_mv: "第一个数是域的大小，后面是变量个数。", sigs_tip_and: "一笔交易同时带两个签名，两个都通过才有效。", sigs_tip_hy: "一笔交易同时带多个签名，全部通过才有效。", sigs_combo: { classical_pq: "传统和抗量子两种都要", pq_pq: "两种抗量子都要", classical_pq_pq: "传统的和两种抗量子的都要", math: (same) => same ? "（数学基础相同）" : "（数学基础不同）", un: "组合（验证方式未确认）" }, sigs_tag: { genesis: "创世", fork: "网络升级" }, src_w: "出处", sigs_src: { code: "代码", paper: "论文", doc: "文档" },
@@ -2138,14 +2140,16 @@ const sigTable = (c) => {
     const lk = (r.signed_by || {}).looked, nt = [r.note && T(r.note), lk && L("sgn_looked")(T(lk))].filter(Boolean).join(lang === "zh" ? "" : " "); /* 0.7.52: "not confirmed" says what was read */
     const first = !seen.has(r.scheme), combo = sigComboWord(r); seen.add(r.scheme);
     const tipMv = r.family === "multivariate" ? ` tabindex="0" data-tip="${esc(L("sigs_tip_mv"))}"` : "", tipCo = combo && sigWith(r).length > 1 ? ` tabindex="0" data-tip="${esc(sigWith(r).length > 2 ? L("sigs_tip_hy") : L("sigs_tip_and"))}"` : "";
-    const name = combo ? `<b${tipCo}>${esc(combo)} · ${esc(lang === "zh" ? r.scheme.replace(/ \(([^()]+)\)/g, "（$1）") : r.scheme)}</b>` : `<b>${esc(sigName(r))}</b>`;
+    const nd = combo && !["legacy", "proposed"].includes(r.role) && (c.pr || {})[(r.signed_by || {}).kind === "classical_pq" ? "both" : "pqs"];
+    const name = combo ? `<b${tipCo}>${esc(combo + (nd ? (lang === "zh" ? "，" : ", ") + (lang === "zh" ? needWord({ ...nd, c: 0 }) : needWord({ ...nd, c: 0 }).replace(/^[A-Z](?=[a-z]+ (for|default)|ptional)/, (m) => m.toLowerCase())) : ""))} · ${esc(lang === "zh" ? r.scheme.replace(/ \(([^()]+)\)/g, "（$1）") : r.scheme)}</b>` : `<b>${esc(sigName(r))}</b>`;
     /* 0.7.41: on a phone each row is a card of its own, so each carries the family line; the wide table says it once per scheme */
+    const alt = !combo && (r.signed_by || {}).optional_with && (c.pr || {}).both ? `<br><span class="note-small">${esc(L("sigs_combo").classical_pq + CO() + needWord(c.pr.both))}</span>` : ""; /* one is enough, and the account may ask for a classical one as well */
     const trk = !combo ? `<br><span class="note-small${first ? "" : " sig-again"}"><span class="ssw ${r.track}" aria-hidden="true"></span> ${esc(r.family === "notsig" ? L("sigs_notsig") : L("sfam")[r.family])} · ${esc(sigTrack(r))}${sigPreTip(r) ? ` <span class="dg" role="img" tabindex="0" aria-label="${esc(sigPreTip(r))}" data-tip="${esc(sigPreTip(r))}">ⓘ</span>` : ""}</span>` : "";
     const since = `${esc(T(r.since))}${r.since_date && !T(r.since).includes(r.since_date.slice(0, 7)) ? `<br><span class="note-small">${esc(r.since_date)}</span>` : ""}${r.since_tag ? ` <span class="chip">${esc(L("sigs_tag")[r.since_tag])}</span>` : ""}${r.since_source ? `<br><span class="note-small sig-ds">${srcLink(r.since_source, L("sigs_ds"))}</span>` : ""}`; /* 0.7.39: the row's source is mostly the code, which does not prove the day */
     const hit = (b, w) => `${b.nodate ? "" : `${esc(fmtDate(b.date))} · `}${esc(T(b.note))}${lang === "zh" ? "" : " "}${srcLink(b.url, w || L("sigs_src")[sigKind(b.url)])}${b.url2 ? ` ${srcLink(b.url2, w || L("sigs_src")[sigKind(b.url2)])}` : ""}`;
     const at = r.attack, brk = r.break ? hit(r.break) : at ? `${esc(L("sigs_at")[at.state])}${at.state === "weakened" ? `<br><span class="note-small">${hit(at, L("src_w"))}</span>` : ""}` : esc(L("sigs_none"));
     const x = main.length && main.length < all.length && !main.includes(r) ? " hidden data-x" : "";
-    return `<tr class="sig-r${nt ? " has-n" : ""}"${x}>${td(0, name + trk)}${td(1, `<span class="mono"${tipMv}>${esc(sigPar(c, r)).replace(/(\d) B\b/g, "$1\u00a0B")}</span>${sigStd(r) ? `<br><span class="chip">${esc(sigStd(r))}</span>` : ""}`)}${td(2, esc(L("sigs_role")[r.role]))}${td(3, since, r.role === "scheduled" ? L("sigs_when") : r.role === "proposed" && L("sigs_prop"))}${td(4, brk)}${td(5, srcLink(r.source, L("sigs_src")[sigKind(r.source)]))}</tr>${nt ? `<tr class="sig-n"${x}><td colspan="6"><span class="note-small">${esc(nt)}</span></td></tr>` : ""}`;
+    return `<tr class="sig-r${nt ? " has-n" : ""}"${x}>${td(0, name + trk + alt)}${td(1, `<span class="mono"${tipMv}>${esc(sigPar(c, r)).replace(/(\d) B\b/g, "$1\u00a0B")}</span>${sigStd(r) ? `<br><span class="chip">${esc(sigStd(r))}</span>` : ""}`)}${td(2, esc(L("sigs_role")[r.role]))}${td(3, since, r.role === "scheduled" ? L("sigs_when") : r.role === "proposed" && L("sigs_prop"))}${td(4, brk)}${td(5, srcLink(r.source, L("sigs_src")[sigKind(r.source)]))}</tr>${nt ? `<tr class="sig-n"${x}><td colspan="6"><span class="note-small">${esc(nt)}</span></td></tr>` : ""}`;
   }).join("");
   return `<div class="sigs"><div class="tscroll"><table class="scale sigtab"><thead><tr>${cols.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>${rest ? `<button type="button" class="link-btn sig-more" data-fold data-more="sigs_more" aria-expanded="false" data-n="${rest}">${esc(L("sigs_more")(rest))}</button>` : ""}</div>`;
 };
@@ -2193,11 +2197,15 @@ function sigTags({ t, m }, wide) { /* wide: the comparison, where a tag may take
   const more = m ? ` <span class="tg-m" role="img" aria-label="${esc(L("tag_more")(m))}">+${m}</span>` : "";
   return `<div class="tags">${rows.map(([n, r], i) => `<span class="chip tg-${r}">${n ? `<b>${esc(n)}</b> · ` : ""}${esc(word(r))}${i === rows.length - 1 ? more : ""}</span>`).join(" ")}</div>`;
 }
+/* 0.7.56: on the two lists of chains where a payment takes more than one signature, each row says whether it must, does by default, or can (scripts/signed_by.py needs) */
+const needWord = (n) => `${n.on ? T(n.on) + CO() : ""}${L("need")[n.h]}${n.c ? L("need_c") : ""}`;
+const needOn = () => state.sgn || (D.view && D.view.k === "sgn" && D.view.v) || "";
+const needTag = (c) => { const n = (c.pr || {})[needOn()]; return n ? `<div class="need"><span class="chip"><b>${esc(L("need_b"))}</b> · ${esc(needWord(n))}</span></div>` : ""; };
 function rowHTML(c, later) { /* later: past the first rows a phone shows before "Show all" */
   return `<tr class="row${later ? " ml" : ""}" data-id="${c.id}">
     <td class="c-chain"><div class="chain"><span class="nmr">${chainIcon(c)}<span class="nmt${/\s/.test(name(c)) ? "" : " one"}"><a class="nm" href="${chainURL(c.id)}">${esc(name(c))}</a>${newTag(c)}${dotHTML(c)}</span></span><span class="sub">${esc(c.ticker)}</span></div></td>
     <td class="c-stage">${stageTd(c)}</td>
-    <td class="c-algo">${sigTags(c.tags)}</td>
+    <td class="c-algo">${needTag(c)}${sigTags(c.tags)}</td>
     <td class="c-cov">${covCell(c)}</td>
     <td class="c-latest">${progCell(c)}</td>
     <td class="c-go">${ICON_GO}</td></tr>`;
@@ -7060,7 +7068,7 @@ function renderView() {
       ${((g) => s === 1 || s === 2 ? earlyTable(g) : chainList(g, 18, "vw-list"))(at(s).sort((a, b) => a.name.localeCompare(b.name, "en")))}</section>`).join("");
   if (LIST) { title = L("vw_use_h")(D.chain_count); def = L("vw_use_d")(at(4).length + at(5).length, D.chain_count, at(3).length, at(2).length, fmtDate(D.asof)); }
   else if (V && k === "top") { title = L("vw_top")(use); def = L("vw_top_d"); }
-  else if (V) { title = NET && !n ? L("vw_net_h")(F[k].lab(v)) : L("vw_h")(n, D.chain_count, inTitle(k, v)); def = F[k].def(v) || ""; }
+  else if (V) { title = NET && !n ? L("vw_net_h")(F[k].lab(v)) : L("vw_h")(n, D.chain_count, inTitle(k, v)); def = k === "sgn" && ["both", "pqs"].includes(v) ? Object.keys(L("need_l")).filter((h) => cs.some((c) => ((c.pr || {})[v] || {}).h === h)).map((h) => L("need_l")[h]).join(lang === "zh" ? "" : " ") : F[k].def(v) || ""; }
   else if (pk.length) { title = L("vw_h")(n, D.chain_count, cs.map(name).join(" · ")); def = ""; }
   else { const on = KEYS.filter((kk) => state[kk] != null).map((kk) => inTitle(kk, state[kk])).concat(state.q ? [QT(state.q)] : []);
     title = on.length ? L("vw_h")(n, D.chain_count, on.join(" · ")) : L("vw_all_h")(n); def = ""; }

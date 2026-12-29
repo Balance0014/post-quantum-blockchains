@@ -77,6 +77,26 @@ class SignedBy(unittest.TestCase):
                 self.assertEqual((SB.csv_of(gs), SB.maths(gs)), (f'default: {kind}', ['same' if same else 'different']))
         self.assertEqual({c['id']: SB.maths(groups(c)) for c in CHAINS if SB.maths(groups(c))}.keys(), {c['id'] for c in CHAINS if 'pqs' in SB.options(groups(c))}, 'every chain under this option says it')
 
+    def test_every_chain_on_the_two_lists_says_how_binding_it_is(self):
+        by = {c['id']: SB.needs(c) for c in CHAINS}
+        for c in CHAINS:
+            self.assertEqual(SB.rule_errors(c, bool((HOLD.get(c['id']) or {}).get('classic'))), [], c['id'])
+        # the word goes with the combination: one chain, two words; a lane of its own is named; a choice is never called required
+        self.assertEqual({k: v['h'] for k, v in by['quantumcoin'].items()}, {'both': 'every', 'pqs': 'choice'})
+        self.assertEqual(by['quantumcoin']['pqs']['c'], 1, 'its full mode asks for a classical signature as well')
+        self.assertEqual((by['raqcoin']['pqs']['h'], by['nostra']['pqs']['h']), ('choice', 'every'))
+        self.assertIn('Cosmos', by['qorechain']['both']['on']['en'])
+        self.assertEqual(by['iceroot'], {}, 'its second key is of the same kind: no pair of a classical and a post-quantum one')
+        bad = dict(next(c for c in CHAINS if c['id'] == 'nostra'), pair_rule=[])
+        self.assertTrue(SB.rule_errors(bad, False))
+        site = built.site()
+        for v in ('both', 'pqs'):
+            for i, d in enumerate(('zh/', '')):
+                h = (site / d / f'view/sgn-{v}/index.html').read_text(encoding='utf-8')
+                rows = dict(re.findall(r'<tr class="row[^"]*" data-id="([^"]+)">(.*?)</tr>', h, re.S))
+                for cid, row in rows.items():
+                    self.assertIn(SB.NEEDS[by[cid][v]['h']][i], unescape(row), f'{d}{v} {cid}')
+
     def test_one_answer_everywhere(self):
         site = built.site()
         rows = {r['id']: r for r in csv.DictReader(io.StringIO((site / 'data/chains.csv').read_text(encoding='utf-8')))}

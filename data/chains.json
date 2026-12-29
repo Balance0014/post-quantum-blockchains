@@ -2358,7 +2358,11 @@
        "leanSPHINCS"
       ],
       "optional": true,
-      "source": "https://dora.hegota-devnet-0.ethpandaops.io/tx/0xc139f7726972e3db0be8be24ab35a01446d900f30b86e439c9b0e861705176ec"
+      "source": "https://dora.hegota-devnet-0.ethpandaops.io/tx/0xc139f7726972e3db0be8be24ab35a01446d900f30b86e439c9b0e861705176ec",
+      "optional_with": [
+       "ECDSA (secp256k1)",
+       "leanSPHINCS"
+      ]
      }
     },
     {
@@ -2379,6 +2383,13 @@
      },
      "level": null,
      "signed_by": null
+    }
+   ],
+   "pair_rule": [
+    {
+     "list": "both",
+     "how": "choice",
+     "source": "https://github.com/ethereum/EIPs/blob/2a8d5a46622e01fe04eb602965c33fdd1cc6d57f/EIPS/eip-8141.md#L898-L914"
     }
    ],
    "scheme_label": {
@@ -8314,6 +8325,13 @@
      }
     }
    ],
+   "pair_rule": [
+    {
+     "list": "both",
+     "how": "choice",
+     "source": "https://github.com/starknet-innovation/bramble/blob/00fbc0a337dfcdd5602e0b4de4e7b43b78acc8e8/contracts/pq-account/crates/account/src/signature.cairo#L87-L117"
+    }
+   ],
    "intro": {
     "en": "Starknet is a layer-2 network that scales Ethereum, bundling transactions off-chain and proving them to Ethereum for settlement. Its Alpha version went live on mainnet in November 2021.",
     "zh": "Starknet 是以太坊的二层扩容网络，在链下打包处理交易，再向以太坊提交证明完成结算。其 Alpha 版本于 2021 年 11 月上线主网。"
@@ -10203,6 +10221,13 @@
       ],
       "source": "https://github.com/RAQ-coin/Raqcoin/blob/12abb0cf9a12c34a324e48a55b358e973d36a8f4/src/key.cpp#L110-L115"
      }
+    }
+   ],
+   "pair_rule": [
+    {
+     "list": "pqs",
+     "how": "choice",
+     "source": "https://github.com/RAQ-coin/Raqcoin/blob/12abb0cf9a12c34a324e48a55b358e973d36a8f4/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L214-L237"
     }
    ],
    "scheme_label": {
@@ -13009,6 +13034,18 @@
       "source": "https://github.com/quantumcoinproject/circl/blob/57ce7ca0b2eda9c9277790eb76ecacf16a3c28c9/sign/hybrideds/hybrideds.go#L390-L406"
      },
      "combo": "and"
+    }
+   ],
+   "pair_rule": [
+    {
+     "list": "both",
+     "how": "every",
+     "source": "https://github.com/quantumcoinproject/quantum-coin-go/blob/a8952bb87e4d0bfe3c8d550662d0bcbbc40c2abd/crypto/cryptobase/cryptobase.go#L290-L307"
+    },
+    {
+     "list": "pqs",
+     "how": "choice",
+     "source": "https://github.com/quantumcoinproject/quantum-coin-go/blob/a8952bb87e4d0bfe3c8d550662d0bcbbc40c2abd/crypto/cryptobase/cryptobase.go#L290-L307"
     }
    ],
    "intro": {
@@ -30566,6 +30603,17 @@
      }
     }
    ],
+   "pair_rule": [
+    {
+     "list": "both",
+     "how": "every",
+     "on": {
+      "en": "Cosmos lane",
+      "zh": "Cosmos 通道"
+     },
+     "source": "https://github.com/qorechain/qorechain-core/blob/ce5fcd1ad3185ac70b75b3e85ee0950f02d69783/x/pqc/ante_hybrid.go#L381-L426"
+    }
+   ],
    "intro": {
     "en": "QoreChain (QOR) is a proof-of-stake layer-1 blockchain for building apps with Ethereum, Cosmos and Solana tools. Mainnet block 1 was on 29 June 2026. The project says it is run by QoreChain Association, a Swiss foundation.",
     "zh": "QoreChain（QOR）是权益证明一层区块链，开发者可使用以太坊、Cosmos 和 Solana 的工具构建应用。主网第 1 个区块出现于 2026 年 6 月 29 日。项目称运营方为瑞士基金会 QoreChain Association。"
@@ -32892,7 +32940,11 @@
        "SLH-DSA-SHA2-128s"
       ],
       "source": "https://github.com/aptos-labs/aptos-core/blob/74dacabf79704b88a91c6f3da218bfa1f6a50fe8/types/src/transaction/authenticator.rs#L1636-L1639",
-      "optional": true
+      "optional": true,
+      "optional_with": [
+       "Ed25519",
+       "SLH-DSA-SHA2-128s"
+      ]
      }
     },
     {
@@ -32922,6 +32974,13 @@
       ],
       "source": "https://github.com/aptos-labs/aptos-core/blob/8fa32c99b826e993e5958c7ea6a7b7f197bda84f/types/src/transaction/authenticator.rs#L1651-L1653"
      }
+    }
+   ],
+   "pair_rule": [
+    {
+     "list": "both",
+     "how": "choice",
+     "source": "https://github.com/aptos-labs/aptos-core/blob/74dacabf79704b88a91c6f3da218bfa1f6a50fe8/types/src/transaction/authenticator.rs#L1410-L1450"
     }
    ],
    "agility_note": {
@@ -42601,6 +42660,13 @@
      }
     }
    ],
+   "pair_rule": [
+    {
+     "list": "both",
+     "how": "wallet",
+     "source": "https://github.com/pqch-core/pqch/blob/dc18ad2cba62a64b39b0cb058a298716557f0ff9/src/script/sign.cpp#L678-L715"
+    }
+   ],
    "intro": {
     "en": "PQCH (PostQuantum Cash) is an open-source proof-of-work cryptocurrency built on Bitcoin Core code. The project says its main network has been live since 27 November 2026, and that it has no token on other chains.",
     "zh": "PQCH（PostQuantum Cash）是基于比特币核心代码的开源工作量证明加密货币。项目称主网自 2026 年 11 月 27 日起运行，且在其他公链上没有对应代币。"
@@ -44911,6 +44977,13 @@
      }
     }
    ],
+   "pair_rule": [
+    {
+     "list": "pqs",
+     "how": "wallet",
+     "source": "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/crates/rime-cli/src/lib.rs#L52-L63"
+    }
+   ],
    "audit": {
     "value": "none_found",
     "en": "The project states that no part of the code or its cryptographic libraries has been audited for this use.",
@@ -45241,6 +45314,13 @@
       "source": "https://github.com/SilasEigen/neb/blob/2640e4c43a8db5a168accf7191d5aa3693468fb3/node/crates/neb-chain/src/keys.rs#L55-L63"
      },
      "combo": "and"
+    }
+   ],
+   "pair_rule": [
+    {
+     "list": "both",
+     "how": "choice",
+     "source": "https://github.com/SilasEigen/neb/blob/2640e4c43a8db5a168accf7191d5aa3693468fb3/node/crates/neb-chain/src/tx.rs#L26-L37"
     }
    ],
    "audit": {
@@ -49088,7 +49168,6 @@
       "with": [
        "ML-DSA-65"
       ],
-      "optional": true,
       "source": "https://github.com/iceroot-network/heartwood-core/blob/7852c2011b573b1d2f66a1e9921946c69cb4ad0f/packages/crypto/src/transactions/verifier.rs#L55-L68"
      }
     }
@@ -53650,6 +53729,13 @@
       "same_math": false,
       "source": "https://github.com/NostraPQ/nostra-chain/blob/6c29084fdb286620e7c1985ad67643ca87d11f7d/chain/payment.js#L152-L159"
      }
+    }
+   ],
+   "pair_rule": [
+    {
+     "list": "pqs",
+     "how": "every",
+     "source": "https://github.com/NostraPQ/nostra-chain/blob/6c29084fdb286620e7c1985ad67643ca87d11f7d/chain/payment.js#L158-L159"
     }
    ]
   },
