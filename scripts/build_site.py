@@ -3898,7 +3898,7 @@ def answer_pages(views, head, asof, gov=None):
     ML_COLS = [{'en': 'Chain', 'zh': '链'}, {'en': 'Parameters', 'zh': '哪组参数'}, {'en': 'How it is used', 'zh': '怎么用'}, {'en': 'Date', 'zh': '日期'}, {'en': 'Source', 'zh': '出处'}]
 
     # on a network of the project's own at stage 1: what it is and what it checks, or it reads as holders signing there
-    ML_STAGENET = {'waves': {'t': {'en': 'Stagenet', 'zh': '实验网 Stagenet'}, 'sub': {'en': 'Experimental; account scripts only', 'zh': '只验账户脚本'}}}
+    ML_STAGENET = {'waves': {'en': 'on Stagenet, its experimental network, for account scripts only', 'zh': '实验网 Stagenet，只验账户脚本'}}
 
     def ml_rows(v):
         """The rows of one chain: one per role and day, its note under its name in the first (0.7.55; a list of long lines before)."""
@@ -3946,6 +3946,8 @@ def answer_pages(views, head, asof, gov=None):
         others = sorted({r['scheme'] for r in rs if r['role'] in LIVE and not is_ml(r)})
         if st == 'plan' or v['id'] in ML_STAGENET:  # 0.7.39: "proposed" beside a chain at stage 1 read as stage 2, which has that name: the row says the stage itself
             note = {'en': f"Stage {v['stage']}, {STAGE_NAMES['en'][v['stage']]}", 'zh': f"阶段 {v['stage']}「{STAGE_NAMES['zh'][v['stage']]}」"}
+            if v['id'] in ML_STAGENET:
+                note = {'en': f"{note['en']}; {ML_STAGENET[v['id']]['en']}", 'zh': f"{note['zh']}；{ML_STAGENET[v['id']]['zh']}"}
         if st == 'pre':
             r0 = pick[0]
             w = r0.get('conformance') or dict(zip(('en', 'zh'), (lambda t: (f"{t[0]} Dilithium, the version before FIPS 204", f"{t[1]}的 Dilithium，FIPS 204 之前的版本"))(PRE_W.get(r0.get('track'), ('pre-standard', '标准之前')))))
@@ -3959,7 +3961,7 @@ def answer_pages(views, head, asof, gov=None):
         first = {'t': n, 'chain': mark(v)}
         return [[dict(first, sub=note) if not k and note['en'] else first,
                  two(lambda i: set_names(sets, i)),
-                 ML_STAGENET.get(v['id']) or two(lambda i: (lambda x: x[:1].upper() + x[1:])(ROLE_W.get(role, (role, role))[i])), two(lambda i: when(role, d, i)), src(*row_src[role, d])] for k, ((role, d), sets) in enumerate(rows.items())]
+                 two(lambda i: (lambda x: x[:1].upper() + x[1:])(ROLE_W.get(role, (role, role))[i])), two(lambda i: when(role, d, i)), src(*row_src[role, d])] for k, ((role, d), sets) in enumerate(rows.items())]
     ML_NOT = [ML_COLS[0], ML_COLS[1], {'en': 'How far', 'zh': '到哪一步'}, {'en': 'Date', 'zh': '日期'}, ML_COLS[4]]  # not on mainnet: nobody chooses it there
     pages.append({
         'slug': 'ml-dsa', 'group': 'research', 'foot': 'data', 'menu': False,
@@ -4000,6 +4002,9 @@ def answer_pages(views, head, asof, gov=None):
     expo = sorted((v for v in views if v.get('expo') and v['expo'].get('figure')), key=lambda v: v['rank'] or 9999)
     nist = next((j for j in ((gov or {}).get('jurisdictions') or []) if j['id'] == 'us-nist'), None)
     nist_ms = [x for x in (nist or {}).get('milestones', []) if x.get('verified')]
+    # 0.7.55: the federal deadline moved to its own row in the data (EO 14412) and fell off this page
+    eo = next((x for j in ((gov or {}).get('jurisdictions') or []) if j['id'] == 'us-eo' for x in j['milestones'] if x.get('verified') and x['year'] == 2031), None)
+    eo_li = [(2031, {'text': {'en': 'US federal high-value and high-impact systems: post-quantum signatures by 31 December 2031, key establishment by 31 December 2030.', 'zh': '美国联邦的高价值、高影响系统：2031-12-31 前改用抗量子签名，密钥建立 2030-12-31 前。'}, 'src': [{'href': eo['url'], 'text': {'en': 'Executive Order 14412', 'zh': '第 14412 号行政令'}}]})] if eo else []
     btc = next((v for v in views if v['id'] == 'bitcoin'), None)
     no_use = total - use  # chains whose own page says Not yet
     btc_m = btc and btc.get('expo') and (re.match(r'([\d.]+ million) BTC', btc['expo']['figure']), re.match(r'([\d.,]+ 万枚) BTC', btc['expo'].get('figure_zh') or ''))
@@ -4042,7 +4047,7 @@ def answer_pages(views, head, asof, gov=None):
             {'id': 'when', 'h': {'en': 'When', 'zh': '什么时候'},
              'body': [{'p': {'en': 'We do not forecast a year. Governments have set dates for their own systems, not for blockchains:',
                              'zh': '本站不预测年份。各国政府给自己的系统定了期限，不是给区块链定的：'}},
-                      *([{'list': [{'text': {'en': x['what_en'], 'zh': x['what_zh']}, 'src': [{'href': x['url'], 'text': {'en': 'NIST IR 8547', 'zh': 'NIST IR 8547'}}]} for x in sorted(nist_ms, key=lambda x: x['year'])]}] if nist_ms else []),
+                      *([{'list': [li for _, li in sorted([(x['year'], {'text': {'en': x['what_en'], 'zh': x['what_zh']}, 'src': [{'href': x['url'], 'text': {'en': 'NIST IR 8547', 'zh': 'NIST IR 8547'}}]}) for x in nist_ms] + eo_li, key=lambda t: t[0])]}] if nist_ms else []),
                       {'links': [{'href': site + 'official/', 'text': {'en': 'Every government deadline', 'zh': '全部政府期限'}}]}]},
             {'id': 'what-to-do', 'h': {'en': 'Where the chains stand', 'zh': '各条链走到哪一步'},
              'body': [{'list': [{'en': f'{use} chains, at stage 4 or 5, have post-quantum signatures on mainnet.', 'zh': f'{use} 条链在阶段 4、5，主网有抗量子签名。'},
