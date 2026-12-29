@@ -1,5 +1,5 @@
 {
- "about": "Official post-quantum migration deadlines by country or region, for the deadline ladder on /official/. Only milestones whose quote was checked word for word against the original (verified: true) are kept here; kind is start, deprecated, complete or disallow. Shape: jurisdictions[].milestones[] with year, date_if_exact (YYYY-MM-DD or null), kind, what_en, what_zh, part_en, part_zh (kind complete only: which systems the date is for), body, doc_title, url, quote, verified.",
+ "about": "Official post-quantum migration deadlines by country or region, for the deadline ladder on /official/. Only milestones whose quote was checked word for word against the original (verified: true) are kept here; kind is start, deprecated, complete or disallow. Shape: jurisdictions[].milestones[] with year, date_if_exact (YYYY-MM-DD or null), kind, what_en, what_zh, part_en, part_zh (kind complete only: which systems the date is for), body, doc_title, url, quote, verified. A jurisdiction read on another day than checked_at says so in its own checked_at.",
  "checked_at": "2026-12-02",
  "jurisdictions": [
   {
@@ -278,6 +278,58 @@
      "url": "https://www.cyber.gov.au/ism/latest/guidelines-for-cryptography",
      "quote": "Taking into account projected technological advances in quantum computing, RSA will not be approved beyond 2030.",
      "verified": true
+    }
+   ]
+  },
+  {
+   "id": "india",
+   "checked_at": "2026-12-29",
+   "name_en": "India (DST national roadmap)",
+   "name_zh": "印度（科技部国家路线图）",
+   "scope_note_en": "Recommendations of a government task force, not binding rules. Critical sectors include banks.",
+   "scope_note_zh": "政府工作组的建议，不是强制规定；关键行业包括银行。",
+   "milestones": [
+    {
+     "year": 2028,
+     "date_if_exact": "2028-12-31",
+     "kind": "complete",
+     "what_en": "High- and medium-priority systems of critical sectors should be moved by the end of 2028.",
+     "what_zh": "关键行业的高、中优先级系统应在 2028 年底前迁完。",
+     "body": "Department of Science and Technology, India (DST)",
+     "doc_title": "“Quantum-Safe Ecosystem in India: Roadmap to Quantum Resiliency” (May 2026)",
+     "url": "https://www.dst.gov.in/static/uploads/2026/07/dba5f97fa8f4c8db5ef668306548a470.pdf",
+     "quote": "Completion of migration of high and medium priority systems is essential, latest by 31 December 2028",
+     "verified": true,
+     "part_en": "High- and medium-priority systems of critical sectors",
+     "part_zh": "关键行业的高、中优先级系统"
+    },
+    {
+     "year": 2029,
+     "date_if_exact": "2029-12-31",
+     "kind": "complete",
+     "what_en": "Critical sectors, banks included, should finish the whole migration by the end of 2029.",
+     "what_zh": "银行等关键行业应在 2029 年底前全部迁完。",
+     "body": "Department of Science and Technology, India (DST)",
+     "doc_title": "“Quantum-Safe Ecosystem in India: Roadmap to Quantum Resiliency” (May 2026)",
+     "url": "https://www.dst.gov.in/static/uploads/2026/07/dba5f97fa8f4c8db5ef668306548a470.pdf",
+     "quote": "the full migration must be finished by 31 December 2029",
+     "verified": true,
+     "part_en": "Critical sectors, banks included",
+     "part_zh": "银行等关键行业"
+    },
+    {
+     "year": 2033,
+     "date_if_exact": "2033-12-31",
+     "kind": "complete",
+     "what_en": "All other enterprises should finish by the end of 2033.",
+     "what_zh": "其他企业应在 2033 年底前迁完。",
+     "body": "Department of Science and Technology, India (DST)",
+     "doc_title": "“Quantum-Safe Ecosystem in India: Roadmap to Quantum Resiliency” (May 2026)",
+     "url": "https://www.dst.gov.in/static/uploads/2026/07/dba5f97fa8f4c8db5ef668306548a470.pdf",
+     "quote": "No later than 31 December 2033, organisations should have achieved quantum resiliency at scale",
+     "verified": true,
+     "part_en": "Other enterprises",
+     "part_zh": "其他企业"
     }
    ]
   }

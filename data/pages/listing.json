@@ -47,8 +47,8 @@
     },
     {
      "p": {
-      "en": "An older chain that launched with classical signatures and is now adding post-quantum ones can apply through the same form: under \"What is it?\", choose \"Existing chain adding post-quantum signatures (launched with classical signatures)\". The 90-day test counts the mainnet's age, not the age of the post-quantum feature. A chain that is already listed reports progress or an error through the correction form instead.",
-      "zh": "早年以传统签名上线、现在正在加入抗量子签名的老链，可以用同一个表单申请：「这是什么？」一栏选「已上线的老链，正在加入抗量子签名（上线时用传统签名）」。90 天检验算主网运行多久，不是抗量子功能上线多久。已收录的链要报进展或纠错，用纠错表单。"
+      "en": "An older chain that launched with classical signatures and is now adding post-quantum ones can apply through the same form: under \"What is it?\", choose \"Existing chain adding post-quantum signatures (launched with classical signatures)\". The {{mainnet_days}}-day test counts the mainnet's age, not the age of the post-quantum feature. A chain that is already listed reports progress or an error through the correction form instead.",
+      "zh": "早年以传统签名上线、现在正在加入抗量子签名的老链，可以用同一个表单申请：「这是什么？」一栏选「已上线的老链，正在加入抗量子签名（上线时用传统签名）」。{{mainnet_days}} 天检验算主网运行多久，不是抗量子功能上线多久。已收录的链要报进展或纠错，用纠错表单。"
      }
     }
    ]
@@ -69,16 +69,16 @@
     {
      "list": [
       {
-       "en": "The mainnet is producing blocks, and the block data is public. The project's own block explorer counts.",
-       "zh": "主网在出块，区块数据公开。项目方自己的区块浏览器也算。"
+       "en": "{{test-blocks}}",
+       "zh": "{{test-blocks}}"
       },
       {
-       "en": "The node code is public, so anyone can run a node and check.",
-       "zh": "节点代码公开，任何人能自己跑节点来核对。"
+       "en": "{{test-code}}",
+       "zh": "{{test-code}}"
       },
       {
-       "en": "Mainnet has run for 90 days in a row. A relaunch restarts the count. This is the mainnet, not a post-quantum feature: an older chain that launched with classical signatures and is now adding post-quantum ones is judged on its mainnet age.",
-       "zh": "主网连续运行满 90 天。重启主网从头算。算的是主网，不是抗量子功能：早年以传统签名上线、现在正在加入抗量子签名的老链，按主网运行时间算。"
+       "en": "{{test-days}} This is the mainnet, not a post-quantum feature: an older chain that launched with classical signatures and is now adding post-quantum ones is judged on its mainnet age.",
+       "zh": "{{test-days}}算的是主网，不是抗量子功能：早年以传统签名上线、现在正在加入抗量子签名的老链，按主网运行时间算。"
       }
      ],
      "ordered": true
@@ -91,8 +91,8 @@
     },
     {
      "p": {
-      "en": "Wallets, code libraries and papers are not networks. The 90-day rule does not apply to them; they go to the resources list instead.",
-      "zh": "钱包、代码库和论文不是网络，不适用 90 天规则，归入资源清单。"
+      "en": "Wallets, code libraries and papers are not networks. The {{mainnet_days}}-day rule does not apply to them; they go to the resources list instead.",
+      "zh": "钱包、代码库和论文不是网络，不适用 {{mainnet_days}} 天规则，归入资源清单。"
      }
     }
    ]
@@ -113,24 +113,24 @@
     {
      "list": [
       {
-       "en": "The project promises returns.",
-       "zh": "承诺收益。"
+       "en": "{{declined-1}}",
+       "zh": "{{declined-1}}"
       },
       {
-       "en": "It rewards people with coins or deposits for each person they bring in, or pays through several levels of referrals. Referral airdrop points aren’t grounds for rejection, but we disclose them on the project page. A share of trading fees paid in the project’s own coin is grounds for rejection, even when an exchange or app run by the same team pays it. Credit that can only be used to pay for a service isn’t grounds for rejection.",
-       "zh": "按拉来的人给币或存款奖励，或多层返利。（空投拉新送积分不算，但页面会如实写明。）按被邀请人的交易手续费返项目自己的币也算，由同一团队的交易所或应用来发也一样；只能抵服务费的额度不算。"
+       "en": "{{declined-2}}",
+       "zh": "{{declined-2}}"
       },
       {
-       "en": "It pretends to be another project.",
-       "zh": "冒充别的项目。"
+       "en": "{{declined-3}}",
+       "zh": "{{declined-3}}"
       },
       {
-       "en": "It has a credible record of fraud.",
-       "zh": "有可信的诈骗记录。"
+       "en": "{{declined-4}}",
+       "zh": "{{declined-4}}"
       },
       {
-       "en": "It describes our listing as a certificate, an endorsement or proof of security.",
-       "zh": "把我们的收录说成认证、背书，或说成项目没有风险的证明。"
+       "en": "{{declined-5}}",
+       "zh": "{{declined-5}}"
       }
      ]
     },
@@ -157,8 +157,8 @@
     },
     {
      "p": {
-      "en": "When the tests are met and we have checked them, the project is listed. After 90 days in Pending listing, we check any project that still falls short once more against all three tests. Falling short alone doesn’t lead to removal. The reasons for removal are listed under Removal.",
-      "zh": "通过检验、复查过，转为正式收录。待收录满 90 天仍没通过，对照三项检验再核一次；不会因为没通过而被移出，只有「移出」一节里的原因才会移出。"
+      "en": "When the tests are met and we have checked them, the project is listed. After {{pending_days}} days in Pending listing, we check any project that still falls short once more against all three tests. Falling short alone doesn’t lead to removal. The reasons for removal are listed under Removal.",
+      "zh": "通过检验、复查过，转为正式收录。待收录满 {{pending_days}} 天仍没通过，对照三项检验再核一次；不会因为没通过而被移出，只有「移出」一节里的原因才会移出。"
      }
     }
    ]
@@ -194,8 +194,8 @@
     {
      "list": [
       {
-       "en": "At once: one automatic reply with the checks it ran (do the links open, is the name already used, are the required answers filled in, is the mainnet date 90 days old) and your verification line. The checks state facts only; they decide nothing. When you edit the issue or add new links, this same reply is updated, not posted again.",
-       "zh": "当场：机器人自动回复一次，写明做了哪些初查（链接能不能打开、名字有没有重复、必填是否齐、主网日期够不够 90 天），并给出验证语。初查只写事实，不做结论。你编辑提交内容或追评补了新链接，更新的是这一条回复，不会重发。"
+       "en": "At once: one automatic reply with the checks it ran (do the links open, is the name already used, are the required answers filled in, is the mainnet date {{mainnet_days}} days old) and your verification line. The checks state facts only; they decide nothing. When you edit the issue or add new links, this same reply is updated, not posted again.",
+       "zh": "当场：机器人自动回复一次，写明做了哪些初查（链接能不能打开、名字有没有重复、必填是否齐、主网日期够不够 {{mainnet_days}} 天），并给出验证语。初查只写事实，不做结论。你编辑提交内容或追评补了新链接，更新的是这一条回复，不会重发。"
       },
       {
        "en": "Every day we read new submissions. You get a reply within 2 days, and a decision usually comes within 3 days.",

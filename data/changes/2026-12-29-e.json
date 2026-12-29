@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-29",
+ "kind": "corrections",
+ "version": "0.7.54",
+ "title": {
+  "en": "Nostra, Lataris and Scruple are pending listing",
+  "zh": "Nostra、Lataris、Scruple 列入待收录"
+ },
+ "about": "Each item was read again in the node code or on the network named in its source.",
+ "chains": [
+  {
+   "chain": "nostra",
+   "short": {
+    "en": "pending listing",
+    "zh": "待收录"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added to the pending list on 29 Dec 2026, at a provisional stage 5: payments need ML-DSA-65 and SLH-DSA-SHA2-128s signatures together since the first mainnet block on 14 December 2026, but 90 days in a row are not confirmed yet.",
+     "zh": "2026-12-29 加入待收录名单，暂列阶段 5：从 2026-12-14 主网第一个区块起，付款要 ML-DSA-65 和 SLH-DSA-SHA2-128s 两个签名，但连续运行 90 天还没有确认。"
+    }
+   ]
+  },
+  {
+   "chain": "lataris",
+   "short": {
+    "en": "pending listing",
+    "zh": "待收录"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added to the pending list on 29 Dec 2026, at a provisional stage 5: transfers use ML-DSA-65 since the first mainnet block on 14 December 2026, but 90 days in a row are not confirmed yet.",
+     "zh": "2026-12-29 加入待收录名单，暂列阶段 5：从 2026-12-14 主网第一个区块起，转账用 ML-DSA-65，但连续运行 90 天还没有确认。"
+    }
+   ]
+  },
+  {
+   "chain": "scruple",
+   "short": {
+    "en": "pending listing",
+    "zh": "待收录"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added to the pending list on 29 Dec 2026, at a provisional stage 5: transfers use SQIsign, a NIST candidate, since the first mainnet block on 4 December 2026, but 90 days in a row are not confirmed yet.",
+     "zh": "2026-12-29 加入待收录名单，暂列阶段 5：从 2026-12-04 主网第一个区块起，转账用 NIST 候选方案 SQIsign，但连续运行 90 天还没有确认。"
+    }
+   ]
+  }
+ ]
+}

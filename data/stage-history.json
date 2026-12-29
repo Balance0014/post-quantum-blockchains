@@ -350,6 +350,18 @@
   "frostbit": {
    "date": "2026-12-29",
    "version": "0.7.52"
+  },
+  "nostra": {
+   "date": "2026-12-29",
+   "version": "0.7.54"
+  },
+  "lataris": {
+   "date": "2026-12-29",
+   "version": "0.7.54"
+  },
+  "scruple": {
+   "date": "2026-12-29",
+   "version": "0.7.54"
   }
  },
  "changes": {

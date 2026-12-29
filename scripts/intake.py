@@ -33,6 +33,9 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+import rules  # noqa: E402  the words and numbers of the rules: data/rules.json
+
 SITE = 'https://balance0014.github.io/post-quantum-blockchains/'
 REPO_URL = 'https://github.com/Balance0014/post-quantum-blockchains'
 OWNER = 'Balance0014'
@@ -48,7 +51,7 @@ MAX_FIELD = 80       # characters of a submitter's text repeated in a reply
 TIMEOUT = 12
 REPLY_DAYS, DECISION_DAYS = 2, 3
 ALERT_HOURS = 36     # a submission nobody answered: one daily check (10:30 Beijing), so 36 hours rather than 24
-BAR_DAYS = 90
+BAR_DAYS, PENDING_DAYS = rules.RULES['numbers']['mainnet_days'], rules.RULES['numbers']['pending_days']
 
 # the labels that show a submitter where the request stands; a person sets the last three, the program the first two
 LABELS = {
@@ -352,7 +355,7 @@ def gaps(c):
 
 # ---------- the reply ----------
 
-T = {
+T = rules.fill_doc({
     'en': {
         'hello': 'Thanks for the submission. You will get the result within {d} days. This is the only automatic reply; it updates itself when you edit this issue. Rules: [how a project gets listed]({site}listing/).',
         'bar': '',
@@ -371,14 +374,14 @@ T = {
         'mixed': '- Name: it mixes characters from more than one writing system, so a person will look at it.',
         'req_ok': '- Required answers: all filled in.',
         'req_miss': '- Required answers missing: {x}. Please edit the issue and fill them in.',
-        'mn_enough': '- Mainnet: launched on {date}, which is {days} days ago (90 needed).',
-        'mn_short': '- Mainnet: launched on {date}, which is {days} days ago. 90 days are reached on {on}.',
+        'mn_enough': '- Mainnet: launched on {date}, which is {days} days ago ({{mainnet_days}} needed).',
+        'mn_short': '- Mainnet: launched on {date}, which is {days} days ago. {{mainnet_days}} days are reached on {on}.',
         'mn_none': '- Mainnet: you wrote that there is none. A wallet, library, standard or paper goes to the resources list; a network without a mainnet can be pending listing at most.',
         'mn_bad': '- Mainnet: the date could not be read. Please write it as year-month-day, for example 2026-03-01.',
         'mn_future': '- Mainnet: the date is in the future, so there is no mainnet yet. A project without a mainnet can be pending listing at most.',
         'mn_blank': '- Mainnet: no date given.',
-        'upgrade': "- Type: an existing chain adding post-quantum signatures. It is judged as a chain that needs an upgrade; the 90-day test counts the mainnet's age, not the age of the post-quantum feature.",
-        'resource': '- Type: this looks like a wallet, library, standard or paper. The 90-day point does not apply; it goes to the [resources list]({repo}/blob/main/docs/resources.md).',
+        'upgrade': "- Type: an existing chain adding post-quantum signatures. It is judged as a chain that needs an upgrade; the {{mainnet_days}}-day test counts the mainnet's age, not the age of the post-quantum feature.",
+        'resource': '- Type: this looks like a wallet, library, standard or paper. The {{mainnet_days}}-day point does not apply; it goes to the [resources list]({repo}/blob/main/docs/resources.md).',
         'testnet': '- Status: testnet only. A project without a mainnet can be pending listing at most.',
         'dup': '- Possible duplicate: this looks like the same project as {x}; the first submission is the one we follow.',
         'owner': '- Who submitted: {x}',
@@ -407,14 +410,14 @@ T = {
         'mixed': '- 名称：混用了不止一种文字的字符，会有人来看一下。',
         'req_ok': '- 必填项：都已填写。',
         'req_miss': '- 缺少必填项：{x}。请编辑 issue 补上。',
-        'mn_enough': '- 主网：{date} 上线，至今 {days} 天（需要 90 天）。',
-        'mn_short': '- 主网：{date} 上线，至今 {days} 天，满 90 天要到 {on}。',
+        'mn_enough': '- 主网：{date} 上线，至今 {days} 天（需要 {{mainnet_days}} 天）。',
+        'mn_short': '- 主网：{date} 上线，至今 {days} 天，满 {{mainnet_days}} 天要到 {on}。',
         'mn_none': '- 主网：你写的是没有主网。钱包、代码库、标准或论文进资源清单；没有主网的网络最多进待收录名单。',
         'mn_bad': '- 主网：日期没能读出来。请写成年-月-日，例如 2026-03-01。',
         'mn_future': '- 主网：日期在未来，说明还没有主网。没有主网的项目最多进待收录名单。',
         'mn_blank': '- 主网：没有填日期。',
-        'upgrade': '- 类型：已上线的老链正在加入抗量子签名。按「需要升级」的链评估；90 天检验算主网运行多久，不是抗量子功能上线多久。',
-        'resource': '- 类型：看起来是钱包、代码库、标准或论文，不适用 90 天这一条，进[资源清单]({repo}/blob/main/docs/resources.md)（英文）。',
+        'upgrade': '- 类型：已上线的老链正在加入抗量子签名。按「需要升级」的链评估；{{mainnet_days}} 天检验算主网运行多久，不是抗量子功能上线多久。',
+        'resource': '- 类型：看起来是钱包、代码库、标准或论文，不适用 {{mainnet_days}} 天这一条，进[资源清单]({repo}/blob/main/docs/resources.md)（英文）。',
         'testnet': '- 状态：只有测试网。没有主网的项目最多进待收录名单。',
         'dup': '- 可能重复：看起来和 {x} 是同一个项目，以第一条为准。',
         'owner': '- 提交人：{x}',
@@ -425,7 +428,7 @@ T = {
         'again': '',
         'time': '最近检查：{t} UTC。',
     },
-}
+})
 
 
 def verify_line(number):
@@ -776,11 +779,11 @@ def review_lines(today=None):
     chains = load('chains.json').get('chains', [])
     out = []
     for c in listing.due(chains, today.isoformat()):  # every morning until a person has decided
-        out.append(f"- {c['name']} ({c['id']}): its mainnet could reach 90 days on {c['listing']['eligible_on']}. Check at the source that it has run without a restart since it started, then list it, or move `eligible_on` in data/chains.json. Its page needs no edit until then.")
+        out.append(f"- {c['name']} ({c['id']}): its mainnet could reach {BAR_DAYS} days on {c['listing']['eligible_on']}. Check at the source that it has run without a restart since it started, then check the other two tests: it is listed only when all three pass. Otherwise move `eligible_on` in data/chains.json. Its page needs no edit until then.")
     for c in listing.watching(chains):
         since = date.fromisoformat(c['listing']['since'])  # listing.watching() = the chains still pending (a blocking test missing)
-        if (today - since).days >= BAR_DAYS:
-            out.append(f"- {c['name']}: pending listing for {(today - since).days} days (since {since}). Check it once more; move it out if nothing has changed.")
+        if (today - since).days >= PENDING_DAYS:
+            out.append(f"- {c['name']}: pending listing for {(today - since).days} days (since {since}). Check it once more against all three tests. If it still falls short it stays pending; it leaves only for a reason under Removal.")
     for cid, rank in listing.top_review(chains):
         out.append(f'- {cid}: pending listing and now #{rank} by market cap, inside the top {listing.TOP_N}. Review it; its status does not change by itself.')
     return out

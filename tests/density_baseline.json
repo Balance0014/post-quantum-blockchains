@@ -9146,7 +9146,7 @@
  "en /disclaimer/": {
   "chips_card": 0,
   "ext_links": 2,
-  "long": 7,
+  "long": 8,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -9233,9 +9233,9 @@
  },
  "en /official/": {
   "chips_card": 0,
-  "ext_links": 64,
-  "long": 84,
-  "phrases": 54,
+  "ext_links": 70,
+  "long": 93,
+  "phrases": 58,
   "repeated": 4,
   "src_alone": 0
  },
@@ -9274,7 +9274,7 @@
  "en /questions/": {
   "chips_card": 0,
   "ext_links": 13,
-  "long": 12,
+  "long": 13,
   "phrases": 1,
   "repeated": 0,
   "src_alone": 0
@@ -17754,7 +17754,7 @@
  "zh /disclaimer/": {
   "chips_card": 0,
   "ext_links": 2,
-  "long": 5,
+  "long": 6,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -17841,9 +17841,9 @@
  },
  "zh /official/": {
   "chips_card": 0,
-  "ext_links": 64,
-  "long": 105,
-  "phrases": 40,
+  "ext_links": 70,
+  "long": 117,
+  "phrases": 44,
   "repeated": 2,
   "src_alone": 0
  },
@@ -17882,7 +17882,7 @@
  "zh /questions/": {
   "chips_card": 0,
   "ext_links": 13,
-  "long": 10,
+  "long": 11,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
