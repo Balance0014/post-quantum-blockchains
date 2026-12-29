@@ -33,6 +33,10 @@
    "snapshot": "https://web.archive.org/web/20261204114935/https://arxiv.org/abs/2610.32803",
    "date": "2026-12-04"
   },
+  "https://asentum.com/docs/concepts/post-quantum": {
+   "snapshot": "https://web.archive.org/web/20260614185355/https://asentum.com/docs/concepts/post-quantum",
+   "date": "2026-06-14"
+  },
   "https://asentum.com/docs/investors/token-overview": {
    "snapshot": "https://web.archive.org/web/20260815222135/https://asentum.com/docs/investors/token-overview",
    "date": "2026-08-15"
@@ -428,6 +432,10 @@
   "https://explorer.tidecoin.org/block/480ecc7602d8989f32483377ed66381c391dda6215aeef9e80486a7fd3018075": {
    "snapshot": "https://web.archive.org/web/20261203002028/https://explorer.tidecoin.org/block/480ecc7602d8989f32483377ed66381c391dda6215aeef9e80486a7fd3018075",
    "date": "2026-12-03"
+  },
+  "https://falcon-fpl.com/scan": {
+   "snapshot": "https://web.archive.org/web/20261015122654/https://falcon-fpl.com/scan",
+   "date": "2026-10-15"
   },
   "https://forum.canton.network/t/da-position-on-post-quantum-cryptography/7877": {
    "snapshot": "https://web.archive.org/web/20261204114911/https://forum.canton.network/t/da-position-on-post-quantum-cryptography/7877",
@@ -1092,6 +1100,7 @@
   "https://bitcoincashresearch.org/t/2823": "2026-12-23",
   "https://blockbook.pearlresearch.ai/tx/1fc2168472af90dfbcd9cd6392b914c40150ce5eedaefa5d0bd60a02fbaa2b53": "2026-12-09",
   "https://blog.celestia.org/celestias-transition-to-post-quantum-cryptography/": "2026-12-23",
+  "https://blog.frostbit.io/posts/pq1-post-quantum-addresses-without-breaking-0x/": "2026-12-29",
   "https://blog.iota.org/iota-looking-ahead-2027/": "2026-12-16",
   "https://blog.kaia.io/how-kaia-becomes-post-quantum-ready-by-q1-2027/": "2026-12-23",
   "https://blog.thorchain.org/soda-labs-on-thorchains-real-crypto-risk-and-its-post-quantum-path": "2026-12-23",
@@ -1147,8 +1156,10 @@
   "https://explorer.lmeow.org/explorer/tx/71a3c6951afa3e5c654cccacffa1eae91c38e48397bcb7ea04da6d208ee49ee2": "2026-12-28",
   "https://explorer.nexa.org/qc-resilience": "2026-12-28",
   "https://explorer.pqabelian.io/block/300000": "2026-12-28",
+  "https://explorer.qbitx.org/block/1": "2026-12-29",
   "https://explorer.qbitx.org/block/230000": "2026-12-11",
   "https://explorer.qbitx.org/block/238938": "2026-12-11",
+  "https://explorer.qbitx.org/tx/d069b871a4776aac685ef666b250a5d6bc03cdb928e687014432f0be87cae34f": "2026-12-29",
   "https://explorer.qbxchain.org/records": "2026-12-20",
   "https://filecoin.io/blog/filecoins-plan-for-quantum-safety": "2026-12-17",
   "https://finviz.com/news/432008/figure-provenance-blockchain-publish-post-quantum-migration-plan": "2026-12-28",
@@ -1164,6 +1175,7 @@
   "https://forum.nimiq.community/c/nimiq-protocol-roadmap/quantum-resistance/56": "2026-12-20",
   "https://forum.nimiq.community/t/intro-to-the-nimiq-protocol-roadmap/2628": "2026-12-20",
   "https://forum.polkadot.network/t/13232": "2026-12-29",
+  "https://forum.polkadot.network/t/19829": "2026-12-29",
   "https://forum.tezosagora.org/t/7287": "2026-12-17",
   "https://git.aere.network/aere-network/aere-research/src/commit/521033258f9292fc7128b11ff42e662de253df00/aips/AIP-22.md": "2026-12-19",
   "https://github.com/AztecProtocol/aztec-packages/blob/e999dfc7ded7591a8778c03c6b2dd10a165d28b9/docs/developer_versioned_docs/version-v6.1.0/docs/foundational-topics/accounts/index.md": "2026-12-19",
