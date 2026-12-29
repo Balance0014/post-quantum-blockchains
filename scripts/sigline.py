@@ -188,7 +188,7 @@ def items(c, h, lang):
         for r in tn:  # a testnet where contracts can check it and nobody can sign with it: said so, with the testnet's name (0.7.53)
             if r.get('contracts_on'):
                 by_net.setdefault(r['contracts_on'], []).append(r)
-        out += [('verify', f'{n} 测试网上的 {J(rs)}' if zh else f'{J(rs)} on the {n} testnet') for n, rs in by_net.items()]
+        out += [('verify', f'{J(rs)}，在 {n} 测试网' if zh else f'{J(rs)} on the {n} testnet') for n, rs in by_net.items()]
         if any(not r.get('contracts_on') for r in tn):
             out.append(('testnet', J([r for r in tn if not r.get('contracts_on')])))
         if rows(c, 'dedicated_testnet'):

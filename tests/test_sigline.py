@@ -47,7 +47,7 @@ class Sentence(unittest.TestCase):
         r = {'scheme': 'ML-DSA', 'params': 'ML-DSA-65', 'role': 'testnet', 'since': {'en': 'Chapel testnet, 2026-12-21'}, 'contracts_on': 'Chapel'}
         c = {'id': 'x', 'stage': 2, 'kind': 'upgrading', 'network_status': 'mainnet', 'sig_sets': [r]}
         h = {'classic': {'default': {'en': 'ECDSA', 'zh': 'ECDSA'}}}
-        self.assertIn(('合约能验证', 'Chapel 测试网上的 ML-DSA-65'), SGL.items(c, h, 'zh'))
+        self.assertIn(('合约能验证', 'ML-DSA-65，在 Chapel 测试网'), SGL.items(c, h, 'zh'))
         self.assertIn(('Contracts can check', 'ML-DSA-65 on the Chapel testnet'), SGL.items(c, h, 'en'))
         self.assertFalse([k for k, _ in SGL.items(c, h, 'zh') if k == '测试网'])
         self.assertEqual(SGL.errors(c, h, DAY), [])
