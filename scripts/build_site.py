@@ -650,7 +650,7 @@ KIND_ZH = {
 TEXT = {
     'en': {'brand': 'Post-Quantum Blockchains', 'title_tail': '', 'other_lang': '中文', 'other_lang_label': '切换到中文', 'skip': 'Skip to content', 'gh': 'Data on GitHub', 'star': 'Star', 'star_t': 'Follow updates: star the project on GitHub', 'check': 'Find a coin…', 'menu': 'Menu', 'theme': 'Switch to light mode', 'og_locale': 'en_US',
            'home_title': 'Post-Quantum Blockchains: {total} chains rated 0 to 5, with sources',
-           'home_desc': '{live} of {total} blockchains offer post-quantum signatures on mainnet: {default} by default, {optin} as an opt-in. Each chain is rated 0 to 5, with sources.',
+           'home_desc': '{live} of {total} blockchains offer post-quantum signatures on mainnet: {default} by default, {optin} as an opt-in. Look up your coin to see whether you can use them today.',
            'og_alt': 'Post-Quantum Blockchains: {n} chains rated from stage 0 to 5, each checked against primary sources.',
            'method_title': 'Method: how a blockchain\'s quantum-resistance stage (0–5) is decided',
            'data_title': 'Data, API and embeds',
@@ -680,7 +680,7 @@ TEXT = {
            'of_title_t': 'Government deadlines'},
     'zh': {'brand': '抗量子区块链进度表', 'title_tail': '', 'other_lang': 'English', 'other_s': 'EN', 'other_lang_label': 'EN: Switch to English', 'skip': '跳到正文', 'gh': '数据在 GitHub', 'star': '点星', 'star_t': '在 GitHub 点星，关注更新', 'check': '查一个币…', 'menu': '菜单', 'theme': '切换到浅色模式', 'og_locale': 'zh_CN',
            'home_title': '抗量子区块链进度表：{total} 条链走到哪一步，逐条附出处',
-           'home_desc': '{total} 条区块链中，{live} 条的主网支持抗量子签名：{default} 条默认使用，{optin} 条可选。每条按阶段 0 到 5 评定，逐条附出处。',
+           'home_desc': '{total} 条区块链中，{live} 条的主网支持抗量子签名：{default} 条默认使用，{optin} 条可选。查你的币现在能不能用。',
            'og_alt': '抗量子区块链进度表：{n} 条链按阶段 0 到 5 评定，每条都对照出处核对。',
            'method_title': '方法说明：区块链抗量子阶段（0–5）怎么判定',
            'data_title': '数据、接口和嵌入',
@@ -691,7 +691,7 @@ TEXT = {
            'feed_title': '变化记录',
            'changes_desc': '每日巡查发现的变化：新发布版本、提案状态、网络状态和阶段调整，每条都附出处；以及我们更正过的事实，按链列出。',
            'att_title': '量子关注度：X 上谈量子和加密的帖子，按周',
-           'att_desc': 'X 上提到量子和加密关键词的帖子，2018 年起逐日统计，来自 X 官方计数，标出高峰和同期发生的事。CC BY 4.0：注明出处即可转载。',
+           'att_desc': 'X 上提到量子和加密关键词的帖子，2018 年起逐日统计，来自 X 官方计数，标出高峰和同期发生的事。',
            'x_title': '各条链在 X 上怎么谈抗量子',
            'fail_t': '页面没有完全加载。', 'fail_a': '重新加载', 'fail_old': '搜索和筛选需要更新的浏览器。', 'nf_title': '页面不存在', 'nf_h': '这个页面不存在。', 'nf_p': '链接可能已经过时，或者这条链用的是另一个名字。可以在表格里搜索，或者从总览开始。',
            'nf_search': '搜索链、签名方案或代码', 'nf_go': '搜索', 'nf_all': '全部链',
@@ -1407,7 +1407,6 @@ META_TAILS = {  # page type -> (English, Chinese) sentences; {d} is the data dat
                     '例如一条链归哪一类，谁算核心开发者。'),
     'fix/': ('Use it to correct a fact or report a missing one on any chain page.', '用这张表单更正某条链上的错误，或补上缺漏的事实。'),
     'listing/': ('The three tests, what is declined, and what happens after you submit.', '三项检验怎么算过、哪些直接拒绝、提交之后怎样，都写在这页。'),
-    'x/': ('Each post is dated and links to the original.', '每条都写明日期，并链到原帖。'),
     'method/': ('Stages run from 0, no public work, to 5, mainnet default, each tied to a source.',
                 '阶段从 0（暂无公开进展）到 5（主网默认），每个阶段都对应出处。'),
 }
@@ -1415,6 +1414,20 @@ META_GENERIC = (('Data as of {d}.', '数据截至 {d}。'),)
 META_LEADS = {  # a page whose intro says nothing on its own: this sentence goes first
     'make/': ('Make a share image of any chain or chart, with text ready to post.', '给任意一条链或图表做一张分享图，配好可以直接发的文字。'),
 }
+
+
+
+def own_description(lang, rel):
+    """0.7.55 (the SEO page's wording): what a searcher reads for the posts page and the months of Updates, where the page's own first line
+    explains how the entries are counted; '' for every other page."""
+    if rel == 'x/':
+        return ('各条链的官方账号和核心人物在 X 上怎么说抗量子计划，写明日期，附原帖链接。' if lang == 'zh' else
+                'What each project’s official account and core people have said on X about post-quantum signatures, with the date and a link to each post.')
+    m = re.fullmatch(r'changes/(\d{4})-(\d{2})/', rel)
+    if not m:
+        return ''
+    return (f'{m[1]} 年 {int(m[2])} 月各条链在抗量子上做了什么、说了什么：上线、测试网、提案，新的在前，附出处。' if lang == 'zh' else
+            f'What blockchains did and said about post-quantum signatures in {calendar.month_name[int(m[2])]} {m[1]}: launches, testnets and proposals, newest first, with sources.')
 
 
 def meta_description(desc, lang, rel, asof):
@@ -4760,7 +4773,7 @@ def main():
             desc = chain_desc(d['chains'][0], lang, card)
         # 12-10: X shows at most 200 characters of og:description and cuts the rest mid-word, so a longer intro gives its
         # whole sentences that fit (fit_text: a long first sentence is cut at a clause, never saying more than the intro)
-        desc = fit_text(desc, OG_DESC_MAX, lang) if desc else ''
+        desc = own_description(lang, rel) or (fit_text(desc, OG_DESC_MAX, lang) if desc else '')
         if not desc:
             sys.exit(f'/{path_for(lang, rel)}: no description; mark the intro paragraph under its heading with data-desc in app.js')
         # each structured-data object in its own script element; a description in it is the page's

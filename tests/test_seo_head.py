@@ -227,7 +227,7 @@ class BuiltSite(unittest.TestCase):
             d = meta(self.home[lang], 'description')
             self.assertLessEqual(len(d), limit, d)
             self.assertIn(n, d)
-            self.assertRegex(d, r'0.*5')
+            self.assertIn('查你的币' if lang == 'zh' else 'Look up your coin', d)  # 0.7.55: what a holder can do here, not how we rate
             self.assertNotRegex(d, r'^[^.。]*[?？]', 'the home description does not open with a question')
         ds = next(b for b in blocks(self.home['en']) if b['@type'] == 'Dataset')
         self.assertEqual(ds['description'], meta(self.home['en'], 'description'))
