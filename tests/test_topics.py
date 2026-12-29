@@ -14,7 +14,7 @@ from test_menu_titles import ROOT_PATH, menu, text
 
 import build_site as B
 
-ENTRIES = 15  # of the menu, on every page and in both languages; one more needs a reason, and usually a row on /topics/ instead
+ENTRIES = 13  # of the menu, on every page and in both languages; one more needs a reason, and usually a row on /topics/ instead
 # a link whose words share none with its heading on purpose
 OTHER = {}
 

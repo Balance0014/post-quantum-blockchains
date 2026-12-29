@@ -363,7 +363,10 @@ test.describe('The address check', () => {
     await expect(page.locator('h1')).toHaveText(DOC.title[lang]);
     await expect(page.locator('#adr noscript p')).toHaveText(U.nojs[lang]);
     await expect(page.locator('#adr noscript p')).toBeVisible();
-    for (const s of DOC.sections) await expect(page.locator(`#${s.id}`)).toHaveText(s.h[lang].replace('{chains}', new Set(Object.values(DOC.chains).map((c) => c.id)).size));
+    // the heading counts what is looked up and what is given the rule only, from the page's own lists
+    const all = Object.values(DOC.chains), rule = all.filter((c) => c.how === 'rule').length, asked = DOC.evm_asked.length;
+    const n = { '{chains}': all.length - rule + asked + DOC.evm_untracked.length, '{rules}': rule + DOC.evm.length - asked };
+    for (const s of DOC.sections) await expect(page.locator(`#${s.id}`)).toHaveText(s.h[lang].replace(/\{(chains|rules)\}/g, (k) => n[k]));
     await box(page).fill(by('eth-sent').input);
     await box(page).press('Enter');
     expect(page.url()).not.toContain('0x');

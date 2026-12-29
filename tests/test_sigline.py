@@ -35,7 +35,7 @@ class Sentence(unittest.TestCase):
     def test_levels_stand_in_the_names_once_all_sets_of_a_scheme_have_one(self):
         rs = [{'scheme': 'Rainbow', 'params': 'Rainbow(68,32,48)', 'level': 3}, {'scheme': 'Rainbow', 'params': 'Rainbow(96,36,64)', 'level': 5}]
         self.assertEqual(SGL.names(rs, 'zh'), ['Rainbow（NIST 第 3、5 类）'])
-        self.assertEqual(SGL.names(rs, 'en'), ['Rainbow levels 3 and 5'])
+        self.assertEqual(SGL.names(rs, 'en'), ['Rainbow NIST categories 3 and 5'])
         self.assertEqual(SGL.names([{'scheme': 'Rainbow', 'params': 'Rainbow(16,72,8,48)', 'level': 1}], 'zh'), ['Rainbow NIST 第 1 类（16,72,8,48）'])
         old = [{'scheme': x, 'params': x, 'role': 'legacy', **k} for x, k in (('BLISS', {'attack': {'state': 'unchecked'}}), ('Picnic', {'attack': {'state': 'weakened', 'date': '2020-01-01'}}))]
         c = {'id': 'x', 'stage': 5, 'kind': 'native', 'network_status': 'mainnet', 'sig_sets': [{'scheme': 'Falcon', 'params': 'Falcon-512', 'role': 'default'}, *old]}
