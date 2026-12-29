@@ -4592,14 +4592,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 21101,
-    "time_utc": "2026-12-29T04:13:17Z",
-    "queried_at_utc": "2026-12-29T04:13:32Z",
-    "age_minutes": 0.2,
+    "height": 21615,
+    "time_utc": "2026-12-29T12:57:29Z",
+    "queried_at_utc": "2026-12-29T12:58:24Z",
+    "age_minutes": 0.9,
     "source": "https://explorer.nostra.sh/api/stats",
     "reads": 2,
     "heights_seen": [
-     21101
+     21615
     ]
    },
    "code": {
@@ -4610,7 +4610,7 @@
     "branch": "main",
     "commits_90d": 81,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-29T04:13:43Z",
+    "queried_at_utc": "2026-12-29T12:58:36Z",
     "last_commit": "2026-12-22"
    },
    "status": "ok"
@@ -4619,14 +4619,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 21437,
-    "time_utc": "2026-12-29T04:13:27Z",
-    "queried_at_utc": "2026-12-29T04:13:46Z",
-    "age_minutes": 0.3,
+    "height": 21948,
+    "time_utc": "2026-12-29T12:58:30Z",
+    "queried_at_utc": "2026-12-29T12:58:39Z",
+    "age_minutes": 0.1,
     "source": "https://explorer.lataris.com/api/summary",
     "reads": 2,
     "heights_seen": [
-     21437
+     21948
     ]
    },
    "code": {
@@ -4637,7 +4637,7 @@
     "branch": "main",
     "commits_90d": 138,
     "bot_commits_90d": 0,
-    "queried_at_utc": "2026-12-29T04:13:59Z",
+    "queried_at_utc": "2026-12-29T12:58:53Z",
     "last_commit": "2026-12-27"
    },
    "status": "ok"
@@ -4646,14 +4646,14 @@
    "threshold_min": 30,
    "block": {
     "ok": true,
-    "height": 7059,
-    "time_utc": "2026-12-29T04:04:19Z",
-    "queried_at_utc": "2026-12-29T04:14:03Z",
-    "age_minutes": 9.7,
+    "height": 7168,
+    "time_utc": "2026-12-29T12:52:15Z",
+    "queried_at_utc": "2026-12-29T12:58:57Z",
+    "age_minutes": 6.7,
     "source": "https://electrum.scruple.money/health",
     "reads": 2,
     "heights_seen": [
-     7059
+     7168
     ]
    },
    "code": {
@@ -4662,10 +4662,10 @@
     "release_date": "2026-12-22",
     "prerelease": false,
     "branch": "master",
-    "commits_90d": 193,
+    "commits_90d": 198,
     "bot_commits_90d": 1,
-    "queried_at_utc": "2026-12-29T04:14:18Z",
-    "last_commit": "2026-12-28"
+    "queried_at_utc": "2026-12-29T12:59:14Z",
+    "last_commit": "2026-12-29"
    },
    "status": "ok"
   }
