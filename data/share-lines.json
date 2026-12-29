@@ -288,8 +288,8 @@
  },
  "kaspa": {
   "stage": 3,
-  "en": "It works only on a public testnet. A core developer aims for mainnet by the end of January 2027; that is not decided.",
-  "zh": "只在公开测试网能用。核心开发者想在 2027 年 1 月底上主网，还没有定。",
-  "src": "hold.today, hold.when"
+  "en": "A core developer's target for mainnet is the end of January 2027; it is not decided.",
+  "zh": "核心开发者想在 2027 年 1 月底上主网，还没有定。",
+  "src": "hold.when"
  }
 }
