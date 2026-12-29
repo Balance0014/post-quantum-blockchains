@@ -114,7 +114,7 @@ class BaseLinks(unittest.TestCase):
         for a in (TIMEOUT, (0, 'URLError: <urlopen error [Errno 111] Connection refused>'), (503, ''), (403, 'Forbidden')):
             for args in ((), ('--base-rev', self.rev)):
                 code, said = self.answers(lambda u: a, *args)
-                self.assertEqual((code, 'BROKEN' in said, f'NOT JUDGED, source (warning, never fails the run)' in said), (0, False, True), (a, args))
+                self.assertEqual((code, 'BROKEN' in said, 'NOT JUDGED, source (warning, never fails the run)' in said), (0, False, True), (a, args))
         self.assertEqual(self.answers(lambda u: (429, ''))[0], 0)
 
     def test_what_is_sure_still_fails_and_is_told_apart(self):  # P376

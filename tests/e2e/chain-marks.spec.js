@@ -85,7 +85,7 @@ test('The chart of first usable dates on /milestones/ names the chains it cannot
   expect(n.live + n.goal + n.rest).toBe(n.all); // the total stands once, in the scope above the sentence (0.7.40)
   expect(await num(page.locator('#fig-since .scope-l').first())).toEqual([n.all]);
   expect(await num(h.nth(0).locator('h3'))).toEqual([n.live]);
-  expect((await num(h.nth(0).locator('p'))), 'the native ones, then those added later: with a wallet or command to switch with, and without').toEqual([n.nat, n.tool, n.late - n.tool]); // 0.7.46: the later ones are told apart
+  expect((await num(h.nth(0).locator('p'))), 'the native ones, then those added later: with a wallet or command to switch with, and without').toEqual([n.nat, n.late, n.tool, n.late - n.tool]); // 0.7.46: the later ones are told apart
   expect(await num(h.nth(1).locator('h3'))).toEqual([n.goal]);
   if (!phone) {
     const [a, b, p, g] = await Promise.all([h.nth(0), h.nth(1), page.locator('#fig-since .plot'), page.locator('#fig-since .goal-s').first()].map((x) => x.boundingBox()));

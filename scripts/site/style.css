@@ -2419,7 +2419,8 @@ a.dz-pl:focus-visible{color:var(--accent-ink);text-decoration-color:currentColor
 .nums b{font-size:28px;font-weight:600;line-height:1.2}.nums small{display:block;font-size:inherit;color:var(--ink-3)}@media (hover:hover){.nums a:hover{border-color:var(--accent)}}
 @media (max-width:640px){.prose .nums{grid-template-columns:minmax(0,1fr);gap:8px}.prose .nums a{grid-template-columns:7em minmax(0,1fr);align-items:center;gap:0 12px;padding:12px}.nums b{font-size:20px}}
 .prose .tb{width:100%;border-collapse:collapse;font-size:var(--t-sm);line-height:1.5;margin:0}
-.tb th,.tb td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-top:1px solid var(--line-2);font-weight:400;overflow-wrap:anywhere}.tb thead th{border-top:0;padding-top:0;color:var(--ink-3)}
+.tb th,.tb td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-top:1px solid var(--line-2);font-weight:400;overflow-wrap:anywhere}.tb thead th,.tb-5 td,.tb-5 tbody th{overflow-wrap:break-word} /* a column is as wide as its longest word: 'source' stood on two lines */
+.tb thead th{border-top:0;padding-top:0;color:var(--ink-3)}
 .tb tbody th{font-weight:600;min-width:9em}.tb-3 tbody th{width:32%}.tb tr>:last-child{padding-right:0}.tb small{display:block;font-size:inherit;font-weight:400;color:var(--ink-3)}.tb tr:target{background:var(--accent-soft)}
 @media (max-width:760px){
   .tb,.tb tbody,.tb tr,.tb tbody th,.tb td{display:block}.tb thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.prose .tb{position:relative}

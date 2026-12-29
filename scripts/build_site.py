@@ -3567,7 +3567,7 @@ def layer2_page(views):
     lin = a(LINEA_PQ, 'Linea, 17 December', 'Linea，12-17')
     return {
         'slug': 'ethereum-layer-2', 'group': 'research', 'foot': 'data', 'menu': False,
-        'topic': ('coins', {'en': 'Ordinary accounts on Arbitrum, Base, Optimism and three others cannot use post-quantum signatures yet' + ('; on Starknet holders can opt in.' if can else '.'), 'zh': 'Arbitrum、Base、Optimism 等六条的普通账户还不能用' + ('；Starknet 可以自己选用。' if can else '。')}, LAYER2_CHECKED),
+        'topic': ('coins', {'en': 'Ordinary accounts on Arbitrum, Base, Optimism and three others cannot use post-quantum signatures yet' + ('; on Starknet holders can opt in.' if can else '.'), 'zh': 'Arbitrum、Base 等六条的普通账户还不能用' + ('；Starknet 可以自选。' if can else '。')}, LAYER2_CHECKED),
         'checked': {'en': f"Last checked {say_date(LAYER2_CHECKED, 'en')}", 'zh': f'最近核对 {LAYER2_CHECKED}'},
         'checked_def': {'en': "Each network's own posts and documents, linked below.", 'zh': '下面链接的各项目自己的文章和文档。'},
         'nav': {'en': 'Ethereum layer 2s and quantum resistance', 'zh': '以太坊 layer 2 的抗量子进度'},
@@ -4022,7 +4022,7 @@ def answer_pages(views, head, asof, gov=None):
         'slug': 'quantum-resistant-privacy-coins', 'group': 'research', 'foot': 'data', 'menu': False,
         'topic': ('coins', {'en': f'{len(p_new)} small coins were built with post-quantum signatures; Zcash has them only on addresses whose payments are public, Monero not yet.', 'zh': f'{len(p_new)} 个小币从一开始就用；Zcash 只在付款公开的地址上能用，门罗币还没有。'}, pc['reviewed']),
         'checked': {'en': f"Last checked {say_date(pc['reviewed'], 'en')}. Breaking classical signatures takes a quantum computer far larger than today's.",
-                    'zh': f"最近核对 {pc['reviewed']}。传统签名要远比今天强大的量子计算机才破得了。"},
+                    'zh': f"最近核对 {pc['reviewed']}。现有的量子计算机还破不了传统签名。"},
         'nav': {'en': 'Privacy coins and quantum computers', 'zh': '隐私币与量子计算机'},
         'tab_en': f"Quantum resistant privacy coins, checked one by one ({ANS.month(asof, 'en')})",
         'title': {'en': f"Quantum resistance in privacy coins ({ANS.month(asof, 'en')})", 'zh': f"隐私币的抗量子进度（{month['zh']}）"},
@@ -4030,8 +4030,8 @@ def answer_pages(views, head, asof, gov=None):
                  'zh': 'Zcash、门罗币等隐私币：花币靠哪种签名，量子计算机会不会读出过去的付款？每个币分开回答，都附出处。'},
         'lede': {'en': f"{names(p_new, 'en')} were built with post-quantum cryptography, and all are small; Zcash has post-quantum signatures only on addresses whose payments are public, and Monero has none. "
                        'Past payments are a separate matter: no upgrade can hide what is already on chain.',
-                 'zh': f"从一开始就用抗量子密码的有 {names(p_new, 'zh')}，都是小币；Zcash 只在付款公开的地址上有抗量子签名，门罗币还没有。"
-                       '已经在链上的付款，以后升级也藏不回去。'},
+                 'zh': f"{len(p_new)} 个小币一开始就用抗量子密码：{names(p_new, 'zh')}；Zcash 只在付款公开的地址上有抗量子签名，门罗币还没有。"
+                       '已上链的付款，升级也藏不回去。'},
         'sections': [
             {'id': 'larger', 'h': {'en': 'Privacy coins that still need an upgrade', 'zh': '还需要升级的隐私币'},
              'tl': {'en': 'Two questions for each: which signature spends the coins, and could a quantum computer read past payments?', 'zh': '每个币两个问题：花币靠哪种签名，量子计算机会不会读出过去的付款。'},
