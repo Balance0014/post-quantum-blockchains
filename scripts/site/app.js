@@ -4791,7 +4791,7 @@ const METHOD = {
     who_h: "Which chains are listed",
     who: [
       `Every coin in the CoinGecko top ${D.top_n} by market cap that pays fees or secures consensus on a network of its own, layer 1 or layer 2. Stablecoins, wrapped and staked tokens, and exchange, app or meme tokens without their own chain are left out; the list of coins left out, with reasons, is in the data.`,
-      `Outside the top ${D.top_n}, we add only three kinds of projects on our own initiative: (1) post-quantum native projects; (2) chains that launched with classical signatures and have taken a documented post-quantum step of their own, with a primary source (a proposal, a testnet, code or an official roadmap); (3) chains that many people are searching for or talking about now. Other projects need to be submitted for consideration. Every project outside the top ${D.top_n} must pass the same three listing tests: the mainnet produces blocks and its block data is public, the node code is public, and the mainnet has run for 90 days in a row. One that is short of a test can wait in Pending listing: {listing}.`,
+      `Outside the top ${D.top_n}, we add only three kinds of projects on our own initiative: (1) post-quantum native projects; (2) chains that launched with classical signatures and have taken a documented post-quantum step of their own, with a primary source (a proposal, a testnet, code or an official roadmap); (3) chains that many people are searching for or talking about now. Other projects need to be submitted for consideration. Every project outside the top ${D.top_n} must pass the same three listing tests: the mainnet produces blocks and its block data is public, the node code is public, and the mainnet has run for 90 days in a row. One that is short of a test can wait in Pending listing.`,
       "Among the post-quantum chains we find ourselves, we add those with public code or a running network and at least one sign of activity: a CoinGecko or CoinMarketCap listing, 50 or more stars on the main GitHub repository, or posts from the project or its community in the last 30 days (the team's own commits do not count). A submitted project needs no sign of activity, only the three tests. Projects with only a white paper are kept as leads, not listed.",
       "New projects can submit themselves through GitHub with primary sources. Listing is free.",
     ],
@@ -4874,7 +4874,7 @@ const METHOD = {
     who_h: "收录范围",
     who: [
       `CoinGecko 市值前 ${D.top_n} 中，在自己的网络（L1 或 L2）上用于支付手续费或维护共识的币。稳定币、包装币、质押凭证，以及没有自己链的交易所币、应用币和 meme 币不收录；未收录的币和原因写在数据里。`,
-      `前 ${D.top_n} 名以外，我们自己只主动加三类：（1）原生抗量子项目；（2）以传统签名上线、自己已经迈出抗量子一步的链，要有一手出处（提案、测试网、代码或官方路线图）；（3）现在很多人在搜、在谈的链。其余的等有人提交。前 ${D.top_n} 名以外的项目，都要过同样的三项收录检验：主网在出块、区块数据公开；节点代码公开；主网连续运行满 90 天。没满 90 天等只差某项的，先进待收录：{listing}。`,
+      `前 ${D.top_n} 名以外，我们自己只主动加三类：（1）原生抗量子项目；（2）以传统签名上线、自己已经迈出抗量子一步的链，要有一手出处（提案、测试网、代码或官方路线图）；（3）现在很多人在搜、在谈的链。其余的等有人提交。前 ${D.top_n} 名以外的项目，都要过同样的三项收录检验：主网在出块、区块数据公开；节点代码公开；主网连续运行满 90 天。没满 90 天等只差某项的，先进待收录。`,
       "我们自己找来的抗量子链，要有公开代码或在跑的网络，还要至少有一项活跃迹象：CoinGecko 或 CoinMarketCap 已收录，GitHub 主代码库收藏数不少于 50，或项目方、社区最近 30 天有发帖（团队自己提交代码不算）。来申请的项目不看活跃迹象，只看三项检验。只有白皮书的项目记为线索，不进表。",
       "新项目可以在 GitHub 上附原始出处自行提交。收录免费。",
     ],
@@ -4965,7 +4965,7 @@ function howHTML() {
     ${H("xtalk", "x_h")}${ul(M.x_list)}
     ${numbersHTML()}${H("charts", "charts_h")}${ul(M.charts)}
     ${H("data", "dims_h")}${table(M.dims_cols, dims, "dims")}
-    ${H("coverage", "who_h")}${ul(M.who).replace("{listing}", `<a href="${href("listing/")}">${esc(L("wl_rules"))}</a>`)}
+    ${H("coverage", "who_h")}${ul(M.who)}<p><a class="solo-a" href="${href("listing/")}">${esc(L("wl_rules"))} →</a></p>
     ${D.left_out && D.left_out.length ? `<details class="dsc left"><summary>${esc(M.left_h(D.left_out.length))}${ICON_CHEV}</summary>${table(M.left_cols, D.left_out.map((x) => `<tr><td class="mono">#${x.rank}</td><td>${esc(T(x.name))} <span class="mono" style="color:var(--ink-3)">${esc(T(x.symbol))}</span></td><td>${esc(T(x.reason))}${x.note ? PAR(esc(T(x.note))) : ""}</td></tr>`).join(""))}</details>` : ""}
     ${H("updates", "cad_h")}${ul(M.cad)}
     ${H("limits", "open_h")}${ul(M.open)}
