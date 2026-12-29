@@ -902,7 +902,7 @@ def link_label(u):
 
 
 def source_kind(u):
-    """A source in one or two words, for a table's source column (0.7.55: every row said "source"): PR #12, SIP-5, code, or what kind of page it is."""
+    """A source in one or two words, for a table's source column (0.7.56: every row said "source"): PR #12, SIP-5, code, or what kind of page it is."""
     lb, (hst, path) = link_label(u) or {}, re.match(r'https?://(?:www\.)?([^/]+)(/[^?#]*)?', u).groups()
     m = re.search(r'/merge_requests/(\d+)', path or '')
     p = re.search(r'\b(bip|eip|cip|sip|tip|zip|nep|aip|cap|xls|sep|kip|mip|bep|aep|iip)-?0*(\d+)\b', path or '', re.I)
@@ -1430,7 +1430,7 @@ META_LEADS = {  # a page whose intro says nothing on its own: this sentence goes
 
 
 def own_description(lang, rel):
-    """0.7.55 (the SEO page's wording): what a searcher reads for the posts page and the months of Updates, where the page's own first line
+    """0.7.56 (the SEO page's wording): what a searcher reads for the posts page and the months of Updates, where the page's own first line
     explains how the entries are counted; '' for every other page."""
     if rel == 'x/':
         return ('各条链的官方账号和核心人物在 X 上怎么说抗量子计划，写明日期，附原帖链接。' if lang == 'zh' else
@@ -1779,12 +1779,12 @@ TOOL_JS = 's.async=false;var t=document.createElement("script");t.async=false;t.
 
 
 def check_table(t, where):
-    """A table of a text page (0.7.55): {cols: [{en, zh}], rows: [[cell, ...]]}. A cell is {en, zh}, or {t: {en, zh}} with any of href (where its words
+    """A table of a text page (0.7.56): {cols: [{en, zh}], rows: [[cell, ...]]}. A cell is {en, zh}, or {t: {en, zh}} with any of href (where its words
     lead), chain (the mark before them), src (sources after them), sub ({en, zh}, a second line) and id (an anchor for the row; in its first cell)."""
     two = lambda x: isinstance(x, dict) and set(x) == {'en', 'zh'} and x['en'] and x['zh']
     if not {'cols', 'rows'} <= set(t) <= {'cols', 'rows', 'group', 'mute', 'cls'} or not t['rows'] or not all(map(two, t['cols'])):
         sys.exit(f'{where}: a table needs cols and rows, each heading in en and zh')
-    # 0.7.55: a column that says the same in every row belongs in the sentence above; one that is nearly all "—" is not a column
+    # 0.7.56: a column that says the same in every row belongs in the sentence above; one that is nearly all "—" is not a column
     for i, h in enumerate(t['cols']):
         said = [json.dumps(r[i], ensure_ascii=False, sort_keys=True) for r in t['rows']]
         if i and len(said) > 2 and (len(set(said)) == 1 or sum('"—"' in x for x in said) * 2 > len(said)):
@@ -2901,7 +2901,7 @@ def on_test(v, r):
     """(word, day or None) where the chain's page has this set on a test network, else None: its row says so and the chain has come that far (stage 3,
     or stage 2 with contracts that check it on the testnet), or a testnet row of its timeline names the set."""
     if r['role'] in SIG.TESTNET_ROLES:
-        # 0.7.55: or a test network of the project's own where the set is switched on, by that network's own record (Waves on Stagenet, at stage 1)
+        # 0.7.56: or a test network of the project's own where the set is switched on, by that network's own record (Waves on Stagenet, at stage 1)
         return (r['role'], None) if v['stage'] >= 3 or v.get('cchk') == 'testnet' or (r['role'] == 'dedicated_testnet' and r.get('since_date')) else None
     names = [x.strip() for x in re.sub(r'\([^()]*\)', '', r.get('params') or '').split(',') if len(x.strip()) > 5]
     for t in sorted(v['timeline'], key=lambda t: t.get('date') or ''):
@@ -2919,7 +2919,7 @@ def designer_uses(views, people):
     mini = lambda v: {'id': v['id'], 'name': v['name'], 'zh_name': v['zh_name'], 'icon': v['icon']}
     KEY = {'crystals-dilithium': 'mldsa', 'falcon': 'falcon', 'sphincs-plus': 'slhdsa', 'rainbow': 'rainbow', 'uov': 'uov', 'sqisign': 'sqisign'}
 
-    def where(v, aid):  # 0.7.55: "56 chains" read as 56 in use; the card counts mainnet, testnet and plans apart, on /ml-dsa/'s terms
+    def where(v, aid):  # 0.7.56: "56 chains" read as 56 in use; the card counts mainnet, testnet and plans apart, on /ml-dsa/'s terms
         rs = [r for r in v.get('sig_sets') or [] if (SIG.is_mldsa(r) if aid == 'crystals-dilithium' else KEY.get(aid, 'xmss') in scheme_best_roles(dict(v, sig_sets=[r])))]
         return 'live' if v['stage'] >= 4 and any(r['role'] in ('default', 'selectable', 'validators') for r in rs) else 'test' if any(on_test(v, r) for r in rs) else 'plan'
     for v in sorted(views, key=lambda v: (v['rank'] is None, v['rank'] or 0, v['name'])):
@@ -3062,7 +3062,7 @@ def deadline_ladder(F):
             d = m.get('date_if_exact')
             if d and (not re.fullmatch(r'\d{4}-\d{2}-\d{2}', d) or int(d[:4]) != m['year']):
                 sys.exit(f'{w} {m["year"]}: date_if_exact must be YYYY-MM-DD in that year')
-            # 0.7.55: how binding the date is, for whom, and the words that say so; all of it or none (a date not read for it yet shows no tag)
+            # 0.7.56: how binding the date is, for whom, and the words that say so; all of it or none (a date not read for it yet shows no tag)
             fk = ('force', 'force_en', 'force_zh', 'who_en', 'who_zh', 'force_quote', 'force_url')
             if m.get('force') and (m['force'] not in LADDER_FORCE or not all(m.get(k) for k in fk)):
                 sys.exit(f'{w} {m["year"]}: force is one of {LADDER_FORCE} and comes with {", ".join(fk[1:])}')
@@ -3519,7 +3519,7 @@ def address_page(d, views, lang):
     # 0.7.41: chains with a way of their own to write an EVM address (xdc…, gno:0x…): their key follows Ethereum's rule, their rows are their own
     rule = d['chains'].get('eth', {}).get('rule', '')
     d['adr'].update({a: {'n': name(by[x]), 't': by[x]['ticker'], 'id': x, 's': by[x]['stage'], 'r': rule, 'own': 1} for a, x in d['own'].items() if x in by})
-    # 0.7.55: one table, largest coin first: a row per kind of address, and how the check treats it ('how', held against address.js in tests/test_address_check.py)
+    # 0.7.56: one table, largest coin first: a row per kind of address, and how the check treats it ('how', held against address.js in tests/test_address_check.py)
     order = sorted(d['chains'].values(), key=lambda x: (by[x['id']]['rank'] is None, by[x['id']]['rank'] or 0, x['id']))
     pos, cov = {x['id']: i for i, x in enumerate(order)}, d['ui']['cov']
     ranked = lambda rs: sorted((r for r in rs if r['c'] in d['chains']), key=lambda r: pos[d['chains'][r['c']]['id']])
@@ -3530,7 +3530,7 @@ def address_page(d, views, lang):
         'asks': {'cols': ['Coin' if lang == 'en' else '币', 'Sent to (each name opens its own page)' if lang == 'en' else '发给谁（点名字看它自己的说明）'], 'group': True, 'mute': [1], 'cls': 'as',
                  'rows': [[mk(r), {'t': (r['t'] + ('：' if lang == 'zh' else ': ') if r.get('t') else '') + r['to'], 'by': r['src']}] for r in ranked(d['asks'])]}}
     d = {**d, 'sections': [{**s, 'body': [{'table': tables[b['rows_of']]} if 'rows_of' in b else b for b in s['body']]} for s in d['sections']]}
-    # 0.7.55: the heading counted 25 chains and named 30 more under Ethereum: those looked up or read from the address, then those with the rule only
+    # 0.7.56: the heading counted 25 chains and named 30 more under Ethereum: those looked up or read from the address, then those with the rule only
     n_rule = sum(1 for x in order if x['how'] == 'rule')
     word = {'{chains}': str(len(order) - n_rule + len(d['evm_asked']) + len(d['evm_untracked'])), '{rules}': str(n_rule + len(d['evm']) - len(d['evm_asked'])), '{evm}': ('、' if lang == 'zh' else ', ').join(name(by[x]) for x in d['evm']), '{evm-rule}': ('、' if lang == 'zh' else ', ').join(name(by[x]) for x in d['evm'] if x not in d['evm_asked'])}
 
@@ -3585,8 +3585,8 @@ ETH_ORG_PQ = 'https://ethereum.org/roadmap/security/quantum-resistance/'
 TOPIC_GROUPS = (('coins', {'en': 'Coins and chains', 'zh': '币和链'}), ('threat', {'en': 'The quantum threat', 'zh': '量子威胁'}), ('algos', {'en': 'Signature schemes', 'zh': '签名算法'}))
 
 
-def topics_page(pages):
-    """/topics/ (0.7.55): every answer page as one row: its question, the answer in one sentence, the day it was last checked. A page joins by carrying
+def topics_page(pages, views):
+    """/topics/ (0.7.56): every answer page as one row: its question, the answer in one sentence, the day it was last checked. A page joins by carrying
     `topic`: (group, the sentence, the day); it then stays out of the top menu and gets a link back here (tests/test_topics.py)."""
     site, got = ORIGIN + PUBLIC_BASE, [p for p in pages if p.get('topic')]
     cols = [{'en': 'Question', 'zh': '问题'}, {'en': 'Answer', 'zh': '答案'}, {'en': 'Last checked', 'zh': '核对'}]
@@ -3598,7 +3598,7 @@ def topics_page(pages):
         'sections': [{'id': g, 'h': h, 'toc': False, 'body': [{'table': {'cols': cols, 'mute': [1], 'cls': 'q', 'rows': [
             [{'t': p['qa']['q'], 'href': f"{site}{p['slug']}/"}, p['topic'][1], {'en': say_date(p['topic'][2], 'en'), 'zh': p['topic'][2]}] for p in got if p['topic'][0] == g]}}]}
                      for g, h in TOPIC_GROUPS],
-        'sf': {'n': len(got)},
+        'sf': {'n': len(got), 'u': sum(1 for v in views if v['stage'] >= 4)},
     }
 
 
@@ -3620,7 +3620,7 @@ def layer2_page(views):
     def chain_item(v):
         s = v['stage']
         # none of these networks has it on mainnet, which the page says once above the list: not again in every line
-        # nor the NIST category, which the chain's own page gives (0.7.55)
+        # nor the NIST category, which the chain's own page gives (0.7.56)
         sig = lambda lang: re.sub(r'(?<=[A-Za-z0-9])和 ', ' 和 ', re.sub(r'（NIST 第 [\d、]+ 类）| \(NIST categor(?:y|ies) [\d, and]+\)', '', SGL.said([x for x in v['sigi'][lang] if x[0] not in SGL.LABEL['pq_not_live']], lang)))
         l1 = v['id'] == 'polygon'  # it settles nothing on Ethereum but checkpoints: its own page says so
         return of(item(f"{v['name']}{' (not an L2)' if l1 else ''}: stage {s}, {STAGE_NAMES['en'][s].lower()}. {sig('en')}",
@@ -3796,7 +3796,7 @@ def answer_pages(views, head, asof, gov=None):
     big = major[:2]
     checked_def = {'en': 'The newest review in the data. Each chain page shows the day its own sources were last checked.',
                    'zh': '数据里最近一次核对。每条链的页面写着它自己的出处最近核对的日期。'}
-    # 0.7.55: a page's day is the newest review among what it lists, not the day of the site's data
+    # 0.7.56: a page's day is the newest review among what it lists, not the day of the site's data
     note_of = lambda d: {'en': f"Last checked {say_date(d, 'en')}", 'zh': f'最近核对 {d}'}
     day_of = lambda vs, *more: max([v['reviewed'] for v in vs if v.get('reviewed')] + [d for d in more if d])
     not_rating = {'en': 'A record of what is live and sourced; not a security rating, not investment advice.',
@@ -3928,13 +3928,13 @@ def answer_pages(views, head, asof, gov=None):
     ML_STAGENET = {'waves': {'en': 'on Stagenet, its experimental network, for account scripts only', 'zh': '实验网 Stagenet，只验账户脚本'}}
 
     def ml_rows(v):
-        """The rows of one chain: one per role and day, its note under its name in the first (0.7.55; a list of long lines before)."""
+        """The rows of one chain: one per role and day, its note under its name in the first (0.7.56; a list of long lines before)."""
         n, st, rs = nm(v), ml_of[v['id']], v.get('sig_sets') or []
         pick = ([r for r in rs if is_ml(r) and r['role'] in LIVE] if st == 'live' else [r for r in rs if is_ml(r) and on_test(v, r)] if st == 'test' else
                 [r for r in rs if is_dil(r) and r['role'] in LIVE] if st == 'pre' else [r for r in rs if is_ml(r)]) or [r for r in rs if is_ml(r) or is_dil(r)]
         # 0.7.31 (P218): a row says which parameter set, in what role, since when. Block heights, protocol and version numbers are on the
         # chain's own page; sets with the same role and day share one entry
-        rows, row_src = {}, {}  # 0.7.55: a row opens its own source; every row of a chain opened the first one's
+        rows, row_src = {}, {}  # 0.7.56: a row opens its own source; every row of a chain opened the first one's
         for r in pick:
             ps = re.sub(r'\s*\([^()]*\)', '', r.get('params') or '').strip() or r['scheme']  # the sizes are on the designers page
             if is_dil(r) and not r.get('conformance') and not ps.lower().startswith('dilithium'):
@@ -3954,7 +3954,7 @@ def answer_pages(views, head, asof, gov=None):
                 rows[role, d].append(ps)
 
         def set_names(sets, i):
-            # 0.7.55: "ML-DSA-44/65/87": three full names took three lines on a phone
+            # 0.7.56: "ML-DSA-44/65/87": three full names took three lines on a phone
             ns = [m[1] for x in sets for m in [re.fullmatch(r'ML-DSA-(\d\d(?:, -\d\d)*)', x)] if m]
             if len(ns) == len(sets):
                 return 'ML-DSA-' + '/'.join(sorted({n for s in ns for n in s.split(', -')}))
@@ -3964,7 +3964,7 @@ def answer_pages(views, head, asof, gov=None):
             lang = ('en', 'zh')[i]
             if not isinstance(d, str):
                 return d[i][:1].upper() + d[i][1:] if d else ('出处没写日期' if i else 'The source gives no date')
-            # 0.7.55: a day beside "planned" read as the day it is planned for: the words say what happened that day
+            # 0.7.56: a day beside "planned" read as the day it is planned for: the words say what happened that day
             w = {'proposed': ('', ' 提出'), 'scheduled': ('', '')}.get(role, ('Since ', ' 起'))
             return say_since(d, lang) + (w[1] if say_since(d, lang)[-1:].isdigit() else w[1].strip()) if i else w[0] + say_since(d, lang)
         # the same sets in the same role twice (a second proposal, or a row without a day): the earliest day says it
@@ -4029,7 +4029,7 @@ def answer_pages(views, head, asof, gov=None):
     expo = sorted((v for v in views if v.get('expo') and v['expo'].get('figure')), key=lambda v: v['rank'] or 9999)
     nist = next((j for j in ((gov or {}).get('jurisdictions') or []) if j['id'] == 'us-nist'), None)
     nist_ms = [x for x in (nist or {}).get('milestones', []) if x.get('verified')]
-    # 0.7.55: the federal deadline moved to its own row in the data (EO 14412) and fell off this page
+    # 0.7.56: the federal deadline moved to its own row in the data (EO 14412) and fell off this page
     eo = next((x for j in ((gov or {}).get('jurisdictions') or []) if j['id'] == 'us-eo' for x in j['milestones'] if x.get('verified') and x['year'] == 2031), None)
     eo_li = [(2031, {'text': {'en': 'US federal high-value and high-impact systems: post-quantum signatures by 31 December 2031, key establishment by 31 December 2030.', 'zh': '美国联邦的高价值、高影响系统：2031-12-31 前改用抗量子签名，密钥建立 2030-12-31 前。'}, 'src': [{'href': eo['url'], 'text': {'en': 'Executive Order 14412', 'zh': '第 14412 号行政令'}}]})] if eo else []
     btc = next((v for v in views if v['id'] == 'bitcoin'), None)
@@ -4143,7 +4143,7 @@ def answer_pages(views, head, asof, gov=None):
         'qa': {'q': {'en': 'Which privacy coins are quantum resistant?', 'zh': '哪些隐私币用抗量子密码？'}, 'ids': [c['id'] for c in pc['coins']], 'day': pc['reviewed']},
         'sf': {'n': len(pc['coins']), 'b': len(p_new)}, 'sf_ids': [c['id'] for c in pc['coins']],
     })
-    pages.append(topics_page(pages))
+    pages.append(topics_page(pages, views))
     for p in pages:
         check_text_doc(p, f'answer page {p["slug"]}')
     return pages
@@ -4177,7 +4177,7 @@ def recent_events(views, upto, days=90, since=None):
 
 def stage_moves(views, lo, hi):
     """The stage changes a chain made itself after lo and up to hi, dated by the day it happened (share.py event_date), newest first: the
-    /changes/ table and its week box. 0.7.55: a change without such a day only corrected our own record or followed a change of the
+    /changes/ table and its week box. 0.7.56: a change without such a day only corrected our own record or followed a change of the
     rules, and one that happened before lo was read by us late; both stay in the chain's stage history, not here."""
     out = [{'id': v['id'], 'from': h['from'], 'to': h['to'], 'date': h['date'], 'url': h.get('url'), 'event': S.event_date(v, h)}
            for v in views for h in v['history'] if h.get('from') is not None and h['from'] != h['to'] and h['date'] <= hi and not S.own_correction(v, h)]
@@ -4772,7 +4772,7 @@ def main():
             desc = lead
             # 0.7.30: an answer page whose first sentence is longer than a search result shows (sixteen coin names) has its own short description
             own = (d.get('doc') or {}).get('desc') if rel.strip('/') in ANSWER_SLUGS else None
-            # 0.7.55: or whose whole sentences that fit are too few to say what the page is about ("No published method can break them": break what?)
+            # 0.7.56: or whose whole sentences that fit are too few to say what the page is about ("No published method can break them": break what?)
             if own and (len(re.split(r'(?<=[.!?]) (?=[A-Z])|(?<=。)', lead)[0]) > DESC_MAX[lang] or (len(lead) > META_RANGE[lang][1] and len(fit_text(lead, META_RANGE[lang][1], lang)) < META_RANGE[lang][0])):
                 desc = own
             if (d.get('doc') or {}).get('tool'):  # 0.7.41: a page that is a tool says what it does with what is typed; its intro is background

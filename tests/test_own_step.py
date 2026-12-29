@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The latest step of a chain is its own (0.7.55, answer.own_step). A vault another company sells for Bitcoin stood as Bitcoin's latest step,
+"""The latest step of a chain is its own (0.7.56, answer.own_step). A vault another company sells for Bitcoin stood as Bitcoin's latest step,
 and read as if the chain itself could sign that way. Other people's work stays on the timeline and is never the latest step.
 
   python3 -B tests/test_own_step.py [built site]   (builds one when none is given)

@@ -914,7 +914,7 @@ test.describe('All pages', () => {
     }
     // the header bar did not get longer for it: Topics stands first under Research, and Research is marked while it is open
     await expect(page.locator('#nav > .ng')).toHaveCount(5);
-    // 0.7.55: the answer pages left the menu for /topics/, the disclaimer and the listing rules left it too; the footer keeps them
+    // 0.7.56: the answer pages left the menu for /topics/, the disclaimer and the listing rules left it too; the footer keeps them
     for (const p of ['disclaimer/', 'listing/', 'quantum-resistant-blockchains/', 'quantum-resistant-privacy-coins/', 'ethereum-layer-2/', 'ml-dsa/', 'quantum-threat/', 'did-ai-break-bitcoin/']) {
       await expect(page.locator(`:is(#nav, #mnav) a[href$="/${u(p)}"]`)).toHaveCount(0);
       expect(await page.locator(`#foot a[href$="/${u(p)}"]`).count(), `footer links to ${p}`).toBeGreaterThan(0);

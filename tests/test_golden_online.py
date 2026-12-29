@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""scripts/golden.py --online: a source that does not answer says nothing about the fact, a source that is gone or changed fails (0.7.55, P376).
+"""scripts/golden.py --online: a source that does not answer says nothing about the fact, a source that is gone or changed fails (0.7.56, P376).
 Run: python3 -B tests/test_golden_online.py"""
 import contextlib
 import io

@@ -647,7 +647,7 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     await page.goto(u('designers/'));
     const use = page.locator('#a-crystals-dilithium .dz-use');
     await expect(use.locator('a').first()).toHaveAttribute('href', /chains\/[a-z0-9-]+\/$/);
-    // 0.7.55: mainnet, testnet and plans are three counts; ML-DSA's mainnet count is the one in the title of /ml-dsa/
+    // 0.7.56: mainnet, testnet and plans are three counts; ML-DSA's mainnet count is the one in the title of /ml-dsa/
     for (const card of await page.locator('.dz-card').all()) expect(await card.locator('.dz-use').count()).toBeGreaterThan(0);
     const live = +(await use.first().locator('.k').textContent()).match(/\d+/)[0];
     const t = await (await request.get(u('ml-dsa/'))).text();

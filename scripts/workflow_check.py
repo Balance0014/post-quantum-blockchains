@@ -4,7 +4,7 @@ issue", where none of its checks run) is caught before it is pushed. A job that 
 jobs still named the old lines, so every scheduled run would have skipped them, with nothing red.
 
 A broken workflow cannot report on itself, so this runs from other workflows (lint.yml and e2e.yml) and before each local
-push. An outside tool that is not pinned to one exact version is a problem too (0.7.55): "v4" is whatever its owner makes of it
+push. An outside tool that is not pinned to one exact version is a problem too (0.7.56): "v4" is whatever its owner makes of it
 that day. .github/dependabot.yml proposes the new versions once a week. Usage: python3 -B scripts/workflow_check.py [files...]  (default: .github/workflows/*.yml)"""
 import glob
 import re

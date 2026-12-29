@@ -24,7 +24,7 @@ class SignatureRows(unittest.TestCase):
     def setUpClass(cls):
         *_, cls.checked, cls.views = B.site_views()
         page = next(p for p in B.answer_pages(cls.views, B.headline(cls.views, cls.checked), cls.checked) if p['slug'] == 'ml-dsa')
-        # 0.7.55: tables, a row per set, role and day: [chain, parameters, how it is used or how far, day, source]
+        # 0.7.56: tables, a row per set, role and day: [chain, parameters, how it is used or how far, day, source]
         cls.rows = [r for x in page['sections'] for b in x['body'] for r in (b.get('table') or {}).get('rows', [])]
 
     def test_rows_hold_no_detail_of_the_chain_page(self):

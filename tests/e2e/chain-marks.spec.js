@@ -199,7 +199,7 @@ test('Timeline of mainnet launches: every dot shows its own card when the pointe
   expect(n).toBeGreaterThan(30); expect(wrong).toEqual([]);
 });
 
-// 0.7.55: before the script had given the marks their places, they were seen in one heap over the chart
+// 0.7.56: before the script had given the marks their places, they were seen in one heap over the chart
 test('On /milestones/ no mark of the first chart is seen before it has its place', async ({ browser, baseURL, u }) => {
   const cx = await browser.newContext({ javaScriptEnabled: false, baseURL }), p = await cx.newPage();
   await p.goto(u('milestones/'));

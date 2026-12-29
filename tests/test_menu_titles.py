@@ -1,4 +1,4 @@
-"""The words in the top menu are the words of the page they lead to (0.7.55: "Progress board" led to a page called "Make an image").
+"""The words in the top menu are the words of the page they lead to (0.7.56: "Progress board" led to a page called "Make an image").
 
 Every menu entry is compared with the heading of its page. Where the two differ on purpose, the pair stands in SHORT; a change of either
 one alone fails here until somebody has read both again."""

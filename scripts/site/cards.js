@@ -1046,7 +1046,7 @@
       cv.width = W; cv.height = H; x = cv.getContext("2d"); x.textBaseline = "alphabetic"; x.textAlign = "left";
       card(x, W, H, job);
     };
-    /* 0.7.55: the maker page showed "Drawing…" for as long as the fonts took (up to 3 s and more on a phone). After half a second it is
+    /* 0.7.56: the maker page showed "Drawing…" for as long as the fonts took (up to 3 s and more on a phone). After half a second it is
        handed the picture as it is, in the fonts at hand; the finished one replaces it, and only that one can be saved */
     if (first) { await within(all, 500); if (!ready) { try { pass(); first(cv); } catch { /* the finished one still comes */ } } }
     await all;

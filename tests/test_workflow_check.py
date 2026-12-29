@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""scripts/workflow_check.py: an outside tool that is not pinned to one exact version is named (0.7.55).
+"""scripts/workflow_check.py: an outside tool that is not pinned to one exact version is named (0.7.56).
 Run: python3 -B tests/test_workflow_check.py"""
 import sys
 import unittest

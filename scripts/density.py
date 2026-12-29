@@ -25,7 +25,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 LIMIT = {'zh': 40, 'en': 90}
-# 0.7.55: the most one paragraph may hold: 70 Chinese characters or 45 English words. In Chinese a Latin word or a number counts as one, as it is
+# 0.7.56: the most one paragraph may hold: 70 Chinese characters or 45 English words. In Chinese a Latin word or a number counts as one, as it is
 # read. The pages in WITHIN have no paragraph over it, ever; elsewhere the baseline holds the count until each is rewritten.
 PARA = {'zh': 70, 'en': 45}
 WITHIN = {'topics/', 'quantum-threat/', 'did-ai-break-bitcoin/', 'listing/', 'quantum-address-check/', 'edge-cases/', 'ethereum-layer-2/', 'ml-dsa/',

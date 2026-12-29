@@ -92,7 +92,7 @@ class Steps(Built):
             for cl, no, nm, body in rows:
                 if plain(nm)[0] in skipped:
                     self.assertTrue('done' not in cl and no != '✓', 'a step the chain skipped (its own sentence says so) has no tick')
-                # 0.7.55: a step passed without a record of its own has the tick too, and says so in words
+                # 0.7.56: a step passed without a record of its own has the tick too, and says so in words
                 self.assertEqual(no == '✓', cl[0] == 'done' and 'open' not in cl or cl[:2] == ['none', 'done'])
                 if cl[:2] == ['none', 'done']:
                     self.assertRegex(plain(body), '没单独记日期' if lang == 'zh' else 'no separate date')

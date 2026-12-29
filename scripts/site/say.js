@@ -532,7 +532,7 @@ const PQSay = (() => {
       t: z(`本站跟踪的 ${f.n} 条区块链里，${f.u} 条的主网能用抗量子签名：${f.d} 条默认，${f.o} 条自选。`, `Which cryptocurrencies are quantum-resistant? ${f.u} of the ${f.n} blockchains we track offer post-quantum signatures on mainnet: ${f.d} by default, ${f.o} as an option.`),
       q: z("是哪几条、出处在哪：", "Which ones, with sources:") }),
     topics: (f) => ({ tone: "v", h: z("量子计算机和加密货币\n[你想问的]", "Quantum computers and crypto: [your questions]"), sub: z(`${f.n} 个问题，每个一句话答案`, `${f.n} questions, one sentence each`), fig: logo("?"),
-      t: z(`哪些币抗量子，量子计算机威胁什么？${f.n} 个问题，每个先给一句话答案，再给出处。`, `Which coins are quantum resistant, and what does a quantum computer threaten? ${f.n} questions, one sentence each, then the sources.`), q: z("先看哪一个：", "Pick one:") }),
+      t: z(`现在的量子计算机还破解不了币的签名；${f.u} 条链的主网已经能用抗量子签名。${f.n} 个常见疑问，每个先给一句话答案，再给出处。`, `Today's quantum computers cannot break a coin's signatures, and ${f.u} blockchains already offer post-quantum signatures on mainnet. ${f.n} common questions, one sentence each, then the sources.`), q: z("先看哪一个：", "Pick one:") }),
     "ml-dsa": (f) => ({ tone: "v", h: z(`[${f.m} 条]区块链的主网\n能用 ML-DSA 签名`, `[${f.m} blockchains] have ML-DSA signatures on mainnet`),
       sub: z(`连测试网和提案一共 ${f.n} 条`, `${f.n} in all, with testnets and proposals`), fig: f.ids && f.ids.length ? { k: "grid", ids: f.ids, all: f.n } : logo(),
       t: z(`${f.a} 条区块链里，${f.n} 条在用或提议用 ML-DSA（FIPS 204）签名，其中 ${f.m} 条的主网今天能用 ML-DSA 签名。`, `${f.n} of ${f.a} blockchains use or propose ML-DSA (FIPS 204) signatures; on ${f.m} of them, ML-DSA signatures are live on mainnet.`),

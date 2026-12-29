@@ -69,7 +69,7 @@ class Rules(unittest.TestCase):
 
 
 class Coverage(unittest.TestCase):
-    """0.7.55: how the table says each chain is checked (looked up, read from the address, the rule only) is what the script does with each chain's own sample addresses."""
+    """0.7.56: how the table says each chain is checked (looked up, read from the address, the rule only) is what the script does with each chain's own sample addresses."""
 
     def test_groups(self):
         eg = json.loads((ROOT / 'tests/address_examples.json').read_text(encoding='utf-8'))['examples']

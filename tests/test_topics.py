@@ -1,4 +1,4 @@
-"""/topics/ (0.7.55): the pages that answer one question stand in one table, not in the menu.
+"""/topics/ (0.7.56): the pages that answer one question stand in one table, not in the menu.
 
 The menu keeps the same number of entries whatever pages are added; a page with `topic` has a row on /topics/ and a link back to it, and is
 never an entry of its own. The words of every menu entry and footer link share a word with the heading of the page they open."""

@@ -50,7 +50,7 @@ test.describe('Motion', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(u('attention/'));
     const m = await page.locator('.att-main .att-line > div > b:first-child').evaluateAll((bs) => bs.filter((b) => b.parentElement.firstChild === b).map((b) => ({ x: Math.round(b.getBoundingClientRect().left), fs: getComputedStyle(b).fontSize })));
-    // 0.7.55: in Chinese the yearly line reads as a sentence (what it is compared with, then the number), so its number does not lead
+    // 0.7.56: in Chinese the yearly line reads as a sentence (what it is compared with, then the number), so its number does not lead
     expect(m.length, 'lines led by their number').toBeGreaterThanOrEqual(lang === 'zh' ? 1 : 2);
     const all = await page.locator('.att-main .att-line b').evaluateAll((bs) => bs.map((b) => getComputedStyle(b).fontSize));
     expect(all.length, 'both comparisons').toBeGreaterThanOrEqual(2); expect(new Set(all).size, 'one size').toBe(1);

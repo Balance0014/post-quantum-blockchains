@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The one list of the offline checks of this repository. Pull requests (.github/workflows/data-checks.yml, lint.yml), the daily patrol and a
-check before a push on somebody's own computer all run this file, so what passes in one place passes in the others (0.7.55: three
+check before a push on somebody's own computer all run this file, so what passes in one place passes in the others (0.7.56: three
 lists had been kept by hand, and eight versions went back because one of them was behind).
 
   python3 -B scripts/checks.py code                 the scripts and the workflow files

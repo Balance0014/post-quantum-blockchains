@@ -1,4 +1,4 @@
-// 0.7.55: what a phone shows before anyone scrolls is short enough to read in seconds: at most 220 Chinese characters, or 140 English words
+// 0.7.56: what a phone shows before anyone scrolls is short enough to read in seconds: at most 220 Chinese characters, or 140 English words
 // (a Latin word or a number inside Chinese counts as one), the header left out.
 const { test, expect } = require('./helpers');
 

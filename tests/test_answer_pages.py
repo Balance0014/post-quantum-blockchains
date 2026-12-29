@@ -76,7 +76,7 @@ class AnswerPages(unittest.TestCase):
         return re.findall(r'<li>(.*?)</li>', m.group(1), re.S)
 
     def section_rows(self, h, sec):
-        """The rows of the tables under a heading, without their column heads (0.7.55)."""
+        """The rows of the tables under a heading, without their column heads (0.7.56)."""
         m = re.search(rf'<h2 id="{sec}">.*?</h2>(.*?)(?=<h2 |<p class="note-small"><a)', h, re.S)
         self.assertIsNotNone(m, f'section {sec}')
         return [r for b in re.findall(r'<tbody\b[^>]*>(.*?)</tbody>', m.group(1), re.S) for r in re.findall(r'<tr\b[^>]*>(.*?)</tr>', b, re.S)]
@@ -206,7 +206,7 @@ class AnswerPages(unittest.TestCase):
             rs = c.get('sig_sets') or []
             if c['stage'] >= 4 and any(ml(r) and r['role'] in live_roles for r in rs):
                 want['mainnet'].add(c['id'])
-            # 0.7.55: Waves is at stage 1, and its own network's record says the set has been on there since 25 December
+            # 0.7.56: Waves is at stage 1, and its own network's record says the set has been on there since 25 December
             elif any(ml(r) and r['role'] in ('testnet', 'dedicated_testnet') and (own_testnet(c) or r['role'] == 'dedicated_testnet' and r.get('since_date')) for r in rs) or c['stage'] >= 3 and any(ml(r) for r in rs) and named_on_testnet(c):
                 want['testnet'].add(c['id'])
             elif any(ml(r) for r in rs):
@@ -226,7 +226,7 @@ class AnswerPages(unittest.TestCase):
                 card, _, odd = card.partition('class="dz-apart"')
                 chains = lambda t: set(re.findall(r'/chains/([a-z0-9-]+)/" translate="no">', t))
                 self.assertEqual(chains(card), want['mainnet'] | want['testnet'] | want['proposals'])
-                # 0.7.55: the card counts the same three groups as the page (BNB Chain stood under "proposed" here and on a test network there)
+                # 0.7.56: the card counts the same three groups as the page (BNB Chain stood under "proposed" here and on a test network there)
                 groups = [chains(x) for x in card.split('class="dz-use"')[1:]]
                 self.assertEqual(groups, [want['mainnet'], want['testnet'], want['proposals']])
                 self.assertNotIn('q-bitx', chains(odd))
@@ -282,7 +282,7 @@ class AnswerPages(unittest.TestCase):
             with self.subTest(lang=lang):
                 h = self.page(pre, 'quantum-threat')
                 lede = self.lede(h)
-                nums = text_of(re.search(r'<ul class="nums">(.*?)</ul>', h, re.S).group(1))  # 0.7.55: the numbers stand on three cards under the answer
+                nums = text_of(re.search(r'<ul class="nums">(.*?)</ul>', h, re.S).group(1))  # 0.7.56: the numbers stand on three cards under the answer
                 self.assertIn(f'{total - use} of {total}' if lang == 'en' else f'{total - use} 条', nums)
                 self.assertIn(say(self.asof, 'en') if lang == 'en' else f'截至 {self.asof}', nums)
                 fig = btc['exposure']['figure' if lang == 'en' else 'figure_zh']
@@ -361,7 +361,7 @@ class AnswerPages(unittest.TestCase):
         got = {(k, int(a), int(b)) for k, a, b in rows}
         self.assertEqual(len(rows), len(got), 'a change stands once')
         self.assertLessEqual(got, rated, 'every row is in the stage history')
-        # 0.7.55: only steps the chain took itself in these 90 days, each by the day it happened and no second date
+        # 0.7.56: only steps the chain took itself in these 90 days, each by the day it happened and no second date
         days = re.findall(r'class="rel-d mono">.*?</span>([^<]+)</span>', table, re.S)
         self.assertEqual(len(days), len(rows), 'one date a row')
         self.assertTrue(all(re.fullmatch(r'\d{1,2} [A-Z][a-z]{2} \d{4}', x) for x in days), days)
