@@ -4021,8 +4021,8 @@ def answer_pages(views, head, asof, gov=None):
     pages.append({
         'slug': 'quantum-resistant-privacy-coins', 'group': 'research', 'foot': 'data', 'menu': False,
         'topic': ('coins', {'en': f'{len(p_new)} small coins were built with post-quantum signatures; Zcash has them only on addresses whose payments are public, Monero not yet.', 'zh': f'{len(p_new)} 个小币一开始就用；Zcash 只限付款公开的地址，门罗币还没有。'}, pc['reviewed']),
-        'checked': {'en': f"Last checked {say_date(pc['reviewed'], 'en')}. Breaking classical signatures takes a quantum computer far larger than today's.",
-                    'zh': f"最近核对 {pc['reviewed']}。现有的量子计算机还破不了传统签名。"},
+        'checked': {'en': f"Last checked {say_date(pc['reviewed'], 'en')}",
+                    'zh': f"最近核对 {pc['reviewed']}"},
         'nav': {'en': 'Privacy coins and quantum computers', 'zh': '隐私币与量子计算机'},
         'tab_en': f"Quantum resistant privacy coins, checked one by one ({ANS.month(asof, 'en')})",
         'title': {'en': f"Quantum resistance in privacy coins ({ANS.month(asof, 'en')})", 'zh': f"隐私币的抗量子进度（{month['zh']}）"},
@@ -4043,6 +4043,7 @@ def answer_pages(views, head, asof, gov=None):
                                *({'text': {'en': f"{x['name']}: we have not answered these two questions yet.", 'zh': f"{x['name']} 的这两个问题，我们还没有写结论。"} if x['id'] in at else
                                    {'en': f"{x['name']} is pending listing here, so it has no answer yet.", 'zh': f"{x['name']} 在本站还待收录，所以没有结论。"},
                                   'src': [{'href': f"{site}chains/{x['id']}/", 'text': {'en': 'its page', 'zh': '它的页面'} if x['id'] in at else {'en': 'what is missing', 'zh': '还缺什么'}}]} for x in pc['pending'])]},
+                      {'p': {'en': "Breaking classical signatures takes a quantum computer far larger than today's.", 'zh': '传统签名要远比今天强大的量子计算机才破得了。'}},
                       {'p': not_rating},
                       {'links': [{'href': site + 'quantum-resistant-blockchains/', 'text': {'en': 'Every chain with post-quantum signatures', 'zh': '全部能用抗量子签名的链'}},
                                  {'href': site + 'quantum-threat/', 'text': {'en': 'What a quantum computer threatens', 'zh': '量子计算机威胁的是什么'}}]}]},

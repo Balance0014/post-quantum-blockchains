@@ -17,14 +17,14 @@
  },
  "lede": {
   "en": "Pass three tests and a project is listed, free of charge. A listing is not a recommendation or a rating.",
-  "zh": "过三项检验就收录，免费，也买不到。收录不代表推荐或评级。"
+  "zh": "过三项检验就收录，免费，买不到。收录不代表推荐或评级。"
  },
  "sections": [
   {
    "id": "bar",
    "h": {
     "en": "Three tests, all at once",
-    "zh": "三项检验，要同时通过"
+    "zh": "三项检验，都要通过"
    },
    "body": [
     {
