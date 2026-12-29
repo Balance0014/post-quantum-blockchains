@@ -1709,7 +1709,7 @@ def text_pages():
     if {'questions', 'listing'} <= set(by):
         why = next((s for s in by['questions']['sections'] if s['id'] == 'missing'), None)
         if why:
-            why['body'] = who_is_listed(by['listing']) + [b for b in why['body'] if 'list' not in b]
+            why['body'] = who_is_listed(by['listing']) + why['body']
     return out
 
 

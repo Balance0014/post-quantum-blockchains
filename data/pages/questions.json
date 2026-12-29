@@ -394,26 +394,6 @@
    "body": [
     {
      "label": {
-      "en": "We list:",
-      "zh": "收录这三类："
-     },
-     "list": [
-      {
-       "en": "coins in the CoinGecko top {top_n} that run their own network",
-       "zh": "CoinGecko 市值前 {top_n} 里有自己网络的币"
-      },
-      {
-       "en": "smaller chains that already offer post-quantum signatures on mainnet",
-       "zh": "主网已能选用抗量子签名的小链"
-      },
-      {
-       "en": "post-quantum chains and projects",
-       "zh": "抗量子链和项目"
-      }
-     ]
-    },
-    {
-     "label": {
       "en": "The three tests:",
       "zh": "三项检验是："
      },
