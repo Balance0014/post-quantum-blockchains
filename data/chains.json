@@ -12384,7 +12384,8 @@
     "cellframe.net blog: newest posts are from April and May 2026 (cBTC, DEX and wallet updates, an AMA); no post on a signature change",
     "GitHub releases are still not published for any of the three repositories",
     "2026-12-24: 30 Backbone main-chain blocks read through rpc.cellframe.net: 26 transfer signatures, all sig_dil with a 1,196-byte public key and a 2,096-byte signature; mode 1 of the code gives 1,184 and 2,044 before headers, mode 2 would give 1,472 and 2,701",
-    "2026-12-24: the project's channel, 3 December: it is hardening its bridge's cryptography and may rework it for the post-quantum era; nothing decided"
+    "2026-12-24: the project's channel, 3 December: it is hardening its bridge's cryptography and may rework it for the post-quantum era; nothing decided",
+    "2026-12-29: how blocks accept transfers read in cellframe-sdk 8b51359d (23 December 2026) with dap-sdk 8c889bd7: BLISS, qTESLA and Picnic signatures only log a deprecation warning and are then checked like the others. The public node (rpc.cellframe.net) returned nothing when asked for its version, so which version mainnet nodes run is not known; the finding holds for this code only"
    ],
    "sig_sets": [
     {
@@ -12520,8 +12521,8 @@
       "state": "unchecked"
      },
      "note": {
-      "en": "The node still checks it when it accepts a transfer; its wallet marks it as deprecated. We have not checked published attacks against it.",
-      "zh": "节点收转账时仍会验证它；钱包把它标为已弃用。针对它的公开攻击，我们还没核实。"
+      "en": "The node code of 23 December 2026 still checks it when it accepts a transfer; which version mainnet nodes run was not found. The wallet marks it as deprecated. We have not checked published attacks against it.",
+      "zh": "2026-12-23 的节点代码收转账时仍会验证它；主网节点在跑哪一版没查到。钱包把它标为已弃用。针对它的公开攻击，我们还没核实。"
      },
      "track_text": {
       "en": "published in 2013, never in the NIST competition",
@@ -12551,8 +12552,8 @@
      "params": "I, III-size, III-speed, p-I, p-III",
      "track": "dropped",
      "note": {
-      "en": "The node still checks it when it accepts a transfer; its wallet marks it as deprecated. The June 2018 sets. The 2019 break hit other sets (names ending in -s). The authors later withdrew I, III-size and III-speed after questions about their security argument.",
-      "zh": "节点收转账时仍会验证它；钱包把它标为已弃用。这是 2018 年 6 月的五组参数。2019 年的破解针对另外几组（名字以 -s 结尾）。I、III-size、III-speed 的论证后来受到质疑，作者把它们撤回了。"
+      "en": "The node code of 23 December 2026 still checks it when it accepts a transfer; which version mainnet nodes run was not found. The wallet marks it as deprecated. The June 2018 sets. The 2019 break hit other sets (names ending in -s). The authors later withdrew I, III-size and III-speed after questions about their security argument.",
+      "zh": "2026-12-23 的节点代码收转账时仍会验证它；主网节点在跑哪一版没查到。钱包把它标为已弃用。这是 2018 年 6 月的五组参数。2019 年的破解针对另外几组（名字以 -s 结尾）。I、III-size、III-speed 的论证后来受到质疑，作者把它们撤回了。"
      },
      "track_text": {
       "en": "NIST round 2 candidate, not advanced (2020)",
@@ -12592,8 +12593,8 @@
       }
      },
      "note": {
-      "en": "The node still checks it when it accepts a transfer; its wallet marks it as deprecated.",
-      "zh": "节点收转账时仍会验证它；钱包把它标为已弃用。"
+      "en": "The node code of 23 December 2026 still checks it when it accepts a transfer; which version mainnet nodes run was not found. The wallet marks it as deprecated.",
+      "zh": "2026-12-23 的节点代码收转账时仍会验证它；主网节点在跑哪一版没查到。钱包把它标为已弃用。"
      },
      "track_text": {
       "en": "NIST round 3 alternate, not selected (2022)",
@@ -23998,7 +23999,8 @@
     "opentensor/btcli releases (latest listed v9.23.1, 2026-06-25, predates the feature; wallet CLI version that ships it not checked)",
     "2026-12-16: RaoFoundation/subtensor releases v498 to v507 and pull requests #3389, #3391 and #3397 (merged); mainnet read over the public RPC at block 9,735,000: runtime node-subtensor v507, calls bind_with_commitment and bind_with_ec_signature present, EcFrozen unset, no entries in PqKeys.PqKeyOf or PqKeys.PqCommitmentOf; the consensus-key switch for 17 Dec is in no repository text we read",
     "2026-12-22: chain_getBlock on the public node (entrypoint-finney.opentensor.ai), finalized block 9,780,475 (0xe7f17cba3d42fc50bad0526145cd0c22c6da1ff3c2ffb9eaa127d0c4beebb6f2): its aura seal carries scheme tag 2 (MlDsa44 in primitives/pq-consensus) and a 2,420-byte signature. The signature itself was not verified, and no finality justification was returned",
-    "2026-12-25: chain_getBlock on two public nodes (entrypoint-finney.opentensor.ai and archive.chain.opentensor.ai), the finality justifications stored at multiples of 512 blocks: all 14 votes are Ed25519 at block 9,744,896 and all 14 are ML-DSA-44 (tag 2, 2,420-byte signatures, 1,312-byte keys) at blocks 9,745,408, 9,780,736 and 9,793,024. The signatures themselves were not verified by us. Where to read them was shown by two readers in subtensor discussion 3576"
+    "2026-12-25: chain_getBlock on two public nodes (entrypoint-finney.opentensor.ai and archive.chain.opentensor.ai), the finality justifications stored at multiples of 512 blocks: all 14 votes are Ed25519 at block 9,744,896 and all 14 are ML-DSA-44 (tag 2, 2,420-byte signatures, 1,312-byte keys) at blocks 9,745,408, 9,780,736 and 9,793,024. The signatures themselves were not verified by us. Where to read them was shown by two readers in subtensor discussion 3576",
+    "2026-12-29: mainnet runtime read over the public RPC (entrypoint-finney.opentensor.ai): spec 603, transaction version 3. Tags v602 (2b776f21) and v603 (8f13c444) compared: runtime/src/hashed_extrinsic.rs, pallets/pq-keys and primitives are unchanged, so the signature rows, linked to v602, also hold for v603; AdminUtils.HashedAccountsEnabled is still 0x01"
    ],
    "sources": [
     "https://github.com/RaoFoundation/subtensor/pull/3220",
