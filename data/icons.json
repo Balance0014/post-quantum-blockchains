@@ -553,6 +553,14 @@
   "multiversx": {
    "github": "multiversx",
    "src": "https://github.com/multiversx.png"
+  },
+  "falcon-pl": {
+   "github": "ScottDog-dev",
+   "src": "https://raw.githubusercontent.com/ScottDog-dev/Falcon-faucet-wallet/f1a55c88d1d46ef23dc1ce882797376a8dabff4b/public/assets/images/brand/logo-mark.jpg"
+  },
+  "frostbit": {
+   "github": "commonstate-labs",
+   "src": "https://raw.githubusercontent.com/commonstate-labs/frostbit/68c7d65d080dc2527e077c908ee269fb854f9826/explorer/public/logo.png"
   }
  },
  "networks_note": "Marks of networks named on /ethereum-layer-2/ that have no page here, copied on 2026-12-23.",

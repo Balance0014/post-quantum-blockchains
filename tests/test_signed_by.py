@@ -29,7 +29,9 @@ class SignedBy(unittest.TestCase):
             bad = copy.deepcopy(row)
             bad['signed_by'].update(change)
             self.assertTrue(SB.errors(bad, 'x'), change)
-        self.assertTrue(SB.errors({**row, 'signed_by': None}, 'x'), 'a row holders sign with needs the field')
+        self.assertTrue(SB.errors({k: v for k, v in row.items() if k != 'signed_by'}, 'x'), 'a row holders sign with needs the field')
+        self.assertTrue(SB.errors({**row, 'signed_by': None}, 'x'), 'null is not for mainnet')
+        self.assertEqual(SB.errors({**row, 'role': 'testnet', 'signed_by': None, 'note': {'en': 'For contracts only'}}, 'x'), [])
         self.assertTrue(SB.errors({**row, 'role': 'proposed'}, 'x'), 'a proposal has none')
 
     def test_every_chain_has_an_answer(self):

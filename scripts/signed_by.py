@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 KINDS = ('one', 'classical_pq', 'pq_pq', 'classical_pq_pq', 'unknown')  # what the data may say; a new one gets its words, its filter option and its numbers below
-CLASSICAL = re.compile(r'^(?:ECDSA|EdDSA|Ed25519|Ed448|sr25519|Schnorr|RedDSA|BLS|RSA|secp256\w+|P-256|Stark)\b', re.I)
+CLASSICAL = re.compile(r'^(?:ECDSA|EdDSA|Ed25519|Ed448|sr25519|Schnorr|RedDSA|BLS|RSA|secp256\w+|P-256)\b', re.I)
 COUNT = {'one': (0, 1), 'classical_pq': (1, 1), 'pq_pq': (0, 2), 'classical_pq_pq': (1, 2)}  # classical and post-quantum signatures of each kind
 ROLE = {'default': 'default', 'selectable': 'selectable', 'testnet': 'testnet', 'dedicated_testnet': 'testnet'}  # the roles a holder can sign with
 NEED = (*ROLE, 'legacy')  # the rows that must have the field; validators, verify, scheduled, experimental and proposed rows have none
@@ -36,7 +36,7 @@ def groups(c, classic):
     """[[where, [kinds]]] in the order a reader asks. classic: mainnet's default is a classical signature (data/holders.json)."""
     by = {}
     for r in c.get('sig_sets') or []:
-        if r['role'] in ROLE:
+        if r['role'] in ROLE and r.get('signed_by') is not None:  # null: a test row that is no payment (a contract's check, validators' keys)
             by.setdefault(ROLE[r['role']], []).extend(kinds(r))
     out = [[k, list(dict.fromkeys(by[k]))] for k in ('default', 'selectable', 'testnet') if k in by]
     if classic and 'default' not in by:
@@ -57,7 +57,7 @@ def say(gs, lang):
     if [w for w, _ in gs] == ['mainnet']:
         t = ('主网只用传统签名', 'classical only on mainnet')[i]
     elif len({tuple(ks) for _, ks in gs}) == 1:
-        t = one(gs[0][1])
+        t = (f"{WHERE['testnet'][i]}{('：', ': ')[i]}" if [w for w, _ in gs] == ['testnet'] else '') + one(gs[0][1])  # no mainnet yet: said
     else:  # places that say the same stand together: "optional and testnet: ..."
         by = {}
         for w, ks in gs:
@@ -73,6 +73,8 @@ def csv_of(gs):
 def errors(r, w):
     """What is wrong with the field on one row of sig_sets."""
     s, out = r.get('signed_by'), []
+    if s is None and 'signed_by' in r:  # said outright, and only of a test row whose note tells what it is for
+        return [] if ROLE.get(r['role']) == 'testnet' and r.get('note') else [f'{w}: signed_by null is for a test row that is no payment, with a note']
     if s is None:
         return [f'{w}: signed_by is missing (how many signatures one payment needs)'] if r['role'] in NEED else []
     if r['role'] not in NEED:

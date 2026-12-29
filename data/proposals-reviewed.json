@@ -14,7 +14,7 @@
   "https://github.com/bitcoin/bips/pull/2437": "2026-12-23: open draft adding optional ML-KEM-768 encryption to payjoin messages (BIP 77, an application protocol); it protects message privacy, not the signatures that move coins.",
   "https://github.com/bitcoin/bips/pull/2434": "2026-12-23: open draft by an outside contributor for wallet-side migration checks and receipts, with no BIP number; it adds no signature scheme or output type.",
   "https://github.com/bitcoin/bips/pull/2430": "2026-12-23: hardens the Python reference code of BIP-360, which is listed; no rule or scheme change.",
-  "https://github.com/ethereum/EIPs/pull/13007": "2026-12-23: open draft (EIP-8576) by outside authors on how light clients check validators' XMSS signatures under the listed EIP-8558; nothing changes for holders' signatures. Look again if it merges.",
+  "https://github.com/ethereum/EIPs/pull/13007": "2026-12-29: merged as draft EIP-8576, how light clients check post-quantum consensus. Not scheduled for an upgrade; no change to holders' signatures.",
   "https://github.com/ethereum/EIPs/pull/13012": "2026-12-23: open update listing the Hegotá system contracts, including the registration contracts of EIP-8483, which is listed.",
   "https://github.com/ethereum/EIPs/pull/13015": "2026-12-23: open work-in-progress draft for a shared key-storage contract (EIP-8571) by outside authors; it helps accounts change keys but specifies no post-quantum scheme.",
   "https://github.com/ethereum/EIPs/pull/13019": "2026-12-23: open update to EIP-8530 (BLS to XMSS for validators) to match the Izar specification; same signature family.",
@@ -68,7 +68,7 @@
   "https://github.com/starknet-innovation/bramble/pull/1262": "2026-12-23: open wallet work (test fixtures or support for the possible Starknet L1); nothing released.",
   "https://github.com/starknet-innovation/bramble/pull/1259": "2026-12-23: open wallet work (test fixtures or support for the possible Starknet L1); nothing released.",
   "https://github.com/starknet-innovation/bramble/pull/1258": "2026-12-23: open wallet work (test fixtures or support for the possible Starknet L1); nothing released.",
-  "https://github.com/ethereum/EIPs/pull/13024": "2026-12-24: open first draft for after the consensus migration (rotating a validator's XMSS key); add it if it is merged as a draft or scheduled.",
+  "https://github.com/ethereum/EIPs/pull/13024": "2026-12-29: merged as draft EIP-8581, replacing a validator's XMSS key without leaving. Not scheduled for an upgrade; validators only.",
   "https://github.com/ethereum/ERCs/pull/2417": "2026-12-23: rationale wording of a listed-out ERC; no change of substance.",
   "https://github.com/stellar/stellar-protocol/pull/2097": "2026-12-23: names the ML-DSA library behind the merged CAP-0087; no change to the scheme.",
   "https://github.com/sei-protocol/sips/pull/26": "2026-12-23: SIP-9, on the page since 24 December (row of 23 December).",
@@ -160,6 +160,7 @@
   "https://github.com/anza-xyz/kit/pull/2325": "2026-12-28: open; tests for v2 transaction planning at the size limit. No change to the library itself.",
   "https://github.com/anza-xyz/kit/pull/2326": "2026-12-28: open; a test vector for ML-DSA-44 address derivation. No change to the library itself.",
   "https://github.com/iotexproject/iotex-core/pull/5139": "2026-12-28: merged; clears secret-key buffers and adds refusal tests in the signature package already on the timeline. No change to consensus or to checks on the chain.",
-  "https://github.com/sei-protocol/axion/pull/612": "2026-12-28: merged; the benchmark script checks that a cached result belongs to the same code and settings. No new scheme or parameter."
+  "https://github.com/sei-protocol/axion/pull/612": "2026-12-28: merged; the benchmark script checks that a cached result belongs to the same code and settings. No new scheme or parameter.",
+  "https://github.com/ethereum/EIPs/pull/13041": "2026-12-29: merged as draft EIP-8586, a companion of EIP-8141: accounts with a replaced key can still run application code. Not scheduled for an upgrade. Look again if it is."
  }
 }
