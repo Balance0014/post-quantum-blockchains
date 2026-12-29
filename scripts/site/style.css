@@ -2271,7 +2271,7 @@ ul.src li:has(.arc-c){display:list-item} /* (flex took the bullet away from ever
 
 /* ---------- sharing (0.7.5): the image maker, view and compare pages, corrections ---------- */
 .share-b svg{flex:none}.mk-two{display:grid;gap:var(--sp-5)}
-.vw-d{color:var(--ink-2);max-width:68ch;margin:var(--sp-2) 0 0}
+.vw-d{color:var(--ink-2);max-width:68ch;margin:var(--sp-2) 0 0}.vw-s{display:block} /* one line for each sentence; words.html keeps their words whole ("保护" was cut in two on an iPhone, 0.7.57) */
 .vw-none{color:var(--ink-3);padding:var(--sp-5) 0}
 .mk-wrap{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:var(--sp-6);align-items:start;margin-top:var(--sp-5)}
 .mk-f{display:flex;flex-direction:column;gap:var(--sp-5);min-width:0} /* 0.7.29: the "which number" menu shows a long sentence on one line, cut with "…"; the form keeps its column's width, so the page never scrolls sideways */
@@ -2346,7 +2346,7 @@ table.cmp tbody th{width:10rem;font-size:var(--t-xs);letter-spacing:.06em;text-t
 .fl-t tr:last-child{margin-bottom:0}.fl-t td.row-btns{display:flex;flex-wrap:wrap;gap:8px;padding:0}
 .team-c .emb-prev{margin-bottom:10px}
 .team-c .snips{display:grid;gap:10px}
-.mk-sel{width:100%;max-width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;border-color:var(--line-2)}
+.mk-sel{width:100%;max-width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;border-color:var(--line-2);overflow:hidden;text-overflow:ellipsis} /* cut at its edge: until the site's own list takes its place, a long choice made the page 304 px wider than an iPhone (0.7.57) */
 /* 0.7.8 §6: a search hit's name opens the person's page, with its own Share menu beside it */
 .dz-hn{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);flex-wrap:wrap}
 .dz-hn .share{flex:none}
@@ -2435,7 +2435,7 @@ a.dz-pl:focus-visible{color:var(--accent-ink);text-decoration-color:currentColor
   .tb-ad tr{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.tb-ad tbody th{grid-column:1/-1;display:flex;align-items:center;gap:8px}.tb-ad td:nth-last-child(2){grid-row:span 2}.tb-ad td:last-child{grid-column:1}.tb-ad .tb-w>td{grid-column:1/-1;grid-row:auto}
   .tb-ad tbody th>a{min-height:40px;padding-block:0;margin-block:-8px;vertical-align:top} /* 40 px and no more: the link of the row above ends there */
   .tb-as tr{grid-template-columns:minmax(0,3fr) minmax(0,4fr)}.tb-as td{grid-column:2;align-self:center}
-  .tb-ml tr{grid-template-columns:minmax(0,1fr) minmax(min-content,5.6em) 9.2em;column-gap:8px}:lang(zh) .tb-ml tr{grid-template-columns:minmax(0,1fr) 5.1em 8.5em}.tb-q tbody th a{display:inline-block;padding:5px 0}.tb-ml td{overflow-wrap:break-word}.tb-ml tr:not(.tb-c) td:last-child{grid-column:2/-1;grid-row:1;line-height:32px;text-align:right}.tb-ml tbody th{grid-column:1}.tb-ml th:has(small){grid-column:1/-1;grid-row:1}.tb-ml .tb-c td:first-child{grid-row:1/span 2}.tb-ml .tb-c td:last-child{grid-column:2/-1;grid-row:2;text-align:right}
+  .tb-ml tr{grid-template-columns:minmax(0,1fr) minmax(min-content,5.6em) 9.2em;column-gap:8px}:lang(zh) .tb-ml tr{grid-template-columns:minmax(0,1fr) 5.1em 8.5em}.tb-q tbody th a{display:inline-block;padding:5px 0}.tb-f tbody :is(th,td)>a{margin-inline:0;padding-inline:0}.tb-ml td{overflow-wrap:break-word}.tb-ml tr:not(.tb-c) td:last-child{grid-column:2/-1;grid-row:1;line-height:32px;text-align:right}.tb-ml tbody th{grid-column:1}.tb-ml th:has(small){grid-column:1/-1;grid-row:1}.tb-ml .tb-c td:first-child{grid-row:1/span 2}.tb-ml .tb-c td:last-child{grid-column:2/-1;grid-row:2;text-align:right}
 }
 /* a coin and the two answers about it (the privacy coins); lines that are each about one chain, its mark in the place of the bullet */
 .qa-coin{display:grid;grid-template-columns:minmax(0,24fr) minmax(0,76fr);gap:12px 16px;padding:16px 24px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface)}

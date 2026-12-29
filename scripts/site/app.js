@@ -7068,7 +7068,7 @@ function renderView() {
       ${((g) => s === 1 || s === 2 ? earlyTable(g) : chainList(g, 18, "vw-list"))(at(s).sort((a, b) => a.name.localeCompare(b.name, "en")))}</section>`).join("");
   if (LIST) { title = L("vw_use_h")(D.chain_count); def = L("vw_use_d")(at(4).length + at(5).length, D.chain_count, at(3).length, at(2).length, fmtDate(D.asof)); }
   else if (V && k === "top") { title = L("vw_top")(use); def = L("vw_top_d"); }
-  else if (V) { title = NET && !n ? L("vw_net_h")(F[k].lab(v)) : L("vw_h")(n, D.chain_count, inTitle(k, v)); def = k === "sgn" && ["both", "pqs"].includes(v) ? Object.keys(L("need_l")).filter((h) => cs.some((c) => ((c.pr || {})[v] || {}).h === h)).map((h) => L("need_l")[h]).join(lang === "zh" ? "" : " ") : F[k].def(v) || ""; }
+  else if (V) { title = NET && !n ? L("vw_net_h")(F[k].lab(v)) : L("vw_h")(n, D.chain_count, inTitle(k, v)); def = k === "sgn" && ["both", "pqs"].includes(v) ? Object.keys(L("need_l")).filter((h) => cs.some((c) => ((c.pr || {})[v] || {}).h === h)).map((h) => L("need_l")[h]) : F[k].def(v) || ""; }
   else if (pk.length) { title = L("vw_h")(n, D.chain_count, cs.map(name).join(" · ")); def = ""; }
   else { const on = KEYS.filter((kk) => state[kk] != null).map((kk) => inTitle(kk, state[kk])).concat(state.q ? [QT(state.q)] : []);
     title = on.length ? L("vw_h")(n, D.chain_count, on.join(" · ")) : L("vw_all_h")(n); def = ""; }
@@ -7079,7 +7079,7 @@ function renderView() {
   put("app", () => `<div class="page vw">
     <div class="crumb"><a href="${href("")}#chains">← ${esc(L("vw_back"))}</a></div>
     <header class="dhead"><h1>${esc(title)}</h1>
-      <p class="vw-d" data-desc>${esc(def || L("vw_d")(D.chain_count))}</p>
+      <p class="vw-d" data-desc>${Array.isArray(def) ? def.map((s) => `<span class="vw-s">${esc(s)}</span>`).join(lang === "zh" ? "" : " ") : esc(def || L("vw_d")(D.chain_count))}</p>
       <div class="pg-share">${shareMenu({ id: "view", label: L("sh_page"), url, date: D.asof, make: n ? mk : "", ...(V || LIST ? { card: ogOf(V ? url : D.site_url + "view/") } : { job: { kind: "view", size: "og", path: "view/", f: viewFacts }, fn: "post-quantum-view" + (lang === "zh" ? "-zh" : "") }), say: NET && n !== V.ids.length ? PQSay.of({ t: "view", slug: VIEW_SLUG(k, v), n, N: D.chain_count }).post : V ? undefined : PQSay.of(pk.length || KEYS.some((kk) => state[kk] != null) || state.q ? viewFacts : D.sf).post })}</div></header>
     ${n ? (LIST ? groups() : D.early && cs.every((c) => D.early[c.id]) ? earlyTable(cs) : ledger(cs)) : `<p class="vw-none">${esc(L("vw_none"))}${stale ? `${lang === "zh" ? "" : " "}<a href="${href(viewPath("net", "old"))}">${esc(L("st_old"))}${CO()}${stale}</a>` : ""}</p>`}
     <p class="row-btns"><a class="btn" href="${full}">${esc(L("vw_all"))} →</a><a class="btn quiet" href="${href("fix/")}">${esc(L("fx_title"))}${SEP(L("fx_title"))}→</a></p>
