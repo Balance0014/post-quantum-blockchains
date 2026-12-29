@@ -1,6 +1,6 @@
 stage,stage_name,chains,chain_ids
-0,No public work,16,whitechain memecore gate-layer pi-network bitway bittorrent-chain kcc vechain adi stable kite-2 beam gnosis fetch-ai plasma soon
-1,Research,29,dogecoin monero bitcoin-cash canton-network litecoin avalanche hedera polkadot internet-computer kaspa mantle polygon xdc-network beldex cosmos injective provenance dash filecoin flare stacks bitcoin-sv celestia ozone-chain terra-classic thorchain kaia decred arweave
+0,No public work,16,whitechain memecore gate-layer pi-network bitway kcc bittorrent-chain vechain adi stable kite-2 beam fetch-ai gnosis plasma soon
+1,Research,29,dogecoin monero bitcoin-cash canton-network litecoin avalanche hedera polkadot internet-computer mantle kaspa polygon xdc-network beldex injective cosmos provenance dash filecoin flare stacks bitcoin-sv celestia ozone-chain terra-classic kaia thorchain decred arweave
 2,Proposal,11,bitcoin bnb-chain hyperliquid cardano stellar ton x-layer ethereum-classic midnight monad sei
 3,Testnet,7,ethereum xrp-ledger solana tron cronos tezos conflux
 4,Mainnet opt-in,8,zcash near sui bittensor algorand pearl starknet aptos
