@@ -35057,7 +35057,7 @@
     "zh": "六个「SIP-5 consensus」PR（#5189 至 #5194）全部合并进 sei-chain 的 release/v6.9 分支：验证者可用 ML-DSA 和 SLH-DSA 密钥，要等治理允许才打开。还没发布；不包括账户。",
     "pq": "core",
     "news": {
-     "en": "Sei merged quantum-resistant validator keys for its next release. They stay off until governance allows them; accounts are not covered.",
+     "en": "Sei merged quantum-resistant validator keys for its next release. They stay off until governance allows them, and holders cannot use them.",
      "zh": "Sei 把验证者的抗量子密钥合并进下一版；要等治理允许才打开，账户还没有。"
     }
    },
@@ -35343,7 +35343,7 @@
      ],
      "verified": true,
      "news": {
-      "en": "Sei merged quantum-resistant validator keys for its next release. They stay off until governance allows them; accounts are not covered.",
+      "en": "Sei merged quantum-resistant validator keys for its next release. They stay off until governance allows them, and holders cannot use them.",
       "zh": "Sei 把验证者的抗量子密钥合并进下一版；要等治理允许才打开，账户还没有。"
      },
      "pq": "core"
