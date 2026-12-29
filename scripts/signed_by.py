@@ -15,8 +15,8 @@ COUNT = {'one': (0, 1), 'classical_pq': (1, 1), 'pq_pq': (0, 2), 'classical_pq_p
 ROLE = {'default': 'default', 'selectable': 'selectable', 'testnet': 'testnet', 'dedicated_testnet': 'testnet'}  # the roles a holder can sign with
 NEED = (*ROLE, 'legacy')  # the rows that must have the field; validators, verify, scheduled, experimental and proposed rows have none
 LABEL = ('几个一起签', 'Per payment')
-WORDS = {'one': ('单一签', '1 post-quantum signature'), 'classical_pq': ('传统加抗量子一起签', 'classical + post-quantum together'),
-         'pq_pq': ('两种抗量子一起签', '2 post-quantum together'), 'classical_pq_pq': ('传统加两种抗量子一起签', 'classical + 2 post-quantum together'),
+WORDS = {'one': ('单一签', '1 post-quantum signature'), 'classical_pq': ('传统加抗量子一起签', 'classical + post-quantum'),
+         'pq_pq': ('两种抗量子一起签', '2 post-quantum signatures'), 'classical_pq_pq': ('传统加两种抗量子一起签', 'classical + 2 post-quantum'),
          'proof': ('不用签名，用证明', 'a proof, no signature'), 'classical': ('只用传统签名', 'classical only'),
          'unknown': ('没查到', 'not confirmed'), 'none': ('还没有能用的签名', 'nothing to sign with yet')}
 WHERE = {'default': ('默认', 'default'), 'mainnet': ('主网', 'mainnet'), 'selectable': ('可选', 'optional'), 'testnet': ('测试网', 'testnet')}
