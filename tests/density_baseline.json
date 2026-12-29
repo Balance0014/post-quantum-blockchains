@@ -1283,7 +1283,7 @@
   "chips_card": 0,
   "ext_links": 13,
   "long": 27,
-  "phrases": 4,
+  "phrases": 3,
   "repeated": 1,
   "src_alone": 0
  },
@@ -1412,7 +1412,7 @@
   "ext_links": 44,
   "long": 5,
   "phrases": 6,
-  "repeated": 1,
+  "repeated": 0,
   "src_alone": 3
  },
  "en /chains/aptos/share/progress/": {
@@ -1841,7 +1841,7 @@
  },
  "en /chains/cellframe/": {
   "chips_card": 0,
-  "ext_links": 43,
+  "ext_links": 41,
   "long": 4,
   "phrases": 3,
   "repeated": 1,
@@ -1979,7 +1979,7 @@
   "chips_card": 0,
   "ext_links": 15,
   "long": 5,
-  "phrases": 5,
+  "phrases": 3,
   "repeated": 0,
   "src_alone": 1
  },
@@ -2159,6 +2159,30 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /chains/falcon-pl/": {
+  "chips_card": 0,
+  "ext_links": 21,
+  "long": 3,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 3
+ },
+ "en /chains/falcon-pl/share/progress/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 1,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /chains/falcon-pl/share/sigs/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /chains/fetch-ai/": {
   "chips_card": 0,
   "ext_links": 16,
@@ -2231,6 +2255,30 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /chains/frostbit/": {
+  "chips_card": 0,
+  "ext_links": 25,
+  "long": 3,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 3
+ },
+ "en /chains/frostbit/share/progress/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 1,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /chains/frostbit/share/sigs/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 1,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /chains/gate-layer/": {
   "chips_card": 0,
   "ext_links": 13,
@@ -2283,7 +2331,7 @@
   "chips_card": 0,
   "ext_links": 24,
   "long": 6,
-  "phrases": 4,
+  "phrases": 3,
   "repeated": 0,
   "src_alone": 1
  },
@@ -2331,7 +2379,7 @@
   "chips_card": 0,
   "ext_links": 19,
   "long": 3,
-  "phrases": 3,
+  "phrases": 1,
   "repeated": 1,
   "src_alone": 3
  },
@@ -2379,7 +2427,7 @@
   "chips_card": 0,
   "ext_links": 20,
   "long": 6,
-  "phrases": 4,
+  "phrases": 3,
   "repeated": 0,
   "src_alone": 1
  },
@@ -2802,7 +2850,7 @@
  "en /chains/monad/": {
   "chips_card": 0,
   "ext_links": 38,
-  "long": 6,
+  "long": 7,
   "phrases": 3,
   "repeated": 0,
   "src_alone": 2
@@ -2839,6 +2887,30 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /chains/multiversx/": {
+  "chips_card": 0,
+  "ext_links": 19,
+  "long": 4,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 1
+ },
+ "en /chains/multiversx/share/progress/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 1,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /chains/multiversx/share/sigs/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /chains/naoris/": {
   "chips_card": 0,
   "ext_links": 15,
@@ -2859,7 +2931,7 @@
   "chips_card": 0,
   "ext_links": 31,
   "long": 5,
-  "phrases": 3,
+  "phrases": 2,
   "repeated": 0,
   "src_alone": 3
  },
@@ -3244,7 +3316,7 @@
   "ext_links": 29,
   "long": 5,
   "phrases": 0,
-  "repeated": 1,
+  "repeated": 0,
   "src_alone": 3
  },
  "en /chains/q-bitx/share/progress/": {
@@ -3499,7 +3571,7 @@
   "chips_card": 0,
   "ext_links": 46,
   "long": 5,
-  "phrases": 4,
+  "phrases": 3,
   "repeated": 0,
   "src_alone": 3
  },
@@ -3604,7 +3676,7 @@
   "ext_links": 39,
   "long": 6,
   "phrases": 5,
-  "repeated": 1,
+  "repeated": 0,
   "src_alone": 2
  },
  "en /chains/sei/share/progress/": {
@@ -3739,7 +3811,7 @@
   "chips_card": 0,
   "ext_links": 21,
   "long": 7,
-  "phrases": 4,
+  "phrases": 3,
   "repeated": 0,
   "src_alone": 1
  },
@@ -3811,7 +3883,7 @@
   "chips_card": 0,
   "ext_links": 40,
   "long": 6,
-  "phrases": 3,
+  "phrases": 2,
   "repeated": 0,
   "src_alone": 3
  },
@@ -4067,7 +4139,7 @@
   "chips_card": 0,
   "ext_links": 29,
   "long": 6,
-  "phrases": 5,
+  "phrases": 3,
   "repeated": 1,
   "src_alone": 1
  },
@@ -4218,7 +4290,7 @@
  "en /chains/zcash/": {
   "chips_card": 0,
   "ext_links": 47,
-  "long": 8,
+  "long": 7,
   "phrases": 3,
   "repeated": 0,
   "src_alone": 3
@@ -4267,7 +4339,7 @@
   "chips_card": 0,
   "ext_links": 2,
   "long": 3,
-  "phrases": 2,
+  "phrases": 1,
   "repeated": 0,
   "src_alone": 0
  },
@@ -4631,6 +4703,14 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /changes/2026-12-27-c/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /changes/2026-12-27-listing/": {
   "chips_card": 0,
   "ext_links": 0,
@@ -4639,7 +4719,63 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /changes/2026-12-27-multiversx/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /changes/2026-12-27/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /changes/2026-12-28-b/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /changes/2026-12-28/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /changes/2026-12-29-b/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /changes/2026-12-29-c/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /changes/2026-12-29-d/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /changes/2026-12-29/": {
   "chips_card": 0,
   "ext_links": 0,
   "long": 0,
@@ -4689,8 +4825,16 @@
  },
  "en /compare/avalanche-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /compare/avalanche-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -4698,6 +4842,14 @@
  "en /compare/avalanche-vs-sui/": {
   "chips_card": 0,
   "ext_links": 6,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /compare/avalanche-vs-ton/": {
+  "chips_card": 0,
+  "ext_links": 5,
   "long": 2,
   "phrases": 0,
   "repeated": 0,
@@ -4713,8 +4865,16 @@
  },
  "en /compare/bitcoin-cash-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /compare/bitcoin-cash-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -4751,6 +4911,14 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /compare/bitcoin-cash-vs-ton/": {
+  "chips_card": 0,
+  "ext_links": 5,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /compare/bitcoin-vs-avalanche/": {
   "chips_card": 0,
   "ext_links": 7,
@@ -4769,8 +4937,16 @@
  },
  "en /compare/bitcoin-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 6,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /compare/bitcoin-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -4871,6 +5047,14 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /compare/bitcoin-vs-ton/": {
+  "chips_card": 0,
+  "ext_links": 6,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /compare/bitcoin-vs-tron/": {
   "chips_card": 0,
   "ext_links": 7,
@@ -4903,6 +5087,38 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /compare/bitway-vs-avalanche/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /compare/bitway-vs-canton-network/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /compare/bitway-vs-litecoin/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /compare/bitway-vs-sui/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /compare/bnb-chain-vs-avalanche/": {
   "chips_card": 0,
   "ext_links": 6,
@@ -4921,8 +5137,16 @@
  },
  "en /compare/bnb-chain-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /compare/bnb-chain-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -5007,6 +5231,14 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /compare/bnb-chain-vs-ton/": {
+  "chips_card": 0,
+  "ext_links": 5,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /compare/bnb-chain-vs-tron/": {
   "chips_card": 0,
   "ext_links": 6,
@@ -5049,8 +5281,16 @@
  },
  "en /compare/canton-network-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /compare/canton-network-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -5079,6 +5319,14 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /compare/canton-network-vs-ton/": {
+  "chips_card": 0,
+  "ext_links": 5,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /compare/cardano-vs-avalanche/": {
   "chips_card": 0,
   "ext_links": 6,
@@ -5097,8 +5345,16 @@
  },
  "en /compare/cardano-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /compare/cardano-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -5143,6 +5399,14 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /compare/cardano-vs-ton/": {
+  "chips_card": 0,
+  "ext_links": 5,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /compare/dogecoin-vs-avalanche/": {
   "chips_card": 0,
   "ext_links": 5,
@@ -5161,8 +5425,16 @@
  },
  "en /compare/dogecoin-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 4,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /compare/dogecoin-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -5223,6 +5495,14 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /compare/dogecoin-vs-ton/": {
+  "chips_card": 0,
+  "ext_links": 4,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /compare/dogecoin-vs-whitechain/": {
   "chips_card": 0,
   "ext_links": 4,
@@ -5249,8 +5529,16 @@
  },
  "en /compare/ethereum-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 6,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /compare/ethereum-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -5343,6 +5631,14 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /compare/ethereum-vs-ton/": {
+  "chips_card": 0,
+  "ext_links": 6,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /compare/ethereum-vs-tron/": {
   "chips_card": 0,
   "ext_links": 7,
@@ -5393,8 +5689,16 @@
  },
  "en /compare/hyperliquid-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /compare/hyperliquid-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -5463,6 +5767,14 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /compare/hyperliquid-vs-ton/": {
+  "chips_card": 0,
+  "ext_links": 5,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /compare/hyperliquid-vs-whitechain/": {
   "chips_card": 0,
   "ext_links": 5,
@@ -5489,8 +5801,24 @@
  },
  "en /compare/litecoin-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /compare/litecoin-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /compare/litecoin-vs-canton-network/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -5506,6 +5834,14 @@
  "en /compare/litecoin-vs-sui/": {
   "chips_card": 0,
   "ext_links": 6,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /compare/litecoin-vs-ton/": {
+  "chips_card": 0,
+  "ext_links": 5,
   "long": 2,
   "phrases": 0,
   "repeated": 0,
@@ -5529,8 +5865,16 @@
  },
  "en /compare/monero-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 4,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /compare/monero-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -5583,6 +5927,14 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /compare/monero-vs-ton/": {
+  "chips_card": 0,
+  "ext_links": 4,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /compare/monero-vs-whitechain/": {
   "chips_card": 0,
   "ext_links": 4,
@@ -5601,8 +5953,32 @@
  },
  "en /compare/near-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 4,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /compare/near-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /compare/near-vs-canton-network/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /compare/near-vs-litecoin/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -5610,6 +5986,14 @@
  "en /compare/near-vs-sui/": {
   "chips_card": 0,
   "ext_links": 5,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /compare/near-vs-ton/": {
+  "chips_card": 0,
+  "ext_links": 4,
   "long": 2,
   "phrases": 0,
   "repeated": 0,
@@ -5633,8 +6017,16 @@
  },
  "en /compare/solana-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /compare/solana-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -5711,6 +6103,14 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /compare/solana-vs-ton/": {
+  "chips_card": 0,
+  "ext_links": 5,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /compare/solana-vs-tron/": {
   "chips_card": 0,
   "ext_links": 6,
@@ -5753,8 +6153,16 @@
  },
  "en /compare/stellar-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /compare/stellar-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -5791,7 +6199,31 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /compare/stellar-vs-ton/": {
+  "chips_card": 0,
+  "ext_links": 5,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /compare/sui-vs-bittensor/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /compare/sui-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /compare/sui-vs-ton/": {
   "chips_card": 0,
   "ext_links": 5,
   "long": 2,
@@ -5817,8 +6249,16 @@
  },
  "en /compare/tron-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /compare/tron-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -5895,6 +6335,14 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /compare/tron-vs-ton/": {
+  "chips_card": 0,
+  "ext_links": 5,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /compare/tron-vs-whitechain/": {
   "chips_card": 0,
   "ext_links": 5,
@@ -5929,8 +6377,16 @@
  },
  "en /compare/whitechain-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 4,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /compare/whitechain-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -5983,6 +6439,14 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /compare/whitechain-vs-ton/": {
+  "chips_card": 0,
+  "ext_links": 4,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /compare/xrp-ledger-vs-avalanche/": {
   "chips_card": 0,
   "ext_links": 6,
@@ -6001,8 +6465,16 @@
  },
  "en /compare/xrp-ledger-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /compare/xrp-ledger-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -6087,6 +6559,14 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /compare/xrp-ledger-vs-ton/": {
+  "chips_card": 0,
+  "ext_links": 5,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /compare/xrp-ledger-vs-tron/": {
   "chips_card": 0,
   "ext_links": 6,
@@ -6129,8 +6609,16 @@
  },
  "en /compare/zcash-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 4,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /compare/zcash-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -6199,6 +6687,14 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /compare/zcash-vs-ton/": {
+  "chips_card": 0,
+  "ext_links": 4,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /compare/zcash-vs-whitechain/": {
   "chips_card": 0,
   "ext_links": 4,
@@ -6219,7 +6715,7 @@
   "chips_card": 7,
   "ext_links": 76,
   "long": 57,
-  "phrases": 27,
+  "phrases": 26,
   "repeated": 9,
   "src_alone": 0
  },
@@ -9201,7 +9697,7 @@
  },
  "en /milestones/": {
   "chips_card": 0,
-  "ext_links": 70,
+  "ext_links": 71,
   "long": 2,
   "phrases": 0,
   "repeated": 1,
@@ -9210,8 +9706,8 @@
  "en /ml-dsa/": {
   "chips_card": 0,
   "ext_links": 61,
-  "long": 55,
-  "phrases": 49,
+  "long": 54,
+  "phrases": 47,
   "repeated": 1,
   "src_alone": 0
  },
@@ -9249,9 +9745,9 @@
  },
  "en /quantum-resistant-blockchains/": {
   "chips_card": 0,
-  "ext_links": 15,
+  "ext_links": 14,
   "long": 4,
-  "phrases": 5,
+  "phrases": 3,
   "repeated": 3,
   "src_alone": 0
  },
@@ -9297,7 +9793,7 @@
  },
  "en /view/": {
   "chips_card": 0,
-  "ext_links": 136,
+  "ext_links": 133,
   "long": 2,
   "phrases": 1,
   "repeated": 0,
@@ -9761,7 +10257,7 @@
  },
  "en /view/stage-1/": {
   "chips_card": 0,
-  "ext_links": 96,
+  "ext_links": 93,
   "long": 2,
   "phrases": 0,
   "repeated": 0,
@@ -10107,7 +10603,7 @@
   "chips_card": 0,
   "ext_links": 25,
   "long": 10,
-  "phrases": 7,
+  "phrases": 6,
   "repeated": 0,
   "src_alone": 1
  },
@@ -10219,7 +10715,7 @@
   "chips_card": 0,
   "ext_links": 31,
   "long": 10,
-  "phrases": 8,
+  "phrases": 7,
   "repeated": 0,
   "src_alone": 2
  },
@@ -10307,7 +10803,7 @@
   "chips_card": 0,
   "ext_links": 30,
   "long": 7,
-  "phrases": 11,
+  "phrases": 10,
   "repeated": 0,
   "src_alone": 2
  },
@@ -10449,7 +10945,7 @@
  },
  "zh /chains/cellframe/": {
   "chips_card": 0,
-  "ext_links": 43,
+  "ext_links": 41,
   "long": 7,
   "phrases": 7,
   "repeated": 1,
@@ -10587,7 +11083,7 @@
   "chips_card": 0,
   "ext_links": 15,
   "long": 5,
-  "phrases": 6,
+  "phrases": 5,
   "repeated": 0,
   "src_alone": 1
  },
@@ -10747,7 +11243,7 @@
   "chips_card": 0,
   "ext_links": 49,
   "long": 12,
-  "phrases": 8,
+  "phrases": 6,
   "repeated": 0,
   "src_alone": 3
  },
@@ -10760,6 +11256,30 @@
   "src_alone": 0
  },
  "zh /chains/ethereum/share/sigs/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 1,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /chains/falcon-pl/": {
+  "chips_card": 0,
+  "ext_links": 21,
+  "long": 3,
+  "phrases": 3,
+  "repeated": 0,
+  "src_alone": 3
+ },
+ "zh /chains/falcon-pl/share/progress/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 1,
+  "phrases": 1,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /chains/falcon-pl/share/sigs/": {
   "chips_card": 0,
   "ext_links": 0,
   "long": 1,
@@ -10839,6 +11359,30 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /chains/frostbit/": {
+  "chips_card": 0,
+  "ext_links": 25,
+  "long": 3,
+  "phrases": 5,
+  "repeated": 0,
+  "src_alone": 3
+ },
+ "zh /chains/frostbit/share/progress/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 1,
+  "phrases": 1,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /chains/frostbit/share/sigs/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 1,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /chains/gate-layer/": {
   "chips_card": 0,
   "ext_links": 13,
@@ -10891,7 +11435,7 @@
   "chips_card": 0,
   "ext_links": 24,
   "long": 9,
-  "phrases": 9,
+  "phrases": 7,
   "repeated": 0,
   "src_alone": 1
  },
@@ -10939,7 +11483,7 @@
   "chips_card": 0,
   "ext_links": 19,
   "long": 3,
-  "phrases": 5,
+  "phrases": 4,
   "repeated": 1,
   "src_alone": 3
  },
@@ -11411,7 +11955,7 @@
   "chips_card": 0,
   "ext_links": 38,
   "long": 8,
-  "phrases": 9,
+  "phrases": 10,
   "repeated": 0,
   "src_alone": 2
  },
@@ -11444,6 +11988,30 @@
   "ext_links": 0,
   "long": 1,
   "phrases": 1,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /chains/multiversx/": {
+  "chips_card": 0,
+  "ext_links": 19,
+  "long": 4,
+  "phrases": 3,
+  "repeated": 0,
+  "src_alone": 1
+ },
+ "zh /chains/multiversx/share/progress/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 1,
+  "phrases": 1,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /chains/multiversx/share/sigs/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 1,
+  "phrases": 0,
   "repeated": 0,
   "src_alone": 0
  },
@@ -11491,7 +12059,7 @@
   "chips_card": 0,
   "ext_links": 18,
   "long": 7,
-  "phrases": 4,
+  "phrases": 3,
   "repeated": 0,
   "src_alone": 1
  },
@@ -11715,7 +12283,7 @@
   "chips_card": 0,
   "ext_links": 33,
   "long": 5,
-  "phrases": 3,
+  "phrases": 2,
   "repeated": 0,
   "src_alone": 5
  },
@@ -11850,9 +12418,9 @@
  "zh /chains/q-bitx/": {
   "chips_card": 0,
   "ext_links": 32,
-  "long": 6,
-  "phrases": 6,
-  "repeated": 1,
+  "long": 5,
+  "phrases": 3,
+  "repeated": 0,
   "src_alone": 3
  },
  "zh /chains/q-bitx/share/progress/": {
@@ -11947,7 +12515,7 @@
   "chips_card": 0,
   "ext_links": 37,
   "long": 10,
-  "phrases": 9,
+  "phrases": 8,
   "repeated": 0,
   "src_alone": 3
  },
@@ -12290,7 +12858,7 @@
  "zh /chains/soqucoin/": {
   "chips_card": 0,
   "ext_links": 29,
-  "long": 5,
+  "long": 4,
   "phrases": 9,
   "repeated": 0,
   "src_alone": 3
@@ -12707,7 +13275,7 @@
   "chips_card": 0,
   "ext_links": 27,
   "long": 7,
-  "phrases": 8,
+  "phrases": 10,
   "repeated": 0,
   "src_alone": 2
  },
@@ -12755,7 +13323,7 @@
   "chips_card": 0,
   "ext_links": 16,
   "long": 6,
-  "phrases": 5,
+  "phrases": 4,
   "repeated": 0,
   "src_alone": 1
  },
@@ -12779,7 +13347,7 @@
   "chips_card": 0,
   "ext_links": 38,
   "long": 9,
-  "phrases": 10,
+  "phrases": 9,
   "repeated": 0,
   "src_alone": 3
  },
@@ -12826,8 +13394,8 @@
  "zh /chains/zcash/": {
   "chips_card": 0,
   "ext_links": 47,
-  "long": 7,
-  "phrases": 7,
+  "long": 6,
+  "phrases": 5,
   "repeated": 0,
   "src_alone": 3
  },
@@ -13239,6 +13807,14 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /changes/2026-12-27-c/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /changes/2026-12-27-listing/": {
   "chips_card": 0,
   "ext_links": 0,
@@ -13247,7 +13823,63 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /changes/2026-12-27-multiversx/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /changes/2026-12-27/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /changes/2026-12-28-b/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /changes/2026-12-28/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /changes/2026-12-29-b/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /changes/2026-12-29-c/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /changes/2026-12-29-d/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /changes/2026-12-29/": {
   "chips_card": 0,
   "ext_links": 0,
   "long": 0,
@@ -13297,8 +13929,16 @@
  },
  "zh /compare/avalanche-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /compare/avalanche-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -13306,6 +13946,14 @@
  "zh /compare/avalanche-vs-sui/": {
   "chips_card": 0,
   "ext_links": 6,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /compare/avalanche-vs-ton/": {
+  "chips_card": 0,
+  "ext_links": 5,
   "long": 2,
   "phrases": 0,
   "repeated": 0,
@@ -13321,8 +13969,16 @@
  },
  "zh /compare/bitcoin-cash-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /compare/bitcoin-cash-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -13359,6 +14015,14 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /compare/bitcoin-cash-vs-ton/": {
+  "chips_card": 0,
+  "ext_links": 5,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /compare/bitcoin-vs-avalanche/": {
   "chips_card": 0,
   "ext_links": 7,
@@ -13377,8 +14041,16 @@
  },
  "zh /compare/bitcoin-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 6,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /compare/bitcoin-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -13479,6 +14151,14 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /compare/bitcoin-vs-ton/": {
+  "chips_card": 0,
+  "ext_links": 6,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /compare/bitcoin-vs-tron/": {
   "chips_card": 0,
   "ext_links": 7,
@@ -13511,6 +14191,38 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /compare/bitway-vs-avalanche/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /compare/bitway-vs-canton-network/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /compare/bitway-vs-litecoin/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /compare/bitway-vs-sui/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /compare/bnb-chain-vs-avalanche/": {
   "chips_card": 0,
   "ext_links": 6,
@@ -13529,8 +14241,16 @@
  },
  "zh /compare/bnb-chain-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /compare/bnb-chain-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -13615,6 +14335,14 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /compare/bnb-chain-vs-ton/": {
+  "chips_card": 0,
+  "ext_links": 5,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /compare/bnb-chain-vs-tron/": {
   "chips_card": 0,
   "ext_links": 6,
@@ -13657,8 +14385,16 @@
  },
  "zh /compare/canton-network-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /compare/canton-network-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -13687,6 +14423,14 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /compare/canton-network-vs-ton/": {
+  "chips_card": 0,
+  "ext_links": 5,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /compare/cardano-vs-avalanche/": {
   "chips_card": 0,
   "ext_links": 6,
@@ -13705,8 +14449,16 @@
  },
  "zh /compare/cardano-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /compare/cardano-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -13751,6 +14503,14 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /compare/cardano-vs-ton/": {
+  "chips_card": 0,
+  "ext_links": 5,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /compare/dogecoin-vs-avalanche/": {
   "chips_card": 0,
   "ext_links": 5,
@@ -13769,8 +14529,16 @@
  },
  "zh /compare/dogecoin-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 4,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /compare/dogecoin-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -13831,6 +14599,14 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /compare/dogecoin-vs-ton/": {
+  "chips_card": 0,
+  "ext_links": 4,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /compare/dogecoin-vs-whitechain/": {
   "chips_card": 0,
   "ext_links": 4,
@@ -13857,8 +14633,16 @@
  },
  "zh /compare/ethereum-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 6,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /compare/ethereum-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -13951,6 +14735,14 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /compare/ethereum-vs-ton/": {
+  "chips_card": 0,
+  "ext_links": 6,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /compare/ethereum-vs-tron/": {
   "chips_card": 0,
   "ext_links": 7,
@@ -14001,8 +14793,16 @@
  },
  "zh /compare/hyperliquid-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /compare/hyperliquid-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -14071,6 +14871,14 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /compare/hyperliquid-vs-ton/": {
+  "chips_card": 0,
+  "ext_links": 5,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /compare/hyperliquid-vs-whitechain/": {
   "chips_card": 0,
   "ext_links": 5,
@@ -14097,8 +14905,24 @@
  },
  "zh /compare/litecoin-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /compare/litecoin-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /compare/litecoin-vs-canton-network/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -14114,6 +14938,14 @@
  "zh /compare/litecoin-vs-sui/": {
   "chips_card": 0,
   "ext_links": 6,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /compare/litecoin-vs-ton/": {
+  "chips_card": 0,
+  "ext_links": 5,
   "long": 2,
   "phrases": 0,
   "repeated": 0,
@@ -14137,8 +14969,16 @@
  },
  "zh /compare/monero-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 4,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /compare/monero-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -14191,6 +15031,14 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /compare/monero-vs-ton/": {
+  "chips_card": 0,
+  "ext_links": 4,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /compare/monero-vs-whitechain/": {
   "chips_card": 0,
   "ext_links": 4,
@@ -14209,8 +15057,32 @@
  },
  "zh /compare/near-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 4,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /compare/near-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /compare/near-vs-canton-network/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /compare/near-vs-litecoin/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -14218,6 +15090,14 @@
  "zh /compare/near-vs-sui/": {
   "chips_card": 0,
   "ext_links": 5,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /compare/near-vs-ton/": {
+  "chips_card": 0,
+  "ext_links": 4,
   "long": 2,
   "phrases": 0,
   "repeated": 0,
@@ -14241,8 +15121,16 @@
  },
  "zh /compare/solana-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /compare/solana-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -14319,6 +15207,14 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /compare/solana-vs-ton/": {
+  "chips_card": 0,
+  "ext_links": 5,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /compare/solana-vs-tron/": {
   "chips_card": 0,
   "ext_links": 6,
@@ -14361,8 +15257,16 @@
  },
  "zh /compare/stellar-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /compare/stellar-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -14399,7 +15303,31 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /compare/stellar-vs-ton/": {
+  "chips_card": 0,
+  "ext_links": 5,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /compare/sui-vs-bittensor/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /compare/sui-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /compare/sui-vs-ton/": {
   "chips_card": 0,
   "ext_links": 5,
   "long": 2,
@@ -14425,8 +15353,16 @@
  },
  "zh /compare/tron-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /compare/tron-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -14503,6 +15439,14 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /compare/tron-vs-ton/": {
+  "chips_card": 0,
+  "ext_links": 5,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /compare/tron-vs-whitechain/": {
   "chips_card": 0,
   "ext_links": 5,
@@ -14537,8 +15481,16 @@
  },
  "zh /compare/whitechain-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 4,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /compare/whitechain-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -14591,6 +15543,14 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /compare/whitechain-vs-ton/": {
+  "chips_card": 0,
+  "ext_links": 4,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /compare/xrp-ledger-vs-avalanche/": {
   "chips_card": 0,
   "ext_links": 6,
@@ -14609,8 +15569,16 @@
  },
  "zh /compare/xrp-ledger-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /compare/xrp-ledger-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -14695,6 +15663,14 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /compare/xrp-ledger-vs-ton/": {
+  "chips_card": 0,
+  "ext_links": 5,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /compare/xrp-ledger-vs-tron/": {
   "chips_card": 0,
   "ext_links": 6,
@@ -14737,8 +15713,16 @@
  },
  "zh /compare/zcash-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 4,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /compare/zcash-vs-bitway/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -14807,6 +15791,14 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /compare/zcash-vs-ton/": {
+  "chips_card": 0,
+  "ext_links": 4,
+  "long": 2,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /compare/zcash-vs-whitechain/": {
   "chips_card": 0,
   "ext_links": 4,
@@ -14827,7 +15819,7 @@
   "chips_card": 7,
   "ext_links": 76,
   "long": 78,
-  "phrases": 32,
+  "phrases": 31,
   "repeated": 8,
   "src_alone": 0
  },
@@ -17809,7 +18801,7 @@
  },
  "zh /milestones/": {
   "chips_card": 0,
-  "ext_links": 70,
+  "ext_links": 71,
   "long": 2,
   "phrases": 1,
   "repeated": 1,
@@ -17857,7 +18849,7 @@
  },
  "zh /quantum-resistant-blockchains/": {
   "chips_card": 0,
-  "ext_links": 15,
+  "ext_links": 14,
   "long": 3,
   "phrases": 5,
   "repeated": 1,
@@ -17905,7 +18897,7 @@
  },
  "zh /view/": {
   "chips_card": 0,
-  "ext_links": 136,
+  "ext_links": 133,
   "long": 2,
   "phrases": 0,
   "repeated": 0,
@@ -18369,7 +19361,7 @@
  },
  "zh /view/stage-1/": {
   "chips_card": 0,
-  "ext_links": 96,
+  "ext_links": 93,
   "long": 2,
   "phrases": 0,
   "repeated": 0,
