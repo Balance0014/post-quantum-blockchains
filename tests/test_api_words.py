@@ -56,6 +56,20 @@ class Words(unittest.TestCase):
         schema = json.loads((SITE / 'data/schema/chain-v1.json').read_text(encoding='utf-8'))['properties']['signature_sets']['description']
         self.names_all({s['role'] for d in self.docs for s in d.get('signature_sets') or []}, said('fields_rows', 'signature_sets') + [schema], 'role')
 
+    def test_every_value_of_every_listed_column(self):
+        """A column whose cells are words from a fixed set (snake_case or lower case, at most 20 of them): every word that is in the file is in what
+        the page says of the column, in both languages. security_level had no_category and audit had unknown, said nowhere (0.7.53)."""
+        seen = []
+        for c in self.cols:
+            words = {w for r in self.rows for w in re.split(r'\s*[;|/=:]\s*', r[c]) if re.fullmatch(r'[a-z]+(?:[_-][a-z]+)*', w)}
+            cells = [r[c] for r in self.rows if r[c]]
+            if c in ('id', 'signature_sets') or not words or len(words) > 20 or any(not re.fullmatch(r'[\w +().,;:/=|*-]*', x) or ' ' in re.sub(r' ?[;,/|:=] ?', '', x) for x in cells):
+                continue
+            seen.append(c)
+            self.names_all(words, said('csv_rows', c), c)
+        for c in ('security_level', 'audit', 'coverage', 'migration', 'standard_status', 'default_signature', 'network_status', 'listing', 'category', 'group', 'kind', 'signatures_per_payment'):
+            self.assertIn(c, seen, f'{c} is a column of fixed words and was not compared')
+
     def test_a_proof_is_not_a_signature(self):
         got = {r['id']: r['default_signature'] for r in self.rows}
         for d in self.docs:

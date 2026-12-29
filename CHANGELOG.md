@@ -6,7 +6,7 @@ Each release opens with a short summary; the details follow.
 
 One question, one answer: the pages, the forms and the files were read side by side, and thirteen places that told a reader something else than the rule are corrected. Kaspa moves from stage 1 to 3.
 
-- Kaspa: testnet 14, open to anyone since 25 December, has hash-based signatures switched on; read in the node release and in a block. Mainnet's switch is set to "never".
+- Kaspa: testnet 14, open to anyone since 25 December, has hash-based signatures switched on; read in the node release and in a block. Current mainnet releases leave it switched off.
 - Roles of test signatures: Aptos has ML-DSA-44 switched on in devnet (it was listed as proposed); Quantum Bitcoin's ML-DSA-87 is experimental code, as only the operator can submit transactions. BNB Chain's two are for contracts on the Chapel testnet, and the page says so.
 - Ethereum: a payment on hegota-devnet-0 needs one signature. Monad: a second target for January, checks for contracts on mainnet.
 - Method: keys for validators only do not reach stage 3, and an account contract counts for stage 4 only where every account on the chain is a contract. A block explorer that shows the transaction is evidence; it is no longer named among the things that are not.
@@ -21,6 +21,8 @@ One question, one answer: the pages, the forms and the files were read side by s
 - README: of the 20 projects of 28 November, 15 use post-quantum signatures by default and 5 as an option; Aere Network was counted on the wrong side.
 - Sei: the code for validators' keys in the live client is merged, not in open pull requests. It is not released; the stage stays 2.
 - A shared address with a choice in it (a filtered list, a comparison, a tab of the updates) opens on that choice. It showed the whole list for a second or two first.
+- The list of chains whose payments take two post-quantum signatures, and the lists beside it, are named after what a payment can do: both chains offer it as a choice.
+- The three listing tests are written out where the questions and the method name them; two values missing from the field list of the CSV are described.
 
 ## 0.7.52 — December 29, 2026
 

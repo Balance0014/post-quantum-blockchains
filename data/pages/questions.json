@@ -414,6 +414,12 @@
     },
     {
      "p": {
+      "en": "The three tests: the mainnet produces blocks and its block data is public, the node code is public, and the mainnet has run for 90 days in a row. A project that is short of one can wait in Pending listing.",
+      "zh": "三项检验是：主网在出块、区块数据公开；节点代码公开；主网连续运行满 90 天。没满 90 天等只差某项的，先进待收录。"
+     }
+    },
+    {
+     "p": {
       "en": "Left out: stablecoins, wrapped coins, staking tokens, tokens without their own chain.",
       "zh": "不收：稳定币、包装币、质押凭证、没有自己链的代币。"
      }
@@ -426,6 +432,13 @@
     },
     {
      "links": [
+      {
+       "href": "https://balance0014.github.io/post-quantum-blockchains/listing/",
+       "text": {
+        "en": "How a project gets listed",
+        "zh": "怎样才能被收录"
+       }
+      },
       {
        "href": "https://balance0014.github.io/post-quantum-blockchains/method/#coverage",
        "text": {

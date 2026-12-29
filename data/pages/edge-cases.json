@@ -41,8 +41,8 @@
       "zh": "怎么判："
      },
      "p": {
-      "en": "An open pull request alone is stage 1. A stage does not need the ones before it: stage 3 asks for a public testnet where holders can authorize a transfer with a post-quantum signature, shown by released node code and a setting read from the chain. Testnet 14 has both. Mainnet has the switch set to “never”, so it is not stage 4.",
-      "zh": "只有打开的 PR 时，记阶段 1。升到后面的阶段，不要求前面每一步都走过：阶段 3 要的是一个公开测试网，持币人能在上面用抗量子签名授权转账，凭发布的节点代码加上链上读到的设置。测试网 14 两样都有。主网的开关是「从不」，所以不到阶段 4。"
+      "en": "An open pull request alone is stage 1. A stage does not need the ones before it: stage 3 asks for a public testnet where holders can authorize a transfer with a post-quantum signature, shown by released node code and a setting read from the chain. Testnet 14 has both. Current mainnet releases leave it switched off, so it is not stage 4.",
+      "zh": "只有打开的 PR 时，记阶段 1。升到后面的阶段，不要求前面每一步都走过：阶段 3 要的是一个公开测试网，持币人能在上面用抗量子签名授权转账，凭发布的节点代码加上链上读到的设置。测试网 14 两样都有。现在的主网版本没有启用，所以不到阶段 4。"
      }
     }
    ],

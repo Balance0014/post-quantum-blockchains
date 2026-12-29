@@ -17,8 +17,8 @@
    "items": [
     {
      "field": "stage",
-     "en": "1 → 3: the public testnet 14 has hash-based signatures switched on; we read it in the node release and in a block. The testnet was on the page since 25 December, but the stage had not moved. Mainnet is still set to “never”.",
-     "zh": "1 → 3：公开测试网 14 已打开哈希签名，节点版本和区块里都读到了。这个测试网 12 月 25 日就写在页上，阶段却没有跟着改。主网仍是「从不」。"
+     "en": "1 → 3: the public testnet 14 has hash-based signatures switched on; we read it in the node release and in a block. The testnet was on the page since 25 December, but the stage had not moved. Current mainnet releases leave it switched off.",
+     "zh": "1 → 3：公开测试网 14 已打开哈希签名，节点版本和区块里都读到了。这个测试网 12 月 25 日就写在页上，阶段却没有跟着改。现在的主网版本没有启用。"
     }
    ]
   },

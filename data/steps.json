@@ -681,8 +681,8 @@
    "now": {
     "date": "2026-12-25",
     "url": "https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.3.0-tn14.1",
-    "en": "A public testnet opened with hash-based signatures switched on. Mainnet is set to “never”; the roadmap’s hard fork at the end of January 2027 is not decided.",
-    "zh": "公开测试网开放，哈希签名从一开始就打开。主网设为「从不」；路线图里 2027 年 1 月底的硬分叉还没有定。"
+    "en": "A public testnet opened with hash-based signatures switched on. Current mainnet releases leave it switched off; the roadmap’s hard fork at the end of January 2027 is not decided.",
+    "zh": "公开测试网开放，哈希签名从一开始就打开。现在的主网版本没有启用；路线图里 2027 年 1 月底的硬分叉还没有定。"
    },
    "path": {
     "1": {

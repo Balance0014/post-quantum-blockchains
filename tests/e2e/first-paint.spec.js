@@ -200,6 +200,15 @@ test.describe('A shared address shows its choice first', () => {
     });
   }
 
+  test('a slow line: after a second one line says that the page is on its way, and it goes when the page is there', async ({ page, site, u, lang }) => {
+    site.rules.delay.push({ match: 'assets/app.js', ms: 3500 });
+    await page.goto(site.origin + BASE + u('view/?stage=4'), { waitUntil: 'commit' });
+    const say = () => page.evaluate(() => { const m = document.getElementById('main'), s = m && getComputedStyle(m, '::before'); return s && s.opacity !== '0' ? s.content : ''; /* WebKit answers '' once the movement is over */ }).catch(() => '');
+    await expect.poll(say, { timeout: 3400, intervals: [100] }).toContain(lang === 'zh' ? '正在打开' : 'Opening');
+    await expect(page.locator('html')).toHaveAttribute('data-app', 'ready', { timeout: 20000 });
+    expect(await page.evaluate(() => getComputedStyle(document.getElementById('main'), '::before').content)).toBe('none');
+  });
+
   test('what an ad or a share adds to an address holds nothing, and a page without the script shows the list as built', async ({ page, site, u }) => {
     site.rules.delay.push({ match: 'assets/app.js', ms: 4000 });
     for (const path of ['view/?via=x', 'view/?utm_source=t&fbclid=1', 'compare/?via=linkedin', '#chains']) {
