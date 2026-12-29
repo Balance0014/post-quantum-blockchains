@@ -24,23 +24,14 @@ class SignatureRows(unittest.TestCase):
     def setUpClass(cls):
         *_, cls.checked, cls.views = B.site_views()
         page = next(p for p in B.answer_pages(cls.views, B.headline(cls.views, cls.checked), cls.checked) if p['slug'] == 'ml-dsa')
-        cls.rows = []
-
-        def walk(o):
-            if isinstance(o, dict):
-                cls.rows.extend(o.get('list') or [])
-                for x in o.values():
-                    walk(x)
-            elif isinstance(o, list):
-                for x in o:
-                    walk(x)
-        walk(page)
+        # 0.7.55: tables, a row per set, role and day: [chain, parameters, how it is used or how far, day, source]
+        cls.rows = [r for x in page['sections'] for b in x['body'] for r in (b.get('table') or {}).get('rows', [])]
 
     def test_rows_hold_no_detail_of_the_chain_page(self):
         self.assertGreater(len(self.rows), 20)
         for r in self.rows:
             for lang in ('en', 'zh'):
-                self.assertNotRegex(re.split(': |：', r['text'][lang], maxsplit=1)[1], DETAIL)  # after the name (NEAR Protocol)
+                self.assertNotRegex(' | '.join(x[lang] for x in r[1:4]) + ' ' + r[0].get('sub', {}).get(lang, ''), DETAIL)
 
     def test_the_check_finds_the_detail(self):
         for t in ('since block 3,426,263', 'epoch 1112', 'protocol version 135', 'runtime 431', 'v35', '第 41,940 个区块', '协议 135 版'):
@@ -48,12 +39,10 @@ class SignatureRows(unittest.TestCase):
 
     def test_every_row_says_set_role_and_day_or_that_none_was_found(self):
         for r in self.rows:
-            for part in r['text']['en'].split('. ')[0].split(': ', 1)[1].split('; '):
-                bits = part.split(' · ')
-                self.assertEqual(len(bits), 3, part)
-                self.assertRegex(bits[2], r'^((?:in the (?:README|code) )?since )?(\d{1,2} )?[A-Z][a-z]{2} 20\d\d$|^since Q[1-4] 20\d\d$|^no date found\.?$', part)
-            for part in r['text']['zh'].split('。')[0].split('：', 1)[1].split('；'):
-                self.assertRegex(part, r'^[^·]+ · [^·]+ · (20\d\d-\d\d(-\d\d)?( 起(?:写入说明文档|在代码中)?)?|20\d\d 年第.季度起|日期没找到)$')
+            self.assertEqual(len(r), 5)
+            self.assertTrue(r[1]['en'] and r[2]['en'] and r[4].get('src'), r)
+            self.assertRegex(r[3]['en'], r'^(?:In the (?:README|code) since )?(?:(\d{1,2} )?[A-Z][a-z]{2} 20\d\d|Q[1-4] 20\d\d)$|^The source gives no date$')
+            self.assertRegex(r[3]['zh'], r'^(20\d\d-\d\d(-\d\d)?( 起(?:写入说明文档|在代码中)?)?|20\d\d 年第.季度起?|出处没写日期)$')
 
     def test_a_day_is_a_start_not_something_else(self):
         v = {'timeline': [{'date': '2026-02-03', 'en': 'New rules from block 3,426,263.'}], 'since': {'date': '2020-01-01'}}

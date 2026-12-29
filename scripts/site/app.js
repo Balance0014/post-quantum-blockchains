@@ -70,7 +70,7 @@ const tagDates = (x) => window.PQ.lang !== "en" || /^<(script|style|code|pre|tex
    space before a "·" separator, which keeps the dot at the end of its line; and a short link, term or tag followed by closing
    punctuation is held together with it (.zh-keep), because Chrome breaks at the end of such an element even before 、 or 」. */
 const ZH_KEEP_SKIP = /(<(script|style|code|pre|textarea|svg)\b[\s\S]*?<\/\2>)/;
-const ZH_CJK = "\u3400-\u9fff";
+const ZH_CJK = "\u3400-\u9fff", ZH_WHOLE = "截至|阶段|装得下|至少|不到|超过|最多|大约|估计|预计|争取|其中|其余|只有|排在"; /* a word before a number goes to the next line whole: a line ended 「（截」 (0.7.55) */
 const zhKeep = (h) => window.PQ.lang !== "zh" ? h : h.split(ZH_KEEP_SKIP).map((x, i) => i % 3 === 1 ? x : i % 3 === 2 ? "" : x
   .replace(/([「『（《“‘]?)(<(a|span|b|strong|em|i)\b[^>]*>[^<]{1,14}<\/\3>)([、，。；：？！）」』】》”’…%]+)/g, '<span class="zh-keep">$1$2$4</span>')
   .split(/(<[^>]*>)/).map((t, j) => j % 2 ? t : t
@@ -90,7 +90,8 @@ const zhKeep = (h) => window.PQ.lang !== "zh" ? h : h.split(ZH_KEEP_SKIP).map((x
     /* then a number touching a Chinese word, or followed by a comma and a word ("274，没有"), stays on one line with that word: WebKit
        broke after the comma, which takes no width at a line end, so the line read "274" and the next began 「没」 (0.7.29); it runs
        after the no-break spaces above, so it never takes the character one of them holds */
-    .replace(new RegExp(`([${ZH_CJK}])?(\\d+(?:[,.]\\d+)*%?)([，、；：]?[${ZH_CJK}])?`, "g"), (m, l, n, r) => l || r ? `<span class="nb-w">${m}</span>` : m)).join("")
+    .replace(new RegExp(`(${ZH_WHOLE}|[${ZH_CJK}])?(\\d+(?:[,.]\\d+)*%?)([，、；：]?[${ZH_CJK}])?`, "g"), (m, l, n, r) => l || r ? `<span class="nb-w">${m}</span>` : m)
+    .replace(new RegExp(`(?:${ZH_WHOLE})(?=[ \u00a0](?:<span class="nb-w">)?\\d)`, "g"), '<span class="nb-w">$&</span>')).join("")
   /* names in a row, each kept whole (ML-DSA-65、SLH-DSA-SHA2-128s、…): Safari does not break after the 「、」 between two such spans, and the line ran off a phone (0.7.31) */
   .replace(/(<span class="nb-w">[^<]*<\/span>[、，；：])(?=<span class="nb-w">)/g, "$1<wbr>")
   .replace(new RegExp(`([\\d%])(</(?:a|b|strong|span|em)>) (?=[${ZH_CJK}])`, "g"), "$1$2\u00a0")
@@ -2752,7 +2753,7 @@ const anchorBtn = (id, title) => `<button type="button" class="anchor" data-anch
 /* a page's contents (0.7.32): on a wide screen a rail at the right of the text; below 1100 px one row of the chapters that stays in
    view under the header, instead of the "On this page" menu, so the reader always sees where they are and the next chapter is one tap away */
 /* a long heading's label is the part before its colon, without its brackets ("Kaspa", "Every metric"): the heading itself has the rest */
-const tocLab = (t) => { const m = /^(.{3,}?)(?:: |：)/.exec(t); return m ? m[1].replace(/\s*[（(][^（()）]*[)）]/g, "") : t; };
+const tocLab = (t) => { const m = /^(.{3,}?)(?:: |：)/.exec(t); return m ? m[1].replace(/\s*[（(][^（()）]*[)）]/g, "").replace(/([A-Za-z0-9])(?=[\u3400-\u9fff])/g, "$1 ") : t; };
 const tocNav = (items, cls = "") => `<nav class="toc scroll-x${cls}" aria-label="${esc(L("toc"))}">${items.map(([id, t]) => `<a href="#${id}"><span>${esc(tocLab(t))}</span></a>`).join("")}</nav>`;
 const secH = (id, eyebrow, title, lede, after = "") => `<div class="sec-h">${eyebrow ? `<span class="eyebrow">${esc(eyebrow)}</span>` : ""}<div class="h2row"><h2 id="${id}-h">${hT(title)}</h2>${after ? `<span class="chain-count">${after}${anchorBtn(id, title)}</span>` : anchorBtn(id, title)}</div>${lede ? `<p>${lede}</p>` : ""}</div>`;
 /* chart 1 (0.7.8, 专页 12-10): how far the largest chains have got. One row per stage, most advanced first: its name, a bar
@@ -4021,7 +4022,7 @@ function stepBody(c, r) {
   return `<b class="wy-here">${esc(L("st_now"))}</b> ${r.date && !r.since ? day(d) : `<span class="wy-d">${term(esc(d), r.date ? DF.th_since : L("since_missing"), d)}</span>`}${r.since && c.since ? dagger(c.since.grade) : ""} ${esc(r.parts.map((p) => T(p)).join(sp))}${sp}${stepSrcs(r.parts)}${own}`;
 }
 const stepName = (r, c) => (r.k === "none" ? (r.native ? L(c && c.gen_open ? "st_open_n" : "st_native_n") : r.lv.length > 1 ? L("st_before") : stageName(r.lv[0])) : r.k === "later" && r.lv.length > 1 ? L("st_later") : stageName(r.lv[0]));
-const stepLi = (r, c) => { const s = r.lv[0], past = r.k === "none" && !r.native, tick = (r.k === "done" && !r.open) || past, word = tick ? L("st_done") : r.k === "next" ? L("st_next") : "";
+const stepLi = (r, c) => { const s = r.lv[0], past = r.k === "none" && !r.native && !r.say /* a step with a sentence of its own was skipped (TRON, Kaspa: no proposal merged), so it has no tick */, tick = (r.k === "done" && !r.open) || past, word = tick ? L("st_done") : r.k === "next" ? L("st_next") : "";
   return `<li class="wy-s ${r.k}${past ? " done" : ""}${r.open ? " open" : ""} s${s}"><span class="no" aria-hidden="true">${tick ? "✓" : stepNo(r)}</span><b class="nm"><span class="vh">${esc(stepNo(r))} </span>${esc(stepName(r, c))}${word ? `<span class="vh">${esc(PAR(word))}</span>` : ""}</b><div class="wy-b">${stepBody(c, r)}</div></li>`; };
 const AHEAD = ["next", "later"];
 function stepsCard(c) {
@@ -5075,8 +5076,14 @@ function renderProse() {
   /* 0.7.31: a coin with the two answers about it side by side (the privacy coins); a list in which every line is about one chain has the marks for bullets */
   const coinRow = (b) => `<div class="qa-coin">${coin(b.coin)}<ul>${b.list.map((x) => `<li>${li(x).replace(/^[^：:<]+[：:]/, "<b>$&</b>")}</li>`).join("")}</ul></div>`;
   /* 0.7.55: a table of facts; on a phone each row is a card, its cells named by their column */
-  const cellT = (x) => typeof x === "string" ? esc(x) : x.t == null ? x.src.map(srcA).join(" · ") : `${x.chain ? (x.chain.own === false ? `<span class="li-c">${chainIcon(x.chain, 20)}<span>${esc(x.t)}</span></span>` : `<a class="li-c" href="${href(`chains/${x.chain.id}/`)}">${chainIcon(x.chain, 20)}<span>${esc(x.t)}</span></a>`) : x.href ? srcA({ href: x.href, text: x.t }) : esc(x.t)}${x.sub ? `<small>${esc(x.sub)}</small>` : ""}${(x.src || []).map((a) => `${sp}<span class="nb-l">${bo}${srcA(a)}${bc}</span>`).join("")}`;
-  const table = (t) => `<table class="tb tb-${t.cols.length}" role="table"><thead role="rowgroup"><tr role="row">${t.cols.map((h) => `<th role="columnheader" scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody role="rowgroup">${t.rows.map((r) => `<tr role="row"${r[0].id ? ` id="${r[0].id}"` : ""}>${r.map((x, i) => i ? `<td role="cell" data-l="${esc(t.cols[i])}"><div>${cellT(x)}</div></td>` : `<th role="rowheader" scope="row">${cellT(x)}</th>`).join("")}</tr>`).join("")}</tbody></table>`;
+  const named1 = (x) => { let h = esc(x.t); const rest = x.by.filter((a) => { const w = esc(a.text), i = h.replace(/<a\b.*?<\/a>/g, (m) => "\0".repeat(m.length)).indexOf(w); if (i < 0) return true; h = h.slice(0, i) + srcA(a) + h.slice(i + w.length); return false; }); return h + rest.map((a) => `${sp}<span class="nb-l">${bo}${srcA(a)}${bc}</span>`).join(""); };
+  const cellT = (x) => typeof x === "string" ? esc(x) : x.by ? named1(x) : x.t == null ? x.src.map(srcA).join(" · ") : `${x.chain ? (x.chain.own === false ? `<span class="li-c">${chainIcon(x.chain, 20)}<span>${esc(x.t)}</span></span>` : `<a class="li-c" href="${href(`chains/${x.chain.id}/`)}">${chainIcon(x.chain, 20)}<span>${esc(x.t)}</span></a>`) : x.href ? srcA({ href: x.href, text: x.t }) : esc(x.t)}${x.sub ? `<small>${esc(x.sub)}</small>` : ""}${(x.src || []).map((a) => `${sp}<span class="nb-l">${bo}${srcA(a)}${bc}</span>`).join("")}`;
+  /* `group`: several rows of one chain stand under its name and mark, said once; `mute`: columns a phone shows without their name (the words say it) */
+  const table = (t) => {
+    const of1 = (r) => t.group && r[0].chain ? r[0].chain.id : null, mute = new Set(t.mute || []);
+    const first = t.rows.map((r, i) => !i || of1(r) == null || of1(r) !== of1(t.rows[i - 1])), last = (i) => { let j = i + 1; while (j < t.rows.length && !first[j]) j++; return j - i; };
+    return `<table class="tb-f tb-${t.cols.length}${t.cls ? ` tb-${t.cls}` : ""}" role="table"><thead role="rowgroup"><tr role="row">${t.cols.map((h) => `<th role="columnheader" scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody role="rowgroup">${t.rows.map((r, n) => `<tr role="row"${first[n] && String(r[1]).length < 140 ? "" : ` class="${[first[n] ? "" : "tb-c", String(r[1]).length < 140 ? "" : "tb-w"].filter(Boolean).join(" ")}"`}${r[0].id ? ` id="${r[0].id}"` : ""}>${r.map((x, i) => i ? `<td role="cell"${mute.has(i) ? "" : ` data-l="${esc(t.cols[i])}"`}><div>${cellT(x)}</div></td>` : first[n] ? `<th role="rowheader" scope="row"${last(n) > 1 ? ` rowspan="${last(n)}"` : ""}>${cellT(x)}</th>` : "").join("")}</tr>`).join("")}</tbody></table>`;
+  };
   const byCoin = (b) => !b.ordered && b.list.length > 1 && b.list.every((x) => x.chain);
   /* 0.7.41: a folded list says its rule and names its chains; the rows, with their marks (65 KB), come when it is opened */
   const block = (b) => b.fold ? `<details class="dsc fold-l"><summary><span><b>${esc(b.label)}</b>${CO()}${b.list.map((x) => esc(x.chain.name)).join(lang === "zh" ? "、" : ", ")}</span>${ICON_CHEV}</summary>${block({ list: b.list })}</details>` : b.cards ? `<ul class="qls-cards">${b.cards.map((x) => `<li>${coin(x)}</li>`).join("")}</ul>` : b.rows ? rows(b) : b.table ? table(b.table) : b.coin ? coinRow(b) : b.p ? `<p>${b.label ? `<b>${esc(b.label)}</b>${SEP(b.label)}` : ""}${esc(b.p)}</p>` : b.list ? `${b.label ? `<p class="ul-l"><b>${esc(b.label)}</b></p>` : ""}${b.ordered ? `<ol class="ol-n">` : byCoin(b) ? `<ul class="by-coin">` : "<ul>"}${b.list.map((x) => `<li>${li(x)}</li>`).join("")}${b.ordered ? "</ol>" : "</ul>"}`
@@ -5086,7 +5093,7 @@ function renderProse() {
   put("app", () => `<div class="page">${d.topic ? `<div class="crumb"><a href="${href("topics/")}">← ${esc(L("nav_topics"))}</a></div>` : ""}<section class="how"><article class="prose${d.bar ? " qlist" : ""}">
     <h1>${esc(d.title).replace(/（[^）]*）$|\([^)]*\)$/, '<span class="nb-w">$&</span>').replace(/^[^？]+？(?=.)/, '<span class="nb-q">$&</span>') /* the question on its own line(s), the month in brackets whole */}</h1>${d.bar ? `${bar(d.bar)}<div class="qls-r"><details class="dsc qls-txt"><summary>${esc(d.bar.text)}${ICON_CHEV}</summary><p class="lede" data-desc>${esc(d.lede)}</p></details><!--pg-share--></div>` : d.lede ? `<p class="lede" data-desc>${esc(d.lede)}</p>` : ""}${d.nums ? `<ul class="nums">${d.nums.map((x) => { const own = siteLink(x.href); return `<li><a href="${esc(own || x.href)}"${own ? "" : ' target="_blank" rel="noopener"'}><b>${esc(x.n)}</b><span>${esc(x.t)}<small>${esc(x.s)}</small></span></a></li>`; }).join("")}</ul>` : ""}${d.tool ? toolHTML(d.ui) : ""}
     ${d.updated ? `<p class="pg-date">${esc(L("tp_updated")(fmtDate(d.updated)))}</p>` : d.checked ? `<p class="pg-date">${esc(d.checked)}${d.checked_def ? info(d.checked_def, d.checked) : ""}</p>` : ""}${toc}
-    ${d.sections.map((x, i) => `${x.h ? `<h2 id="${x.id}"${x.marks ? ' class="h-mk"' : ""}>${(x.marks || []).map((m) => chainIcon(m, 24)).join("")}${hT(x.h)}</h2>` : `<div id="${x.id}"></div>`}${x.tl ? `<p class="m-tl">${esc(x.tl)}</p>` : ""}${x.body.map(block).join("")}${!i && !d.lede ? "<!--pg-share-->" : ""}`).join("")}
+    ${d.sections.map((x, i) => `${x.h ? `<h2 id="${x.id}"${x.marks ? ' class="h-mk"' : ""}>${(x.marks || []).map((m) => chainIcon(m, 24)).join("")}${hT(x.h)}</h2>` : `<div id="${x.id}"></div>`}${x.tl ? `<p class="m-tl">${esc(x.tl)}</p>` : ""}${x.body.map(block).join("")}${i === d.sections.length - 1 && !d.lede ? "<!--pg-share-->" : ""}`).join("")}
     ${d.slug === "questions" ? glossHTML() : ""}
     <p class="note-small"><a href="${href("about/")}">${esc(L("nav_about"))} →</a> · <a href="${href("method/")}">${esc(L("nav_method"))} →</a></p>
   </article></section></div>`);

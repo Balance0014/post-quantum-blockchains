@@ -212,69 +212,31 @@
    },
    "body": [
     {
-     "table": {
-      "cols": [
-       {
-        "en": "Any one of these",
-        "zh": "出现任一条"
-       },
-       {
-        "en": "In detail",
-        "zh": "细则"
-       }
-      ],
-      "rows": [
-       [
-        {
-         "en": "{{declined-1}}",
-         "zh": "{{declined-1}}"
-        },
-        {
-         "en": "—",
-         "zh": "—"
-        }
-       ],
-       [
-        {
-         "en": "{{declined-2}}",
-         "zh": "{{declined-2}}"
-        },
-        {
-         "en": "{{declined-2-more}}",
-         "zh": "{{declined-2-more}}"
-        }
-       ],
-       [
-        {
-         "en": "{{declined-3}}",
-         "zh": "{{declined-3}}"
-        },
-        {
-         "en": "—",
-         "zh": "—"
-        }
-       ],
-       [
-        {
-         "en": "{{declined-4}}",
-         "zh": "{{declined-4}}"
-        },
-        {
-         "en": "—",
-         "zh": "—"
-        }
-       ],
-       [
-        {
-         "en": "{{declined-5}}",
-         "zh": "{{declined-5}}"
-        },
-        {
-         "en": "—",
-         "zh": "—"
-        }
-       ]
-      ]
+     "list": [
+      {
+       "en": "{{declined-1}}",
+       "zh": "{{declined-1}}"
+      },
+      {
+       "en": "{{declined-2}} {{declined-2-more}}",
+       "zh": "{{declined-2}}{{declined-2-more}}"
+      },
+      {
+       "en": "{{declined-3}}",
+       "zh": "{{declined-3}}"
+      },
+      {
+       "en": "{{declined-4}}",
+       "zh": "{{declined-4}}"
+      },
+      {
+       "en": "{{declined-5}}",
+       "zh": "{{declined-5}}"
+      }
+     ],
+     "label": {
+      "en": "Any one of these is enough",
+      "zh": "出现任一条就拒绝"
      }
     },
     {

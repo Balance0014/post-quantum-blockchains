@@ -558,15 +558,15 @@
    },
    {
     "t": {
-     "en": "Solana: answers for this address",
-     "zh": "Solana：直接判断这个地址"
+     "en": "Solana",
+     "zh": "Solana"
     },
     "a": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9"
    },
    {
     "t": {
-     "en": "Cardano: how this address type works",
-     "zh": "Cardano：只讲规则"
+     "en": "Cardano",
+     "zh": "Cardano"
     },
     "a": "addr1qxrlkh6yh0km5m5n7923syel0yqqvc3pjrnqrzrz3gwpxd70prfqwehanuxzkwmv55ff9gr7tjx5vymykd2galr9chaqlwjwm9"
    }
@@ -574,8 +574,8 @@
   "cov": {
    "cols": [
     {
-     "en": "Coin",
-     "zh": "币"
+     "en": "Coin, and how this page checks it",
+     "zh": "币，本页怎么查"
     },
     {
      "en": "Address",
@@ -584,10 +584,6 @@
     {
      "en": "When the public key shows",
      "zh": "公钥什么时候公开"
-    },
-    {
-     "en": "How this page checks it",
-     "zh": "这里怎么查"
     },
     {
      "en": "Source",
@@ -1024,17 +1020,13 @@
   {
    "c": "eth",
    "pre": {
-    "en": "0x… on other EVM networks: {evm}, and others",
-    "zh": "其他 EVM 网络的 0x…：{evm} 等"
+    "en": "0x… on other EVM networks. Looked up too: BNB Chain, Base, Arbitrum One, Polygon, OP Mainnet, Avalanche. The rule only: {evm-rule}, and others",
+    "zh": "其他 EVM 网络的 0x…。也去链上查：BNB Chain、Base、Arbitrum One、Polygon、OP Mainnet、Avalanche。只讲规则：{evm-rule} 等"
    },
    "when": "first",
    "note": {
     "en": "The same key as on Ethereum",
     "zh": "和以太坊是同一把密钥"
-   },
-   "hown": {
-    "en": "Six of them on chain",
-    "zh": "其中六条去链上查"
    },
    "src": [
     {
@@ -1085,7 +1077,15 @@
     "en": "Its owners’ keys count",
     "zh": "要看所有者的密钥"
    },
-   "src": []
+   "src": [
+    {
+     "href": "https://ethereum.org/en/developers/docs/accounts/",
+     "text": {
+      "en": "ethereum.org",
+      "zh": "以太坊官网"
+     }
+    }
+   ]
   },
   {
    "c": "xrp",
@@ -1593,15 +1593,15 @@
     {
      "href": "https://mempool.space/privacy-policy",
      "text": {
-      "en": "mempool.space privacy policy",
-      "zh": "mempool.space 隐私说明"
+      "en": "mempool.space",
+      "zh": "mempool.space"
      }
     },
     {
      "href": "https://blockstream.com/privacy/",
      "text": {
-      "en": "Blockstream",
-      "zh": "Blockstream"
+      "en": "blockstream.info",
+      "zh": "blockstream.info"
      }
     },
     {
@@ -1876,5 +1876,10 @@
     }
    ]
   }
+ ],
+ "evm_asked": [
+  "bnb-chain",
+  "polygon",
+  "avalanche"
  ]
 }

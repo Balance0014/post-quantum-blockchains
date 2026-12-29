@@ -245,7 +245,7 @@
    "id": "kaspa",
    "h": {
     "en": "Kaspa: no proposal merged, but a public testnet has the signatures switched on → stage 3",
-    "zh": "Kaspa：提案没有合并，但公开测试网已打开这种签名 →阶段 3"
+    "zh": "Kaspa：提案没有合并，但公开测试网已打开这种签名 → 阶段 3"
    },
    "body": [
     {
@@ -277,7 +277,7 @@
    "id": "cardano",
    "h": {
     "en": "Cardano: the problem statements did not count; the merged CIP-0206 does → stage 2",
-    "zh": "Cardano：问题陈述不算，合并的 CIP-0206 才算 →阶段 2"
+    "zh": "Cardano：问题陈述不算，合并的 CIP-0206 才算 → 阶段 2"
    },
    "body": [
     {
@@ -309,7 +309,7 @@
    "id": "bitcoin",
    "h": {
     "en": "Bitcoin: proposals merged, but they only hide keys → capped at stage 2",
-    "zh": "比特币：提案合并了，但只藏公钥 →阶段 2 封顶，到不了阶段 3"
+    "zh": "比特币：提案合并了，但只藏公钥 → 阶段 2 封顶，到不了阶段 3"
    },
    "body": [
     {
