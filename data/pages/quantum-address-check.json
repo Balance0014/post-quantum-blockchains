@@ -1277,6 +1277,10 @@
        ]
       },
       {
+       "en": "An address that has sent nothing on Ethereum: PublicNode on BNB Chain, Base, Arbitrum One, Polygon, OP Mainnet and Avalanche too.",
+       "zh": "在以太坊上没发过交易的地址，还会发给 PublicNode 的另外六条链：BNB Chain、Base、Arbitrum One、Polygon、OP Mainnet、Avalanche。"
+      },
+      {
        "text": {
         "en": "Litecoin: Litecoin Space and SoChain. Dogecoin and Zcash: SoChain.",
         "zh": "莱特币：Litecoin Space、SoChain。狗狗币、Zcash：SoChain。"
@@ -1322,8 +1326,8 @@
       },
       {
        "text": {
-        "en": "Aptos: Aptos Labs and PublicNode. Cosmos Hub: PublicNode. Dash: Chainz.",
-        "zh": "Aptos：Aptos Labs、PublicNode。Cosmos Hub：PublicNode。达世币：Chainz。"
+        "en": "Aptos: Aptos Labs and PublicNode. Cosmos Hub: PublicNode. Dash: Chainz; PublicNode is asked for the block height only.",
+        "zh": "Aptos：Aptos Labs、PublicNode。Cosmos Hub：PublicNode。达世币：Chainz；另向 PublicNode 只问区块高度。"
        },
        "src": [
         {

@@ -8,6 +8,8 @@ Every chain now says how many signatures one payment needs: a single one, a clas
 
 - The line stands on each chain's page under its signatures, apart for what mainnet uses by default, what a holder can choose and what runs on a testnet. A chain whose mainnet takes classical signatures only says that; one that uses a proof in place of a signature says that too.
 - The same answer is a filter on the home page, a row in the comparison, the column `signatures_per_payment` in `chains.csv` and a field of the same name in the API. In `chains.json` each signature set has `signed_by`: the signatures that must verify and the code that checks them. It replaces `combo`, and the yes or no line "Hybrid signature" in the algorithm details.
+- Address check: the list of who receives an address now names the six other networks PublicNode is asked about when an address has sent nothing on Ethereum. The page asked them before and did not say so. A test now fails when the page's script asks a service the list does not name.
+- Updates: the tag of a stage change stands on the day the change happened; seven stood on a later entry with the same source.
 - Two chains are pending listing: Falcon PL (stage 3) and FrostBit (stage 4).
 - Ethereum: orb-devnet-1, a developer network for post-quantum consensus, is added; orb-devnet-0 was taken down on 26 December. Bitcoin: Anthropic's research notes of 22 December.
 - QoreChain: inside an open window an EVM transaction carries ECDSA alone; the page had said that both signatures are always needed.
