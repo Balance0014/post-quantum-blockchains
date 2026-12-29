@@ -101,6 +101,34 @@
      "zh": "补上：账户可以再登记一把 ML-DSA-65 密钥，之后两把都要签。"
     }
    ]
+  },
+  {
+   "chain": "iotex",
+   "short": {
+    "en": "IIP-64 revision merged",
+    "zh": "IIP-64 修订已合并"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "Corrected: the change to IIP-64 that follows Ethereum’s EIP-8141 was merged on 28 December; the page said it was open.",
+     "zh": "更正：IIP-64 跟以太坊 EIP-8141 一致的改动 12 月 28 日已合并，页面原来写还没合并。"
+    }
+   ]
+  },
+  {
+   "chain": "aptos",
+   "short": {
+    "en": "how Petra accounts sign",
+    "zh": "Petra 账户怎么签"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "Added: Aptos Labs says quantum-resistant accounts made in Petra need both Ed25519 and SLH-DSA.",
+     "zh": "补上：Aptos Labs 说，在 Petra 里建的抗量子账户要 Ed25519 和 SLH-DSA 两个签名都过。"
+    }
+   ]
   }
  ]
 }

@@ -531,6 +531,22 @@
    "unverified": [],
    "x_talk": [
     {
+     "date": "2026-12-29",
+     "who": "Jeremy Rubin",
+     "relation": {
+      "en": "Bitcoin developer, author of BIP 119",
+      "zh": "比特币开发者，BIP 119 作者"
+     },
+     "role": "researcher",
+     "type": "statement",
+     "summary": {
+      "en": "Opposes both Waystone and Hashstone. By his estimate, if every spend used the larger SHRINCS signatures, a block would hold 600 to 700 transactions, against 6,500 ordinary ones now.",
+      "zh": "反对 Waystone 和 Hashstone 两套方案。按他的估算，如果每笔都用较大的 SHRINCS 签名，一个区块只装得下 600 到 700 笔，现在普通交易是 6,500 笔。"
+     },
+     "url": "https://x.com/JeremyRubin/status/2137711992165282064",
+     "checked": "2026-12-29"
+    },
+    {
      "date": "2026-12-27",
      "who": "Jeremy Rubin",
      "relation": {
@@ -1066,8 +1082,8 @@
     "zh": "账户抽象（ERC-4337）允许智能合约账户替换验证逻辑；基础协议里普通账户的密钥不变。"
    },
    "note": {
-    "en": "Three statements about timing, none of them an activation date: the Ethereum Foundation favours Hegotá on mainnet in Q1 2027; Ethlabs set H1 2027 as its target for a post-quantum base layer; core developers have not set a date. The Foundation's roadmap page puts the upgrade after it, Izar, in Q1/Q2 2027. Work on consensus clients covers validator signatures, not your account.",
-    "zh": "关于时间有三种说法，都不是激活日期：以太坊基金会倾向于 2027 年 Q1 在主网上线 Hegotá；Ethlabs 把 2027 年 H1 定为基础层抗量子的目标；核心开发者还没有定日期。基金会的路线图页把再下一次升级 Izar 排在 2027 年 Q1/Q2。共识客户端上的工作针对验证者签名，与你的账户无关。"
+    "en": "Three statements about timing, none of them an activation date: the Ethereum Foundation favours Hegotá on mainnet in Q1 2027; Ethlabs set H1 2027 as its target for a post-quantum base layer; core developers have not set a date. The Foundation's roadmap page places the upgrade after it, Izar, under Q1/Q2 2027 and marks its date as open. Work on consensus clients covers validator signatures, not your account.",
+    "zh": "关于时间有三种说法，都不是激活日期：以太坊基金会倾向于 2027 年 Q1 在主网上线 Hegotá；Ethlabs 把 2027 年 H1 定为基础层抗量子的目标；核心开发者还没有定日期。基金会的路线图页把再下一次升级 Izar 放在 2027 年 Q1/Q2 那一栏，并写明日期未定。共识客户端上的工作针对验证者签名，与你的账户无关。"
    },
    "four": {
     "today": {
@@ -1075,8 +1091,8 @@
      "zh": "主网协议层暂无抗量子签名：普通外部账户（EOA）仍用 secp256k1 签名（智能合约账户可自行定义验签逻辑）。leanSPHINCS 签名目前只能在 hegota-devnet-0 上用，那是为 Hegotá 升级搭的开发网，不在 Sepolia 或 Hoodi 测试网上。"
     },
     "watch": {
-     "en": "Three statements about timing, none of them an activation date: the Ethereum Foundation favours Hegotá on mainnet in Q1 2027; Ethlabs set H1 2027 as its target for a post-quantum base layer; core developers have not set a date. The Foundation's roadmap page puts the upgrade after it, Izar, in Q1/Q2 2027. Work on consensus clients covers validator signatures, not your account.",
-     "zh": "关于时间有三种说法，都不是激活日期：以太坊基金会倾向于 2027 年 Q1 在主网上线 Hegotá；Ethlabs 把 2027 年 H1 定为基础层抗量子的目标；核心开发者还没有定日期。基金会的路线图页把再下一次升级 Izar 排在 2027 年 Q1/Q2。共识客户端上的工作针对验证者签名，与你的账户无关。"
+     "en": "Three statements about timing, none of them an activation date: the Ethereum Foundation favours Hegotá on mainnet in Q1 2027; Ethlabs set H1 2027 as its target for a post-quantum base layer; core developers have not set a date. The Foundation's roadmap page places the upgrade after it, Izar, under Q1/Q2 2027 and marks its date as open. Work on consensus clients covers validator signatures, not your account.",
+     "zh": "关于时间有三种说法，都不是激活日期：以太坊基金会倾向于 2027 年 Q1 在主网上线 Hegotá；Ethlabs 把 2027 年 H1 定为基础层抗量子的目标；核心开发者还没有定日期。基金会的路线图页把再下一次升级 Izar 放在 2027 年 Q1/Q2 那一栏，并写明日期未定。共识客户端上的工作针对验证者签名，与你的账户无关。"
     },
     "can": {
      "en": "There is no post-quantum step to take now. ethereum.org says the aim is that you keep your account and switch how it is secured; the original key also has to be retired. Two changes that let an account retire that key are scheduled for Hegotá (EIP-7851, EIP-8151).",
@@ -7860,6 +7876,22 @@
    ],
    "unverified": [],
    "x_talk": [
+    {
+     "date": "2026-12-28",
+     "who": "Eli Ben-Sasson",
+     "relation": {
+      "en": "Co-founder and CEO of StarkWare",
+      "zh": "StarkWare 联合创始人兼 CEO"
+     },
+     "role": "founder_core",
+     "type": "plan",
+     "summary": {
+      "en": "Says a testnet for Starknet’s planned design against quantum computers and AI comes in three weeks.",
+      "zh": "称 Starknet 为抵御量子计算机和 AI 所做的新设计，三周后开测试网。"
+     },
+     "url": "https://x.com/EliBenSasson/status/2137538608760312246",
+     "checked": "2026-12-29"
+    },
     {
      "date": "2026-12-24",
      "who": "StarkWare",
@@ -18672,6 +18704,22 @@
    "unverified": [],
    "x_talk": [
     {
+     "date": "2026-12-28",
+     "who": "NEAR Protocol",
+     "relation": {
+      "en": "Official NEAR account",
+      "zh": "NEAR 官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "Restates its roadmap: post-quantum signing has been on mainnet since the 2.13 upgrade in July, and hybrid consensus comes next, in Q1 2027.",
+      "zh": "重申路线图：抗量子签名已随 7 月的 2.13 升级上主网，下一步是 2027 年第一季度的混合共识。"
+     },
+     "url": "https://x.com/NEARProtocol/status/2137669938508882048",
+     "checked": "2026-12-29"
+    },
+    {
      "date": "2026-12-16",
      "who": "NEAR Protocol",
      "relation": {
@@ -21998,6 +22046,22 @@
    ],
    "unverified": [],
    "x_talk": [
+    {
+     "date": "2026-12-28",
+     "who": "Kostas Chalkias",
+     "relation": {
+      "en": "Co-founder and chief cryptographer of Mysten Labs",
+      "zh": "Mysten Labs 联合创始人兼首席密码学家"
+     },
+     "role": "founder_core",
+     "type": "statement",
+     "summary": {
+      "en": "Says Sui passed half a million post-quantum transactions in under 20 days, an estimated 70% of them from DeFi apps. We have not counted them on chain.",
+      "zh": "称 Sui 不到 20 天就有 50 万笔抗量子交易，其中估计约七成来自 DeFi 应用。这个数我们没有在链上数过。"
+     },
+     "url": "https://x.com/kostascrypto/status/2137527460136677439",
+     "checked": "2026-12-29"
+    },
     {
      "date": "2026-12-23",
      "who": "Sui",
@@ -32434,7 +32498,8 @@
     "https://github.com/aptos-labs/aptos-core/pull/21254",
     "https://petra.app/faq",
     "https://petra.app/docs/use",
-    "https://fullnode.mainnet.aptoslabs.com/v1"
+    "https://fullnode.mainnet.aptoslabs.com/v1",
+    "https://github.com/aptos-labs/aptos-core/pull/21331"
    ],
    "network": {
     "probe": {
@@ -32768,8 +32833,8 @@
      "since_date": "2026-12-21",
      "source": "https://github.com/aptos-labs/aptos-core/blob/74dacabf79704b88a91c6f3da218bfa1f6a50fe8/types/src/transaction/authenticator.rs#L1636-L1639",
      "note": {
-      "en": "Switched on in the testnet on 2026-12-09 and in mainnet on 2026-12-21.",
-      "zh": "测试网 2026-12-09 打开，主网 2026-12-21 打开。"
+      "en": "Switched on in the testnet on 2026-12-09 and in mainnet on 2026-12-21. The protocol accepts this signature alone. Aptos Labs says its Petra wallet makes accounts that need both Ed25519 and this signature.",
+      "zh": "测试网 2026-12-09 打开，主网 2026-12-21 打开。协议允许只用这一个签名；Aptos Labs 说，它的 Petra 钱包建的抗量子账户要 Ed25519 和这个签名两个都过。"
      },
      "since_source": "https://governance.aptosfoundation.org/proposal/208",
      "level": 1,
@@ -32779,7 +32844,8 @@
       "with": [
        "SLH-DSA-SHA2-128s"
       ],
-      "source": "https://github.com/aptos-labs/aptos-core/blob/74dacabf79704b88a91c6f3da218bfa1f6a50fe8/types/src/transaction/authenticator.rs#L1636-L1639"
+      "source": "https://github.com/aptos-labs/aptos-core/blob/74dacabf79704b88a91c6f3da218bfa1f6a50fe8/types/src/transaction/authenticator.rs#L1636-L1639",
+      "optional": true
      }
     },
     {
@@ -49025,7 +49091,7 @@
    "layer": "L1",
    "mcap_rank": null,
    "unverified": [],
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-29",
    "name": "IoTeX",
    "aliases": [
     "IOTX"
@@ -49063,8 +49129,8 @@
      "zh": "IoTeX 主网上还不能使用抗量子签名。五份提案是草案，已合并的代码尚未启用。交易用 ECDSA（secp256k1）签名。"
     },
     "watch": {
-     "en": "IoTeX's blog targets March 2027; IIP-63 calls such dates planning goals, not binding. On 21 December IoTeX closed its own account code unmerged (#5123 to #5125) to follow Ethereum's EIP-8141 instead; the matching change to IIP-64 (#98) is open. IIP-63 says governance approved an optional post-quantum lock for staked IOTX (Proposal #65) in November 2026; it is not live. Node software built with Go 1.26 can use a hybrid key exchange, X25519MLKEM768, when both nodes support it; that does not protect accounts.",
-     "zh": "IoTeX 博客的目标是 2027 年 3 月；IIP-63 说这类日期只是规划目标，不具约束力。12 月 21 日，IoTeX 关掉了自己写的账户代码（#5123 至 #5125，未合并），改为跟以太坊的 EIP-8141 一致；IIP-64 的对应改动（#98）还没合并。IIP-63 写明，治理投票在 2026 年 11 月通过了给质押的 IOTX 加抗量子锁的提案（Proposal #65，自愿使用）；还没上线。用 Go 1.26 编译的节点软件，在两边都支持时可用混合密钥交换 X25519MLKEM768；这不保护账户。"
+     "en": "IoTeX's blog targets March 2027; IIP-63 calls such dates planning goals, not binding. On 21 December IoTeX closed its own account code unmerged (#5123 to #5125) to follow Ethereum's EIP-8141 instead; the matching change to IIP-64 (#98) was merged on 28 December and is still a draft. IIP-63 says governance approved an optional post-quantum lock for staked IOTX (Proposal #65) in November 2026; it is not live. Node software built with Go 1.26 can use a hybrid key exchange, X25519MLKEM768, when both nodes support it; that does not protect accounts.",
+     "zh": "IoTeX 博客的目标是 2027 年 3 月；IIP-63 说这类日期只是规划目标，不具约束力。12 月 21 日，IoTeX 关掉了自己写的账户代码（#5123 至 #5125，未合并），改为跟以太坊的 EIP-8141 一致；IIP-64 的对应改动（#98）12 月 28 日已合并，仍是草案。IIP-63 写明，治理投票在 2026 年 11 月通过了给质押的 IOTX 加抗量子锁的提案（Proposal #65，自愿使用）；还没上线。用 Go 1.26 编译的节点软件，在两边都支持时可用混合密钥交换 X25519MLKEM768；这不保护账户。"
     },
     "can": {
      "en": "There is no post-quantum step to take now.",
@@ -49196,7 +49262,7 @@
     }
    ],
    "searched": [
-    "iotexproject/iips at 532d341: IIP-63 to IIP-67 (all Draft); PRs #72, #92, #94, #95, #97 merged 2026-12-16; #98 open",
+    "iotexproject/iips at 532d341: IIP-63 to IIP-67 (all Draft); PRs #72, #92, #94, #95, #97 merged 2026-12-16; #98 merged 2026-12-28, #101 on 2026-12-29 (UTC+8)",
     "iotexproject/iotex-core: #5106, #5108, #5110, #5111 merged; #5059, #5131 and others open; #5123 to #5125 closed unmerged on 2026-12-21; latest release v2.5.3 (2026-12-07) predates the precompile",
     "babel-api.testnet.iotex.io on 2026-12-24: client v2.5.3.2; no code at 0x64000B (a precompile would also return none, so this alone proves nothing)",
     "BunkerNet: IIP-67 describes it; bunkernet.iotex.io did not answer; no launch found"
@@ -49210,7 +49276,8 @@
     "https://github.com/iotexproject/iotex-core/pull/5111",
     "https://github.com/iotexproject/iotex-core/pull/5123",
     "https://iotex.io/blog/iotex-full-stack-post-quantum-inventory/",
-    "https://github.com/iotexproject/iips/blob/master/iip-63.md"
+    "https://github.com/iotexproject/iips/blob/master/iip-63.md",
+    "https://github.com/iotexproject/iips/pull/98"
    ],
    "basis_cite": {
     "url": "https://github.com/iotexproject/iips/blob/532d3416a055471cd64cc6fd0558719062f08d70/iip-64.md",
@@ -49306,8 +49373,8 @@
     }
    ],
    "note": {
-    "en": "IoTeX's blog targets March 2027; IIP-63 calls such dates planning goals, not binding. On 21 December IoTeX closed its own account code unmerged (#5123 to #5125) to follow Ethereum's EIP-8141 instead; the matching change to IIP-64 (#98) is open. IIP-63 says governance approved an optional post-quantum lock for staked IOTX (Proposal #65) in November 2026; it is not live. Node software built with Go 1.26 can use a hybrid key exchange, X25519MLKEM768, when both nodes support it; that does not protect accounts.",
-    "zh": "IoTeX 博客的目标是 2027 年 3 月；IIP-63 说这类日期只是规划目标，不具约束力。12 月 21 日，IoTeX 关掉了自己写的账户代码（#5123 至 #5125，未合并），改为跟以太坊的 EIP-8141 一致；IIP-64 的对应改动（#98）还没合并。IIP-63 写明，治理投票在 2026 年 11 月通过了给质押的 IOTX 加抗量子锁的提案（Proposal #65，自愿使用）；还没上线。用 Go 1.26 编译的节点软件，在两边都支持时可用混合密钥交换 X25519MLKEM768；这不保护账户。"
+    "en": "IoTeX's blog targets March 2027; IIP-63 calls such dates planning goals, not binding. On 21 December IoTeX closed its own account code unmerged (#5123 to #5125) to follow Ethereum's EIP-8141 instead; the matching change to IIP-64 (#98) was merged on 28 December and is still a draft. IIP-63 says governance approved an optional post-quantum lock for staked IOTX (Proposal #65) in November 2026; it is not live. Node software built with Go 1.26 can use a hybrid key exchange, X25519MLKEM768, when both nodes support it; that does not protect accounts.",
+    "zh": "IoTeX 博客的目标是 2027 年 3 月；IIP-63 说这类日期只是规划目标，不具约束力。12 月 21 日，IoTeX 关掉了自己写的账户代码（#5123 至 #5125，未合并），改为跟以太坊的 EIP-8141 一致；IIP-64 的对应改动（#98）12 月 28 日已合并，仍是草案。IIP-63 写明，治理投票在 2026 年 11 月通过了给质押的 IOTX 加抗量子锁的提案（Proposal #65，自愿使用）；还没上线。用 Go 1.26 编译的节点软件，在两边都支持时可用混合密钥交换 X25519MLKEM768；这不保护账户。"
    },
    "holder_can_use_today": {
     "en": "No post-quantum signature is available on IoTeX mainnet. The five proposals are drafts, and the merged code is not switched on. Transactions use ECDSA (secp256k1).",
