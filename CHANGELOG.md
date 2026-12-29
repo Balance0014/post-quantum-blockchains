@@ -4,8 +4,11 @@ Each release opens with a short summary; the details follow.
 
 ## 0.7.53 — December 29, 2026
 
-One question, one answer: the pages, the forms and the files were read side by side, and thirteen places that told a reader something else than the rule are corrected. No stage changes because of it.
+One question, one answer: the pages, the forms and the files were read side by side, and thirteen places that told a reader something else than the rule are corrected. Kaspa moves from stage 1 to 3.
 
+- Kaspa: testnet 14, open to anyone since 25 December, has hash-based signatures switched on; read in the node release and in a block. Mainnet's switch is set to "never".
+- Roles of test signatures: Aptos has ML-DSA-44 switched on in devnet (it was listed as proposed); Quantum Bitcoin's ML-DSA-87 is experimental code, as only the operator can submit transactions. BNB Chain's two are for contracts on the Chapel testnet, and the page says so.
+- Ethereum: a payment on hegota-devnet-0 needs one signature. Monad: a second target for January, checks for contracts on mainnet.
 - Method: keys for validators only do not reach stage 3, and an account contract counts for stage 4 only where every account on the chain is a contract. A block explorer that shows the transaction is evidence; it is no longer named among the things that are not.
 - Questions, edge cases and the list of quantum-resistant chains: a core team's roadmap is enough for stage 1; stages 1 and 2 also count encryption and node connections; a merged proposal is evidence of stage 2, not of a feature on mainnet.
 - Listing: one list of reasons for removal. Signs of activity are asked only of chains we find ourselves, never of a submission.
