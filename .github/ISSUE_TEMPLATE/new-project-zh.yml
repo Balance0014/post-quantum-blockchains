@@ -77,8 +77,8 @@ body:
   - type: textarea
     id: limits
     attributes:
-      label: 局限和仍依赖传统密码的部分
-      description: 还在用传统密码的部分（旧账户、共识密钥、跨链桥、回退方案），或这个功能的使用条件。
+      label: 局限和仍依赖传统密码学算法的部分
+      description: 还在用传统密码学算法的部分（旧账户、共识密钥、跨链桥、回退方案），或这个功能的使用条件。
     validations:
       required: true
   - type: input

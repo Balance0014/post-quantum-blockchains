@@ -170,7 +170,7 @@ const PQSay = (() => {
     return isZh() ? s + "。" : `Quantum-resistant signatures: ${s}.`;
   }
   /* a step's height is how far it is, never how many stand on it: each step carries its place (at) and its count (n) in words, an empty one too */
-  const onSteps = (cs) => ({ k: "cols", steps: 1, cols: STEPS().map((l, i) => { const ids = cs.filter((c) => c.s === i).map((c) => c.id); return { l, ids, yes: i >= 4, at: i ? z(`第 ${i} 步`, `Step ${i}`) : z("起点", "Start"), n: chainsN(ids.length) }; }) });
+  const onSteps = (cs) => ({ k: "cols", steps: 1, cols: STEPS().map((l, i) => { const ids = cs.filter((c) => c.s === i).map((c) => c.id); return { l, ids, yes: i >= 4, at: z(`阶段 ${i}`, `Stage ${i}`), n: chainsN(ids.length) }; }) });
   /* what stands between the holders and a network that already takes the signatures */
   const LACK = (c) => c.u === "nowallet" ? z(`${nm(c)}官方钱包不支持`, `not in ${nm(c)}'s official wallet`) : z(`${nm(c)}没查到官方工具`, `no official tool found on ${nm(c)}`);
   function compare(cs) {
@@ -365,7 +365,7 @@ const PQSay = (() => {
     const tops = dzTop(f.gs), [s0, step, pub] = tops[0], pl = tops.length > 1, one = f.g === 1, at = /^standard/.test(step) ? 3 : /3/.test(step) ? 2 : /2/.test(step) ? 1 : 0, r = at + 1;
     const names = pl ? (tops.length <= 3 ? tops.map((g) => g[0]) : null) : [s0];
     const nm = () => pl ? (names ? z(names.join("、"), names.length === 2 ? names.join(" and ") : names.slice(0, -1).join(", ") + ", and " + names[names.length - 1]) : "") : s0;
-    const how = step === "standard" ? (pub ? z("已经是美国标准", pl ? "are now US standards" : "is now a US standard") : z("已被选为标准，正式文件还没发布", pl ? "were chosen as standards, their final texts are still to come" : "was chosen as a standard, its final text is still to come"))
+    const how = step === "standard" ? (pub ? z("已经是美国标准", pl ? "are now US standards" : "is now a US standard") : z("已被 NIST 选中，标准还在制定", pl ? "were selected by NIST; the standards are still being written" : "was selected by NIST; the standard is still being written"))
       : step === "on3" ? z("走到第 3 轮，还在评选", "reached round 3 and " + (pl ? "are" : "is") + " still in the running")
       : step === "wd" ? z("后来撤回了", pl ? "were later withdrawn" : "was later withdrawn") : z(`走到第 ${r} 轮，没有继续`, `got as far as round ${r}`);
     const verb = f.solo ? z("设计", "Designed") : z("参与设计", "Helped design");
@@ -543,7 +543,7 @@ const PQSay = (() => {
       q: z("哪些币的公钥已经公开、出处在哪：", "Which coins have exposed public keys, with sources:") }),
     "did-ai-break-bitcoin": () => ({ tone: "no", h: z("AI 攻破比特币的\n[签名了吗？]", "Did AI break\n[Bitcoin's signatures?]"),
       sub: z("没有人公开证明过：方法没有公开", "Not that anyone has shown: no method is published"), fig: logo("?"),
-      t: z("AI 攻破比特币的签名了吗？没有人公开证明过。两家 AI 公司在部分现用密码里找到弱点，但没有公开方法，也没有点名是哪些曲线。", "Did AI break Bitcoin's signatures? Not that anyone has shown. Two AI labs found weaknesses in some cryptography in use, but published no method and named no curve."),
+      t: z("AI 攻破比特币的签名了吗？没有人公开证明过。两家 AI 公司在部分现用的密码学算法里找到弱点，但没有公开方法，也没有点名是哪些曲线。", "Did AI break Bitcoin's signatures? Not that anyone has shown. Two AI labs found weaknesses in some cryptography in use, but published no method and named no curve."),
       q: z("谁说了什么，逐条附出处：", "Who said what, with sources:") }),
     "ethereum-layer-2": () => ({ tone: "no", h: z("以太坊 layer 2\n[抗量子走到哪一步]", "Ethereum layer 2s:\n[how far on quantum resistance]"),
       sub: z("普通账户仍用 ECDSA 签名", "Ordinary accounts still sign with ECDSA"), fig: logo("?"),

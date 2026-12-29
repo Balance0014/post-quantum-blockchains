@@ -29,8 +29,8 @@
   "asks": [
    {
     "k": "later",
-    "en": "Once a post-quantum address exists, coins have to be moved to it. BIP-361, a draft, would later limit old addresses. Tests sent payments without a soft fork, which ordinary wallets can’t do.",
-    "zh": "等有了抗量子地址，要把币转过去。BIP-361 草案还打算以后限制旧地址。不用软分叉的试验做成过，普通钱包用不了。",
+    "en": "Once a post-quantum address exists, coins have to be moved to it. BIP-361, a draft of its own beside Waystone, would later limit old addresses. Tests sent payments without a soft fork, which ordinary wallets can’t do.",
+    "zh": "等有了抗量子地址，要把币转过去。BIP-361（和 Waystone 不是同一份草案）还打算以后限制旧地址。不用软分叉的试验做成过，普通钱包用不了。",
     "src": [
      {
       "url": "https://github.com/bitcoin/bips/blob/da7cc678d522c7ff09d3d4e3b5de1a1ccc1e90c9/bip-0361.mediawiki",
@@ -5091,7 +5091,7 @@
   },
   "signs": {
    "en": "SQIsign Level 1",
-   "zh": "SQIsign 第 1 级"
+   "zh": "SQIsign（NIST 第 1 类）"
   },
   "classic": null
  }

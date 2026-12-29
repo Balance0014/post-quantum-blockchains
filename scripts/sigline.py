@@ -37,11 +37,11 @@ def join(xs, lang):
 
 
 def level(rs, lang):
-    """The strength levels the sets state ("1 级", "levels 3 and 5"), or nothing while one of them has none on record."""
+    """The strength levels the sets state ("NIST 第 1 类", "NIST categories 3 and 5", as in the glossary), or nothing while one of them has none on record."""
     ns = sorted({str(r['level']) for r in rs if r.get('level') is not None})
     if not ns or any(r.get('level') is None for r in rs):
         return ''
-    return '、'.join(ns) + ' 级' if lang == 'zh' else ('level ' if len(ns) == 1 else 'levels ') + join(ns, 'en')
+    return f"NIST 第 {'、'.join(ns)} 类" if lang == 'zh' else ('NIST category ' if len(ns) == 1 else 'NIST categories ') + join(ns, 'en')
 
 
 def names(rows, lang, default=()):
@@ -61,7 +61,7 @@ def names(rows, lang, default=()):
             out.append(f"{s} {cn}个一起签" if zh and n == 2 else f"{s} {cn} 个一起签" if zh else f"{s} {'as a pair' if n == 2 else 'together'}")
         elif lv and not any(FULL.match(r.get('params') or '') for r in rs):
             par = re.search(r'\([^)]*\)', ns[0]) if len(rs) == 1 else None
-            par = par[0] if par else ''  # "Rainbow（3、5 级）": its own 、 kept apart from the one between schemes
+            par = par[0] if par else ''  # "Rainbow（NIST 第 3、5 类）": its own 、 kept apart from the one between schemes
             out.append((f"{s} {lv}{par.replace('(', '（').replace(')', '）')}" if len(rs) == 1 else f'{s}（{lv}）') if zh else f"{s} {lv}{' ' + par if par else ''}")
         elif any(s == r['scheme'] for r in default) and (s in known or any('(' in n for n in ns)):
             out.append(f'{s} 的另外 {len(ns)} 组参数' if zh else f"{len(ns)} other {s} parameter set{'' if len(ns) == 1 else 's'}")

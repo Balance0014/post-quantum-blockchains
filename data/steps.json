@@ -1047,7 +1047,7 @@
     "state": "merged_library_only",
     "covers": "accounts_and_nodes",
     "url": "https://github.com/hiero-ledger/hiero-cryptography/pull/820",
-    "zh": "并入了密码库，网络还没用上",
+    "zh": "并入了密码学库，网络还没用上",
     "en": "Merged into the cryptography library; the network does not use it yet"
    },
    "proposal": {
@@ -1316,8 +1316,12 @@
     {
      "date": "2026-12-23",
      "due": "testnet",
-     "zh": "测试网上试账户升级。合约验签已启用：测试网 2026-12-12，主网 2026-12-23",
-     "en": "Account upgrades tried on testnet. Contract checks are already on: testnet 12 December 2026, mainnet 23 December 2026",
+     "zh": "账户升级，先在测试网上试",
+     "en": "Account upgrades, tried on testnet first",
+     "done": {
+      "zh": "合约验签：测试网 2026-12-12、主网 2026-12-23 已启用",
+      "en": "Signature checks in contracts: on since 12 December 2026 on testnet, 23 December on mainnet"
+     },
      "set_by": "team",
      "url": "https://www.okx.com/learn/x-layer-post-quantum-verifiable",
      "checked": true,

@@ -31,8 +31,8 @@
      "year": 2035,
      "date_if_exact": null,
      "kind": "disallow",
-     "what_en": "Covers ECDSA, EdDSA and RSA alike: from discouraged after 2030 to not allowed.",
-     "what_zh": "ECDSA、EdDSA、RSA 都算：从 2030 年后的「不鼓励」变成不许用。",
+     "what_en": "Covers ECDSA, EdDSA and RSA alike: from discouraged to not allowed after 2035.",
+     "what_zh": "2035 年后，ECDSA、EdDSA、RSA 这三种从「不鼓励」变成不许用。",
      "body": "NIST",
      "doc_title": "NIST IR 8547 (Final), Oct 2026",
      "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
@@ -110,8 +110,8 @@
      "force_quote": "plan and budget for the expected transition",
      "force_url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/3148990/nsa-releases-future-quantum-resistant-qr-algorithm-requirements-for-national-se/",
      "force_checked_at": "2026-12-29",
-     "source_note_en": "The year comes from the NSA’s CNSA 2.0 advisory (PDF, Sep 2022), checked on 2 Dec 2026. Tried again on 29 Dec 2026: could not be read, the site refuses programs.",
-     "source_note_zh": "年份来自国安局 2022 年 9 月的 CNSA 2.0 公告（PDF），2026-12-02 核过；2026-12-29 再看：读不了，网站拒绝程序。"
+     "source_note_en": "The year comes from the NSA’s CNSA 2.0 advisory (PDF, Sep 2022), checked on 2 Dec 2026. On 29 Dec 2026 we could not open it again.",
+     "source_note_zh": "年份来自国安局 2022 年 9 月的 CNSA 2.0 公告（PDF），2026-12-02 核过；2026-12-29 没能再打开原文。"
     },
     {
      "year": 2035,
@@ -134,8 +134,8 @@
      "force_quote": "NSA expects the transition to QR algorithms for NSS to be complete by 2035",
      "force_url": "https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF",
      "force_checked_at": "2026-12-02",
-     "source_note_en": "The year comes from the NSA’s CNSA 2.0 advisory (PDF, Sep 2022), checked on 2 Dec 2026. Tried again on 29 Dec 2026: could not be read, the site refuses programs.",
-     "source_note_zh": "年份来自国安局 2022 年 9 月的 CNSA 2.0 公告（PDF），2026-12-02 核过；2026-12-29 再看：读不了，网站拒绝程序。"
+     "source_note_en": "The year comes from the NSA’s CNSA 2.0 advisory (PDF, Sep 2022), checked on 2 Dec 2026. On 29 Dec 2026 we could not open it again.",
+     "source_note_zh": "年份来自国安局 2022 年 9 月的 CNSA 2.0 公告（PDF），2026-12-02 核过；2026-12-29 没能再打开原文。"
     }
    ]
   },
@@ -218,9 +218,9 @@
     {
      "year": 2028,
      "date_if_exact": null,
-     "kind": "start",
+     "kind": "plan",
      "what_en": "Full discovery of cryptography in use and an initial migration plan.",
-     "what_zh": "盘点全部在用密码并做出初步迁移计划。",
+     "what_zh": "盘点全部在用的密码学算法，做出初步计划。",
      "body": "UK NCSC",
      "doc_title": "Timelines for migration to post-quantum cryptography (published 20 Mar 2025)",
      "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
@@ -289,8 +289,8 @@
     {
      "year": 2026,
      "date_if_exact": null,
-     "kind": "start",
-     "what_en": "From April 2026 departments have an initial PQC migration plan and report progress yearly.",
+     "kind": "plan",
+     "what_en": "From April 2026, departments must have an initial post-quantum migration plan and report progress yearly.",
      "what_zh": "2026 年 4 月起各部门须有初步迁移计划并每年汇报进度。",
      "body": "Canadian Centre for Cyber Security",
      "doc_title": "Roadmap for the migration to post-quantum cryptography for the Government of Canada (ITSM.40.001), June 2025",
@@ -392,7 +392,7 @@
     {
      "year": 2026,
      "date_if_exact": "2026-12-31",
-     "kind": "start",
+     "kind": "plan",
      "what_en": "A refined plan by then; the move itself to begin by the end of 2028.",
      "what_zh": "到时要有细化的计划；真正开始换是 2028 年底前。",
      "body": "Australian Signals Directorate (ACSC)",

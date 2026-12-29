@@ -80,8 +80,8 @@ Use "Included" above, and add: "It was checked against the three tests of the li
 
 ### Status changed (moved up to listed, or removed)
 
-> Update: {name} {is now listed: {page link} | was removed on {date}: {the rule}. The Changes page records the fact and its source, and the old address shows a short note}.
+> Update: {name} {is now listed: {page link} | was removed on {date}: {the rule}. The Changes page records the fact and its source, and its old page shows a short note}.
 
 中文:
 
-> 更新：{名称} {已正式收录：{页面链接} | 已于 {日期} 移出：{规则}。「动态」页记录事实和出处，旧地址会显示一页说明}。
+> 更新：{名称} {已正式收录：{页面链接} | 已于 {日期} 移出：{规则}。「动态」页记录事实和出处，原来的网页会显示一段说明}。

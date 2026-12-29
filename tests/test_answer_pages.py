@@ -316,7 +316,7 @@ class AnswerPages(unittest.TestCase):
                 self.assertNotIn(list_title.split('？' if lang == 'zh' else '?')[0], title, 'it does not repeat the question of the list page')
                 items = self.section_items(h, 'larger') + self.section_items(h, 'built-in')
                 self.assertEqual(len(items), 2 * len(ids))
-                t, p = ('Spending: ', 'Past payments: ') if lang == 'en' else ('花币：', '过去的付款：')
+                t, p = ('Payments: ', 'Past payments: ') if lang == 'en' else ('付款签名：', '过去的付款：')
                 for i in range(0, len(items), 2):
                     self.assertTrue(text_of(items[i]).startswith(t) and text_of(items[i + 1]).startswith(p), items[i])
                 # each coin's card starts with its mark and name, linked to its own page (0.7.31: the link was a third bracket after the first answer)

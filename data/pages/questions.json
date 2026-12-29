@@ -72,7 +72,7 @@
   {
    "id": "exchange-upgrade",
    "h": {
-    "en": "If my coins are on an exchange, who does the post-quantum upgrade?",
+    "en": "My coins are on an exchange. Do I need to do anything for the upgrade?",
     "zh": "币放在交易所，抗量子升级要我自己做什么吗？"
    },
    "body": [
@@ -167,8 +167,8 @@
    "body": [
     {
      "p": {
-      "en": "Not decided, and no date is set. Draft BIP-361 would first stop payments to exposed address types, then require a rescue method to spend with old signatures. The evidence-graded settlement proposal freezes nothing.",
-      "zh": "还没有定，也没有启用日期。草案 BIP-361 提议先禁止往量子计算机能攻破的地址转币，之后用旧签名转出要走救援办法；「证据分级结算」提案不冻结任何币。"
+      "en": "Not decided, and no date is set. Draft BIP-361 would first stop payments to exposed address types, then require a rescue method to spend with old signatures. Another draft, evidence-graded settlement, would freeze nothing.",
+      "zh": "还没有定，也没有启用日期。草案 BIP-361 提议先禁止往量子计算机能攻破的地址转币，之后用旧签名转出要走救援办法；另一份草案「证据分级结算」主张不冻结任何币。"
      },
      "faq": true
     },
@@ -401,8 +401,8 @@
    "body": [
     {
      "label": {
-      "en": "A coin outside the top {{top_n}} must pass three tests:",
-      "zh": "市值前 {{top_n}} 名以外的，要过三项检验："
+      "en": "The three tests:",
+      "zh": "三项检验："
      },
      "list": [
       {

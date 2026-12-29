@@ -9,7 +9,7 @@
    "url": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2022/05/04/national-security-memorandum-on-promoting-united-states-leadership-in-quantum-computing-while-mitigating-risks-to-vulnerable-cryptographic-systems/",
    "quote": "with the goal of mitigating as much of the quantum risk as is feasible by 2035",
    "summary_en": "Sets 2035 as the goal for mitigating as much quantum risk as is feasible in cryptographic systems.",
-   "summary_zh": "设定目标：到 2035 年，尽可能降低密码系统面临的量子风险。",
+   "summary_zh": "设定目标：到 2035 年，尽可能降低密码学系统面临的量子风险。",
    "category": "deadline",
    "deadline_years": [
     2035
@@ -76,7 +76,7 @@
    "url": "https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf",
    "quote": "agencies are directed to submit a prioritized inventory of information systems and assets",
    "summary_en": "Directs federal agencies to submit a prioritized inventory of systems using quantum-vulnerable cryptography every year until 2035.",
-   "summary_zh": "要求联邦机构每年提交使用易受量子攻击密码的系统清单，持续到 2035 年。",
+   "summary_zh": "要求联邦机构每年提交使用易受量子攻击密码学算法的系统清单，持续到 2035 年。",
    "category": "deadline",
    "deadline_years": [
     2023,
@@ -396,7 +396,7 @@
    "url": "https://csrc.nist.gov/pubs/ir/8547/final",
    "quote": "NIST will deprecate quantum-vulnerable public-key cryptography after 2030 and disallow its use under NIST standards and guidelines after 2035.",
    "summary_en": "NIST: quantum-vulnerable public-key cryptography (RSA, ECDSA, EdDSA, DH, ECDH) deprecated after 2030 and disallowed after 2035.",
-   "summary_zh": "NIST：易受量子攻击的公钥密码（RSA、ECDSA、EdDSA、DH、ECDH）2030 年后弃用，2035 年后禁用。",
+   "summary_zh": "NIST：易受量子攻击的公钥密码学算法（RSA、ECDSA、EdDSA、DH、ECDH）2030 年后弃用，2035 年后禁用。",
    "category": "deadline",
    "deadline_years": [
     2030,

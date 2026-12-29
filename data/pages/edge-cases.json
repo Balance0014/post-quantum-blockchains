@@ -165,8 +165,8 @@
          "zh": "2"
         },
         {
-         "en": "Only contracts can check them; ordinary accounts sign with Ed25519",
-         "zh": "只有合约能验证；普通账户用 Ed25519"
+         "en": "Only contracts can check post-quantum signatures",
+         "zh": "只有合约能验证抗量子签名"
         },
         {
          "en": "A post-quantum signer on ordinary accounts",
@@ -186,8 +186,8 @@
          "zh": "3"
         },
         {
-         "en": "An open test network takes such transfers",
-         "zh": "有谁都能用的测试网接受这种转账"
+         "en": "An open test network takes post-quantum transfers",
+         "zh": "有谁都能用的测试网接受抗量子签名的转账"
         },
         {
          "en": "Mainnet",
@@ -207,12 +207,12 @@
          "zh": "2"
         },
         {
-         "en": "Its testnet registers a key, but no use of one was found",
-         "zh": "测试网能登记密钥，没找到有人用上"
+         "en": "Its testnet registers a post-quantum key; no use found",
+         "zh": "测试网能登记抗量子密钥，没找到有人用上"
         },
         {
-         "en": "Chain data that shows one in use",
-         "zh": "链上看得到有人在用"
+         "en": "Chain data that shows such a key in use",
+         "zh": "链上看得到有人用这种密钥"
         }
        ],
        [
@@ -228,8 +228,8 @@
          "zh": "不收录"
         },
         {
-         "en": "“Quantum” in the name; signatures are unchanged",
-         "zh": "名字里有「量子」，签名没换"
+         "en": "“Quantum” in the name or marketing, signatures unchanged",
+         "zh": "名字或宣传里有「量子」，签名没换"
         },
         {
          "en": "A post-quantum signature",
@@ -376,8 +376,8 @@
     "zh": "Starknet（阶段 4）和 Stellar（阶段 2）：账户合约什么时候算数"
    },
    "tl": {
-    "en": "Rule 3's one exception: on Starknet, the account contract does the signing.",
-    "zh": "规则第 3 条的唯一例外：Starknet 由账户合约负责签名。"
+    "en": "Third-party contracts set no stage. One exception: on Starknet, the account contract does the signing.",
+    "zh": "第三方合约不影响阶段。唯一例外：Starknet 由账户合约负责签名。"
    },
    "body": [
     {
@@ -396,8 +396,8 @@
       "zh": "怎么判："
      },
      "p": {
-      "en": "Rule 3: third-party contracts set no stage. Starknet is the exception: its protocol leaves signing to the account contract, so a class holders can use on mainnet makes stage 4. Its page names the author and says no audit was found.",
-      "zh": "规则第 3 条：第三方合约不影响阶段。Starknet 是例外，因为协议本来就把签名交给账户合约，所以主网上能直接用的账户类算阶段 4。页面写明作者，并标「未找到审计」。"
+      "en": "Starknet is the exception because its protocol leaves signing to the account contract, so a class holders can use on mainnet makes stage 4. Its page names the author and says no audit was found.",
+      "zh": "Starknet 是例外，因为协议本来就把签名交给账户合约，所以主网上能直接用的账户类算阶段 4。页面写明作者，并标「未找到审计」。"
      }
     },
     {
@@ -406,8 +406,8 @@
       "zh": "和 Stellar 比："
      },
      "p": {
-      "en": "Stellar’s built-in accounts sign with Ed25519. Its contracts can check ML-DSA, but coins must first move into somebody’s contract, which rule 3 does not count. It moves up when an ordinary G… account can add a post-quantum signer, planned for 2027.",
-      "zh": "Stellar 的账户是协议自带的，用 Ed25519。合约能验证 ML-DSA，但要先把币转进别人写的合约，按规则 3 不算。等 G 开头的普通账户能加抗量子签名（计划 2027 年），阶段才会上调。"
+      "en": "Stellar’s built-in accounts sign with Ed25519. Its contracts can check ML-DSA, but coins must first move into somebody’s contract, and that does not count. It moves up when an ordinary G… account can add a post-quantum signer, planned for 2027.",
+      "zh": "Stellar 的账户是协议自带的，用 Ed25519。合约能验证 ML-DSA，但要先把币转进别人写的合约，这不算。等 G 开头的普通账户能加抗量子签名（计划 2027 年），阶段才会上调。"
      }
     }
    ],
@@ -449,8 +449,8 @@
       "zh": "怎么判："
      },
      "p": {
-      "en": "A running test network counts if run by the project, on the chain's protocol and open to anyone (rule 6): Ethereum and Solana are at stage 3. Hyperliquid stays at 2 until its chain shows such keys in use (rule 8).",
-      "zh": "测试网由项目方运行、用这条链自己的协议、对所有人开放，运行期间就算数（规则 6）。所以以太坊和 Solana 在阶段 3。Hyperliquid 留在阶段 2，等链上能看到这种密钥在用（规则 8）。"
+      "en": "A running test network counts if run by the project, on the chain's protocol and open to anyone: Ethereum and Solana are at stage 3. Hyperliquid stays at 2 until its chain shows such keys in use.",
+      "zh": "测试网由项目方运行、用这条链自己的协议、对所有人开放，运行期间就算数。所以以太坊和 Solana 在阶段 3。Hyperliquid 留在阶段 2，等链上能看到这种密钥在用。"
      }
     }
    ],
@@ -486,7 +486,7 @@
       },
       {
        "en": "A project with no mainnet yet becomes post-quantum native on the day of its mainnet genesis, with a primary source, recorded in the stage history. It can be listed once it passes the three listing tests, {{mainnet_days}} days in a row among them.",
-       "zh": "主网创世即为原生抗量子链，出处记进阶段历史；过三项检验（含满 {{mainnet_days}} 天）才收录。"
+       "zh": "还没主网的项目，从主网创世那天算原生抗量子链，出处记进阶段历史；过三项检验（含满 {{mainnet_days}} 天）才收录。"
       },
       {
        "en": "A mainnet that stops producing blocks keeps its category; its network status shows that blocks have stopped.",
@@ -511,7 +511,7 @@
   {
    "id": "quantum-name",
    "h": {
-    "en": "DAC, Qubitcoin and Fhenix: \"quantum\" in the name, signatures unchanged → not listed",
+    "en": "DAC, Qubitcoin and Fhenix: \"quantum\" in the name or marketing, signatures unchanged → not listed",
     "zh": "DAC、Qubitcoin 和 Fhenix：名字或宣传里有「量子」，签名没换 → 不收录"
    },
    "body": [
@@ -629,15 +629,15 @@
       },
       {
        "text": {
-        "en": "Paper 1 gives quasi-polynomial-time quantum algorithms for lattice problems, including random search Module-LWE instances under the conditions in its abstract.",
-        "zh": "论文 1 给出格问题的准多项式时间量子算法，包括摘要所列条件下的随机的搜索型 Module-LWE 实例。"
+        "en": "Paper 1 gives a much faster quantum method for the mathematics behind lattice signatures, under the conditions in its abstract.",
+        "zh": "论文 1 给出一种快得多的量子算法，能解格密码所依赖的数学题；要满足摘要里列的条件。"
        },
        "src": [
         {
          "href": "https://github.com/anthropics/formal-math/tree/main/lattices",
          "text": {
-          "en": "Papers and proofs",
-          "zh": "论文和证明"
+          "en": "Papers (quasi-polynomial time, Module-LWE)",
+          "zh": "论文（准多项式时间、Module-LWE）"
          }
         }
        ]

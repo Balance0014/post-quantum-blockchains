@@ -17,7 +17,7 @@
  },
  "lede": {
   "en": "Pass three tests and a project is listed, free of charge. A listing is not a recommendation or a rating.",
-  "zh": "过三项检验就收录，免费，买不到。收录不代表推荐或评级。"
+  "zh": "过三项检验就收录，免费，花钱也买不来。收录不代表推荐或评级。"
  },
  "sections": [
   {
@@ -341,8 +341,8 @@
     },
     {
      "p": {
-      "en": "Each removal is recorded on the Changes page and in data/removed.json with its date, reason and source; the old address shows a short note.",
-      "zh": "每次移出都写进动态页和 data/removed.json，写明日期、原因和出处；旧地址显示一条简短说明。"
+      "en": "Each removal is recorded on the Changes page and in data/removed.json with its date, reason and source; its old page shows a short note.",
+      "zh": "每次移出都写进动态页和 data/removed.json，写明日期、原因和出处；原来的网页显示一条简短说明。"
      }
     }
    ]
@@ -474,8 +474,8 @@
          "zh": "已移出"
         },
         {
-         "en": "The Changes page and the old address",
-         "zh": "动态页和旧地址"
+         "en": "The Changes page and its old page",
+         "zh": "动态页和原来的网页"
         }
        ],
        [

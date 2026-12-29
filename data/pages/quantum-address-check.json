@@ -628,8 +628,8 @@
   {
    "id": "types",
    "h": {
-    "en": "Addresses from {chains} chains: when does each show its public key?",
-    "zh": "能查 {chains} 条链的地址：公钥什么时候公开？"
+    "en": "Addresses it can check: {chains} chains. The rule only: {rules} more",
+    "zh": "能查 {chains} 条链的地址，另有 {rules} 条只讲规则"
    },
    "faq": false,
    "body": [
@@ -669,7 +669,7 @@
       },
       {
        "en": "On Aptos, a transaction count of 0 doesn’t establish that the address has never sent a transaction, so we say we couldn’t tell.",
-       "zh": "Aptos 的计数为 0 不能证明没发过，所以会说没查到。"
+       "zh": "Aptos 的交易计数为 0，不能证明没发过，所以会说没查到。"
       }
      ]
     }
@@ -716,7 +716,7 @@
       },
       {
        "en": "“Not visible” needs current data. If we query two services, their results must agree.",
-       "zh": "「没有看到」要求数据是最新的；问两家的，两家要一致。"
+       "zh": "只有数据是最新的，才写「没有看到」；问两家的，两家要一致。"
       },
       {
        "en": "No answer, or two that differ, is always “could not check”, never “not visible”.",
@@ -724,7 +724,7 @@
       },
       {
        "en": "For Bitcoin scripts, the page reads the key itself and checks that it fits the address.",
-       "zh": "比特币的脚本，页面会读出公钥，核对它和地址对得上。"
+       "zh": "比特币脚本地址：页面读出公钥，核对它是不是这个地址的。"
       }
      ]
     },
@@ -1876,6 +1876,11 @@
     }
    ]
   }
+ ],
+ "evm_untracked": [
+  "Base",
+  "Arbitrum One",
+  "OP Mainnet"
  ],
  "evm_asked": [
   "bnb-chain",
