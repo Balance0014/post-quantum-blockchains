@@ -75,7 +75,7 @@ class Rules(unittest.TestCase):
         self.assertGreaterEqual(app.count('91'), 10)
         pages = {f.name: json.dumps(rules.fill_doc(json.loads(f.read_text(encoding='utf-8')), rules=new), ensure_ascii=False) for f in (ROOT / 'data/pages').glob('*.json')}
         for name, t in {'app.js': app, **pages, **rules.outputs(new)}.items():
-            self.assertEqual([m.group(0) for m in BY_HAND.finditer(re.sub(r'<!--.*?-->', '', t))], [], name)
+            self.assertEqual([m.group(0) for m in BY_HAND.finditer(re.sub(r'<!--/?r\b[^>]*-->', '', t))], [], name)
             self.assertNotIn('{{', re.sub(r'\$\{\{|=\{\{', '', t) if name != 'app.js' else ''.join(m.group(0) for m in rules.PLACE.finditer(t)), name)
         self.assertIn('91', rules.outputs(new)['docs/methodology.md'])
 
