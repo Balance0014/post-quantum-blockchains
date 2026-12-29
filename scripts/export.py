@@ -32,6 +32,7 @@ def csv_text(rows, fields):
 
 def outputs():
     import listing
+    import signed_by
     data = read('projects.json')
     every = data['projects']  # projects.csv keeps all of them, with a listing column
     projects = listing.listed_projects(every, read('chains.json')['chains'])  # the page, the README and the charts draw the listed ones
@@ -89,6 +90,7 @@ def outputs():
         'docs/projects.md': '\n'.join(lines)+'\n',
         'docs/signature-sizes.md': '\n'.join(sizes),
         **charts(),
+        'data/chains.json': json.dumps(signed_by.with_combo(read('chains.json')), ensure_ascii=False, indent=1) + '\n',  # the older field `combo`, from signed_by
         'README.md': readme('README.md', site_summary_en(), summary_en(projects), pinned_en(list(refs.values()))),
         'README.zh-CN.md': readme('README.zh-CN.md', site_summary_zh(), summary_zh(projects), pinned_zh(list(refs.values()))),
     }

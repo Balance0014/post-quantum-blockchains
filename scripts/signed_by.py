@@ -32,6 +32,23 @@ def kinds(r):
     return [s['kind']] + ([('classical_pq' if s['kind'] == 'one' else 'one')] if s.get('optional') else [])
 
 
+def combo(r):
+    """The older field of a row that combines schemes ("and": every part must verify), kept for its readers. Worked out here, written by scripts/export.py."""
+    return 'and' if ' + ' in r['scheme'] and len((r.get('signed_by') or {}).get('with') or []) > 1 else None
+
+
+def with_combo(doc):
+    """data/chains.json with that field on the rows that have it and on no other."""
+    for c in doc['chains']:
+        for r in c.get('sig_sets') or []:
+            k = combo(r)
+            if k:
+                r['combo'] = k
+            else:
+                r.pop('combo', None)
+    return doc
+
+
 def groups(c, classic):
     """[[where, [kinds]]] in the order a reader asks. classic: mainnet's default is a classical signature (data/holders.json)."""
     by = {}
