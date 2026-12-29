@@ -263,7 +263,7 @@
       },
       {
        "en": "A project with no mainnet yet becomes post-quantum native on the day of its mainnet genesis, with a primary source, recorded in the stage history. It is listed once that mainnet has also run for 90 days in a row.",
-       "zh": "还没有主网的项目：从主网创世那天起算原生抗量子链，要原始出处，记进阶段历史；主网连续跑满 90 天后才正式收录。"
+       "zh": "主网创世那天转为原生抗量子链，原始出处记进阶段历史；连续跑满 90 天才收录。"
       },
       {
        "en": "A mainnet that stops producing blocks keeps its category; its network status shows that blocks have stopped.",
@@ -275,7 +275,7 @@
       },
       {
        "en": "A project that has only a testnet is not listed yet. If it was designed for post-quantum signatures from the start, it can be pending listing, on a page of its own that says what is missing.",
-       "zh": "只有测试网的项目还不能收录。按抗量子设计的，可以先进「待收录」：有自己的一页，写明还差什么。"
+       "zh": "只有测试网的不收录；按抗量子设计的可先进「待收录」，有自己的一页，写明还差什么。"
       },
       {
        "en": "The category ignores the market cap and the project's own claims. The market cap decides only which chains that need upgrading are listed (the CoinGecko top {top_n}).",
