@@ -9,7 +9,8 @@ edit cannot slip through quietly. When a fact really changes, update data/golden
     python3 scripts/golden.py --online   # also check that each pinned source still shows the fact
 
 Online, a pinned file is read from raw.githubusercontent.com (no API quota) and a release through the GitHub API (with
-GITHUB_TOKEN when set). If GitHub refuses because a quota is used up, that fact is listed as not judged, not failed.
+GITHUB_TOKEN when set). If GitHub refuses because a quota is used up, or does not answer (a timeout, no connection, a 5xx), that fact is listed
+as not judged, not failed; a source that is gone (404) or shows something else fails.
 """
 import argparse
 import json
@@ -124,6 +125,11 @@ def main():
                 bad += [f'source {source_url(f["source"])} no longer shows {w!r}' for w in f['source']['contains'] if w not in text]
             except RateLimited as e:  # GitHub refused for quota: says nothing about the source, so not judged, and listed
                 limited.append(f"{f['id']}: {source_url(f['source'])} ({e})")
+            except (urllib.error.URLError, OSError) as e:  # (HTTPError is a URLError: 4xx is an answer, the source is gone)
+                if isinstance(e, urllib.error.HTTPError) and e.code < 500:
+                    bad.append(f'could not read {source_url(f["source"])}: {e}')
+                else:
+                    limited.append(f"{f['id']}: {source_url(f['source'])} ({e})")
             except Exception as e:  # any other source we cannot read is a failure: the fact is then unchecked
                 bad.append(f'could not read {source_url(f["source"])}: {e}')
         if bad:
@@ -136,7 +142,7 @@ def main():
               'in the same pull request, with a new pinned source.')
         return 1
     if limited:
-        print(f'Rate limited, not judged ({len(limited)} of {len(facts)} sources):')
+        print(f'No answer or quota used up, not judged ({len(limited)} of {len(facts)} sources):')
         for x in limited:
             print(f'  - {x}')
     read = len(facts) - len(limited)
