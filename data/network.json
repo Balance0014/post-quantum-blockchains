@@ -4607,6 +4607,87 @@
     "last_commit": "2026-12-27"
    },
    "status": "ok"
+  },
+  "nostra": {
+   "threshold_min": 10,
+   "block": {
+    "ok": true,
+    "height": 21101,
+    "time_utc": "2026-12-29T04:13:17Z",
+    "queried_at_utc": "2026-12-29T04:13:32Z",
+    "age_minutes": 0.2,
+    "source": "https://explorer.nostra.sh/api/stats",
+    "reads": 2,
+    "heights_seen": [
+     21101
+    ]
+   },
+   "code": {
+    "repo": "NostraPQ/nostra-chain",
+    "release": "v1.2.6",
+    "release_date": "2026-12-22",
+    "prerelease": false,
+    "branch": "main",
+    "commits_90d": 81,
+    "bot_commits_90d": 0,
+    "queried_at_utc": "2026-12-29T04:13:43Z",
+    "last_commit": "2026-12-22"
+   },
+   "status": "ok"
+  },
+  "lataris": {
+   "threshold_min": 10,
+   "block": {
+    "ok": true,
+    "height": 21437,
+    "time_utc": "2026-12-29T04:13:27Z",
+    "queried_at_utc": "2026-12-29T04:13:46Z",
+    "age_minutes": 0.3,
+    "source": "https://explorer.lataris.com/api/summary",
+    "reads": 2,
+    "heights_seen": [
+     21437
+    ]
+   },
+   "code": {
+    "repo": "lataris-network/lataris",
+    "release": "v0.1.1",
+    "release_date": "2026-12-14",
+    "prerelease": false,
+    "branch": "main",
+    "commits_90d": 138,
+    "bot_commits_90d": 0,
+    "queried_at_utc": "2026-12-29T04:13:59Z",
+    "last_commit": "2026-12-27"
+   },
+   "status": "ok"
+  },
+  "scruple": {
+   "threshold_min": 30,
+   "block": {
+    "ok": true,
+    "height": 7059,
+    "time_utc": "2026-12-29T04:04:19Z",
+    "queried_at_utc": "2026-12-29T04:14:03Z",
+    "age_minutes": 9.7,
+    "source": "https://electrum.scruple.money/health",
+    "reads": 2,
+    "heights_seen": [
+     7059
+    ]
+   },
+   "code": {
+    "repo": "scruple-money/scruple",
+    "release": "v0.1.1",
+    "release_date": "2026-12-22",
+    "prerelease": false,
+    "branch": "master",
+    "commits_90d": 193,
+    "bot_commits_90d": 1,
+    "queried_at_utc": "2026-12-29T04:14:18Z",
+    "last_commit": "2026-12-28"
+   },
+   "status": "ok"
   }
  }
 }
