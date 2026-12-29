@@ -2916,6 +2916,16 @@
     "en": "Mainnet launches using the same signatures",
     "zh": "主网上线，用同样的签名"
    }
+  },
+  "frostbit": {
+   "path": {
+    "1": {
+     "date": "2026-12-23",
+     "url": "https://github.com/commonstate-labs/frostbit/releases/tag/v1.1.0",
+     "en": "The project published node code for ML-DSA-65 addresses.",
+     "zh": "项目公布 ML-DSA-65 地址的节点代码。"
+    }
+   }
   }
  }
 }

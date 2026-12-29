@@ -1444,6 +1444,9 @@
      }
     ]
    }
+  },
+  "frostbit": {
+   "none": "Stage 5 needs ordinary 0x addresses to stop being the default; the project says they stay unchanged and sets no date, so there is nothing a probe could watch for yet"
   }
  }
 }

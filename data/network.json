@@ -4575,6 +4575,35 @@
     }
    ],
    "status": "ok"
+  },
+  "frostbit": {
+   "threshold_min": 10,
+   "block": {
+    "ok": true,
+    "height": 261968,
+    "time_utc": "2026-12-29T02:15:03Z",
+    "queried_at_utc": "2026-12-29T02:17:04Z",
+    "age_minutes": 2.0,
+    "source": "https://frostbit.io/rpc",
+    "reads": 2,
+    "heights_seen": [
+     261948,
+     261968
+    ],
+    "height_only": true
+   },
+   "code": {
+    "repo": "commonstate-labs/frostbit",
+    "release": "v1.1.1",
+    "release_date": "2026-12-27",
+    "prerelease": false,
+    "branch": "main",
+    "commits_90d": 32,
+    "bot_commits_90d": 0,
+    "queried_at_utc": "2026-12-29T02:17:11Z",
+    "last_commit": "2026-12-27"
+   },
+   "status": "ok"
   }
  }
 }

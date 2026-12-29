@@ -52040,6 +52040,255 @@
     "source_url": "https://falcon-fpl.com/whitepaper",
     "grade": "official"
    }
+  },
+  {
+   "id": "frostbit",
+   "zh_name": null,
+   "pinyin": [],
+   "network_status": "mainnet",
+   "layer": "L1",
+   "mcap_rank": null,
+   "unverified": [],
+   "last_reviewed": "2026-12-29",
+   "name": "FrostBit",
+   "aliases": [],
+   "ticker": "FB",
+   "kind": "upgrading",
+   "coingecko_id": null,
+   "stage": 4,
+   "stage_basis": {
+    "en": "Holders can choose a pq1 address on mainnet; the node accepts only ML-DSA-65 signatures from it. Ordinary 0x addresses stay on ECDSA.",
+    "zh": "持币人可以在主网上自选 pq1 地址，节点只接受它的 ML-DSA-65 签名。普通 0x 地址仍用 ECDSA。"
+   },
+   "basis_cite": {
+    "url": "https://github.com/commonstate-labs/frostbit/blob/68c7d65d080dc2527e077c908ee269fb854f9826/txverify/verify.go#L199-L215",
+    "label": {
+     "en": "Node code: the check of a pq1 address",
+     "zh": "节点代码：验证 pq1 地址的签名"
+    },
+    "supports": "txverify/verify.go: a transaction from a pq1 address needs an ML-DSA-65 key and signature, once v1.1 is active."
+   },
+   "algo": {
+    "en": "ML-DSA-65 (FIPS 204) in opt-in pq1 addresses; ECDSA (secp256k1) by default",
+    "zh": "自选的 pq1 地址用 ML-DSA-65（FIPS 204）；默认仍是 ECDSA（secp256k1）"
+   },
+   "algo_chips": [
+    "fips204"
+   ],
+   "consensus": {
+    "en": "Proof of Stake (PoS)",
+    "zh": "权益证明（PoS）"
+   },
+   "agility": "yes",
+   "agility_note": {
+    "en": "A holder picks ECDSA (0x) or ML-DSA-65 (pq1) by address type. An address cannot switch, and a new scheme needs a network upgrade.",
+    "zh": "持币人按地址类型选 ECDSA（0x）或 ML-DSA-65（pq1）。一个地址不能中途更换，再加新方案需要网络升级。"
+   },
+   "four": {
+    "today": {
+     "en": "Opt-in only. The project's command-line wallet can create a pq1 address, which spends with ML-DSA-65. There is no browser wallet for it yet, and ordinary 0x addresses still use ECDSA.",
+     "zh": "需自己启用。项目的命令行钱包可以创建 pq1 地址，花费时用 ML-DSA-65 签名。浏览器钱包还不支持创建，普通 0x 地址仍用 ECDSA。"
+    },
+    "watch": {
+     "en": "We found no pq1 address among FB holders or in the latest 200 transactions on 29 December 2026. Consensus votes and the vaults for coins from other chains still use classical signatures. Block data comes only from the project's own explorer. The project sells FB itself, and we did not find who is responsible for it.",
+     "zh": "2026-12-29 查 FB 持有人和最近 200 笔交易，没有看到 pq1 地址。共识投票和存放其他链资产的金库仍用传统签名。区块数据只来自项目自己的浏览器。项目方自己在卖 FB，没有找到由谁负责。"
+    },
+    "can": {
+     "en": "Create a pq1 address with the project's command-line wallet and move FB to it from the 0x address. An existing 0x address can't be converted. Keep the wallet file and its password.",
+     "zh": "用项目的命令行钱包创建 pq1 地址，再把 FB 从 0x 地址转过去。现有的 0x 地址不能直接转换。钱包文件和密码都要留好。"
+    },
+    "next": {
+     "en": "The project leaves post-quantum consensus signatures to a later stage and gives no date.",
+     "zh": "项目把共识签名换成抗量子算法放在以后的阶段，没有给出日期。"
+    }
+   },
+   "note": {
+    "en": "We found no pq1 address among FB holders or in the latest 200 transactions on 29 December 2026. Consensus votes and the vaults for coins from other chains still use classical signatures. Block data comes only from the project's own explorer. The project sells FB itself, and we did not find who is responsible for it.",
+    "zh": "2026-12-29 查 FB 持有人和最近 200 笔交易，没有看到 pq1 地址。共识投票和存放其他链资产的金库仍用传统签名。区块数据只来自项目自己的浏览器。项目方自己在卖 FB，没有找到由谁负责。"
+   },
+   "holder_can_use_today": {
+    "en": "Opt-in only. The project's command-line wallet can create a pq1 address, which spends with ML-DSA-65. There is no browser wallet for it yet, and ordinary 0x addresses still use ECDSA.",
+    "zh": "需自己启用。项目的命令行钱包可以创建 pq1 地址，花费时用 ML-DSA-65 签名。浏览器钱包还不支持创建，普通 0x 地址仍用 ECDSA。"
+   },
+   "stage_label": "Mainnet opt-in",
+   "pq_mainnet_since": {
+    "date": "2026-12-24",
+    "basis": "activation",
+    "event": {
+     "en": "pq1 addresses switched on at mainnet block 200,000.",
+     "zh": "pq1 地址在主网第 200,000 个区块启用。"
+    },
+    "source_url": "https://frostbit.io/block/200000",
+    "grade": "primary"
+   },
+   "milestones": [
+    {
+     "date": "2026-12-23",
+     "type": "code",
+     "grade": "primary",
+     "name": "FrostBit releases v1.1.0 with pq1 addresses, which are signed with ML-DSA-65, and a command-line wallet for them. The code sets the mainnet start at block 200,000.",
+     "zh": "FrostBit 发布 v1.1.0，加入用 ML-DSA-65 签名的 pq1 地址和配套的命令行钱包。代码定在主网第 200,000 个区块启用。",
+     "status": {
+      "en": "Released; switched on at mainnet on 2026-12-24",
+      "zh": "已发布；主网 2026-12-24 启用"
+     },
+     "source_url": "https://github.com/commonstate-labs/frostbit/releases/tag/v1.1.0",
+     "extra_sources": [
+      "https://github.com/commonstate-labs/frostbit/commit/47fd019",
+      "https://github.com/commonstate-labs/frostbit/blob/68c7d65d080dc2527e077c908ee269fb854f9826/protocol/upgrades.go#L40",
+      "https://blog.frostbit.io/posts/pq1-post-quantum-addresses-without-breaking-0x/"
+     ],
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "FrostBit released quantum-resistant pq1 addresses and a command-line wallet; mainnet followed a day later.",
+      "zh": "FrostBit 发布抗量子的 pq1 地址和命令行钱包，一天后主网启用。"
+     }
+    },
+    {
+     "date": "2026-12-24",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "pq1 addresses, signed with ML-DSA-65, switched on at FrostBit mainnet block 200,000. Existing 0x addresses are unchanged.",
+     "zh": "FrostBit 主网从第 200,000 个区块起可以用 pq1 地址，这种地址用 ML-DSA-65 签名。原有的 0x 地址不变。",
+     "status": {
+      "en": "Live, opt-in",
+      "zh": "已上线，自选"
+     },
+     "source_url": "https://frostbit.io/block/200000",
+     "extra_sources": [
+      "https://github.com/commonstate-labs/frostbit/blob/68c7d65d080dc2527e077c908ee269fb854f9826/protocol/upgrades.go#L40",
+      "https://github.com/commonstate-labs/frostbit/blob/68c7d65d080dc2527e077c908ee269fb854f9826/txverify/verify.go#L199-L215"
+     ],
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "FrostBit holders can now choose quantum-resistant addresses on mainnet; ordinary addresses are unchanged.",
+      "zh": "FrostBit 持币人现在可以在主网上自选抗量子地址；普通地址不变。"
+     }
+    }
+   ],
+   "latest_step": {
+    "date": "2026-12-24",
+    "text": "pq1 addresses, signed with ML-DSA-65, switched on at FrostBit mainnet block 200,000. Existing 0x addresses are unchanged.",
+    "zh": "FrostBit 主网从第 200,000 个区块起可以用 pq1 地址，这种地址用 ML-DSA-65 签名。原有的 0x 地址不变。",
+    "pq": "core",
+    "news": {
+     "en": "FrostBit holders can now choose quantum-resistant addresses on mainnet; ordinary addresses are unchanged.",
+     "zh": "FrostBit 持币人现在可以在主网上自选抗量子地址；普通地址不变。"
+    }
+   },
+   "searched": [
+    "github.com/commonstate-labs/frostbit at 68c7d65 (v1.1.1 and later documents): signature checks, upgrade heights, command-line wallet, fee rebates; not run. frostbit.io links to this repository",
+    "The project's public interface on 2026-12-29: block 200,000 at 2026-12-24 12:33 UTC; block 200,002 holds a transaction type the node refuses before the upgrade; 158 FB holders and the latest 200 transactions show no pq1 address, and the explorer's history has gaps",
+    "The first block with a readable time is 62,200, on 2026-12-14; no genesis date was found",
+    "Fee rebates: one level, 20% of the perpetual trading fee, paid in the quote coin; all 33 perpetual markets are quoted in DAI on 2026-12-29, not FB"
+   ],
+   "sources": [
+    "https://github.com/commonstate-labs/frostbit/blob/68c7d65d080dc2527e077c908ee269fb854f9826/txverify/verify.go#L199-L215",
+    "https://github.com/commonstate-labs/frostbit/blob/68c7d65d080dc2527e077c908ee269fb854f9826/protocol/upgrades.go#L40",
+    "https://github.com/commonstate-labs/frostbit/releases/tag/v1.1.0",
+    "https://frostbit.io/",
+    "https://blog.frostbit.io/posts/pq1-post-quantum-addresses-without-breaking-0x/",
+    "https://frostbit.io/docs/token-allocation/"
+   ],
+   "extra_sources": [
+    {
+     "label": "Wallet code: a new wallet is an ML-DSA-65 key",
+     "url": "https://github.com/commonstate-labs/frostbit/blob/68c7d65d080dc2527e077c908ee269fb854f9826/cmd/pq-wallet/keystore.go#L57"
+    }
+   ],
+   "sig_sets": [
+    {
+     "scheme": "ML-DSA",
+     "family": "lattice",
+     "params": "ML-DSA-65 (1952 B, 3309 B)",
+     "param_std": true,
+     "track": "std",
+     "role": "selectable",
+     "since": {
+      "en": "Mainnet block 200,000, 2026-12-24",
+      "zh": "主网第 200,000 个区块，2026-12-24"
+     },
+     "since_date": "2026-12-24",
+     "source": "https://github.com/commonstate-labs/frostbit/blob/68c7d65d080dc2527e077c908ee269fb854f9826/txverify/verify.go#L199-L215",
+     "note": {
+      "en": "Only pq1 addresses; 0x addresses accept ECDSA only.",
+      "zh": "只用于 pq1 地址；0x 地址只接受 ECDSA。"
+     },
+     "since_source": "https://frostbit.io/block/200000",
+     "level": 3,
+     "level_by": "standard"
+    }
+   ],
+   "code": {
+    "repo": "commonstate-labs/frostbit"
+   },
+   "intro": {
+    "en": "FrostBit (FB) is a layer 1 for spot and perpetual trading, with the order book on the chain. The project offers 64.5% of the FB supply for sale in ten price steps and keeps 8% for the team.",
+    "zh": "FrostBit（FB）是一条做现货和永续合约交易的一层链，订单簿在链上。项目方把 64.5% 的 FB 按十个价格逐步出售，另留 8% 给团队。"
+   },
+   "intro_sources": [
+    "https://frostbit.io/docs/token-allocation/",
+    "https://github.com/commonstate-labs/frostbit"
+   ],
+   "listing": {
+    "status": "watch",
+    "since": "2026-12-30",
+    "missing": [
+     "mainnet_90d",
+     "independent",
+     "disclosure"
+    ],
+    "eligible_on": "2027-03-14",
+    "source": "https://frostbit.io/block/62201",
+    "note": {
+     "en": "The first block with a readable time is from 14 December 2026; we found no genesis date. Block data comes only from the project's own explorer.",
+     "zh": "能读到时间的最早区块在 2026 年 12 月 14 日，没有找到创世日期。区块数据只来自项目自己的浏览器。"
+    }
+   },
+   "network": {
+    "probe": {
+     "url": "https://frostbit.io/rpc",
+     "steps": [
+      {
+       "url": "https://frostbit.io/rpc",
+       "method": "POST",
+       "body": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_blockNumber",
+        "params": []
+       },
+       "extract": {
+        "height": "result"
+       }
+      }
+     ],
+     "height_fmt": "hex",
+     "height_only": true
+    },
+    "block_interval_s": null,
+    "block_interval_source": null,
+    "source_kind": "project",
+    "probe_source": "The project's own public interface; its block time is not in a standard unit there.",
+    "view_url": "https://frostbit.io/"
+   },
+   "migration": {
+    "value": "available",
+    "en": "A holder can send FB from a 0x address to a new pq1 address. A 0x address cannot be converted in place.",
+    "zh": "持币人可以把 FB 从 0x 地址转到新的 pq1 地址。0x 地址不能原地转换。",
+    "source_url": "https://blog.frostbit.io/posts/pq1-post-quantum-addresses-without-breaking-0x/",
+    "grade": "primary",
+    "date": "2026-12-24"
+   },
+   "audit": {
+    "value": "none_found",
+    "en": "No external audit was found in the project's repository, documents or blog.",
+    "zh": "在项目的代码库、文档和博客里没有找到外部审计。",
+    "source_url": "https://github.com/commonstate-labs/frostbit",
+    "grade": "primary"
+   }
   }
  ],
  "not_listed_reasons": {

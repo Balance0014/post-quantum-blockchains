@@ -4861,6 +4861,34 @@
      "quote": "50% of each fee is burned"
     }
    ]
+  },
+  "frostbit": {
+   "name": "FrostBit",
+   "basis": "fetched",
+   "checked_at": "2026-12-29",
+   "consensus": "PoS",
+   "consensus_detail": "Validators lock at least 32 FB and share block rewards and fees",
+   "supply_cap": 200000000,
+   "issuance": "capped-emission",
+   "burn": true,
+   "issuance_detail": "Hard cap of 200 million FB: 150 million existed at genesis and 50 million is paid out for producing blocks, 1 FB a block, halving every 25 million blocks. The project offers 129 million of the genesis coins for sale.",
+   "evidence": [
+    {
+     "field": "consensus",
+     "url": "https://github.com/commonstate-labs/frostbit/blob/68c7d65d080dc2527e077c908ee269fb854f9826/README.md",
+     "quote": "32 FB minimum"
+    },
+    {
+     "field": "supply_cap",
+     "url": "https://frostbit.io/docs/token-allocation/",
+     "quote": "fixed hard cap of 200,000,000 tokens"
+    },
+    {
+     "field": "burn",
+     "url": "https://frostbit.io/docs/economic-model/",
+     "quote": "A final FAIL burns it"
+    }
+   ]
   }
  }
 }

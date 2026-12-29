@@ -4983,5 +4983,44 @@
    "zh": "Falcon-512（测试网）"
   },
   "classic": null
+ },
+ "frostbit": {
+  "today": {
+   "en": "Opt-in only. The project's command-line wallet can create a pq1 address, which spends with ML-DSA-65. There is no browser wallet for it yet, and ordinary 0x addresses still use ECDSA.",
+   "zh": "需自己启用。项目的命令行钱包可以创建 pq1 地址，花费时用 ML-DSA-65 签名。浏览器钱包还不支持创建，普通 0x 地址仍用 ECDSA。"
+  },
+  "signs": {
+   "en": "ECDSA (secp256k1) by default; ML-DSA-65 if you opt in",
+   "zh": "默认 ECDSA（secp256k1）；可自选 ML-DSA-65"
+  },
+  "signal": {
+   "en": "The project leaves post-quantum consensus signatures to a later stage and gives no date.",
+   "zh": "项目把共识签名换成抗量子算法放在以后的阶段，没有给出日期。"
+  },
+  "action": {
+   "en": "Create a pq1 address with the project's command-line wallet and move FB to it from the 0x address. An existing 0x address can't be converted. Keep the wallet file and its password.",
+   "zh": "用项目的命令行钱包创建 pq1 地址，再把 FB 从 0x 地址转过去。现有的 0x 地址不能直接转换。钱包文件和密码都要留好。"
+  },
+  "stage": 4,
+  "answer": {
+   "en": "You can opt in with the project's command-line wallet; ordinary addresses still use ECDSA.",
+   "zh": "可以用项目的命令行钱包启用；普通地址仍用 ECDSA。"
+  },
+  "classic": {
+   "default": {
+    "zh": "ECDSA（secp256k1）",
+    "en": "ECDSA (secp256k1)"
+   }
+  },
+  "where": {
+   "en": "The project's command-line wallet, pq-wallet",
+   "zh": "项目的命令行钱包 pq-wallet",
+   "src": [
+    {
+     "n": "",
+     "url": "https://github.com/commonstate-labs/frostbit/releases/tag/v1.1.1"
+    }
+   ]
+  }
  }
 }

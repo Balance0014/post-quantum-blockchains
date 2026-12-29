@@ -3,10 +3,10 @@
  "kind": "corrections",
  "version": "0.7.52",
  "title": {
-  "en": "Falcon PL is pending listing; a second Ethereum test network",
-  "zh": "Falcon PL 列入待收录；以太坊第二个抗量子开发网络"
+  "en": "Falcon PL and FrostBit are pending listing; a second Ethereum test network",
+  "zh": "Falcon PL 和 FrostBit 列入待收录；以太坊第二个抗量子开发网络"
  },
- "about": "Falcon PL's wallet and node code were read at fixed commits, and its testnet was asked which signature scheme it runs. The Ethereum network's specification and settings were read on its own pages. Not written by the patrol.",
+ "about": "Falcon PL's wallet and node code were read at fixed commits, and its testnet was asked which signature scheme it runs. The Ethereum network's specification and settings were read on its own pages. FrostBit's node code was read at a fixed commit, and its mainnet was asked for the block that switched pq1 addresses on. Not written by the patrol.",
  "chains": [
   {
    "chain": "falcon-pl",
@@ -19,6 +19,20 @@
      "field": "data",
      "en": "Added on 30 Dec 2026. Entered as pending listing at stage 3: transfers are signed with Falcon-512, but only its public testnet is running.",
      "zh": "2026-12-30 收录。列入待收录，阶段 3：转账用 Falcon-512 签名，但目前只有公开测试网在运行。"
+    }
+   ]
+  },
+  {
+   "chain": "frostbit",
+   "short": {
+    "en": "pending listing",
+    "zh": "待收录"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added on 30 Dec 2026. Entered as pending listing at stage 4: holders can choose ML-DSA-65 addresses on mainnet, but 90 days in a row are not confirmed yet.",
+     "zh": "2026-12-30 收录。列入待收录，阶段 4：持币人可以在主网上自选 ML-DSA-65 地址，但连续运行 90 天还没有确认。"
     }
    ]
   },
