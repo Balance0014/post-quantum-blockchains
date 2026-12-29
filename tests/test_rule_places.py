@@ -4,8 +4,7 @@ and one was changed without the others: thirteen contradictions, found by an out
 This finds every sentence that states one of the rules below, by its words, and compares them with the ones somebody last read side by side
 (tests/rule_places.json). Changed, added or gone: it fails and prints all the places of that rule. Read them together, correct what differs, then
     python3 -B tests/test_rule_places.py --read <rule> [<rule> ...]
-records that they were read. A rule that moved to data/rules.json (0.7.54) is read there: the copies scripts/export.py writes into docs/ and the forms are left out.
- It cannot tell whether two sentences agree; it makes sure nobody changes one without seeing the rest.
+records that they were read. It cannot tell whether two sentences agree; it makes sure nobody changes one without seeing the rest.
 Who receives an address has a check of its own that reads the script (tests/test_address_check.py)."""
 import hashlib
 import json
@@ -17,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BOOK = ROOT / 'tests/rule_places.json'
-FILES = re.compile(r'data/rules\.json$|scripts/site/(?:app|say)\.js$|scripts/(?:build_site|listing|intake|embeds)\.py$|data/pages/[^/]+\.json$|docs/(?:stages|methodology|projects|replies)\.md$'
+FILES = re.compile(r'scripts/site/(?:app|say)\.js$|scripts/(?:build_site|listing|intake|embeds)\.py$|data/pages/[^/]+\.json$|docs/(?:stages|methodology|projects|replies)\.md$'
                    r'|README(?:\.zh-CN)?\.md$|CONTRIBUTING\.md$|\.github/ISSUE_TEMPLATE/')
 STRING = re.compile(r'"(?:\\.|[^"\\])*"|`(?:\\.|[^`\\])*`|\'(?:\\.|[^\'\\])*\'')
 RULES = {
@@ -45,7 +44,7 @@ def passage(text, at, name):
 
 def places():
     names = [f for f in subprocess.run(['git', 'ls-files'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.splitlines() if FILES.match(f)]
-    texts = {f: re.sub(r'(<!--r:[^>]*-->).*?(<!--/r-->)', r'\1\2', (ROOT / f).read_text(encoding='utf-8')) for f in names}
+    texts = {f: (ROOT / f).read_text(encoding='utf-8') for f in names}
     return {r: {(f, passage(t, m.start(), f)): t.count('\n', 0, m.start()) + 1 for f, t in texts.items() for m in re.finditer(q, t)} for r, q in RULES.items()}
 
 
@@ -57,7 +56,7 @@ class RulePlaces(unittest.TestCase):
     def test_a_rule_is_never_changed_in_one_place_unread_in_the_others(self):
         read, now, out = json.loads(BOOK.read_text(encoding='utf-8')), places(), []
         for r, found in now.items():
-            self.assertTrue(found, f'{r}: the words that find this rule find it nowhere; correct them')
+            self.assertGreaterEqual(len({f for f, _ in found}), 2, f'{r}: the words that find this rule find it in fewer than two files; correct them')
             have, had = {key(f, w): (f, n, w) for (f, w), n in found.items()}, set(read.get(r, []))
             if set(have) == had:
                 continue

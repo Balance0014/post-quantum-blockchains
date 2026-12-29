@@ -257,7 +257,7 @@ const UI = {
     tracker: "Tracker",
     sub_h: "Chain missing?", cl_h: "Report an error or a missing chain", cl_p: "Both go through a GitHub issue with a primary source.",
     f_by: "By ", f_onx: "@balance0014 on X", foot_btn_fix: "Report an error", foot_btn_submit: "Submit a project", foot_btn_repo: "Open the repository",
-    foot_cite: (v, d) => `Version ${v}, ${d}. Data CC BY 4.0, code PolyForm Shield 1.0.0.`, foot_cite_link: "How to cite", foot_log: "Code changelog",
+    foot_cite: (v, d) => `Version ${v}, ${d}. Data CC BY 4.0, scripts MIT.`, foot_cite_link: "How to cite", foot_log: "Code changelog",
     how_h: "How stages are assigned", toc: "On this page", gl_h: "Glossary", gl_p: "", gl_cols: ["Term", "In one line"], gl_moved: "Every term the site uses, in one line each, is on the questions page", ec_more: "how we rate the hard ones", tp_updated: (d) => `Last updated ${d}`,
     nav_att: "Quantum attention", flame_t: (x) => `Posts on X about quantum: the last 7 days are ${x.toFixed(1)} times the 52-week average`, nav_att_s: "Attention", at_week: (a) => `the week of ${a}`, at_span: (a, b) => `${a} to ${b}`,
     at_h: (d) => `Quantum attention on X, 7 days to ${d}`, at_sc_h: "How many are on topic",
@@ -367,7 +367,7 @@ const UI = {
     of_open: "Read the original", of_dl: "Download the timeline (JSON)",
     of_hero: "NIST's final transition plan (IR 8547, October 2026): quantum-vulnerable signatures like Bitcoin's and Ethereum's ECDSA are deprecated after 2030 and disallowed in NIST standards after 2035.",
     of_hero_src: (d) => `Source: NIST IR 8547, final version, ${d}`,
-    of_lad_h: "Deadlines by country", of_chk: (d, more) => `Every quote checked against its original document on ${d}${more.map(([n, x]) => `; ${n}: ${x}`).join("")}.`,
+    of_lad_h: "Deadlines by country", of_chk: (d) => `Every quote checked against its original document on ${d}.`,
     of_done: (p, w) => `${p} · done by ${w}`, of_kind: { start: "Start migrating", deprecated: "Deprecated", complete: "Transition complete by", disallow: "Disallowed" }, of_this_year: "this year",
     of_tick: "Each column is one year", of_cap: (y, m, end) => end ? `End ${y}` : `${MONTHS_EN[m - 1].slice(0, 3)} ${y}`,
     of_day: { day: (d) => d, month: (d, y, m) => `${d} (the document says from ${MONTHS_EN[m - 1]} ${y})`, end: (d, y) => `${d} (the end of ${y})`, year: (d, y) => `${d} (the document says only ${y}; drawn at the end of it)` },
@@ -381,8 +381,8 @@ const UI = {
     more_cards: [["milestones/", "Milestone timeline", "When each chain's post-quantum signatures reached mainnet, and every milestone by month."], ["method/", "Method", "The six stages and the evidence each one needs."], ["data/", "Data", "Every table as CSV or JSON, an API, and llms.txt for AI tools."], ["data/#cite", "Cite and share", "A ready citation, the credit line and embed code."], ["about/#contact", "Contact", "Report an error, request a listing or ask a question on GitHub."], ["about/", "About", "Who builds the tracker, and the rules it keeps."]],
     pulse: (d) => `Data to ${d}`, pulse_t: "Moves on when new counts are merged",
     new_b: "New", new_t: (d) => `Added to the tracker on ${d}`,
-    wl_h: "Pending listing", wl_p: (w, n) => `Projects submitted to us, or found by us, that do not pass all three tests below yet. When one passes all three, we check it ourselves, and only then does it join the table. Nothing moves up by itself. These ${w} are not among the ${n} chains in the table.`, wl_rules: "How a project gets listed", wl_rules2: "The three tests in detail", wl_cols: ["Chain", "Node code public", "Mainnet producing blocks", "{{mainnet_days}} days in a row"], wl_code: "Node code", wl_main: "Mainnet", wl_90: "{{mainnet_days}} days in a row", wl_yes: "Yes", wl_nocode: "Not public", wl_nomain: "No mainnet yet", wl_wait: "Starts with the mainnet", wl_check: "Being checked again", wl_met: "{{mainnet_days}} days reached", wl_n: (n, d) => `${n} / {{mainnet_days}} days · ${d ? `complete ${d}` : "our check comes next"}`, wl_tag: "Pending listing", nf_watch_h: (q) => `“${q}” is not in the table.`, nf_watch_p: "Pending listing, not listed yet:", mk_watch: "is pending listing and not listed yet, so this maker does not draw it. It offers listed chains only. The image below is the default one.", mk_watch_go: "Open its page",
-    wl_eta: (d) => ` (possible from ${d})`, wl_more: (n) => `Show ${n} more`, wl_crit: { code: "Public code that matches the running network", mainnet_90d: "Our check that mainnet has run for {{mainnet_days}} days in a row", independent: "Verifiable independent evidence", represents: "The submitter speaks for the project", disclosure: "Team and token allocation disclosures" },
+    wl_h: "Pending listing", wl_p: (w, n) => `Projects submitted to us, or found by us, that do not pass all three tests below yet. When one passes all three, we check it ourselves, and only then does it join the table. Nothing moves up by itself. These ${w} are not among the ${n} chains in the table.`, wl_rules: "How a project gets listed", wl_rules2: "The three tests in detail", wl_cols: ["Chain", "Node code public", "Mainnet producing blocks", "90 days in a row"], wl_code: "Node code", wl_main: "Mainnet", wl_90: "90 days in a row", wl_yes: "Yes", wl_nocode: "Not public", wl_nomain: "No mainnet yet", wl_wait: "Starts with the mainnet", wl_check: "Being checked again", wl_met: "90 days reached", wl_n: (n, d) => `${n} / 90 days · ${d ? `complete ${d}` : "our check comes next"}`, wl_tag: "Pending listing", nf_watch_h: (q) => `“${q}” is not in the table.`, nf_watch_p: "Pending listing, not listed yet:", mk_watch: "is pending listing and not listed yet, so this maker does not draw it. It offers listed chains only. The image below is the default one.", mk_watch_go: "Open its page",
+    wl_eta: (d) => ` (possible from ${d})`, wl_more: (n) => `Show ${n} more`, wl_crit: { code: "Public code that matches the running network", mainnet_90d: "Our check that mainnet has run for 90 days in a row", independent: "Verifiable independent evidence", represents: "The submitter speaks for the project", disclosure: "Team and token allocation disclosures" },
     wc_h: "Pending listing, not listed yet.", wc_p: (d) => `Since ${d}. The stage below is provisional, based on the project's public material. We have not confirmed it. It is not counted in the table, the charts or any total on this site.`, wc_status: "Status", wc_found: "What we found", wc_miss: "Missing for listing", wc_not: "Listing is not a recommendation or a rating.", wc_rules: "The listing rules", wc_fix: "Something wrong here? Tell us",
     upd: (d) => `Updated ${d}`, err_t: "Part of this page did not work as it should.", err_l: "Report a problem", err_x: "Dismiss",
     asof: (a) => `Data as of ${a}`, asof_net: (n) => `network data as of ${n}`, asof_src: "each chain page shows when its sources were checked", asof_more: "About the dates",
@@ -544,7 +544,7 @@ const UI = {
     sigs_pre: { rb: "The same attack weakened the other Rainbow parameter sets too; no attack on the parameter sets RAQ uses now has been published.", dil: "NIST based ML-DSA (FIPS 204) on CRYSTALS-Dilithium. This version predates the standard and is not interoperable with ML-DSA.", fal: "NIST is basing FN-DSA (FIPS 206) on Falcon. This version predates the standard and is not interoperable with FN-DSA.", sph: "NIST based SLH-DSA (FIPS 205) on SPHINCS+. This version predates the standard and is not interoperable with SLH-DSA." }, sigs_pre_sum: (n) => `All ${n} current parameter sets are pre-standard versions, not compatible with the NIST standards`,
     sigs_none_impl: "No verifiable post-quantum signature implementation found.",
     nt_h: "Limits found while checking", k_where: "Where it works", k_which: "Which coin", k_std: "Standard and attacks", std_is: "NIST standard", std_nopar: "parameters not stated", std_conf: "Standard sizes, unverified FIPS 204 conformance", std_none: "no published attack found", std_none_p: "no published break of these parameter sets found", std_none_o: "no published attack found on the others", std_hit: "a published attack exists", tl_own: "Project statement", tl_tech: "Technical details", sigs_more: (n) => `Show ${n} more sets`,
-    sgn_t: { one: "a payment can take 1 post-quantum signature", both: "a payment can take a classical and a post-quantum signature", pqs: "a payment can take 2 post-quantum signatures", proof: "a payment can take a proof, not a signature", classical: "classical signatures only on mainnet", unknown: "signatures per payment not confirmed" },
+    sgn_t: { one: "a payment can take 1 post-quantum signature", both: "a payment can take a classical and a post-quantum signature", pqs: "a payment can opt for 2 post-quantum signatures", proof: "a payment can take a proof, not a signature", classical: "classical signatures only on mainnet", unknown: "signatures per payment not confirmed" },
     sgn_math: " The chain's page says whether the two rest on the same kind of math.", sgn_same: (l) => ` Same math: ${l}.`, sgn_diff: (l) => ` Different math: ${l}.`,
     sgn_looked: (t) => `How many signatures one payment needs is not confirmed. ${t}`,
     sigs_h: "Signature details", sigs_ds: "Source of the date", sigs_prop: "Proposed", sigs_when: "Schedule", sigs_date_when: "Date or schedule", sigs_cols: ["Scheme", "Parameters", "Role", "Since", "Published break", "Source"], sigs_notsig: "Not a signature scheme", sigs_tip_mv: "First number: field size. Then the variable counts.", sigs_tip_and: "One transaction carries both signatures, and both must verify.", sigs_tip_hy: "One transaction carries all the signatures, and all must verify.", sigs_combo: { classical_pq: "Classical + post-quantum", pq_pq: "2 post-quantum signatures", classical_pq_pq: "Classical + 2 post-quantum", math: (same) => same ? " (same math)" : " (different math)", un: "Combination (verification rule unconfirmed)" }, sigs_tag: { genesis: "Genesis", fork: "Network upgrade" }, src_w: "Source", sigs_src: { code: "Code", paper: "Paper", doc: "Docs" },
@@ -676,7 +676,7 @@ const UI = {
     tracker: "本站",
     sub_h: "漏了哪条链？", cl_h: "提交纠错或缺失的链", cl_p: "都通过 GitHub issue 提交，附原始出处。",
     f_by: "作者 ", f_onx: "X 上的 @balance0014", foot_btn_fix: "提交纠错", foot_btn_submit: "申请收录", foot_btn_repo: "打开代码库",
-    foot_cite: (v, d) => `版本 ${v}，${d}。数据采用 CC BY 4.0 许可，程序采用 PolyForm Shield 1.0.0 许可。`, foot_cite_link: "如何引用", foot_log: "代码更新记录",
+    foot_cite: (v, d) => `版本 ${v}，${d}。数据采用 CC BY 4.0 许可，脚本采用 MIT 许可。`, foot_cite_link: "如何引用", foot_log: "代码更新记录",
     how_h: "阶段判定方法", toc: "本页目录", gl_h: "术语表", gl_p: "", gl_cols: ["术语", "一句话解释"], gl_moved: "全站用到的术语，每个一句话解释，在常见问题页", ec_more: "难判的几条，我们怎么判", tp_updated: (d) => `更新于 ${d}`,
     nav_att: "量子关注度", flame_t: (x) => `X 上的量子帖子：近 7 天是过去 52 周平均的 ${x.toFixed(1)} 倍`, nav_att_s: "量子关注度", at_week: (a) => `${a} 起的一周`, at_span: (a, b) => `${a} 至 ${b}`,
     at_h: (d) => `X 上的量子讨论，截至 ${d} 的 7 天`, at_sc_h: "有多少切题",
@@ -786,7 +786,7 @@ const UI = {
     of_open: "看原文", of_dl: "下载时间线（JSON）",
     of_hero: "NIST 定稿迁移计划（IR 8547，2026 年 10 月）：ECDSA 等易受量子攻击的签名（比特币、以太坊使用的正是 ECDSA）2030 年后弃用（还能用，但不鼓励），2035 年后在 NIST 标准中禁用。",
     of_hero_src: (d) => `出处：NIST IR 8547 定稿，${d}`,
-    of_lad_h: "各国的期限", of_chk: (d, more) => `引文均已对照原文核对：${d}${more.map(([n, x]) => `；${n} ${x}`).join("")}。`,
+    of_lad_h: "各国的期限", of_chk: (d) => `每条引文均已对照原文核对，核对日期 ${d}。`,
     of_done: (p, w) => `${p} · ${w}前换完`, of_kind: { start: "开始迁移", deprecated: "弃用", complete: "迁移完成期限", disallow: "禁用" }, of_this_year: "今年",
     of_tick: "两条竖线之间是一年", of_cap: (y, m, end) => end ? `${y} 年底` : `${y} 年 ${m} 月`,
     of_day: { day: (d) => d, month: (d, y, m) => `${d}（文件写的是 ${y} 年 ${m} 月起）`, end: (d, y) => `${d}（${y} 年底）`, year: (d, y) => `${d}（文件只写了 ${y} 年，按年底画）` },
@@ -800,8 +800,8 @@ const UI = {
     more_cards: [["milestones/", "里程碑时间线", "每条链的抗量子签名哪天上了主网，以及按月的全部里程碑。"], ["method/", "方法说明", "六个阶段，以及每个阶段需要什么证据。"], ["data/", "数据", "每张表都有 CSV 和 JSON、接口，以及给 AI 用的 llms.txt。"], ["data/#cite", "引用和分享", "现成的引用格式、署名和嵌入代码。"], ["about/#contact", "联系", "在 GitHub 上纠错、申请收录或提问。"], ["about/", "关于", "谁在做这个进度表，以及它守的规矩。"]],
     pulse: (d) => `数据截至 ${d}`, pulse_t: "并入新计数时随之更新",
     new_b: "新收录", new_t: (d) => `${d} 收录`,
-    wl_h: "待收录名单", wl_p: (w, n) => `别人提交的，或我们自己找到的，还没有满足全部三个条件。都满足后由我们核实，核实通过才进主表，不会自动进。这 ${w} 条不算在主表的 ${n} 条里。`, wl_rules: "怎样才能被收录", wl_rules2: "三个条件的详细说明", wl_cols: ["链", "节点代码公开", "主网在出块", "连续运行满 {{mainnet_days}} 天"], wl_code: "节点代码", wl_main: "主网出块", wl_90: "连续 {{mainnet_days}} 天", wl_yes: "是", wl_nocode: "没公开", wl_nomain: "主网还没上线", wl_wait: "主网上线后开始算", wl_check: "重新核对中", wl_met: "已满 {{mainnet_days}} 天", wl_n: (n, d) => `${n} / {{mainnet_days}} 天 · ${d ? `${d} 满` : "等我们核实"}`, wl_tag: "待收录", nf_watch_h: (q) => `主表里没有「${q}」。`, nf_watch_p: "在待收录名单里，还没正式收录：", mk_watch: "在待收录名单里，还没正式收录，所以这里不能出图，只能选已收录的链。下面是默认的图。", mk_watch_go: "打开它的页面",
-    wl_eta: (d) => `（${d} 起可以核实）`, wl_more: (n) => `再显示 ${n} 条`, wl_crit: { code: "代码公开，且说得清和正在跑的网络对应", mainnet_90d: "由我们核实主网已连续运行满 {{mainnet_days}} 天", independent: "至少一个不属于项目方、任何人能查到的证明", represents: "提交人能代表项目", disclosure: "谁负责、有没有预售、团队留币" },
+    wl_h: "待收录名单", wl_p: (w, n) => `别人提交的，或我们自己找到的，还没有满足全部三个条件。都满足后由我们核实，核实通过才进主表，不会自动进。这 ${w} 条不算在主表的 ${n} 条里。`, wl_rules: "怎样才能被收录", wl_rules2: "三个条件的详细说明", wl_cols: ["链", "节点代码公开", "主网在出块", "连续运行满 90 天"], wl_code: "节点代码", wl_main: "主网出块", wl_90: "连续 90 天", wl_yes: "是", wl_nocode: "没公开", wl_nomain: "主网还没上线", wl_wait: "主网上线后开始算", wl_check: "重新核对中", wl_met: "已满 90 天", wl_n: (n, d) => `${n} / 90 天 · ${d ? `${d} 满` : "等我们核实"}`, wl_tag: "待收录", nf_watch_h: (q) => `主表里没有「${q}」。`, nf_watch_p: "在待收录名单里，还没正式收录：", mk_watch: "在待收录名单里，还没正式收录，所以这里不能出图，只能选已收录的链。下面是默认的图。", mk_watch_go: "打开它的页面",
+    wl_eta: (d) => `（${d} 起可以核实）`, wl_more: (n) => `再显示 ${n} 条`, wl_crit: { code: "代码公开，且说得清和正在跑的网络对应", mainnet_90d: "由我们核实主网已连续运行满 90 天", independent: "至少一个不属于项目方、任何人能查到的证明", represents: "提交人能代表项目", disclosure: "谁负责、有没有预售、团队留币" },
     wc_h: "待收录，尚未正式收录。", wc_p: (d) => `${d} 起。下面的阶段是按项目公开的材料暂定的，本站还没有确认。它不计入本站的主表、图表和任何总数。`, wc_status: "状态", wc_found: "我们查到的", wc_miss: "收录还缺", wc_not: "收录不代表推荐，也不是对项目的评级。", wc_rules: "收录规则", wc_fix: "这里有问题？告诉我们",
     upd: (d) => `更新于 ${d}`, err_t: "本页有部分功能没能正常运行。", err_l: "报告问题", err_x: "关闭",
     asof: (a) => `数据截至 ${a}`, asof_net: (n) => `网络数据截至 ${n}`, asof_src: "各链出处的核对日期见各自页面", asof_more: "日期说明",
@@ -961,7 +961,7 @@ const UI = {
     sigs_pre: { rb: "这项攻击也削弱了 Rainbow 的其他参数集，但针对 RAQ 现用参数的攻击尚未公开。", dil: "NIST 以 CRYSTALS-Dilithium 为基础制定了 ML-DSA（FIPS 204）。这个版本早于标准，与 ML-DSA 不兼容。", fal: "NIST 正以 Falcon 为基础制定 FN-DSA（FIPS 206）。这个版本早于标准，与 FN-DSA 不兼容。", sph: "NIST 以 SPHINCS+ 为基础制定了 SLH-DSA（FIPS 205）。这个版本早于标准，与 SLH-DSA 不兼容。" }, sigs_pre_sum: (n) => `现用的 ${n} 个参数集都是标准前版本，与 NIST 正式标准不兼容`,
     sigs_none_impl: "未找到可核实的抗量子签名实现。",
     nt_h: "核对时发现的限制", k_where: "哪里能用", k_which: "指哪种币", k_std: "标准和攻击", std_is: "NIST 标准", std_nopar: "参数没写明", std_conf: "长度同标准，没有证据表明就是 FIPS 204", std_none: "没查到公开的攻击", std_none_p: "没查到针对这几组参数的公开破解", std_none_o: "其余没查到公开的攻击", std_hit: "已有公开的攻击", tl_own: "项目自己说的", tl_tech: "技术细节", sigs_more: (n) => `显示其余 ${n} 组`,
-    sgn_t: { one: "一个抗量子签名就够", both: "传统加抗量子一起签（能用）", pqs: "两种抗量子一起签（能用）", proof: "付款用证明，不用签名", classical: "主网只用传统签名", unknown: "一笔账要几个签名，没查到" },
+    sgn_t: { one: "一个抗量子签名就够", both: "传统加抗量子一起签（能用）", pqs: "两种抗量子一起签（可选）", proof: "付款用证明，不用签名", classical: "主网只用传统签名", unknown: "一笔账要几个签名，没查到" },
     sgn_math: "这两种的数学基础相同还是不同，链页上写明。", sgn_same: (l) => `数学基础相同的：${l}。`, sgn_diff: (l) => `数学基础不同的：${l}。`,
     sgn_looked: (t) => `一笔账要几个签名，没查到。${t}`,
     sigs_h: "签名算法明细", sigs_ds: "日期出处", sigs_prop: "提出", sigs_when: "排期", sigs_date_when: "日期或排期", sigs_cols: ["算法", "参数集", "角色", "起用", "已公开的攻击", "出处"], sigs_notsig: "不是签名算法", sigs_tip_mv: "第一个数是域的大小，后面是变量个数。", sigs_tip_and: "一笔交易同时带两个签名，两个都通过才有效。", sigs_tip_hy: "一笔交易同时带多个签名，全部通过才有效。", sigs_combo: { classical_pq: "传统加抗量子一起签", pq_pq: "两种抗量子一起签", classical_pq_pq: "传统加两种抗量子一起签", math: (same) => same ? "（数学基础相同）" : "（数学基础不同）", un: "组合（验证方式未确认）" }, sigs_tag: { genesis: "创世", fork: "网络升级" }, src_w: "出处", sigs_src: { code: "代码", paper: "论文", doc: "文档" },
@@ -1093,7 +1093,7 @@ Object.assign(UI.en, {
   lic_icons: "Chain icons belong to their projects; each source is in data/icons.json. No clear source, no icon.",
   charts_h: "Charts",
   emb_page_h: "Embed this chain", emb_page_p: "", emb_more: "More embeds and the license",
-  lic_h: "License", lic_p: ["Quote it, embed it, build on the data with credit.", "Don't use the code to run a competing site.", "Data, charts, text: CC BY 4.0 from version 0.6.0.", "Code: PolyForm Shield 1.0.0 from version 0.7.54, MIT before."],
+  lic_h: "License", lic_p: "Data, charts, text: CC BY 4.0 from version 0.6.0. Scripts: MIT. Credit is the condition.",
   lic_list: ["Show the credit line where the data is shown, or use the badge or card. Not only in a footer.", "Optional: tell us about your use in a “Used by” issue, and we list it in the README."],
   lic_ask: "Ask in a GitHub issue", lic_credit: "Credit to show", lic_other: "Questions? Ask in a GitHub issue. Version 0.5.x was CC BY-NC 4.0 with two additional permissions, and copies of 0.5.x stay under those terms; copies of 0.5.0 and earlier may keep the credit they were published with. Versions up to 0.4.0 are CC BY 4.0.", lic_reg: "Tell us you use it", lic_full: "Full license",
   credit: "Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014)",
@@ -1134,7 +1134,7 @@ Object.assign(UI.zh, {
   lic_icons: "链的图标归各项目所有，出处见 data/icons.json。没有明确出处就不放图标。",
   charts_h: "图表",
   emb_page_h: "嵌入这条链", emb_page_p: "", emb_more: "更多嵌入方式和授权说明",
-  lic_h: "授权", lic_p: ["引用、嵌入、用数据都欢迎，写明出处；不许拿程序去做同类网站。", "数据、图表、文字：0.6.0 版起用 CC BY 4.0。", "程序：0.7.54 版起用 PolyForm Shield 1.0.0，之前是 MIT。"],
+  lic_h: "授权", lic_p: "0.6.0 版起：数据、图表、文字用 CC BY 4.0，脚本用 MIT。条件只有署名。",
   lic_list: ["在用到数据的地方显示署名，或直接用徽章或卡片。不要只放在页脚。", "自愿：开一个「Used by」issue 告诉我们你在用，我们会列在 README 里。"],
   lic_ask: "在 GitHub issue 里联系", lic_credit: "要显示的署名", lic_other: "有问题在 GitHub issue 里联系。0.5.x 版是 CC BY-NC 4.0 加两项额外许可，0.5.x 的副本仍按当时的条款；0.5.0 及更早的副本可以沿用当时的署名。0.4.0 及更早的版本是 CC BY 4.0。", lic_reg: "告诉我们你在用", lic_full: "完整许可条款",
   credit: "出处：抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014）",
@@ -1142,17 +1142,17 @@ Object.assign(UI.zh, {
 const DEFS = {
   en: {
     pqsig: "A digital signature designed to resist attacks by large quantum computers, such as ML-DSA, Falcon or SLH-DSA. A holder signs with one to authorize a transfer.",
-    f_group: "We group chains by whether they have a mainnet and whether that mainnet launched with post-quantum signatures by default. Chains that need upgrading: mainnet launched with classical signatures. Post-quantum native: post-quantum by default since genesis. Pre-mainnet: testnet or devnet only, designed for post-quantum signatures from the start; pending listing until the mainnet has run for {{mainnet_days}} days.",
+    f_group: "We group chains by whether they have a mainnet and whether that mainnet launched with post-quantum signatures by default. Chains that need upgrading: mainnet launched with classical signatures. Post-quantum native: post-quantum by default since genesis. Pre-mainnet: testnet or devnet only, designed for post-quantum signatures from the start; pending listing until the mainnet has run for 90 days.",
     cat: { needs_upgrade: "A mainnet that launched with classical signatures (ECDSA, EdDSA and the like). Stage 0 to 4; stage 5, marked ‘Upgrade complete’, once post-quantum signatures become the default for new wallets. The market cap decides only which of these chains are listed.",
       native: "A mainnet whose new wallets have used post-quantum signatures by default since its genesis (a relaunch with a new genesis counts from the new one). Always stage 5.",
       pre_mainnet: "No mainnet yet: a testnet or devnet only, built with post-quantum signatures. Stage 0 to 3. Pending listing: it has a page of its own that says what is missing, and it is not counted in totals, tables or charts." },
     stage: [
-      "{{stage-0.en}}",
-      "{{stage-1.en}}",
-      "{{stage-2.en}}",
-      "{{stage-3.en}}",
-      "{{stage-4.en}}",
-      "{{stage-5.en}}",
+      "No public post-quantum research, roadmap or proposal from the core developers, the foundation or the main client teams.",
+      "Research, an official roadmap or plan, an open proposal or prototype code from the core developers, the foundation or the main client teams exists; nothing is merged into the proposal repository yet. Outside contributors' proposals are shown on the timeline and do not set a stage.",
+      "A quantum-related protocol change is merged into the proposal repository (BIP, EIP, ZIP and so on) at Draft status or later. A chain with no public proposal process counts a protocol specification published by its core team. A passing mention in a proposal about something else does not count.",
+      "On a public testnet of the chain, holders can authorize a transfer with a post-quantum signature. That can be the chain's standing testnet or one set up for the post-quantum work.",
+      "On mainnet, holders can choose post-quantum signatures for their funds (on Starknet, through account classes; see rule 3 on the method page).",
+      "New accounts use post-quantum signatures by default, or transfers require them.",
     ],
     k_upgrading: "Launched with classical signatures; any post-quantum option comes later.",
     k_native: "Built with post-quantum cryptography from the start. Transfers on mainnet use a post-quantum scheme by default.",
@@ -1253,17 +1253,17 @@ const DEFS = {
   },
   zh: {
     pqsig: "为抵御大型量子计算机攻击而设计的数字签名，例如 ML-DSA、Falcon、SLH-DSA。持币人用它签名来授权转账。",
-    f_group: "三类，按两个事实分：主网上线了没有，主网起步时默认用的是不是抗量子签名。需要升级的链：主网上线时默认用传统签名。原生抗量子链：从创世起默认用抗量子签名。主网未上线：只有测试网或开发网，按抗量子设计；主网跑满 {{mainnet_days}} 天前先列为「待收录」。",
+    f_group: "三类，按两个事实分：主网上线了没有，主网起步时默认用的是不是抗量子签名。需要升级的链：主网上线时默认用传统签名。原生抗量子链：从创世起默认用抗量子签名。主网未上线：只有测试网或开发网，按抗量子设计；主网跑满 90 天前先列为「待收录」。",
     cat: { needs_upgrade: "主网上线时默认用传统签名（ECDSA、EdDSA 等）。阶段 0–4；哪天新钱包默认换成抗量子签名就是阶段 5，标「已完成升级」，仍在这一类。市值只决定这一类收不收。",
       native: "现行主网从创世起，新钱包默认就用抗量子签名（旧链换新创世并默认抗量子的，从新创世算）。永远是阶段 5。",
       pre_mainnet: "还没有主网，只有测试网或开发网，按抗量子设计。阶段 0–3。先列为「待收录」：有自己的一页，写明还差什么，不算进总数、表和图。" },
     stage: [
-      "{{stage-0.zh}}",
-      "{{stage-1.zh}}",
-      "{{stage-2.zh}}",
-      "{{stage-3.zh}}",
-      "{{stage-4.zh}}",
-      "{{stage-5.zh}}",
+      "核心开发者、基金会和主要客户端团队都没有公开的抗量子研究、路线图或提案。",
+      "核心开发者、基金会或主要客户端团队有研究、在自己官方渠道发布的路线图或计划、未合并的提案或原型代码，但还没有内容合并进提案库。外部贡献者的提案只列在时间线上，不计入阶段判定。",
+      "与量子相关的协议改动已合并进提案库（如 BIP、EIP、ZIP），状态为草案或更高。没有公开提案流程的链，以核心团队发布的协议规范为准。提案本身讲别的事、只顺带提到将来的量子措施，不算。",
+      "在该链的一个公共测试网上，持币人可以用抗量子签名授权转账。可以是常设的测试网，也可以是专为抗量子工作搭的。",
+      "在主网上，持币人可以为资产选用抗量子签名（Starknet 通过账户类实现，见方法页规则 3）。",
+      "新账户默认使用抗量子签名，或转账必须使用抗量子签名。",
     ],
     k_upgrading: "上线时使用传统签名，抗量子选项要之后才加。",
     k_native: "按抗量子设计：主网转账默认使用抗量子签名。",
@@ -4228,7 +4228,7 @@ function xList(ts, who, nock) {
   return { head, items };
 }
 /* the watchlist (scripts/listing.py): chains pending listing, below the table, never in it. Nothing is drawn when the list is empty. */
-/* the test of days may carry the day it is reached; that says only when the count ends, never that the project will be listed then */
+/* the 90-day point may carry the day it is reached; that says only when the count ends, never that the project will be listed then */
 /* 0.7.30: nothing about the 90 days depends on the day it is read: what is missing is our check, and the date is the first day it can be made */
 const WCR = (c) => { const p = (c.listing.missing || []).map((k) => L("wl_crit")[k] + (k === "mainnet_90d" && c.listing.eligible_on ? L("wl_eta")(fmtDate(c.listing.eligible_on)) : "")); return lang === "zh" ? p.join("；") : p.map((x, i) => i ? x[0].toLowerCase() + x.slice(1) : x).join("; "); };
 const wTag = () => `<span class="wtag">${esc(L("wl_tag"))}</span>`;
@@ -4691,7 +4691,7 @@ function renderData() {
     <p class="row-btns"><a class="btn" href="${D.base}data/openapi.json">OpenAPI</a><a class="btn" href="${D.base}data/schema/chain-v1.json">JSON Schema</a><a class="btn" href="${URL_INTEGRATE}" target="_blank" rel="noopener">${esc(L("f_integrate"))}\u00a0↗</a></p>
     ${H("fields", L("fields_h"), "h3")}${rows(L("fields_cols"), L("fields_rows"))}
     ${H("csv", L("csv_h"), "h3")}<p>${esc(L("csv_p")).replace(/`([^`]+)`/g, "<code>$1</code>")}</p>${rows(L("fields_cols"), L("csv_rows"))}
-    ${H("terms", L("lic_h"), "h3")}${L("lic_p").map((x) => `<p>${esc(x)}</p>`).join("")}<ol>${L("lic_list").map((x) => `<li>${esc(x)}</li>`).join("")}</ol><p><b>${esc(L("dp_not_l"))}</b>${SEP(L("dp_not_l"))}${esc(L("dp_not"))}</p>
+    ${H("terms", L("lic_h"), "h3")}<p>${esc(L("lic_p"))}</p><ol>${L("lic_list").map((x) => `<li>${esc(x)}</li>`).join("")}</ol><p><b>${esc(L("dp_not_l"))}</b>${SEP(L("dp_not_l"))}${esc(L("dp_not"))}</p>
     <p>${esc(L("lic_other"))}</p><p class="fine-note">${esc(L("lic_icons"))}</p>
     <p class="row-btns"><a class="btn" href="${blob("LICENSE")}" target="_blank" rel="noopener">${esc(L("lic_full"))}\u00a0↗</a><a class="btn" href="${tplZh(`${REPO}/issues/new?template=used-by.yml`)}" target="_blank" rel="noopener">${esc(L("lic_reg"))}\u00a0↗</a></p></div></details>`;
   put("app", () => `<div class="page"><article class="prose dpage">
@@ -4734,13 +4734,13 @@ const METHOD = {
     s12_p: "Stages 1 and 2 count any post-quantum work on the chain's own protocol, encryption and node connections included.",
     rules_h: "Stage rules",
     rules: [
-      "{{rule-best.en}}",
-      "{{rule-holders.en}}",
-      "{{rule-third-party.en}}",
-      "{{rule-plans.en}}",
-      "{{rule-public-testnet.en}}",
-      "{{rule-own-code.en}}",
-      "{{rule-closed-code.en}}",
+      "A chain gets the highest stage that primary sources support on the check date. Where one coin runs on two chains, the stage is the higher of the two and the basis sentence names the chain (Cronos). Where only some kinds of funds can use it, the page says which (Zcash).",
+      "Stages 3 to 5 need a post-quantum way to authorize spending. Hiding public keys or making funds recoverable later is recorded, but caps a chain at stage 2. On chains without signatures, proving knowledge of a secret behind a hash inside a hash-based proof (Neptune Cash, Neptune Privacy) counts as authorizing a spend. A hybrid signature counts when the post-quantum part must be valid for the transfer to pass (QuantumCoin).",
+      "Third-party wallets, vaults and contracts are listed but do not change a chain's stage. One exception: on a chain where every account is a contract and the protocol has no built-in account signature (Starknet), a post-quantum account class declared on mainnet counts, whoever wrote it. The chain's page names the author and whether it is audited. The same holds where every coin is guarded by a lock script and the protocol has no built-in signature (Nervos CKB): a post-quantum lock published by the chain's own core team and deployed on mainnet counts.",
+      "Plans and target dates are shown and never rated. A roadmap or plan that the core developers, the foundation or a main client team publish on their own official channel is enough for stage 1, and never for more; \"we are evaluating\" or \"we are scoping a roadmap\" is not a roadmap. A protocol specification from the core team of a chain with no proposal process can support stage 2. A project's own statements can never establish stages 3 to 5; that takes working code or data from the chain.",
+      "A public testnet is any test network of this chain's protocol that its core developers, foundation or a main client team run and that anyone can use without asking (a public endpoint, and a faucet or node software to join), whether it is the chain's standing testnet or one set up for the post-quantum work; a devnet open only to client teams, a local network, and a contract or account module deployed on a testnet are not. A stage 3 rating stands while the project keeps running such a network, that one or its successor, and the basis sentence of each chain names the network and says what kind it is. When such a network ends, the chain's page says so from that day; if the project opens no successor within 30 days, the rating goes back to what the remaining evidence supports. Each case is judged on its sources; no rating drops by itself. What counts is whether anyone can join and use it, not its name: a network called a devnet with a public endpoint and a faucet is a public testnet.",
+      "An account whose own code checks a signature counts only where the protocol defines the verifier and the whole transaction, fee included, is authorized with no classical signature (the exception in rule 3 is Starknet).",
+      "Where a chain's node code is not public, the chain data must show both that a post-quantum key was set for the address and that the network accepted an action from that address after the key was set. We read the evidence through the network’s own API or explorer. The project’s documentation and example code tell us how to read it, but cannot establish either fact. The page says the node code is closed.",
     ],
     cat_h: "Categories",
     cat_p: "Every chain is in one of three categories, decided by two facts and nothing else: is there a mainnet (a mainnet genesis with blocks visible on a block explorer), and did that mainnet start with post-quantum signatures as the default for new wallets? The stage and the market cap play no part.",
@@ -4749,7 +4749,7 @@ const METHOD = {
     cat_rules_h: "Edge cases",
     cat_rules: ["A relaunch counts from the new genesis: an old chain that starts again from a new genesis with post-quantum signatures by default is post-quantum native.",
       "Where both kinds of signature exist, the default for new wallets decides: classical by default with a post-quantum option is a chain that needs upgrading, at stage 4.",
-      "A project with no mainnet yet becomes post-quantum native on the day of its mainnet genesis, with a primary source, recorded in the stage history. It can be listed once it passes the three listing tests, {{mainnet_days}} days in a row among them.",
+      "A project with no mainnet yet becomes post-quantum native on the day of its mainnet genesis, with a primary source, recorded in the stage history. It is listed once that mainnet has also run for 90 days in a row.",
       "A mainnet that stops producing blocks keeps its category; its network status shows that blocks have stopped.",
       "Layer 2s and sidechains are judged by the signatures on their own chain, not by the layer 1 under them.",
       "A project that has only a testnet is not listed yet. If it was designed for post-quantum signatures from the start, it can be pending listing, on a page of its own that says what is missing.",
@@ -4790,8 +4790,8 @@ const METHOD = {
     ],
     who_h: "Which chains are listed",
     who: [
-      `{{scope-top.en}} Stablecoins, wrapped and staked tokens, and exchange, app or meme tokens without their own chain are left out; the list of coins left out, with reasons, is in the data.`,
-      `Outside the top ${D.top_n}, we add only three kinds of projects on our own initiative: (1) post-quantum native projects; (2) chains that launched with classical signatures and have taken a documented post-quantum step of their own, with a primary source (a proposal, a testnet, code or an official roadmap); (3) chains that many people are searching for or talking about now. Other projects need to be submitted for consideration. Every project outside the top ${D.top_n} must pass the same three listing tests: {{test-blocks-short.en}}, {{test-code-short.en}}, and {{test-days-short.en}}. One that is short of a test can wait in Pending listing.`,
+      `Every coin in the CoinGecko top ${D.top_n} by market cap that pays fees or secures consensus on a network of its own, layer 1 or layer 2. Stablecoins, wrapped and staked tokens, and exchange, app or meme tokens without their own chain are left out; the list of coins left out, with reasons, is in the data.`,
+      `Outside the top ${D.top_n}, we add only three kinds of projects on our own initiative: (1) post-quantum native projects; (2) chains that launched with classical signatures and have taken a documented post-quantum step of their own, with a primary source (a proposal, a testnet, code or an official roadmap); (3) chains that many people are searching for or talking about now. Other projects need to be submitted for consideration. Every project outside the top ${D.top_n} must pass the same three listing tests: the mainnet produces blocks and its block data is public, the node code is public, and the mainnet has run for 90 days in a row. One that is short of a test can wait in Pending listing.`,
       "Among the post-quantum chains we find ourselves, we add those with public code or a running network and at least one sign of activity: a CoinGecko or CoinMarketCap listing, 50 or more stars on the main GitHub repository, or posts from the project or its community in the last 30 days (the team's own commits do not count). A submitted project needs no sign of activity, only the three tests. Projects with only a white paper are kept as leads, not listed.",
       "New projects can submit themselves through GitHub with primary sources. Listing is free.",
     ],
@@ -4817,13 +4817,13 @@ const METHOD = {
     s12_p: "阶段 1、2 算这条链自己协议上的任何抗量子工作，加密和节点连接也算。",
     rules_h: "阶段判定规则",
     rules: [
-      "{{rule-best.zh}}",
-      "{{rule-holders.zh}}",
-      "{{rule-third-party.zh}}",
-      "{{rule-plans.zh}}",
-      "{{rule-public-testnet.zh}}",
-      "{{rule-own-code.zh}}",
-      "{{rule-closed-code.zh}}",
+      "按核对当日原始出处能支持的最高阶段评定。一个币有两条链的，按走得更远的那条算，依据里写明是哪条（Cronos）。只有一部分资金能用的，页面写明是哪些（Zcash）。",
+      "阶段 3 至 5 要求能以抗量子签名授权转账。仅隐藏公钥，或让资产将来可以恢复，会被记录，但最高只评定阶段 2。没有签名的链，用哈希类证明来证明自己知道哈希背后的秘密（Neptune Cash、Neptune Privacy），也算授权转账。混合签名里，抗量子那部分必须验过转账才放行的，算（QuantumCoin）。",
+      "第三方钱包、保险库和合约只做记录，不影响链的阶段。唯一例外：如果一条链的每个账户都是合约、协议本身没有内置账户签名（如 Starknet），那么主网上已声明的抗量子账户类计入阶段，不论作者是谁；该链页面会写明作者和是否经过审计。每枚币都由锁脚本看管、协议里没有内置签名的链（Nervos CKB）也一样：官方核心团队发布、已部署上主网的抗量子锁脚本算数。",
+      "计划和目标日期会列出，但不计入阶段判定。核心开发者、基金会或主要客户端团队在自己的官方渠道发布的路线图或计划，足以评为阶段 1，不能更高；「我们在评估」或「我们在拟路线图」不算路线图。没有提案流程的链，核心团队发布的协议规范可以支撑阶段 2。阶段 3 到 5 不能只凭项目自己的说法，要有代码、发布版本或链上数据。",
+      "公共测试网是指：跑这条链自己的协议，由核心开发者、基金会或主要客户端团队运行，任何人不用申请就能用的测试网（有公开接口，并有水龙头或能加入的节点软件）。它可以是这条链常设的测试网，也可以是专为抗量子工作搭的。只对客户端团队开放的开发网、本地网络，以及部署在测试网上的合约或账户模块，都不算。项目还在运行这样的网络（原来那个或它的后继），阶段 3 就成立；每条链的依据里写明是哪个网络、属于哪一种。这样的网络结束后，链的页面从当天起写明；项目 30 天内没有开出后继网络的，阶段退回到其余证据能支持的位置。逐个对着出处判断，阶段不会自动下调。看的是谁都能不能进来用，不看叫什么：名字叫开发网、但有公开接口和水龙头的，就是公开测试网。",
+      "由账户自己的代码验签的，只有验签器由协议定义，并且整笔交易（含手续费）都不靠传统签名授权时才算；例外见规则 3（Starknet）。",
+      "节点代码没有公开的链，要靠链上数据给出完整证明：一个已设置抗量子密钥的地址（从该网络自己的接口或浏览器读到），以及设置之后这个地址被接受的一笔操作。项目的文档和示例代码只告诉我们怎么读，不算证明；页面会写明代码没有公开。",
     ],
     cat_h: "类别",
     cat_p: "每条链都归入三类之一，只按两个事实分：主网上线了没有（有区块浏览器能看到在出块的主网创世），以及这条主网起步时新钱包默认用的是不是抗量子签名。阶段和市值都不参与。",
@@ -4832,7 +4832,7 @@ const METHOD = {
     cat_rules_h: "边界规则",
     cat_rules: ["重新创世：从新创世算。旧链换新创世并默认抗量子签名的，算原生抗量子链。",
       "两种签名并存：看新钱包默认用哪种。默认传统、可选抗量子的，算需要升级的链（阶段 4）。",
-      "主网创世即为原生抗量子链，出处记进阶段历史；过三项检验（含满 {{mainnet_days}} 天）才收录。",
+      "主网创世那天转为原生抗量子链，原始出处记进阶段历史；连续跑满 90 天才收录。",
       "主网停了出块：类别不变，网络状态显示「近期无新区块」。",
       "L2、侧链：按它自己这条链上的签名判，不看所在的 L1。",
       "只有测试网的不收录；按抗量子设计的可先进「待收录」，有自己的一页，写明还差什么。",
@@ -4873,8 +4873,8 @@ const METHOD = {
     ],
     who_h: "收录范围",
     who: [
-      `{{scope-top.zh}}稳定币、包装币、质押凭证，以及没有自己链的交易所币、应用币和 meme 币不收录；未收录的币和原因写在数据里。`,
-      `前 ${D.top_n} 名以外，我们自己只主动加三类：（1）原生抗量子项目；（2）以传统签名上线、自己已经迈出抗量子一步的链，要有一手出处（提案、测试网、代码或官方路线图）；（3）现在很多人在搜、在谈的链。其余的等有人提交。前 ${D.top_n} 名以外的项目，都要过同样的三项收录检验：{{test-blocks-short.zh}}；{{test-code-short.zh}}；{{test-days-short.zh}}。没满 {{mainnet_days}} 天等只差某项的，先进待收录。`,
+      `CoinGecko 市值前 ${D.top_n} 中，在自己的网络（L1 或 L2）上用于支付手续费或维护共识的币。稳定币、包装币、质押凭证，以及没有自己链的交易所币、应用币和 meme 币不收录；未收录的币和原因写在数据里。`,
+      `前 ${D.top_n} 名以外，我们自己只主动加三类：（1）原生抗量子项目；（2）以传统签名上线、自己已经迈出抗量子一步的链，要有一手出处（提案、测试网、代码或官方路线图）；（3）现在很多人在搜、在谈的链。其余的等有人提交。前 ${D.top_n} 名以外的项目，都要过同样的三项收录检验：主网在出块、区块数据公开；节点代码公开；主网连续运行满 90 天。没满 90 天等只差某项的，先进待收录。`,
       "我们自己找来的抗量子链，要有公开代码或在跑的网络，还要至少有一项活跃迹象：CoinGecko 或 CoinMarketCap 已收录，GitHub 主代码库收藏数不少于 50，或项目方、社区最近 30 天有发帖（团队自己提交代码不算）。来申请的项目不看活跃迹象，只看三项检验。只有白皮书的项目记为线索，不进表。",
       "新项目可以在 GitHub 上附原始出处自行提交。收录免费。",
     ],
@@ -4899,7 +4899,7 @@ Object.assign(METHOD.en, {
   ev_h: "What evidence each stage needs",
   ev_p: "Node code means the software that validates blocks and transactions on the network: the full node, validator client or runtime. An SDK, wallet library or document shows how to sign, not what the network accepts, so on its own it cannot confirm a stage 3 to 5 feature.",
   ev_cols: ["Stage", "What must be shown", "What counts as proof", "Not enough on its own"],
-  ev_rows: [["{{evidence-1-show.en}}", "{{evidence-1-proof.en}}", "{{evidence-1-not.en}}"], ["{{evidence-2-show.en}}", "{{evidence-2-proof.en}}", "{{evidence-2-not.en}}"], ["{{evidence-3-show.en}}", "{{evidence-3-proof.en}}", "{{evidence-3-not.en}}"], ["{{evidence-4-show.en}}", "{{evidence-4-proof.en}}", "{{evidence-4-not.en}}"], ["{{evidence-5-show.en}}", "{{evidence-5-proof.en}}", "{{evidence-5-not.en}}"]],
+  ev_rows: [["Post-quantum research, a roadmap or plan on the team's own official channel, an open proposal or prototype code from the core developers, the foundation or the main client teams", "A link to it and the author's role", "Work by outside contributors; a study of what an attack costs, with no plan for the chain"], ["A quantum-related protocol change merged into the proposal repository at Draft or later; with no proposal process, a protocol specification from the core team", "The merged file, pinned to a commit", "An open pull request; a passing mention inside another proposal"], ["Holders can authorize a transfer with a post-quantum signature on a public testnet", "Node code or an official release with the feature, plus testnet data showing it is switched on (a protocol setting or enacted proposal read from the chain, or a post-quantum-signed transaction in an explorer)", "A blog post, an SDK or a demo"], ["Holders can authorize transfers on mainnet with post-quantum signatures and can choose that option at the protocol level: an address type, a key type, a lock script, or on a chain where every account is a contract, an account class", "Node code or a release, plus the activation on mainnet (height, protocol version or chain setting), or a post-quantum-signed mainnet transaction", "Testnet only; wallets, vaults or contracts by third parties (rule 3)"], ["Stage 4, plus: transfers require post-quantum signatures, or every official wallet, the node's own included, creates post-quantum addresses for new wallets by default", "The consensus rule, or the code of each official wallet", "A README or website that says \"default\""]],
   ev_note: "\"Default\" means what the protocol or the official wallets do for a new wallet, not how many holders have moved. A chain whose wallet still makes classical addresses unless asked, with a post-quantum option, is stage 4. To ask for a higher stage, open a correction with the links above.",
   nums_h: "How the home page numbers are counted",
   x_h: "Discussion on X",
@@ -4909,7 +4909,7 @@ Object.assign(METHOD.zh, {
   ev_h: "每个阶段要交什么证据",
   ev_p: "「节点代码」指在网络上验证区块和交易的软件：全节点、验证者客户端或运行时。SDK、钱包库和文档只说明怎么签名，说明不了网络认什么，所以单靠它们证实不了阶段 3 到 5 的功能。",
   ev_cols: ["阶段", "要证明什么", "什么算证据", "单独不够"],
-  ev_rows: [["{{evidence-1-show.zh}}", "{{evidence-1-proof.zh}}", "{{evidence-1-not.zh}}"], ["{{evidence-2-show.zh}}", "{{evidence-2-proof.zh}}", "{{evidence-2-not.zh}}"], ["{{evidence-3-show.zh}}", "{{evidence-3-proof.zh}}", "{{evidence-3-not.zh}}"], ["{{evidence-4-show.zh}}", "{{evidence-4-proof.zh}}", "{{evidence-4-not.zh}}"], ["{{evidence-5-show.zh}}", "{{evidence-5-proof.zh}}", "{{evidence-5-not.zh}}"]],
+  ev_rows: [["核心开发者、基金会或主要客户端团队的抗量子研究、在自己官方渠道发布的路线图或计划、公开提案或原型代码", "链接，加上作者的身份", "外部贡献者的工作；只研究攻击要多少量子资源、没写这条链怎么换算法的论文"], ["和量子相关的协议改动已合并进提案库（草案状态及以上）；没有提案流程的链，看核心团队发布的协议规范", "固定在某次提交（commit）上的合并文件", "尚未合并的 PR；别的提案里顺带的一句话"], ["在一个公共测试网上，持币人能用抗量子签名授权转账", "含该功能的节点代码或官方发布版，加上证明测试网已开启它的数据（从链上读到的协议参数或已生效的提案，或区块浏览器里一笔抗量子签名的交易）", "博客文章、SDK 或演示"], ["主网上同样可用，并且持币人能在协议层选择：地址类型、密钥类型、锁脚本，或在「每个账户都是合约」的链上选择账户类", "节点代码或发布版，加上主网上的开启位置（高度、协议版本或链上参数），或一笔主网上的抗量子签名交易", "只在测试网上可用；第三方的钱包、保险库或合约（规则 3）"], ["满足阶段 4，并且：转账必须用抗量子签名，或每个官方钱包（包括节点自带的）都给新钱包默认生成抗量子地址", "共识规则，或每个官方钱包的代码", "README 或官网写着「默认」"]],
   ev_note: "「默认」看协议或官方钱包对新钱包怎么做，不看有多少人已经换过去。钱包不特意选择就仍生成传统地址、另有抗量子选项的，算阶段 4。想申请上调阶段，提交纠错时附上上面这些链接。",
   nums_h: "首页数字怎么算",
   x_h: "X 上的讨论",
@@ -5028,11 +5028,10 @@ function renderAbout() {
 }
 function renderDisclaimer() {
   chrome("disclaimer");
-  const ds = L("ds").map(([h, p], i) => [h, p, `d${i + 1}`]); ds.splice(2, 0, [L("ab_disc_h"), L("ab_disc"), "disclosure"]); /* the same sentence as on the page about us (0.7.54) */
   put("app", () => `<div class="page"><section class="how"><article class="prose">
     <h1>${esc(L("ds_title"))}</h1>
-    ${ds.length > 2 ? tocNav(ds.map(([h, , id]) => [id, h])) : ""}<!--pg-share-->
-    ${ds.map(([h, p, id]) => `<h2 id="${id}">${esc(h)}</h2>${[].concat(p).map((x) => `<p>${esc(x)}</p>`).join("")}`).join("")}
+    ${L("ds").length > 2 ? tocNav(L("ds").map(([h], i) => [`d${i + 1}`, h])) : ""}<!--pg-share-->
+    ${L("ds").map(([h, p], i) => `<h2 id="d${i + 1}">${esc(h)}</h2>${[].concat(p).map((x) => `<p>${esc(x)}</p>`).join("")}`).join("")}
     <p class="note-small"><a href="${href("about/")}">${esc(L("nav_about"))} →</a> · <a href="${href("method/")}">${esc(L("nav_method"))} →</a></p>
   </article></section></div>`);
 }
@@ -6187,7 +6186,7 @@ function renderOfficial() {
     const doneBy = (n) => L("of_done")(T(n.part), lang === "zh" ? cap(n) : cap(n).replace(/^End /, "the end of "));
     const what = (n) => n.part ? doneBy(n) : `${KD[n.kind]}${said(n) ? ` · ${said(n)}` : ""}`;
     const item = (n) => `${n === first ? nowLine : ""}<details class="dsc ld-it" data-at="${n.at}" data-g="${esc(n.row.group)}"><summary>${mk(n.kind)}<span class="ld-it-h"><b>${esc(T(n.row.name))}</b> · ${esc(what(n))}</span><span class="ld-it-w">${esc(T(n.what))}</span>${ICON_CHEV}</summary>${quoteHTML(n, false)}</details>`;
-    ladder = `<h2 id="deadlines">${esc(L("of_lad_h"))}</h2>${LD.checked ? `<p class="note-small of-chk">${esc(L("of_chk")(fmtDate(LD.checked), LD.rows.filter((r) => r.checked).map((r) => [T(r.name), fmtDate(r.checked)])))}</p>` : ""}
+    ladder = `<h2 id="deadlines">${esc(L("of_lad_h"))}</h2>${LD.checked ? `<p class="note-small of-chk">${esc(L("of_chk")(fmtDate(LD.checked)))}</p>` : ""}
     <figure class="card of-lad"><div class="ld-legend">${Object.keys(KD).map((k) => `<span>${mk(k)}${esc(KD[k])}</span>`).join("")}<span class="ld-tk"><i aria-hidden="true"></i>${esc(L("of_tick"))}</span><span class="ld-lt"><i aria-hidden="true"></i>${esc(L("of_today"))}</span></div>
       <div class="ld-filter" role="group" aria-label="${esc(L("of_lad_h"))}">${["", ...groups].map((g) => `<button type="button" class="fbtn" data-ldg="${esc(g)}" aria-pressed="${!g}">${esc(g ? gname(g) : L("of_all"))}</button>`).join("")}</div>
       <div class="ld-grid" style="--tx:${tx(today)}">${WM_BOX}

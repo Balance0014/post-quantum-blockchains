@@ -10,7 +10,7 @@
    "why": "Where the network is a developer or test network only; the step a chain has reached names that network."
   },
   "chains.basis_cite.label": {
-   "missing": 99,
+   "missing": 96,
    "why": "The title of a source; the page shows the source by its site and file name."
   },
   "chains.basis_parts[]": {
@@ -42,19 +42,19 @@
    "why": "A label of the old warning chips; \"non-standard parameters\" stands in the line on standards."
   },
   "chains.four.can": {
-   "missing": 101,
+   "missing": 98,
    "why": "The answer to \"can a holder use it today, and what to do\": the site states facts and gives no verdict or advice since 0.7.45. The facts in it stand in the four boxes of the page."
   },
   "chains.four.next": {
-   "missing": 101,
+   "missing": 98,
    "why": "What the next stage needs; the page says it in \"What comes next\"."
   },
   "chains.four.today": {
-   "missing": 101,
+   "missing": 98,
    "why": "The answer to \"can a holder use it today, and what to do\": the site states facts and gives no verdict or advice since 0.7.45. The facts in it stand in the four boxes of the page."
   },
   "chains.holder_can_use_today": {
-   "missing": 146,
+   "missing": 143,
    "why": "The answer to \"can a holder use it today, and what to do\": the site states facts and gives no verdict or advice since 0.7.45. The facts in it stand in the four boxes of the page."
   },
   "chains.latest_step.news": {
@@ -86,7 +86,7 @@
    "why": "Its facts are sentences of the `note` of the chain, in the fold \"Limits found while checking\"; the field itself is our record."
   },
   "chains.pq_mainnet_since.event": {
-   "missing": 48,
+   "missing": 45,
    "why": "The page has the day in the step reached, and the event in the progress list."
   },
   "chains.recent_work": {
@@ -102,7 +102,7 @@
    "why": "The page says it in one form for all chains: \"same sizes as the standard, no evidence that it is\"."
   },
   "chains.stage_basis": {
-   "missing": 97,
+   "missing": 94,
    "why": "The page says the same in the steps of \"Where it stands\", each with its own date and source."
   },
   "chains.stage_basis_more.label": {
@@ -114,11 +114,11 @@
    "why": "Who posted; the page shows the account and its name in one form for all chains. Moves: every post adds one."
   },
   "holders.action": {
-   "missing": 146,
+   "missing": 143,
    "why": "The answer to \"can a holder use it today, and what to do\": the site states facts and gives no verdict or advice since 0.7.45. The facts in it stand in the four boxes of the page."
   },
   "holders.answer": {
-   "missing": 146,
+   "missing": 143,
    "why": "The answer to \"can a holder use it today, and what to do\": the site states facts and gives no verdict or advice since 0.7.45. The facts in it stand in the four boxes of the page."
   },
   "holders.asks[]": {
@@ -126,15 +126,15 @@
    "why": "Questions on what a holder would have to do later: advice, not shown since 0.7.45. The facts are in the next step and in the calls."
   },
   "holders.signal": {
-   "missing": 146,
+   "missing": 143,
    "why": "What to watch for; the page says it in \"What comes next\"."
   },
   "holders.signs": {
-   "missing": 72,
+   "missing": 71,
    "why": "A sentence written by hand; the page puts it together from the signature table since 0.7.45, so the two cannot differ."
   },
   "holders.today": {
-   "missing": 146,
+   "missing": 143,
    "why": "The answer to \"can a holder use it today, and what to do\": the site states facts and gives no verdict or advice since 0.7.45. The facts in it stand in the four boxes of the page."
   },
   "holders.when": {

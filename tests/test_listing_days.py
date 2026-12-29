@@ -16,7 +16,6 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import intake  # noqa: E402
 import listing  # noqa: E402
-import rules  # noqa: E402
 
 CHAINS = json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains']
 HOLDERS = json.loads((ROOT / 'data/holders.json').read_text(encoding='utf-8'))
@@ -46,7 +45,7 @@ class Days(unittest.TestCase):
 
     def test_the_labels_say_what_we_have_not_checked_and_the_page_never_compares_the_date_with_today(self):
         self.assertIn('Our check', listing.LABELS['mainnet_90d']['en']); self.assertIn('由我们核实', listing.LABELS['mainnet_90d']['zh'])
-        js = rules.fill_js((ROOT / 'scripts/site/app.js').read_text(encoding='utf-8'))  # as it is served
+        js = (ROOT / 'scripts/site/app.js').read_text(encoding='utf-8')
         for want in ('mainnet_90d: "Our check that mainnet has run for 90 days in a row"', 'mainnet_90d: "由我们核实主网已连续运行满 90 天"'):
             self.assertIn(want, js)
         self.assertNotRegex(js, r'eligible_on\s*(?:<|>)', 'a page that compares the date with its own build date is wrong until the next build')

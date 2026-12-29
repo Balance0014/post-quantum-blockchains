@@ -57,12 +57,8 @@ class SignedBy(unittest.TestCase):
     def test_three_signatures_count_under_both_kinds(self):
         self.assertEqual(SB.options([['default', ['classical_pq_pq']]]), ['both', 'pqs'])
 
-    def test_a_title_calls_two_signatures_a_choice_only_where_they_are(self):
-        # 0.7.54: Nostra asks for two in every payment; the list's title (sgn_t in app.js) said "can opt for" them
-        titles = [t for t in re.findall(r'sgn_t: \{.*?pqs: "([^"]*)"', (ROOT / 'scripts/site/app.js').read_text(encoding='utf-8'))]
-        self.assertEqual(len(titles), 2)
-        if not any(re.search(r'opt|可选|自选', t) for t in titles):
-            return
+    def test_two_post_quantum_signatures_are_a_choice(self):
+        # the list's title says "can opt for" (sgn_t in app.js); the day a chain asks for two by default, the title has to change
         for c in json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains']:
             for r in c.get('sig_sets') or []:
                 if (r.get('signed_by') or {}).get('kind') in ('pq_pq', 'classical_pq_pq'):

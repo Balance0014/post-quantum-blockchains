@@ -447,7 +447,7 @@
     "eligible_on": {
      "type": "string",
      "format": "date",
-     "description": "Only with a missing mainnet_90d: the first day the third listing test (mainnet running without a break) can be confirmed. It does not mean the project will be listed that day."
+     "description": "Only with a missing mainnet_90d: the first day the 90 days of mainnet can be confirmed. It does not mean the project will be listed that day."
     },
     "source": {
      "type": "string",
