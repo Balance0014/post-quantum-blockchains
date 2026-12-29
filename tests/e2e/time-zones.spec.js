@@ -98,7 +98,7 @@ test.describe('Dates in other time zones', () => {
     await page.goto(u('official/'));
     await expect(page.locator('.of-cd b')).toHaveText(String(2035 - Y));
     await expect.poll(() => page.locator('.ld-now').textContent()).toContain(String(Y));
-    expect(await page.locator('.ld-ty').evaluate((e) => e.closest('.ld-yg').dataset.y)).toBe(String(Y));
+    expect(await page.locator('.ld-ty').evaluateAll((es) => es.map((e) => e.closest('.ld-yg').dataset.y))).toEqual((await page.locator(`.ld-yg[data-y="${Y}"]`).count()) ? [String(Y)] : []);
     // the line stands after the last deadline that has passed
     const [before, after] = await page.evaluate(() => { const n = document.querySelector('.ld-now'), all = [...document.querySelectorAll('.ld-it')], is = (e) => n.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING;
       return [all.filter((e) => !is(e)).map((e) => e.dataset.at), all.filter(is).map((e) => e.dataset.at)]; });

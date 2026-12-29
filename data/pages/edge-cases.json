@@ -309,7 +309,7 @@
      },
      "p": {
       "en": "Stages 3 to 5 look only at the signature holders use to spend. Stages 1 and 2 also count post-quantum encryption and node connections of the chain's own protocol. Quantum mining, or \"quantum\" in the name, never counts.",
-      "zh": "阶段 3 到 5 只看持币人转账用的签名；阶段 1、2 也算这条链自己协议里的抗量子加密和节点连接。挖矿方式、名字里有「量子」，哪个阶段都不算。"
+      "zh": "阶段 3–5 只看转账签名；1、2 也算协议加密和连接。挖矿、名字不算。"
      }
     },
     {

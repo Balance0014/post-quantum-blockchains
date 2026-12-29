@@ -229,8 +229,8 @@
     },
     {
      "p": {
-      "en": "Only primary sources count: code, releases, chain data or a proposal. A roadmap from the core team's own official channel is enough for stage 1, not for more.",
-      "zh": "只算原始出处：代码、发布版本、链上数据或提案。核心团队在自己官方渠道发布的路线图，够得上阶段 1，再往上不够。"
+      "en": "Primary sources: code, releases, chain data, proposals; for stage 1, core team roadmaps.",
+      "zh": "只算原始出处：代码、发布、链上数据、提案；阶段 1 也认核心团队的路线图。"
      }
     },
     {

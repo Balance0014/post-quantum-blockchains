@@ -1319,7 +1319,7 @@ const DEFS = {
     cov: {
       default: "主网上新账户默认使用抗量子签名，或每笔转账都必须使用（阶段 5）。",
       optin: "主网协议能验证用户交易的抗量子签名，持币人自行选用，默认仍是传统签名（阶段 4）。",
-      contract: "主网上通过账户合约使用，底层协议没有改动。每个账户本来就是合约的链才算阶段 4（Starknet）；别的链上由第三方写的合约不算（Stellar 是阶段 2）。",
+      contract: "主网上靠账户合约使用。账户本来就都是合约的链算阶段 4，第三方写的合约不算。",
       validators: "抗量子密钥只保护共识或验证节点，持币人自己的交易不在其内，单凭这一项到不了阶段 3。",
       testnet: "只在该链的公共测试网上可用（阶段 3）。",
       none: "主网和公共测试网上，持币人都还没有抗量子签名（阶段 0 至 2）。",
@@ -6234,7 +6234,9 @@ function renderOfficial() {
       const nx = [...document.querySelectorAll(".ld-it")].find((e) => e.dataset.at >= today);
       if (nx && nx.previousElementSibling !== nl) nx.before(nl); else if (!nx) nl.remove();
     }
-    if (ty) { const h = document.querySelector(`.ld-yg[data-y="${today.slice(0, 4)}"] h3`); if (!h) ty.remove(); else if (!h.contains(ty)) h.append(" ", ty); }
+    if (ty) ty.remove();
+    const h = document.querySelector(`.ld-yg[data-y="${today.slice(0, 4)}"] h3`); /* a year with no deadline of its own has no heading in the list */
+    if (h) { const s = document.createElement("span"); s.className = "ld-ty"; s.textContent = L("of_this_year"); h.append(" ", s); }
   }
   /* ladder: a point opens its quote below the rows (wide screens); on phones each step is its own expandable line */
   const lp = document.getElementById("ld-panel");

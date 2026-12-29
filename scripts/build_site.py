@@ -3972,8 +3972,8 @@ def answer_pages(views, head, asof, gov=None):
     names = lambda cs, lang: join([nm(at[c['id']])[lang] for c in cs], lang)
     pages.append({
         'slug': 'quantum-resistant-privacy-coins', 'group': 'research', 'foot': 'data', 'menu': {'en': 'Privacy coins', 'zh': '隐私币'},
-        'checked': {'en': f"Checked on {say_date(pc['reviewed'], 'en')}. Elliptic-curve and other classical signatures could be forged only by a quantum computer far larger than any that exists today.",
-                    'zh': f"核对于 {pc['reviewed']}。椭圆曲线等传统签名，要将来出现远比今天强大的量子计算机，才可能被伪造。"},
+        'checked': {'en': f"Checked on {say_date(pc['reviewed'], 'en')}. Breaking classical signatures takes a quantum computer far larger than today's.",
+                    'zh': f"核对于 {pc['reviewed']}。传统签名要远比今天强大的量子计算机才破得了。"},
         'nav': {'en': 'Privacy coins and quantum computers', 'zh': '隐私币与量子计算机'},
         'tab_en': f"Quantum resistant privacy coins, checked one by one ({ANS.month(asof, 'en')})",
         'title': {'en': f"Quantum resistance in privacy coins ({ANS.month(asof, 'en')})", 'zh': f"隐私币的抗量子进度（{month['zh']}）"},
