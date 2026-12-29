@@ -2979,12 +2979,12 @@
  },
  "sei": {
   "today": {
-   "en": "Not yet: SIP-5 is Final, but sei-chain, the software that runs the network, has none of its code. The second client, Axion, has account code that is off by default.",
-   "zh": "目前不能：SIP-5 已定为终稿，但运行网络的 sei-chain 里还没有它的代码。第二个客户端 Axion 有账户代码，默认关闭。"
+   "en": "Not yet: SIP-5 is Final, but sei-chain, the software that runs the network, has no code for quantum-resistant accounts. The second client, Axion, has account code that is off by default.",
+   "zh": "目前不能：SIP-5 已定为终稿，但运行网络的 sei-chain 里还没有抗量子账户的代码。第二个客户端 Axion 有账户代码，默认关闭。"
   },
   "signal": {
-   "en": "Watch for the SIP-5 pull requests to be merged into sei-chain and released, and for a testnet that accepts ML-DSA-44 accounts.",
-   "zh": "关注 SIP-5 的 PR 合并进 sei-chain 并发版，以及接受 ML-DSA-44 账户的测试网。"
+   "en": "Watch for the account part of SIP-5 to reach sei-chain, and for a testnet that accepts ML-DSA-44 accounts.",
+   "zh": "关注 SIP-5 的账户部分进入 sei-chain，以及接受 ML-DSA-44 账户的测试网。"
   },
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
@@ -2992,8 +2992,8 @@
   },
   "stage": 2,
   "answer": {
-   "en": "Sei's post-quantum proposal SIP-5 is Final, but the software that runs the network lacks its code.",
-   "zh": "Sei 的抗量子提案 SIP-5 已定稿，但运行网络的软件里还没有它的代码。"
+   "en": "Sei's post-quantum proposal SIP-5 is Final, but the software that runs the network has no code for such accounts.",
+   "zh": "Sei 的抗量子提案 SIP-5 已定稿，但运行网络的软件里还没有这种账户的代码。"
   },
   "signs": {
    "en": "ECDSA (secp256k1); Sr25519 or ECDSA (P-256) also accepted",

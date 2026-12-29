@@ -35025,8 +35025,8 @@
     "zh": "委托权益证明（DPoS）· Twin Turbo"
    },
    "holder_can_use_today": {
-    "en": "Not yet: SIP-5 is Final, but sei-chain, the software that runs the network, has none of its code. The second client, Axion, has account code that is off by default.",
-    "zh": "目前不能：SIP-5 已定为终稿，但运行网络的 sei-chain 里还没有它的代码。第二个客户端 Axion 有账户代码，默认关闭。"
+    "en": "Not yet: SIP-5 is Final, but sei-chain, the software that runs the network, has no code for quantum-resistant accounts. The second client, Axion, has account code that is off by default.",
+    "zh": "目前不能：SIP-5 已定为终稿，但运行网络的 sei-chain 里还没有抗量子账户的代码。第二个客户端 Axion 有账户代码，默认关闭。"
    },
    "agility": "fork",
    "note": {
@@ -35035,8 +35035,8 @@
    },
    "four": {
     "today": {
-     "en": "Not yet: SIP-5 is Final, but sei-chain, the software that runs the network, has none of its code. The second client, Axion, has account code that is off by default.",
-     "zh": "目前不能：SIP-5 已定为终稿，但运行网络的 sei-chain 里还没有它的代码。第二个客户端 Axion 有账户代码，默认关闭。"
+     "en": "Not yet: SIP-5 is Final, but sei-chain, the software that runs the network, has no code for quantum-resistant accounts. The second client, Axion, has account code that is off by default.",
+     "zh": "目前不能：SIP-5 已定为终稿，但运行网络的 sei-chain 里还没有抗量子账户的代码。第二个客户端 Axion 有账户代码，默认关闭。"
     },
     "watch": {
      "en": "SIP-5 alone does not make Sei quantum-resistant: bridges, oracles, governance and more migrate separately.",
@@ -35052,13 +35052,13 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-23",
-    "text": "SIP-8, by the Sei team, merged as a Draft: one post-quantum signature would cover 2 to 16 transactions from the same account, so the larger signatures take less room.",
-    "zh": "Sei 团队的 SIP-8 作为草案合并：同一账户的 2 到 16 笔交易共用一个抗量子签名，减少大签名占的空间。",
+    "date": "2026-12-28",
+    "text": "All six \"SIP-5 consensus\" pull requests (#5189 to #5194) are merged into sei-chain's release/v6.9 branch. Validators get ML-DSA and SLH-DSA key types, off until governance allows them. Not released yet; accounts are not covered.",
+    "zh": "六个「SIP-5 consensus」PR（#5189 至 #5194）全部合并进 sei-chain 的 release/v6.9 分支：验证者可用 ML-DSA 和 SLH-DSA 密钥，要等治理允许才打开。还没发布；不包括账户。",
     "pq": "core",
     "news": {
-     "en": "A Sei draft lets one quantum-resistant signature cover up to 16 transactions.",
-     "zh": "Sei 的一份草案：一个抗量子签名最多覆盖 16 笔交易。"
+     "en": "Sei merged quantum-resistant validator keys for its next release. They stay off until governance allows them; accounts are not covered.",
+     "zh": "Sei 把验证者的抗量子密钥合并进下一版；要等治理允许才打开，账户还没有。"
     }
    },
    "milestones": [
@@ -35088,8 +35088,8 @@
      "name": "SIP-5 \"Post-Quantum Authorization for EVM Accounts\" merged (pull request #14), authors from the Sei team: ML-DSA-44 key binding, account-level cutover and a global cutoff for classical signatures.",
      "zh": "SIP-5「EVM 账户的抗量子授权」合并（PR #14），作者来自 Sei 团队：ML-DSA-44 密钥绑定、账户级切换，以及停用传统签名的全局截止。",
      "status": {
-      "en": "A draft at the time; Final since 22 December 2026, with no code in the node yet",
-      "zh": "当时是草案；2026-12-22 起是终稿，节点里还没有它的代码"
+      "en": "A draft at the time; Final since 22 December 2026, with no account code in the node yet",
+      "zh": "当时是草案；2026-12-22 起是终稿，节点里还没有账户那部分代码"
      },
      "source_url": "https://github.com/sei-protocol/sips/pull/14",
      "verified": true,
@@ -35200,8 +35200,8 @@
      "name": "On-chain text proposal 132, \"SIP-5: Post-Quantum Authorization for EVM Accounts and Validators\", passed when voting closed at 19:11 UTC with no votes against. It approves the direction; at that point the SIP file was still marked Draft and no code was in sei-chain.",
      "zh": "链上文本提案 132「SIP-5：EVM 账户和验证者的抗量子授权」于 19:11 UTC 投票结束时通过，无反对票。它认可这个方向；当时 SIP 文件仍标为草案，sei-chain 里还没有代码。",
      "status": {
-      "en": "Passed on-chain vote; code was opened on 22 December and is not merged",
-      "zh": "链上投票通过；代码 12 月 22 日提出，未合并"
+      "en": "Passed on-chain vote; validator code was merged on 28 December, not released",
+      "zh": "链上投票通过；验证者部分的代码 12 月 28 日合并，还没发布"
      },
      "source_url": "https://rest.sei-apis.com/cosmos/gov/v1beta1/proposals/132",
      "extra_sources": [
@@ -35221,8 +35221,8 @@
      "name": "SIP-5's status changes from Draft to Final (sips pull request #24, \"Update statuses of SIPs 3,4,5,6\", merged at 17:34 UTC). No SIP-5 code is merged in sei-chain.",
      "zh": "SIP-5 的状态由草案改为终稿（sips PR #24「Update statuses of SIPs 3,4,5,6」，17:34 UTC 合并）。sei-chain 里还没有合并任何 SIP-5 代码。",
      "status": {
-      "en": "Merged; SIP-5 is Final, its code is not in the node yet",
-      "zh": "已合并；SIP-5 为终稿，节点里还没有它的代码"
+      "en": "Merged; SIP-5 is Final, its account code is not in the node yet",
+      "zh": "已合并；SIP-5 为终稿，节点里还没有账户那部分代码"
      },
      "source_url": "https://github.com/sei-protocol/sips/pull/24",
      "extra_sources": [
@@ -35240,11 +35240,11 @@
      "date": "2026-12-22",
      "type": "code",
      "grade": "primary",
-     "name": "Six pull requests, \"SIP-5 consensus 1/6\" to \"6/6\" (#5189 to #5194), are opened into sei-chain's release/v6.9 branch: ML-DSA-44/65/87 and SLH-DSA-SHA2-128s validator key types, key rotation and governance key transitions, dormant until governance allows the new key types. None is merged; they do not cover EVM accounts.",
-     "zh": "六个 PR「SIP-5 consensus 1/6」至「6/6」（#5189 至 #5194）提交到 sei-chain 的 release/v6.9 分支：ML-DSA-44/65/87 和 SLH-DSA-SHA2-128s 验证者密钥类型、密钥轮换和治理换钥，在治理允许新密钥类型之前不起作用。均未合并；不涉及 EVM 账户。",
+     "name": "Six pull requests, \"SIP-5 consensus 1/6\" to \"6/6\" (#5189 to #5194), are opened into sei-chain's release/v6.9 branch: ML-DSA-44/65/87 and SLH-DSA-SHA2-128s validator key types, key rotation and governance key transitions, dormant until governance allows the new key types. They do not cover EVM accounts.",
+     "zh": "六个 PR「SIP-5 consensus 1/6」至「6/6」（#5189 至 #5194）提交到 sei-chain 的 release/v6.9 分支：ML-DSA-44/65/87 和 SLH-DSA-SHA2-128s 验证者密钥类型、密钥轮换和治理换钥，在治理允许新密钥类型之前不起作用。不涉及 EVM 账户。",
      "status": {
-      "en": "Open pull requests, not merged",
-      "zh": "PR 尚未合并"
+      "en": "Merged on 28 December 2026; not released",
+      "zh": "2026-12-28 已合并；还没发布"
      },
      "source_url": "https://github.com/sei-protocol/sei-chain/pull/5189",
      "extra_sources": [
@@ -35257,8 +35257,8 @@
      "verified": true,
      "progress": false,
      "news": {
-      "en": "Sei submitted code for quantum-resistant ML-DSA validator keys (SIP-5) in six pull requests; none is merged.",
-      "zh": "Sei 在六个 PR 中提交了抗量子 ML-DSA 验证者密钥代码（SIP-5）；均未合并。"
+      "en": "Sei submitted code for quantum-resistant ML-DSA validator keys (SIP-5) in six pull requests.",
+      "zh": "Sei 在六个 PR 中提交了抗量子 ML-DSA 验证者密钥代码（SIP-5）。"
      },
      "pq": "core",
      "checked": false
@@ -35326,6 +35326,27 @@
      "extra_sources": [
       "https://github.com/sei-protocol/sips/pull/25"
      ]
+    },
+    {
+     "date": "2026-12-28",
+     "type": "code",
+     "grade": "primary",
+     "name": "All six \"SIP-5 consensus\" pull requests (#5189 to #5194) are merged into sei-chain's release/v6.9 branch. Validators get ML-DSA and SLH-DSA key types, off until governance allows them. Not released yet; accounts are not covered.",
+     "zh": "六个「SIP-5 consensus」PR（#5189 至 #5194）全部合并进 sei-chain 的 release/v6.9 分支：验证者可用 ML-DSA 和 SLH-DSA 密钥，要等治理允许才打开。还没发布；不包括账户。",
+     "status": {
+      "en": "Merged, not released",
+      "zh": "已合并，还没发布"
+     },
+     "source_url": "https://github.com/sei-protocol/sei-chain/pull/5194",
+     "extra_sources": [
+      "https://github.com/sei-protocol/sei-chain/pull/5189"
+     ],
+     "verified": true,
+     "news": {
+      "en": "Sei merged quantum-resistant validator keys for its next release. They stay off until governance allows them; accounts are not covered.",
+      "zh": "Sei 把验证者的抗量子密钥合并进下一版；要等治理允许才打开，账户还没有。"
+     },
+     "pq": "core"
     }
    ],
    "unverified": [],
@@ -35335,7 +35356,10 @@
     "sei-protocol org issues/PRs 'quantum', 'post-quantum', 'ML-DSA': sips #14 (merged SIP-5) and a sei-docs Giga page edit; nothing in sei-chain",
     "sei-protocol/sei-docs (cloned 2026-12-02): the Giga pages mention a post-quantum path in whitepaper v2, a plan, not rated",
     "2026-12-23: sei-protocol/sips pull request #24 read (SIP-5 Draft to Final, merged 2026-12-22 17:34 UTC); sei-protocol/sei-chain pull requests #5189 to #5194 read (SIP-5 consensus, open, none merged)",
-    "2026-12-24: sei-protocol/axion read (#370 merged 2026-12-13, opt-in build since #426, #473, #489); sei-protocol/sips #25 (SIP-8, merged 2026-12-23 17:17 UTC); sei-chain #5189 to #5194 still open"
+    "2026-12-24: sei-protocol/axion read (#370 merged 2026-12-13, opt-in build since #426, #473, #489); sei-protocol/sips #25 (SIP-8, merged 2026-12-23 17:17 UTC); sei-chain #5189 to #5194 still open",
+    "2026-12-29: sei-chain #5189 to #5194 read again: all merged into release/v6.9 on 2026-12-28; latest release is v6.8.1",
+    "2026-12-29: sei-chain #5189 to #5194 read again: all merged into release/v6.9 on 2026-12-28; latest release is v6.8.1",
+    "2026-12-29: sei-chain #5189 to #5194 read again: all merged into release/v6.9 on 2026-12-28; latest release is v6.8.1"
    ],
    "sources": [
     "https://github.com/sei-protocol/sips/blob/676d79f7cf8d8c7f4d72976829acbc2454004eaa/sips/sip-5.md",
@@ -35373,11 +35397,11 @@
      "sei-protocol/sips"
     ]
    },
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-29",
    "migration": {
     "value": "planned",
     "en": "SIP-5 (specification final, code not in the network yet) would let an address bind an ML-DSA-44 key without changing the address. After a cutoff that governance would set later, an account without such a key could receive but no longer send.",
-    "zh": "SIP-5（规范已定稿，网络里还没有它的代码）允许地址不变、绑定一把 ML-DSA-44 密钥。以后由治理定一个截止高度，过了它还没绑定的账户只能收、不能发。",
+    "zh": "SIP-5（规范已定稿，网络里还没有账户那部分代码）允许地址不变、绑定一把 ML-DSA-44 密钥。以后由治理定一个截止高度，过了它还没绑定的账户只能收、不能发。",
     "source_url": "https://github.com/sei-protocol/sips/blob/676d79f7cf8d8c7f4d72976829acbc2454004eaa/sips/sip-5.md",
     "grade": "primary",
     "date": "2026-07-27"
