@@ -361,6 +361,14 @@
     "en": "Raised from 0 to 1. The first step that counts is a core developer's prototype code for Falcon-512 signatures (pull request #761, 2025-11-15); it is not merged. KIP-22, which we cited first, only hides keys.",
     "zh": "由 0 升为 1。算数的第一步是核心开发者 2025-11-15 提交的 Falcon-512 签名原型代码（PR #761），尚未合并。我们最初引用的 KIP-22 只做公钥隐藏。",
     "source_url": "https://github.com/kaspanet/rusty-kaspa/pull/761"
+   },
+   {
+    "date": "2026-12-29",
+    "from": 1,
+    "to": 3,
+    "en": "Raised from 1 to 3: the public testnet 14, open since 25 December, has hash-based signatures switched on in the node release and on chain. We had listed the testnet on the 25th without moving the stage.",
+    "zh": "由 1 升为 3：12 月 25 日开放的公开测试网 14，节点版本和链上都读到哈希签名已打开。那天我们写了这个测试网，却没有跟着改阶段。",
+    "source_url": "https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.3.0-tn14.1"
    }
   ],
   "cronos": [

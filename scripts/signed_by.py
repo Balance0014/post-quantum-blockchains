@@ -54,6 +54,9 @@ def say(gs, lang):
     """默认：单一签；可选：传统加抗量子一起签. One word for all where every place has the same."""
     i = 0 if lang == 'zh' else 1
     one = lambda ks: ('、', ' or ')[i].join(WORDS[k][i] for k in ks)
+    live = {k for w, ks in gs if w in ('default', 'selectable') for k in ks} - {'classical'}
+    if live:  # 0.7.53: a testnet that signs in no other way than mainnet already does adds nothing here (Aptos); the table and the CSV keep it
+        gs = [[w, ks] for w, ks in gs if w != 'testnet' or not set(ks) <= live]
     if [w for w, _ in gs] == ['mainnet']:
         t = ('主网只用传统签名', 'classical only on mainnet')[i]
     elif len({tuple(ks) for _, ks in gs}) == 1:
