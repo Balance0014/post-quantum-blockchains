@@ -1725,7 +1725,7 @@ def who_is_listed(listing):
     zh = re.fullmatch(r'(?P<lead>[^：]+)：（1）(.+?)；（2）(.+?)；（3）(.+?)。(?P<rest>.+)', p['zh']) if p else None
     if not en or not zh:
         sys.exit('data/pages/listing.json: the kinds of chains we add, "(1) ...; (2) ...; (3) ...", are not found; /questions/ takes them from there')
-    own = {'en': 'Every coin in the CoinGecko top {top_n} that runs its own network is listed.', 'zh': 'CoinGecko 市值前 {top_n} 里有自己网络的币都收。'}
+    own = {lang: rules.words('scope-top', lang) for lang in ('en', 'zh')}
     return [{'p': own}, {'label': {'en': en['lead'] + ':', 'zh': zh['lead'] + '：'}, 'list': [{'en': en[i], 'zh': zh[i]} for i in (2, 3, 4)]}, {'p': {'en': en['rest'], 'zh': zh['rest']}}]
 
 
