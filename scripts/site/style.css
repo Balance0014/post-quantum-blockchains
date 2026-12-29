@@ -2045,7 +2045,7 @@ main:focus{outline:none}
    stage (its badge, a bar, its count, a chevron) that opens its chains in place; the year chart's bars open theirs the
    same way */
 .fig-top{display:flex;align-items:center;gap:var(--sp-3);margin:0 0 var(--sp-3);min-height:18px}
-.fig-hint{display:flex;align-items:center;gap:6px;margin:0;font-size:var(--t-xs);color:var(--ink-3);flex:none}
+.fig-hint{display:flex;align-items:center;gap:6px;margin:0;font-size:var(--t-xs);color:var(--ink-3);flex:0 1 auto;min-width:0}
 .fig-hint::before{content:"";width:6px;height:6px;border-radius:var(--r-full);background:var(--accent);flex:none}
 .srows{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto 14px;column-gap:var(--sp-3);row-gap:2px}
 .srow{display:contents} /* the rows share one grid, so every bar starts at the same place */
@@ -3192,3 +3192,5 @@ html.js:not([data-app="failed"]) .page[data-v="s"] [data-rel]{display:none}
 /* fit: the finger areas of stacked links */@media (max-width:640px){.scale td>br+a[target]:not([href^="#"]){margin-top:-12px}}/* end fit */
 /* 0.7.55: until the script has placed them, the names of the first launches and the months of the axis lay on top of one another */
 .cum:not([data-fit]) .sl,.cum:not([data-fit]) .xax .mt{visibility:hidden}
+/* 0.7.55: at a large text size the columns of these rows, set in em, were wider than the phone: one under another */
+@media (max-width:760px){html.bt :is(.tb-ad,.tb-ml,.tb-as) tr,html.bt:lang(zh) .tb-ml tr{display:block}html.bt .tb-ml tr td:last-child{text-align:left!important}}

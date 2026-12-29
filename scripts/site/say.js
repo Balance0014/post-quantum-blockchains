@@ -170,7 +170,7 @@ const PQSay = (() => {
     return isZh() ? s + "。" : `Quantum-resistant signatures: ${s}.`;
   }
   /* a step's height is how far it is, never how many stand on it: each step carries its place (at) and its count (n) in words, an empty one too */
-  const onSteps = (cs) => ({ k: "cols", steps: 1, cols: STEPS().map((l, i) => { const ids = cs.filter((c) => c.s === i).map((c) => c.id); return { l, ids, yes: i >= 4, at: z(`阶段 ${i}`, `Stage ${i}`), n: chainsN(ids.length) }; }) });
+  const onSteps = (cs) => ({ k: "cols", steps: 1, cols: STEPS().map((l, i) => { const ids = cs.filter((c) => c.s === i).map((c) => c.id); return { l, ids, yes: i >= 4, at: i ? z(`第 ${i} 步`, `Step ${i}`) : z("起点", "Start"), n: chainsN(ids.length) }; }) });
   /* what stands between the holders and a network that already takes the signatures */
   const LACK = (c) => c.u === "nowallet" ? z(`${nm(c)}官方钱包不支持`, `not in ${nm(c)}'s official wallet`) : z(`${nm(c)}没查到官方工具`, `no official tool found on ${nm(c)}`);
   function compare(cs) {

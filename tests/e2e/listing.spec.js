@@ -126,7 +126,7 @@ test.describe('watchlist', () => {
   test('rules page: the five points, the steps, where each result shows up', async ({ page, u, lang }) => {
     await page.goto(u('listing/'));
     const main = page.locator('main, #app').first();
-    await expect(main).toContainText(lang === 'zh' ? '免费' : 'free of charge');
+    await expect(main).toContainText(lang === 'zh' ? '免费' : 'Free, and not for sale');
     await expect(main).not.toContainText(BANNED);
     await noSideScroll(page);
   });
