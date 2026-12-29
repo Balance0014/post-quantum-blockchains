@@ -76,7 +76,7 @@ class SignedBy(unittest.TestCase):
                 card = text(re.search(r'<section class="hs" id="ha-sig">(.*?)</section>', h, re.S)[1])
                 want = text(SB.LABEL[0 if lang == 'zh' else 1] + SB.say(gs, lang))
                 self.assertEqual(card.count(want), 1, f"{lang} {c['id']}: {want}")
-                self.assertNotRegex(card, r'个一起签(?!，|；|$|标准|哪里|旧|验证|公开|实验|提案|已排期|专用)|asapair', c['id'])
+                self.assertNotRegex(card, r'[两\d]个一起签|asapair', c['id'])
 
     def test_the_card_grew_no_longer(self):
         """The line takes the place of words the card had: over all chains the card is no longer than the rows it is made of were."""

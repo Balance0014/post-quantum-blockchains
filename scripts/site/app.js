@@ -4353,7 +4353,7 @@ const updTabs = (now) => `<nav class="upd-tabs"${now === "x" ? "" : ' id="progre
 const ST_N = 12;
 /* the stage change an entry brought, on one entry each: the one with the same source, else the chain's first on the day of the change */
 let MV = null;
-const mvOf = (e) => { if (!MV) { MV = new Map(); const P = D.stream.filter((x) => !x.x); (D.stage90 || []).forEach((s) => { const of = P.filter((x) => x.id === s.id && !MV.has(x.k)), at = of.find((x) => s.url && x.url === s.url) || of.find((x) => x.d === (s.event || s.date)); if (at) MV.set(at.k, s); }); } return MV.get(e.k); };
+const mvOf = (e) => { if (!MV) { MV = new Map(); const P = D.stream.filter((x) => !x.x); (D.stage90 || []).forEach((s) => { const of = P.filter((x) => x.id === s.id && !MV.has(x.k)), day = s.event ? of.filter((x) => x.d === s.event) : of, at = day.find((x) => s.url && x.url === s.url) || day.find((x) => x.d === (s.event || s.date)); /* 0.7.52: the entry of the day it happened, the day the box above counts by; the address alone led to a later entry of the same page (Injective: the plan of 4 December, tagged on the vote of 27 December) */ if (at) MV.set(at.k, s); }); } return MV.get(e.k); };
 /* the last seven days in the data's own calendar, newest first: what a reader comes to this page for */
 const WK_N = 8;
 function weekHTML() {
