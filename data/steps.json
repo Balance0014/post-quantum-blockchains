@@ -2034,32 +2034,6 @@
    }
   },
   "q-bitx": {
-   "path": {
-    "1": {
-     "date": "2026-01-30",
-     "url": "https://github.com/q-bitx/Source-/commit/f272012637d885b92485f9d62cc5bab6b312aff4",
-     "zh": "公开节点代码，里面已有 Dilithium 签名代码。",
-     "en": "Published the node code with Dilithium signature code in it."
-    }
-   },
-   "now": {
-    "zh": "自第 230,000 个区块起，共识层检查 Dilithium 签名，持币人可以自己选用。",
-    "en": "Since block 230,000, consensus verifies Dilithium signatures, and holders can opt in."
-   },
-   "need": {
-    "zh": "节点自带的钱包也默认生成抗量子地址",
-    "en": "The node's own wallet making post-quantum addresses by default too"
-   },
-   "tool": {
-    "kind": "wallet",
-    "zh": "桌面版",
-    "en": "Desktop",
-    "url": "https://github.com/q-bitx/Source-/blob/109ca426124d1533616383168365ea2ba3d2cd01/qbitx-gui/qml/pages/Receive.qml"
-   },
-   "old_coins": {
-    "value": "new_address",
-    "url": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/README.md#L218-L224"
-   },
    "audit": {
     "value": "none_found",
     "zh": "在代码仓、钱包和官网里没有找到独立审计。",
@@ -2529,8 +2503,8 @@
     "1": {
      "date": "2026-10-08",
      "url": "https://github.com/tempoxyz/tempo/pull/8186",
-     "zh": "有人提交账户用 ML-DSA 密钥的原型代码；12 月 3 日公布计划。",
-     "en": "Prototype code for ML-DSA account keys was opened; the plan followed on 3 December."
+     "zh": "有人提交账户用 ML-DSA 密钥的原型代码，没有合并就关闭了；12 月 3 日公布的计划先上 SLH-DSA。",
+     "en": "Prototype code for ML-DSA account keys was opened, then closed unmerged. The plan announced on 3 December starts with SLH-DSA instead."
     }
    },
    "now": {

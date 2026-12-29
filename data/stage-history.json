@@ -754,6 +754,16 @@
     "zh": "由 0 升为 1：创始人 12 月 12 日公布抗量子硬分叉计划，没给日期。",
     "source_url": "https://x.com/samecwilliams/status/2131803251028697140"
    }
+  ],
+  "q-bitx": [
+   {
+    "date": "2026-12-29",
+    "from": 4,
+    "to": 5,
+    "en": "Raised from 4 to 5, and moved to post-quantum native. We had read an unused setting and said the node wallet makes classical addresses by default. The code that creates addresses has used Dilithium since before the first block.",
+    "zh": "由 4 升为 5，并改归「原生抗量子」。此前我们看的是一项没有用到的设置，误写成节点钱包默认生成传统地址；真正生成地址的代码，在第 1 个区块之前就默认用 Dilithium。",
+    "source_url": "https://explorer.qbitx.org/block/1"
+   }
   ]
  }
 }
