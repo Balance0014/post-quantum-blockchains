@@ -40558,13 +40558,19 @@
       "en": "Live",
       "zh": "运行中"
      },
-     "source_url": "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/consensus/kvanta5p2qr.cpp#L192",
+     "source_url": "https://kvanta5.org/explorer/api/block/1",
      "verified": true,
      "pq": "core",
      "news": {
       "en": "Kvanta5 mined its first mainnet block; consensus verifies quantum-resistant ML-DSA-87 signatures.",
       "zh": "Kvanta5 主网挖出第一个区块；共识验证抗量子的 ML-DSA-87 签名。"
-     }
+     },
+     "extra_sources": [
+      {
+       "label": "Consensus code: ML-DSA-87 check",
+       "url": "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/consensus/kvanta5p2qr.cpp#L192"
+      }
+     ]
     },
     {
      "date": "2026-06-02",
@@ -40766,7 +40772,8 @@
        "ML-DSA-87"
       ],
       "source": "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/consensus/kvanta5p2qr.cpp#L164-L200"
-     }
+     },
+     "since_source": "https://kvanta5.org/explorer/api/block/1"
     }
    ],
    "intro": {
