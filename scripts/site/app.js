@@ -786,7 +786,7 @@ const UI = {
     of_open: "看原文", of_dl: "下载时间线（JSON）",
     of_hero: "NIST 定稿迁移计划（IR 8547，2026 年 10 月）：ECDSA 等易受量子攻击的签名（比特币、以太坊使用的正是 ECDSA）2030 年后弃用（还能用，但不鼓励），2035 年后在 NIST 标准中禁用。",
     of_hero_src: (d) => `出处：NIST IR 8547 定稿，${d}`,
-    of_lad_h: "各国的期限", of_chk: (d, more) => `每条引文均已对照原文核对，核对日期 ${d}${more.map(([n, x]) => `；${n} ${x}`).join("")}。`,
+    of_lad_h: "各国的期限", of_chk: (d, more) => `引文均已对照原文核对：${d}${more.map(([n, x]) => `；${n} ${x}`).join("")}。`,
     of_done: (p, w) => `${p} · ${w}前换完`, of_kind: { start: "开始迁移", deprecated: "弃用", complete: "迁移完成期限", disallow: "禁用" }, of_this_year: "今年",
     of_tick: "两条竖线之间是一年", of_cap: (y, m, end) => end ? `${y} 年底` : `${y} 年 ${m} 月`,
     of_day: { day: (d) => d, month: (d, y, m) => `${d}（文件写的是 ${y} 年 ${m} 月起）`, end: (d, y) => `${d}（${y} 年底）`, year: (d, y) => `${d}（文件只写了 ${y} 年，按年底画）` },
