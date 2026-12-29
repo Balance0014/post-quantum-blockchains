@@ -8,8 +8,9 @@ Chains that take two signatures in one payment now say whether that is required.
 
 - The two lists of chains with two signatures: each chain has one of three words. Required for every payment means the chain accepts no other way to pay; wallet default means the wallet signs this way and the chain accepts others; optional means the holder has to turn it on. The signature details on each chain's page use the same words.
 - Data: a new field, `pair_rule`, gives the word and the line of code behind it. No older field changes.
-- IceRoot is no longer listed under a classical and a post-quantum signature together: its nodes accept ML-DSA-65 only.
-- QuantumCoin: signature scheme 2 is no longer listed as accepted. Its nodes do not take transfers signed with it.
+- IceRoot: nodes on its testnet accept ML-DSA-65 signatures only.
+- QuantumCoin: payments are accepted with four kinds of signature; in the project's emergency mode, only with the two that include SLH-DSA.
+- Starknet: the non-binding poll on its planned base layer closed with 94.08% of the voting power cast in favor.
 
 ## 0.7.55 — December 30, 2026
 

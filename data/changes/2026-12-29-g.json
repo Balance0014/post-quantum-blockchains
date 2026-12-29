@@ -3,8 +3,8 @@
  "kind": "corrections",
  "version": "0.7.56",
  "title": {
-  "en": "Starknet poll result; QuantumCoin, IceRoot and Cellframe signature rows corrected",
-  "zh": "Starknet 投票结果；更正 QuantumCoin、Iceroot、Cellframe 的签名"
+  "en": "Starknet poll result; which signatures QuantumCoin and IceRoot accept",
+  "zh": "Starknet 投票结果；QuantumCoin 和 Iceroot 收哪些签名"
  },
  "about": "The poll was read on its own page. For each signature row, the code that checks a transfer was read at a fixed commit.",
  "chains": [
@@ -17,8 +17,8 @@
    "items": [
     {
      "field": "timeline",
-     "en": "The poll on the consensus and finality design of the planned Starknet L1 closed on 29 December: 94.08% of the voting power cast was in favor. It is non-binding. The row for its opening on 22 December now shows the result.",
-     "zh": "计划中的 Starknet L1 的共识与最终性设计投票 12 月 29 日结束：投出的投票权 94.08% 赞成，不具约束力。12 月 22 日开始投票的那一条改为写结果。"
+     "en": "The poll on the consensus and finality design of the planned Starknet L1 closed on 29 December: 94.08% of the voting power cast was in favor. It is non-binding.",
+     "zh": "计划中的 Starknet L1 的共识与最终性设计投票 12 月 29 日结束：投出的投票权 94.08% 赞成，不具约束力。"
     },
     {
      "field": "latest",
@@ -30,42 +30,28 @@
   {
    "chain": "quantumcoin",
    "short": {
-    "en": "scheme 2 is not accepted for transfers",
-    "zh": "转账不收方案编号 2"
+    "en": "which signatures a payment can use",
+    "zh": "付款收哪些签名"
    },
    "items": [
     {
      "field": "data",
-     "en": "Signature scheme 2 was listed as an old set still accepted. Its nodes do not take transfers signed with it, so its row is removed.",
-     "zh": "方案编号 2 原来列为「旧的、仍接受」。它的节点不收用它签的转账，这一行已去掉。"
+     "en": "Payments are accepted with four kinds of signature. If the project turns on its emergency mode, only the two that include SLH-DSA are accepted.",
+     "zh": "付款收四种签名。项目开了应急模式，就只收带 SLH-DSA 的两种。"
     }
    ]
   },
   {
    "chain": "iceroot",
    "short": {
-    "en": "ML-DSA-65 only",
-    "zh": "只认 ML-DSA-65"
+    "en": "testnet: ML-DSA-65 only",
+    "zh": "测试网只收 ML-DSA-65"
    },
    "items": [
     {
      "field": "data",
-     "en": "It was listed as also taking a classical and a post-quantum signature together. Its node code accepts ML-DSA-65 only; a second key is of the same kind.",
-     "zh": "原来写成也能传统加抗量子一起签。它的节点代码只认 ML-DSA-65；第二把密钥也是同一种。"
-    }
-   ]
-  },
-  {
-   "chain": "cellframe",
-   "short": {
-    "en": "old signatures: read in the node code",
-    "zh": "旧签名：读的是节点代码"
-   },
-   "items": [
-    {
-     "field": "data",
-     "en": "BLISS, qTESLA and Picnic were said to be still accepted on chain. That was read in the node code of 23 December; which version mainnet nodes run was not found.",
-     "zh": "BLISS、qTESLA、Picnic 原来写「链上仍接受」。这是在 12 月 23 日的节点代码里读到的；主网节点在跑哪一版没查到。"
+     "en": "Nodes on its testnet accept ML-DSA-65 signatures only.",
+     "zh": "测试网的节点只收 ML-DSA-65 签名。"
     }
    ]
   }
