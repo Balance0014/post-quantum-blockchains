@@ -24008,7 +24008,7 @@
     }
    },
    "stage_basis": {
-    "en": "Mainnet offers opt-in ML-DSA-65 or Falcon accounts; classical keys stay the default. Validators sign blocks with ML-DSA-44. On 30 December holders could not use mainnet for about 11 hours; it runs again.",
+    "en": "Mainnet offers opt-in ML-DSA-65 or Falcon accounts; classical keys stay the default. Validators sign blocks with ML-DSA-44. Mainnet, unusable for about 11 hours on 30 December, runs again.",
     "zh": "持币人可以在主网上选用 ML-DSA-65 或 Falcon 账户，默认仍是传统密钥；验证者用 ML-DSA-44 签区块和终局投票。12 月 30 日，持币人约 11 个小时用不了主网，已经恢复。"
    },
    "pq_mainnet_since": {
@@ -24647,7 +24647,7 @@
      "supports": "Guide: new wallets can use ML-DSA-65 or Falcon keys, classical by default; blocks and finality votes signed with ML-DSA-44 since 17 December 2026."
     },
     {
-     "en": "On 30 December holders could not use mainnet for about 11 hours; it runs again.",
+     "en": "Mainnet, unusable for about 11 hours on 30 December, runs again.",
      "zh": "12 月 30 日，持币人约 11 个小时用不了主网，已经恢复。",
      "url": "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9836163",
      "label": {
