@@ -135,6 +135,24 @@ class MainnetWording(unittest.TestCase):
                 self.assertEqual(K.says({'stage': 1, 'pq_code': 'merged', 'note': {'en': line}}, {}), ('merged', [denied]))
 
 
+class TheRepositoryASentenceNames(unittest.TestCase):
+    """12-31, Sei: the page says that sei-chain has no code for accounts; the second client, Axion, merged some more."""
+    SEI = {'id': 'sei', 'stage': 2, 'pq_code': 'merged', 'note': {'en': 'sei-chain, the software that runs the network, has no code for such accounts.'},
+           'code': {'repo': 'sei-protocol/sei-chain', 'also': ['sei-protocol/axion']}}
+
+    def raised(self, repo, chain=None):
+        u = f'https://github.com/sei-protocol/{repo}/pull/1'
+        pr = {'html_url': u, 'number': 1, 'title': 'Add ML-DSA-44 account signatures', 'state': 'closed', 'base': 'main', 'default_branch': 'main', 'pull_request': {'merged_at': '2026-12-30'}}
+        return u in K.check([chain or self.SEI], {}, {(None, f'sei-protocol/{repo}'): [pr]}, ())
+
+    def test_only_work_in_that_repository_contradicts_it(self):
+        self.assertFalse(self.raised('axion'))
+        self.assertTrue(self.raised('sei-chain'))
+
+    def test_a_sentence_that_names_none_speaks_for_all(self):
+        self.assertTrue(self.raised('axion', {**self.SEI, 'note': {'en': 'There is no code for such accounts.'}}))
+
+
 class Standing(unittest.TestCase):
     def test_it_stays_raised_when_the_pull_request_leaves_the_window_and_keeps_its_first_day(self):
         first = check(day='2026-12-22')

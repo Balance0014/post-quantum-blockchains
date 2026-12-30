@@ -2992,8 +2992,8 @@
   },
   "stage": 2,
   "answer": {
-   "en": "Sei's post-quantum proposal SIP-5 is Final, but the software that runs the network has no code for such accounts.",
-   "zh": "Sei 的抗量子提案 SIP-5 已定稿，但运行网络的软件里还没有这种账户的代码。"
+   "en": "Sei's post-quantum proposal SIP-5 is Final, but its node software, sei-chain, has no code for such accounts.",
+   "zh": "Sei 的提案 SIP-5 已定稿，节点软件 sei-chain 里还没有抗量子账户的代码。"
   },
   "signs": {
    "en": "ECDSA (secp256k1); Sr25519 or ECDSA (P-256) also accepted",
@@ -3018,7 +3018,7 @@
     },
     "zh": "规定链上治理以后可以定一个区块：从那时起，EVM 账户不能再用传统签名发交易，没绑定抗量子密钥的账户也发不了。区块还没有定。",
     "en": "It lets governance set a block after which EVM accounts can no longer send transactions with classical signatures; an account without a bound post-quantum key could not send any. No block is set.",
-    "url": "https://github.com/sei-protocol/sips/blob/main/sips/sip-5.md"
+    "url": "https://github.com/sei-protocol/sips/blob/212165a87b7bed50d1e3b369fd3cab6f54da7abb/sips/sip-0005.md"
    }
   ]
  },

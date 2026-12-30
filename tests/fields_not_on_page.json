@@ -85,6 +85,10 @@
    "missing": 1,
    "why": "For the patrol: how the block is read. The page shows the block itself."
   },
+  "chains.network.unread": {
+   "missing": 1,
+   "why": "Naoris: no block has ever been read, and its page already gives the reason in no_probe_reason."
+  },
   "chains.no_team_note": {
    "missing": 1,
    "why": "Its facts are sentences of the `note` of the chain, in the fold \"Caveats we found\"; the field itself is our record."

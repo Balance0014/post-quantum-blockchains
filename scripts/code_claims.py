@@ -102,10 +102,14 @@ def places(chain):
     return [(h, r) for h, r in out if r.lower() not in PROPOSALS]
 
 
-def contradicts(level, sentences, pr, rows=()):
+def contradicts(level, sentences, pr, rows=(), repos=()):
     """Why this pull request contradicts the page, or None."""
     if not is_signature_work(pr['title']):
         return None
+    # 12-31, Sei: "sei-chain has no code for such accounts" names one repository, so work in the chain's other client says nothing against it
+    here = pr['html_url'].split('/pull/')[0].split('/-/')[0].rsplit('/', 1)[-1].lower()
+    named = lambda s: {r.rsplit('/', 1)[-1].lower() for r in repos} & set(re.findall(r'[a-z0-9._]+(?:-[a-z0-9._]+)+', s.lower()))
+    sentences = [s for s in sentences if not named(s) or here in named(s)]
     merged = (pr.get('pull_request') or {}).get('merged_at')
     if merged:
         main = pr.get('base') == pr.get('default_branch') or pr.get('base') in MAIN_LINES
@@ -143,7 +147,7 @@ def check(chains, holders, prs, reviewed, before=None, day=''):
         if not c or u in reviewed:
             continue
         level, sentences = says(c, holders.get(cid))
-        why = contradicts(level, sentences, p, row_denials(c))
+        why = contradicts(level, sentences, p, row_denials(c), [r for _, r in places(c)])
         if why:
             out[u] = {'chain': cid, 'first': p['first'], 'why': why, 'pr': {k: v for k, v in p.items() if k != 'first'}}
     return out
