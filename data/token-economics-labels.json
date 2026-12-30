@@ -50,16 +50,16 @@
    "zh": "CoinGecko 显示 GT 最大供应量 1.426 亿，官方文档没有写。"
   },
   "x-layer": {
-   "en": "Burning is left unverified: the same OKX announcement says OKB sent to a burn address is destroyed and also that the burn functions were removed, and no statement on burning layer 2 fees was found.",
-   "zh": "销毁记为未核实：同一份 OKX 公告既说转到销毁地址的 OKB 会被销毁，又说销毁功能已移除；也没有找到关于二层手续费销毁的说法。"
+   "en": "Burning: accounts differ, see the source. The same OKX announcement says OKB sent to a burn address is destroyed and also that the burn functions were removed; we found no statement on burning layer 2 fees.",
+   "zh": "销毁：说法不一，见出处。同一份 OKX 公告既说转到销毁地址的 OKB 会被销毁，又说销毁功能已移除；没有找到二层手续费销毁的说法。"
   },
   "bitway": {
    "en": "This is the BTW people hold, a token on BNB Chain. Bitway's own chain has a separate coin: about 1.04 billion at its start, 2% to 20% new coins a year and no cap.",
    "zh": "这里写的是大家持有的 BTW，它是 BNB Chain 上的代币。Bitway 自己的链另有一种币：创世时约 10.4 亿枚，每年增发 2% 到 20%，没有上限。"
   },
   "minima": {
-   "en": "Burning is left unverified: the whitepaper describes a burn that users choose to make, not a standing protocol rule.",
-   "zh": "销毁记为未核实：白皮书描述的是用户自愿的销毁，不是协议的固定规则。"
+   "en": "Burning: users can choose to burn coins, per the whitepaper; it is not a standing protocol rule.",
+   "zh": "销毁：按白皮书，用户可以自愿销毁，不是协议的固定规则。"
   },
   "flare": {
    "en": "FIP.16 changes are rolled out in phases (some need a hard fork); the page lists the 3% rate as a target, so the live rate may still be 5%.",
