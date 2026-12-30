@@ -234,15 +234,16 @@ test.describe('Home', () => {
     else await expect(page.locator('#tbody tr.row[data-id="solana"]')).toBeVisible();
   });
 
-  test('Filters: the stages shown, the rest under "More filters"; a phone\'s sheet shows them all at once', async ({ page, phone }) => {
+  test('Filters: the stages shown, the rest under "More filters", and the first press on it shows them', async ({ page, phone }) => {
     await openFilters(page, phone);
     const more = page.locator('details.moref');
     await expect(page.locator('.fbtn[data-k="stage"]').first()).toBeVisible();
-    if (phone) { await expect(more).toHaveAttribute('open', ''); await page.locator('.fbtn[data-k="ss"]').first().scrollIntoViewIfNeeded(); await expect(page.locator('.fbtn[data-k="ss"]').first()).toBeVisible(); return; }
     await expect(more).not.toHaveAttribute('open', '');
     await expect(page.locator('.fbtn[data-k="cat"]').first()).toBeHidden();
     await more.locator('summary').click();
     for (const k of ['cat', 'cons', 'ss']) await expect(page.locator(`.fbtn[data-k="${k}"]`).first()).toBeVisible();
+    // 0.7.61: a phone's sheet had them open below its edge, and the first press folded them away
+    for (const k of ['cat', 'cons']) await expect(page.locator(`.fbtn[data-k="${k}"]`).nth(1), 'on the screen after one press').toBeInViewport();
     await more.locator('summary').click();
     await expect(more).not.toHaveAttribute('open', '');
   });

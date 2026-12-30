@@ -310,6 +310,17 @@ class OwnPageOnly(Built):
                 for x in re.findall(r'class="ev-n">([^<]*)<', f.read_text(encoding='utf-8')):
                     self.assertRegex(x, r'\d', f'{lang}{f.parent.name}')
 
+    def test_the_number_beside_sources_counts_sources(self):
+        """0.7.61: Mantle said "Sources 5" with 3 on the page: the places searched in vain and the claims not confirmed were in the number."""
+        for lang in ('', 'zh/'):
+            for f in sorted((self.site / lang / 'chains').glob('*/index.html')):
+                m = re.search(r'<section class="dsec" id="d-ev".*?</section>(?=<section|</div>|<nav|<aside)', f.read_text(encoding='utf-8'), re.S)
+                if not m:
+                    continue
+                n = re.search(r'<h2 id="d-ev-h">[^<]*</h2>(?:<span class="ev-n">(\d+)[^<]*</span>)?', m.group(0))
+                ul = re.search(r'<ul class="src">(.*?)</ul>', m.group(0), re.S)
+                self.assertEqual(int(n.group(1) or 0), len(re.findall('<li>', ul.group(1))) if ul else 0, f'{lang}{f.parent.name}')
+
     def test_a_chain_has_one_name(self):
         """0.7.31: "Gate Layer / GateChain" was the one record with two names, and the one row of two lines on a computer. The other name
         belongs in aliases, where search finds it."""

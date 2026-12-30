@@ -76,10 +76,22 @@ class Maths(unittest.TestCase):
         self.assertGreaterEqual(len(due), .8 * len(have))
         self.assertEqual({c for c in doc['chains'] if X.of_chain(doc, c)}, due)
         pages = {c: (built.site() / f'chains/{c}/index.html') for c in have}
-        self.assertEqual({c for c, p in pages.items() if p.exists() and 'How many people mention it on X' in p.read_text(encoding='utf-8')}, {c for c in due if pages[c].exists()})
+        self.assertEqual({c for c, p in pages.items() if p.exists() and 'How many posts mention it on X' in p.read_text(encoding='utf-8')}, {c for c in due if pages[c].exists()})
         with open(built.site() / 'data/chains.csv', encoding='utf-8') as f:
             cells = {r['id']: r['x_posts_7d'] for r in csv.DictReader(f)}
         self.assertEqual({c for c in have if cells.get(c)}, {c for c in by(7) if c in cells}, 'the column of 7 days holds full weeks only')
+
+
+class Colours(unittest.TestCase):
+    def test_the_shared_attention_picture_has_the_page_s_colours(self):
+        """0.7.61: English was blue on the page and violet in the picture made from it."""
+        root = Path(__file__).resolve().parent.parent / 'scripts/site'
+        css, js = (root / 'style.css').read_text(encoding='utf-8'), (root / 'cards.js').read_text(encoding='utf-8')
+        sets = re.findall(r'--att-en:([^;]+); ?--att-zh:([^;]+); ?--att-o:([^;]+);', css)
+        val = lambda v, n: v if v.startswith('#') else re.findall(re.escape(v[4:-1]) + r':(#\w+)', css)[n]
+        want = [val(v, -1) for v in sets[-1]] + list(sets[0])
+        m = re.search(r'COL = C !== LIGHT \? \[([^]]+)\] : \[([^]]+)\]', js)
+        self.assertEqual(re.findall(r'#\w+', m.group(1) + m.group(2)), want)
 
 
 class Import(unittest.TestCase):
@@ -161,14 +173,14 @@ class Page(unittest.TestCase):
         def text(rel):
             return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', (self.site / rel).read_text(encoding='utf-8'))).replace('\xa0', ' ')).replace(' 2026-12-21 。', ' 2026-12-21。')
         en, zh = text('chains/raqcoin/index.html'), text('zh/chains/raqcoin/index.html')
-        self.assertIn('How many people mention it on X', en)
+        self.assertIn('How many posts mention it on X', en)
         self.assertRegex(en, r'Last 7 days \(15 Dec to 21 Dec\): 140 posts\s+↑ 100% vs last week')
         self.assertIn('70 posts in the same week last month', en)
         self.assertRegex(en, r'Of those, 14 posts mentioned quantum topics\.\s+↓ 50% vs last week')
         self.assertIn('近7天（12-15至12-21）140帖↑100%比上周', re.sub(r'\s+', '', zh))
         self.assertIn('上月同期70帖', re.sub(r'\s+', '', zh))
         self.assertRegex(zh, r'截至 2026-12-21\s*。')
-        self.assertNotIn('How many people mention it on X', text('chains/bitcoin/index.html'))
+        self.assertNotIn('How many posts mention it on X', text('chains/bitcoin/index.html'))
         with open(self.site / 'data/chains.csv', encoding='utf-8') as f:
             row = next(r for r in csv.DictReader(f) if r['id'] == 'raqcoin')  # by name: a new column goes to the end (0.7.52)
         self.assertEqual([row[k] for k in ('x_posts_7d', 'x_posts_prev_7d', 'x_quantum_7d', 'x_quantum_prev_7d', 'x_window_end')], ['140', '70', '14', '28', '2026-12-21'])

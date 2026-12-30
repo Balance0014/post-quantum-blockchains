@@ -439,7 +439,7 @@
        it, a few gridlines, the years under it and a dot on the busiest one. f.v: [[english, chinese, other], …], f.yr: [[index, year]],
        f.at: the busiest, f.key: the three names. Text at the floor size or above, like every other figure */
     lines(x, B, f, tone, fl) {
-      const v = f.v, n = v.length, COL = ["#8d7cf0", "#4ec9e0", "#7c78a0"], px = fl;
+      const v = f.v, n = v.length, COL = C !== LIGHT ? ["#8fb2ff", "#4fd1bf", "#6b61a9"] : ["#2f58cf", "#14917f", "#8e7ff0"], px = fl; /* 0.7.61: the page's own colours of the three languages (style.css, --att-en, --att-zh, --att-o); English was violet here and blue there */
       if (n < 2) return true;
       const tot = v.map((r) => r[0] + r[1] + r[2]), mx = Math.max(...tot, 1), raw = mx / 3, p10 = Math.pow(10, Math.floor(Math.log10(raw))), lg = Math.log10, night = C !== LIGHT; /* 0.7.60: the scale and the theme the reader has on the page */
       const stp = [1, 2, 5, 10].map((m) => m * p10).find((q) => q >= raw), top = f.log ? Math.pow(10, Math.ceil(lg(mx))) : Math.ceil(mx / stp) * stp, ticks = [];

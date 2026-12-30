@@ -34,3 +34,20 @@ test('Size chart: mainnet or all is pressed and the chart that changes is on the
   expect(after.split('|').length, 'points of the chart on the screen').toBeGreaterThan(5);
   expect(after).not.toBe(before);
 });
+
+// 0.7.61: "Show all days" was pressed, the rows opened under the resting mouse, and Bitcoin's card came up over them
+test('A card opens for a mouse that moves, not for a page that moves under it', async ({ page, u, phone }) => {
+  test.skip(phone, 'no card on a touch screen');
+  await page.goto(u('milestones/'));
+  await page.waitForTimeout(900);
+  const link = page.locator('main#main a[href*="chains/"]:visible').first(), pop = page.locator('#pop');
+  await page.mouse.move(640, 500); await page.mouse.move(640, 520);
+  // the page is what moves: a link to a chain comes to lie under the pointer
+  await page.evaluate(() => { const a = document.createElement('div'); a.id = 'under'; a.style.cssText = 'position:fixed;left:600px;top:500px;width:90px;height:40px;z-index:9';
+    const l = document.createElement('a'); l.href = document.querySelector('main#main a[href*="chains/bitcoin/"]').getAttribute('href'); l.textContent = 'Bitcoin'; l.style.cssText = 'position:absolute;inset:0;display:block'; a.append(l); document.getElementById('main').append(a); });
+  await page.waitForTimeout(900);
+  await expect(pop, 'the mouse has not moved').toBeHidden();
+  await page.mouse.move(646, 524);
+  await expect(pop, 'the mouse has moved').toBeVisible({ timeout: 4000 });
+  expect(await link.count()).toBe(1);
+});

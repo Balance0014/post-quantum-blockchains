@@ -253,7 +253,7 @@ const UI = {
     source: "Source", undated: "Undated", status: "Status",
     
     wl_nc: "pending listing, not counted", s90_cols: ["Date", "Chain", "Ticker", "Stage"], s90_now: "New since the last release", rated_on: (d) => `${d}`, lp_none: "Nothing in the last 90 days.", lp_n: (n) => `${n} chains`, rel_add: "New on the list", s90_h: "Stage changes in the last 90 days", s90_none: "No chain changed stage in the last 90 days.",
-    e_next: "Next re-check", arc: "Archived", arc_t: (d) => `Copy on the Internet Archive\u2019s Wayback Machine, saved ${d}`, at_wk_h: "Wikipedia page views per month", at_wk_p: (t, n, m) => `English “${t}”: ${n} views in ${m}, excluding bots.`, at_wk_zh: (t, n) => `Chinese article “${t}”: ${n} in the same month.`, at_wk_k: (t) => `The line: the English article “${t}”`, at_wk_src: "the article on Wikipedia", at_wk_alt: (a, n) => `Monthly views of the English Wikipedia article Post-quantum cryptography since ${a}; latest month ${n}`, xt_h_comm: "How many people mention it on X", xc_how: "How we count", xc_week: (n, k, a, b) => `Last ${k} days (${a} to ${b}): ${n} posts`, xc_prev: (n) => `last week ${n}`, xc_vs: "vs last week", xc_month: (n) => `${n} posts in the same week last month`, xc_q: (n, k) => `Of those, ${n} post${n === "1" ? "" : "s"} mentioned quantum topics.`, xc_note: (d) => `Posts counted by the coin's name and ticker, not read, so some may be about something else with the same name. Reposts are not counted. Updated every Monday and Thursday. As of ${d}.`, e_next_now: "Re-check under way", e_next_now_l: "", e_next_def: "Every row is re-checked against its sources once a month; the re-check starts on the first Monday of the month.",
+    e_next: "Next re-check", arc: "Archived", arc_t: (d) => `Copy on the Internet Archive\u2019s Wayback Machine, saved ${d}`, at_wk_h: "Wikipedia page views per month", at_wk_p: (t, n, m) => `English “${t}”: ${n} views in ${m}, excluding bots.`, at_wk_zh: (t, n) => `Chinese article “${t}”: ${n} in the same month.`, at_wk_k: (t) => `The line: the English article “${t}”`, at_wk_src: "the article on Wikipedia", at_wk_alt: (a, n) => `Monthly views of the English Wikipedia article Post-quantum cryptography since ${a}; latest month ${n}`, xt_h_comm: "How many posts mention it on X", xc_how: "How we count", xc_week: (n, k, a, b) => `Last ${k} days (${a} to ${b}): ${n} posts`, xc_prev: (n) => `last week ${n}`, xc_vs: "vs last week", xc_month: (n) => `${n} posts in the same week last month`, xc_q: (n, k) => `Of those, ${n} post${n === "1" ? "" : "s"} mentioned quantum topics.`, xc_note: (d) => `Posts counted by the coin's name and ticker, not read, so some may be about something else with the same name. Reposts are not counted. Updated every Monday and Thursday. As of ${d}.`, e_next_now: "Re-check under way", e_next_now_l: "", e_next_def: "Every row is re-checked against its sources once a month; the re-check starts on the first Monday of the month.",
     c_rss: "Follow by RSS",
     tracker: "Tracker",
     sub_h: "Chain missing?", cl_h: "Report an error or a missing chain", cl_p: "Both go through a GitHub issue with a primary source.",
@@ -673,7 +673,7 @@ const UI = {
     source: "出处", undated: "日期不详", status: "状态",
     
     wl_nc: "待收录，不计入数字", s90_cols: ["日期", "链", "代码", "阶段"], s90_now: "这次新增", rated_on: (d) => `${d}`, lp_none: "最近 90 天没有新动态。", lp_n: (n) => `${n} 条链`, rel_add: "新收录", s90_h: "近 90 天阶段变化", s90_none: "近 90 天没有链的阶段变化。", 
-    e_next: "下次复核", arc: "存档", arc_t: (d) => `互联网档案馆的存档，保存于 ${d}`, at_wk_h: "维基百科词条每月浏览量", at_wk_p: (t, n, m) => `英文词条「${t}」${m} 浏览 ${n} 次，只算真人。`, at_wk_zh: (t, n) => `中文词条「${t}」同月 ${n} 次。`, at_wk_k: (t) => `图上的线：英文词条「${t}」`, at_wk_src: "维基百科上的词条", at_wk_alt: (a, n) => `英文维基百科「Post-quantum cryptography」词条自 ${a} 起的每月浏览量，最近一个月 ${n} 次`, xt_h_comm: "X 上有多少人提到它", xc_how: "怎么数的", xc_week: (n, k, a, b) => `近 ${k} 天（${a} 至 ${b}）${n} 帖`, xc_prev: (n) => `上周 ${n} 帖`, xc_vs: "比上周", xc_month: (n) => `上月同期 ${n} 帖`, xc_q: (n, k) => `其中谈量子 ${n} 帖`, xc_note: (d) => `按币名和代码数帖子，不读内容，可能含同名；不算转发。每周一、周四更新 · 截至 ${d}。`, e_next_now: "本月进行中", e_next_now_l: "下次复核", e_next_def: "每月按出处把每一行复核一次，复核从每月第一个周一开始。", 
+    e_next: "下次复核", arc: "存档", arc_t: (d) => `互联网档案馆的存档，保存于 ${d}`, at_wk_h: "维基百科词条每月浏览量", at_wk_p: (t, n, m) => `英文词条「${t}」${m} 浏览 ${n} 次，只算真人。`, at_wk_zh: (t, n) => `中文词条「${t}」同月 ${n} 次。`, at_wk_k: (t) => `图上的线：英文词条「${t}」`, at_wk_src: "维基百科上的词条", at_wk_alt: (a, n) => `英文维基百科「Post-quantum cryptography」词条自 ${a} 起的每月浏览量，最近一个月 ${n} 次`, xt_h_comm: "X 上有多少帖子提到它", xc_how: "怎么数的", xc_week: (n, k, a, b) => `近 ${k} 天（${a} 至 ${b}）${n} 帖`, xc_prev: (n) => `上周 ${n} 帖`, xc_vs: "比上周", xc_month: (n) => `上月同期 ${n} 帖`, xc_q: (n, k) => `其中谈量子 ${n} 帖`, xc_note: (d) => `按币名和代码数帖子，不读内容，可能含同名；不算转发。每周一、周四更新 · 截至 ${d}。`, e_next_now: "本月进行中", e_next_now_l: "下次复核", e_next_def: "每月按出处把每一行复核一次，复核从每月第一个周一开始。", 
     c_rss: "用 RSS 订阅",
     tracker: "本站",
     sub_h: "漏了哪条链？", cl_h: "提交纠错或缺失的链", cl_p: "都通过 GitHub issue 提交，附原始出处。",
@@ -2313,9 +2313,9 @@ const moreSum = () => ["cat", "cons", ...MORE_F].filter((k) => state[k] != null)
 function filtersHTML() {
   const phone = typeof matchMedia !== "undefined" && matchMedia("(max-width:640px)").matches;
   const more = MORE_F.filter((k) => HAS_ECON() || (k !== "cons" && k !== "issue"));
-  /* 0.7.33: on a computer one row (the stages) stands over the list, the rest is one press away, so the list starts on the first screen; on a phone the sheet shows every row at once */
+  /* 0.7.33: on a computer one row (the stages) stands over the list, the rest is one press away, so the list starts on the first screen; on a phone too since 0.7.61: it opened unfolded with its rows below the sheet, and the first press on it folded them away */
   return `<div class="filters">${frow("stage")}
-    <details class="dsc moref"${phone ? " open" : ""}><summary><span>${esc(L("more_filters"))}</span><span class="mb" id="moresum">${esc(moreSum())}</span>${ICON_CHEV}</summary><div class="filters">${frow("cat")}${HAS_ECON() ? consSel() : ""}${more.map(frow).join("")}</div></details></div>`;
+    <details class="dsc moref"${phone && moreSum() ? " open" : ""}><summary><span>${esc(L("more_filters"))}</span><span class="mb" id="moresum">${esc(moreSum())}</span>${ICON_CHEV}</summary><div class="filters">${frow("cat")}${HAS_ECON() ? consSel() : ""}${more.map(frow).join("")}</div></details></div>`;
 }
 function activeHTML() {
   const chips = [];
@@ -3596,7 +3596,7 @@ function initSheet() {
   };
   btn.addEventListener("click", () => {
     if (sh.classList.contains("open")) return;
-    sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); const mf = sh.querySelector(".moref"); if (mf) mf.open = true; /* the built page has it closed */
+    sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); const mf = sh.querySelector(".moref"); if (mf) mf.open = !!moreSum(); /* open from the start only while one of its filters is set */
     sh.classList.remove("tall"); fb.scrollTop = 0; sh.classList.add("open"); bg.hidden = false; btn.setAttribute("aria-expanded", "true"); document.documentElement.classList.add("sheet-open");
     OVL.open("sheet", () => close(true), sh.closest("#chains") ? () => sh.classList.contains("open") : undefined);
     sh.querySelector(".fs-x").focus({ preventScroll: true });
@@ -3606,6 +3606,8 @@ function initSheet() {
   /* 0.7.43: dragged down by its title it closes, with what was chosen kept; it opens at half the screen and is as tall as it needs once its list is scrolled or its title dragged up */
   dragOff(sh, { host: sh.querySelector(".fs-h"), can: () => sh.classList.contains("open") && !PK.cur, done: () => close(true) });
   const fb = sh.querySelector(".fs-b"); fb.addEventListener("scroll", () => { if (fb.scrollTop > 4 && phone.matches) sh.classList.add("tall"); }, { passive: true });
+  /* "More filters" pressed open: the sheet grows and its rows come up under the title */
+  const mfs = sh.querySelector(".moref > summary"); if (mfs) mfs.addEventListener("click", () => { const d = mfs.parentElement; if (d.open || !phone.matches) return; sh.classList.add("tall"); setTimeout(() => { fb.scrollTop += mfs.getBoundingClientRect().top - fb.getBoundingClientRect().top - 8; }, 0); });
   sh.querySelector(".fs-x").addEventListener("click", () => close(true));
   sh.querySelector(".fs-done").addEventListener("click", () => { close(false); document.getElementById(sh.dataset.to || "chains").scrollIntoView({ block: "start" }); btn.focus({ preventScroll: true }); });
   /* the sheet's keys also when a press on its blank part has left nothing focused (12-24): Escape closes it, Tab goes back into it */
@@ -4157,8 +4159,9 @@ function renderChain() {
   const looked = lk.length ? `<details class="dsc looked"><summary>${esc(L("lk_h")(lk.length))}${ICON_CHEV}</summary><table><thead><tr>${L("lk_cols").map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${lk.map((x) => `<tr><td><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(T(x))}</a></td><td class="mono">${esc(fmtDate(x.date))}</td></tr>`).join("")}</tbody></table></details>` : "";
   /* 0.7.28 (老板 12-21: "证据…不是所有人都会用到的…占据了很多画面"): the evidence is one closed row, "Evidence 7", that opens to a
      tight list; the † key stays in view, and only on a page that has a † mark */
-  const evN = srcs.length + (c.unverified || []).length + lk.length;
-  const evSec = evN ? `<section class="dsec" id="d-ev" aria-labelledby="d-ev-h"><details class="dsc ev-d"><summary><h2 id="d-ev-h">${esc(L("d_ev_h"))}</h2><span class="ev-n">${esc(L("ev_n")(evN))}</span>${ICON_CHEV}</summary><div class="ev-b">${srcList}${unv}${looked}<!--dgkey--></div></details></section>`
+  /* 0.7.61: the number is the sources there are. Claims not confirmed and the places searched in vain were in it: Mantle said 5 and had 3; those have a heading and a number of their own inside */
+  const evN = srcs.length, evAny = evN || (c.unverified || []).length || lk.length;
+  const evSec = evAny ? `<section class="dsec" id="d-ev" aria-labelledby="d-ev-h"><details class="dsc ev-d"><summary><h2 id="d-ev-h">${esc(L("d_ev_h"))}</h2>${evN ? `<span class="ev-n">${esc(L("ev_n")(evN))}</span>` : ""}${ICON_CHEV}</summary><div class="ev-b">${srcList}${unv}${looked}<!--dgkey--></div></details></section>`
     : dsec("d-ev", L("d_ev_h"), `${unv}<!--dgkey-->`);
   const dgKey = (h) => h.replace("<!--dgkey-->", () => h.includes(' class="dg"') ? `<p class="note-small">${esc(L("dagger_key"))}</p>` : "");
   const b = c.net;
@@ -4251,7 +4254,7 @@ const MORE_B = "[data-fold], [data-wf], [data-run], [data-rel], #showall button,
 if (!PRE) {
   let at = null;
   const items = (b) => (b.closest(".sigs, ul, ol") || document.getElementById("app")).querySelectorAll("li, tr, .upd-day");
-  const key = (e) => (e.matches("tr.row") && e.dataset.id) || e; /* the home table draws its rows anew */
+  const key = (e) => (e.matches("tr") && (e.dataset.id || e.textContent)) || e; /* the home table draws its rows anew, and the heads of its groups: those counted as new, and the page went to the top of the list */
   const shown = (b) => [...items(b)].filter((e) => e.getClientRects().length && !e.contains(b));
   document.addEventListener("click", (e) => { const b = e.isTrusted && e.target.closest("#app :is(" + MORE_B + ")");
     at = b && b.getAttribute("aria-expanded") !== "true" ? { b, y: b.getBoundingClientRect().top, was: new Set(shown(b).map(key)) } : null; }, true);
@@ -6489,6 +6492,13 @@ TIP.copy = (el, text, done, selectEl) => {
     pop.textContent = L("copy_no") + " "; const t = document.createElement("span"); t.textContent = text; pop.appendChild(t); place(el); sel(t); };
   if (navigator.clipboard) navigator.clipboard.writeText(text).then(ok, pick); else pick();
 };
+/* 0.7.61: what comes to lie under a mouse that has not moved is not pointed at: "Show all days" was pressed, the rows opened under the pointer and Bitcoin's card
+   came up over them. The browser's own mouseover is held back until the mouse moves, then it is given to what is under it. mousemove always follows mouseover, so the place of the
+   last one is still the old place when the reader does move */
+if (!PRE) { let mx = -1, my = -1, held = false;
+  window.addEventListener("mouseover", (e) => { if (!e.isTrusted || e.clientX !== mx || e.clientY !== my || (e.target.closest && e.target.closest("#pop"))) { if (e.isTrusted) held = false; return; } held = true; e.stopImmediatePropagation(); }, true);
+  window.addEventListener("mousemove", (e) => { if (!e.isTrusted || (e.clientX === mx && e.clientY === my)) return; mx = e.clientX; my = e.clientY;
+    if (held) { held = false; e.target.dispatchEvent(new MouseEvent("mouseover", { bubbles: true, clientX: mx, clientY: my, relatedTarget: null })); } }, true); }
 const tipOf = (t) => t && t.closest && t.closest(".term, [data-tip], [data-card]");
 /* 0.7.39: marks that stand closer together than their targets are wide: the one whose centre is nearest is the one meant, for the card and for the link. The last
    drawn used to win, so pointing at one chain at the top of the line showed its neighbour */
