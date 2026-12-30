@@ -25,8 +25,8 @@
   var SEP = /[\s\-_./\\·'’()（）,，、$#]+/g;
   var CJK = /[㐀-鿿]/;
   /* traditional characters in the names of coins, and the simplified ones the data writes, in the same order (tests/test_search.py checks every name) */
-  var TRAD = "幣餅鏈鍊鍵場門羅現萊達爾諾協議聯網計機庫區馬樹圖頓歐經領穩電貨鎖雲銀鑽黃標級蟻團購臺灣證債權應錢園龍島風夢愛猶飛聖蘇裡裏後無為壽恆裝鵝";
-  var SIMP = "币饼链链键场门罗现莱达尔诺协议联网计机库区马树图顿欧经领稳电货锁云银钻黄标级蚁团购台湾证债权应钱园龙岛风梦爱犹飞圣苏里里后无为寿恒装鹅";
+  var TRAD = "幣餅鏈鍊鍵場門羅現萊達爾諾協議聯網計機庫區馬樹圖頓歐經領穩電貨鎖雲銀鑽黃標級蟻團購臺灣證債權應錢園龍島風夢愛猶飛聖蘇裡裏後無為壽恆裝鵝蘭報納";
+  var SIMP = "币饼链链键场门罗现莱达尔诺协议联网计机库区马树图顿欧经领稳电货锁云银钻黄标级蚁团购台湾证债权应钱园龙岛风梦爱犹飞圣苏里里后无为寿恒装鹅兰报纳";
 
   function fold(s) {
     return String(s == null ? "" : s).normalize("NFKD").replace(/[̀-ͯ]/g, "").normalize("NFKC").toLowerCase()
