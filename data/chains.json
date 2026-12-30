@@ -27764,8 +27764,8 @@
      "zh": "未找到官方区块浏览器（2026-12-10 核对）。"
     },
     "unread": {
-     "en": "The one public node that answers has stood at block 7,082,778 since 16 August 2026; the other nine in the Cosmos chain registry do not answer.",
-     "zh": "还能连上的公开节点只有一个，从 2026-08-16 起停在第 7,082,778 个区块；Cosmos 链登记表里的另外九个都连不上。",
+     "en": "We find no public node that keeps up with the chain.",
+     "zh": "我们没有找到跟得上进度的公开节点。",
      "until": "2027-01-14"
     }
    },
@@ -32655,13 +32655,13 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-24",
-    "text": "Aptos devnet (a test network for developers) has ML-DSA-44 accounts (flag 133) and the contract function that checks ML-DSA-44 signatures (flag 134) switched on. We read the flags on 25 December: 133 and 134 are on in devnet, off on testnet and mainnet.",
-    "zh": "Aptos 开发网（开发者用的测试网）打开了 ML-DSA-44 账户（133 号开关）和验证 ML-DSA-44 签名的合约函数（134 号开关）。我们 12 月 25 日读了开关：133 号和 134 号在开发网打开，测试网和主网没有打开。",
+    "date": "2026-12-29",
+    "text": "Aptos's official TypeScript kit for wallet and app developers adds ML-DSA-44 signatures (version 8.1.0). Accounts with such keys work only on devnet for now: flag 133 was off on testnet and mainnet when we read it on 30 December.",
+    "zh": "Aptos 官方给钱包和应用开发者用的 TypeScript 开发包 8.1.0 版加入 ML-DSA-44 签名。这种密钥的账户目前只在开发网能用：我们 12 月 30 日读到，测试网和主网的 133 号开关还没打开。",
     "pq": "core",
     "news": {
-     "en": "Aptos switched on a second kind of quantum-resistant account, ML-DSA-44, on devnet, a test network for developers.",
-     "zh": "Aptos 在开发网（开发者用的测试网）打开了第二种抗量子账户（ML-DSA-44）。"
+     "en": "Aptos released a developer kit that signs with a second quantum-resistant scheme, ML-DSA-44. Mainnet does not accept it yet.",
+     "zh": "Aptos 发布的开发包支持第二种抗量子签名 ML-DSA-44；主网还不接受。"
     }
    },
    "milestones": [
@@ -32955,6 +32955,27 @@
       "en": "Aptos switched on a second kind of quantum-resistant account, ML-DSA-44, on devnet, a test network for developers.",
       "zh": "Aptos 在开发网（开发者用的测试网）打开了第二种抗量子账户（ML-DSA-44）。"
      }
+    },
+    {
+     "date": "2026-12-29",
+     "type": "code",
+     "grade": "primary",
+     "name": "Aptos's official TypeScript kit for wallet and app developers adds ML-DSA-44 signatures (version 8.1.0). Accounts with such keys work only on devnet for now: flag 133 was off on testnet and mainnet when we read it on 30 December.",
+     "zh": "Aptos 官方给钱包和应用开发者用的 TypeScript 开发包 8.1.0 版加入 ML-DSA-44 签名。这种密钥的账户目前只在开发网能用：我们 12 月 30 日读到，测试网和主网的 133 号开关还没打开。",
+     "status": {
+      "en": "Released; accounts on devnet only",
+      "zh": "已发布；账户只在开发网能用"
+     },
+     "source_url": "https://github.com/aptos-labs/aptos-ts-sdk/releases/tag/ts-sdk-v8.1.0",
+     "verified": true,
+     "pq": "core",
+     "extra_sources": [
+      "https://api.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features"
+     ],
+     "news": {
+      "en": "Aptos released a developer kit that signs with a second quantum-resistant scheme, ML-DSA-44. Mainnet does not accept it yet.",
+      "zh": "Aptos 发布的开发包支持第二种抗量子签名 ML-DSA-44；主网还不接受。"
+     }
     }
    ],
    "unverified": [
@@ -33036,7 +33057,7 @@
    "code": {
     "repo": "aptos-labs/aptos-core"
    },
-   "last_reviewed": "2026-12-30",
+   "last_reviewed": "2026-12-31",
    "migration": {
     "value": "available",
     "en": "AIP-137 lets an account rotate its authentication key to an SLH-DSA key. The feature is on in mainnet and testnet; nothing moves by itself.",
@@ -35595,13 +35616,13 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-28",
-    "text": "All six \"SIP-5 consensus\" pull requests (#5189 to #5194) are merged into sei-chain's release/v6.9 branch. Validators get ML-DSA and SLH-DSA key types, off until governance allows them. Not released yet; accounts are not covered.",
-    "zh": "六个「SIP-5 consensus」PR（#5189 至 #5194）全部合并进 sei-chain 的 release/v6.9 分支：验证者可用 ML-DSA 和 SLH-DSA 密钥，要等治理允许才打开。还没发布；不包括账户。",
+    "date": "2026-12-30",
+    "text": "sei-chain's v6.9 branch makes ML-DSA-65 the default for new post-quantum validator keys, in place of ML-DSA-44 (#5228). ML-DSA-44 can still be chosen, and governance still decides which types a network allows. It covers validators, not accounts.",
+    "zh": "sei-chain 的 v6.9 分支把新生成的验证者抗量子密钥默认从 ML-DSA-44 换成 ML-DSA-65（#5228）。ML-DSA-44 仍可选用，网络允许哪几种仍由治理决定。这只管验证者，不管账户。",
     "pq": "core",
     "news": {
-     "en": "Sei merged quantum-resistant validator keys for its next release. They stay off until governance allows them, and holders cannot use them.",
-     "zh": "Sei 把验证者的抗量子密钥合并进下一版；要等治理允许才打开，账户还没有。"
+     "en": "Sei changed the default quantum-resistant key for validators to the larger ML-DSA-65 in its next release. Accounts are not covered.",
+     "zh": "Sei 把下一版里验证者默认用的抗量子密钥换成更大的 ML-DSA-65；不涉及账户。"
     }
    },
    "milestones": [
@@ -35858,7 +35879,7 @@
       "en": "Draft",
       "zh": "草案"
      },
-     "source_url": "https://github.com/sei-protocol/sips/blob/main/sips/sip-8.md",
+     "source_url": "https://github.com/sei-protocol/sips/blob/212165a87b7bed50d1e3b369fd3cab6f54da7abb/sips/sip-0008.md",
      "verified": true,
      "progress": false,
      "pq": "core",
@@ -35890,6 +35911,24 @@
       "zh": "Sei 把验证者的抗量子密钥合并进下一版；要等治理允许才打开，账户还没有。"
      },
      "pq": "core"
+    },
+    {
+     "date": "2026-12-30",
+     "type": "code",
+     "grade": "primary",
+     "name": "sei-chain's v6.9 branch makes ML-DSA-65 the default for new post-quantum validator keys, in place of ML-DSA-44 (#5228). ML-DSA-44 can still be chosen, and governance still decides which types a network allows. It covers validators, not accounts.",
+     "zh": "sei-chain 的 v6.9 分支把新生成的验证者抗量子密钥默认从 ML-DSA-44 换成 ML-DSA-65（#5228）。ML-DSA-44 仍可选用，网络允许哪几种仍由治理决定。这只管验证者，不管账户。",
+     "status": {
+      "en": "Merged, not released",
+      "zh": "已合并，还没发布"
+     },
+     "source_url": "https://github.com/sei-protocol/sei-chain/pull/5228",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Sei changed the default quantum-resistant key for validators to the larger ML-DSA-65 in its next release. Accounts are not covered.",
+      "zh": "Sei 把下一版里验证者默认用的抗量子密钥换成更大的 ML-DSA-65；不涉及账户。"
+     }
     }
    ],
    "unverified": [],
@@ -35920,7 +35959,7 @@
     "https://github.com/sei-protocol/sei-chain/pull/5193",
     "https://github.com/sei-protocol/sei-chain/pull/5194",
     "https://github.com/sei-protocol/axion/pull/370",
-    "https://github.com/sei-protocol/sips/blob/main/sips/sip-8.md"
+    "https://github.com/sei-protocol/sips/blob/212165a87b7bed50d1e3b369fd3cab6f54da7abb/sips/sip-0008.md"
    ],
    "network": {
     "probe": {
@@ -35940,7 +35979,7 @@
      "sei-protocol/sips"
     ]
    },
-   "last_reviewed": "2026-12-29",
+   "last_reviewed": "2026-12-31",
    "migration": {
     "value": "planned",
     "en": "SIP-5 (specification final, code not in the network yet) would let an address bind an ML-DSA-44 key without changing the address. After a cutoff that governance would set later, an account without such a key could receive but no longer send.",

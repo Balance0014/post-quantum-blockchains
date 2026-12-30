@@ -202,6 +202,21 @@
   "https://github.com/dashpay/dash/pull/8652": "2026-12-30: merged into develop; a text format for describing the post-quantum outputs of DIP 202, which the data already has; no new scheme.",
   "https://github.com/iotexproject/iotex-core/pull/5150": "2026-12-30: merged; wipes key seeds more strictly and adds tests; no new scheme and nothing switched on.",
   "https://github.com/sei-protocol/axion/pull/619": "2026-12-30: merged in Axion, the second client; validators sign their network addresses for each post-quantum epoch; no change for accounts or for sei-chain.",
-  "https://github.com/discretecoin/discrete/pull/74": "2026-12-30: merged; how the wallet history labels mining rewards; no change to signatures or consensus."
+  "https://github.com/discretecoin/discrete/pull/74": "2026-12-30: merged; how the wallet history labels mining rewards; no change to signatures or consensus.",
+  "https://github.com/sei-protocol/axion/pull/633": "2026-12-31: merged in Axion, the second client, which does not run the network; tools, speed and build flags for post-quantum code already listed. Sei's page speaks of sei-chain.",
+  "https://github.com/sei-protocol/sei-chain/pull/5189": "2026-12-31: validator keys, on the page since 28 December; no account code, so \"no code for accounts\" on the page stays true.",
+  "https://github.com/sei-protocol/sei-chain/pull/5190": "2026-12-31: validator keys, on the page since 28 December; no account code, so \"no code for accounts\" on the page stays true.",
+  "https://github.com/sei-protocol/sei-chain/pull/5191": "2026-12-31: validator keys, on the page since 28 December; no account code, so \"no code for accounts\" on the page stays true.",
+  "https://github.com/sei-protocol/sei-chain/pull/5192": "2026-12-31: validator keys, on the page since 28 December; no account code, so \"no code for accounts\" on the page stays true.",
+  "https://github.com/sei-protocol/sei-chain/pull/5193": "2026-12-31: validator keys, on the page since 28 December; no account code, so \"no code for accounts\" on the page stays true.",
+  "https://github.com/sei-protocol/sei-chain/pull/5194": "2026-12-31: validator keys, on the page since 28 December; no account code, so \"no code for accounts\" on the page stays true.",
+  "https://github.com/sei-protocol/sei-chain/pull/5206": "2026-12-31: validator keys, on the page since 28 December; no account code, so \"no code for accounts\" on the page stays true.",
+  "https://github.com/sei-protocol/sei-chain/pull/5227": "2026-12-31: open follow-ups to the validator keys already listed; no new scheme.",
+  "https://github.com/sei-protocol/sei-chain/pull/5229": "2026-12-31: open follow-ups to the validator keys already listed; no new scheme.",
+  "https://github.com/OpenZeppelin/cairo-contracts/pull/1801": "2026-12-31: merged 2026-12-30; documentation only (what happens to the Falcon key when an account is upgraded); no change to the code, so no dated step.",
+  "https://github.com/near/near-cli-rs/pull/782": "2026-12-31: open; shortens how ML-DSA-65 keys are printed; no new function.",
+  "https://github.com/RaoFoundation/subtensor/pull/3606": "2026-12-31: the runtime updates 606 and 607 of 30 December, on the page with the recovery of that day.",
+  "https://github.com/ScottDog-dev/Falcon-PL/pull/97": "2026-12-31: merged; the bridge to Bitcoin on the public testnet checks withdrawals with SHA-256 instead of Groth16; account signatures stay Falcon-512 and there is no mainnet.",
+  "https://github.com/ScottDog-dev/Falcon-PL/pull/98": "2026-12-31: merged; the bridge to Bitcoin on the public testnet checks withdrawals with SHA-256 instead of Groth16; account signatures stay Falcon-512 and there is no mainnet."
  }
 }
