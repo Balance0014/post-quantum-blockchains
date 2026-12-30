@@ -295,8 +295,8 @@
    "zh": "ECDSA（secp256k1）"
   },
   "when": {
-   "en": "No mainnet date. Target: proposal in Q1 2027, then testnet and mainnet releases.",
-   "zh": "主网没有日期。目标：2027 年第一季度出提案，之后是测试网和主网版本。"
+   "en": "No mainnet date. Target: a technical proposal in Q1 2027, with the mainnet release after it.",
+   "zh": "主网没有日期。目标：2027 年第一季度出技术提案，主网版本在那之后。"
   },
   "asks": [
    {
@@ -4118,8 +4118,8 @@
  },
  "zano": {
   "today": {
-   "en": "Not on mainnet. On the testnet, coins held at a Gateway address can be sent with an SLH-DSA signature; ordinary addresses cannot.",
-   "zh": "主网还不能。在测试网上，放在 Gateway 地址里的测试币可以用 SLH-DSA 签名转出；普通地址不行。"
+   "en": "Not on mainnet, where Gateway addresses have been off since 27 September. On the testnet, a Gateway address can pay with an SLH-DSA key; one we read also lets a classical key pay alone. Ordinary addresses cannot.",
+   "zh": "主网还不能，Gateway 地址 9 月 27 日起就停用了。在测试网上，Gateway 地址可以用 SLH-DSA 密钥付款；我们读到的那个地址，传统密钥照样能单独花。普通地址不行。"
   },
   "signal": {
    "en": "A release with the code, and the independent audit that Gateway addresses need before they return on mainnet.",

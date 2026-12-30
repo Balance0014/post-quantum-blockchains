@@ -5275,7 +5275,7 @@
      "en": "Hyperliquid announcements, 29 Dec 2026",
      "zh": "Hyperliquid 公告频道，2026-12-29"
     },
-    "supports": "Weekly update of 29 December 2026 (07:38 UTC): SLH-DSA-SHA2-128s signatures are live on HyperCore testnet for user and builder feedback. Read on the testnet API on 30 December (userAuthState): 0x5050a4f4b3f9338c3472dcc01a87c76a144b3c9c, an example address of the documentation, has an SLH-DSA public key set since 27 December 2026, 03:36 UTC. While it had a key, 8 of its actions were accepted (4 noop, 1 change of key and 3 that cleared it); setAuthState actions with a wrong signature were rejected. The explorer does not show the signatures of an action. The mainnet API answers null for the same address."
+    "supports": "Weekly update of 29 December 2026 (07:38 UTC): SLH-DSA-SHA2-128s signatures are live on HyperCore testnet for user and builder feedback. Read on the testnet API on 30 December (userAuthState): 0x5050a4f4b3f9338c3472dcc01a87c76a144b3c9c, an example address of the documentation, has an SLH-DSA public key set. In the 300 most recent actions the testnet explorer returns, the earliest accepted key for it is of 26 December 2026 at 19:48:13 UTC (block 829314141) and its next action, a noop, at 19:49:01 UTC (block 829314768); the key it has now was set on 27 December at 03:36 UTC. While it had a key, 8 of its actions were accepted (4 noop, 1 change of key and 3 that cleared it); setAuthState actions with a wrong signature were rejected. The explorer does not show the signatures of an action. The mainnet API answers null for the same address."
    },
    "algo": {
     "en": "On mainnet: ECDSA (secp256k1) only. On testnet: an optional SLH-DSA-SHA2-128s key (FIPS 205) beside the ECDSA key; both sign.",
@@ -5307,8 +5307,8 @@
    },
    "latest_step": {
     "date": "2026-12-29",
-    "text": "Hyperliquid says SLH-DSA-SHA2-128s signatures are live on its testnet and asks for feedback. We read one testnet address with such a key set, an example from its documentation, but no transfer signed with it.",
-    "zh": "Hyperliquid 宣布 SLH-DSA-SHA2-128s 签名已在测试网上线，请用户试用。我们读到一个设了这种密钥的测试网地址（官方文档里的示例），还没读到用它签的转账。",
+    "text": "Hyperliquid's weekly update says SLH-DSA-SHA2-128s signatures are live on its testnet and asks users and developers for feedback.",
+    "zh": "Hyperliquid 的周报说，SLH-DSA-SHA2-128s 签名已在测试网上线，请用户和开发者试用并反馈。",
     "is_check_date": false,
     "pq": "core",
     "news": {
@@ -5340,11 +5340,11 @@
      "date": "2026-12-20",
      "type": "code",
      "grade": "primary",
-     "name": "Hyperliquid publishes example code for SLH-DSA-SHA2-128s keys, in a repository created on 17 December. Its documentation says an address can add such a key beside its ECDSA key and that the feature is testnet-only for now.",
+     "name": "Hyperliquid publishes example code for SLH-DSA-SHA2-128s keys, in a repository created on 17 December. An address can add such a key beside its ECDSA key, on testnet only.",
      "zh": "Hyperliquid 公布 SLH-DSA-SHA2-128s 密钥的示例代码（代码仓 12 月 17 日建立）。它的文档写明：地址可在 ECDSA 密钥之外再加一把这种密钥，目前只限测试网。",
      "status": {
-      "en": "Testnet only, per the documentation; node code not public",
-      "zh": "按文档只限测试网；节点代码未公开"
+      "en": "Testnet only; node code not public",
+      "zh": "只在测试网；节点代码没有公开"
      },
      "source_url": "https://github.com/hyperliquid-dex/slh-auth-example",
      "verified": true,
@@ -5366,8 +5366,8 @@
      "name": "The official example code adds HyperEVM on testnet: once an address has an SLH-DSA key, each such transaction must carry both signatures. The documentation still says HyperEVM does not support SLH-DSA.",
      "zh": "官方示例代码加入了 HyperEVM（只在测试网）：地址一旦加了 SLH-DSA 的公钥，每笔这样的交易都要带两个签名。文档仍写 HyperEVM 不支持 SLH-DSA。",
      "status": {
-      "en": "On December 24, the official example added a HyperEVM transaction signed with both a classical and a post-quantum key on testnet. The API documentation still lists HyperEVM as unsupported for SLH-DSA.",
-      "zh": "12 月 24 日，官方示例加入测试网 带传统和抗量子两个签名的 HyperEVM 交易。官方接口文档仍将 HyperEVM 列为不支持 SLH-DSA。"
+      "en": "Testnet only; node code not public",
+      "zh": "只在测试网；节点代码没有公开"
      },
      "source_url": "https://github.com/hyperliquid-dex/slh-auth-example/commit/9b0e4fff75b4e6610c3cf3be6b8f75c56b4d8865",
      "verified": true,
@@ -5381,14 +5381,37 @@
      ]
     },
     {
+     "date": "2026-12-26",
+     "type": "testnet",
+     "grade": "primary",
+     "name": "Hyperliquid's testnet accepted an SLH-DSA key for an address in block 829,314,141, then that address's next action in block 829,314,768. What we read is key changes and empty actions, not a transfer.",
+     "zh": "Hyperliquid 测试网在第 829,314,141 块收下一个地址设的 SLH-DSA 密钥，又在第 829,314,768 块收下它的下一次操作。我们读到的是设密钥和空操作，没有转账。",
+     "status": {
+      "en": "Testnet only; node code not public",
+      "zh": "只在测试网；节点代码没有公开"
+     },
+     "source_url": "https://app.hyperliquid-testnet.xyz/explorer/address/0x5050a4f4b3f9338c3472dcc01a87c76a144b3c9c",
+     "extra_sources": [
+      "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/core-endpoint",
+      "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint"
+     ],
+     "verified": true,
+     "progress": true,
+     "pq": "core",
+     "news": {
+      "en": "Hyperliquid's testnet accepted a quantum-resistant SLH-DSA key for an address; mainnet has no such keys.",
+      "zh": "Hyperliquid 测试网收下了一个地址设的抗量子 SLH-DSA 密钥；主网还没有。"
+     }
+    },
+    {
      "date": "2026-12-29",
      "type": "testnet",
      "grade": "official",
-     "name": "Hyperliquid says SLH-DSA-SHA2-128s signatures are live on its testnet and asks for feedback. We read one testnet address with such a key set, an example from its documentation, but no transfer signed with it.",
-     "zh": "Hyperliquid 宣布 SLH-DSA-SHA2-128s 签名已在测试网上线，请用户试用。我们读到一个设了这种密钥的测试网地址（官方文档里的示例），还没读到用它签的转账。",
+     "name": "Hyperliquid's weekly update says SLH-DSA-SHA2-128s signatures are live on its testnet and asks users and developers for feedback.",
+     "zh": "Hyperliquid 的周报说，SLH-DSA-SHA2-128s 签名已在测试网上线，请用户和开发者试用并反馈。",
      "status": {
       "en": "Testnet only; node code not public",
-      "zh": "只在测试网；节点代码未公开"
+      "zh": "只在测试网；节点代码没有公开"
      },
      "source_url": "https://t.me/hyperliquid_announcements/613",
      "extra_sources": [
@@ -5424,7 +5447,8 @@
     "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/core-endpoint",
     "https://github.com/hyperliquid-dex/slh-auth-example",
     "https://t.me/hyperliquid_announcements/613",
-    "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint"
+    "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint",
+    "https://app.hyperliquid-testnet.xyz/explorer/address/0x5050a4f4b3f9338c3472dcc01a87c76a144b3c9c"
    ],
    "network": {
     "probe": {
@@ -5500,8 +5524,8 @@
      "type": "testnet",
      "grade": "primary",
      "nothing_found": false,
-     "name": "On the testnet API, an example address of the documentation has an SLH-DSA key, set on 27 December. While it had a key, 8 of its actions were accepted, none of them a transfer. The mainnet API answers null for it.",
-     "zh": "在测试网 API 上，官方文档里的一个示例地址设着一把 SLH-DSA 密钥，是 12 月 27 日设的。有密钥期间，它有 8 个操作被接受，没有一个是转账。主网 API 对它的回答是空。",
+     "name": "On the testnet, an example address of the documentation had an SLH-DSA key accepted on 26 December. While it had a key, 8 of its actions were accepted, none of them a transfer. The mainnet API answers null for it.",
+     "zh": "测试网 12 月 26 日收下官方文档里一个示例地址设的 SLH-DSA 密钥。有密钥期间，它有 8 个操作被接受，没有一个是转账。主网 API 对它的回答是空。",
      "status": {
       "en": "On testnet only",
       "zh": "只在测试网"
@@ -5522,10 +5546,10 @@
      "track": "std",
      "role": "testnet",
      "since": {
-      "en": "Announced for user feedback 2026-12-29",
-      "zh": "2026-12-29 公告请用户试用"
+      "en": "A key accepted 2026-12-26",
+      "zh": "2026-12-26 收下过密钥"
      },
-     "since_date": "2026-12-29",
+     "since_date": "2026-12-26",
      "source": "https://t.me/hyperliquid_announcements/613",
      "note": {
       "en": "An optional key beside the ECDSA key; both sign. Mainnet does not have it.",
@@ -5540,16 +5564,17 @@
        "SLH-DSA-SHA2-128s"
       ],
       "source": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/core-endpoint"
-     }
+     },
+     "since_source": "https://app.hyperliquid-testnet.xyz/explorer/address/0x5050a4f4b3f9338c3472dcc01a87c76a144b3c9c"
     }
    ],
    "migration": {
     "value": "testnet",
-    "en": "No way to move on mainnet yet. On testnet an address keeps its address and adds the key; the team expects a technical proposal in Q1 2027, followed by testnet and mainnet releases.",
-    "zh": "主网还没有迁移办法。测试网上，地址不变、直接加密钥；团队预计 2027 年第一季度公布技术提案，之后是测试网和主网版本。",
+    "en": "No way to move on mainnet yet. On testnet an address keeps its address and adds the key; the team expects a technical proposal in Q1 2027, and a mainnet release after it.",
+    "zh": "主网还没有迁移办法。测试网上，地址不变、直接加密钥；团队预计 2027 年第一季度公布技术提案，主网版本在那之后。",
     "source_url": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/core-endpoint",
     "grade": "primary",
-    "date": "2026-12-29"
+    "date": "2026-12-26"
    },
    "intro": {
     "en": "Hyperliquid is its own layer-1 blockchain built around onchain trading and finance apps. Hyperliquid Labs is a core contributor to its development.",
@@ -25770,13 +25795,13 @@
    },
    "latest_step": {
     "date": "2026-12-29",
-    "text": "Injective opened Frontier, a public testnet with ML-DSA-65 accounts and validator signatures. We read one ordinary transfer signed with ML-DSA-65 there and checked its signature: block 22,631, 30 December.",
-    "zh": "Injective 开放公开测试网 Frontier，账户可以选用 ML-DSA-65，验证者也同时用它签名。我们在上面读到一笔用 ML-DSA-65 签的普通转账，签名验过：12 月 30 日，第 22,631 块。",
+    "text": "Injective opened Frontier, a public testnet where accounts can sign transfers with ML-DSA-65 and validators sign with it too. It holds test coins only and resets every day.",
+    "zh": "Injective 开放抗量子测试网 Frontier，账户可以用 ML-DSA-65 签转账，验证者也同时用它签名。它只放测试币，每天重置。",
     "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "Injective opened Frontier, a testnet where coins can be sent with quantum-resistant signatures; mainnet cannot yet.",
-     "zh": "Injective 开放测试网 Frontier，能试用抗量子签名转账；主网还不能。"
+     "en": "Injective opened Frontier, a quantum-resistant testnet: accounts can sign transfers with ML-DSA-65. Test coins only, reset every day.",
+     "zh": "Injective 开放抗量子测试网 Frontier，账户可以用 ML-DSA-65 签转账；里面是测试币，每天清空。"
     }
    },
    "milestones": [
@@ -25875,14 +25900,15 @@
      "date": "2026-12-29",
      "type": "testnet",
      "grade": "primary",
-     "name": "Injective opened Frontier, a public testnet with ML-DSA-65 accounts and validator signatures. We read one ordinary transfer signed with ML-DSA-65 there and checked its signature: block 22,631, 30 December.",
-     "zh": "Injective 开放公开测试网 Frontier，账户可以选用 ML-DSA-65，验证者也同时用它签名。我们在上面读到一笔用 ML-DSA-65 签的普通转账，签名验过：12 月 30 日，第 22,631 块。",
+     "name": "Injective opened Frontier, a public testnet where accounts can sign transfers with ML-DSA-65 and validators sign with it too. It holds test coins only and resets every day.",
+     "zh": "Injective 开放抗量子测试网 Frontier，账户可以用 ML-DSA-65 签转账，验证者也同时用它签名。它只放测试币，每天重置。",
      "status": {
-      "en": "Live testnet; not on mainnet",
-      "zh": "测试网已开放；主网没有"
+      "en": "Live testnet; node code not public; not on mainnet",
+      "zh": "测试网已开放；节点代码没有公开；主网没有"
      },
      "source_url": "https://injective.com/blog/injective-launches-frontier-post-quantum-finance-goes-live-on-testnet",
      "extra_sources": [
+      "https://x.com/injective/status/2137935895299047566",
       "https://tm.frontier.injective.dev/status",
       "https://faucet.frontier.injective.dev"
      ],
@@ -25890,8 +25916,8 @@
      "progress": true,
      "pq": "core",
      "news": {
-      "en": "Injective opened Frontier, a testnet where coins can be sent with quantum-resistant signatures; mainnet cannot yet.",
-      "zh": "Injective 开放测试网 Frontier，能试用抗量子签名转账；主网还不能。"
+      "en": "Injective opened Frontier, a quantum-resistant testnet: accounts can sign transfers with ML-DSA-65. Test coins only, reset every day.",
+      "zh": "Injective 开放抗量子测试网 Frontier，账户可以用 ML-DSA-65 签转账；里面是测试币，每天清空。"
      }
     }
    ],
@@ -46377,8 +46403,8 @@
     "zh": "混合（PoW + PoS）· Zarcanum"
    },
    "holder_can_use_today": {
-    "en": "Not on mainnet. On the testnet, coins held at a Gateway address can be sent with an SLH-DSA signature; ordinary addresses cannot.",
-    "zh": "主网还不能。在测试网上，放在 Gateway 地址里的测试币可以用 SLH-DSA 签名转出；普通地址不行。"
+    "en": "Not on mainnet, where Gateway addresses have been off since 27 September. On the testnet, a Gateway address can pay with an SLH-DSA key; one we read also lets a classical key pay alone. Ordinary addresses cannot.",
+    "zh": "主网还不能，Gateway 地址 9 月 27 日起就停用了。在测试网上，Gateway 地址可以用 SLH-DSA 密钥付款；我们读到的那个地址，传统密钥照样能单独花。普通地址不行。"
    },
    "agility": "fork",
    "note": {
@@ -46387,8 +46413,8 @@
    },
    "four": {
     "today": {
-     "en": "Not on mainnet. On the testnet, coins held at a Gateway address can be sent with an SLH-DSA signature; ordinary addresses cannot.",
-     "zh": "主网还不能。在测试网上，放在 Gateway 地址里的测试币可以用 SLH-DSA 签名转出；普通地址不行。"
+     "en": "Not on mainnet, where Gateway addresses have been off since 27 September. On the testnet, a Gateway address can pay with an SLH-DSA key; one we read also lets a classical key pay alone. Ordinary addresses cannot.",
+     "zh": "主网还不能，Gateway 地址 9 月 27 日起就停用了。在测试网上，Gateway 地址可以用 SLH-DSA 密钥付款；我们读到的那个地址，传统密钥照样能单独花。普通地址不行。"
     },
     "watch": {
      "en": "Gateway addresses have been switched off on mainnet since 27 September 2026: a flaw let someone mint coins, and the chain was rolled back. They stay off until an independent audit is done. The team is building an emergency switch, not released: if elliptic curves break, it turns off those signatures, and coins are spent with a proof of the seed phrase. Ordinary private addresses are to move to a stronger elliptic curve, which is not post-quantum.",
@@ -46404,14 +46430,14 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-30",
-    "text": "On Zano's testnet, a Gateway address spent coins with only an SLH-DSA-SHAKE-128s signature, in block 4,400. Ordinary private addresses do not have this option, and no release has the code yet.",
-    "zh": "Zano 测试网第 4,400 块里，一个 Gateway 地址只用 SLH-DSA-SHAKE-128s 签名就花出了测试币。普通隐私地址没有这个选项，也还没有发布版包含这些代码。",
+    "date": "2026-12-29",
+    "text": "Zano's testnet switched on hard fork 8 at block 4,251: Gateway addresses there can use an SLH-DSA-SHAKE-128s key. The first payment signed only with one is in block 4,400, 30 December.",
+    "zh": "Zano 测试网从第 4,251 块起启用第 8 号硬分叉：那里的 Gateway 地址可以用 SLH-DSA-SHAKE-128s 密钥。第一笔只用它签的付款在 12 月 30 日的第 4,400 块。",
     "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "A Gateway address on Zano's testnet sent coins with only a quantum-resistant SLH-DSA signature; mainnet cannot do this yet.",
-     "zh": "Zano 测试网上，一个 Gateway 地址只用抗量子 SLH-DSA 签名就转出了币；主网还不能。"
+     "en": "Zano's testnet now lets Gateway addresses sign with quantum-resistant SLH-DSA; mainnet cannot do this yet.",
+     "zh": "Zano 测试网的 Gateway 地址可以用抗量子 SLH-DSA 签名了；主网还不能。"
     }
    },
    "milestones": [
@@ -46496,17 +46522,18 @@
      }
     },
     {
-     "date": "2026-12-30",
+     "date": "2026-12-29",
      "type": "testnet",
      "grade": "primary",
-     "name": "On Zano's testnet, a Gateway address spent coins with only an SLH-DSA-SHAKE-128s signature, in block 4,400. Ordinary private addresses do not have this option, and no release has the code yet.",
-     "zh": "Zano 测试网第 4,400 块里，一个 Gateway 地址只用 SLH-DSA-SHAKE-128s 签名就花出了测试币。普通隐私地址没有这个选项，也还没有发布版包含这些代码。",
+     "name": "Zano's testnet switched on hard fork 8 at block 4,251: Gateway addresses there can use an SLH-DSA-SHAKE-128s key. The first payment signed only with one is in block 4,400, 30 December.",
+     "zh": "Zano 测试网从第 4,251 块起启用第 8 号硬分叉：那里的 Gateway 地址可以用 SLH-DSA-SHAKE-128s 密钥。第一笔只用它签的付款在 12 月 30 日的第 4,400 块。",
      "status": {
       "en": "Testnet only; no release",
       "zh": "只在测试网；没有发布版"
      },
-     "source_url": "https://testnet.explorer.zano.org/transaction/1fd4674088123606d1360478b63baf5eb1aed4ff96ec4fe11116f359c0becd4e",
+     "source_url": "https://testnet.explorer.zano.org/transaction/4627c5fe82ca0a9b68b334a04b0c637806f84ec55dffe219f20be6032377d154",
      "extra_sources": [
+      "https://testnet.explorer.zano.org/transaction/1fd4674088123606d1360478b63baf5eb1aed4ff96ec4fe11116f359c0becd4e",
       "https://github.com/hyle-team/zano/commit/de8ad4c54814b41702c0f960ad61b912a9acac85"
      ],
      "verified": true,
@@ -46514,8 +46541,8 @@
      "progress": true,
      "pq": "core",
      "news": {
-      "en": "A Gateway address on Zano's testnet sent coins with only a quantum-resistant SLH-DSA signature; mainnet cannot do this yet.",
-      "zh": "Zano 测试网上，一个 Gateway 地址只用抗量子 SLH-DSA 签名就转出了币；主网还不能。"
+      "en": "Zano's testnet now lets Gateway addresses sign with quantum-resistant SLH-DSA; mainnet cannot do this yet.",
+      "zh": "Zano 测试网的 Gateway 地址可以用抗量子 SLH-DSA 签名了；主网还不能。"
      }
     }
    ],
@@ -46525,7 +46552,8 @@
     "https://github.com/hyle-team/zano/commit/788d37bb0e37963186ab33b5bd161eb8ce18fe69",
     "https://blog.zano.org/zano-monthly-project-update-24-september-october-2026/",
     "https://blog.zano.org/zanos-post-quantum-plan/",
-    "https://testnet.explorer.zano.org/transaction/1fd4674088123606d1360478b63baf5eb1aed4ff96ec4fe11116f359c0becd4e"
+    "https://testnet.explorer.zano.org/transaction/1fd4674088123606d1360478b63baf5eb1aed4ff96ec4fe11116f359c0becd4e",
+    "https://testnet.explorer.zano.org/transaction/4627c5fe82ca0a9b68b334a04b0c637806f84ec55dffe219f20be6032377d154"
    ],
    "network": {
     "probe": {
@@ -46579,8 +46607,8 @@
      "type": "testnet",
      "grade": "primary",
      "nothing_found": false,
-     "name": "We read the public testnet node: hard fork 8 is active, block 4,396 registers a Gateway address that needs one of two keys, one of them SLH-DSA, and block 4,400 spends from it with only an SLH-DSA signature of 7,856 bytes.",
-     "zh": "我们读了公开的测试网节点：第 8 号硬分叉已启用；第 4,396 块登记了一个两把密钥任用一把的 Gateway 地址，其中一把是 SLH-DSA；第 4,400 块从它付款，只带一个 7,856 字节的 SLH-DSA 签名。",
+     "name": "We read all 4,468 testnet blocks: hard fork 8 is active from block 4,251, 29 December. Block 4,396 registers a Gateway address that needs one of two keys, one of them SLH-DSA; block 4,400 spends from it with only an SLH-DSA signature of 7,856 bytes.",
+     "zh": "我们读完了测试网全部 4,468 个区块：第 8 号硬分叉从 12 月 29 日的第 4,251 块起启用。第 4,396 块登记了一个两把密钥任用一把的 Gateway 地址，其中一把是 SLH-DSA；第 4,400 块从它付款，只带一个 7,856 字节的 SLH-DSA 签名。",
      "status": {
       "en": "Runs on testnet only",
       "zh": "只在测试网上运行"
@@ -46597,14 +46625,14 @@
      "track": "std",
      "role": "testnet",
      "since": {
-      "en": "Testnet block 4,400, 2026-12-30",
-      "zh": "测试网第 4,400 块，2026-12-30"
+      "en": "Testnet block 4,251, 2026-12-29",
+      "zh": "测试网第 4,251 块，2026-12-29"
      },
      "source": "https://testnet.explorer.zano.org/transaction/1fd4674088123606d1360478b63baf5eb1aed4ff96ec4fe11116f359c0becd4e",
-     "since_date": "2026-12-30",
+     "since_date": "2026-12-29",
      "note": {
-      "en": "For Gateway addresses only. The code is in the development branch, not in a release; mainnet does not have it.",
-      "zh": "只用于 Gateway 地址。代码在开发主线里，还没随版本发布；主网没有。"
+      "en": "For Gateway addresses only. New addresses need at least one SLH-DSA key, but can also let a classical key pay alone. The code is in the development branch, not in a release; mainnet does not have it.",
+      "zh": "只用于 Gateway 地址。新登记的地址至少要有一把 SLH-DSA 密钥，但也可以让传统密钥单独花币。代码在开发主线里，还没随版本发布；主网没有。"
      },
      "level": 3,
      "level_by": "standard",
@@ -46614,7 +46642,8 @@
        "SLH-DSA-SHAKE-128s"
       ],
       "source": "https://testnet.explorer.zano.org/transaction/1fd4674088123606d1360478b63baf5eb1aed4ff96ec4fe11116f359c0becd4e"
-     }
+     },
+     "since_source": "https://testnet.explorer.zano.org/transaction/4627c5fe82ca0a9b68b334a04b0c637806f84ec55dffe219f20be6032377d154"
     }
    ],
    "basis_cite": {
@@ -46623,7 +46652,7 @@
      "en": "Zano testnet: the transfer signed with SLH-DSA",
      "zh": "Zano 测试网：用 SLH-DSA 签名的那笔转账"
     },
-    "supports": "Transaction 1fd4674088123606d1360478b63baf5eb1aed4ff96ec4fe11116f359c0becd4e in testnet block 4,400 (30 December 2026, about 02:49 UTC), read from the public testnet node named in docs.zano.org: its Gateway input carries one SLH-DSA-SHAKE-128s signature of 7,856 bytes and no elliptic-curve one. The address, set to need one of two keys, was registered in block 4,396 with a Zano Schnorr key and an SLH-DSA key. The node reports hard fork 8, which allows these keys, as active. We did not verify the signature ourselves; the network accepted it."
+    "supports": "Transaction 1fd4674088123606d1360478b63baf5eb1aed4ff96ec4fe11116f359c0becd4e in testnet block 4,400 (30 December 2026, about 02:49 UTC), read from the public testnet node named in docs.zano.org: its Gateway input carries one SLH-DSA-SHAKE-128s signature of 7,856 bytes and no elliptic-curve one. The address, set to need one of two keys, was registered in block 4,396 with a Zano Schnorr key and an SLH-DSA key. The node reports hard fork 8, which allows these keys, as active. We did not verify the signature ourselves; the network accepted it. Hard fork 8 is active from testnet block 4,251 (29 December 2026, 23:05 UTC): its activation height was set to 4,250 by the hf_booster_update transaction 4627c5fe…d154 in block 4,175."
    },
    "searched": [
     "2026-12-26: the public testnet node named in docs.zano.org is still on the chain of May 2026, with its last block on 24 December at 22:19 UTC; the restarted testnet that takes SLH-DSA Gateway keys could not be read",
@@ -46635,7 +46664,7 @@
     "zh": "测试网上可以登记带 SLH-DSA 密钥的 Gateway 地址。普通隐私地址没有这个选项，主网也还没有。",
     "source_url": "https://github.com/hyle-team/zano/commit/de8ad4c54814b41702c0f960ad61b912a9acac85",
     "grade": "primary",
-    "date": "2026-12-30"
+    "date": "2026-12-29"
    },
    "test_network": {
     "name": "Zano testnet",
