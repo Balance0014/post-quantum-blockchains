@@ -22,6 +22,16 @@ class Bytes(unittest.TestCase):
         self.assertGreater(rows, 200)
         self.assertEqual(bad, [])
 
+    def test_a_source_does_not_cut_a_sentence_in_two(self):
+        # 「…地址的签名 论文 ↗ 代码 ↗ 至今仍被验证」 (Raqcoin, 12-31): the note before the links had no full stop
+        site, bad = Path(built.site()), []
+        link = r'(?:\s*<a [^>]*>[^<]{1,24}\s↗</a>)+'
+        for f in sorted(site.glob('zh/chains/*/index.html')):
+            h = f.read_text(encoding='utf-8')
+            for m in re.finditer(rf'([\u4e00-\u9fffA-Za-z0-9]{{2,14}}){link}\s*([\u4e00-\u9fff]{{2,14}})', h[h.find('<main'):]):
+                bad.append(f'{f.parent.name}: {m.group(1)} … {m.group(2)}')
+        self.assertEqual(bad, [])
+
 
 if __name__ == '__main__':
     unittest.main()

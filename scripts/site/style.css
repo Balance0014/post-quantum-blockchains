@@ -2806,7 +2806,7 @@ html.bt .entries .entry > .en-n{min-width:0}
 .sigtab .sg-n{display:block;font-weight:600;overflow-wrap:anywhere}.sg-s{display:block;margin-top:2px;font-size:13px;line-height:1.5385;color:var(--ink-3);overflow-wrap:anywhere}.sg-c{font-weight:500;color:var(--ink-2)}.sg-0{font-family:var(--f-body);font-size:13px;color:var(--ink-3)}
 .sigtab .sig-n td{padding:0 0 10px;text-align:left;font-size:14px;line-height:1.5714;color:var(--ink-2);padding-right:max(0px,calc(100% - var(--read)))}
 .sig-u{padding-top:10px;border-top:1px solid var(--line);font-size:14px;line-height:1.5714;color:var(--ink-2)}.sig-u p{margin:0 0 8px;max-width:var(--read)}
-.sigtab a,.sig-u a{display:inline!important;min-height:0!important;position:relative}.sigtab a::after,.sig-u a::after{content:"";position:absolute;inset:50% -4px auto;height:44px;transform:translateY(-50%)}
+/* 0.7.63: 「代 / 码 ↗」 broke inside the link in the narrow column of a phone */:is(.sigtab,.sig-u) a[target]{white-space:nowrap}.sigtab a,.sig-u a{display:inline!important;min-height:0!important;position:relative}.sigtab a::after,.sig-u a::after{content:"";position:absolute;inset:50% -4px auto;height:44px;transform:translateY(-50%)}
 @media (max-width:640px){.sigtab :is(th,td):nth-child(n+2){width:5.4em;padding-left:var(--sp-2)}.sigtab td.mono,.sigtab td.mono .nb-w{white-space:normal}} /* with larger text a range of sizes breaks at its dash instead of pushing the table out */
 @media (max-width:360px){.sigtab{font-size:14px}.sigtab .sg-n{overflow-wrap:break-word;letter-spacing:-.01em}.sigtab :is(th,td):nth-child(n+2){width:4.7em;padding-left:4px}} /* the narrowest phone: "leanSPHINCS" stays whole */
 .xcb .xc-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3);max-width:640px;margin:var(--sp-2) 0 var(--sp-3)}.xc-k b{display:block;font:600 24px/1.25 var(--f-display);font-variant-numeric:tabular-nums}.xc-k span{font-size:13px;line-height:1.5385;color:var(--ink-3)}
@@ -2930,7 +2930,7 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 .us-n0 b{font-size:22px;line-height:1.35}.us-b,.us-no{margin:4px 0 0;font-size:15px;line-height:1.6;color:var(--ink-2)}.us-w{margin:var(--sp-2) 0 0;font-size:14px;line-height:1.6;color:var(--ink-3)}.us-s{margin:4px 0 0;font-size:14px}
 .us-f{max-width:640px;margin-top:var(--sp-3)}.us-f svg{height:96px}.us-f polygon{fill:var(--accent);opacity:.16}.us-f polyline{fill:none;stroke:var(--accent);stroke-width:2;vector-effect:non-scaling-stroke}
 .us-h3{font-size:16px;margin:var(--sp-5) 0 0}.us-l{list-style:none;margin:0;padding:0}.us-l li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 var(--sp-3);align-items:center;padding:var(--sp-2) 0;border-bottom:1px solid var(--line);margin:0}
-.us-l b{font-variant-numeric:tabular-nums}.us-l small{grid-column:1/-1;font-size:13px;line-height:1.5385;color:var(--ink-3)}.us-x{margin-top:var(--sp-4)}.us-w{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);margin-top:var(--sp-2)}
+.us-l b{font-variant-numeric:tabular-nums}.us-l small{grid-column:1/-1;font-size:13px;line-height:1.5385;color:var(--ink-3)}.us-x{margin-top:var(--sp-4)}.us-c{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);margin-top:var(--sp-2)}
 /* 0.7.29 breathing room (12-22 review): the text people read is 15px on a phone and 16px from 641px up; tables, chips and labels keep their sizes.
    Spacing here uses only 4, 8, 12, 16, 24, 32, 48. */
 .progress-body .ev,.progress-body p,.prose p,.prose li,.dsec > p,.xtalk p{font-size:15px;line-height:1.6}
