@@ -46681,7 +46681,7 @@
     "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "Zano's testnet now lets Gateway addresses sign with quantum-resistant SLH-DSA; mainnet cannot do this yet.",
+     "en": "On Zano's testnet, Gateway addresses can now sign with quantum-resistant SLH-DSA; mainnet cannot do this yet.",
      "zh": "Zano 测试网的 Gateway 地址可以用抗量子 SLH-DSA 签名了；主网还不能。"
     }
    },
@@ -46786,7 +46786,7 @@
      "progress": true,
      "pq": "core",
      "news": {
-      "en": "Zano's testnet now lets Gateway addresses sign with quantum-resistant SLH-DSA; mainnet cannot do this yet.",
+      "en": "On Zano's testnet, Gateway addresses can now sign with quantum-resistant SLH-DSA; mainnet cannot do this yet.",
       "zh": "Zano 测试网的 Gateway 地址可以用抗量子 SLH-DSA 签名了；主网还不能。"
      }
     }
