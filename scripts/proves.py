@@ -160,7 +160,19 @@ def searched(c, checks):
     u = (c.get('nothing_public') or {}).get('url')
     if u and u not in out:
         out[u] = {'en': place(u), 'zh': place(u)}
-    return [{'url': k, **v} for k, v in out.items()]
+    return [{'url': k, **{l: site(k, c, l) if t == place(k) and '/' not in t else t for l, t in v.items()}} for k, v in out.items()]
+
+
+# whose site it is, where the address is not the project's own
+HOSTS = {'docs.avax.network': 'Avalanche'}
+
+
+def site(u, c, lang):
+    """A place we know only by its host, named as a reader would: "Whitechain docs", never "docs.whitechain.io"."""
+    host = re.match(r'https?://(?:www\.)?([^/?#]+)', u).group(1)
+    en, zh = next((w for k, w in (('docs.', ('docs', '文档')), ('blog.', ('blog', '博客')), ('forum.', ('forum', '论坛'))) if host.startswith(k)), ('website', '官网'))
+    name = HOSTS.get(host) or c['name']
+    return f'{name} {en}' if lang == 'en' else f'{name} {zh}'
 
 
 # the explorers and nodes our records cite, by the words in their host names

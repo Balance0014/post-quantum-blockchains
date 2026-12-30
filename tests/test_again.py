@@ -90,5 +90,20 @@ class Again(unittest.TestCase):
         self.assertGreater(n, 100)
 
 
+class PlacesSearched(unittest.TestCase):
+    """0.7.61: a place we looked in is named as a reader would, never by its bare host ("docs.whitechain.io")."""
+
+    def test_no_place_is_named_by_its_host(self):
+        import re
+        sys.path.insert(0, str(ROOT / 'scripts'))
+        import proves
+        checks = [{'date': '2026-12-26', 'source_url': u, 'name': '', 'zh': ''} for u in
+                  ('https://docs.whitechain.io/llms.txt', 'https://blog.thetatoken.org/', 'https://docs.avax.network/explorer/mainnet/beam/details', 'https://github.com/bitwaylabs/bitway')]
+        got = proves.searched({'name': 'Theta Network'}, checks)
+        self.assertEqual([(x['en'], x['zh']) for x in got], [('Theta Network docs', 'Theta Network 文档'), ('Theta Network blog', 'Theta Network 博客'),
+                                                             ('Avalanche docs', 'Avalanche 文档'), ('bitwaylabs/bitway', 'bitwaylabs/bitway')])
+        self.assertFalse([x for x in got if re.fullmatch(r'[\w.-]+\.[a-z]+', x['en'])])
+
+
 if __name__ == '__main__':
     unittest.main()
