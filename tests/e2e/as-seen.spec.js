@@ -14,17 +14,31 @@ const open = async (page, id) => {
   const got = await p.evaluate((e) => ({ img: e.querySelector('.sp-img img').src, dl: [...e.querySelectorAll('.sp-dl a')].map((a) => a.href), url: e.querySelector('[data-shu]').dataset.shu }));
   await page.keyboard.press('Escape'); return got;
 };
-const CHARTS = [['', ['fig-stages', 'fig-years', 'fig-algo']], ['milestones/', ['fig-since', 'fig-months']]];
+// 0.7.60: the charts are found, not listed: every page of the sitemap (one of each kind) is read, and every Share button on it is a chart's unless it
+// stands in LINK. Those give the card of a link, which is dark for everybody, as the one the reader's friend will see. A chart that comes later is in.
+const LINK = ['page', 'tb', 'cmp', 'chain', 'view'];
 
-for (const [p, ids] of CHARTS) test(`${p || 'home'}: a chart's picture is dark by night and light by day`, async ({ page, u }) => {
-  await page.goto(u(p)); await expect(page.locator('html')).toHaveAttribute('data-app', 'ready');
-  for (const theme of ['dark', 'light']) {
-    if (await page.locator('html').getAttribute('data-theme') !== theme) await page.locator('#theme').evaluate((b) => b.click());
-    for (const id of ids) {
-      const g = await open(page, id);
-      for (const src of [g.img, g.dl.find((h) => h.endsWith('.png')), g.dl.find((h) => h.endsWith('.svg'))]) {
-        const l = await luma(page, src);
-        if (theme === 'dark') expect(l, `${id} by night: ${src}`).toBeLessThan(70); else expect(l, `${id} by day: ${src}`).toBeGreaterThan(200);
+test('Every chart with a Share button of its own: its picture is dark by night and light by day', async ({ page, u, request, lang }) => {
+  test.setTimeout(120_000);
+  const pre = lang === 'zh' ? 'zh/' : '', all = [...(await (await request.get('sitemap.xml')).text()).matchAll(/<loc>[^<]*?\/post-quantum-blockchains\/([^<]*)<\/loc>/g)].map((m) => m[1]);
+  const kinds = new Map();
+  for (const p of all.filter((x) => x.startsWith('zh/') === !!pre).map((x) => x.slice(pre.length))) { const k = p.split('/').length > 2 ? `${p.split('/')[0]}/*` : p; if (!kinds.has(k)) kinds.set(k, p); }
+  expect(kinds.size, 'the sitemap was read').toBeGreaterThan(15);
+  const at = [];
+  for (const p of kinds.values()) {
+    const ids = [...new Set([...(await (await request.get(u(p))).text()).matchAll(/class="share-b[^>]*aria-controls="sh-([\w-]+)"/g)].map((m) => m[1]))].filter((i) => !LINK.includes(i));
+    if (ids.length) at.push([p, ids]);
+  }
+  expect(at.flatMap(([, i]) => i).length, `charts found: ${JSON.stringify(at)}`).toBeGreaterThanOrEqual(7);
+  for (const [p, ids] of at) {
+    await page.goto(u(p)); await expect(page.locator('html')).toHaveAttribute('data-app', 'ready');
+    for (const theme of ['light', 'dark']) { // the last one is dark: the next page opens as this one was left
+      if (await page.locator('html').getAttribute('data-theme') !== theme) await page.locator('#theme').evaluate((b) => b.click());
+      for (const id of ids) {
+        await page.locator(`[aria-controls="sh-${id}"]`).evaluate((b) => b.click());
+        const pop = page.locator(`#sh-${id}`); await expect(pop.locator('.sp-img'), `${p} ${id}`).toHaveAttribute('data-ready', '1', { timeout: 20_000 });
+        const src = await pop.evaluate((e) => [e.querySelector('.sp-img img').src, ...[...e.querySelectorAll('.sp-dl a')].map((a) => a.href).filter((h) => /\.(png|svg)$/.test(h))]); await page.keyboard.press('Escape');
+        for (const x of src) { const l = await luma(page, x); if (theme === 'dark') expect(l, `${p} ${id} by night: ${x}`).toBeLessThan(70); else expect(l, `${p} ${id} by day: ${x}`).toBeGreaterThan(200); }
       }
     }
   }

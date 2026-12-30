@@ -11,6 +11,7 @@ Every Share button now gives what is on the screen. No chain's stage changes.
 - The list of chains: the link keeps the order picked, with the filters or alone.
 - Compare: the image prints the address of these chains. One chain alone has nothing to share yet.
 - The link button beside a heading no longer clears the filters and the order from the address.
+- Share has a button "Make an image", the name of the page it opens; it said "Progress board". In Chinese the attention picture counts in 万, as the page does.
 - The data page in Chinese links the same llms.txt in both places.
 
 ## 0.7.59 — December 30, 2026
