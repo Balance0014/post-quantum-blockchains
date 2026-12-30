@@ -17,8 +17,8 @@
    "items": [
     {
      "field": "timeline",
-     "en": "Added 30 December 2026: mainnet stopped at block 9,833,943, after one ML-DSA-65 key was attached to six accounts without their signature. No official cause yet.",
-     "zh": "新增 2026-12-30：主网停在第 9,833,943 个区块；此前六个账户被挂上同一把 ML-DSA-65 密钥，没用到账户签名。官方还没说原因。"
+     "en": "Added 30 December 2026: mainnet stopped at block 9,833,943, after one ML-DSA-65 key was attached to six accounts without their signature. The team says it halted block production to look into unusual transfers.",
+     "zh": "新增 2026-12-30：主网停在第 9,833,943 个区块；此前六个账户被挂上同一把 ML-DSA-65 密钥，没用到账户签名。团队称已暂停出块，调查异常转账。"
     },
     {
      "field": "latest",
