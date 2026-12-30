@@ -2923,8 +2923,8 @@
     {
      "date": "2027-01-13",
      "due": "mainnet",
-     "en": "Version 2.0 upgrade; ML-DSA-65 keys for 7 project treasury accounts (if the vote passes)",
-     "zh": "2.0 版升级，7 个项目金库账户换 ML-DSA-65 密钥（投票通过才升）",
+     "en": "Version 2.0 upgrade; new accounts can use ML-DSA-65 keys (if the vote passes)",
+     "zh": "2.0 版升级，新建账户可用 ML-DSA-65 密钥（投票通过才升）",
      "set_by": "team",
      "url": "https://secret.zone/blog/secret-network-v2-0/",
      "checked": true,
