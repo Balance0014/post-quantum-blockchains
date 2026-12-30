@@ -506,7 +506,7 @@
      "date": "2026-12-22",
      "type": "research",
      "grade": "primary",
-     "name": "Rough notes by Anthropic's AI model Claude on the ten developers' first SHRINCS design, written before the Tripwire rule was dropped on 17 December, describe a repair for a known risk: one seed phrase used both with and without pruning, a shortcut for slow devices, can let an observer forge signatures.",
+     "name": "Rough notes by Anthropic's AI model Claude on the ten developers' first SHRINCS design, which still had the Tripwire rule dropped on 17 December, describe a repair for a known risk: one seed phrase used both with and without pruning, a shortcut for slow devices, can let an observer forge signatures.",
      "zh": "这份粗略笔记由 Anthropic 的 AI 模型 Claude 写，审的是十位开发者用 SHRINCS 的第一版，还带着 12 月 17 日去掉的 Tripwire 规则。它给一个已知风险写了修法：同一组助记词既「剪枝」（给慢设备省时）又不剪枝，旁观者可能伪造签名。",
      "status": {
       "en": "Research note; Bitcoin unchanged",
@@ -529,8 +529,8 @@
      "date": "2026-12-25",
      "type": "thirdparty",
      "grade": "primary",
-     "name": "The vault is called PQB. Its December 25 status note lists two completed withdrawals, both in December and both with a Ledger, and says to deposit only what you can afford to lose. On 26 December we read that deposits were switched on; the page gives no opening date.",
-     "zh": "金库叫 PQB。12 月 25 日的状态文档列出两笔完整取款，都在 12 月、都用 Ledger，还提醒只存亏得起的数目。12 月 26 日我们读到存款开关是开着的；哪天开放的，原文没写。",
+     "name": "The vault is called PQB. Its December 25 status note lists two completed withdrawals, both in December and both with a Ledger, and no outside audit, and says to deposit only what you can afford to lose. On 26 December we read that deposits were switched on; the page gives no opening date.",
+     "zh": "金库叫 PQB。12 月 25 日的状态文档列出两笔完整取款，都在 12 月、都用 Ledger，没有外部审计，还提醒只存亏得起的数目。12 月 26 日我们读到存款开关是开着的；哪天开放的，原文没写。",
      "status": {
       "en": "Open on mainnet; third party, no outside audit",
       "zh": "主网可用；第三方，没有外部审计"
@@ -11154,7 +11154,7 @@
      "type": "testnet",
      "grade": "official",
      "name": "The version, which signs with ML-DSA, is Release Candidate 1. A public release will follow after more testing.",
-     "zh": "这个用 ML-DSA 签名的候选版叫 RC1；再测一轮后公开发布。",
+     "zh": "这个用 ML-DSA 签名的候选版叫 RC1；还要继续测试，之后公开发布。",
      "status": {
       "en": "Private network, per this update; the project's documentation is open to anyone",
       "zh": "周报称是私有网络；项目文档已对所有人开放"
@@ -12684,8 +12684,8 @@
      "break": null,
      "source": "https://github.com/demlabs-cellframe/dap-sdk/blob/8c889bd7904822df437c7a2c079df7f8998a94a4/crypto/src/sig_dilithium/dilithium_params.c#L29-L33",
      "note": {
-      "en": "The node sets this mode when it makes a key (public key 1184 B, signature 2044 B); the 26 transfer signatures read on mainnet all have this size (2026-12-24). These are NIST round-2 (2019) parameters, superseded by round 3 and FIPS 204. The verification code also accepts the three other round-2 modes.",
-      "zh": "节点生成密钥时固定用这组参数（公钥 1184 字节，签名 2044 字节）；主网上读到的 26 笔转账签名都是这个大小（2026-12-24）。它是 NIST 第二轮（2019）的旧参数，已被第三轮和 FIPS 204 取代。验签代码也接受第二轮的另外三组参数。"
+      "en": "The node sets this mode when it makes a key (public key 1184 B, signature 2044 B); the 26 transfer signatures read on mainnet all have this size, 2096 B with the header (2026-12-24). These are NIST round-2 (2019) parameters, superseded by round 3 and FIPS 204. The verification code also accepts the three other round-2 modes.",
+      "zh": "节点生成密钥时固定用这组参数（公钥 1184 字节，签名 2044 字节）；主网上读到的 26 笔转账签名都是这个大小，另加头部，共 2096 字节（2026-12-24）。它是 NIST 第二轮（2019）的旧参数，已被第三轮和 FIPS 204 取代。验签代码也接受第二轮的另外三组参数。"
      },
      "param_tag": "pre",
      "since_source": "https://github.com/demlabs-cellframe/dap-sdk/commit/e21427404c90042ba61f2149ab6c1a69e2de802d",
@@ -14143,8 +14143,8 @@
    },
    "agility": "yes",
    "note": {
-    "en": "This is not a claim that every spend carries both signatures or that a new fallback can be added after a key is compromised. Only the project's own block explorer was found.",
-    "zh": "并非每笔交易都带两种签名；密钥泄露后也无法再补加备用路径。只找到项目方自己的区块浏览器。"
+    "en": "Each coin is spent with one of the two signatures, not both. An address fixes its ways of signing when it is made, so a fallback can't be added to it later. Only the project's own block explorer was found.",
+    "zh": "花一笔币只用两种签名里的一种，不是两种都带。地址能用哪几种签名，生成时就定死了，以后补不了备用路径。只找到项目方自己的区块浏览器。"
    },
    "latest_step": {
     "date": "2026-09-26",
@@ -18192,7 +18192,7 @@
      "type": "proposal",
      "grade": "official",
      "name": "The steps: an emergency plan in H1 2027, a minimal post-quantum mode in December 2027, and the full change rolled out gradually through December 2029. A workshop in Scotland in the second half of January is to complete the operational plan.",
-     "zh": "三步是：2027 年上半年有应急方案，2027 年 12 月有最小可用的抗量子模式，到 2029 年 12 月逐步全部换完。1 月下旬在苏格兰开工作会，把执行计划定下来。",
+     "zh": "三步是：2027 年上半年有应急方案，2027 年 12 月有最小可用的抗量子模式，到 2029 年 12 月逐步全部换完。1 月下半月在苏格兰开工作会，把执行计划定下来。",
      "status": {
       "en": "Plan presented; no decision taken",
       "zh": "介绍计划，未做决定"
@@ -19889,8 +19889,8 @@
      "date": "2026-12-09",
      "type": "research",
      "grade": "official",
-     "name": "Users could first switch to ML-DSA keys; a way to keep the existing account would follow. JAM, Polkadot's next design, is due to launch in mid 2027, and its operators would register one ML-DSA validator key.",
-     "zh": "用户先可改用 ML-DSA 密钥，之后再提供保留原账户的办法。下一代设计 JAM 定于 2027 年年中上线，运营者登记一把 ML-DSA 验证者密钥。",
+     "name": "Users could first switch to ML-DSA keys; a way to keep the existing account would follow. Parity's post puts the launch of JAM, Polkadot's next design, in mid 2027, and its operators would register one ML-DSA validator key.",
+     "zh": "用户先可改用 ML-DSA 密钥，之后再提供保留原账户的办法。Parity 的文章说，下一代设计 JAM 2027 年年中上线，运营者登记一把 ML-DSA 验证者密钥。",
      "status": {
       "en": "Plan; dates are targets",
       "zh": "计划；日期是目标"
@@ -20582,7 +20582,7 @@
    "agility": "fork",
    "note": {
     "en": "Two steps are done, and neither changes how a holder signs. First, dfinity/ic merged ML-DSA-65 verification code in December 2026, not yet used by anything. Second, one mainnet subnet uses hybrid ML-KEM key exchange between its nodes; that encrypts traffic and is not a signature. DFINITY's founder also says the network's own signing keys will become post-quantum plus classical; he gives no algorithm or date.",
-    "zh": "已完成两步，都不改变持币人的签名方式。一是代码仓库加入了 ML-DSA-65 验签功能（2026 年 12 月），还没接到任何地方。二是一个主网子网的节点之间用混合 ML-KEM 密钥交换，它加密流量，不是签名。创始人还说，网络自己签名用的密钥以后也会换，算法和日期都没有说。"
+    "zh": "已完成两步，都不改变持币人的签名方式。一是代码仓库加入了 ML-DSA-65 验签功能（2026 年 12 月），还没接到任何地方。二是一个主网子网的节点之间用混合 ML-KEM 密钥交换，它加密流量，不是签名。创始人还说，网络自己签名用的密钥，以后会换成抗量子和传统两种并用，算法和日期都没有说。"
    },
    "four": {
     "today": {
@@ -20591,7 +20591,7 @@
     },
     "watch": {
      "en": "Two steps are done, and neither changes how a holder signs. First, dfinity/ic merged ML-DSA-65 verification code in December 2026, not yet used by anything. Second, one mainnet subnet uses hybrid ML-KEM key exchange between its nodes; that encrypts traffic and is not a signature. DFINITY's founder also says the network's own signing keys will become post-quantum plus classical; he gives no algorithm or date.",
-     "zh": "已完成两步，都不改变持币人的签名方式。一是代码仓库加入了 ML-DSA-65 验签功能（2026 年 12 月），还没接到任何地方。二是一个主网子网的节点之间用混合 ML-KEM 密钥交换，它加密流量，不是签名。创始人还说，网络自己签名用的密钥以后也会换，算法和日期都没有说。"
+     "zh": "已完成两步，都不改变持币人的签名方式。一是代码仓库加入了 ML-DSA-65 验签功能（2026 年 12 月），还没接到任何地方。二是一个主网子网的节点之间用混合 ML-KEM 密钥交换，它加密流量，不是签名。创始人还说，网络自己签名用的密钥，以后会换成抗量子和传统两种并用，算法和日期都没有说。"
     },
     "can": {
      "en": "There is no post-quantum step to take now: the merged ML-DSA-65 code is not connected to accounts, neurons or wallets.",
@@ -24153,8 +24153,8 @@
      "date": "2026-12-09",
      "type": "code",
      "grade": "primary",
-     "name": "The docs call the ML-DSA-65 migration code an unaudited prototype. One migration call accepts a proof from the old seed without waiting for a freeze of the old signatures (PR #3397, in release-500).",
-     "zh": "文档称 ML-DSA-65 迁移代码是未经审计的原型。其中一个迁移操作凭旧助记词的证明就能用，不必等冻结旧签名（PR #3397，进 release-500）。",
+     "name": "The docs call the ML-DSA-65 migration code an unaudited prototype. It let holders switch with a proof from the old seed, without waiting for a freeze of the old signatures (PR #3397, in release-500); runtime 606 turned that off on 30 December.",
+     "zh": "文档称 ML-DSA-65 迁移代码是未经审计的原型。当时凭旧助记词的证明就能迁移，不必等冻结旧签名（PR #3397，进 release-500）；12 月 30 日的运行时 606 已关掉这条路。",
      "status": {
       "en": "Merged. On mainnet the first ML-DSA-44 key was attached on 18 December (block 9,750,673), the first ML-DSA-65 key on 24 December (block 9,788,832). Switching with a proof was turned off on 30 December",
       "zh": "已合并。主网上第一个 ML-DSA-44 密钥是 12 月 18 日挂上的（第 9,750,673 个区块），第一个 ML-DSA-65 密钥是 12 月 24 日（第 9,788,832 个区块）。凭证明换密钥 12 月 30 日关掉"
@@ -31589,8 +31589,8 @@
      "date": "2026-12-23",
      "type": "code",
      "grade": "primary",
-     "name": "In the flaw rated critical, a node trusted the block’s own record of which blocks were final; it now counts only validators’ votes it has checked. The release brings together the fixes merged since 15 December.",
-     "zh": "评为「严重」的一处：节点直接相信区块自己写的「已敲定」；改后只认自己核过的验证者投票。这一版合并了 12 月 15 日以来的修复。",
+     "name": "In the flaw rated critical, a node trusted the block’s own record of which blocks were final; it now counts only validators’ votes it has checked. The release brings together the fixes merged since 15 December. Fixes that change the network's rules wait until the operators set a start height.",
+     "zh": "评为「严重」的一处：节点直接相信区块自己写的「已敲定」；改后只认自己核过的验证者投票。这一版合并了 12 月 15 日以来的修复。会改动网络规则的修复，要等运营方设定启用高度才生效。",
      "status": {
       "en": "Released; rule changes wait for a start height",
       "zh": "已发布；规则改动待设定启用高度"
@@ -47045,8 +47045,8 @@
      "date": "2026-12-20",
      "type": "code",
      "grade": "primary",
-     "name": "It is a first step: the keys are still visible, and it is not a post-quantum signature. With pull requests #20216 (18 December) and #20218, an account can also be looked up by the hash.",
-     "zh": "这只是第一步：公钥现在仍然可见，也不是抗量子签名。PR #20216（12 月 18 日）和 #20218 让账户能按公钥的哈希查到。",
+     "name": "It is a first step: the keys are still visible, and it is not a post-quantum signature. Pull requests #20216 (18 December) and #20218, which also let an account be looked up by the hash, are only in the development branch.",
+     "zh": "这只是第一步：公钥现在仍然可见，也不是抗量子签名。PR #20216（12 月 18 日）和 #20218 还让账户能按公钥的哈希查到，目前只进了开发分支。",
      "status": {
       "en": "Merged into develop; not in a release",
       "zh": "已合并进 develop；还没有版本包含"
@@ -52427,7 +52427,7 @@
    },
    "note": {
     "en": "An ordinary address contains its public key. A box unspent for about four years can be charged storage rent without a signature; it keeps its script, so old coins are not upgraded. If it holds no more than the fee, all of it, tokens too, can be taken.",
-    "zh": "普通地址里就含有公钥。约四年没动的币（box），不用签名就能被扣存储租金；脚本保持原样，不会替旧币升级。余额不够付费时，里面的币和代币可以被整个拿走。"
+    "zh": "普通地址里就含有公钥。约四年没动的币（box），不用签名就能被扣存储租金；脚本保持原样，不会替旧币升级。余额不超过租金时，里面的币和代币可以被整个拿走。"
    },
    "four": {
     "today": {
@@ -52436,7 +52436,7 @@
     },
     "watch": {
      "en": "An ordinary address contains its public key. A box unspent for about four years can be charged storage rent without a signature; it keeps its script, so old coins are not upgraded. If it holds no more than the fee, all of it, tokens too, can be taken.",
-     "zh": "普通地址里就含有公钥。约四年没动的币（box），不用签名就能被扣存储租金；脚本保持原样，不会替旧币升级。余额不够付费时，里面的币和代币可以被整个拿走。"
+     "zh": "普通地址里就含有公钥。约四年没动的币（box），不用签名就能被扣存储租金；脚本保持原样，不会替旧币升级。余额不超过租金时，里面的币和代币可以被整个拿走。"
     },
     "can": {
      "en": "There is no official post-quantum step to take now. Community contributors have published hash-based vault scripts that need no fork; they are experimental and have no audit.",
@@ -54055,8 +54055,8 @@
      "zh": "需自己启用。项目的命令行钱包可以创建 pq1 地址，花费时用 ML-DSA-65 签名。浏览器钱包还不支持创建，普通 0x 地址仍用 ECDSA。"
     },
     "watch": {
-     "en": "pq1 addresses work, but we found none among FB holders or in the latest 200 transactions on 29 December 2026. Consensus votes and the vaults for coins from other chains still use classical signatures. The project sells FB itself, and we did not find who is responsible for it. Block data comes only from the project's own explorer.",
-     "zh": "pq1 地址能用，但 2026-12-29 查 FB 持有人和最近 200 笔交易，没有看到这种地址。共识投票和存放其他链资产的金库仍用传统签名。项目方自己在卖 FB，没有找到由谁负责。区块数据只来自项目自己的浏览器。"
+     "en": "We found no pq1 address among FB holders or in the latest 200 transactions on 29 December 2026. Consensus votes and the vaults for coins from other chains still use classical signatures. The project sells FB itself, and we did not find who is responsible for it. Block data comes only from the project's own explorer.",
+     "zh": "2026-12-29 查 FB 持有人和最近 200 笔交易，没有看到 pq1 地址。共识投票和存放其他链资产的金库仍用传统签名。项目方自己在卖 FB，没有找到由谁负责。区块数据只来自项目自己的浏览器。"
     },
     "can": {
      "en": "Create a pq1 address with the project's command-line wallet and move FB to it from the 0x address. An existing 0x address can't be converted. Keep the wallet file and its password.",
@@ -54068,8 +54068,8 @@
     }
    },
    "note": {
-    "en": "pq1 addresses work, but we found none among FB holders or in the latest 200 transactions on 29 December 2026. Consensus votes and the vaults for coins from other chains still use classical signatures. The project sells FB itself, and we did not find who is responsible for it. Block data comes only from the project's own explorer.",
-    "zh": "pq1 地址能用，但 2026-12-29 查 FB 持有人和最近 200 笔交易，没有看到这种地址。共识投票和存放其他链资产的金库仍用传统签名。项目方自己在卖 FB，没有找到由谁负责。区块数据只来自项目自己的浏览器。"
+    "en": "We found no pq1 address among FB holders or in the latest 200 transactions on 29 December 2026. Consensus votes and the vaults for coins from other chains still use classical signatures. The project sells FB itself, and we did not find who is responsible for it. Block data comes only from the project's own explorer.",
+    "zh": "2026-12-29 查 FB 持有人和最近 200 笔交易，没有看到 pq1 地址。共识投票和存放其他链资产的金库仍用传统签名。项目方自己在卖 FB，没有找到由谁负责。区块数据只来自项目自己的浏览器。"
    },
    "holder_can_use_today": {
     "en": "Opt-in only. The project's command-line wallet can create a pq1 address, which spends with ML-DSA-65. There is no browser wallet for it yet, and ordinary 0x addresses still use ECDSA.",
