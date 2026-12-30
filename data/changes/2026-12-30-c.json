@@ -29,6 +29,11 @@
      "field": "latest",
      "en": "Now 30 Dec 2026.",
      "zh": "现为 2026-12-30。"
+    },
+    {
+     "field": "timeline",
+     "en": "Updated: Waves' JavaScript library can also make ML-DSA signatures since version 1.6.0 of 28 December.",
+     "zh": "更新：Waves 的 JavaScript 库从 12 月 28 日的 1.6.0 版起，也能生成 ML-DSA 签名。"
     }
    ]
   },
