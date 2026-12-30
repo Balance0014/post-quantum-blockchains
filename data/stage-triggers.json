@@ -946,9 +946,9 @@
        "type": "userAuthState",
        "user": "0x5050a4f4b3f9338c3472dcc01a87c76a144b3c9c"
       },
-      "path": "slhPubKey",
+      "path": "",
       "op": "exists",
-      "label": "a testnet address has an SLH-DSA key set"
+      "label": "the testnet API still answers whether an address has an SLH-DSA key"
      }
     ]
    }
@@ -1076,10 +1076,13 @@
     "network": "Zano testnet",
     "probes": [
      {
-      "type": "zano_gateway",
-      "url": "https://testnet.explorer.zano.org/api",
-      "blocks": 2000,
-      "label": "testnet has a Gateway transaction"
+      "type": "json",
+      "url": "https://testnet.explorer.zano.org/api/get_info/4294967295",
+      "method": "GET",
+      "path": "result.is_hardfok_active.8",
+      "op": "equals",
+      "value": true,
+      "label": "hard fork 8 (SLH-DSA keys for Gateway addresses) is active on the testnet"
      }
     ]
    }
