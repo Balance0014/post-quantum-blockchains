@@ -109,6 +109,10 @@
    "missing": 1,
    "why": "The text of a link to the method page."
   },
+  "chains.test_network.kind": {
+   "missing": 2,
+   "why": "The page names the chain where the data says \"its\": \"Hyperliquid's public testnet\", \"the project's public testnet\"."
+  },
   "chains.x_talk[].relation": {
    "share": 0.9,
    "why": "Who posted; the page shows the account and its name in one form for all chains. Moves: every post adds one."
