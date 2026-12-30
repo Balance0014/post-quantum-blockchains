@@ -3351,7 +3351,7 @@ function ddCombo(inp) {
   const pick = (o) => { if (!o || o.getAttribute("aria-disabled") === "true") return; inp.value = o.dataset.v; close();
     let told = false; const f = () => { told = true; }; inp.addEventListener("change", f, true);
     if (document.activeElement === inp) inp.blur();
-    inp.removeEventListener("change", f, true); if (!told && inp.isConnected) inp.dispatchEvent(new Event("change", { bubbles: true })); if (inp.isConnected && document.activeElement === document.body) inp.focus({ preventScroll: true }); };
+    inp.removeEventListener("change", f, true); if (!told && inp.isConnected) inp.dispatchEvent(new Event("change", { bubbles: true })); if (inp.isConnected && document.activeElement === document.body) inp.focus({ preventScroll: true }); inp.dispatchEvent(new Event("dd-pick")); };
   inp.addEventListener("input", () => (inp.value.trim() ? narrow() : close()));
   /* read before the page's own keys (its Enter commits what was typed): a key the list uses goes no further */
   host.parentElement.addEventListener("keydown", (e) => { if (e.target !== inp) return;
@@ -5220,7 +5220,7 @@ function renderProse() {
   const cover = (s) => s.replaceAll("%BASE%", D.base);
   const topics = (xs) => `<ul class="tpc">${xs.map((x) => `<li><a class="tpc-a" href="${esc(siteLink(x.href))}">${cover(x.cover)}<span class="tpc-k">${esc(x.k)}</span><h2>${esc(x.q)}</h2>${Array.isArray(x.a) ? `<p class="tpc-r">${cases(x.a, false)}</p>` : `<p>${esc(x.a)}</p>`}<span class="tpc-d">${esc(x.d)}</span></a></li>`).join("")}</ul>`;
   const usDay = (g) => g.map((x) => x.d).sort().pop();
-  const usList = (b) => b.usage.map((g, i) => `<h3 class="us-h3">${esc(L("us_g")[i])} · ${esc(fmtDate(usDay(g)))}</h3><ol class="us-l">${g.map((x) => { const w = [x.tip ? T(x.tip) : "", x.d === usDay(g) ? "" : fmtDate(x.d), ...usBits({ ...x, active: 0, pct: x.txs ? x.pct : null }, x)].filter(Boolean).join(" · "); return `<li><a class="li-c" href="${chainURL(x.id)}">${chainIcon(x, 24)}<span>${esc(x.name)}</span></a><b>${esc(N0(x.n))}</b>${w ? `<small>${esc(w)}</small>` : ""}</li>`; }).join("")}</ol>`).join("") + b.no.map((g) => `<p class="us-x"><b>${esc(T(g.t.word))}</b> · ${esc(T(g.t))}<br>${g.of.map((x) => `<a href="${chainURL(x.id)}">${esc(x.name)}</a>`).join(lang === "zh" ? "、" : ", ")}</p>`).join("");
+  const usList = (b) => b.usage.map((g, i) => `<h3 class="us-h3">${esc(L("us_g")[i])} · ${esc(fmtDate(usDay(g)))}</h3><ol class="us-l">${g.map((x) => { const w = [x.tip ? T(x.tip) : "", x.d === usDay(g) ? "" : fmtDate(x.d), ...usBits({ ...x, active: 0, pct: x.txs ? x.pct : null }, x)].filter(Boolean).join(" · "); return `<li><a class="li-c" href="${chainURL(x.id)}">${chainIcon(x, 24)}<span>${esc(x.name)}</span></a><b>${esc(N0(x.n))}</b>${w ? `<small>${esc(w)}</small>` : ""}</li>`; }).join("")}</ol>`).join("") + b.no.map((g) => `<p class="us-x"><b>${esc(T(g.t.word))}</b> · ${esc(T(g.t))}</p><p class="us-w">${g.of.map((x) => `<a class="li-c" href="${chainURL(x.id)}">${chainIcon(x, 24)}<span>${esc(x.name)}</span></a>`).join(" ")}</p>`).join("");
   const byCoin = (b) => !b.ordered && b.list.length > 1 && b.list.every((x) => x.chain);
   /* 0.7.41: a folded list says its rule and names its chains; the rows, with their marks (65 KB), come when it is opened */
   const block = (b) => b.fold ? `<details class="dsc fold-l"><summary><span><b>${esc(b.label)}</b>${CO()}${b.list.map((x) => esc(x.chain.name)).join(lang === "zh" ? "、" : ", ")}</span>${ICON_CHEV}</summary>${block({ list: b.list })}</details>` : b.topics ? topics(b.topics) : b.cards ? `<ul class="qls-cards">${b.cards.map((x) => `<li>${coin(x)}</li>`).join("")}</ul>` : b.rows ? rows(b) : b.table ? table(b.table) : b.usage ? usList(b) : b.coin ? coinRow(b) : b.p ? `<p>${b.label ? `<b>${esc(b.label)}</b>${SEP(b.label)}` : ""}${esc(b.p)}</p>` : b.list ? `${b.label ? `<p class="ul-l"><b>${esc(b.label)}</b></p>` : ""}${b.ordered ? `<ol class="ol-n">` : byCoin(b) ? `<ul class="by-coin">` : "<ul>"}${b.list.map((x) => `<li>${li(x)}</li>`).join("")}${b.ordered ? "</ol>" : "</ul>"}`
@@ -6569,9 +6569,10 @@ TIP.copy = (el, text, done, selectEl) => {
 };
 /* 0.7.60: what comes to lie under a mouse that has not moved is not pointed at: "Show all days" was pressed, the rows opened under the pointer and Bitcoin's card
    came up over them. The browser's own mouseover is held back until the mouse moves, then it is given to what is under it. mousemove always follows mouseover, so the place of the
-   last one is still the old place when the reader does move */
+   last one is still the old place when the reader does move. Not for marks that stand close together: the nearest one comes to the front under the pointer, Firefox then says "out" and
+   "over" once more at the same place, and with the "over" held back the card was gone as soon as the pointer stopped */
 if (!PRE) { let mx = -1, my = -1, held = false;
-  window.addEventListener("mouseover", (e) => { if (!e.isTrusted || e.clientX !== mx || e.clientY !== my || (e.target.closest && e.target.closest("#pop"))) { if (e.isTrusted) held = false; return; } held = true; e.stopImmediatePropagation(); }, true);
+  window.addEventListener("mouseover", (e) => { if (!e.isTrusted || e.clientX !== mx || e.clientY !== my || (e.target.closest && e.target.closest("#pop, .cum .pt, .of-n"))) { if (e.isTrusted) held = false; return; } held = true; e.stopImmediatePropagation(); }, true);
   window.addEventListener("mousemove", (e) => { if (!e.isTrusted || (e.clientX === mx && e.clientY === my)) return; mx = e.clientX; my = e.clientY;
     if (held) { held = false; e.target.dispatchEvent(new MouseEvent("mouseover", { bubbles: true, clientX: mx, clientY: my, relatedTarget: null })); } }, true); }
 const tipOf = (t) => t && t.closest && t.closest(".term, [data-tip], [data-card]");
@@ -7568,6 +7569,8 @@ function renderMake() {
   if (PRE) return;
   /* 0.7.60: a project's own badge: its chain, then the badge and its code in that chain's Share menu */
   document.getElementById("team-f").addEventListener("submit", (e) => { e.preventDefault(); const r = PQSearch.find(D.chains, document.getElementById("team-q").value, { lang }), c = r.go || (r.exact ? r.hits[0].c : null); if (c) location.href = chainURL(c.id) + "#d-embed"; else document.getElementById("team-n").textContent = L("team_no"); });
+  document.getElementById("team-q").addEventListener("dd-pick", () => document.getElementById("team-f").requestSubmit()); /* a coin chosen in the list is the answer: no second Enter */
+  document.getElementById("team-q").addEventListener("keydown", (e) => { if (e.key !== "Enter" || e.isComposing || e.defaultPrevented) return; e.preventDefault(); document.getElementById("team-f").requestSubmit(); }); /* on a phone the browser's own list takes the first Enter */
   const st2 = mkState(); let blob = null, drawing = 0, flFrom = st2.ff, listFor = "";
   /* the page is drawn ahead of time without the address: an old address that names a chain pending listing gets its notice here */
   if (st2.w && !document.querySelector(".mk-watch")) { const n = document.createElement("p"); n.className = "note-small mk-watch"; n.setAttribute("role", "note"); setHTML(n, `<b>${chainLab(st2.w)}</b> ${wTag()} ${esc(L("mk_watch"))} <a href="${chainURL(st2.w.id)}">${esc(L("mk_watch_go"))} →</a>`); const h = document.querySelector(".mkp .dhead"); if (h) h.after(n); }

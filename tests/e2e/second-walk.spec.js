@@ -1,13 +1,13 @@
-// 12-16 second walk, small things: every line of a chain's evidence list has its bullet (a flex list item loses it); /official/ says
+// 12-16 second walk, small things: every line of a chain's evidence list is a row under a rule (0.7.60; it was a bullet, and a flex list item lost it); /official/ says
 // when the deadlines were last checked, from the data's own date; /v/ and a version page do not scroll sideways with the text at 200%.
 const { test, expect } = require('./helpers');
 
 test.describe('Second walk: small things', () => {
-  test('a chain page\'s evidence list: every line is a list item with its bullet', async ({ page, u }) => {
+  test('a chain page\'s evidence list: every line is a row with its rule above it', async ({ page, u }) => {
     await page.goto(u('chains/bitcoin/'));
-    const rows = await page.locator('ul.src').first().evaluate((ul) => [...ul.children].map((li) => getComputedStyle(li).display));
+    const rows = await page.locator('.pvs ul.src').evaluateAll((uls) => uls.flatMap((ul) => [...ul.children]).map((li) => { const s = getComputedStyle(li); return `${s.display} ${s.borderTopWidth} ${s.borderTopStyle}`; }));
     expect(rows.length).toBeGreaterThan(3);
-    expect(rows.filter((d) => d !== 'list-item'), 'lines without a bullet').toEqual([]);
+    expect(rows.filter((d) => d !== 'grid 1px solid'), 'lines that are not a row like the others').toEqual([]);
   });
 
   test('/official/ says when the deadlines were checked, the date in the data', async ({ page, u, lang, request }) => {
