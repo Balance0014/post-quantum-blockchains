@@ -2,6 +2,16 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.58 — December 30, 2026
+
+Data only. Injective, Zano and Hyperliquid move to stage 3: post-quantum signatures can be tried on their public testnets. Mainnet has none of them yet.
+
+- Injective: from stage 1 to 3. Its public testnet Frontier opened on 29 December; one ordinary transfer signed with ML-DSA-65 was read there and its signature checked.
+- Zano: from stage 1 to 3. On its public testnet, a Gateway address spent coins with only an SLH-DSA-SHAKE-128s signature. Ordinary private addresses do not have this option.
+- Hyperliquid: from stage 2 to 3. The team announced SLH-DSA-SHA2-128s signatures on its testnet on 29 December. One address with such a key was read, but no transfer signed with it.
+- Zcash: the proposal to pause withdrawals from the Sapling pool has three non-binding polls, all running to 5 January.
+- X post counts for 29 December.
+
 ## 0.7.57 — December 30, 2026
 
 Ethereum's upgrade for accounts has a new name and the same target. No chain's stage changes.
