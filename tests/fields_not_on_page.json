@@ -110,8 +110,8 @@
    "why": "The text of a link to the method page."
   },
   "chains.test_network.kind": {
-   "missing": 2,
-   "why": "The page names the chain where the data says \"its\": \"Hyperliquid's public testnet\", \"the project's public testnet\"."
+   "share": 0.4,
+   "why": "The page says the same in other words: \"Dedicated test network\" in the signatures table, \"Hyperliquid's testnet\" in the news. The data's own words are for the share text, and stand there only where no news takes their place. Moves: every chain that reaches a test network adds one."
   },
   "chains.x_talk[].relation": {
    "share": 0.9,
