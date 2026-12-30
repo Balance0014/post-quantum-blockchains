@@ -5334,8 +5334,8 @@
     "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "Hyperliquid opened optional quantum-resistant signatures on its testnet for users to try; mainnet does not have them.",
-     "zh": "Hyperliquid 的测试网开放可选的抗量子签名，请用户试用；主网还没有。"
+     "en": "Hyperliquid said quantum-resistant signatures are live on its testnet and asked users to try them; mainnet does not have them.",
+     "zh": "Hyperliquid 宣布测试网已能用抗量子签名，请用户试用；主网还没有。"
     }
    },
    "milestones": [
@@ -5444,8 +5444,8 @@
      "progress": true,
      "pq": "core",
      "news": {
-      "en": "Hyperliquid opened optional quantum-resistant signatures on its testnet for users to try; mainnet does not have them.",
-      "zh": "Hyperliquid 的测试网开放可选的抗量子签名，请用户试用；主网还没有。"
+      "en": "Hyperliquid said quantum-resistant signatures are live on its testnet and asked users to try them; mainnet does not have them.",
+      "zh": "Hyperliquid 宣布测试网已能用抗量子签名，请用户试用；主网还没有。"
      }
     }
    ],
