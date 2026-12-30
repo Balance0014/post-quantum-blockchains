@@ -482,8 +482,8 @@ const UI = {
       ["A blockchain", `The stage cards of older versions print it at the bottom right, such as "v0.7.32-bitcoin". Enter that to see the chain's stage, the reason for it and the day we checked it.`],
       ["Images without an ID", "Images from the image maker, the image that goes out with a share, and link previews carry no ID. They print a web address at the bottom: open it to see what the page says today."]],
     vf_cnow: "This is the newest version. The chain's stage now, and the reason for it:", vf_cold: (v, now) => `We kept no picture of ${v}. This is the chain's stage now (v${now}); for its stage in ${v}, see its row in chains.csv below.`,
-    vf_ctake: "Getting this chain's stage…", vf_cchk: (d) => `Checked ${d}`, vf_cpage: "See all the evidence →", vf_cfail: "The stage could not be loaded. Open the chain's page →", vf_files: "The data files of this version:", vf_ifail: "The picture did not load. Reload the page, or compare with the data files below.",
-    vf_att: "This chart is drawn in your browser from the counts below, so there is no original picture to open. Check the numbers against them:", vf_att_go: "Open the attention page →", vf_new: () => "This is the newest version. The original picture, to compare with your screenshot:", vf_this: () => " (what this picture shows)", vf_row: (id) => ` (see the row “${id}”)`,
+    vf_ctake: "Getting this chain's stage…", vf_cchk: (d) => `Checked ${d}`, vf_cpage: "See all the evidence\u00a0→", vf_cfail: "The stage could not be loaded. Open the chain's page\u00a0→", vf_files: "The data files of this version:", vf_ifail: "The picture did not load. Reload the page, or compare with the data files below.",
+    vf_att: "This chart is drawn in your browser from the counts below, so there is no original picture to open. Check the numbers against them:", vf_att_go: "Open the attention page\u00a0→", vf_new: () => "This is the newest version. The original picture, to compare with your screenshot:", vf_this: () => " (what this picture shows)", vf_row: (id) => ` (see the row “${id}”)`,
     data_llms: "Pages, data files and every chain's stage", data_cite_h: "How to cite", copy: "Copy", copied: "Copied",
     data_lic: "CC BY 4.0: free to republish with credit.",
     ct_h: "Contact us", ct_lede: "Corrections, listing requests and questions go through GitHub Issues, so every answer stays on the record; a security problem with the site or the data pipeline can be reported privately.",
@@ -899,8 +899,8 @@ const UI = {
       ["一条链", `旧版本的阶段卡印在右下角，例如「v0.7.32-bitcoin」。填进来，看到它的阶段、依据和核对日期。`],
       ["没有编号的图", "做图页做的图、随分享发出的图、链接预览图都不印编号。图的最下面印着网址，打开就是那一页现在的内容。"]],
     vf_cnow: "这是最新的版本。这条链现在的阶段和依据：", vf_cold: (v, now) => `${v} 没有留图。下面是这条链现在（v${now}）的阶段；${v} 那时的阶段，在 chains.csv 里它的那一行。`,
-    vf_ctake: "正在取这条链的阶段…", vf_cchk: (d) => `核对日期 ${d}`, vf_cpage: "看全部依据 →", vf_cfail: "没取到这条链的阶段。打开它的页面看 →", vf_files: "这个版本的数据文件：", vf_ifail: "原图没加载出来。刷新页面再试，或用下面的数据文件核对。",
-    vf_att: "这张图是在你的浏览器里照下面的数字画的，没有原图可开。请对数字：", vf_att_go: "打开关注度页 →", vf_new: () => "这是最新的版本。下面是原图，拿截图来对：", vf_this: () => "（这张图的数据）", vf_row: (id) => `（看「${id}」一行）`,
+    vf_ctake: "正在取这条链的阶段…", vf_cchk: (d) => `核对日期 ${d}`, vf_cpage: "看全部依据\u00a0→", vf_cfail: "没取到这条链的阶段。打开它的页面看\u00a0→", vf_files: "这个版本的数据文件：", vf_ifail: "原图没加载出来。刷新页面再试，或用下面的数据文件核对。",
+    vf_att: "这张图是在你的浏览器里照下面的数字画的，没有原图可开。请对数字：", vf_att_go: "打开关注度页\u00a0→", vf_new: () => "这是最新的版本。下面是原图，拿截图来对：", vf_this: () => "（这张图的数据）", vf_row: (id) => `（看「${id}」一行）`,
     data_llms: "页面、数据文件和每条链的阶段", data_cite_h: "如何引用", copy: "复制", copied: "已复制",
     data_lic: "CC BY 4.0：注明出处即可转载。",
     ct_h: "联系我们", ct_lede: "纠错、申请收录和提问都走 GitHub Issues，每条回复都留有记录；网站或数据流程的漏洞可以私下报告。",
@@ -1561,7 +1561,7 @@ const ICON_GO = `<svg class="go" width="16" height="16" viewBox="0 0 16 16" aria
    and the status list are linked from the footer, the chain pages and the list page itself */
 const ANS_LIST = "quantum-resistant-blockchains";
 /* 0.7.27: on a chain page, the answer pages that list this chain (build_site.chain_answer_links) */
-const ansMore = () => { const ps = ((D.extra || {}).pages || []).filter((x) => (D.more || []).includes(x.slug)); return ps.length ? `<nav class="row-btns" aria-label="${esc(L("ans_more"))}">${ps.map((x) => `<a class="btn" href="${href(x.slug + "/")}"><span>${esc(x.nav)}${SEP(x.nav)}→</span></a>`).join("")}</nav>` : ""; };
+const ansMore = () => { const ps = ((D.extra || {}).pages || []).filter((x) => (D.more || []).includes(x.slug)); return ps.length ? `<nav class="row-btns" aria-label="${esc(L("ans_more"))}">${ps.map((x) => `<a class="btn" href="${href(x.slug + "/")}"><span>${esc(x.nav)}${SEP(x.nav) ? "\u00a0" : ""}→</span></a>`).join("")}</nav>` : ""; };
 const tpages = (g) => ((D.extra || {}).pages || []).filter((x) => x.group === g && x.menu === undefined); /* 0.7.27: the answer pages stay out of the top menu (footer, home answer and chain pages link them) */
 
 /* ---------- shared chrome ---------- */
@@ -2804,11 +2804,11 @@ const SRC_CHAINS = `<a href="${href("data/")}">${esc(L("src_site"))}</a>`;
 /* a search with no match: what was searched, how else to search, and the way to ask for a listing */
 /* a search for the idea rather than a coin ("抗量子", "quantum", "PQ", "原生") gets the native chains, not look-alike names */
 const PQ_WORDS = /抗量子|量子|原生|quantum|post[- ]?quantum|^\s*pq\s*$|pqc|native/i;
-const pqHint = (q) => PQ_WORDS.test(q) ? `<span class="dym"><a href="${href("")}#chains?cat=native">${esc(L("see_native"))} →</a></span>` : "";
+const pqHint = (q) => PQ_WORDS.test(q) ? `<span class="dym"><a href="${href("")}#chains?cat=native">${esc(L("see_native"))}\u00a0→</a></span>` : "";
 const tokenOf = (q) => (q.trim() ? find(q).token : null);
 /* 0.7.31: someone pastes an address (or a key) into a coin search (isAddr): the search says where it can be checked, never repeats it and never puts it in a link */
-const addrHint = () => `<b>${esc(L("nf_addr"))}</b><span><a href="${href("quantum-address-check/")}">${esc(L("ac_go"))} →</a></span>`;
-const rulesLink = () => `<a class="nf-rules" href="${href("listing/")}">${esc(L("nf_rules"))} →</a>`;
+const addrHint = () => `<b>${esc(L("nf_addr"))}</b><span><a href="${href("quantum-address-check/")}">${esc(L("ac_go"))}\u00a0→</a></span>`;
+const rulesLink = () => `<a class="nf-rules" href="${href("listing/")}">${esc(L("nf_rules"))}\u00a0→</a>`;
 /* a coin the data leaves out: why it has no page */
 const leftText = (tk) => {
   const zh = lang === "zh", n = zh && tk[1] ? tk[1] : tk[0], s = tk[2] ? (zh ? `（${tk[2]}）` : ` (${tk[2]})`) : zh && /[A-Za-z0-9]$/.test(n) ? " " : "";
@@ -2852,7 +2852,7 @@ const secH = (id, eyebrow, title, lede, after = "") => `<div class="sec-h">${eye
    browser's history, so Back returns here). The chart always counts every chain: it never follows the table's filters. */
 /* the chains behind a number of a chart are drawn when it is opened (0.7.31): three charts carried every name twice in the page, unseen */
 const srFill = (box) => { if (box.childElementCount) return; const s = +box.dataset.s, cs = D.chains.filter((c) => c.rank != null && c.category === "needs_upgrade" && c.stage === s).sort((a, b) => a.rank - b.rank);
-  setHTML(box, `${chainList(cs, 16, "sr-cl")}<a class="sr-go" href="#chains?scope=top&amp;stage=${s}">${esc(L("st_go")(cs.length))} <span aria-hidden="true">→</span></a>`); };
+  setHTML(box, `${chainList(cs, 16, "sr-cl")}<a class="sr-go" href="#chains?scope=top&amp;stage=${s}">${esc(L("st_go")(cs.length))}\u00a0<span aria-hidden="true">→</span></a>`); };
 const pickList = (btn, all, box, html) => { const was = btn.getAttribute("aria-expanded") === "true";
   document.querySelectorAll(all).forEach((b) => b.setAttribute("aria-expanded", "false"));
   setHTML(box, was ? "" : html()); box.hidden = was; if (!was) btn.setAttribute("aria-expanded", "true"); };
@@ -3481,7 +3481,7 @@ function initMotion() {
 /* the third home card: chains with posts on X in the 90 days before the check, counted at build time (D.xs) */
 function xCard() {
   const s = D.xs, [a, t, b] = L("kpi_x")(s.chains, s.days);
-  return `<div class="card kpi xk">${infoRef("kpi.x", t, L("sc_all")(D.chain_count))}<span class="v"><span data-n="${s.posts}">${s.posts}</span></span><span class="l">${esc(a + t + b)}</span><a class="xk-go" href="${href("x/")}">${esc(L("kpi_x_go"))} <span aria-hidden="true">→</span></a></div>`;
+  return `<div class="card kpi xk">${infoRef("kpi.x", t, L("sc_all")(D.chain_count))}<span class="v"><span data-n="${s.posts}">${s.posts}</span></span><span class="l">${esc(a + t + b)}</span><a class="xk-go" href="${href("x/")}">${esc(L("kpi_x_go"))}\u00a0<span aria-hidden="true">→</span></a></div>`;
 }
 /* quantum attention on the home page: the last 7 days of posts on X mentioning quantum and crypto keywords, linking to /attention/ */
 /* a 12-week line beside the attention figure; the attention page has the full chart */
@@ -3497,7 +3497,7 @@ function attCard() {
   const S = D.att7;
   if (!S) return "";
   const p = `${S.vs_prev7_pct >= 0 ? "+" : "−"}${N0(Math.abs(S.vs_prev7_pct))}%`;
-  return `<div class="card kpi xk attk">${infoRef("attk", L("attk_t"), L("attk_sc")(fmtDate(S.from), fmtDate(S.to)))}<span class="v"><span data-n="${S.all}">${N0(S.all)}</span>${sparkSVG(S.spark)}</span><span class="l">${esc(L("attk_l")(fmtDate(S.to)))}</span><a class="xk-go" href="${href("attention/")}">${esc(L("attk_go"))} <span aria-hidden="true">→</span></a><span class="xk-n">${L("attk_n")(`<span class="chg ${S.vs_prev7_pct >= 0 ? "up" : "down"}">${p}</span>`)}</span></div>`;
+  return `<div class="card kpi xk attk">${infoRef("attk", L("attk_t"), L("attk_sc")(fmtDate(S.from), fmtDate(S.to)))}<span class="v"><span data-n="${S.all}">${N0(S.all)}</span>${sparkSVG(S.spark)}</span><span class="l">${esc(L("attk_l")(fmtDate(S.to)))}</span><a class="xk-go" href="${href("attention/")}">${esc(L("attk_go"))}\u00a0<span aria-hidden="true">→</span></a><span class="xk-n">${L("attk_n")(`<span class="chg ${S.vs_prev7_pct >= 0 ? "up" : "down"}">${p}</span>`)}</span></div>`;
 }
 /* one home card for quantum talk on X: the 7-day count and its change, linking to the attention page and to the posts. 0.7.28 (老板 12-21):
    a tap anywhere on the card opens the attention page (its first link covers the card); the posts link and the ⓘ stay on top of it */
@@ -3505,7 +3505,7 @@ function talkCard() {
   const S = D.att7;
   if (!S) return xCard();
   const p = `${S.vs_prev7_pct >= 0 ? "+" : "−"}${N0(Math.abs(S.vs_prev7_pct))}%`;
-  return `<div class="card kpi xk attk talk"><span class="talk-h">${esc(L("talk_h"))}${infoRef("attk", L("talk_h"), L("attk_sc")(fmtDate(S.from), fmtDate(S.to)))}</span><span class="v"><span data-n="${S.all}">${N0(S.all)}</span>${sparkSVG(S.spark)}</span><span class="l">${esc(L("attk_l")(fmtDate(S.to)))} <span class="xk-n">${L("attk_n")(`<span class="chg ${S.vs_prev7_pct >= 0 ? "up" : "down"}">${p}</span>`)}</span></span><span class="talk-go"><a class="xk-go xk-main" href="${href("attention/")}">${esc(L("attk_go"))} <span aria-hidden="true">→</span></a><a class="xk-go" href="${href("x/")}">${esc(L("kpi_x_go"))} <span aria-hidden="true">→</span></a></span></div>`;
+  return `<div class="card kpi xk attk talk"><span class="talk-h">${esc(L("talk_h"))}${infoRef("attk", L("talk_h"), L("attk_sc")(fmtDate(S.from), fmtDate(S.to)))}</span><span class="v"><span data-n="${S.all}">${N0(S.all)}</span>${sparkSVG(S.spark)}</span><span class="l">${esc(L("attk_l")(fmtDate(S.to)))} <span class="xk-n">${L("attk_n")(`<span class="chg ${S.vs_prev7_pct >= 0 ? "up" : "down"}">${p}</span>`)}</span></span><span class="talk-go"><a class="xk-go xk-main" href="${href("attention/")}">${esc(L("attk_go"))}\u00a0<span aria-hidden="true">→</span></a><a class="xk-go" href="${href("x/")}">${esc(L("kpi_x_go"))}\u00a0<span aria-hidden="true">→</span></a></span></div>`;
 }
 /* the definitions behind the three home figures' ⓘ, with the numbers of this build */
 function kpiDefs(H) {
@@ -3529,7 +3529,7 @@ const lead = (e) => (e && e.news && T(e.news) ? T(e.news).replace(/^[a-z]+ /, (w
    three newest, each with its chain and its day; they stand still (0.7.45). Each opens its card in the stream */
 /* the card names who says it, so the sentence starts after "Says (that)"; what followed as ", and that …" then stands on its own too (0.7.43) */
 const noSays = (t) => /^Says /.test(t) ? t.replace(/^Says (?:that )?/, "").replace(/ and that (?=\S)/g, " and ") : t;
-const newsHTML = () => !(D.news && D.news.length) ? "" : `<section class="news" aria-labelledby="news-h"><div class="news-h"><h2 id="news-h">${esc(L("news_h"))}</h2><span class="q-dot" role="img" aria-label="${esc(L("new_dot"))}"${hasNew() ? "" : " hidden"}></span><a class="news-go" href="${href("changes/")}">${esc(L("news_all"))} <span aria-hidden="true">→</span></a></div>
+const newsHTML = () => !(D.news && D.news.length) ? "" : `<section class="news" aria-labelledby="news-h"><div class="news-h"><h2 id="news-h">${esc(L("news_h"))}</h2><span class="q-dot" role="img" aria-label="${esc(L("new_dot"))}"${hasNew() ? "" : " hidden"}></span><a class="news-go" href="${href("changes/")}">${esc(L("news_all"))}\u00a0<span aria-hidden="true">→</span></a></div>
   <div class="news-w"><ol class="news-l">${D.news.map((e) => { const c = chainById(e.id), t = noStop(e.x ? lang === "zh" ? e.t.replace(/^称\s*/, "") : noSays(e.t) : offName(e.t, c)), up = lang === "zh" ? t : t.charAt(0).toUpperCase() + t.slice(1); /* the tag already says who says it */
     return `<li><a class="news-a" href="${href("changes/")}#u-${esc(e.k)}"><span class="news-n">${chainLab(c, 18)}${e.x ? `<span class="upd-k">${ICON_X} ${esc(L("x_says")[e.role] || L("x_says").community)}</span>` : ""}</span><time datetime="${e.d}">${esc(dayShort(e.d))}</time><span class="news-t">${esc(up)}</span></a></li>`; }).join("")}</ol></div></section>`;
 function initNews() {
@@ -3733,7 +3733,7 @@ function renderHome() {
       <div id="watchw">${watchHTML()}</div>
     </section>
     <section class="layer below-fold">
-      ${D.extra && D.extra.official ? `<p class="gov">${esc(L("gov_l"))}${SEP(L("gov_l"))}<a href="${href("official/")}">${esc(L("gov_go"))} →</a></p>` : ""}
+      ${D.extra && D.extra.official ? `<p class="gov">${esc(L("gov_l"))}${SEP(L("gov_l"))}<a href="${href("official/")}">${esc(L("gov_go"))}\u00a0→</a></p>` : ""}
       <div class="kpis">
         ${talkCard()}
       </div>
@@ -4288,7 +4288,7 @@ function renderChain() {
   put("app", () => dgKey(`<div class="page">
     <div class="crumb"><a href="${href("")}#chains">← ${esc(L("d_back"))}</a></div>
     <header class="dhead"><h1>${chainIcon(c, 40)}<span class="dh-n">${esc(D.ans.q).replace(/（[^（）]{1,14}）/, '<span class="nb-w">$&</span>')/* Safari left the bracket alone at the end of the line */}</span></h1>
-    <div class="meta">${meta}</div><div class="pg-share">${shareMenu({ id: "chain", label: L("sh_page"), url: `${D.site_url}chains/${c.id}/`, date: c.reviewed, embed: D.embed ? embedBody(c, D.embed, lang, true) + `<p class="note-small"><a href="${href("data/")}#embed">${esc(L("emb_more"))} →</a></p>` : "", make: D.wpage ? "" : `k=chain&c=${c.id}`, ...(D.wpage ? { card: `${D.base}assets/og${lang === "zh" ? "-zh" : ""}.png` } : {}) })}${D.wpage ? "" : `<a class="btn cmp-b" href="${href("compare/")}?c=${c.id}">${ICON_CMP}${esc(L("cmp_with"))}</a>`}</div></header>
+    <div class="meta">${meta}</div><div class="pg-share">${shareMenu({ id: "chain", label: L("sh_page"), url: `${D.site_url}chains/${c.id}/`, date: c.reviewed, embed: D.embed ? embedBody(c, D.embed, lang, true) + `<p class="note-small"><a href="${href("data/")}#embed">${esc(L("emb_more"))}\u00a0→</a></p>` : "", make: D.wpage ? "" : `k=chain&c=${c.id}`, ...(D.wpage ? { card: `${D.base}assets/og${lang === "zh" ? "-zh" : ""}.png` } : {}) })}${D.wpage ? "" : `<a class="btn cmp-b" href="${href("compare/")}?c=${c.id}">${ICON_CMP}${esc(L("cmp_with"))}</a>`}</div></header>
     ${D.wpage ? watchNote(c) : ""}
     ${tocNav(toc.map(([id, k]) => [id, L(k)]))}
     ${"" /* 0.7.30 (P217): this card and everything above the progress list are the same slots, in the same order, on every chain page; a fact only one coin has goes into the slot it belongs to, never into a line, label or block of its own (tests/test_chain_slots.py) */}
@@ -4298,7 +4298,7 @@ function renderChain() {
       ${signsBox(c, sigMore, coins)}
       ${partsBox(c)}
       ${box}
-      <div class="wy-foot"><a href="${href("method/")}">${esc(L("st_how"))} →</a> <a href="${fixURL(c)}" target="_blank" rel="noopener">${esc(L("appeal"))}\u00a0↗</a></div>
+      <div class="wy-foot"><a href="${href("method/")}">${esc(L("st_how"))}\u00a0→</a> <a href="${fixURL(c)}" target="_blank" rel="noopener">${esc(L("appeal"))}\u00a0↗</a></div>
 </section>
     ${c.stale_days > 90 ? `<p class="stale" role="note">${esc(L("stale")(c.reviewed, c.stale_days))}</p>` : ""}
     <div class="dmain">${gone.map((id) => `<span class="was" id="${id}"></span>`).join("")}
@@ -4395,7 +4395,7 @@ function foldWatch(b) {
 /* 0.7.39: the stage of a chain pending listing is grey and says so: the green "5 Mainnet default" of a listed chain read as our finding */
 const pendBadge = (s) => `<span class="badge pend">${esc(L("wl_tag"))} · ${s} ${esc(stageName(s))}</span>`;
 /* a chain pending listing: the notice at the top of its page */
-const watchNote = (c) => { const L0 = c.listing; const th = (k) => `<th scope="row">${esc(L(k))}</th>`; return `<section class="card wnote" role="note" id="watch-note"><table class="watch-t wnote-t"><caption class="sr">${esc(L("wc_h"))}</caption><tbody><tr>${th("wc_status")}<td><b>${esc(L("wc_h"))}</b>${lang === "zh" ? "" : " "}${esc(L("wc_p")(fmtDate(L0.since)))}</td></tr><tr>${th("wc_miss")}<td>${esc(WCR(c))}${lang === "zh" ? "。" : "."}</td></tr><tr>${th("wc_found")}<td>${esc(T(L0.note))}</td></tr><tr>${th("wc_rules")}<td>${esc(L("wc_not"))}${lang === "zh" ? "" : " "}<a href="${href("listing/")}">${esc(L("wc_rules"))} →</a></td></tr></tbody></table></section>`; };
+const watchNote = (c) => { const L0 = c.listing; const th = (k) => `<th scope="row">${esc(L(k))}</th>`; return `<section class="card wnote" role="note" id="watch-note"><table class="watch-t wnote-t"><caption class="sr">${esc(L("wc_h"))}</caption><tbody><tr>${th("wc_status")}<td><b>${esc(L("wc_h"))}</b>${lang === "zh" ? "" : " "}${esc(L("wc_p")(fmtDate(L0.since)))}</td></tr><tr>${th("wc_miss")}<td>${esc(WCR(c))}${lang === "zh" ? "。" : "."}</td></tr><tr>${th("wc_found")}<td>${esc(T(L0.note))}</td></tr><tr>${th("wc_rules")}<td>${esc(L("wc_not"))}${lang === "zh" ? "" : " "}<a href="${href("listing/")}">${esc(L("wc_rules"))}\u00a0→</a></td></tr></tbody></table></section>`; };
 const isNew = (c) => !!c.listed && Date.parse(D.asof) - Date.parse(c.listed) <= 14 * 864e5; /* first listed in the last 14 days */
 const newTag = (c) => isNew(c) ? `<span class="newb" title="${esc(L("new_t")(fmtDate(c.listed)))}">${esc(L("new_b"))}</span>` : "";
 /* 0.7.60: posts about the chain and quantum, a bar a day (the last 7 days bright), with three numbers: how many this week, its place among the chains with a full week, and the share of
@@ -4643,7 +4643,7 @@ function renderX() {
     <section class="xtalk xall" aria-label="${esc(listH)}"><p class="note-small xnone-f" id="xnone" hidden>${esc(L("xt_empty"))}${lang === "zh" ? "" : " "}<button type="button" class="link-btn" data-xclear>${esc(L("clear_all"))}</button></p><div id="xlist">${months.map(mon).join("")}</div><button type="button" class="btn xmore" id="xmore" hidden></button></section>
     ${kpis}${roles}
     <p class="note-small xfact">${esc(L("x_fact")(s.chains, s.usable, s.chains - s.usable, br, s.top, s.top_talk, s.top_usable, s.usable_native))}</p>
-    <p class="note-small xrule" data-desc>${esc(L("x_lede"))}${SEP(L("x_lede"))}${esc(L("x_rule"))}${SEP(L("x_rule"))}<a href="${href("method/")}#xtalk">${esc(L("x_rule_link"))} <span aria-hidden="true">→</span></a></p>
+    <p class="note-small xrule" data-desc>${esc(L("x_lede"))}${SEP(L("x_lede"))}${esc(L("x_rule"))}${SEP(L("x_rule"))}<a href="${href("method/")}#xtalk">${esc(L("x_rule_link"))}\u00a0<span aria-hidden="true">→</span></a></p>
   </div>`);
   if (PRE) return;
   const bar = document.querySelector(".xbar"), more = document.getElementById("xmore");
@@ -4835,9 +4835,9 @@ function renderData() {
   const cs = citeSet(D.site_url, D.asof);
   const card = (h, p, body) => `<div class="card dcard"><div class="dcard-t"><h2>${esc(h)}</h2><p>${esc(p).replace(/`([^`]+)`/g, "<code>$1</code>")}</p></div><div class="dcard-b">${body}</div></div>`;
   const cards = `<div class="dcards">
-    ${card(L("dp_ai_h"), L("dp_ai_p"), `<button type="button" class="btn primary" data-copy="sn-ai">${esc(L("dp_ai_b"))}</button><pre class="mono" id="sn-ai" hidden>${esc(prompt)}</pre><a class="more-l" href="${llms}" target="_blank" rel="noopener">llms.txt →</a>`)}
-    ${card(L("dp_dl_h"), L("dp_dl_p")(D.chain_count, D.watch_n || 0), `<span class="row-btns"><a class="btn primary" href="${D.base}data/chains.csv" download>${ICON_DL}CSV</a><a class="btn" href="${D.base}data/chains.json" download>${ICON_DL}JSON</a></span><a class="more-l" href="#files">${esc(L("dp_dl_more"))} →</a>`)}
-    ${card(L("dp_code_h"), L("dp_code_p"), `<button type="button" class="btn primary" data-copy="sn-one">${esc(L("copy"))}</button><code class="mono dcode" id="sn-one">${citeFmt(one)}</code><a class="more-l" href="${D.base}data/openapi.json">OpenAPI →</a>`)}</div>`;
+    ${card(L("dp_ai_h"), L("dp_ai_p"), `<button type="button" class="btn primary" data-copy="sn-ai">${esc(L("dp_ai_b"))}</button><pre class="mono" id="sn-ai" hidden>${esc(prompt)}</pre><a class="more-l" href="${llms}" target="_blank" rel="noopener">llms.txt\u00a0→</a>`)}
+    ${card(L("dp_dl_h"), L("dp_dl_p")(D.chain_count, D.watch_n || 0), `<span class="row-btns"><a class="btn primary" href="${D.base}data/chains.csv" download>${ICON_DL}CSV</a><a class="btn" href="${D.base}data/chains.json" download>${ICON_DL}JSON</a></span><a class="more-l" href="#files">${esc(L("dp_dl_more"))}\u00a0→</a>`)}
+    ${card(L("dp_code_h"), L("dp_code_p"), `<button type="button" class="btn primary" data-copy="sn-one">${esc(L("copy"))}</button><code class="mono dcode" id="sn-one">${citeFmt(one)}</code><a class="more-l" href="${D.base}data/openapi.json">OpenAPI\u00a0→</a>`)}</div>`;
   /* one credit line, the only condition; the citation formats are for papers and sit behind a switch */
   const citeBox = `<div class="citesw" id="cite"><div class="seg" role="group" aria-label="${esc(L("dp_cite_h"))}">${cs.map(([h], i) => `<button type="button" data-cf-tab="${i}" aria-pressed="${i === 0}">${esc(h)}</button>`).join("")}</div>${cs.map(([h], i) => `<div class="snip" data-cf-box="${i}"${i ? " hidden" : ""}><div class="snip-h"><span>${esc(h)}</span><button type="button" class="btn sm" data-copy="cite-${i}">${esc(L("copy"))}</button></div>${citeCode(i, D.site_url, D.asof, `cite-${i}`, "pre")}</div>`).join("")}</div>`;
   const credH = `<h2 id="license">${esc(L("dp_cr_h"))}</h2><p>${esc(L("dp_cr_p"))}</p>
@@ -5099,7 +5099,7 @@ function howHTML() {
   const raw = (f) => `https://raw.githubusercontent.com/Balance0014/post-quantum-blockchains/main/data/${f}`;
   const H = (id, k) => `<h2 id="${id}">${esc(M[k])}</h2>`;
   const toc = [["stages", "scale_h"], ["rules", "rules_h"], ["stage-evidence", "ev_h"], ["categories", "cat_h"], ["groups", "groups_h"], ["network", "net_h"], ["algorithms", "algo_h"], ["evidence", "grades_h"], ["xtalk", "x_h"], ["numbers", "nums_h"], ["charts", "charts_h"], ["data", "dims_h"], ["coverage", "who_h"], ["updates", "cad_h"], ["limits", "open_h"], ["versions", "mv_h"], ["dates", "dates_h"], ["cite", "cite_h"]];
-  const cite = `${H("cite", "cite_h")}<p><a class="solo-a" href="${href("data/")}#cite">${esc(L("dp_cite_h"))} →</a></p>
+  const cite = `${H("cite", "cite_h")}<p><a class="solo-a" href="${href("data/")}#cite">${esc(L("dp_cite_h"))}\u00a0→</a></p>
     <p>${esc(M.cite_files)}${SEP(M.cite_files)}${["chains.json", "network.json", "sources.json"].map((f) => `<a href="${raw(f)}" target="_blank" rel="noopener" class="mono">${f}</a>`).join(lang === "zh" ? "、" : " · ")}${lang === "zh" ? "、" : " · "}<a href="${raw("projects.json")}" target="_blank" rel="noopener" class="mono">projects.json</a> ${esc(L("proj_old"))}</p>
     <p>${esc(M.cite_meta)}${SEP(M.cite_meta)}<a href="${blob("CITATION.cff")}" target="_blank" rel="noopener" class="mono">CITATION.cff</a>${lang === "zh" ? "、" : " · "}<a href="${blob("CHANGELOG.md")}" target="_blank" rel="noopener" class="mono">CHANGELOG.md</a></p>`;
   /* O2: consensus and issuance are filters too (rule L), so they are explained here with the rest */
@@ -5127,7 +5127,7 @@ function howHTML() {
     ${H("xtalk", "x_h")}${ul(M.x_list)}
     ${numbersHTML()}${H("charts", "charts_h")}${ul(M.charts)}
     ${H("data", "dims_h")}${table(M.dims_cols, dims, "dims")}
-    ${H("coverage", "who_h")}${ul(M.who)}<p><a class="solo-a" href="${href("listing/")}">${esc(L("wl_rules"))} →</a></p>
+    ${H("coverage", "who_h")}${ul(M.who)}<p><a class="solo-a" href="${href("listing/")}">${esc(L("wl_rules"))}\u00a0→</a></p>
     ${D.left_out && D.left_out.length ? `<details class="dsc left"><summary>${esc(M.left_h(D.left_out.length))}${ICON_CHEV}</summary>${table(M.left_cols, D.left_out.map((x) => `<tr><td class="mono">#${x.rank}</td><td>${esc(T(x.name))} <span class="mono" style="color:var(--ink-3)">${esc(T(x.symbol))}</span></td><td>${esc(T(x.reason))}${x.note ? PAR(esc(T(x.note))) : ""}</td></tr>`).join(""))}</details>` : ""}
     ${H("updates", "cad_h")}${ul(M.cad)}
     ${H("limits", "open_h")}${ul(M.open)}
@@ -5160,9 +5160,9 @@ function renderMethod() {
   chrome("method");
   const ec = ((D.extra || {}).pages || []).find((x) => x.slug === "edge-cases");
   const qp = ((D.extra || {}).pages || []).some((x) => x.slug === "questions");
-  const gl = qp ? `<p class="go-line" id="terms"><a href="${href("questions/")}#terms">${esc(L("gl_h"))} →</a></p>` : glossHTML();
+  const gl = qp ? `<p class="go-line" id="terms"><a href="${href("questions/")}#terms">${esc(L("gl_h"))}\u00a0→</a></p>` : glossHTML();
 
-  put("app", () => `<div class="page">${howHTML()}${ec ? `<p class="note-small ec-link"><a href="${href("edge-cases/")}">${esc(L("ec_more"))} →</a></p>` : ""}${gl}
+  put("app", () => `<div class="page">${howHTML()}${ec ? `<p class="note-small ec-link"><a href="${href("edge-cases/")}">${esc(L("ec_more"))}\u00a0→</a></p>` : ""}${gl}
     ${submitBox()}</div>`);
   if (PRE) return;
   const openTo = () => { const t = HASH() && document.getElementById(decHash(HASH().slice(1))); const d = t && t.closest("details.m-more"); if (d && !d.open) { d.open = true; t.scrollIntoView(); hashOpened(d, () => { d.open = false; }); } };
@@ -5179,14 +5179,14 @@ function renderAbout() {
     <h1>${esc(L("ab_title"))}</h1>
     ${tocNav(toc.map(([id, k]) => [id, L(k)]))}
     ${sec("who", L("ab_who_h"), `<p>${esc(L("about_who"))}</p><p class="about-l"><span>${esc(L("about_links"))}${CO()}</span><a href="https://github.com/Balance0014" target="_blank" rel="noopener">GitHub · Balance0014\u00a0↗</a><a href="${URL_X}" target="_blank" rel="noopener">X · @balance0014\u00a0↗</a></p>`)}<!--pg-share-->
-    ${sec("rating", L("ab_how_h"), `<p>${esc(L("ab_how")(D.method))}${SEP(L("ab_how")(D.method))}<a href="${href("method/")}">${esc(L("nav_method"))} →</a></p>`)}
+    ${sec("rating", L("ab_how_h"), `<p>${esc(L("ab_how")(D.method))}${SEP(L("ab_how")(D.method))}<a href="${href("method/")}">${esc(L("nav_method"))}\u00a0→</a></p>`)}
     ${sec("review", L("ab_review_h"), `<p>${esc(L("ab_review"))}${SEP(L("ab_review"))}<a href="${URL_REC}" target="_blank" rel="noopener">${esc(L("ct_log"))}\u00a0↗</a></p>`)}
     ${sec("funding", L("ab_money_h"), `<p>${esc(L("about_money"))}</p>`)}
     ${sec("disclosure", L("ab_disc_h"), `<p>${esc(L("ab_disc"))}</p>`)}
-    ${sec("contact", L("ab_contact_h"), `<p>${esc(L("ab_public"))}${SEP(L("ab_public"))}<a href="${href("fix/")}">${esc(L("ab_go_fix"))} →</a> · <a href="${href("changes/")}">${esc(L("nav_changes"))} →</a></p>
+    ${sec("contact", L("ab_contact_h"), `<p>${esc(L("ab_public"))}${SEP(L("ab_public"))}<a href="${href("fix/")}">${esc(L("ab_go_fix"))}\u00a0→</a> · <a href="${href("changes/")}">${esc(L("nav_changes"))}\u00a0→</a></p>
       <p>${esc(L("ab_private"))}</p>
       <div class="contacts">${L("ct").map(([h, sub], i) => `<a class="card ct" href="${urls[i]}"${urls[i] === URL_MAIL ? "" : ' target="_blank" rel="noopener"'}><b>${esc(h)}${urls[i] === URL_MAIL ? "" : '\u00a0<span aria-hidden="true">↗</span>'}</b><span>${esc(sub)}${urls[i] === URL_MAIL ? `${lang === "zh" ? "" : " "}<span translate="no">${MAIL}</span>` : ""}</span></a>`).join("")}</div>`)}
-    <p class="note-small"><a href="${href("disclaimer/")}">${esc(L("nav_disc"))} →</a></p>
+    <p class="note-small"><a href="${href("disclaimer/")}">${esc(L("nav_disc"))}\u00a0→</a></p>
   </article></section></div>`);
 }
 function renderDisclaimer() {
@@ -5196,7 +5196,7 @@ function renderDisclaimer() {
     <h1>${esc(L("ds_title"))}</h1>
     ${ds.length > 2 ? tocNav(ds.map(([h, , id]) => [id, h])) : ""}<!--pg-share-->
     ${ds.map(([h, p, id]) => `<h2 id="${id}">${esc(h)}</h2>${[].concat(p).map((x) => `<p>${esc(x)}</p>`).join("")}`).join("")}
-    <p class="note-small"><a href="${href("about/")}">${esc(L("nav_about"))} →</a> · <a href="${href("method/")}">${esc(L("nav_method"))} →</a></p>
+    <p class="note-small"><a href="${href("about/")}">${esc(L("nav_about"))}\u00a0→</a> · <a href="${href("method/")}">${esc(L("nav_method"))}\u00a0→</a></p>
   </article></section></div>`);
 }
 
@@ -5255,7 +5255,7 @@ function renderProse() {
   const byCoin = (b) => !b.ordered && b.list.length > 1 && b.list.every((x) => x.chain);
   /* 0.7.41: a folded list says its rule and names its chains; the rows, with their marks (65 KB), come when it is opened */
   const block = (b) => b.fold ? `<details class="dsc fold-l"><summary><span><b>${esc(b.label)}</b>${CO()}${b.list.map((x) => esc(x.chain.name)).join(lang === "zh" ? "、" : ", ")}</span>${ICON_CHEV}</summary>${block({ list: b.list })}</details>` : b.topics ? topics(b.topics) : b.cards ? `<ul class="qls-cards">${b.cards.map((x) => `<li>${coin(x)}</li>`).join("")}</ul>` : b.rows ? rows(b) : b.table ? table(b.table) : b.usage ? usList(b) : b.coin ? coinRow(b) : b.p ? `<p>${b.label ? `<b>${esc(b.label)}</b>${SEP(b.label)}` : ""}${esc(b.p)}</p>` : b.list ? `${b.label ? `<p class="ul-l"><b>${esc(b.label)}</b></p>` : ""}${b.ordered ? `<ol class="ol-n">` : byCoin(b) ? `<ul class="by-coin">` : "<ul>"}${b.list.map((x) => `<li>${li(x)}</li>`).join("")}${b.ordered ? "</ol>" : "</ul>"}`
-    : b.links ? `<p class="row-btns">${b.label ? `<b class="rb-l">${esc(b.label)}</b>` : ""}${b.links.map((a) => { const own = siteLink(a.href); return own ? `<a class="btn" href="${esc(own)}">${a.mark ? chainIcon(a.mark, 20) : ""}<span>${esc(a.text)}${SEP(a.text)}→</span></a>` : `<a class="btn" href="${esc(tplZh(a.href))}" target="_blank" rel="noopener"><span>${esc(a.text)}\u00a0↗</span></a>`; }).join("")}</p>` : `<p class="note-small">${esc(b.note)}</p>`;
+    : b.links ? `<p class="row-btns">${b.label ? `<b class="rb-l">${esc(b.label)}</b>` : ""}${b.links.map((a) => { const own = siteLink(a.href); return own ? `<a class="btn" href="${esc(own)}">${a.mark ? chainIcon(a.mark, 20) : ""}<span>${esc(a.text)}${SEP(a.text) ? "\u00a0" : ""}→</span></a>` : `<a class="btn" href="${esc(tplZh(a.href))}" target="_blank" rel="noopener"><span>${esc(a.text)}\u00a0↗</span></a>`; }).join("")}</p>` : `<p class="note-small">${esc(b.note)}</p>`;
   const heads = d.sections.filter((x) => x.h && x.toc !== false);
   const toc = heads.length > 2 && !d.bar ? /* the bar's three parts lead to their lists */ tocNav([...heads.map((x) => [x.id, x.h]), ...(d.slug === "questions" ? [["terms", L("gl_h")]] : [])], d.slug === "questions" ? " toc-w" : "") : ""; /* 0.7.14: on a phone the questions are scanned as headings, with no list of them above; 0.7.32: a computer has them at the right, where the page stood empty */
   /* a topic reads as an article: its kind, the question, the answer, a line with the day, the time it takes and Share, its cover, the text */
@@ -5267,7 +5267,7 @@ function renderProse() {
     ${d.topic ? "" : day}${toc}
     ${d.sections.map((x, i) => `${x.h ? `<h2 id="${x.id}"${x.marks ? ' class="h-mk"' : ""}>${(x.marks || []).map((m) => chainIcon(m, 24)).join("")}${hT(x.h)}</h2>` : `<div id="${x.id}"></div>`}${x.tl ? `<p class="m-tl">${esc(x.tl)}</p>` : ""}${x.body.map(block).join("")}${i === d.sections.length - 1 && !d.lede ? "<!--pg-share-->" : ""}`).join("")}
     ${d.slug === "questions" ? glossHTML() : ""}
-    <p class="note-small"><a href="${href("about/")}">${esc(L("nav_about"))} →</a> · <a href="${href("method/")}">${esc(L("nav_method"))} →</a></p>
+    <p class="note-small"><a href="${href("about/")}">${esc(L("nav_about"))}\u00a0→</a> · <a href="${href("method/")}">${esc(L("nav_method"))}\u00a0→</a></p>
   </article></section></div>`);
 }
 
@@ -5774,7 +5774,7 @@ function renderMilestones() {
   put("app", () => `<div class="page ms">
     <section class="issue"><h1>${esc(L("tl_h"))}</h1><p class="lede" data-desc hidden>${esc(L("ms_lede"))}</p></section>
     ${cumHTML()}${monthsHTML()}
-    <p class="go-line"><a href="${href("")}#chains">${esc(L("of_tbl"))} →</a></p></div>`);
+    <p class="go-line"><a href="${href("")}#chains">${esc(L("of_tbl"))}\u00a0→</a></p></div>`);
   if (PRE) return;
   document.getElementById("app").addEventListener("click", (e) => {
     const rm = e.target.closest("[data-run]");
@@ -6416,7 +6416,7 @@ function renderOfficial() {
   /* 3. what it means for coins */
   const kr = items.find((x) => /fsc\.go\.kr/.test(x.url || "")); /* 0.7.56: said without a source, and no Korean row in the chart */
   const mean = `<h2 id="coins">${esc(L("of_mean_h"))}</h2><p><b>${esc(L("of_mean_a"))}</b>${kr ? `${lang === "zh" ? "" : " "}${esc(L("of_mean_kr")[0])}${CO()}<a href="${esc(kr.url)}" target="_blank" rel="noopener">${esc(L("of_mean_kr")[1])}\u00a0↗</a>` : ""}</p>
-    <p class="of-mean-a"><a href="${href("")}#chains?sort=stage_d">${esc(L("of_mean_link"))} →</a></p>`;
+    <p class="of-mean-a"><a href="${href("")}#chains?sort=stage_d">${esc(L("of_mean_link"))}\u00a0→</a></p>`;
   put("app", () => `<div class="page"><section class="how of"><article class="prose wide">
     <h1 id="of-h1">${esc(L("nav_official"))}</h1>
     ${hero}<!--pg-share-->${ladder}${mean}
@@ -6432,7 +6432,7 @@ function renderOfficial() {
       </div></div>
       <div class="of-panel" id="of-panel" aria-live="polite"></div>
     </figure>
-    <p class="go-line">${D.extra && D.extra.designers ? `<a href="${href("designers/")}">${esc(L("of_std"))} →</a> · ` : ""}<a href="${href("")}#chains">${esc(L("of_tbl"))} →</a></p>
+    <p class="go-line">${D.extra && D.extra.designers ? `<a href="${href("designers/")}">${esc(L("of_std"))}\u00a0→</a> · ` : ""}<a href="${href("")}#chains">${esc(L("of_tbl"))}\u00a0→</a></p>
     <h2 id="next">${esc(L("of_next_h"))}</h2><p class="note-small">${esc(L("of_next_note"))}</p>
     <ul class="of-next">${TL.next.map((n) => `<li><b>${esc(T(n.when))}</b><span>${esc(T(n.what))}</span><span class="note-small"><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(T(n.src))}\u00a0↗</a></span></li>`).join("")}</ul>
     <h2 id="list">${esc(L("of_list_h"))}</h2>
@@ -6573,7 +6573,7 @@ function showPop(el, tapped) {
   pop.classList.remove("pqc-pop");
   const def = [el.dataset.scope, el.dataset.def || (el.dataset.ref && refDef(el.dataset.ref))].filter(Boolean).join(" ");
   const more = el.dataset.ref && methodAnchor(el.dataset.ref);
-  if (def) setHTML(pop, (el.dataset.title ? `<b>${esc(el.dataset.title)}</b>` : "") + esc(def) + (more ? `<a class="pmore" href="${href("method/")}#${more}">${esc(L("pop_more"))} →</a>` : ""));
+  if (def) setHTML(pop, (el.dataset.title ? `<b>${esc(el.dataset.title)}</b>` : "") + esc(def) + (more ? `<a class="pmore" href="${href("method/")}#${more}">${esc(L("pop_more"))}\u00a0→</a>` : ""));
   else setHTML(pop, esc(el.dataset.tip) + (tapped && el.matches("a[href]") ? `<span class="hint">${esc(L("tap_open"))}</span>` : ""));
   place(el);
   if (described !== el) { undescribe(); if (el.matches(".term")) { el.setAttribute("aria-describedby", "pop"); described = el; } }
@@ -7203,7 +7203,7 @@ function flashCard(items) {
   /* a table: the rows are one template (chain, what moved, date, images), read across like the feed below it */
   return `<section class="card flash"><p class="note-small">${esc(L("fl_d"))}</p><table class="fl-t"><tbody>${items.map((f) => `<tr>
     <th scope="row">${chainLink(chainById(f.id))}${CO()}${esc(f.kind === "stage" ? L("fl_new")(f.from, f.to, fmtDate(f.date)) : L("fl_ev")(L("types")[f.type] || f.type, fmtDate(f.date)))}</th>
-    <td class="row-btns acts"><a class="btn sm fl-dl" href="${flashImg(f, "x")}" download="post-quantum-${f.slug}-x.png">${ICON_DL}<span>${esc(L("fl_x"))}</span></a><a class="btn sm fl-dl" href="${flashImg(f, "tg")}" download="post-quantum-${f.slug}-tg.png">${ICON_DL}<span>${esc(L("fl_tg"))}</span></a><a class="btn sm quiet" href="${esc(makeURL(`k=flash&e=${f.slug}`))}">${esc(L("fl_more"))} →</a></td></tr>`).join("")}</tbody></table></section>`;
+    <td class="row-btns acts"><a class="btn sm fl-dl" href="${flashImg(f, "x")}" download="post-quantum-${f.slug}-x.png">${ICON_DL}<span>${esc(L("fl_x"))}</span></a><a class="btn sm fl-dl" href="${flashImg(f, "tg")}" download="post-quantum-${f.slug}-tg.png">${ICON_DL}<span>${esc(L("fl_tg"))}</span></a><a class="btn sm quiet" href="${esc(makeURL(`k=flash&e=${f.slug}`))}">${esc(L("fl_more"))}\u00a0→</a></td></tr>`).join("")}</tbody></table></section>`;
 }
 /* a ready image taken from /changes/ counts as an image made (requirement §5) */
 const initFlash = () => document.querySelectorAll(".fl-dl").forEach((a) => a.addEventListener("click", () => made("flash", "download")));
@@ -7264,7 +7264,7 @@ function renderView() {
       <p class="vw-d" data-desc>${Array.isArray(def) ? def.map((s) => `<span class="vw-s">${esc(s)}</span>`).join(lang === "zh" ? "" : " ") : esc(def || L("vw_d")(D.chain_count))}</p>
       <div class="pg-share">${shareMenu({ id: "view", label: L("sh_page"), url, date: D.asof, make: n ? mk : "", ...(V || LIST ? { card: ogOf(V ? url : D.site_url + "view/") } : { job: { kind: "view", size: "og", path: "view/", f: viewFacts }, fn: "post-quantum-view" + (lang === "zh" ? "-zh" : "") }), say: NET && n !== V.ids.length ? PQSay.of({ t: "view", slug: VIEW_SLUG(k, v), n, N: D.chain_count }).post : V ? undefined : PQSay.of(pk.length || KEYS.some((kk) => state[kk] != null) || state.q ? viewFacts : D.sf).post })}</div></header>
     ${n ? (LIST ? groups() : D.early && cs.every((c) => D.early[c.id]) ? earlyTable(cs) : ledger(cs)) : `<p class="vw-none">${esc(L("vw_none"))}${stale ? `${lang === "zh" ? "" : " "}<a href="${href(viewPath("net", "old"))}">${esc(L("st_old"))}${CO()}${stale}</a>` : ""}</p>`}
-    <p class="row-btns"><a class="btn" href="${full}">${esc(L("vw_all"))} →</a><a class="btn quiet" href="${href("fix/")}">${esc(L("fx_title"))}${SEP(L("fx_title"))}→</a></p>
+    <p class="row-btns"><a class="btn" href="${full}">${esc(L("vw_all"))}\u00a0→</a><a class="btn quiet" href="${href("fix/")}">${esc(L("fx_title"))}${SEP(L("fx_title")) ? "\u00a0" : ""}→</a></p>
   </div>`);
   if (!PRE && !V) { document.title = title; document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]').forEach((m) => { m.content = title; }); } /* 0.7.38: a list the reader picked is named in the tab as in its heading (/compare/ does the same) */
 }
@@ -7327,7 +7327,7 @@ function renderCompare() {
   const table = cs.length >= 2 ? `<div class="tablebox"><table class="cmp"><thead><tr><th scope="col"><span class="sr">${esc(L("cmp_row"))}</span></th>${cs.map((c) => `<th scope="col"><a href="${chainURL(c.id)}">${chainIcon(c, 24)}${esc(name(c))}</a></th>`).join("")}</tr></thead>
     <tbody>${rows.map((r) => `<tr${r.all ? ' class="eq"' : ""}><th scope="row">${esc(r.k === "ql_h" ? L(r.k)[2] : L(r.k))}</th>${cs.map((c, i) => `<td data-l="${esc(name(c))}" data-c="${c.id}"${r.odd[i] ? ' class="df"' : ""}>${r.h[i]}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${ex ? cmpTry() + cmpSummary(ids) : ""}` : cs.length === 1 ? `<p class="cmp-ex">${esc(L("cmp_pick")(name(cs[0])))}</p><p class="cmp-one">${D.chains.filter((c) => c.rank != null && c.id !== ids[0]).sort((a, b) => a.rank - b.rank).slice(0, 8).map((c) => `<a class="btn" href="${href("compare/")}?c=${ids[0]},${c.id}">${chainLab(c)}</a>`).join("")}</p>${cmpSummary(ids)}` : `<p class="vw-none">${esc(L("cmp_need"))}</p>${cmpTry()}`;
   /* 0.7.28: a pair's "Change the chains" sits beside Share in the head, not on a row of its own */
-  const chg = D.pick ? `<a class="btn" href="${href("compare/")}?c=${ids.join(",")}">${esc(L("cmp_change"))} →</a>` : "";
+  const chg = D.pick ? `<a class="btn" href="${href("compare/")}?c=${ids.join(",")}">${esc(L("cmp_change"))}\u00a0→</a>` : "";
   const picker = D.pick ? ""
     : `<div class="cmp-pick"><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("cmp_add"))}</span><input id="cmp-q" type="search" placeholder="${esc(L("cmp_add"))}" list="cmp-list" ${RAW}></label><datalist id="cmp-list">${D.chains.filter(listed).slice().sort((a, b) => name(a).localeCompare(name(b))).map((c) => `<option value="${esc(name(c))}" data-c="${c.id}"${ids.includes(c.id) ? " disabled" : ""}>${esc(c.ticker)}</option>`).join("")}</datalist>
       <div class="cmp-on">${cs.map((c) => `<button type="button" class="chip-x" data-rm="${c.id}" aria-label="${esc(L("cmp_rm")(name(c)))}">${chainLab(c)} ×</button>`).join("")}</div>
@@ -7340,7 +7340,7 @@ function renderCompare() {
     <header class="dhead"><h1>${esc(title)}</h1><p class="vw-d" data-desc>${esc(D.pick && cs.length === 2 ? L("cmp_pair_d")(cs[0], cs[1]) : L("cmp_lede"))}</p>
       <div class="pg-share">${!ex && cs.length < 2 ? "" /* 0.7.60: one chain is no comparison yet; its link opened the example of three */ : shareMenu({ id: "cmp", label: L("sh_page"), url, date: D.asof, make: cs.length >= 2 && !ex ? `k=compare&s=pick&c=${ids.join(",")}` : "", ...(D.pick || ex || cs.length < 2 ? { card: ogOf(D.pick ? url : D.site_url + "compare/") } : { job: { kind: "compare", size: "og", path: cmpPath(ids), f: { t: "cmp", cs: cs.map(mini) } }, fn: "post-quantum-compare" + (lang === "zh" ? "-zh" : "") }), say: D.pick || ex || cs.length < 2 ? undefined : PQSay.of({ t: "cmp", cs: cs.map(mini) }).post })}${chg}</div></header>
     ${picker}${table}
-    <p class="note-small">${esc(L("cmp_note"))}${SEP(L("cmp_note"))}<a href="${href("fix/")}">${esc(L("fx_title"))}${SEP(L("fx_title"))}→</a></p>
+    <p class="note-small">${esc(L("cmp_note"))}${SEP(L("cmp_note"))}<a href="${href("fix/")}">${esc(L("fx_title"))}${SEP(L("fx_title")) ? "\u00a0" : ""}→</a></p>
   </div>`);
   if (PRE || D.pick) return;
   /* 0.7.25: the tab title and the descriptions name the chains picked, as the heading does; the built page's own words otherwise */
@@ -7416,7 +7416,7 @@ function renderFix() {
     <div class="card"><h2>${esc(L("fx_fix"))}</h2><p>${esc(L("fx_fix_d"))}</p><a class="btn primary" id="fx-fix" href="${c ? fixURL(c) : URL_FIX}" target="_blank" rel="noopener">${esc(L("fx_fix_b"))}\u00a0↗</a></div>${c ? `<div class="card"><h2>${esc(L("fx_add"))}</h2><p>${esc(L("fx_add_d"))}</p><a class="btn" href="${URL_SUBMIT}" target="_blank" rel="noopener">${esc(L("fx_add_b"))}\u00a0↗</a></div>` : ""}</div>
     ${noGh()}
     <h2>${esc(L("fx_rules"))}</h2><ul>${L("fx_rules_l").map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-    <p class="note-small"><a href="${href("method/")}">${esc(L("nav_method"))} →</a> · <a href="${href("")}#chains">${esc(L("vw_back"))} →</a></p>
+    <p class="note-small"><a href="${href("method/")}">${esc(L("nav_method"))}\u00a0→</a> · <a href="${href("")}#chains">${esc(L("vw_back"))}\u00a0→</a></p>
   </article></section></div>`);
 }
 
@@ -7563,7 +7563,7 @@ function renderMake() {
   put("app", () => `<div class="page mkp">
     <header class="dhead"><h1>${esc(L("mk_title"))}</h1><p class="vw-d" data-desc>${esc(L("mk_lede"))}</p></header>
     ${st.bad.length ? `<p class="note-small mk-watch" role="note">${esc(L("mk_bad")(st.bad.join(lang === "zh" ? "、" : ", "), st.fb ? name(D.chains.find((c) => c.id === st.c[0])) : ""))}</p>` : ""}
-    ${st.w ? `<p class="note-small mk-watch" role="note"><b>${chainLab(st.w)}</b> ${wTag()} ${esc(L("mk_watch"))} <a href="${chainURL(st.w.id)}">${esc(L("mk_watch_go"))} →</a></p>` : ""}
+    ${st.w ? `<p class="note-small mk-watch" role="note"><b>${chainLab(st.w)}</b> ${wTag()} ${esc(L("mk_watch"))} <a href="${chainURL(st.w.id)}">${esc(L("mk_watch_go"))}\u00a0→</a></p>` : ""}
     <div class="mk-wrap">
       <form class="mk-f" id="mk-f">
         <fieldset><legend>${esc(L("mk_kind"))}</legend>${seg("kind", MK.kinds, L("mk_kinds"), st.k)}</fieldset>
@@ -7590,7 +7590,7 @@ function renderMake() {
         <div class="row-btns"><button type="button" class="btn" id="mk-copy-t">${esc(L("mk_copy_t"))}</button><a class="btn" id="mk-x" target="_blank" rel="noopener" href="#">${esc(L("mk_post_x"))}\u00a0↗</a><a class="btn" id="mk-tg" target="_blank" rel="noopener" href="#">${esc(L("mk_post_tg"))}\u00a0↗</a></div>
         <p class="note-small" id="mk-land-p">${esc(L("mk_link"))}${CO()}<a id="mk-land" href="#"></a></p>
         <p class="note-small" id="mk-fix" hidden>${esc(L("mk_fix"))}${CO()}<a href="${D.base}${BOARD_IMG}">${esc((D.public_root + BOARD_IMG).replace(/^https?:\/\//, ""))}</a></p>
-        <p class="note-small">${esc(L("mk_note"))}${SEP(L("mk_note"))}<a href="${href("fix/")}">${esc(L("fx_title"))}${SEP(L("fx_title"))}→</a></p>
+        <p class="note-small">${esc(L("mk_note"))}${SEP(L("mk_note"))}<a href="${href("fix/")}">${esc(L("fx_title"))}${SEP(L("fx_title")) ? "\u00a0" : ""}→</a></p>
       </div>
     </div>
     <section class="mk-team" id="team" aria-labelledby="team-h"><h2 id="team-h">${esc(L("team_h"))}</h2><p>${esc(L("team_d"))}</p><form id="team-f" class="mk-tf"><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("team_ph"))}</span><input id="team-q" type="search" placeholder="${esc(L("team_ph"))}" list="team-l" ${RAW}></label><datalist id="team-l">${D.chains.map((c) => `<option value="${esc(name(c))}">${esc(c.ticker)}</option>`).join("")}</datalist><button type="submit" class="btn">${esc(L("team_go"))}</button></form><p class="note-small" id="team-n" role="status"></p></section>
@@ -7602,7 +7602,7 @@ function renderMake() {
   document.getElementById("team-q").addEventListener("keydown", (e) => { if (e.key !== "Enter" || e.isComposing || e.defaultPrevented) return; e.preventDefault(); document.getElementById("team-f").requestSubmit(); }); /* on a phone the browser's own list takes the first Enter */
   const st2 = mkState(); let blob = null, drawing = 0, flFrom = st2.ff, listFor = "";
   /* the page is drawn ahead of time without the address: an old address that names a chain pending listing gets its notice here */
-  if (st2.w && !document.querySelector(".mk-watch")) { const n = document.createElement("p"); n.className = "note-small mk-watch"; n.setAttribute("role", "note"); setHTML(n, `<b>${chainLab(st2.w)}</b> ${wTag()} ${esc(L("mk_watch"))} <a href="${chainURL(st2.w.id)}">${esc(L("mk_watch_go"))} →</a>`); const h = document.querySelector(".mkp .dhead"); if (h) h.after(n); }
+  if (st2.w && !document.querySelector(".mk-watch")) { const n = document.createElement("p"); n.className = "note-small mk-watch"; n.setAttribute("role", "note"); setHTML(n, `<b>${chainLab(st2.w)}</b> ${wTag()} ${esc(L("mk_watch"))} <a href="${chainURL(st2.w.id)}">${esc(L("mk_watch_go"))}\u00a0→</a>`); const h = document.querySelector(".mkp .dhead"); if (h) h.after(n); }
   /* Back (setURL): the first choice is one step in the browser's history, later ones replace it, so Back returns the
      controls and the image to how they were on arrival and the next Back leaves /make/; loading the page only tidies its address */
   let step = false;
@@ -7765,7 +7765,7 @@ function nwHTML(q, posts) {
   const r = nwFind(q, posts), q0 = cut40(q), pool = posts ? NW.px : NW.idx, sec = (h, es) => (es && es.length ? `<h2 class="nw-s">${esc(h)}</h2>${nwList(es)}` : "");
   const c1 = r.coins.length === 1 ? r.coins[0] : null, all = r.lit.length + r.near.length + (r.also || []).length;
   let h = r.fix.map(([a, b]) => `<p class="note-small">${esc(L("nw_fix")(a, b))}</p>`).join("");
-  if (c1) h += `<p class="nw-c"><a href="${chainURL(c1.id)}">${chainIcon(c1, 24)}<b>${esc(name(c1))}</b></a> ${badge(c1.stage)} <a href="${chainURL(c1.id)}">${esc(L("nw_page"))} →</a></p>`;
+  if (c1) h += `<p class="nw-c"><a href="${chainURL(c1.id)}">${chainIcon(c1, 24)}<b>${esc(name(c1))}</b></a> ${badge(c1.stage)} <a href="${chainURL(c1.id)}">${esc(L("nw_page"))}\u00a0→</a></p>`;
   if (posts && c1 && NW.xc[c1.id]) h += communityBlock({ ...c1, xc: NW.xc[c1.id] });
   if (r.none) { const own = c1 ? pool.filter((e) => e.c.includes(c1.id)) : []; h += `<p class="nw-no"><b>${esc(L("nw_no")(q0))}</b></p>${c1 ? "" : dymHTML(suggest(q, FD.list))}${own.length ? sec(L("nw_cnew")(name(c1)), own.slice(0, 5)) : sec(L(posts ? "nw_newx" : "nw_new"), pool.slice(0, 5))}`; return { h, n: 0 }; }
   h += r.lit.length ? `<h2 class="nw-s">${esc(q0)} · ${esc(L("nw_n")(N0(r.lit.length)))}</h2>${nwList(r.lit)}` : "";

@@ -53,3 +53,21 @@ for (const path of ['chains/bitcoin/', 'chains/raqcoin/', 'questions/']) test(`a
   expect(r.n, 'kinds of words with a mark behind them').toBeGreaterThan(0);
   expect(r.bad).toEqual([]);
 });
+
+// 0.7.63: "Where each chain stands now: the tracker table" filled a phone's line and its arrow stood alone on the next one: an arrow is tied to
+// the word before it by a space that does not break.
+test('the arrow behind a link stays with its last word', async ({ page, u }) => {
+  const bad = [];
+  let n = 0;
+  for (const path of ['', 'milestones/', 'about/', 'method/', 'official/', 'data/', 'changes/', 'questions/', 'quantum-threat/', 'chains/zcash/']) {
+    await page.goto(u(path));
+    await expect(page.locator('html')).toHaveAttribute('data-app', 'ready');
+    const r = await page.evaluate(() => {
+      const t = [...document.querySelectorAll('main a')].filter((a) => /[→↗]\s*$/.test(a.textContent));
+      return { n: t.length, bad: t.filter((a) => / [→↗]\s*$/.test(a.textContent) && a.getClientRects().length && getComputedStyle(a).whiteSpace !== 'nowrap').map((a) => a.textContent.trim()) };
+    });
+    n += r.n; bad.push(...[...new Set(r.bad)].map((x) => `/${path}: ${x}`));
+  }
+  expect(n, 'links with an arrow').toBeGreaterThan(20);
+  expect(bad).toEqual([]);
+});
