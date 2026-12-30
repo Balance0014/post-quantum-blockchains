@@ -370,6 +370,7 @@
     "date": "2026-11-28",
     "from": 0,
     "to": 1,
+    "chain_step": true,
     "en": "Raised from 0 to 1: on 2025-11-15 a core developer opened prototype code for Falcon-512 signatures (pull request #761); it is not merged.",
     "zh": "由 0 升为 1：核心开发者 2025-11-15 提交了 Falcon-512 签名原型代码（PR #761），尚未合并。",
     "source_url": "https://github.com/kaspanet/rusty-kaspa/pull/761"
@@ -378,6 +379,7 @@
     "date": "2026-12-29",
     "from": 1,
     "to": 3,
+    "chain_step": true,
     "en": "Raised from 1 to 3: the public testnet 14 opened on 25 December, with hash-based signatures switched on in the node release and on chain.",
     "zh": "由 1 升为 3：公开测试网 14 于 12 月 25 日开放，节点版本和链上都读到哈希签名已打开。",
     "source_url": "https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.3.0-tn14.1"
@@ -388,6 +390,7 @@
     "date": "2026-11-28",
     "from": 0,
     "to": 1,
+    "chain_step": true,
     "en": "An open draft pull request in the Cronos repository tests ML-DSA-65 validator keys; it is not merged or released.",
     "zh": "Cronos 官方代码库里一个未合并的草稿 PR 测试了 ML-DSA-65 验证者密钥；尚未合并，也没有发布。",
     "source_url": "https://github.com/crypto-org-chain/cronos/pull/2263"
@@ -396,6 +399,7 @@
     "date": "2026-12-24",
     "from": 1,
     "to": 3,
+    "chain_step": true,
     "en": "Raised from 1 to 3: Cronos POS Chain, which also runs on CRO, switched ML-DSA-65 account keys on in its public testnet on 21 December.",
     "zh": "由 1 升为 3：同样使用 CRO 的 Cronos POS 链，12 月 21 日在公开测试网启用了 ML-DSA-65 账户密钥。",
     "source_url": "https://github.com/crypto-org-chain/chain-main/releases/tag/v9.0.0"
@@ -406,6 +410,7 @@
     "date": "2026-12-03",
     "from": 1,
     "to": 2,
+    "chain_step": true,
     "en": "BEP-736 merged into the BEPs repository as a Draft.",
     "zh": "BEP-736 已以草案状态合并进 BEPs 库。",
     "source_url": "https://github.com/bnb-chain/BEPs/pull/736"
@@ -416,6 +421,7 @@
     "date": "2026-12-09",
     "from": 1,
     "to": 4,
+    "chain_step": true,
     "en": "The node code enforces XMSS signatures (OP_CHECKXMSSSIG) and accepts the P2MR output type in consensus, and a P2MR-to-P2MR XMSS spend is confirmed on mainnet.",
     "zh": "节点代码共识强制验证 XMSS 签名（OP_CHECKXMSSSIG）并接受 P2MR 输出类型，主网也已确认一笔 P2MR 到 P2MR 的 XMSS 花费。",
     "source_url": "https://blockbook.pearlresearch.ai/tx/1fc2168472af90dfbcd9cd6392b914c40150ce5eedaefa5d0bd60a02fbaa2b53"
@@ -426,6 +432,7 @@
     "date": "2026-12-09",
     "from": 3,
     "to": 4,
+    "chain_step": true,
     "en": "Mainnet protocol 145, from epoch 1336, turns on ML-DSA-65 account signatures, which holders can choose for their addresses.",
     "zh": "主网自第 1336 纪元起的协议版本 145 开启 ML-DSA-65 账户签名，持币人可以为地址选用。",
     "source_url": "https://github.com/MystenLabs/sui/blob/835949e722e1b478caad84e38974cbd5c70d0cb5/crates/sui-protocol-config/src/lib.rs#L5216-L5218"
@@ -436,6 +443,7 @@
     "date": "2026-12-09",
     "from": 1,
     "to": 2,
+    "chain_step": true,
     "en": "CIP-0206 (ML-DSA and SLH-DSA verification builtins) is merged into the CIPs repository as Proposed; its author is an outside team and no implementation is listed.",
     "zh": "CIP-0206（ML-DSA 和 SLH-DSA 验签内置函数）以 Proposed 状态并入提案库；作者是外部团队，尚未列出实现方。",
     "source_url": "https://github.com/cardano-foundation/CIPs/blob/09adeffd14c0d57c9fd6ce0944e9f24be421e634/CIP-0206/README.md"
@@ -446,6 +454,7 @@
     "date": "2026-12-16",
     "from": 2,
     "to": 3,
+    "chain_step": true,
     "en": "Raised from 2 to 3: a testnet we read ourselves runs the NU8 branch, whose notes list post-quantum transparent payments (ZIPs 273 and 274, Draft). Mainnet is planned, not live.",
     "zh": "由 2 升为 3：我们自己读取的测试网已运行 NU8 分支，其说明列有抗量子透明支付（ZIP 273、274，均为草案）。主网为计划，尚未上线。",
     "source_url": "https://github.com/ZcashFoundation/zebra/releases/tag/v8.0.0"
@@ -454,6 +463,7 @@
     "date": "2026-12-17",
     "from": 3,
     "to": 4,
+    "chain_step": true,
     "en": "Raised from 3 to 4: NU8 activated on mainnet at block 3,685,000 (2026-12-17 03:33:10 UTC), so holders can choose outputs that need a post-quantum Bonsai signature to spend.",
     "zh": "由 3 升为 4：NU8 在主网第 3,685,000 个区块激活（2026-12-17 03:33:10 UTC），持币人可以选用要抗量子 Bonsai 签名才能花的输出。",
     "source_url": "https://zecblock.com/block/3685000"
@@ -464,6 +474,7 @@
     "date": "2026-12-16",
     "from": 2,
     "to": 3,
+    "chain_step": true,
     "en": "Raised from 2 to 3: feature 107 (SLH-DSA accounts) is on in the Aptos testnet feature list, read on 2026-12-16; it is off on mainnet.",
     "zh": "由 2 升为 3：2026-12-16 读取 Aptos 测试网功能列表，功能 107（SLH-DSA 账户）已打开；主网仍关闭。",
     "source_url": "https://api.testnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features"
@@ -472,6 +483,7 @@
     "date": "2026-12-21",
     "from": 3,
     "to": 4,
+    "chain_step": true,
     "en": "Raised from 3 to 4: feature 107 (SLH-DSA-SHA2-128s accounts, AIP-137) was switched on in the Aptos mainnet at the epoch change of 2026-12-21 15:22:50 UTC (version 8,596,849,777), so holders can rotate an account's key to a post-quantum one.",
     "zh": "由 3 升为 4：功能 107（SLH-DSA-SHA2-128s 账户，AIP-137）于 2026-12-21 15:22:50 UTC 的纪元切换时（第 8,596,849,777 号版本）在 Aptos 主网打开，持币人可把账户密钥轮换为抗量子密钥。",
     "source_url": "https://archive.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features?ledger_version=8596849777"
@@ -482,6 +494,7 @@
     "date": "2026-12-16",
     "from": 0,
     "to": 2,
+    "chain_step": true,
     "en": "Raised from 0 to 2: AEP-97, a Draft post-quantum specification, was merged into the AEP repository on 2026-12-03.",
     "zh": "由 0 升为 2：2026-12-03，抗量子规范草案 AEP-97 合并进 AEP 提案库。",
     "source_url": "https://github.com/akash-network/AEP/pull/148"
@@ -492,6 +505,7 @@
     "date": "2026-12-16",
     "from": 1,
     "to": 2,
+    "chain_step": true,
     "en": "Raised from 1 to 2: MIP-24 (SLH-DSA) and MIP-27 (ML-DSA) verification precompiles were merged into the MIP repository. They are for contracts, not for holders' transfers.",
     "zh": "由 1 升为 2：MIP-24（SLH-DSA）和 MIP-27（ML-DSA）验证预编译已合并进 MIP 提案库。它们面向合约，不用于持币人的转账。",
     "source_url": "https://github.com/monad-xyz/MIPs/pull/118"
@@ -502,6 +516,7 @@
     "date": "2026-12-16",
     "from": 0,
     "to": 1,
+    "chain_step": true,
     "en": "Raised from 0 to 1: the okx/xlayer-sdk README lists SLH-DSA and ML-DSA precompile addresses for the X Layer testnet, and node release v0.0.8 of 11 December carries the code.",
     "zh": "由 0 升为 1：okx/xlayer-sdk 自述文件列出了 X Layer 测试网上 SLH-DSA 和 ML-DSA 预编译的地址；12 月 11 日的节点版本 v0.0.8 里有这些代码。",
     "source_url": "https://github.com/okx/xlayer-sdk/blob/82c58dda7632e152fcd47093e54093a62cacabfe/README.md"
@@ -510,6 +525,7 @@
     "date": "2026-12-23",
     "from": 1,
     "to": 2,
+    "chain_step": true,
     "en": "Raised from 1 to 2: node release v0.0.8.2 of 18 December specifies post-quantum signature checks for contracts, with addresses and activation blocks. We found no public proposal process, so its core team's published specification counts. On 23 December mainnet switched the checks on; accounts still sign with ECDSA.",
     "zh": "由 1 升为 2：12 月 18 日的节点版本 v0.0.8.2 写明了供合约使用的抗量子验签功能、地址和生效区块。没有找到它公开的提案流程，所以看核心团队公布的规范。主网 12 月 23 日打开了这些功能，账户仍用 ECDSA 签名。",
     "source_url": "https://github.com/okx/xlayer-reth/releases/tag/v0.0.8.2"
@@ -520,6 +536,7 @@
     "date": "2026-12-16",
     "from": 0,
     "to": 1,
+    "chain_step": true,
     "en": "Raised from 0 to 1: Filecoin published a post-quantum plan on its own blog on 2026-12-11, and its core developers opened FIPs discussions. No FIP is merged.",
     "zh": "由 0 升为 1：Filecoin 于 2026-12-11 在自己的博客发布抗量子计划，核心开发者也已发起 FIPs 讨论帖。尚无 FIP 合并。",
     "source_url": "https://filecoin.io/blog/filecoins-plan-for-quantum-safety"
@@ -530,6 +547,7 @@
     "date": "2026-12-16",
     "from": 0,
     "to": 1,
+    "chain_step": true,
     "en": "Raised from 0 to 1: an Ava Labs developer opened prototype code for post-quantum signatures (avalanchego #6480) on 2026-12-04. Ava Labs published a working proof of concept and a roadmap without dates on 2026-12-07. There was no ACP or release at that time.",
     "zh": "由 0 升为 1：Ava Labs 开发者 2026-12-04 提交抗量子签名的原型代码（avalanchego #6480），Ava Labs 2026-12-07 又发布可运行的概念验证和一份没有日期的路线图。当时还没有 ACP 或版本。",
     "source_url": "https://github.com/ava-labs/avalanchego/pull/6480"
@@ -540,6 +558,7 @@
     "date": "2026-12-16",
     "from": 0,
     "to": 1,
+    "chain_step": true,
     "en": "Raised from 0 to 1: the TON Core development team announced a post-quantum plan on its own channel on 2026-12-05. No specification, TEP or release yet.",
     "zh": "由 0 升为 1：TON Core 开发团队于 2026-12-05 在自己的频道公布抗量子计划。目前还没有规范、TEP 或版本。",
     "source_url": "https://t.me/toncore/139"
@@ -548,6 +567,7 @@
     "date": "2026-12-17",
     "from": 1,
     "to": 2,
+    "chain_step": true,
     "en": "Raised from 1 to 2: TEP-911, post-quantum backup commitments for TON wallets, was merged into the proposal repository and accepted (status: Active) on 2026-12-16. Transfers are still signed with Ed25519.",
     "zh": "由 1 升为 2：TEP-911（TON 钱包的抗量子备用密钥登记）2026-12-16 并入提案库并被采纳（状态 Active）。转账仍用 Ed25519 签名。",
     "source_url": "https://github.com/ton-blockchain/TEPs/blob/bcda2ece4e4c793bbcc2adc02b53a07af1a17890/text/0911-post-quantum-backup-commitments.md"
@@ -558,6 +578,7 @@
     "date": "2026-12-16",
     "from": 0,
     "to": 1,
+    "chain_step": true,
     "en": "Raised from 0 to 1: Kaia published a post-quantum page with a Q1 2027 mainnet target and a consensus transition target for the end of 2027. No specification or code yet.",
     "zh": "由 0 升为 1：Kaia 发布抗量子页面，主网目标为 2027 年第一季度末，共识层过渡目标为 2027 年底。目前还没有规范或代码。",
     "source_url": "https://kaia.io/post-quantum"
@@ -568,6 +589,7 @@
     "date": "2026-12-16",
     "from": 0,
     "to": 1,
+    "chain_step": true,
     "en": "Raised from 0 to 1: ECIP editor Cody Burns, listed in ECIP-1000, co-authored the open post-quantum pull request #592. No ECIP is merged.",
     "zh": "由 0 升为 1：ECIP-1000 列为编辑的 Cody Burns 是开放中的抗量子 PR #592 的作者之一。尚无 ECIP 合并。",
     "source_url": "https://github.com/ethereumclassic/ECIPs/blob/1a34e3df9c30cc7b451eacec12b19712f0bd570e/_specs/ecip-1000.md"
@@ -576,6 +598,7 @@
     "date": "2026-12-21",
     "from": 1,
     "to": 2,
+    "chain_step": true,
     "en": "Raised from 1 to 2: ECIPs pull request #592 was merged on 2026-12-19, adding Draft ECIP-1131, ECIP-1132 and ECIP-1133 for a post-quantum account path. No fork block is scheduled.",
     "zh": "由 1 升为 2：ECIPs PR #592 于 2026-12-19 合并，加入草案 ECIP-1131、1132、1133，作为抗量子账户路径。还没定分叉区块。",
     "source_url": "https://github.com/ethereumclassic/ECIPs/blob/937799b9f7ee8199adcd06f833fffcf1ff1814cd/_specs/ecip-1133.md"
@@ -586,6 +609,7 @@
     "date": "2026-12-16",
     "from": 0,
     "to": 1,
+    "chain_step": true,
     "en": "Raised from 0 to 1: core developer son-of-odin opened seven post-quantum merge requests in thornode, one of them for ML-DSA-65 accounts (!5449). None was merged then.",
     "zh": "由 0 升为 1：核心开发者 son-of-odin 在 thornode 提交了七个抗量子合并请求，其中一个是 ML-DSA-65 账户（第 5449 号）。当时都没有合并。",
     "source_url": "https://gitlab.com/thorchain/thornode/-/merge_requests/5443"
@@ -596,6 +620,7 @@
     "date": "2026-12-16",
     "from": 0,
     "to": 1,
+    "chain_step": true,
     "en": "Raised from 0 to 1: Hyperliquid said on its own announcements channel on 2026-12-04 that it is moving to post-quantum cryptography, with a technical proposal expected in Q1 2027. No proposal or code yet.",
     "zh": "由 0 升为 1：Hyperliquid 于 2026-12-04 在自己的公告频道称正在转向抗量子密码学，技术提案预计 2027 年第一季度公布。目前还没有提案或代码。",
     "source_url": "https://t.me/hyperliquid_announcements/606"
@@ -604,6 +629,7 @@
     "date": "2026-12-23",
     "from": 1,
     "to": 2,
+    "chain_step": true,
     "en": "Raised from 1 to 2: Hyperliquid's documentation and example code specify an SLH-DSA-SHA2-128s key that an address can add beside its ECDSA key, on testnet only. There is no proposal process; the core team published the format. We found no address with such a key, and the node's code is not public.",
     "zh": "由 1 升为 2：Hyperliquid 的文档和示例代码写明，地址可在 ECDSA 密钥之外再加一把 SLH-DSA-SHA2-128s 密钥，只限测试网。它没有提案流程，格式由核心团队公布。我们没找到已设置这种密钥的地址，节点代码也没有公开。",
     "source_url": "https://github.com/hyperliquid-dex/slh-auth-example"
@@ -623,6 +649,7 @@
     "date": "2026-12-16",
     "from": 0,
     "to": 1,
+    "chain_step": true,
     "en": "Raised from 0 to 1: a 2026-12-07 commit on the pq-signatures-poc branch of conflux-rust adds post-quantum transaction signatures as a prototype. No release, CIP or testnet.",
     "zh": "由 0 升为 1：conflux-rust 的 pq-signatures-poc 分支上 2026-12-07 的一个提交以原型形式加入抗量子交易签名。没有版本、CIP 或测试网。",
     "source_url": "https://github.com/Conflux-Chain/conflux-rust/commit/8d264dc6795fa26c43df087deb1524df1a21d153"
@@ -631,6 +658,7 @@
     "date": "2026-12-24",
     "from": 1,
     "to": 3,
+    "chain_step": true,
     "en": "Raised from 1 to 3: since 7 December the developers' public network net8888 runs the prototype, and transfers signed with all four of its post-quantum schemes are on it.",
     "zh": "由 1 升为 3：12 月 7 日起，开发者的公开网络 net8888 运行这份原型代码，上面有用它四种抗量子签名签的转账。",
     "source_url": "https://github.com/Conflux-Chain/conflux-rust/commit/bcce570"
@@ -641,14 +669,16 @@
     "date": "2026-12-16",
     "from": 1,
     "to": 0,
-    "en": "Lowered from 1 to 0 under method 1.1: a maintainer saying the team is looking into it is not a roadmap, and there is no proposal or code.",
-    "zh": "按方法 1.1 由 1 降为 0：维护者说团队在看这个问题，不算路线图，也没有提案或代码。",
+    "chain_step": false,
+    "en": "Stage 0: a maintainer said the team is looking into it; there was no roadmap, proposal or code at that time.",
+    "zh": "阶段 0：一名维护者说团队在看这个问题；当时没有路线图、提案或代码。",
     "source_url": "https://github.com/litecoin-project/litecoin/issues/1104"
    },
    {
     "date": "2026-12-22",
     "from": 0,
     "to": 1,
+    "chain_step": true,
     "en": "Raised from 0 to 1: David Burkett, an MWEB developer, published a post-quantum plan on 2026-12-21 and the official Litecoin account shared it as the developers' plan. His first public step was a page on quantum resistance in the node's documentation, public since 2026-08-14. There is no LIP, date or released code.",
     "zh": "由 0 升为 1：MWEB 开发者 David Burkett 2026-12-21 发布抗量子计划，莱特币官方账号将其作为开发者的计划转发。最早的公开动作是节点文档里抗量子那一页，2026-08-14 起能公开看到。目前没有 LIP、日期或已发布的代码。",
     "source_url": "https://github.com/litecoin-project/litecoin/blob/cb2c94d12d7a8b755642dca438f1c215bffd4dfd/doc/mweb/quantum_resistance.md"
@@ -659,14 +689,16 @@
     "date": "2026-12-16",
     "from": 1,
     "to": 0,
-    "en": "Lowered from 1 to 0 under method 1.1: a claim on the project's own site, with no public code, algorithm or plan, is not research or a roadmap.",
-    "zh": "按方法 1.1 由 1 降为 0：项目自己网站上的说法，没有公开代码、算法或计划，不算研究或路线图。",
+    "chain_step": false,
+    "en": "Stage 0: the project's site makes a claim; no public code, algorithm or plan was found at that time.",
+    "zh": "阶段 0：项目网站上有说法，当时没有找到公开的代码、算法或计划。",
     "source_url": "https://ozonechain.io/ozone-chain-post-quantum-cryptography/"
    },
    {
     "date": "2026-12-24",
     "from": 0,
     "to": 1,
+    "chain_step": true,
     "en": "Raised from 0 to 1: the project's roadmap page lists post-quantum channels between nodes and new signature schemes to explore. It is a plan; no code or algorithm was found.",
     "zh": "由 0 升为 1：项目官网的路线图页列有节点之间的抗量子通道，以及要探索的新签名方案。这是计划，没有找到代码或算法。",
     "source_url": "https://ozonechain.io/roadmap/"
@@ -677,6 +709,7 @@
     "date": "2026-12-16",
     "from": 0,
     "to": 1,
+    "chain_step": true,
     "en": "Raised from 0 to 1: Provenance published a post-quantum migration plan on 2026-12-09 (ML-DSA-65, from Q1 2027). No code or release.",
     "zh": "由 0 升为 1：Provenance 于 2026-12-09 发布抗量子迁移计划（ML-DSA-65，2027 年第一季度起）。没有代码或版本。",
     "source_url": "https://provenance.io/Provenance-Blockchain-Post-Quantum-Migration-Plan.pdf"
@@ -687,8 +720,9 @@
     "date": "2026-12-17",
     "from": 2,
     "to": 5,
-    "en": "Corrected from 2 to 5. Our error: it was listed as testnet-only, but its mainnet has run since 2026-09-07 (chain ID 1668) and every transaction it accepts is signed with Dilithium3, the round-3 version, not the FIPS 204 standard. The evidence comes only from the project's own node and explorer.",
-    "zh": "由 2 改为 5。这是我们的错：我们把它记成只有测试网，其实主网 2026-09-07 就在运行（链 ID 1668），节点只接受 Dilithium3（第三轮版本，不是 FIPS 204 定稿）签名的交易。证据只来自项目自己的节点和浏览器。",
+    "chain_step": false,
+    "en": "Stage 5: mainnet has run since 2026-09-07 (chain ID 1668), and the project's whitepaper says every transaction is signed with Dilithium3, the round-3 version, not the FIPS 204 standard. The evidence comes only from the project's own node and explorer.",
+    "zh": "阶段 5：主网 2026-09-07 起运行（链 ID 1668）；项目白皮书写明，交易都用 Dilithium3（第三轮版本，不是 FIPS 204 定稿）签名。证据只来自项目自己的节点和浏览器。",
     "source_url": "https://github.com/Quantaureum/qau"
    }
   ],
@@ -697,6 +731,7 @@
     "date": "2026-12-23",
     "from": 2,
     "to": 3,
+    "chain_step": true,
     "en": "Raised from 2 to 3: on hegota-devnet-0, a public developer network for the Hegotá upgrade, a transfer authorized only by a leanSPHINCS signature succeeded; we read it from the network. It is not on Sepolia, Hoodi or mainnet.",
     "zh": "由 2 升为 3：在为 Hegotá 升级搭的公开开发网络 hegota-devnet-0 上，一笔只靠 leanSPHINCS 签名授权的转账成功；我们从该网络读到。Sepolia、Hoodi 和主网都没有。",
     "source_url": "https://hegota-devnet-0.ethpandaops.io/"
@@ -707,6 +742,7 @@
     "date": "2026-12-23",
     "from": 1,
     "to": 3,
+    "chain_step": true,
     "en": "Raised from 1 to 3: Edgenet, a public test cluster the Solana Foundation opened on 17 December, accepts transactions signed with ML-DSA-44, fee included; we read them from the cluster. It is separate from Solana's testnet and devnet.",
     "zh": "由 1 升为 3：Solana 基金会 12 月 17 日开放的公开测试集群 Edgenet，接受用 ML-DSA-44 签名的交易，手续费也由它付；我们从该集群读到。它和 Solana 的测试网、devnet 分开。",
     "source_url": "https://edgenet.solana.com/"
@@ -717,6 +753,7 @@
     "date": "2026-12-23",
     "from": 1,
     "to": 3,
+    "chain_step": true,
     "en": "Raised from 1 to 3: AlphaNet, the XRPL Foundation's experimental public test network, has post-quantum account keys switched on, as its feature list shows. Nothing is on Testnet, Devnet or Mainnet.",
     "zh": "由 1 升为 3：XRPL 基金会的公开实验测试网 AlphaNet 已启用抗量子账户密钥，它的功能列表里能读到。Testnet、Devnet 和 Mainnet 都没有。",
     "source_url": "https://pages.xrpl.foundation/quantum-migration/"
@@ -727,6 +764,7 @@
     "date": "2026-12-23",
     "from": 0,
     "to": 1,
+    "chain_step": true,
     "en": "Raised from 0 to 1: the BSV Association published prototype scripts on 7 December (pull request #1858) and a post-quantum roadmap on 22 December. The protocol does not change.",
     "zh": "由 0 升为 1：BSV 协会 12 月 7 日公开脚本原型（PR #1858），12 月 22 日发布抗量子路线图。协议不变。",
     "source_url": "https://bsvassociation.org/news-and-insights/post-quantum-roadmap/"
@@ -737,6 +775,7 @@
     "date": "2026-12-23",
     "from": 0,
     "to": 1,
+    "chain_step": true,
     "en": "Raised from 0 to 1: Mantle's official account published a post-quantum roadmap on 3 December. It is a plan without dates.",
     "zh": "由 0 升为 1：Mantle 官方账号 12 月 3 日发布抗量子路线图。这是计划，没有日期。",
     "source_url": "https://x.com/Mantle_Official/status/2128505666126147973"
@@ -747,6 +786,7 @@
     "date": "2026-12-23",
     "from": 0,
     "to": 1,
+    "chain_step": true,
     "en": "Raised from 0 to 1: a core developer opened an informal post-quantum roadmap for discussion on 5 May 2026. There is no vote, no date and no code.",
     "zh": "由 0 升为 1：一名核心开发者 2026-05-05 发起了非正式的抗量子路线图讨论。没有投票、日期和代码。",
     "source_url": "https://discourse.luncgoblins.com/t/486"
@@ -757,6 +797,7 @@
     "date": "2026-12-24",
     "from": 0,
     "to": 1,
+    "chain_step": true,
     "en": "Raised from 0 to 1: a member of the Injective Labs team put a public post-quantum testnet, Frontier, to an on-chain vote on 23 December. Nothing is live.",
     "zh": "由 0 升为 1：Injective Labs 的一名团队成员 12 月 23 日把公开抗量子测试网 Frontier 提交链上投票。目前没有任何功能上线。",
     "source_url": "https://injhub.com/proposal/729/"
@@ -776,6 +817,7 @@
     "date": "2026-12-24",
     "from": 0,
     "to": 1,
+    "chain_step": true,
     "en": "Raised from 0 to 1: Beldex's roadmap page plans a post-quantum hard fork for the first quarter of 2027. It is a plan; no code was found.",
     "zh": "由 0 升为 1：Beldex 官网路线图页计划 2027 年第一季度做抗量子硬分叉。这是计划，没有找到代码。",
     "source_url": "https://beldex.io/roadmap"
@@ -786,6 +828,7 @@
     "date": "2026-12-24",
     "from": 1,
     "to": 2,
+    "chain_step": true,
     "en": "Raised from 1 to 2: on 16 December the core team published network rules that name ML-DSA-87.",
     "zh": "由 1 升为 2：核心团队 12 月 16 日公开网络规则，写明用 ML-DSA-87。",
     "source_url": "https://github.com/Rezamoradifar/Quantum-Bitcoin/blob/98e3b962ca2f7f99cdb384d9a74a14a657ba63c0/devnet/lab/NETWORK-RULES.md"
@@ -796,6 +839,7 @@
     "date": "2026-12-26",
     "from": 0,
     "to": 1,
+    "chain_step": true,
     "en": "Raised from 0 to 1: on 12 December the founder set out a plan for a post-quantum hard fork, with no date.",
     "zh": "由 0 升为 1：创始人 12 月 12 日公布抗量子硬分叉计划，没给日期。",
     "source_url": "https://x.com/samecwilliams/status/2131803251028697140"
@@ -806,8 +850,9 @@
     "date": "2026-12-29",
     "from": 4,
     "to": 5,
-    "en": "Raised from 4 to 5, and moved to post-quantum native. We had read an unused setting and said the node wallet makes classical addresses by default. The code that creates addresses has used Dilithium since before the first block.",
-    "zh": "由 4 升为 5，并改归「原生抗量子」。此前我们看的是一项没有用到的设置，误写成节点钱包默认生成传统地址；真正生成地址的代码，在第 1 个区块之前就默认用 Dilithium。",
+    "chain_step": false,
+    "en": "Stage 5, post-quantum native: the code that creates addresses has used Dilithium by default since before the first block.",
+    "zh": "阶段 5，归「原生抗量子」：从第 1 个区块之前起，节点生成地址默认就用 Dilithium。",
     "source_url": "https://explorer.qbitx.org/block/1"
    }
   ],

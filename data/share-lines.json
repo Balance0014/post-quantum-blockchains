@@ -77,8 +77,8 @@
  },
  "cronos": {
   "stage": 3,
-  "en": "Existing accounts are not affected; the new keys need a new account.",
-  "zh": "现有账户不受影响；要用新密钥，得开新账户。",
+  "en": "Existing accounts keep ordinary signatures; the new keys need a new account.",
+  "zh": "现有账户照旧用普通签名；要用新密钥，得开新账户。",
   "src": "hold.action"
  },
  "dogecoin": {

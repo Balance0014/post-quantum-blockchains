@@ -911,6 +911,13 @@ def holder_stage_errors(chains,holders):
             for c in chains if c['id'] in holders and holders[c['id']].get('stage')!=c['stage']]
 
 
+def chain_step_errors(history):
+    """0.7.58: every change says whether the chain itself took a step that day (`chain_step`: true) or only our rating changed (false).
+    Asked for on each one, never assumed: a change left without it would be counted, shown and shared as news of the chain."""
+    return [f"{cid} {x['date']}: chain_step must be true (the chain took this step) or false (only the rating changed)"
+            for cid,ch in (history.get('changes') or {}).items() for x in ch if not isinstance(x.get('chain_step'),bool)]
+
+
 def restage_errors(chains,history):
     """Two more §4 data locks (on since the data fix for pearl, cronos and pi-network, #44):
     a stage-0 chain's "nothing found" line is the dated template, and a chain's newest check is not older than its last
@@ -1388,6 +1395,8 @@ def validate():
     require(not bad,'Draft or Final for a proposal differs from its latest timeline row (0.7.29):\n'+'\n'.join('  '+x for x in bad))
     bad=review_data_errors(read('chains.json')['chains'],read('stage-history.json'),[('holders.json',read('holders.json'))])
     require(not bad,'Data text (双语审稿 §4):\n'+'\n'.join('  '+x for x in bad[:60]))
+    bad=chain_step_errors(read('stage-history.json'))
+    require(not bad,'Did the chain take a step, or did only the rating change (data/stage-history.json, 0.7.58):\n'+'\n'.join('  '+x for x in bad))
     bad=restage_errors(read('chains.json')['chains'],read('stage-history.json'))
     require(not bad,'Data after a stage change (双语审稿 §4):\n'+'\n'.join('  '+x for x in bad))
     bad=listed_errors(read('chains.json')['chains'],read('stage-history.json'),first_release_ids())
