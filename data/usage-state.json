@@ -1,16 +1,18 @@
 {
  "aere-network": {
-  "next": 33833969,
+  "next": 33898017,
   "who": [
    "0xa5bd56abf32ab382678e311c12fe14b736153f0c"
   ]
  },
  "verona": {
-  "next": 27711942,
-  "who": []
+  "next": 27734769,
+  "who": [
+   "{\"@type\": \"/abstractaccount.v1.NilPubKey\", \"address_bytes\": \"/DuYjeVlY0Cpzlz6dSAZZvnpLUsiUz3OQjLPD/lXizE=\"}"
+  ]
  },
  "starknet": {
-  "next": 20313505,
+  "next": 20336538,
   "who": [
    "0x15b6907a1a6f10d5925c41aeb58a62ec1f9f55c8dab8fd9d85011b25d155d9",
    "0x1686ca0dd98e73b1e8f06fda569a475c14178dbcc40b1100ebe908b6b833343",

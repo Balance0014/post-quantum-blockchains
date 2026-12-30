@@ -203,119 +203,43 @@
    "zcashfoundation/zebra": "2026-12-30"
   },
   "claims": {
-   "https://github.com/sei-protocol/axion/pull/619": {
-    "chain": "sei",
-    "first": "2026-12-29",
-    "pr": {
-     "author_association": "CONTRIBUTOR",
-     "base": "main",
-     "created_at": "2026-12-28T12:49:32Z",
-     "default_branch": "main",
-     "draft": false,
-     "html_url": "https://github.com/sei-protocol/axion/pull/619",
-     "number": 619,
-     "pull_request": {
-      "merged_at": "2026-12-28T13:20:26Z"
-     },
-     "state": "closed",
-     "title": "Sign validator addresses for each post-quantum epoch"
-    },
-    "why": "merged into the main line"
-   },
-   "https://github.com/sei-protocol/axion/pull/621": {
-    "chain": "sei",
+   "https://github.com/aztec-labs-eng/aztec-node/pull/1104": {
+    "chain": "aztec",
     "first": "2026-12-30",
     "pr": {
      "author_association": "CONTRIBUTOR",
-     "base": "main",
-     "created_at": "2026-12-29T14:23:30Z",
+     "base": "v6",
+     "created_at": "2026-12-30T20:57:33Z",
      "default_branch": "main",
      "draft": false,
-     "html_url": "https://github.com/sei-protocol/axion/pull/621",
-     "number": 621,
+     "html_url": "https://github.com/aztec-labs-eng/aztec-node/pull/1104",
+     "number": 1104,
      "pull_request": {
-      "merged_at": "2026-12-29T14:56:40Z"
+      "merged_at": "2026-12-30T21:15:40Z"
      },
      "state": "closed",
-     "title": "Enable Sedna on Axion PQ networks"
+     "title": "refactor: define post-quantum secrets once, treat arbitrary ones as classical"
     },
-    "why": "merged into the main line"
+    "why": "merged into the branch v6"
    },
-   "https://github.com/sei-protocol/axion/pull/622": {
-    "chain": "sei",
+   "https://github.com/firoorg/firo/pull/2064": {
+    "chain": "firo",
     "first": "2026-12-30",
     "pr": {
      "author_association": "CONTRIBUTOR",
-     "base": "main",
-     "created_at": "2026-12-29T15:02:56Z",
-     "default_branch": "main",
+     "base": "master",
+     "created_at": "2026-12-30T15:20:05Z",
+     "default_branch": "master",
      "draft": false,
-     "html_url": "https://github.com/sei-protocol/axion/pull/622",
-     "number": 622,
+     "html_url": "https://github.com/firoorg/firo/pull/2064",
+     "number": 2064,
      "pull_request": {
-      "merged_at": "2026-12-29T15:22:17Z"
+      "merged_at": null
      },
-     "state": "closed",
-     "title": "Add ML-DSA-44 signing, rate ramp, and pq-sedna ECR image"
+     "state": "open",
+     "title": "Add ML-DSA-65 library for securing new spork mechanism"
     },
-    "why": "merged into the main line"
-   },
-   "https://github.com/sei-protocol/axion/pull/624": {
-    "chain": "sei",
-    "first": "2026-12-30",
-    "pr": {
-     "author_association": "CONTRIBUTOR",
-     "base": "main",
-     "created_at": "2026-12-29T18:25:31Z",
-     "default_branch": "main",
-     "draft": false,
-     "html_url": "https://github.com/sei-protocol/axion/pull/624",
-     "number": 624,
-     "pull_request": {
-      "merged_at": "2026-12-29T19:54:06Z"
-     },
-     "state": "closed",
-     "title": "Shard the PQ public key cache and evict one key at a time"
-    },
-    "why": "merged into the main line"
-   },
-   "https://github.com/sei-protocol/axion/pull/630": {
-    "chain": "sei",
-    "first": "2026-12-30",
-    "pr": {
-     "author_association": "CONTRIBUTOR",
-     "base": "main",
-     "created_at": "2026-12-29T20:05:27Z",
-     "default_branch": "main",
-     "draft": false,
-     "html_url": "https://github.com/sei-protocol/axion/pull/630",
-     "number": 630,
-     "pull_request": {
-      "merged_at": "2026-12-29T20:31:50Z"
-     },
-     "state": "closed",
-     "title": "Overlap weighted reward and PQ candidate preparation with parent sealing"
-    },
-    "why": "merged into the main line"
-   },
-   "https://github.com/sei-protocol/axion/pull/631": {
-    "chain": "sei",
-    "first": "2026-12-30",
-    "pr": {
-     "author_association": "CONTRIBUTOR",
-     "base": "main",
-     "created_at": "2026-12-29T22:15:15Z",
-     "default_branch": "main",
-     "draft": false,
-     "html_url": "https://github.com/sei-protocol/axion/pull/631",
-     "number": 631,
-     "pull_request": {
-      "merged_at": "2026-12-29T22:29:32Z"
-     },
-     "state": "closed",
-     "title": "Enable the PQ executor in standalone Giga builds and check Sedna road gas"
-    },
-    "why": "merged into the main line"
+    "why": "open"
    }
   },
   "seen": {
@@ -330,6 +254,7 @@
    "https://github.com/aptos-labs/aptos-core/pull/21282": "2026-12-23",
    "https://github.com/aptos-labs/aptos-core/pull/21306": "2026-12-23",
    "https://github.com/aptos-labs/aptos-core/pull/21309": "2026-12-23",
+   "https://github.com/aztec-labs-eng/aztec-node/pull/1104": "2026-12-30",
    "https://github.com/bsv-blockchain/bsv-wallet/pull/129": "2026-12-24",
    "https://github.com/bsv-blockchain/bsv-wallet/pull/131": "2026-12-25",
    "https://github.com/burnt-labs/xion/pull/890": "2026-12-23",
@@ -356,6 +281,10 @@
    "https://github.com/dashpay/platform/pull/7750": "2026-12-26",
    "https://github.com/dashpay/platform/pull/7965": "2026-12-28",
    "https://github.com/dashpay/platform/pull/7966": "2026-12-28",
+   "https://github.com/dashpay/platform/pull/8131": "2026-12-30",
+   "https://github.com/dashpay/platform/pull/8135": "2026-12-30",
+   "https://github.com/dashpay/platform/pull/8136": "2026-12-30",
+   "https://github.com/dashpay/platform/pull/8139": "2026-12-30",
    "https://github.com/discretecoin/discrete/pull/71": "2026-12-23",
    "https://github.com/discretecoin/discrete/pull/74": "2026-12-29",
    "https://github.com/iotexproject/iotex-core/pull/5138": "2026-12-29",
@@ -392,7 +321,8 @@
    "https://github.com/theQRL/go-qrl/pull/155": "2026-12-23",
    "https://gitlab.com/thorchain/thornode/-/merge_requests/5515": "2026-12-23",
    "https://gitlab.com/thorchain/thornode/-/merge_requests/5517": "2026-12-24",
-   "https://gitlab.com/thorchain/thornode/-/merge_requests/5518": "2026-12-30"
+   "https://gitlab.com/thorchain/thornode/-/merge_requests/5518": "2026-12-30",
+   "https://gitlab.com/thorchain/thornode/-/merge_requests/5519": "2026-12-30"
   }
  },
  "content": {
@@ -435,9 +365,9 @@
   "file:near/NEPs/neps/nep-0645.md": "00b699bb790272da8d57dd2073867cad8769ea62",
   "file:near/NEPs/neps/nep-0649.md": "786af4d5748808f02c4a03a21dc19b07964a6c2d",
   "file:near/NEPs/neps/nep-0655.md": "ffb9774035c9a344f825ef3ac6f9fa9b31bf85eb",
-  "file:sei-protocol/sips/sips/sip-5.md": "11c957992d73f1970f8a656f38a456f344879e5a",
-  "file:sei-protocol/sips/sips/sip-8.md": "d3950bb3912c049a01029f00633f9e7e7301c878",
-  "file:sei-protocol/sips/sips/sip-9.md": "d081802ef58ca0178647a160fd5a74ecd4e358b8",
+  "file:sei-protocol/sips/sips/sip-0008.md": "76c3203e8b3a00408986c259c6ff243131fda828",
+  "file:sei-protocol/sips/sips/sip-5.md": "gone",
+  "file:sei-protocol/sips/sips/sip-9.md": "gone",
   "file:solana-foundation/solana-improvement-documents/proposals/0759-typed-transaction-signers.md": "35026a25baa5de7f380ddd14c3d271cd8ddc41dc",
   "file:stellar/stellar-protocol/core/cap-0070.md": "6be041641be00090fc8cb3b6e551a8dbe0e6536d",
   "file:stellar/stellar-protocol/core/cap-0087.md": "ff56bfd8c8562d26a1cae7c274106e596766bd28",
@@ -478,6 +408,8 @@
   "pull:RaoFoundation/subtensor#3291": "merged:57a841029ad0b7675227136019cd23c28ae9a644",
   "pull:RaoFoundation/subtensor#3397": "merged:4672aea7d31261cb3be9c46eaf2fc563409e8120",
   "pull:RaoFoundation/subtensor#3505": "merged:474a9c5a557496c38ab0ff06de5c0080aefee558",
+  "pull:RaoFoundation/subtensor#3606": "merged:f28fe2cc5b6354987f56e90626a4657fb78a03fa",
+  "pull:RaoFoundation/subtensor#3607": "abd0d10394f222389ee2cd5a340316b0ef0dec0f",
   "pull:XRPLF/xrpld#8815": "36d57223e9503dcfef4175a89e5f087b66c8040d",
   "pull:XRPLF/xrpld#8825": "13fdd90817405884afb72548601b8fb1b194746a",
   "pull:akash-network/AEP#148": "merged:6e7c9a8ed3a56a2ad9b38698c6cf9608d604494d",
@@ -534,7 +466,7 @@
   "pull:burnt-labs/xion#782": "merged:a9246fe64aabda8ade0a84a77295362eef8a06fd",
   "pull:burnt-labs/xion#786": "merged:cb9e1a97e37940d4346cb88afc4523c011ee82da",
   "pull:burnt-labs/xion#890": "merged:7527d0d20985542e562f912a7c5c05aecc14f8f8",
-  "pull:burnt-labs/xion#900": "513d18c6870464a7a6352b3df21ee0000475d3ec",
+  "pull:burnt-labs/xion#900": "2b8688ce36f33adab9f5373bdfbe813b0cb72652",
   "pull:cardano-foundation/CIPs#1144": "merged:dbfd2518ef6530ab583f9998ff9016d2e57687d3",
   "pull:cardano-foundation/CIPs#1175": "merged:f90820aa5c6262305095c21452201d473b7b73b3",
   "pull:cardano-foundation/CIPs#1242": "e69b714bbfaafa8a009a899ef04d620b9151b0a3",
@@ -579,7 +511,7 @@
   "pull:dashpay/dash#8421": "merged:8b1563ec459d3a9e58b06c070c37f8c76126e32c",
   "pull:dashpay/dash#8422": "merged:140151c8c8483a541fda56d11752b06cdf8aff81",
   "pull:dashpay/dash#8555": "merged:20ecc0b0e2d1a7832a4cb5a1c702d8db7abab14a",
-  "pull:dashpay/dips#200": "3fc3ab003ec5024817aff09ce8c8a42c402b01d2",
+  "pull:dashpay/dips#200": "b2b246241cdd4f4d11c4a1233e8ed78b7257a927",
   "pull:dashpay/dips#202": "138b668534024b9f8be615018238d940cd7b8860",
   "pull:dashpay/dips#208": "merged:40f54d8466e5e524f6d38038f06cd7d16bc8a832",
   "pull:dashpay/dips#212": "315c589cbe7fa0bd6cd90be61f703c9ee817b806",
@@ -599,7 +531,7 @@
   "pull:discretecoin/discrete#69": "a13a85b458fcbbb3e0eb61c2a979b09e034e5626",
   "pull:dogecoin/dips#12": "3ca2c1559b1831d9065607731371fc637effe8c7",
   "pull:dogecoin/dips#13": "f3d2d556c92d2b8cddc97259d1fd0e7872eb8d8f",
-  "pull:dogecoin/dips#14": "53c0929b9fd016347396bf5d34476c3ce5d30324",
+  "pull:dogecoin/dips#14": "40779d3d9d0c906620c6f91814e8d9591f7513e0",
   "pull:dogecoin/dips#15": "fdc030982bc55825d7c007737d5292d59bedd6c0",
   "pull:dogecoinfoundation/libdogecoin#288": "merged:519826d9c8c8e4e16729cd3828537dbf14faecda",
   "pull:dogecoinfoundation/libdogecoin#294": "merged:b416f5547162c7d96d5f5aa0d3b54f94ec6db811",
@@ -632,6 +564,7 @@
   "pull:iotexproject/iotex-core#5108": "merged:f3f36e210c4cb52535cd17061a8f36c62b370790",
   "pull:iotexproject/iotex-core#5111": "merged:3230e87d8ce19344eb60a3311996796b629d682b",
   "pull:iotexproject/iotex-core#5123": "ffb4992d977551bde9eadb8c7bed3be06e7a87bf",
+  "pull:iotexproject/iotex-core#5138": "merged:e9debf435670a07b47822631464b34c44afc6892",
   "pull:kaspanet/kips#37": "cdafc96705eb5dc619e7f8fefaaf492949d6698f",
   "pull:kaspanet/kips#48": "b031344f82f4491b9066ef556163509f93833cd6",
   "pull:kaspanet/rusty-kaspa#1199": "merged:5d5975afe11f004756d4848b72777f219cafdf36",
@@ -678,6 +611,7 @@
   "pull:sei-protocol/sei-chain#5192": "merged:cbf5559bb6212eaacf972f6003b0d7df878141b8",
   "pull:sei-protocol/sei-chain#5193": "merged:e80a9da44f77d91e5cd7589080c440f2a86f9191",
   "pull:sei-protocol/sei-chain#5194": "merged:a00339ac1ddc4b8ab712aa0e5283ef989eb16173",
+  "pull:sei-protocol/sei-chain#5228": "merged:7fe8aaa934b4e6e5e0fd3a975344ccfcf26b788d",
   "pull:sei-protocol/sips#14": "merged:b8cae03bbf91fafd3d811a349383ecce1b16b9b9",
   "pull:sei-protocol/sips#22": "merged:001aaae22845533d5d3a249e2769d0540c8b51bf",
   "pull:sei-protocol/sips#24": "merged:b62039b1a33603dd2812bdff4cf9337838592dcd",
@@ -699,7 +633,7 @@
   "pull:tempoxyz/tempo#9781": "merged:98b108c7beace70715e48deae9a7d9540b246d52",
   "pull:tempoxyz/tempo#9795": "merged:9b95fed0b5d90ff2ecf155c3ee03f5957aea7904",
   "pull:tempoxyz/tempo#9817": "merged:edbd0359379adb4a4d23b530bdd2422365033c4c",
-  "pull:tempoxyz/tempo#9857": "48cb1033bc2ce102d09c14896a965f16d8aa7fe3",
+  "pull:tempoxyz/tempo#9857": "00dd2757b3e81ea99ba879396fc18a486ff97558",
   "pull:tempoxyz/tempo#9866": "merged:dab7a2f73d7e31ec779430f4c8fc5a94a8b21c0a",
   "pull:theQRL/QRL#1824": "merged:e147fb421cee26ddb66f52b2dcd828187c19d477",
   "pull:theQRL/go-qrl#155": "merged:ac4f9a7f6b33ad9c75f01d87ff8c6f4d5da9e248",
@@ -716,7 +650,8 @@
   "pull:zcash/zips#1540": "merged:75696d5e8198d0deb534e95d628f5dd6415920f6",
   "pull:zcash/zips#1542": "merged:41d18962a8202f9a19ab1d5b3bd42da5c268be0c",
   "pull:zcash/zips#1586": "merged:63fbedc72c864ba8019da03ee43d3b1e6556b1f7",
-  "pull:zcash/zips#1590": "merged:09640c835cd05f00cf3ec27d9428f45c75f4a417"
+  "pull:zcash/zips#1590": "merged:09640c835cd05f00cf3ec27d9428f45c75f4a417",
+  "pull:zcash/zips#1629": "4295515a2cc87eabdb3dee745fc0f0702e00e15c"
  },
  "eprint": {
   "https://eprint.iacr.org/2026/3500": "2026-12-23",

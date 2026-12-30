@@ -41,6 +41,10 @@
    "snapshot": "https://web.archive.org/web/20261104234205/https://algorand.co/technology/pure-proof-of-stake",
    "date": "2026-11-04"
   },
+  "https://app.hyperliquid-testnet.xyz/explorer/address/0x5050a4f4b3f9338c3472dcc01a87c76a144b3c9c": {
+   "snapshot": "https://web.archive.org/web/20261230120200/https://app.hyperliquid-testnet.xyz/explorer/address/0x5050a4f4b3f9338c3472dcc01a87c76a144b3c9c",
+   "date": "2026-12-30"
+  },
   "https://aptos.dev/network/blockchain/gas-txn-fee": {
    "snapshot": "https://web.archive.org/web/20261203174559/https://aptos.dev/network/blockchain/gas-txn-fee",
    "date": "2026-12-03"
@@ -389,13 +393,49 @@
    "snapshot": "https://web.archive.org/web/20261221224623/https://docs.aztec.network/participate/token",
    "date": "2026-12-21"
   },
+  "https://docs.bnbchain.org/bnb-smart-chain/introduction/": {
+   "snapshot": "https://web.archive.org/web/20261124161101/https://docs.bnbchain.org/bnb-smart-chain/introduction/",
+   "date": "2026-11-24"
+  },
   "https://docs.canton.network/global-synchronizer/release-notes/splice": {
    "snapshot": "https://web.archive.org/web/20261203071032/https://docs.canton.network/global-synchronizer/release-notes/splice",
    "date": "2026-12-03"
   },
+  "https://docs.cardano.org/about-cardano/learn/ouroboros-overview": {
+   "snapshot": "https://web.archive.org/web/20261204114911/https://docs.cardano.org/about-cardano/learn/ouroboros-overview",
+   "date": "2026-12-04"
+  },
+  "https://docs.cardano.org/about-cardano/learn/pledging-rewards": {
+   "snapshot": "https://web.archive.org/web/20261218095455/https://docs.cardano.org/about-cardano/learn/pledging-rewards",
+   "date": "2026-12-18"
+  },
+  "https://docs.coredao.org/docs/Learn/core-token/tokenomics": {
+   "snapshot": "https://web.archive.org/web/20261229162158/https://docs.coredao.org/docs/Learn/core-token/tokenomics",
+   "date": "2026-12-29"
+  },
   "https://docs.coredao.org/docs/Learn/introduction/core-101": {
    "snapshot": "https://web.archive.org/web/20260418002010/https://docs.coredao.org/docs/Learn/introduction/core-101",
    "date": "2026-04-18"
+  },
+  "https://docs.cronos-pos.org/for-users/tokenomics-and-inflation": {
+   "snapshot": "https://web.archive.org/web/20261229162605/https://docs.cronos-pos.org/for-users/tokenomics-and-inflation",
+   "date": "2026-12-29"
+  },
+  "https://docs.cronos.com/cronos-chain-protocol/cronos-general-faq.md": {
+   "snapshot": "https://web.archive.org/web/20261229162715/https://docs.cronos.com/cronos-chain-protocol/cronos-general-faq.md",
+   "date": "2026-12-29"
+  },
+  "https://docs.cronos.com/cronos-chain-protocol/module_overview.md": {
+   "snapshot": "https://web.archive.org/web/20261203154050/https://docs.cronos.com/cronos-chain-protocol/module_overview.md",
+   "date": "2026-12-03"
+  },
+  "https://docs.dash.org/en/stable/docs/user/governance/using.html": {
+   "snapshot": "https://web.archive.org/web/20261229163018/https://docs.dash.org/en/stable/docs/user/governance/using.html",
+   "date": "2026-12-29"
+  },
+  "https://docs.dash.org/en/stable/introduction/features.html": {
+   "snapshot": "https://web.archive.org/web/20221206110308/https://docs.dash.org/en/stable/introduction/features.html",
+   "date": "2022-12-06"
   },
   "https://docs.ergoplatform.com/faq/": {
    "snapshot": "https://web.archive.org/web/20261013183140/https://docs.ergoplatform.com/faq/",
@@ -1283,6 +1323,8 @@
   "https://delvingbitcoin.org/t/2158": "2026-12-09",
   "https://developers.stellar.org/docs/build/quantum-readiness/choosing-a-setup": "2026-12-27",
   "https://developers.stellar.org/docs/networks/audits/stellar-core": "2026-12-25",
+  "https://discord.com/channels/799672011265015819/830075335084474390/1587718113036738571": "2026-12-30",
+  "https://discord.com/channels/799672011265015819/830075335084474390/1587756142036131851": "2026-12-30",
   "https://discourse.luncgoblins.com/t/486": "2026-12-23",
   "https://discourse.luncgoblins.com/t/640": "2026-12-23",
   "https://discrete.cash/": "2026-12-09",
@@ -1291,6 +1333,7 @@
   "https://docs.bnbchain.org/newl1/core-concepts/post-quantum-accounts/": "2026-12-23",
   "https://docs.bnbchain.org/newl1/get-started/network-info/": "2026-12-23",
   "https://docs.canton.network/global-synchronizer/release-notes/canton-releases/3-7-7": "2026-12-16",
+  "https://docs.decred.org/advanced/issuance/": "2026-12-30",
   "https://docs.iceroot.com/network/status/#announcements": "2026-12-29",
   "https://docs.kaia.io/llms.txt": "2026-12-09",
   "https://docs.minima.global/docs/run-a-node/minima-core": "2026-12-27",
