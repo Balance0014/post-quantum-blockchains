@@ -24654,7 +24654,7 @@
       "en": "Mainnet block 9,836,159 (archive node)",
       "zh": "主网第 9,836,159 个区块（归档节点）"
      },
-     "supports": "Archive node: the first block after the stop with a signed transaction, 2026-12-30 17:33 UTC."
+     "supports": "Archive node: the first block after the stop with holders' transactions, 2026-12-30 17:32 UTC."
     }
    ],
    "extra_sources": [
