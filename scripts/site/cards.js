@@ -444,7 +444,7 @@
       const tot = v.map((r) => r[0] + r[1] + r[2]), mx = Math.max(...tot, 1), raw = mx / 3, p10 = Math.pow(10, Math.floor(Math.log10(raw))), lg = Math.log10, night = C !== LIGHT; /* 0.7.60: the scale and the theme the reader has on the page */
       const stp = [1, 2, 5, 10].map((m) => m * p10).find((q) => q >= raw), top = f.log ? Math.pow(10, Math.ceil(lg(mx))) : Math.ceil(mx / stp) * stp, ticks = [];
       if (f.log) for (let t = 100; t <= top; t *= 10) ticks.push(t); else for (let t = 0; t <= top + 1e-9; t += stp) ticks.push(t);
-      const lab = (t) => t >= 1000 ? `${+(t / 1000).toFixed(1)}k` : String(t);
+      const lab = (t) => t >= 1e6 ? `${+(t / 1e6).toFixed(1)}M` : t >= 1000 ? `${+(t / 1000).toFixed(1)}k` : String(t);
       fnt(x, 500, px); const ml = Math.max(...ticks.map((t) => x.measureText(lab(t)).width)) + 14;
       /* the key, over the top left */
       let kx = B.X; const sw = Math.round(px * 0.8);

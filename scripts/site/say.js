@@ -426,9 +426,9 @@ const PQSay = (() => {
     home: big, eco,
     chain: (f) => chain(f.c, f.up), cmp: (f) => compare(f.cs), view, list, group, des: designer, news,
     scatter: (f) => ({ tone: "v", h: z(`你的币签一笔交易，[公钥和签名有多大]？`, `How large is [your coin's] public key and signature?`),
-      sub: f.m === "main" ? z(`主网在用的 ${f.n} 条链`, `${f.n} chains that use one on mainnet`) : z(`${f.n} 条链有公开尺寸数据`, `${f.n} chains with published sizes`), /* 0.7.60: the group picked on the page */
+      sub: f.m === "main" ? z(`主网在用、公开了尺寸的 ${f.n} 条链`, `${f.n} chains using one on mainnet, with published sizes`) : z(`${f.n} 条链有公开尺寸数据`, `${f.n} chains with published sizes`), /* 0.7.60: the group picked on the page */
       fig: { k: "scatter", pts: f.pts || [] },
-      t: f.m === "main" ? z(`你的币签一笔交易，公钥和签名有多大？主网在用抗量子签名的 ${f.n} 条链，放在一张图上。`, `How large is your coin's public key and signature? Compare the ${f.n} chains that use a post-quantum signature on mainnet.`)
+      t: f.m === "main" ? z(`你的币签一笔交易，公钥和签名有多大？主网在用抗量子签名、公开了尺寸的 ${f.n} 条链，放在一张图上。`, `How large is your coin's public key and signature? Compare published sizes from the ${f.n} chains that use a post-quantum signature on mainnet.`)
         : z(`你的币签一笔交易，公钥和签名有多大？${f.n} 条链有公开尺寸数据，放在一张图上。`, `How large is your coin's public key and signature? Compare published sizes from ${f.n} chains.`),
       q: z("点开看你的币落在哪：", "See where your coin sits:") }),
     sigs: (f) => { const n = nm(f.c), sch = f.sch || n, k = f.n || 0, std = f.std || 0, cb = f.cb ?? f.brk ?? 0, pre = f.pre || 0, s1 = k === 1 ? "" : "s";
