@@ -19,6 +19,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+import again as AGAIN  # noqa: E402
 REGISTER = ROOT / 'tests/fields_not_on_page.json'
 MONTHS = 'January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec'
 DATES = re.compile(r'\d{4}\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日|\d{4}-\d{2}-\d{2}'
@@ -59,6 +61,11 @@ def missing(site):
             fields[path] += 1
             # the audit's sentence, also a field of its own and looked for as such, is left out of the note that repeats it (0.7.60)
             once = {lang: x[lang].replace((c.get('audit') or {}).get(lang) or '\0', '') if path in ('chains.note', 'chains.four.watch') else x[lang] for lang in page}
+            if path == 'chains.x_talk[].summary':  # beside the writer's name and role the sentence stands without them (0.7.61)
+                once = next(AGAIN.bare(t, (c['name'], c.get('zh_name') or '')) for t in c['x_talk'] if t['summary'] is x)
+            if path == 'chains.milestones[].status':  # what the sentence of the row says already is left out of its state (scripts/again.py)
+                m = next(m for m in c['milestones'] if m.get('status') is x)
+                once = AGAIN.rest({**m, 'en': m['name']})['status'] or {'en': '', 'zh': ''}
             if not all(flat(once[lang]) in page[lang] for lang in page):
                 out[path].append(c['id'])
     return out, fields

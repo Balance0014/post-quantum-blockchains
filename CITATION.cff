@@ -7,12 +7,12 @@ authors:
     given-names: Balance
     alias: "@balance0014"
     website: "https://x.com/balance0014"
-version: 0.7.60
-date-released: 2026-12-30
+version: 0.7.61
+date-released: 2026-12-31
 url: "https://balance0014.github.io/post-quantum-blockchains/"
 repository-code: "https://github.com/Balance0014/post-quantum-blockchains"
 license: CC-BY-4.0
-abstract: "A continuously maintained, source-checked map of post-quantum cryptography in blockchains: a stage tracker website that rates each chain from stage 0 to 5 against primary sources (chains that need upgrading among the CoinGecko top 200, post-quantum native chains and pre-mainnet projects), a weekly network patrol, project deployments, signing parameters and charts generated from the data, and a Bitcoin migration research note. Each entry carries its own review date. Website: https://balance0014.github.io/post-quantum-blockchains/"
+abstract: "A continuously maintained, source-checked map of post-quantum cryptography in blockchains: a stage tracker website that rates each chain from stage 0 to 5 against primary sources (chains that need upgrading among the CoinGecko top 200, post-quantum native chains and pre-mainnet projects), a daily network check, project deployments, signing parameters and charts generated from the data, and a Bitcoin migration research note. Each entry carries its own review date. Website: https://balance0014.github.io/post-quantum-blockchains/"
 preferred-citation:
   type: data
   title: "Post-Quantum Blockchains"
@@ -21,7 +21,7 @@ preferred-citation:
       given-names: Balance
       alias: "@balance0014"
       website: "https://x.com/balance0014"
-  version: "v0.7.60"
+  version: "v0.7.61"
   year: 2026
   url: "https://balance0014.github.io/post-quantum-blockchains/"
-  notes: "Data version v0.7.60. Cite the date you checked the data, and the page address for one chain or chart."
+  notes: "Data version v0.7.61. Cite the date you checked the data, and the page address for one chain or chart."

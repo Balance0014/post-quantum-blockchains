@@ -7,8 +7,8 @@
    "group": "classical",
    "stage": 4,
    "theft": {
-    "en": "Elliptic-curve; on new Bonsai addresses, post-quantum. A proposal, not decided, would pause withdrawals from the old Sapling pool on 12 January 2027.",
-    "zh": "隐私池（屏蔽池）和旧地址用椭圆曲线，新的 Bonsai 地址用抗量子签名。有提案要在 2027-01-12 暂停从旧 Sapling 池转出，还没有定案。",
+    "en": "Elliptic-curve; on new Bonsai addresses, post-quantum. A proposal, not decided, would pause withdrawals from the old Sapling pool on 12 January 2027. Post-quantum proofs for the shielded pools are planned, targeted for January.",
+    "zh": "隐私池（屏蔽池）和旧地址用椭圆曲线，新的 Bonsai 地址用抗量子签名。有提案要在 2027-01-12 暂停从旧 Sapling 池转出，还没定案。屏蔽池计划换成抗量子证明，目标 1 月。",
     "src": [
      {
       "href": "https://github.com/zcash/zips/blob/13b8af0ef39562f030c1f3c258bf6a604c97273d/zips/zip-2005.md",
@@ -22,6 +22,13 @@
       "text": {
        "en": "the proposal",
        "zh": "提案"
+      }
+     },
+     {
+      "href": "https://zakura.com/pq/",
+      "text": {
+       "en": "the plan",
+       "zh": "计划"
       }
      }
     ]

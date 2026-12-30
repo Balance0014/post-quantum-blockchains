@@ -38,6 +38,7 @@ SLOTS = [
     ('card ha-plan', None),
     ('card ha-use', lambda c, lang: c['stage'] >= 4),  # 0.7.60: how many addresses, on every chain usable on mainnet; without a number it says why
     ('card ha-sig', None),
+    ('card ha-parts', None),  # 0.7.61: which parts are post-quantum
     ('card ha-next', 'some'),  # what comes next: there when somebody official said something or a date stands ahead
     ('card wy-foot', None),
     ('stale', 'some'),

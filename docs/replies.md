@@ -8,7 +8,7 @@ Chinese issues use the addresses under `/zh/`.
 > Thanks, {name} is now listed at stage {N} ({stage name}): https://balance0014.github.io/post-quantum-blockchains/chains/{id}/
 >
 > The stage follows the published rules (docs/stages.md); the page cites the source for each line. If the project ships
-> the next step, open a correction with the source and we will review it within 2 days.
+> the next step, open a correction with the source and we will reply within 2 days.
 >
 > Ready image for X or Telegram (pick the size, add your handle if you like, then Download):
 > https://balance0014.github.io/post-quantum-blockchains/make/?k=chain&c={id}
@@ -39,12 +39,12 @@ Chinese issues use the addresses under `/zh/`.
 ## Corrected
 
 > Fixed: {what changed}, from {source}. The page shows it now: https://balance0014.github.io/post-quantum-blockchains/chains/{id}/
-> {If the stage moved:} The stage change has a ready image for X and Telegram on the page for 7 days, and on /changes/.
+> {If the stage moved:} The stage change has a ready image for X and Telegram on the page and on /changes/ for 30 days.
 
 中文:
 
 > 已改：{改了什么}，依据 {出处}。页面已更新：https://balance0014.github.io/post-quantum-blockchains/zh/chains/{id}/
-> {阶段变了的话：}这次阶段变化 7 天内在链页和「最新进展」页都有发 X 和电报的现成图。
+> {阶段变了的话：}这次阶段变化 30 天内在链页和「最新进展」页都有发 X 和电报的现成图。
 
 Words: say "stage {N}" and the stage name only, never "certified", "secure", "rated" or "approved".
 

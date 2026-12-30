@@ -544,7 +544,7 @@ table.ledger{width:100%;border-collapse:separate;border-spacing:0;font-size:var(
 .latest.open .x{-webkit-line-clamp:unset;display:block}
 .more{font:inherit;font-size:var(--t-xs);font-weight:500;border:0;background:none;color:var(--accent-ink);padding:0;cursor:pointer}@media (hover:hover){.more:hover{text-decoration:underline}}
 .empty{padding:var(--sp-10) var(--sp-6);text-align:center;color:var(--ink-2)}
-.empty .ei{display:grid;gap:var(--sp-3);justify-items:center}
+.empty .ei{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-3);justify-items:center;word-break:break-word;overflow-wrap:anywhere}
 .empty b{font-family:var(--f-display);font-size:var(--t-lg);color:var(--ink)}
 /* table rows become cards below 980px */
 @media (max-width:980px){
@@ -2424,7 +2424,7 @@ a.dz-pl:focus-visible{color:var(--accent-ink);text-decoration-color:currentColor
 @media (max-width:640px){.prose .nums{grid-template-columns:minmax(0,1fr);gap:8px}.prose .nums a{grid-template-columns:7em minmax(0,1fr);align-items:center;gap:0 12px;padding:12px}.nums b{font-size:20px}}
 .prose .tb-f{width:100%;border-collapse:collapse;font-size:var(--t-sm);line-height:1.5;margin:0}
 .tb-f th,.tb-f td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-top:1px solid var(--line-2);font-weight:400;overflow-wrap:break-word}.tb-f :is(td,th) *{overflow-wrap:inherit} /* a column is as wide as its longest word: 'source' stood on two lines */
-.tb-f thead th{border-top:0;padding-top:0;color:var(--ink-3)}
+.cum-t thead th,.tb-f thead th{border-top:0;padding-top:0;color:var(--ink-3)}
 @media (min-width:761px){.tb-5 td:nth-child(4),.tb-5 th:nth-child(4),.tb-3 tr>:last-child{min-width:7em}}.tb-f tbody th{font-weight:600;min-width:9em}.tb-3 tbody th{width:32%}.tb-f tr>:last-child{padding-right:0}.tb-f small{display:block;font-size:inherit;font-weight:400;color:var(--ink-3)}.tb-f tr:target{background:var(--accent-soft)}
 /* 0.7.56: tables of one coin or chain at a time (addresses, who receives them, ML-DSA) and the topics; their columns are set, so tables under each other line up */
 .tb-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;margin-top:6px}.tb-two b{font-weight:600}.prose .tb-two p{margin:2px 0 0;color:var(--ink-2)}
@@ -2800,24 +2800,24 @@ html.bt .entries .entry > .en-n{min-width:0}
 .sigtab thead th{padding:4px 0;font-size:13px;font-weight:500;color:var(--ink-3);text-transform:none;letter-spacing:0;background:none}
 .sigtab :is(th,td):nth-child(n+2){width:7.2em;padding-left:var(--sp-3);text-align:right;font-variant-numeric:tabular-nums}
 .sigtab .sig-g th{padding:16px 0 4px;font-size:13px;font-weight:600;color:var(--ink-2)}.sigtab .sig-r td{border-top:1px solid var(--line)}
-.sigtab .sg-n{display:block;font-weight:600;overflow-wrap:anywhere}.sg-s{display:block;margin-top:2px;font-size:13px;line-height:20px;color:var(--ink-3);overflow-wrap:anywhere}.sg-c{font-weight:500;color:var(--ink-2)}.sg-0{font-family:var(--f-body);font-size:13px;color:var(--ink-3)}
-.sigtab .sig-n td{padding:0 0 10px;text-align:left;font-size:14px;line-height:22px;color:var(--ink-2);padding-right:max(0px,calc(100% - var(--read)))}
-.sig-u{padding-top:10px;border-top:1px solid var(--line);font-size:14px;line-height:22px;color:var(--ink-2)}.sig-u p{margin:0 0 8px;max-width:var(--read)}
+.sigtab .sg-n{display:block;font-weight:600;overflow-wrap:anywhere}.sg-s{display:block;margin-top:2px;font-size:13px;line-height:1.5385;color:var(--ink-3);overflow-wrap:anywhere}.sg-c{font-weight:500;color:var(--ink-2)}.sg-0{font-family:var(--f-body);font-size:13px;color:var(--ink-3)}
+.sigtab .sig-n td{padding:0 0 10px;text-align:left;font-size:14px;line-height:1.5714;color:var(--ink-2);padding-right:max(0px,calc(100% - var(--read)))}
+.sig-u{padding-top:10px;border-top:1px solid var(--line);font-size:14px;line-height:1.5714;color:var(--ink-2)}.sig-u p{margin:0 0 8px;max-width:var(--read)}
 .sigtab a,.sig-u a{display:inline!important;min-height:0!important;position:relative}.sigtab a::after,.sig-u a::after{content:"";position:absolute;inset:50% -4px auto;height:44px;transform:translateY(-50%)}
-@media (max-width:640px){.sigtab :is(th,td):nth-child(n+2){width:5.4em;padding-left:var(--sp-2)}}
+@media (max-width:640px){.sigtab :is(th,td):nth-child(n+2){width:5.4em;padding-left:var(--sp-2)}.sigtab td.mono,.sigtab td.mono .nb-w{white-space:normal}} /* with larger text a range of sizes breaks at its dash instead of pushing the table out */
 @media (max-width:360px){.sigtab{font-size:14px}.sigtab .sg-n{overflow-wrap:break-word;letter-spacing:-.01em}.sigtab :is(th,td):nth-child(n+2){width:4.7em;padding-left:4px}} /* the narrowest phone: "leanSPHINCS" stays whole */
-.xcb .xc-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3);max-width:640px;margin:var(--sp-2) 0 var(--sp-3)}.xc-k b{display:block;font:600 24px/1.25 var(--f-display);font-variant-numeric:tabular-nums}.xc-k span{font-size:13px;line-height:20px;color:var(--ink-3)}
+.xcb .xc-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3);max-width:640px;margin:var(--sp-2) 0 var(--sp-3)}.xc-k b{display:block;font:600 24px/1.25 var(--f-display);font-variant-numeric:tabular-nums}.xc-k span{font-size:13px;line-height:1.5385;color:var(--ink-3)}
 .xc-f{margin:0}.xc-f svg{display:block;width:100%;height:150px;border-bottom:1px solid var(--line-2)}.xcbar{fill:var(--accent)}.xcbar-o{opacity:.4}
 .xc-top{position:relative;height:0}.xc-top span{position:absolute;top:0;transform:translateX(-50%);font-size:12px;font-variant-numeric:tabular-nums;color:var(--ink-2)}
 .xc-ax{display:flex;justify-content:space-between;margin-top:4px;font-size:12px;color:var(--ink-3)}.xc-few{margin:0}
-.pvs h3{margin:var(--sp-3) 0 0;font-size:13px;font-weight:600;color:var(--ink-3)}.ev-b .pvs ul.src{display:block;padding:0;list-style:none;font-size:15px}.ev-b .pvs ul.src li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-3);padding:10px 0;border-top:1px solid var(--line);line-height:22px}
+.pvs h3{margin:var(--sp-3) 0 0;font-size:13px;font-weight:600;color:var(--ink-3)}.ev-b .pvs ul.src{display:block;padding:0;list-style:none;font-size:15px}.ev-b .pvs ul.src li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-3);padding:10px 0;border-top:1px solid var(--line);line-height:1.4667}
 .ev-b .pvs li a{white-space:nowrap}.pv-w{text-align:right;max-width:11em}.ev-b .pvs ul.src li.pv-b{grid-template-columns:8.5em minmax(0,1fr)}.pvs .pv-t{max-width:var(--read)}.pv-b .pv-t{color:var(--ink-3)}.pv-b .pv-w{max-width:none;text-align:left}.ev-b .pvs li.pv-b a{white-space:normal;margin-right:10px}
 .xt-hh{margin:var(--sp-4) 0 var(--sp-2);font-size:var(--t-md)}
 .nwf{margin:0 0 var(--sp-4)}.nwf .search{position:relative;display:block;max-width:560px}.nwf .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--ink-3);pointer-events:none}
 .nwf input{width:100%;height:48px;padding:0 14px 0 42px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);color:var(--ink);font:400 16px/1.4 var(--f-body)}
 .page.nw-on>:not(.issue,.nwf,.nw-r,.vh){display:none!important}
 .nw-r{max-width:var(--read);overflow-wrap:anywhere}.nw-r .nw-s{margin:var(--sp-4) 0 var(--sp-2);font-size:var(--t-md)}.nw-c{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);margin:0 0 var(--sp-2)}.nw-c a{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:44px}
-.nw-l{margin:0;padding:0;list-style:none}.nw-i{padding:12px 0;border-top:1px solid var(--line)}.nw-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 4px;font-size:13px;color:var(--ink-3)}.nw-h a{display:inline-flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none;font-size:15px}.nw-w{display:inline-flex;align-items:center;gap:4px}.nw-t{margin:0;font-size:15px;line-height:24px}.nw-no{margin:0 0 var(--sp-2)}
+.nw-l{margin:0;padding:0;list-style:none}.nw-i{padding:12px 0;border-top:1px solid var(--line)}.nw-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 4px;font-size:13px;color:var(--ink-3)}.nw-h a{display:inline-flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none;font-size:15px}.nw-w{display:inline-flex;align-items:center;gap:4px}.nw-t{margin:0;font-size:15px;line-height:1.6}.nw-no{margin:0 0 var(--sp-2)}
 .fd-nw .fd-nt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fd-nw time{flex:none;font-size:12px;color:var(--ink-3)}
 .mk-team{margin-top:var(--sp-6);padding-top:var(--sp-4);border-top:1px solid var(--line)}.mk-team h2{margin:0 0 var(--sp-2);font-size:var(--t-md)}.mk-team p{margin:0 0 var(--sp-3)}.mk-tf{display:flex;gap:var(--sp-2);max-width:480px}.mk-tf .search{flex:1;min-width:0}
 .sigs-sum{margin:0 0 var(--sp-2);line-height:1.5}
@@ -2927,7 +2927,7 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 .us-n0 b{font-size:22px;line-height:1.35}.us-b,.us-no{margin:4px 0 0;font-size:15px;line-height:1.6;color:var(--ink-2)}.us-w{margin:var(--sp-2) 0 0;font-size:14px;line-height:1.6;color:var(--ink-3)}.us-s{margin:4px 0 0;font-size:14px}
 .us-f{max-width:640px;margin-top:var(--sp-3)}.us-f svg{height:96px}.us-f polygon{fill:var(--accent);opacity:.16}.us-f polyline{fill:none;stroke:var(--accent);stroke-width:2;vector-effect:non-scaling-stroke}
 .us-h3{font-size:16px;margin:var(--sp-5) 0 0}.us-l{list-style:none;margin:0;padding:0}.us-l li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 var(--sp-3);align-items:center;padding:var(--sp-2) 0;border-bottom:1px solid var(--line);margin:0}
-.us-l b{font-variant-numeric:tabular-nums}.us-l small{grid-column:1/-1;font-size:13px;line-height:20px;color:var(--ink-3)}.us-x{margin-top:var(--sp-4)}
+.us-l b{font-variant-numeric:tabular-nums}.us-l small{grid-column:1/-1;font-size:13px;line-height:1.5385;color:var(--ink-3)}.us-x{margin-top:var(--sp-4)}.us-w{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);margin-top:var(--sp-2)}
 /* 0.7.29 breathing room (12-22 review): the text people read is 15px on a phone and 16px from 641px up; tables, chips and labels keep their sizes.
    Spacing here uses only 4, 8, 12, 16, 24, 32, 48. */
 .progress-body .ev,.progress-body p,.prose p,.prose li,.dsec > p,.xtalk p{font-size:15px;line-height:1.6}
@@ -2962,6 +2962,7 @@ section.hs h2{font-size:var(--t-xl);line-height:1.35;margin:0 0 var(--sp-3)}
 .hs-k{margin:0;max-width:75ch;font-size:16px;line-height:1.65;color:var(--ink);overflow-wrap:anywhere}
 .hs-f{margin:var(--sp-3) 0 0;display:grid;gap:8px;font-size:15px;line-height:1.6}
 .hs-f>div{display:grid;grid-template-columns:minmax(0,192px) minmax(0,1fr);gap:0 var(--sp-4)}
+.pt-t{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6}.pt-t :is(th,td){padding:var(--sp-2) 0;border-top:1px solid var(--line);vertical-align:top;text-align:left}.pt-t tr:first-child>*{border-top:0;padding-top:0}.pt-t th{width:208px;padding-right:var(--sp-4);font-weight:400;color:var(--ink-3)}.pt-t td{color:var(--ink-2);overflow-wrap:anywhere}
 .hs-f dt{color:var(--ink-3)}.hs-f dd{margin:0;color:var(--ink-2)}
 .calls{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-3);font-size:15px;line-height:1.65;color:var(--ink-2)}
 .calls li{max-width:min(75ch,var(--read));overflow-wrap:anywhere}.calls b{color:var(--ink)}.calls .due{color:var(--ink);font-weight:600}
@@ -2970,7 +2971,7 @@ section.hs h2{font-size:var(--t-xl);line-height:1.35;margin:0 0 var(--sp-3)}
 .tl .body{max-width:var(--read)}.tl .l1{display:block}.tl .txt,.tl-src,.tl-d{display:inline}.tl-src{white-space:nowrap}.tl-d p{white-space:normal;word-break:normal}.tl-d>summary{list-style:none;display:inline-grid;place-items:center;width:38px;height:28px;margin-block:-8px;vertical-align:middle;color:var(--ink-3);cursor:pointer;position:relative}.tl-d>summary::after{content:"";position:absolute;inset:-8px -6px -8px 0}.tl-d>summary::-webkit-details-marker{display:none}.tl-d[open]>summary .chev{transform:rotate(180deg)}@supports (-moz-appearance:none){.tl-d[open]{display:contents}} /* Firefox made the opened text as wide as its longest line, and the page with it */.tl-d p{margin:8px 0 0;color:var(--ink-3);font-size:var(--t-base)}
 .folds{display:grid;border-top:1px solid var(--line)}.folds>.dsec{border-bottom:1px solid var(--line);margin:0;padding:0}.folds>.dsec>details>summary{min-height:56px;display:flex;align-items:center}.folds>.dsec>details>summary h2{font-size:18px}.folds .ev-b{padding-bottom:var(--sp-5)}
 .sig-more{margin-top:var(--sp-2)}
-@media (max-width:640px){section.hs h2{font-size:20px}.hs-f>div{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){section.hs h2{font-size:20px}.hs-f>div{grid-template-columns:minmax(0,1fr)}.pt-t th{width:6.5em}}
 
 /* 0.7.31: text at 150% on a phone (a page 268px wide) and the narrowest phones: one rule for the whole site. Nothing holds its line any more, nothing in a row or a grid keeps
    more room than the page has; a box that scrolls sideways by itself (a wide table, code) goes on doing so. tests/e2e/large-text.spec.js looks at every page type */

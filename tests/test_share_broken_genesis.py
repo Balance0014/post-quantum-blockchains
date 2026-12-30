@@ -62,7 +62,6 @@ class BrokenGenesis(unittest.TestCase):
     def test_a_page_whose_genesis_could_not_be_read_claims_nothing_about_it(self):
         """0.7.40, Quantaureum: "from genesis could not be checked" stood on the page, "since its first block" in the text sent with its
         link and "since launch" in step 5"""
-        self.assertIn('quantaureum', self.unread)
         for cid in self.unread:
             for lang, bad in (('en', r'since launch|since its first block|Never needed'), ('zh', r'上线起|从第一个区块起就|从第一个区块起一直')):
                 html = ((self.site / 'chains' if lang == 'en' else self.site / 'zh' / 'chains') / cid / 'index.html').read_text(encoding='utf-8')

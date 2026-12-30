@@ -51,6 +51,7 @@ def groups(site='_site', part=None):
         ],
         'site': [
             ('The built pages keep the rules of the site (withdrawn pages, page descriptions)', py('validate.py', '--site', site)),
+            ('No link, form or picture names an empty address', py('empty_attrs.py', site)),
             ('No page got denser than the recorded baseline', py('density.py', '--site', site, '--all', '--baseline', 'tests/density_baseline.json')),
             ('English pages have no Chinese; Chinese pages use Latin script only for names', py('lang_purity.py', '--site', site)),
             ('Every outlet names the repository and @balance0014', py('credit_check.py', '--site', site)),

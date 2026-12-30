@@ -2,6 +2,25 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.61 — December 31, 2026
+
+Which parts of each chain are post-quantum, and pages in fewer words. No chain's stage changes.
+
+- Chain pages: a new block says which parts use post-quantum cryptography, one row a part. Transfers and making blocks stand on every chain; contracts, links between nodes and privacy where a source supports a row. 146 chains, 373 rows, each with its source.
+- Zcash: Hinoki, a plan for post-quantum proofs in the shielded pools, announced on 29 December.
+- Seven post-quantum native chains cite launch-day code or the first transaction for "by default from the first block".
+- Chain pages, topics and rules say a thing once and in fewer words, in both languages. Facts and sources stay.
+- Data page: `quiet` means blocks are made but the main repository had no commits in 90 days; `stalled` was missing from the list. An empty weekly count of posts means that a day is missing, 0 that none were found.
+- Methods: which release counts as the latest, when exposed coins have a row, and when an entry is flagged as old now match what the site does.
+- Updates: the table of stage changes covers the 90 days to the day it ends.
+- The page for a wrong address changes the browser bar's colour with the day and night switch.
+- The Chinese README opens the Chinese forms.
+- A screen says a number, a button or a sentence once.
+- Every hour the chains that take post-quantum signatures on mainnet are read for new blocks; one that stops says so on its page, with the last block and its day.
+- An entry of the updates opened by its link is shared as that entry.
+- Posts on X about a coin: the chart names the days counted above it.
+- A statement by a third party is tagged as its maker's, not the project's.
+
 ## 0.7.60 — December 30, 2026
 
 One search over everything that happened, chain pages with the answers in the open, and Bittensor's mainnet stop. No chain's stage changes.
@@ -17,7 +36,7 @@ One search over everything that happened, chain pages with the answers in the op
 - The badge for a project's own site moved to "Make an image"; old addresses open the badge code.
 - Phones: the day and night switch stands in the header. A swipe in the middle of a page no longer goes back; the edge of the screen does.
 - Compare with one chain left no longer lists that chain among the others.
-- How many addresses hold or have switched to post-quantum signatures, on the page of each chain usable on mainnet and in one list: 21 chains have a number, each with its day, its source and how far it was checked. It is read again every day.
+- How many addresses hold or have switched to post-quantum signatures, on the page of each chain usable on mainnet and in one list: 22 chains have a number, each with its day and how far it was checked; 16 link to a page that shows the same number, for the other 6 the way of counting is written. Where there is no number, the page says why: not public, being counted, or not available.
 - Topics: a cover drawn from the data, the question and its answer on each card; the articles have one narrow column, larger text, and the date and minutes to read under the title.
 - Charts: a shared, saved or copied chart follows day and night and the period picked. The archived and cited copies stay light.
 - Milestones: the image, the CSV file and the link keep the period on the screen.

@@ -152,7 +152,11 @@ test('the count and its copy icon have room beside Compact at phone widths', asy
 test('a key pressed just before the filter sheet grows is chosen all the same', async ({ page, u, phone }) => {
   test.skip(!phone, 'the filters are a sheet on a phone only');
   await page.goto(u('')); await page.locator('#fopen').click(); await settle(page);
-  const b = page.locator('#fsheet .fbtn[data-k="cons"]:not([data-v=""]):not([hidden])').last();
+  /* the further filters start folded (0.7.60) and stand open when one of them is set: the sheet is small again the second time */
+  await page.locator('#fsheet .moref > summary').click(); await settle(page); await page.locator('#fsheet .fbtn[data-k="cat"]:not([data-v=""])').first().click();
+  await page.locator('#fsheet .fs-x').click(); await expect(page.locator('#fsheet')).not.toHaveClass(/open/); await settle(page);
+  await page.locator('#fopen').click(); await settle(page);
+  const b = page.locator('#fsheet .fbtn[data-k="cons"]:not([data-v=""]):not([hidden]):not([aria-disabled="true"])').last();
   await expect(page.locator('#fsheet')).not.toHaveClass(/tall/);
   await b.click({ delay: 300 });
   await expect(page.locator('#fsheet')).toHaveClass(/tall/); await expect(b).toHaveAttribute('aria-pressed', 'true');
