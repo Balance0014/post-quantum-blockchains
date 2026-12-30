@@ -10203,8 +10203,8 @@
    "last_reviewed": "2026-12-24",
    "migration": {
     "value": "native",
-    "en": "No classical-key coins: addresses have signed with Rainbow since the 2018 genesis. Only coins at addresses from before 1 Feb 2023 have to be moved to a new address.",
-    "zh": "没有传统密钥下的币：自 2018 年创世起，地址都用 Rainbow 签名。只有 2023-02-01 升级前的旧地址里的币要转到新地址。",
+    "en": "No classical-key coins: addresses have signed with Rainbow since the 2018 genesis. Coins at addresses from before 1 Feb 2023 keep their old keys until they are moved to a new address.",
+    "zh": "没有传统密钥下的币：自 2018 年创世起，地址都用 Rainbow 签名。2023-02-01 升级前的旧地址，里面的币转到新地址后才换成新密钥。",
     "source_url": "https://github.com/abcmint/abcmint/blob/f7393c2121e3bd00775a5cc0e30c2071fa3d965e/src/key.cpp#L37-L88",
     "grade": "primary",
     "date": "2018-06-18"
