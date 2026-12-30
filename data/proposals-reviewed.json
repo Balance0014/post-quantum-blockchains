@@ -200,6 +200,8 @@
   "https://github.com/sei-protocol/axion/pull/626": "2026-12-30: merged in Axion, the second client, where the post-quantum code stays an extra build option; the page says so, and says that sei-chain, which runs the network, has none for accounts.",
   "https://github.com/sei-protocol/axion/pull/629": "2026-12-30: merged in Axion, the second client, where the post-quantum code stays an extra build option; the page says so, and says that sei-chain, which runs the network, has none for accounts.",
   "https://github.com/dashpay/dash/pull/8652": "2026-12-30: merged into develop; a text format for describing the post-quantum outputs of DIP 202, which the data already has; no new scheme.",
-  "https://github.com/iotexproject/iotex-core/pull/5150": "2026-12-30: merged; wipes key seeds more strictly and adds tests; no new scheme and nothing switched on."
+  "https://github.com/iotexproject/iotex-core/pull/5150": "2026-12-30: merged; wipes key seeds more strictly and adds tests; no new scheme and nothing switched on.",
+  "https://github.com/sei-protocol/axion/pull/619": "2026-12-30: merged in Axion, the second client; validators sign their network addresses for each post-quantum epoch; no change for accounts or for sei-chain.",
+  "https://github.com/discretecoin/discrete/pull/74": "2026-12-30: merged; how the wallet history labels mining rewards; no change to signatures or consensus."
  }
 }
