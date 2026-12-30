@@ -3204,9 +3204,9 @@ html.js:not([data-app="failed"]) .page[data-v="s"] [data-rel]{display:none}
 /* ---------- topics (0.7.60): cards with a cover, and each topic as an article ---------- */
 .tp-cv{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;border:1px solid var(--line)}
 .page.tpp .prose{gap:48px}.page.tpp .prose>#all{margin-bottom:-48px}.page.tpp .prose>h1{font-size:44px;line-height:1.2;letter-spacing:-.02em;max-width:none}
-/* the air of the approved sample: above the title, between the lines of an article's head, around its cover */
-@media (min-width:641px){.page:is(.tpp,.art){padding-top:48px}.art .prose>.art-k{margin:16px 0 0}.art .prose>:is(.lede,.qls-lead){margin-block:16px 24px}.art .prose>.art-by{margin-bottom:16px}.art .prose>.tp-cv{margin:12px 0 32px}.art .prose>h2{margin-top:48px}}
-@media (max-width:640px){.page.tpp{padding-top:24px}}
+/* the air of the approved sample (not above the list's title: the menu's pages keep theirs in one place): above an article, between the lines of an article's head, around its cover */
+@media (min-width:641px){.page.art{padding-top:48px}.art .prose>.art-k{margin:16px 0 0}.art .prose>:is(.lede,.qls-lead){margin-block:16px 24px}.art .prose>.art-by{margin-bottom:16px}.art .prose>.tp-cv{margin:12px 0 32px}.art .prose>h2{margin-top:48px}}
+
 .prose .tpc{list-style:none;margin:0;padding:0;max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 32px}.prose .tpc>li{max-width:none;display:grid;font-size:inherit}
 .tpc-a{display:block;color:inherit;text-decoration:none;border-radius:12px}.tpc-a:focus-visible{outline-offset:6px;border-radius:12px}
 .tpc-k{display:block;margin:16px 0 4px;font-size:15px;line-height:1.4;font-weight:500;color:var(--accent-ink)}.prose .tpc h2{margin:0;font-size:21px;line-height:1.35;letter-spacing:0;max-width:none}
