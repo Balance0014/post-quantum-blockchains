@@ -394,6 +394,12 @@
   "https://www.naox.org/blog/naox-pre-mainnet-passes-one-million-blocks": "NaoX Pre-Mainnet Passes One Million Cumulative Blocks",
   "https://secret.zone/blog/secret-network-v2-0/": "Secret Network v2.0 (Secret3)",
   "https://secret.zone/docs/v2-upgrade/user-unwrap-checklist": "Secret Network v2.0: unwrap checklist",
-  "https://secret.zone/docs/v2-upgrade/validator-pqc-key-rotation": "Secret Network v2.0: validator key rotation"
+  "https://secret.zone/docs/v2-upgrade/validator-pqc-key-rotation": "Secret Network v2.0: validator key rotation",
+  "https://injective.com/blog/injective-launches-frontier-post-quantum-finance-goes-live-on-testnet": "Injective launches Frontier (testnet)",
+  "https://tm.frontier.injective.dev/status": "Frontier testnet: node status",
+  "https://faucet.frontier.injective.dev": "Frontier testnet: faucet",
+  "https://testnet.explorer.zano.org/transaction/1fd4674088123606d1360478b63baf5eb1aed4ff96ec4fe11116f359c0becd4e": "Zano testnet: transaction signed with SLH-DSA",
+  "https://t.me/hyperliquid_announcements/613": "Hyperliquid announcements, 29 December 2026",
+  "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint": "Hyperliquid docs: info endpoint"
  }
 }
