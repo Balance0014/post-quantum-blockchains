@@ -932,9 +932,26 @@
      "pattern": "SLH-?DSA|post-quantum|userAuthState",
      "since": "2026-12-22",
      "label": "release of Hyperliquid's Python SDK whose notes name SLH-DSA",
-     "next": "stage 3 path: look for an address on the testnet with such a key set and an action it signed afterwards"
+     "next": "stage 4 path: read whether the release opens SLH-DSA keys on mainnet"
     }
-   ]
+   ],
+   "holds": {
+    "network": "HyperCore testnet",
+    "probes": [
+     {
+      "type": "json",
+      "url": "https://api.hyperliquid-testnet.xyz/info",
+      "method": "POST",
+      "body": {
+       "type": "userAuthState",
+       "user": "0x5050a4f4b3f9338c3472dcc01a87c76a144b3c9c"
+      },
+      "path": "slhPubKey",
+      "op": "exists",
+      "label": "a testnet address has an SLH-DSA key set"
+     }
+    ]
+   }
   },
   "x-layer": {
    "probes": [
@@ -1047,20 +1064,25 @@
   "zano": {
    "probes": [
     {
-     "type": "zano_gateway",
-     "url": "https://testnet.explorer.zano.org/api",
-     "blocks": 2000,
-     "label": "testnet has a Gateway transaction",
-     "next": "see whether its signature is SLH-DSA; a post-quantum transaction on testnet is a stage 3 candidate"
-    },
-    {
-     "type": "github_path",
+     "type": "github_release",
      "repo": "hyle-team/zano",
-     "path": "src/crypto/pq.cpp",
-     "label": "the post-quantum signature code reaches the default branch",
-     "next": "the code is merged; re-read pq_code and the stage"
+     "pattern": "SLH-?DSA|post-quantum|HF ?8|hard ?fork 8",
+     "since": "2026-12-30",
+     "label": "Zano release whose notes name SLH-DSA or hard fork 8",
+     "next": "stage 4 path: read whether mainnet Gateway addresses are back and accept SLH-DSA keys"
     }
-   ]
+   ],
+   "holds": {
+    "network": "Zano testnet",
+    "probes": [
+     {
+      "type": "zano_gateway",
+      "url": "https://testnet.explorer.zano.org/api",
+      "blocks": 2000,
+      "label": "testnet has a Gateway transaction"
+     }
+    ]
+   }
   },
   "cronos": {
    "probes": [
@@ -1486,6 +1508,32 @@
       "unit": "ms",
       "max_h": 6,
       "label": "testnet 14 produces blocks"
+     }
+    ]
+   }
+  },
+  "injective": {
+   "probes": [
+    {
+     "type": "json",
+     "url": "https://sentry.lcd.injective.network/cosmos/auth/v1beta1/params",
+     "method": "GET",
+     "path": "params.sig_verify_cost_mldsa65",
+     "op": "exists",
+     "label": "Injective mainnet settings carry an ML-DSA-65 account signature cost",
+     "next": "stage 4 path: read whether mainnet accounts can sign with ML-DSA-65"
+    }
+   ],
+   "holds": {
+    "network": "Frontier",
+    "probes": [
+     {
+      "type": "json",
+      "url": "https://tm.frontier.injective.dev/genesis",
+      "method": "GET",
+      "path": "result.genesis.app_state.auth.params.sig_verify_cost_mldsa65",
+      "op": "exists",
+      "label": "Frontier settings carry an ML-DSA-65 account signature cost"
      }
     ]
    }

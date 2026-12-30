@@ -269,11 +269,17 @@
      "url": "https://t.me/hyperliquid_announcements/606",
      "zh": "宣布向抗量子密码学过渡。",
      "en": "Announced a move to post-quantum cryptography."
+    },
+    "2": {
+     "date": "2026-12-20",
+     "url": "https://github.com/hyperliquid-dex/slh-auth-example",
+     "en": "Example code and documentation set out optional SLH-DSA keys.",
+     "zh": "示例代码和文档写明了可选的 SLH-DSA 密钥。"
     }
    },
    "need": {
-    "zh": "核实到公开测试网上真能用抗量子密钥授权转账",
-    "en": "Proof that a post-quantum key can authorize a transfer on the public testnet"
+    "en": "A mainnet release with these keys, after the technical proposal",
+    "zh": "先公布技术提案，再发布支持这种密钥的主网版本"
    },
    "targets": [
     {
@@ -291,7 +297,8 @@
     "covers": "accounts"
    },
    "now": {
-    "date": "2026-12-20"
+    "date": "2026-12-29",
+    "url": "https://t.me/hyperliquid_announcements/613"
    }
   },
   "zcash": {
@@ -2269,35 +2276,37 @@
    }
   },
   "zano": {
-   "targets": [
-    {
-     "date": "2026-12-28",
-     "due": "testnet",
-     "zh": "Gateway 地址密钥上测试网",
-     "en": "Gateway keys on testnet",
-     "set_by": "team",
-     "url": "https://blog.zano.org/zanos-post-quantum-roadmap/",
-     "checked": true,
-     "say": {
-      "zh": "2026-12-22 这一周",
-      "en": "Week of 22 Dec 2026"
-     }
-    }
-   ],
    "code": {
     "state": "merged",
     "covers": "accounts",
     "url": "https://github.com/hyle-team/zano/commit/de8ad4c54814b41702c0f960ad61b912a9acac85"
    },
-   "proposal": {
-    "kind": "plan",
-    "url": "https://blog.zano.org/zanos-post-quantum-roadmap/"
-   },
    "now": {
-    "date": "2026-12-06",
-    "url": "https://github.com/hyle-team/zano/commit/788d37bb0e37963186ab33b5bd161eb8ce18fe69",
-    "en": "SLH-DSA code appeared on an experimental branch; the roadmap followed on 22 December 2026. The code is in the development branch, not in a release.",
-    "zh": "实验分支里出现 SLH-DSA 代码，2026-12-22 公布路线图。代码已进开发主线，还没有随版本发布。"
+    "date": "2026-12-30",
+    "url": "https://testnet.explorer.zano.org/transaction/1fd4674088123606d1360478b63baf5eb1aed4ff96ec4fe11116f359c0becd4e",
+    "en": "A Gateway address on the testnet spent coins with only an SLH-DSA signature. Mainnet has none.",
+    "zh": "测试网上一个 Gateway 地址只用 SLH-DSA 签名就花出了测试币。主网还没有。"
+   },
+   "path": {
+    "1": {
+     "date": "2026-12-22",
+     "url": "https://blog.zano.org/zanos-post-quantum-roadmap/",
+     "en": "Zano published its post-quantum roadmap.",
+     "zh": "Zano 发布抗量子路线图。"
+    }
+   },
+   "undated": {
+    "2": {
+     "en": "No separate proposal; the code went to the testnet.",
+     "zh": "没有单独的提案，代码直接上了测试网。"
+    }
+   },
+   "need": {
+    "en": "A release that brings these keys to mainnet, after the independent audit of Gateway addresses",
+    "zh": "做完 Gateway 地址的独立审计，再发布把这种密钥带上主网的版本"
+   },
+   "plan": {
+    "url": "https://blog.zano.org/zanos-post-quantum-roadmap/"
    }
   },
   "mina": {
@@ -2385,8 +2394,8 @@
   },
   "injective": {
    "need": {
-    "en": "A technical specification from the team, or Frontier open to the public",
-    "zh": "团队发布技术规范，或测试网 Frontier 向公众开放"
+    "en": "The mainnet migration plan, then a mainnet upgrade that turns the signatures on",
+    "zh": "主网迁移方案，再加一次打开新签名的主网升级"
    },
    "code": {
     "state": "not_public"
@@ -2396,10 +2405,24 @@
     "url": "https://injhub.com/proposal/729/"
    },
    "now": {
-    "date": "2026-12-04",
-    "url": "https://x.com/injective/status/2128854796216226150",
-    "en": "Injective said accounts and consensus are to use ML-DSA-65 signatures. An on-chain vote backed a public testnet for them on 27 December; no code is public.",
-    "zh": "官方号写明，账户和共识的签名都要换成 ML-DSA-65。公开测试网 12 月 27 日获链上投票通过；代码没有公开。"
+    "date": "2026-12-29",
+    "url": "https://injective.com/blog/injective-launches-frontier-post-quantum-finance-goes-live-on-testnet",
+    "en": "A public testnet, Frontier, opened with ML-DSA-65 signatures. Mainnet has none, and no date is given.",
+    "zh": "公开测试网 Frontier 开放，能用 ML-DSA-65 签名。主网还没有，也没给日期。"
+   },
+   "path": {
+    "1": {
+     "date": "2026-12-23",
+     "url": "https://injhub.com/proposal/729/",
+     "en": "A member of the Injective Labs team put a post-quantum testnet to an on-chain vote.",
+     "zh": "Injective Labs 的一名团队成员把抗量子测试网提交链上投票。"
+    }
+   },
+   "undated": {
+    "2": {
+     "en": "No technical specification was published; the vote to launch the testnet passed on 27 December.",
+     "zh": "没有公布技术规范；上线测试网的提案 12 月 27 日投票通过。"
+    }
    }
   },
   "beldex": {
