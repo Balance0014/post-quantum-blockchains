@@ -17,8 +17,8 @@
    "items": [
     {
      "field": "timeline",
-     "en": "Added 30 December 2026: mainnet runs again, with holders' transactions in blocks from 17:33 UTC. The key was removed from the six accounts, and switching keys with a proof was turned off.",
-     "zh": "新增 2026-12-30：主网恢复，17:33（UTC）起持币人的交易又能进区块。那把密钥已从六个账户上清掉，凭证明换密钥的路关掉了。"
+     "en": "Added 30 December 2026: mainnet runs again, with holders' transactions in blocks from 17:32 UTC. The key was removed from the six accounts, and switching keys with a proof was turned off.",
+     "zh": "新增 2026-12-30：主网恢复，17:32（UTC）起持币人的交易又能进区块。那把密钥已从六个账户上清掉，凭证明换密钥的路关掉了。"
     },
     {
      "field": "data",
