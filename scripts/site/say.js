@@ -426,9 +426,10 @@ const PQSay = (() => {
     home: big, eco,
     chain: (f) => chain(f.c, f.up), cmp: (f) => compare(f.cs), view, list, group, des: designer, news,
     scatter: (f) => ({ tone: "v", h: z(`你的币签一笔交易，[公钥和签名有多大]？`, `How large is [your coin's] public key and signature?`),
-      sub: z(`${f.n} 条链有公开尺寸数据`, `${f.n} chains with published sizes`),
+      sub: f.m === "main" ? z(`主网在用的 ${f.n} 条链`, `${f.n} chains that use one on mainnet`) : z(`${f.n} 条链有公开尺寸数据`, `${f.n} chains with published sizes`), /* 0.7.60: the group picked on the page */
       fig: { k: "scatter", pts: f.pts || [] },
-      t: z(`你的币签一笔交易，公钥和签名有多大？${f.n} 条链有公开尺寸数据，放在一张图上。`, `How large is your coin's public key and signature? Compare published sizes from ${f.n} chains.`),
+      t: f.m === "main" ? z(`你的币签一笔交易，公钥和签名有多大？主网在用抗量子签名的 ${f.n} 条链，放在一张图上。`, `How large is your coin's public key and signature? Compare the ${f.n} chains that use a post-quantum signature on mainnet.`)
+        : z(`你的币签一笔交易，公钥和签名有多大？${f.n} 条链有公开尺寸数据，放在一张图上。`, `How large is your coin's public key and signature? Compare published sizes from ${f.n} chains.`),
       q: z("点开看你的币落在哪：", "See where your coin sits:") }),
     sigs: (f) => { const n = nm(f.c), sch = f.sch || n, k = f.n || 0, std = f.std || 0, cb = f.cb ?? f.brk ?? 0, pre = f.pre || 0, s1 = k === 1 ? "" : "s";
       /* 0.7.29: a chain with no parameter set (Nimiq, Ozone Chain) gets no share of this section, as no share page is built for it
@@ -477,7 +478,7 @@ const PQSay = (() => {
       const R = f.r === "win" ? z(`${f.a} 到 ${f.b} 之间`, `between ${f.a} and ${f.b}`) : z({ "3m": "近 3 个月里", "1y": "近 1 年里", "2y": "近 2 年里", "5y": "近 5 年里", all: `${f.y0} 年以来` }[f.r], { "3m": "in the last 3 months", "1y": "in the last year", "2y": "in the last 2 years", "5y": "in the last 5 years", all: `since ${f.y0}` }[f.r]);
       const en = dy ? "day" : mo ? "month" : "week", one = z(dy ? "一天" : mo ? "一个月" : "一周", ""), thisZ = dy ? "这一天" : mo ? "这个月" : "这一周", key = [z("英文", "English"), z("中文", "Chinese"), z("其他语言", "Other languages")];
       const P = z(dy || mo ? f.d : `${f.d}那一周`, dy || mo ? f.d : `the week of ${f.d}`), Pz = z(dy || mo ? f.d : `${f.d}那一周`, dy || mo ? f.d : `the week of ${f.d}`);
-      const fig = { k: "lines", v: f.v, yr: f.yr, at: f.at, key };
+      const fig = { k: "lines", v: f.v, yr: f.yr, at: f.at, key, ...(f.log ? { log: 1 } : {}) };
       if (f.run) { /* the period still running is already the busiest: said as unfinished, with the last day of data */
         return { tone: "v", fig,
           h: z(`X 上聊量子和加密的帖子\n${thisZ}已有 [${f.n} 条]`, `Posts on X about quantum and crypto have hit [${f.n} in the ${en} so far]`),
