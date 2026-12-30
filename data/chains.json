@@ -5929,8 +5929,8 @@
      "date": "2026-12-22",
      "type": "proposal",
      "grade": "official",
-     "name": "Ten Zcash organizations propose to pause withdrawals from the old Sapling pool on 12 January 2027, until holders can withdraw through a post-quantum recovery circuit (aimed at January, with NU9). They know of no attack. Two non-binding polls run to 5 January, and miners would have to adopt it.",
-     "zh": "十家 Zcash 机构提议：从 2027-01-12 起暂停旧 Sapling 池的转出，直到持币人能通过抗量子的恢复电路取回（争取 1 月随 NU9 上线）。他们说没有发现攻击。两场不具约束力的投票到 1 月 5 日为止，还要矿工采纳。",
+     "name": "Ten Zcash organizations propose to pause withdrawals from the old Sapling pool on 12 January 2027, until holders can withdraw through a post-quantum recovery circuit (aimed at January, with NU9). They know of no attack. Three non-binding polls (community panel, coinholders, miners) run to 5 January, and miners would have to adopt it.",
+     "zh": "十家 Zcash 机构提议：从 2027-01-12 起暂停旧 Sapling 池的转出，直到持币人能通过抗量子的恢复电路取回（争取 1 月随 NU9 上线）。他们说没有发现攻击。社区顾问、持币人、矿工三场投票都到 1 月 5 日为止，没有约束力；还要矿工采纳。",
      "status": {
       "en": "Proposed; polls open to 5 January 2027",
       "zh": "提议中；投票到 2027-01-05"
@@ -5938,7 +5938,8 @@
      "source_url": "https://forum.zcashcommunity.com/t/proposal-to-disable-sapling-withdrawals-on-jan-12th-until-quantum-recovery-goes-live/60414",
      "verified": true,
      "extra_sources": [
-      "https://forum.zcashcommunity.com/t/the-sapling-pause-poll-where-we-are-what-is-at-stake-and-what-each-choice-stands-for/60477"
+      "https://forum.zcashcommunity.com/t/the-sapling-pause-poll-where-we-are-what-is-at-stake-and-what-each-choice-stands-for/60477",
+      "https://forum.zcashcommunity.com/t/miner-sentiment-poll-pausing-sapling-withdrawals/60513"
      ],
      "pq": "core",
      "news": {
