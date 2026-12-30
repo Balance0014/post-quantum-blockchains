@@ -5229,7 +5229,7 @@
      "en": "Hyperliquid announcements, 29 Dec 2026",
      "zh": "Hyperliquid 公告频道，2026-12-29"
     },
-    "supports": "Weekly update of 29 December 2026 (07:38 UTC): SLH-DSA-SHA2-128s signatures are live on HyperCore testnet for user and builder feedback. Read on the testnet API on 30 December (userAuthState): 0x5050a4f4b3f9338c3472dcc01a87c76a144b3c9c, an example address of the documentation, has an SLH-DSA public key set. The testnet first accepted a key for it on 26 December 2026 at 19:48:13 UTC (block 829314141) and its next action, a noop, at 19:49:01 UTC (block 829314768); the key it has now was set on 27 December at 03:36 UTC. While it had a key, 8 of its actions were accepted (4 noop, 1 change of key and 3 that cleared it); setAuthState actions with a wrong signature were rejected. The explorer does not show the signatures of an action. The mainnet API answers null for the same address."
+    "supports": "Weekly update of 29 December 2026 (07:38 UTC): SLH-DSA-SHA2-128s signatures are live on HyperCore testnet for user and builder feedback. Read on the testnet API on 30 December (userAuthState): 0x5050a4f4b3f9338c3472dcc01a87c76a144b3c9c, an example address of the documentation, has an SLH-DSA public key set. In the 300 most recent actions the testnet explorer returns, the earliest accepted key for it is of 26 December 2026 at 19:48:13 UTC (block 829314141) and its next action, a noop, at 19:49:01 UTC (block 829314768); the key it has now was set on 27 December at 03:36 UTC. While it had a key, 8 of its actions were accepted (4 noop, 1 change of key and 3 that cleared it); setAuthState actions with a wrong signature were rejected. The explorer does not show the signatures of an action. The mainnet API answers null for the same address."
    },
    "algo": {
     "en": "On mainnet: ECDSA (secp256k1) only. On testnet: an optional SLH-DSA-SHA2-128s key (FIPS 205) beside the ECDSA key; both sign.",
@@ -5478,8 +5478,8 @@
      "type": "testnet",
      "grade": "primary",
      "nothing_found": false,
-     "name": "On the testnet, an example address of the documentation first had an SLH-DSA key accepted on 26 December. While it had a key, 8 of its actions were accepted, none of them a transfer. The mainnet API answers null for it.",
-     "zh": "测试网 12 月 26 日第一次收下官方文档里一个示例地址设的 SLH-DSA 密钥。有密钥期间，它有 8 个操作被接受，没有一个是转账。主网 API 对它的回答是空。",
+     "name": "On the testnet, an example address of the documentation had an SLH-DSA key accepted on 26 December. While it had a key, 8 of its actions were accepted, none of them a transfer. The mainnet API answers null for it.",
+     "zh": "测试网 12 月 26 日收下官方文档里一个示例地址设的 SLH-DSA 密钥。有密钥期间，它有 8 个操作被接受，没有一个是转账。主网 API 对它的回答是空。",
      "status": {
       "en": "On testnet only",
       "zh": "只在测试网"
@@ -5500,8 +5500,8 @@
      "track": "std",
      "role": "testnet",
      "since": {
-      "en": "First key accepted 2026-12-26",
-      "zh": "2026-12-26 收下第一把密钥"
+      "en": "A key accepted 2026-12-26",
+      "zh": "2026-12-26 收下过密钥"
      },
      "since_date": "2026-12-26",
      "source": "https://t.me/hyperliquid_announcements/613",
