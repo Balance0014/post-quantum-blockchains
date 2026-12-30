@@ -4175,7 +4175,7 @@ function signsBox(c, more = [], coins = "") {
   /* 0.7.63: a block stands under the heading it belongs to. Whether the coins people already hold can move to the new keys stood at the very end, in the closed "Basics"; the scheme's sentence said there again what this box says */
   if (!c.sig_sets && T(c.algo)) rows.push([L("k_pq"), esc(T(c.algo).replace(/^尚无抗量子账户签名/, "尚未加入").replace(/^No post-quantum account signatures yet/, "None yet"))]);
   else if (c.snote) rows.push([L("k_pq"), esc(T(c.snote))]); /* what stands on mainnet beside the table: contracts only (Stellar), or said by the project and not confirmed (Canton) */
-  if (coins) rows.push([L("k_mig"), coins]);
+  if (coins) rows.push([L("k_mig"), `<span id="d-cov"></span>${coins}`]); /* the old address of this row */
   if (std) rows.push([L("k_std"), esc(std)]);
   const an = c.stage >= 3 && a && T(a) ? `<br>${cutP(esc(T(a)))}` : ""; /* 0.7.63: whether it was audited, and what the search found, in one row; they were two of the same name */
   /* 0.7.63: where none was found, the sentence says so and where we looked; "No audit found" before it was the same words twice (38 chains) */
@@ -4277,7 +4277,7 @@ function renderChain() {
   const introSrc = (c.intro_sources || []).map((u) => srcLink(u)).join(" · ");
   /* 0.7.63: what there is to say about the supply stands with the supply, not in a row called "Note"; "Recent work" (code with nothing to do with signatures, on 17 pages) and "Design" (the same words on 8) are gone */
   const capNote = `${c.econ && c.econ.note ? `<br>${esc(T(c.econ.note))}` : ""}${c.supply ? `<br>${esc(T(c.supply))} <span class="note-small">${srcLink(c.supply.source_url)}${dagger(c.supply.grade)}</span>` : ""}`;
-  const bg = `<div class="card dcard kvgrid" id="d-cov">
+  const bg = `<div class="card dcard kvgrid">
     ${(c.intro && T(c.intro)) || c.formerly ? kv(L("intro_label"), `${esc([c.formerly && !(c.intro && T(c.intro).includes(c.formerly)) ? `${L("formerly")(c.formerly).replace(/^f/, "F")}${lang === "zh" ? "。" : "."}` : "", (c.intro && T(c.intro)) || ""].filter(Boolean).join(lang === "zh" ? "" : " "))}${introSrc ? `<br><span class="note-small">${esc(L("source"))}${CO()}${introSrc}</span>` : ""}${listNote(c, "disclosure")}`) : ""}
     ${kv(L("k_mcap"), c.rank ? `<span data-live>${esc(L("rank")(c.rank) + PAR("CoinGecko").trimEnd())}</span>` : "", DF.bg_rank)}
     ${c.econ ? (c.econ.cons.v === "unverified" ? "" : CONS_OFF.includes(c.econ.cons.v) ? kv(L("cons_label"), `${esc(consName(c) || evDef("consensus", c.econ.cons.v))}${eSrc(c.econ.cons)}`, "") : kv(L("cons_label"), `<b>${esc(evLab("consensus", c.econ.cons.v))}</b>${consName(c) ? ` · ${esc(consName(c))}` : ""}${eSrc(c.econ.cons)}`, evDef("consensus", c.econ.cons.v)))

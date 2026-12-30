@@ -39,3 +39,14 @@ test('A chain page: the signature box says whether existing coins can move and w
     expect(got.marks.filter((m) => /^(标准前版本|Pre-standard version)$/.test(m)), `${id}: a mark names its scheme`).toEqual([]);
   }
 });
+
+test('an address handed out earlier still lands on what it was about', async ({ page, u }) => { // 0.7.63: the rows moved to other headings; the old places stay
+  for (const [p, id, word] of [['chains/zcash/', 'd-cov', /Moving existing coins|已有的币/], ['chains/zcash/', 'd-algo', /./], ['chains/zcash/', 'd-hist', /./], ['edge-cases/', 'kaspa', /Kaspa/], ['edge-cases/', 'validators', /XDC/], ['edge-cases/', 'test-networks', /Ethereum|以太坊/]]) {
+    await page.goto(u(`${p}#${id}`), { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('html')).toHaveAttribute('data-app', 'ready');
+    const at = page.locator(`[id="${id}"]`);
+    await expect(at, `${p}#${id}`).toHaveCount(1);
+    expect(await at.evaluate((e) => (e.closest('tr, .kv, li, section') || e).innerText), `${p}#${id}`).toMatch(word);
+    await expect.poll(() => at.evaluate((e) => { const r = (e.closest('tr, .kv') || e).getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }), { message: `${p}#${id} is on the screen` }).toBe(true);
+  }
+});
