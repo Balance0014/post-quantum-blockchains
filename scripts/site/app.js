@@ -6426,7 +6426,6 @@ function renderOfficial() {
     <details class="dsc of-all" id="all"><summary><span><b>${esc(L("of_all_h"))}</b><span class="note-small">${esc(L("of_all_n")(items.length))}</span></span>${ICON_CHEV}</summary><div class="of-all-b">
     <p>${esc(L("of_lede"))}</p>
     <figure class="card of-axis-box"><figcaption>${esc(L("of_axis"))}</figcaption>
-      <p class="of-head">${esc(T(TL.headline))}</p>
       <div class="of-legend"><span class="of-lg-d">${esc(L("of_lg_doc"))}</span>${dotCats.map((c) => `<span class="of-lg-d" data-lg="${c}"><i class="c-${c}"></i>${esc(c === "mixed" ? L("of_lg_mixed") : L("of_cat")[c])}</span>`).join("")}${days.some((g) => g.ix.length > 1) ? `<span class="of-lg-d" data-lg="n"><i class="c-mixed of-lg-n">2</i>${esc(L("of_lg_n"))}</span>` : ""}<span data-lg="y"><b class="of-dy">${dyears[0]}</b>${esc(L("of_lg_y"))}</span><span class="of-lg-d" data-lg="today"><i class="of-lg-t"></i>${esc(L("of_today"))}</span></div>
       <div class="of-scroll"><div class="of-axis">
         <div class="of-line"></div><div class="of-today" style="left:${x(today)}%"><span>${esc(L("of_today"))}</span></div>

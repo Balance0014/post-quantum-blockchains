@@ -3095,7 +3095,7 @@ def timeline_view(T, lab):
     items.sort(key=lambda x: x['date'])
     # the page's one-line conclusion cites the final NIST IR 8547 (ECDSA-type signatures deprecated after 2030, disallowed after 2035)
     nist = next((x for x in items if x['url'] == NIST_IR8547), None)
-    return {'items': items, 'next': nxt, 'checked': T['checked_at'], 'headline': lab['headline'], 'scope': lab['scope'],
+    return {'items': items, 'next': nxt, 'checked': T['checked_at'],
             'nist': nist and {'date': nist['date'], 'url': nist['url'], 'quote': nist['quote']}, 'ladder': deadline_ladder(load(DEADLINES))}
 
 

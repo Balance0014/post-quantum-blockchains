@@ -1388,7 +1388,6 @@ details.dz-g summary .n{font:500 12px/1.5 var(--f-mono);color:var(--ink-3);backg
    its documents in the panel, as on a desktop), and every document is in the list below */
   .of-axis{min-width:0;height:auto;margin:0;display:flex;flex-wrap:wrap;gap:var(--sp-2)}.of-axis>:not(.of-dy){display:none}.of-axis .of-dy{position:static;transform:none;padding:0 var(--sp-3)}.of-axis .of-dy::before{display:none}}
 /* official timeline, second pass: deadline years under the line, quotes, the CNSA 2.0 schedule */
-.of-head{font-weight:600;line-height:1.5}
 .of-dy{position:absolute;top:146px;transform:translateX(-50%);font:600 11px/1 var(--f-mono);color:var(--bad);background:var(--bad-bg);border:1px solid color-mix(in srgb,var(--bad) 45%,transparent);border-radius:var(--r-full);padding:5px 7px;min-height:26px;cursor:pointer}
 .of-dy.on,.of-dy:focus-visible{background:var(--bad);color:var(--surface)}@media (hover:hover){.of-dy:hover{background:var(--bad);color:var(--surface)}}
 .of-dy::before{content:"";position:absolute;left:50%;top:-16px;width:1px;height:15px;background:color-mix(in srgb,var(--bad) 45%,transparent)}
