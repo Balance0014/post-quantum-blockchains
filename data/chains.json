@@ -3259,13 +3259,13 @@
     "zh": "XRPL 基金会说 AlphaNet 上的工作是实验性的，任何部分都可能改变。核心开发者 Denis Angell 起草的抗量子标准（XLS 讨论 #295）还是草案，没有合并成 XLS 标准。另外，据基金会，两台 3.2.0 及以上版本的服务器之间，连接已采用混合抗量子密钥交换；这不保护账户。"
    },
    "latest_step": {
-    "date": "2026-12-23",
-    "text": "The XRPL blog sets a new timetable: post-quantum signature code ready for a vote before Q1 2027 ends, and the full mainnet transition during the same year; the April roadmap said 2028. A detailed roadmap is due in January.",
-    "zh": "XRPL 官方博客公布新时间表：抗量子签名代码在 2027 年 Q1 末前准备好投票，主网的全面过渡在同一年进行；4 月的路线图写的是 2028 年。详细路线图定于 1 月公布。",
+    "date": "2026-12-29",
+    "text": "AlphaNet, the XRPL Foundation's test network, now refuses old secp256k1 and Ed25519 account signatures until its next reset. In the drill, two old accounts were recovered with a proof that the holder knows the seed. Until the reset its faucet funds no account. Mainnet is unchanged.",
+    "zh": "XRPL 基金会的测试网 AlphaNet 开始拒收旧的 secp256k1、Ed25519 账户签名，到下次重置为止。演练里，两个旧账户靠「证明自己知道种子」找了回来。重置前，它的水龙头领不到币。主网没有变。",
     "pq": "core",
     "news": {
-     "en": "The XRP Ledger moved its quantum-resistance target from 2028 to 2027: a validator vote by the end of the first quarter.",
-     "zh": "XRP Ledger 把抗量子目标从 2028 年提前到 2027 年：第一季度结束前交验证者投票。"
+     "en": "XRP Ledger's AlphaNet test network now accepts only quantum-resistant account signatures, until its next reset; mainnet is unchanged.",
+     "zh": "XRP Ledger 的测试网 AlphaNet 现在只收抗量子账户签名，到下次重置为止；主网没变。"
     }
    },
    "milestones": [
@@ -3475,6 +3475,25 @@
       "en": "The XRP Ledger moved its quantum-resistance target from 2028 to 2027: a validator vote by the end of the first quarter.",
       "zh": "XRP Ledger 把抗量子目标从 2028 年提前到 2027 年：第一季度结束前交验证者投票。"
      }
+    },
+    {
+     "date": "2026-12-29",
+     "type": "testnet",
+     "grade": "official",
+     "name": "AlphaNet, the XRPL Foundation's test network, now refuses old secp256k1 and Ed25519 account signatures until its next reset. In the drill, two old accounts were recovered with a proof that the holder knows the seed. Until the reset its faucet funds no account. Mainnet is unchanged.",
+     "zh": "XRPL 基金会的测试网 AlphaNet 开始拒收旧的 secp256k1、Ed25519 账户签名，到下次重置为止。演练里，两个旧账户靠「证明自己知道种子」找了回来。重置前，它的水龙头领不到币。主网没有变。",
+     "status": {
+      "en": "AlphaNet only; research",
+      "zh": "只在 AlphaNet；研究性质"
+     },
+     "source_url": "https://pages.xrpl.foundation/quantum-migration/",
+     "verified": true,
+     "pq": "core",
+     "progress": true,
+     "news": {
+      "en": "XRP Ledger's AlphaNet test network now accepts only quantum-resistant account signatures, until its next reset; mainnet is unchanged.",
+      "zh": "XRP Ledger 的测试网 AlphaNet 现在只收抗量子账户签名，到下次重置为止；主网没变。"
+     }
     }
    ],
    "unverified": [],
@@ -3566,7 +3585,7 @@
    "code": {
     "repo": "XRPLF/xrpld"
    },
-   "last_reviewed": "2026-12-27",
+   "last_reviewed": "2026-12-30",
    "basis_cite": {
     "url": "https://pages.xrpl.foundation/quantum-migration/",
     "label": {
