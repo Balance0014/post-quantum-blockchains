@@ -191,3 +191,17 @@ test.describe('The news card on the first screen', () => {
     if (a[1]) expect(a[1][3], 'the Share button is a button, not a bar').toBeLessThan(50);
   });
 });
+
+test('With one entry in the address, Share sends that entry: its sentence and its place', async ({ page, u, lang }) => {
+  await page.goto(u('changes/'));
+  const li = page.locator('#app li.upd[id]').first(), id = await li.getAttribute('id');
+  await page.goto(u(`changes/#${id}`)); await page.reload();
+  await page.locator('#app .pg-share .share-b[aria-controls="sh-page"]').click();
+  const pop = page.locator('#sh-page');
+  await expect(pop).toBeVisible();
+  const at = await pop.getAttribute('data-u');
+  expect(at).toMatch(new RegExp(`${lang === 'zh' ? '/zh' : ''}/changes/20\\d\\d-\\d\\d/#${id}$`));
+  expect(await pop.getAttribute('data-t')).toContain((await li.locator('.upd-c').textContent()).trim());
+  await page.goto(u(`changes/${at.split('/changes/')[1]}`));
+  await expect(page.locator(`[id="${id}"]`)).toBeInViewport();
+});
