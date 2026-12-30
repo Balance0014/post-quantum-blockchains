@@ -6577,7 +6577,7 @@
     {
      "scheme": "Bonsai",
      "family": "hash",
-     "params": "n=20, k=18, a=10, d=3, h=8/8/16, σ=232",
+     "params": "n=20, k=18, a=10, d=3, h=8/8/16, sum=232",
      "param_std": false,
      "track": "var",
      "role": "selectable",
