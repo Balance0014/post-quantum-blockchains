@@ -148,9 +148,9 @@ const UI = {
     values: ["Primary sources only", "Open data", "Stages cannot be paid for", "No prices or forecasts"],
     cat: { needs_upgrade: "Chains that need upgrading", native: "Post-quantum native", pre_mainnet: "Pre-mainnet" },
     cat_label: "Category", cat_done: "Upgraded",
-    cat_s: { needs_upgrade: () => "Launched with classical signatures.",
-      native: () => "Post-quantum by default since genesis.",
-      pre_mainnet: () => "No mainnet yet. Designed for post-quantum signatures from the start." },
+    cat_s: { needs_upgrade: () => "Launched with classical signatures",
+      native: () => "Post-quantum by default since genesis",
+      pre_mainnet: () => "No mainnet yet; designed for post-quantum signatures from the start" },
     scope_l: (t) => `Scope: ${t}`, sc_all: (n) => `all ${n} chains listed`,
     en_up_h: "Chains that need upgrading", en_up_p: () => "on mainnet", en_up_all: (K, N) => `All listed chains that need upgrading, major or not: ${K} of ${N} at stage 4 or 5 (mainnet opt-in or default).`, en_nat_l: "", en_up_cav: (n, none) => `Starknet: opt-in Falcon-512 accounts.${none ? ` No independent audit found for any of the ${n}.` : ""}`, nat_ord: "", nat_live: "Producing blocks", act_k: { tl: "new milestone", x: "post on X", rel: "code release", commit: "code commit" }, ago: (n) => n === 0 ? "today" : n === 1 ? "yesterday" : n < 60 ? `${n} days ago` : `${Math.round(n / 30)} months ago`, en_up_go: "See all",
     gov_l: "NIST: ECDSA-type signatures deprecated after 2030, disallowed in NIST standards after 2035.", gov_go: "Government deadlines", totop: "Back to top", verdict_go: (k) => `Show the ${k} in the table`, v_six_l: (k) => `Which ${k}? Show them`, q_empty_c: "Type a coin's name or ticker first, e.g. BTC.", q_empty_d: "Type a name first, e.g. Bernstein.",
@@ -571,9 +571,9 @@ const UI = {
     values: ["仅采用原始出处", "数据开放", "阶段不接受付费", "不含价格与预测"],
     cat: { needs_upgrade: "需要升级的链", native: "原生抗量子链", pre_mainnet: "主网未上线" },
     cat_label: "类别", cat_done: "已升级",
-    cat_s: { needs_upgrade: () => "主网以传统签名上线。",
-      native: () => "创世起默认抗量子签名。",
-      pre_mainnet: () => "还没有主网，按抗量子设计。" },
+    cat_s: { needs_upgrade: () => "主网以传统签名上线",
+      native: () => "创世起默认抗量子签名",
+      pre_mainnet: () => "还没有主网，按抗量子设计" },
     scope_l: (t) => `范围：${t}`, sc_all: (n) => `收录的 ${n} 条`,
     en_up_h: "需要升级的链", en_up_p: () => "主网已提供", en_up_all: (K, N) => `收录的全部需要升级的链（不限主流）：${N} 条里 ${K} 条在阶段 4 或 5（主网可选或默认）。`, en_nat_l: "", en_up_cav: (n, none) => `Starknet 计入的是可选 Falcon-512 账户。${none ? `${n} 条都没找到独立审计。` : ""}`, nat_ord: "", nat_live: "正在出块", act_k: { tl: "新进展", x: "X 发帖", rel: "代码发布", commit: "代码提交" }, ago: (n) => n === 0 ? "今天" : n === 1 ? "昨天" : n < 60 ? `${n} 天前` : `${Math.round(n / 30)} 个月前`, en_up_go: "看全部",
     gov_l: "NIST：ECDSA 类签名 2030 年后弃用（还能用，但不鼓励），2035 年后在 NIST 标准中禁用。", gov_go: "政府期限", totop: "回到顶部", verdict_go: (k) => `在表格里看这 ${k} 条`, v_six_l: (k) => `是哪 ${k} 条？展开`, q_empty_c: "先输入币名或代码，如 BTC。", q_empty_d: "先输入一个名字，如 Bernstein。",
@@ -2153,7 +2153,7 @@ function sigBytes(r) {
 const sigNm = (s) => { const f = lang === "zh" ? s.replace(/, (?=-\d)/g, "/").replace(/, (SHAKE-256|BLAKE2s)/g, "（$1）").replace(/ \((Merkle|Bramble)\)/g, "（$1）") : s; return esc(f).replace(/ ?\([^()]*[,=][^()]*\)/g, (m) => `<span class="sg-p">${m}</span>`); };
 const sigNoB = (s) => s.replace(/^\d+ B(?:, [\d-]+ B)+$/, "").replace(/(?:[,、] ?| ?[(（])\d+ B(?:(?:[,、] ?| \/ )[\d-]+ B)*[)）]?$/, "");
 function sigRowName(c, r) {
-  const bare = sigPar(c, r).replace(/ \([\d, /–-]+ B(?:, [\d–-]+ B)?\)$/, ""), root = r.scheme.split(/[ (]/)[0];
+  const bare = sigNoB(sigPar(c, r).replace(/ \([\d, /–-]+ B(?:, [\d–-]+ B)?\)$/, "")), root = r.scheme.split(/[ (]/)[0];
   if (r.params === "parameter set not stated") return [sigName(r), sigPar(c, r)];
   if (bare.toLowerCase().startsWith(root.toLowerCase()) && bare.length <= 34) return [r.zh_name && lang === "zh" ? bare.replace(root, `${root} ${r.zh_name}`) : bare, ""];
   return /^(?:SHA2-|SHAKE-)?\d{3}[sf](?:, |$)/.test(bare) && bare.length < 34 ? [`${r.scheme} ${bare}`, ""] : [sigName(r), sigPar(c, r)];
@@ -2315,7 +2315,7 @@ const nwText = (k, v) => { const w = watchWith(k, v); return w ? "+" + w : ""; }
 const fOn = (k, v) => state[k] === v && !(k === "stage" && v == null && state.view === "use");
 function fbtn(k, v, inner) { /* 0.7.63: the words are one piece; the button sets its parts apart, and "SP 800-208" had a gap before its bracket */
   const n = countWith(k, v), on = fOn(k, v), off = !on && !n;
-  return `<button type="button" class="fbtn" data-k="${k}" data-v="${v == null ? "" : v}" aria-pressed="${on}"${off ? ' aria-disabled="true"' : ""}${!on && ratedNone(k, v) ? " hidden" : ""}>${inner.replace(/^((?:<i\b[^>]*><\/i>)*)([\s\S]*)$/, "$1<span>$2</span>")}<span class="n"${k === "net" ? " data-live" : ""}>${n}</span></button>`;
+  return `<button type="button" class="fbtn" data-k="${k}" data-v="${v == null ? "" : v}" aria-pressed="${on}"${off ? ' aria-disabled="true"' : ""}${!on && ratedNone(k, v) ? " hidden" : ""}>${inner.replace(/^((?:<i\b[^>]*>\d?<\/i>)*)([\s\S]*)$/, "$1<span>$2</span>")}<span class="n"${k === "net" ? " data-live" : ""}>${n}</span></button>`;
 }
 /* 欠账总表 §6.8: the table's "Chains that need upgrading" counts more chains than the home cards (73 vs 78, and 6 vs 11 at
    stage 4): the cards count the CoinGecko top 200 only. The option's note says how the two numbers split, from the data */
@@ -2326,12 +2326,12 @@ function catSplit() {
 }
 function frow(k) {
   const f = F[k];
-  const inner = (v) => k === "stage" ? `<i class="sw s${v}" aria-hidden="true"></i>${v} · ${esc(stageName(v))}`
+  const inner = (v) => k === "stage" ? `<i class="sn s${v}" aria-hidden="true">${v}</i>${esc(stageName(v))}`
     : k === "net" ? `<span class="dot ${v}" aria-hidden="true"></span>${esc(f.lab(v))}` : k === "ss" ? `<i class="ssw ${v}" aria-hidden="true"></i>${esc(f.lab(v))}` : esc(f.lab(v));
   /* the row's "?" lists every option with its definition (the same text as the method page) */
   const multi = MULTI.includes(k), vals = shownVals(k);
   const all = (multi ? [k === "fam" ? DF.sfam_src : "", k === "fam" ? DF.sfam_note : k === "sgn" ? DF.sgn_note : DF.ssf_note].filter(Boolean).join(lang === "zh" ? "" : " ") + "\n" : "") + (k === "stage" ? `4+5 · ${L("on_main")}${CO()}${L("use_tip")}\n` : "") + vals.map((v) => `${f.lab(v)}${CO()}${f.def(v)}${k === "cat" && v === "needs_upgrade" ? (lang === "zh" ? "" : " ") + catSplit() : ""}`).join("\n");
-  return `<div class="frow" role="group" aria-label="${esc(L(LAB[k]))}"><span class="lab">${esc(L(LAB[k]))}${info(all, L(LAB[k]))}</span><div class="fopts">${fbtn(k, null, esc(L("any")))}${k === "stage" ? fbtn("view", "use", `<i class="sw s4" aria-hidden="true"></i><i class="sw s5" aria-hidden="true"></i>4+5 · ${esc(L("on_main"))}`) : ""}${vals.map((v) => fbtn(k, v, inner(v))).join("")}${multi ? `<span class="fmul">${esc(L("f_multi"))}</span>` : ""}</div></div>`;
+  return `<div class="frow" role="group" aria-label="${esc(L(LAB[k]))}"><span class="lab">${esc(L(LAB[k]))}${info(all, L(LAB[k]))}</span><div class="fopts">${fbtn(k, null, esc(L("any")))}${k === "stage" ? fbtn("view", "use", `<i class="sn s4" aria-hidden="true">4</i><i class="sn s5" aria-hidden="true">5</i>${esc(L("on_main"))}`) : ""}${vals.map((v) => fbtn(k, v, inner(v))).join("")}${multi ? `<span class="fmul">${esc(L("f_multi"))}</span>` : ""}</div></div>`;
 }
 const nOn = () => KEYS.filter((k) => state[k] != null).length; /* filters set, shown on the phone's "Filter" button */
 const ICON_CMP = `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5H3v11h3M10 2.5h3v11h-3M8 1v14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -4174,7 +4174,9 @@ function signsBox(c, more = [], coins = "") {
   if (coins) rows.push([L("k_mig"), coins]);
   if (std) rows.push([L("k_std"), esc(std)]);
   const an = c.stage >= 3 && a && T(a) ? `<br>${cutP(esc(T(a)))}` : ""; /* 0.7.63: whether it was audited, and what the search found, in one row; they were two of the same name */
-  if (a && a.value !== "na" && c.stage >= 3) rows.push([L("k_audit_short"), `${esc(L("audit")[a.value])}${a.auditor ? esc(PAR((lang === "zh" ? a.auditor.replace(/; /g, "、") : a.auditor) + (a.date ? " · " + fmtDate(a.date) : ""))) : ""}${a.source_url ? ` ${srcRow(a.source_url)}` : ""}${an}`]);
+  /* 0.7.63: where none was found, the sentence says so and where we looked; "No audit found" before it was the same words twice (38 chains) */
+  if (an && a.value === "none_found") rows.push([L("k_audit_short"), `${an.slice(4)}${a.source_url ? ` ${srcRow(a.source_url)}` : ""}`]);
+  else if (a && a.value !== "na" && c.stage >= 3) rows.push([L("k_audit_short"), `${esc(L("audit")[a.value])}${a.auditor ? esc(PAR((lang === "zh" ? a.auditor.replace(/; /g, "、") : a.auditor) + (a.date ? " · " + fmtDate(a.date) : ""))) : ""}${a.source_url ? ` ${srcRow(a.source_url)}` : ""}${an}`]);
   else if (c.stage >= 3 && !a) rows.push([L("k_audit_short"), esc(L("audit").unknown)]);
   const dl = (xs) => `<dl class="hs-f">${xs.map(([k, v, def]) => `<div><dt>${def ? term(esc(k), def, k) : esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
   return `<section class="hs" id="ha-sig"><h2>${esc(L("st_sig"))}</h2>${dl(rows)}<span id="d-algo"></span>${c.sig_sets ? `<span id="d-sigs"></span>` : ""}${sigTable(c)}${more.length ? dl(more) : ""}</section>`;

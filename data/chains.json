@@ -5688,8 +5688,8 @@
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "stage_basis": {
-    "en": "Since NU8 (2026-12-17), holders can move ZEC to a new post-quantum transparent address, where amounts are public. ZEC that is not moved still uses classical signatures.",
-    "zh": "自 NU8（2026-12-17）起，可以把 ZEC 转到新的抗量子透明地址，转过去后金额公开；不转的还是传统签名。"
+    "en": "Since the NU8 upgrade, holders can move ZEC to a new post-quantum transparent address, where amounts are public. ZEC that is not moved still uses classical signatures.",
+    "zh": "NU8 升级后，可以把 ZEC 转到新的抗量子透明地址，转过去后金额公开；不转的还是传统签名。"
    },
    "algo": {
     "en": "Bonsai: SPHINCS+-derived stateless hash-based signature, non-standard parameters (not FIPS 205); ZIP 274",
