@@ -80,7 +80,7 @@ const test = base.test.extend({
     // a wait is over when the page's own clock says so too, and it has drawn since: on a busy machine the test looked before the page had done anything
     // (12-30). A page that is leaving, or whose clock stands still, holds the test up 5 s at most
     const wait = page.waitForTimeout.bind(page);
-    page.waitForTimeout = async (ms) => { await wait(ms); let over = false; await Promise.race([onPageClock(page, 0).catch(() => {}), (async () => { for (let i = 0; i < 50 && !over; i++) await wait(100).catch(() => {}); })()]); over = true; };
+    page.waitForTimeout = async (ms) => { await wait(ms); if (ms < 50) return; /* the pace of a finger, not a wait for the page */ let over = false; await Promise.race([onPageClock(page, 0).catch(() => {}), (async () => { for (let i = 0; i < 50 && !over; i++) await wait(100).catch(() => {}); })()]); over = true; };
     await use(page);
     base.expect(errors, `no errors on ${info.title}${errors.length ? `: ${errors.slice(0, 5).join(' | ').slice(0, 900)}` : ''}`).toEqual([]);
   },

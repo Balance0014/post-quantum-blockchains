@@ -2346,7 +2346,10 @@ table.cmp tbody th{width:10rem;font-size:var(--t-xs);letter-spacing:.06em;text-t
 .fl-t tr:last-child{margin-bottom:0}.fl-t td.row-btns{display:flex;flex-wrap:wrap;gap:8px;padding:0}
 .team-c .emb-prev{margin-bottom:10px}
 .team-c .snips{display:grid;gap:10px}
-.mk-sel{width:100%;max-width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;border-color:var(--line-2);overflow:hidden;text-overflow:ellipsis} /* cut at its edge: until the site's own list takes its place, a long choice made the page 304 px wider than an iPhone (0.7.57) */
+.mk-sel{width:100%;max-width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;border-color:var(--line-2);text-overflow:ellipsis}
+/* a long choice in a plain <select> made the page up to 320 px wider than an iPhone until the site's own list had taken its place (0.7.57). Its field is cut at the
+   edge of the screen, not the select: WebKit on Linux lets the words out of a select whatever its overflow says */
+@media (max-width:860px){.mk-f fieldset:has(.mk-sel){overflow-x:clip;margin-inline:calc(-1*var(--sp-4));padding-inline:var(--sp-4)}}
 /* 0.7.8 §6: a search hit's name opens the person's page, with its own Share menu beside it */
 .dz-hn{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);flex-wrap:wrap}
 .dz-hn .share{flex:none}
