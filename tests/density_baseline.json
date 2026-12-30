@@ -1840,7 +1840,7 @@
   "ext_links": 43,
   "long": 10,
   "over": 3,
-  "phrases": 3,
+  "phrases": 4,
   "repeated": 1,
   "src_alone": 3
  },
@@ -11102,7 +11102,7 @@
   "long": 1,
   "over": 0,
   "phrases": 0,
-  "repeated": 3,
+  "repeated": 4,
   "src_alone": 0
  },
  "en /use/": {
@@ -12235,7 +12235,7 @@
   "ext_links": 43,
   "long": 10,
   "over": 3,
-  "phrases": 11,
+  "phrases": 14,
   "repeated": 1,
   "src_alone": 3
  },
@@ -21496,8 +21496,8 @@
   "ext_links": 2,
   "long": 3,
   "over": 0,
-  "phrases": 1,
-  "repeated": 1,
+  "phrases": 2,
+  "repeated": 2,
   "src_alone": 0
  },
  "zh /use/": {
