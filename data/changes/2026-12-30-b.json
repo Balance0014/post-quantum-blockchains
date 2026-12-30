@@ -41,8 +41,8 @@
     },
     {
      "field": "latest",
-     "en": "Now 30 Dec 2026.",
-     "zh": "现为 2026-12-30。"
+     "en": "Now 29 Dec 2026.",
+     "zh": "现为 2026-12-29。"
     }
    ]
   },
@@ -55,8 +55,8 @@
    "items": [
     {
      "field": "stage",
-     "en": "2 → 3: on 29 December the team said SLH-DSA-SHA2-128s signatures are live on its public testnet. We read one testnet address with such a key set, but no transfer signed with it.",
-     "zh": "2 → 3：12 月 29 日团队宣布 SLH-DSA-SHA2-128s 签名已在公开测试网上线。我们读到一个设了这种密钥的测试网地址，还没读到用它签的转账。"
+     "en": "2 → 3: the public testnet accepted an SLH-DSA key for an address on 26 December, then that address's next action; the team announced it on 29 December. We read no transfer signed with such a key.",
+     "zh": "2 → 3：公开测试网 12 月 26 日收下一个地址设的 SLH-DSA 密钥，又收下它的下一次操作；团队 12 月 29 日公告上线。我们没读到用这种密钥签的转账。"
     },
     {
      "field": "latest",
@@ -76,6 +76,25 @@
      "field": "timeline",
      "en": "The proposal to pause withdrawals from the Sapling pool has three non-binding polls, not two: a community panel, coinholders and miners. All run to 5 January.",
      "zh": "暂停 Sapling 池转出的提议有三场投票，不是两场：社区顾问、持币人、矿工，都到 1 月 5 日为止，没有约束力。"
+    }
+   ]
+  },
+  {
+   "chain": "secret-network",
+   "short": {
+    "en": "version 2.0 goes to a vote on 5 January",
+    "zh": "2.0 版 1 月 5 日提交投票"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 29 December 2026: version 2.0 goes to a vote on 5 January 2027, with the upgrade about eight days later. New accounts could then use ML-DSA-65.",
+     "zh": "新增 2026-12-29：2.0 版定于 2027-01-05 提交投票，约八天后升级；之后新建的账户可用 ML-DSA-65。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 29 Dec 2026.",
+     "zh": "现为 2026-12-29。"
     }
    ]
   }

@@ -438,8 +438,8 @@
        "zh": "Solana：单独的测试集群 Edgenet 接受用 ML-DSA-44 签名的交易，它可能只开一段时间。"
       },
       {
-       "en": "Hyperliquid: on 29 December 2026 it announced SLH-DSA-SHA2-128s signatures on its testnet. We read a testnet address with such a key set, but no transfer signed with one; the node code is not public.",
-       "zh": "Hyperliquid：2026-12-29 宣布 SLH-DSA-SHA2-128s 签名已在测试网上线。我们读到一个设了这种密钥的地址，没读到用它签的转账；节点代码没有公开。"
+       "en": "Hyperliquid: on 26 December 2026 its testnet accepted an SLH-DSA key for an address, then that address's next action. We read no transfer signed with one; the node code is not public.",
+       "zh": "Hyperliquid：测试网 2026-12-26 收下一个地址设的 SLH-DSA 密钥，又收下它的下一次操作。我们没读到用它签的转账；节点代码没有公开。"
       }
      ]
     },

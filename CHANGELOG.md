@@ -8,8 +8,9 @@ Data only. Injective, Zano and Hyperliquid move to stage 3: post-quantum signatu
 
 - Injective: from stage 1 to 3. Its public testnet Frontier opened on 29 December; one ordinary transfer signed with ML-DSA-65 was read there and its signature checked.
 - Zano: from stage 1 to 3. On its public testnet, a Gateway address spent coins with only an SLH-DSA-SHAKE-128s signature. Ordinary private addresses do not have this option.
-- Hyperliquid: from stage 2 to 3. The team announced SLH-DSA-SHA2-128s signatures on its testnet on 29 December. One address with such a key was read, but no transfer signed with it.
+- Hyperliquid: from stage 2 to 3. Its testnet accepted an SLH-DSA key for an address on 26 December, then that address's next action; the team announced the feature on 29 December. No transfer signed with such a key was read.
 - Zcash: the proposal to pause withdrawals from the Sapling pool has three non-binding polls, all running to 5 January.
+- Secret Network: version 2.0, with optional ML-DSA-65 for new accounts, goes to a vote on 5 January 2027.
 - X post counts for 29 December.
 
 ## 0.7.57 — December 30, 2026
