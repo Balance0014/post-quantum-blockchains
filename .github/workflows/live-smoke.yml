@@ -91,10 +91,53 @@ jobs:
             tests/e2e/report
             tests/e2e/test-results
           retention-days: 7
+  # 0.7.63: the browser tests a version wrote or changed, run once against the published site right after it went out. They ran on the maintainer's
+  # computer before, over a slow line, and held up the next version for half an hour. Data releases in between keep the version and are left out.
+  fresh:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      BASE_URL: ${{ inputs.base_url || 'https://balance0014.github.io/post-quantum-blockchains/' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - id: which
+        name: Which test files the published version wrote or changed
+        run: |
+          new="v$(curl -fsS "${BASE_URL}data/release.json" | jq -r .version)"
+          old="$(git tag --sort=-v:refname | grep -A1 -Fx "$new" | tail -n 1)"
+          age=$(( $(date +%s) - $(git log -1 --format=%ct "$new") ))
+          files=""
+          if [ "$old" != "$new" ] && [ "$age" -lt 10800 ]; then
+            files="$(git diff --name-only --diff-filter=AMR "$old" "$new" -- 'tests/e2e/*.spec.js' | xargs -r -n 1 basename | grep -vE '^(live|share)\.spec\.js$' | tr '\n' ' ' || true)"
+          fi
+          echo "$old to $new, tagged $((age / 60)) minutes ago: ${files:-nothing to run}"
+          echo "files=$files" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        if: steps.which.outputs.files != ''
+        with:
+          node-version: '22'
+      - name: Install Playwright and Chromium
+        if: steps.which.outputs.files != ''
+        working-directory: tests/e2e
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Run them against the published site, desktop and phone, English and Chinese
+        if: steps.which.outputs.files != ''
+        working-directory: tests/e2e
+        env:
+          FILES: ${{ steps.which.outputs.files }}
+        run: |
+          read -ra list <<< "$FILES"
+          npx playwright test -c fresh-live.config.js "${list[@]}" --project=en-desktop --project=zh-phone --retries=2
   # 0.7.42: GitHub starts nothing after a run that another workflow started (a release or the patrol starts Website with the workflow's own token),
   # so `workflow_run` was silent after all of those, and a failed one would have raised no alert. A workflow may start another by name.
   after:
-    needs: [live, address, share-full]
+    needs: [live, address, share-full, fresh]
     if: always()  # 0.7.61: also when a job was cancelled, which is how one that hung until its time limit ends
     runs-on: ubuntu-24.04
     timeout-minutes: 5
