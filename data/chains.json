@@ -3260,8 +3260,8 @@
    },
    "latest_step": {
     "date": "2026-12-29",
-    "text": "The test network AlphaNet now refuses old secp256k1 and Ed25519 account signatures until its next reset. In a drill, two old accounts were recovered with a proof that the holder knows the seed.",
-    "zh": "测试网 AlphaNet 开始拒收旧的 secp256k1、Ed25519 账户签名，到下次重置为止。演练里，两个旧账户靠「证明自己知道种子」找了回来。",
+    "text": "The XRPL Foundation says its test network AlphaNet now refuses old secp256k1 and Ed25519 account signatures until its next reset. In its drill, two old accounts were recovered with a proof that the holder knows the seed.",
+    "zh": "XRPL 基金会说，测试网 AlphaNet 开始拒收旧的 secp256k1、Ed25519 账户签名，到下次重置为止。演练里，两个旧账户靠「证明自己知道种子」找了回来。",
     "pq": "core",
     "news": {
      "en": "XRP Ledger's AlphaNet test network now accepts only quantum-resistant account signatures, until its next reset; mainnet is unchanged.",
@@ -3480,8 +3480,8 @@
      "date": "2026-12-29",
      "type": "testnet",
      "grade": "official",
-     "name": "The test network AlphaNet now refuses old secp256k1 and Ed25519 account signatures until its next reset. In a drill, two old accounts were recovered with a proof that the holder knows the seed.",
-     "zh": "测试网 AlphaNet 开始拒收旧的 secp256k1、Ed25519 账户签名，到下次重置为止。演练里，两个旧账户靠「证明自己知道种子」找了回来。",
+     "name": "The XRPL Foundation says its test network AlphaNet now refuses old secp256k1 and Ed25519 account signatures until its next reset. In its drill, two old accounts were recovered with a proof that the holder knows the seed.",
+     "zh": "XRPL 基金会说，测试网 AlphaNet 开始拒收旧的 secp256k1、Ed25519 账户签名，到下次重置为止。演练里，两个旧账户靠「证明自己知道种子」找了回来。",
      "status": {
       "en": "AlphaNet only; research",
       "zh": "只在 AlphaNet；研究性质"
@@ -31284,8 +31284,8 @@
     }
    },
    "stage_basis": {
-    "en": "On mainnet (chain ID 1668), a transaction moving 1,000 QAU is signed with Dilithium3, and the node accepts no other signature type.",
-    "zh": "主网（链 ID 1668）上有一笔转移 1,000 QAU 的交易用 Dilithium3 签名，节点不接受别的签名类型。"
+    "en": "On mainnet (chain ID 1668), a transaction moving 1,000 QAU is signed with Dilithium3. The project's whitepaper says no other signature type is accepted.",
+    "zh": "主网（链 ID 1668）上有一笔转移 1,000 QAU 的交易用 Dilithium3 签名。项目白皮书写明，不接受别的签名类型。"
    },
    "latest_step": {
     "date": "2026-12-25",
@@ -31602,8 +31602,8 @@
    ],
    "basis_parts": [
     {
-     "en": "On mainnet (chain ID 1668), a transaction moving 1,000 QAU is signed with Dilithium3,",
-     "zh": "主网（链 ID 1668）上有一笔转移 1,000 QAU 的交易用 Dilithium3 签名，",
+     "en": "On mainnet (chain ID 1668), a transaction moving 1,000 QAU is signed with Dilithium3.",
+     "zh": "主网（链 ID 1668）上有一笔转移 1,000 QAU 的交易用 Dilithium3 签名。",
      "url": "https://quantaureum.com/explorer/tx/0xca1a45f464068db943dc750a1c35cea6fa581314a67d77725e75a6efe7fdf778",
      "label": {
       "en": "Mainnet transaction, block 535,877",
@@ -31612,8 +31612,8 @@
      "supports": "Project explorer: block 535,877, value 1000 QAU, signature type dilithium3."
     },
     {
-     "en": "and the node accepts no other signature type.",
-     "zh": "节点不接受别的签名类型。",
+     "en": "The project's whitepaper says no other signature type is accepted.",
+     "zh": "项目白皮书写明，不接受别的签名类型。",
      "url": "https://github.com/Quantaureum/qau/blob/b8734aaddda799edbef11955f4f5759ebb959b8f/docs/WHITEPAPER.md#L28-L30",
      "label": {
       "en": "Quantaureum whitepaper (node repository)",
