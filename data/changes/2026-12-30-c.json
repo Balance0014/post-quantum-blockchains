@@ -1,0 +1,59 @@
+{
+ "date": "2026-12-30",
+ "kind": "corrections",
+ "version": "0.7.59",
+ "title": {
+  "en": "XRP Ledger's AlphaNet drill; testnet readings of Cronos and Tempo",
+  "zh": "XRP Ledger 的 AlphaNet 演练；Cronos 和 Tempo 测试网的读数"
+ },
+ "about": "Each project's own page was read. On Cronos the setting was read from the testnet itself; on Tempo both networks were asked for their upgrade schedule.",
+ "chains": [
+  {
+   "chain": "xrp-ledger",
+   "short": {
+    "en": "AlphaNet refuses old signatures",
+    "zh": "AlphaNet 拒收旧签名"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 29 December 2026: the test network AlphaNet refuses secp256k1 and Ed25519 account signatures until its next reset. Mainnet is unchanged.",
+     "zh": "新增 2026-12-29：测试网 AlphaNet 拒收 secp256k1 和 Ed25519 账户签名，到下次重置为止。主网不变。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 29 Dec 2026.",
+     "zh": "现为 2026-12-29。"
+    }
+   ]
+  },
+  {
+   "chain": "cronos",
+   "short": {
+    "en": "the testnet setting, read on the chain",
+    "zh": "测试网参数已在链上读到"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The testnet's settings include the cost of checking an ML-DSA-65 account signature. We have not seen a transaction signed with one yet.",
+     "zh": "测试网的链上参数里有验证 ML-DSA-65 账户签名的费用；还没有看到用它签名的交易。"
+    }
+   ]
+  },
+  {
+   "chain": "tempo",
+   "short": {
+    "en": "both networks still on T14",
+    "zh": "两个网络都还在 T14"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "On 30 December both networks still reported T14 as the last upgrade in their schedules. The targets stay 7 January for testnet and 12 January 2027 for mainnet.",
+     "zh": "12 月 30 日两个网络报出的升级时间表都还只到 T14。目标不变：测试网 2027-01-07，主网 2027-01-12。"
+    }
+   ]
+  }
+ ]
+}

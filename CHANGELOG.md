@@ -2,6 +2,28 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.59 — December 30, 2026
+
+Topics read like articles, and a chart leaves the site as you see it. No chain's stage changes.
+
+- Topics: a cover drawn from the data, the question and its answer on each card; the articles have one narrow column, larger text, and the date and minutes to read under the title.
+- Charts: a shared, saved or copied chart follows day and night and the period picked. The archived and cited copies stay light.
+- Milestones: the image, the CSV file and the link keep the period on the screen.
+- The day and night switch answers at once while a page is still opening; other buttons show that they were pressed.
+- XRP Ledger: its test network AlphaNet refuses the old account signatures until its next reset. Mainnet is unchanged.
+- X posts by official accounts of 29 and 30 December.
+
+## 0.7.58 — December 30, 2026
+
+Data only. Injective, Zano and Hyperliquid move to stage 3: post-quantum signatures can be tried on their public testnets. Mainnet has none of them yet.
+
+- Injective: from stage 1 to 3. Its public testnet Frontier opened on 29 December; one ordinary transfer signed with ML-DSA-65 was read there and its signature checked.
+- Zano: from stage 1 to 3. On its public testnet, a Gateway address spent coins with only an SLH-DSA-SHAKE-128s signature. Ordinary private addresses do not have this option.
+- Hyperliquid: from stage 2 to 3. Its testnet accepted an SLH-DSA key for an address on 26 December, then that address's next action; the team announced the feature on 29 December. No transfer signed with such a key was read.
+- Zcash: the proposal to pause withdrawals from the Sapling pool has three non-binding polls, all running to 5 January.
+- Secret Network: version 2.0, with optional ML-DSA-65 for new accounts, goes to a vote on 5 January 2027.
+- X post counts for 29 December.
+
 ## 0.7.57 — December 30, 2026
 
 Ethereum's upgrade for accounts has a new name and the same target. No chain's stage changes.

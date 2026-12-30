@@ -1578,10 +1578,10 @@ function chrome(view) {
     /* 0.7.56: the disclaimer and the listing rules left the menu; the footer holds both */
     ["about", [["about/", "nav_about"]]],
   ].map(([g, items]) => [g, items.concat(tpages(g).filter((x) => x.slug !== "quantum-address-check").map((x) => [x.slug + "/", null, x.nav])).filter(Boolean)]);
-  const here = (p) => !p.startsWith("#") && view === p.replace(/\/(\?.*)?$/, "");
+  const here = (p) => !p.startsWith("#") && (view === p.replace(/\/(\?.*)?$/, "") || (p === "topics/" && !!D.doc && !!D.doc.topic)); /* 0.7.59: an article lights the entry of the list it is in */
   const navA = ([p, k, raw]) => p.startsWith("#")
     ? `<a href="${href("")}${p}" data-sec="${p.slice(1)}">${esc(L(k))}</a>`
-    : `<a href="${href(p)}"${here(p) ? ' aria-current="page"' : ""}>${esc(raw || L(k))}</a>`;
+    : `<a href="${href(p)}"${here(p) ? ` aria-current="${p === "topics/" && view !== "topics" ? "true" : "page"}"` : ""}>${esc(raw || L(k))}</a>`;
   /* 0.7.14 (A1): a flame (own line icon) beside "Attention" only while the last 7 days are at least twice the 52-week average; its label says why */
   const HOT_X = 2, flame = D.att_x >= HOT_X ? `<svg class="flame" width="18" height="18" viewBox="0 0 24 24" role="img" aria-label="${esc(L("flame_t")(D.att_x))}"><g class="fl-o"><path d="M12 23c-4 0-7-3-7-7 0-3 2-5 3-7 1-2 2-3 2-6 3 1 5 4 5 7 1-1 2-2 2-3 2 2 3 4 3 7 0 5-4 9-8 9z"/></g><g class="fl-i"><path d="M12 23c-3 0-4-2-4-4 0-2 2-3 2-5 0-1 1-2 1-3 2 1 3 3 3 5 1-1 1-1 2-2 1 1 2 3 2 5 0 3-3 4-6 4z"/></g></svg>` : "";
   const att = ex.attention ? `<a class="ng-a" href="${href("attention/")}"${here("attention/") ? ' aria-current="page"' : ""}>${flame}${esc(L("nav_att_s"))}</a>` : ""; /* the bar says "Attention" (the full name clips the site name at 1000 to 1059 px); the page itself keeps the full name */

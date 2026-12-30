@@ -2647,12 +2647,12 @@
  },
  "en /chains/hyperliquid/": {
   "chips_card": 0,
-  "ext_links": 26,
-  "long": 4,
+  "ext_links": 30,
+  "long": 5,
   "over": 2,
-  "phrases": 4,
+  "phrases": 5,
   "repeated": 0,
-  "src_alone": 2
+  "src_alone": 3
  },
  "en /chains/hyperliquid/share/progress/": {
   "chips_card": 0,
@@ -2701,12 +2701,12 @@
  },
  "en /chains/injective/": {
   "chips_card": 0,
-  "ext_links": 19,
+  "ext_links": 25,
   "long": 5,
   "over": 2,
-  "phrases": 1,
-  "repeated": 0,
-  "src_alone": 1
+  "phrases": 2,
+  "repeated": 1,
+  "src_alone": 3
  },
  "en /chains/injective/share/progress/": {
   "chips_card": 0,
@@ -4186,10 +4186,10 @@
  },
  "en /chains/secret-network/": {
   "chips_card": 0,
-  "ext_links": 21,
-  "long": 2,
+  "ext_links": 24,
+  "long": 4,
   "over": 0,
-  "phrases": 2,
+  "phrases": 3,
   "repeated": 2,
   "src_alone": 1
  },
@@ -4879,12 +4879,12 @@
  },
  "en /chains/zano/": {
   "chips_card": 0,
-  "ext_links": 15,
+  "ext_links": 21,
   "long": 6,
   "over": 0,
   "phrases": 2,
   "repeated": 0,
-  "src_alone": 1
+  "src_alone": 3
  },
  "en /chains/zano/share/progress/": {
   "chips_card": 0,
@@ -10964,7 +10964,7 @@
  "en /ethereum-layer-2/": {
   "chips_card": 0,
   "ext_links": 27,
-  "long": 17,
+  "long": 18,
   "over": 0,
   "phrases": 3,
   "repeated": 0,
@@ -11071,7 +11071,7 @@
  },
  "en /quantum-resistant-privacy-coins/": {
   "chips_card": 0,
-  "ext_links": 30,
+  "ext_links": 31,
   "long": 15,
   "over": 0,
   "phrases": 1,
@@ -11102,7 +11102,7 @@
   "long": 1,
   "over": 0,
   "phrases": 0,
-  "repeated": 0,
+  "repeated": 3,
   "src_alone": 0
  },
  "en /use/": {
@@ -13042,12 +13042,12 @@
  },
  "zh /chains/hyperliquid/": {
   "chips_card": 0,
-  "ext_links": 26,
-  "long": 4,
+  "ext_links": 30,
+  "long": 7,
   "over": 1,
-  "phrases": 6,
+  "phrases": 9,
   "repeated": 0,
-  "src_alone": 2
+  "src_alone": 3
  },
  "zh /chains/hyperliquid/share/progress/": {
   "chips_card": 0,
@@ -13096,12 +13096,12 @@
  },
  "zh /chains/injective/": {
   "chips_card": 0,
-  "ext_links": 19,
-  "long": 5,
+  "ext_links": 25,
+  "long": 7,
   "over": 2,
-  "phrases": 6,
-  "repeated": 0,
-  "src_alone": 1
+  "phrases": 12,
+  "repeated": 1,
+  "src_alone": 3
  },
  "zh /chains/injective/share/progress/": {
   "chips_card": 0,
@@ -14581,10 +14581,10 @@
  },
  "zh /chains/secret-network/": {
   "chips_card": 0,
-  "ext_links": 21,
-  "long": 3,
+  "ext_links": 24,
+  "long": 8,
   "over": 0,
-  "phrases": 3,
+  "phrases": 4,
   "repeated": 2,
   "src_alone": 1
  },
@@ -15250,7 +15250,7 @@
   "ext_links": 38,
   "long": 9,
   "over": 3,
-  "phrases": 9,
+  "phrases": 12,
   "repeated": 0,
   "src_alone": 3
  },
@@ -15274,12 +15274,12 @@
  },
  "zh /chains/zano/": {
   "chips_card": 0,
-  "ext_links": 15,
+  "ext_links": 21,
   "long": 9,
   "over": 0,
-  "phrases": 6,
+  "phrases": 10,
   "repeated": 0,
-  "src_alone": 1
+  "src_alone": 3
  },
  "zh /chains/zano/share/progress/": {
   "chips_card": 0,
@@ -15358,7 +15358,7 @@
   "ext_links": 2,
   "long": 4,
   "over": 1,
-  "phrases": 8,
+  "phrases": 9,
   "repeated": 0,
   "src_alone": 0
  },
@@ -21359,7 +21359,7 @@
  "zh /ethereum-layer-2/": {
   "chips_card": 0,
   "ext_links": 27,
-  "long": 15,
+  "long": 16,
   "over": 0,
   "phrases": 3,
   "repeated": 0,
@@ -21466,7 +21466,7 @@
  },
  "zh /quantum-resistant-privacy-coins/": {
   "chips_card": 0,
-  "ext_links": 30,
+  "ext_links": 31,
   "long": 15,
   "over": 0,
   "phrases": 4,
@@ -21494,10 +21494,10 @@
  "zh /topics/": {
   "chips_card": 0,
   "ext_links": 2,
-  "long": 1,
+  "long": 3,
   "over": 0,
-  "phrases": 0,
-  "repeated": 0,
+  "phrases": 1,
+  "repeated": 1,
   "src_alone": 0
  },
  "zh /use/": {

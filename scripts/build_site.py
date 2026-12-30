@@ -4138,7 +4138,7 @@ def answer_pages(views, head, asof, gov=None):
     names = lambda cs, lang: join([nm(at[c['id']])[lang] for c in cs], lang)
     pages.append({
         'slug': 'quantum-resistant-privacy-coins', 'group': 'research', 'foot': 'data', 'menu': False,
-        'topic': ('coins', {'en': f'{len(p_new)} small coins, from the start; Zcash only where payments are public; Monero not yet.', 'zh': f'{len(p_new)} 个小币一开始就用抗量子签名；Zcash 只有付款公开的那类地址能用，门罗币还没有。'}, pc['reviewed']),
+        'topic': ('coins', {'en': f'{len(p_new)} small coins, from the start; Zcash only where payments are public; Monero not yet.', 'zh': f'{len(p_new)} 个小币一开始就用抗量子密码；Zcash 只有付款公开的那类地址能用，门罗币还没有。'}, pc['reviewed']),
         'checked': {'en': f"Last checked {say_date(pc['reviewed'], 'en')}",
                     'zh': f"最近核对 {pc['reviewed']}"},
         'nav': {'en': 'Privacy coins and quantum computers', 'zh': '隐私币与量子计算机'},
