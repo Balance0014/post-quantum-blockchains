@@ -436,8 +436,8 @@
      "zh": "十家 Zcash 机构（联名提案）",
      "en": "Ten Zcash organizations (joint proposal)"
     },
-    "en": "They propose to pause withdrawals from the old Sapling pool until a post-quantum recovery method is live (aimed at January), or sooner if attacks improve. Keys exported from zcashd, or not made from a recovery phrase you still have, may not be covered, so those funds should leave before the pause. Not decided: two non-binding polls run to 5 January, and miners must adopt it.",
-    "zh": "提议暂停从旧 Sapling 池转出，等抗量子的恢复办法上线（争取 1 月）；攻击有进展，暂停可能提前。zcashd 导出的、或你手里没有助记词的密钥，可能恢复不了，要赶在暂停前转出。未定案：两场不具约束力的投票到 1 月 5 日，还要矿工采纳。",
+    "en": "They propose to pause withdrawals from the old Sapling pool until a post-quantum recovery method is live (aimed at January), or sooner if attacks improve. Keys exported from zcashd, or not made from a recovery phrase you still have, may not be covered, so those funds should leave before the pause. Not decided: three non-binding polls (community panel, coinholders, miners) run to 5 January, and miners must adopt it.",
+    "zh": "提议暂停从旧 Sapling 池转出，等抗量子的恢复办法上线（争取 1 月）；攻击有进展，暂停可能提前。zcashd 导出的、或你手里没有助记词的密钥，可能恢复不了，要赶在暂停前转出。未定案：社区顾问、持币人、矿工三场投票都到 1 月 5 日，没有约束力；还要矿工采纳。",
     "due": "2027-01-12",
     "url": "https://forum.zcashcommunity.com/t/proposal-to-disable-sapling-withdrawals-on-jan-12th-until-quantum-recovery-goes-live/60414"
    }
