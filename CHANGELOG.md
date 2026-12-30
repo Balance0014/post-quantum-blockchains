@@ -2,7 +2,7 @@
 
 Each release opens with a short summary; the details follow.
 
-## 0.7.61 — December 31, 2026
+## 0.7.62 — December 31, 2026
 
 Which parts of each chain are post-quantum, and pages in fewer words. No chain's stage changes.
 

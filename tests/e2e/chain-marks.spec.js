@@ -84,7 +84,7 @@ test('The chart of first usable dates on /milestones/ names the chains it cannot
   expect((await page.locator('#fig-since .cum-t td').allTextContents()).map(Number), 'live, a mainnet date, only an earlier date, none').toEqual([n.live, n.main, n.goal - n.main, n.rest]); // 0.7.39: "43 with a target date" counted dates for a proposal as dates for a launch; 0.7.61: a table of four rows, once
   expect(n.live + n.goal + n.rest).toBe(n.all); // the total stands once, in the scope above the table (0.7.40)
   expect(await num(page.locator('#fig-since .scope-l').first())).toEqual([n.all]);
-  expect(await num(h.nth(0).locator('h3'))).toEqual([n.live]);
+  expect(await num(h.nth(0).locator('h3')), 'the number stands once, in the table above').toEqual([]);
   expect((await num(h.nth(0).locator('p'))), 'the native ones, then those added later: with a wallet or command to switch with, and without').toEqual([n.nat, n.late, n.tool, n.late - n.tool]); // 0.7.46: the later ones are told apart
   expect(await num(h.nth(1).locator('h3'))).toEqual([n.goal]);
   if (!phone) {
