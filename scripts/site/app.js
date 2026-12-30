@@ -2141,6 +2141,9 @@ function sigSummary(c) {
 const STD_B = { "ML-DSA 44": [1312, 2420], "ML-DSA 65": [1952, 3309], "ML-DSA 87": [2592, 4627], "SLH-DSA 128s": [32, 7856], "SLH-DSA 128f": [32, 17088], "SLH-DSA 192s": [48, 16224], "SLH-DSA 192f": [48, 35664], "SLH-DSA 256s": [64, 29792], "SLH-DSA 256f": [64, 49856] };
 function sigBytes(r) {
   const n = (x) => x.replace(/\d+/g, (d) => N0(+d)).replace("-", "–"), m = r.params.match(/\((\d+) B, ([\d-]+) B\)$/); if (m) return [n(m[1]), n(m[2])];
+  /* 0.7.63: "48 B, 548-4615 B, 5777 B" under a name says nothing: the key, then the signature from its shortest to its longest; a length that stands alone is the signature's (one-time hash signatures) */
+  const own = isStd(r) ? null : r.params.match(/^(\d+) B, ((?:[\d-]+ B(?:, )?)+)$/) || r.params.match(/()(?:^|, |\()(\d+ B(?: \/ \d+ B)*)\)?$/);
+  if (own && !/^Falcon-/.test(r.params)) { const v = own[2].match(/\d+/g).map(Number), a = Math.min(...v), b = Math.max(...v); return [own[1] ? N0(+own[1]) : "", a === b ? N0(a) : `${N0(a)}–${N0(b)}`]; }
   const ids = isStd(r) ? sigIds(r).map((x) => STD_B[x.replace(/ (?:SHA2|SHAKE)? /, " ")]) : [];
   if (ids.length && ids.every(Boolean)) return [0, 1].map((k) => { const v = ids.map((x) => x[k]), a = Math.min(...v), b = Math.max(...v); return a === b ? N0(a) : `${N0(a)}–${N0(b)}`; });
   const w = ((r.note || {}).en || "").match(/public key ([\d,]+) (?:B|bytes), signature ([\d,]+) (?:B|bytes)|([\d,]+)-byte keys, ([\d,]+)-byte signatures/i); if (w) return [n((w[1] || w[3]).replace(/,/g, "")), n((w[2] || w[4]).replace(/,/g, ""))]; const w2 = ((r.note || {}).en || "").match(/signature ([\d,]+) (?:B|bytes), public key ([\d,]+) (?:B|bytes)/i); if (w2) return [n(w2[2].replace(/,/g, "")), n(w2[1].replace(/,/g, ""))]; /* the row's own note gives them (Cellframe, Zcash) */
@@ -2150,7 +2153,7 @@ function sigBytes(r) {
 /* what a row is called: its parameter set where that names the scheme (ML-DSA-65), else the scheme with its set (SLH-DSA SHA2-128s), else the scheme, its parameters under it */
 /* a scheme's name with its parameters as they are written in the code, (q=256, v=112, o=44): set apart, so that a Chinese line around them keeps its own marks */
 const sigNm = (s) => { const f = lang === "zh" ? s.replace(/, (?=-\d)/g, "/").replace(/, (SHAKE-256|BLAKE2s)/g, "（$1）").replace(/ \((Merkle|Bramble)\)/g, "（$1）") : s; return esc(f).replace(/ ?\([^()]*[,=][^()]*\)/g, (m) => `<span class="sg-p">${m}</span>`); };
-const sigNoB = (s) => s.replace(/ ?\(\d+ B(?:, [\d-]+ B)?\)$/, "").replace(/^\d+ B, [\d-]+ B$/, "");
+const sigNoB = (s) => s.replace(/^\d+ B(?:, [\d-]+ B)+$/, "").replace(/(?:[,、] ?| ?[(（])\d+ B(?:(?:[,、] ?| \/ )[\d-]+ B)*[)）]?$/, "");
 function sigRowName(c, r) {
   const bare = sigPar(c, r).replace(/ \([\d, /–-]+ B(?:, [\d–-]+ B)?\)$/, ""), root = r.scheme.split(/[ (]/)[0];
   if (r.params === "parameter set not stated") return [sigName(r), sigPar(c, r)];
@@ -2197,7 +2200,7 @@ const sigTable = (c) => {
     const tipCo = combo && sigWith(r).length > 1 ? ` tabindex="0" data-tip="${esc(sigWith(r).length > 2 ? L("sigs_tip_hy") : L("sigs_tip_and"))}"` : "", tipMv = r.family === "multivariate" && !combo ? ` tabindex="0" data-tip="${esc(L("sigs_tip_mv"))}"` : "";
     const need = nd ? (zh ? `，${needWord({ ...nd, c: 0 })}` : `, ${needWord({ ...nd, c: 0 }).replace(/^[A-Z](?=[a-z]+ (for|default)|ptional)/, (m) => m.toLowerCase())}`) : "";
     const name = combo ? `<b class="sg-n">${esc(zh ? r.scheme.replace(/ \(([^()]+)\)/g, "（$1）") : r.scheme)}</b>` : `<b class="sg-n"${tipMv}>${sigNm(names[i][0])}</b>`;
-    const sub = [combo && `<b class="sg-c"${tipCo}>${esc(combo + need)}</b>`, combo ? sigNoB(sigPar(c, r)) && `<span class="mono">${esc(sigNoB(sigPar(c, r)))}</span>` : names[i][1] && `<span class="mono">${esc(names[i][1])}</span>`, r.level && esc(L("level")([r.level])), f.std && !same.std.has(i) && f.std, f.trk && !same.trk.has(i) && f.trk, !same.src.has(i) && f.src].filter(Boolean);
+    const sub = [combo && `<b class="sg-c"${tipCo}>${esc(combo + need)}</b>`, combo ? sigNoB(sigPar(c, r)) && `<span class="mono">${esc(sigNoB(sigPar(c, r)))}</span>` : (size && (bytes[i][0] || bytes[i][1]) ? sigNoB(names[i][1]) : names[i][1]) && `<span class="mono">${esc(size && (bytes[i][0] || bytes[i][1]) ? sigNoB(names[i][1]) : names[i][1])}</span>`, r.level && esc(L("level")([r.level])), f.std && !same.std.has(i) && f.std, f.trk && !same.trk.has(i) && f.trk, !same.src.has(i) && f.src].filter(Boolean);
     const g = role(r), head = g !== last ? `<tr class="sig-g"><th colspan="${size ? 3 : 1}" scope="rowgroup">${esc(g)}${many[g] > 1 ? ` · ${many[g]}` : ""}</th></tr>` : ""; last = g;
     return `${head}<tr class="sig-r"><td>${name}${sub.length ? `<span class="sg-s">${sub.join("\u00a0· ").replace(/(<span class="dg"[^>]*>ⓘ<\/span>)\u00a0·/g, `<span class="nb-w">$1\u00a0·</span>`)}</span>` : ""}</td>${size ? bytes[i].map((b, k) => `<td class="mono" data-l="${esc(H[k + 1])}">${b ? esc(b) : `<span class="sg-0">${esc(L("sig_nob"))}</span>`}</td>`).join("") : ""}</tr>${own.length ? `<tr class="sig-n"><td colspan="${size ? 3 : 1}">${cutP(join(own))}</td></tr>` : ""}`;
   }).join("");
