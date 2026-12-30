@@ -230,10 +230,25 @@
   },
   "zcash": {
    "stage": 4,
-   "newest": "2026-12-23",
-   "steps": 19,
-   "checked": "2026-12-26",
+   "newest": "2026-12-29",
+   "steps": 20,
+   "checked": "2026-12-30",
    "rows": [
+    {
+     "said": {
+      "date": "2026-12-29",
+      "zh": "Zakura：Hinoki 随 NU9 给屏蔽池换抗量子证明。",
+      "en": "Zakura: NU9 brings Hinoki, post-quantum proofs for the shielded pools.",
+      "url": "https://zakura.com/announcements/hinoki/"
+     },
+     "found": {
+      "k": "plan",
+      "zh": "部署草案里，启用的区块高度还没定。",
+      "en": "In the draft deployment ZIP, the activation height is still to be set.",
+      "url": "https://github.com/zcash/zips/pull/1629",
+      "until": "2027-01-31"
+     }
+    },
     {
      "said": {
       "date": "2026-12-18",

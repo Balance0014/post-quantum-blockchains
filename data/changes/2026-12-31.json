@@ -6,7 +6,7 @@
   "en": "Bittensor: mainnet is running again",
   "zh": "Bittensor：主网恢复了"
  },
- "about": "Read from Bittensor's mainnet nodes on 31 December 2026. The stage stays 4.",
+ "about": "Read from Bittensor's mainnet nodes on 31 December 2026. The stage stays 4. Zcash: from the announcement and plan published by Zakura, and the draft NU9 deployment ZIP. The stage stays 4.",
  "chains": [
   {
    "chain": "bittensor",
@@ -29,6 +29,25 @@
      "field": "data",
      "en": "Accounts with a post-quantum key on record: now 4, was 9. Five of the nine had the removed key.",
      "zh": "登记了抗量子密钥的账户：现为 4 个，原为 9 个。九个里有五个挂的是被清掉的那把。"
+    }
+   ]
+  },
+  {
+   "chain": "zcash",
+   "short": {
+    "en": "Hinoki added as a plan; stage stays 4",
+    "zh": "新增 Hinoki 计划；阶段仍是 4"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 29 December 2026: Zakura announced Hinoki, post-quantum proofs for the shielded pools, planned for NU9 and targeted for January; no block height is set.",
+     "zh": "新增 2026-12-29：Zakura 公布 Hinoki，给屏蔽池换上抗量子证明，计划随 NU9 上线，目标 1 月，区块高度还没定。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 29 Dec 2026.",
+     "zh": "现为 2026-12-29。"
     }
    ]
   }
