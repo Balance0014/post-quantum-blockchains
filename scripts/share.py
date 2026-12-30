@@ -758,7 +758,7 @@ def prog_rows(v, lang):
 
 def scatter_facts(scatter, mode):
     """The size chart as its share picture tells it, in one of the two groups the page offers (scatterShare in scripts/site/app.js): 'main', the chains
-    that sign with one on mainnet, as the page opens; or 'all'. (0.7.60: the picture always held every chain and the link always opened the first group.)"""
+    that sign with one on mainnet, as the page opens; or 'all'. (0.7.59: the picture always held every chain and the link always opened the first group.)"""
     bags = ('mainnet',) if mode == 'main' else ('mainnet', 'verify', 'proposal', 'testnet')
     count = 'n_main' if mode == 'main' else 'n_all'
     return {'t': 'scatter', 'n': scatter['groups'][mode]['drawn'], **({'m': 'main'} if mode == 'main' else {}),

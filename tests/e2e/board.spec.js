@@ -1,5 +1,5 @@
 // 0.7.32: the post-quantum progress board, a comparison picture ready to use (scripts/share.py board_facts, scripts/site/cards.js boardCard).
-//  - From the home page it is two taps away: Share, then Make an image (0.7.60: the words of the page it leads to); it is drawn, can be saved at full size, and posted.
+//  - From the home page it is two taps away: Share, then Make an image (0.7.59: the words of the page it leads to); it is drawn, can be saved at full size, and posted.
 //  - It shows every chain in the same cells: name, step, newest step with its date, next date; our address, the handle and the data date.
 //  - The same picture has a fixed address, drawn at every deploy.
 //  - The pictures of the dated updates name the chains and what changed (every update is drawn by scripts/site/og_cards.js at each deploy).

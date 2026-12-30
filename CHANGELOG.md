@@ -2,18 +2,6 @@
 
 Each release opens with a short summary; the details follow.
 
-## 0.7.60 — December 30, 2026
-
-Every Share button now gives what is on the screen. No chain's stage changes.
-
-- Size of keys and signatures: the image and the link are of the group picked, mainnet or all, and the link opens at the chart in that group.
-- Attention: the shared image follows day and night, and the logarithmic scale when it is on.
-- The list of chains: the link keeps the order picked, with the filters or alone.
-- Compare: the image prints the address of these chains. One chain alone has nothing to share yet.
-- The link button beside a heading no longer clears the filters and the order from the address.
-- Share has a button "Make an image", the name of the page it opens; it said "Progress board". In Chinese the attention picture counts in 万, as the page does.
-- The data page in Chinese links the same llms.txt in both places.
-
 ## 0.7.59 — December 30, 2026
 
 Topics read like articles, and a chart leaves the site as you see it. No chain's stage changes.
@@ -24,6 +12,13 @@ Topics read like articles, and a chart leaves the site as you see it. No chain's
 - The day and night switch answers at once while a page is still opening; other buttons show that they were pressed.
 - XRP Ledger: its test network AlphaNet refuses the old account signatures until its next reset. Mainnet is unchanged.
 - X posts by official accounts of 29 and 30 December.
+- Size of keys and signatures: the image and the link are of the group picked, mainnet or all, and the link opens at the chart in that group.
+- Attention: the shared image follows day and night, and the logarithmic scale when it is on.
+- The list of chains: the link keeps the order picked, with the filters or alone.
+- Compare: the image prints the address of these chains. One chain alone has nothing to share yet.
+- The link button beside a heading no longer clears the filters and the order from the address.
+- Share has a button "Make an image", the name of the page it opens; it said "Progress board". In Chinese the attention picture counts in 万, as the page does.
+- The data page in Chinese links the same llms.txt in both places.
 
 ## 0.7.58 — December 30, 2026
 

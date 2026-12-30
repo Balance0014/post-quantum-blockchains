@@ -426,7 +426,7 @@ const PQSay = (() => {
     home: big, eco,
     chain: (f) => chain(f.c, f.up), cmp: (f) => compare(f.cs), view, list, group, des: designer, news,
     scatter: (f) => ({ tone: "v", h: z(`你的币签一笔交易，[公钥和签名有多大]？`, `How large is [your coin's] public key and signature?`),
-      sub: f.m === "main" ? z(`主网在用、公开了尺寸的 ${f.n} 条链`, `${f.n} chains using one on mainnet, with published sizes`) : z(`${f.n} 条链有公开尺寸数据`, `${f.n} chains with published sizes`), /* 0.7.60: the group picked on the page */
+      sub: f.m === "main" ? z(`主网在用、公开了尺寸的 ${f.n} 条链`, `${f.n} chains using one on mainnet, with published sizes`) : z(`${f.n} 条链有公开尺寸数据`, `${f.n} chains with published sizes`), /* 0.7.59: the group picked on the page */
       fig: { k: "scatter", pts: f.pts || [] },
       t: f.m === "main" ? z(`你的币签一笔交易，公钥和签名有多大？主网在用抗量子签名、公开了尺寸的 ${f.n} 条链，放在一张图上。`, `How large is your coin's public key and signature? Compare published sizes from the ${f.n} chains that use a post-quantum signature on mainnet.`)
         : z(`你的币签一笔交易，公钥和签名有多大？${f.n} 条链有公开尺寸数据，放在一张图上。`, `How large is your coin's public key and signature? Compare published sizes from ${f.n} chains.`),
