@@ -1947,8 +1947,8 @@
    "zh": "关注 Cronos POS 链的第 9 版升级，目标是 2027 年 1 月 12 日。Cronos（EVM）的账户要等以太坊的 EIP-8141 定稿后跟进。"
   },
   "action": {
-   "en": "Nothing to do now. Existing Cronos POS Chain accounts are not affected; new keys need a new account.",
-   "zh": "现在什么都不用做。Cronos POS 链的现有账户不受影响；要用新密钥，得开新账户。"
+   "en": "Nothing to do now. Existing Cronos POS Chain accounts keep their current signature; the new key needs a new account.",
+   "zh": "现在什么都不用做。Cronos POS 链的现有账户照旧用传统签名；要用新密钥，得开新账户。"
   },
   "stage": 3,
   "answer": {

@@ -24370,8 +24370,8 @@
      "zh": "CRO 在两条链上使用。Cronos POS 链计划在主网第 33,820,000 个区块加入 ML-DSA-65 账户。Cronos（EVM）的代码里只有验证者密钥，没有打开；账户要等以太坊的 EIP-8141，没有日期。"
     },
     "can": {
-     "en": "Nothing to do now. Existing Cronos POS Chain accounts are not affected; new keys need a new account.",
-     "zh": "现在什么都不用做。Cronos POS 链的现有账户不受影响；要用新密钥，得开新账户。"
+     "en": "Nothing to do now. Existing Cronos POS Chain accounts keep their current signature; the new key needs a new account.",
+     "zh": "现在什么都不用做。Cronos POS 链的现有账户照旧用传统签名；要用新密钥，得开新账户。"
     },
     "next": {
      "en": "Version 9 live on Cronos POS Chain mainnet.",
@@ -24389,8 +24389,8 @@
     "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "Accounts on the public testnet of Cronos POS Chain can use quantum-resistant ML-DSA-65 keys; mainnet follows, targeted for 12 January 2027.",
-     "zh": "Cronos POS 链公开测试网的账户可以用抗量子的 ML-DSA-65 密钥；主网随后，目标是 2027 年 1 月 12 日。"
+     "en": "Accounts on the public testnet of Cronos POS Chain can use quantum-resistant ML-DSA-65 keys.",
+     "zh": "Cronos POS 链公开测试网的账户可以用抗量子的 ML-DSA-65 密钥。"
     }
    },
    "milestones": [
@@ -24494,8 +24494,8 @@
      "progress": true,
      "pq": "core",
      "news": {
-      "en": "Accounts on the public testnet of Cronos POS Chain can use quantum-resistant ML-DSA-65 keys; mainnet follows, targeted for 12 January 2027.",
-      "zh": "Cronos POS 链公开测试网的账户可以用抗量子的 ML-DSA-65 密钥；主网随后，目标是 2027 年 1 月 12 日。"
+      "en": "Accounts on the public testnet of Cronos POS Chain can use quantum-resistant ML-DSA-65 keys.",
+      "zh": "Cronos POS 链公开测试网的账户可以用抗量子的 ML-DSA-65 密钥。"
      }
     }
    ],
@@ -48592,8 +48592,8 @@
    "coingecko_id": null,
    "stage": 2,
    "stage_basis": {
-    "en": "TIP-1190 (SLH-DSA-SHAKE-128s) was merged into Tempo's proposal repository on 11 December, TIP-1193 (ML-DSA-65) on 21 December; both wait for the T15 upgrade, on no network yet.",
-    "zh": "TIP-1190（SLH-DSA-SHAKE-128s）12 月 11 日合并进 Tempo 提案库，TIP-1193（ML-DSA-65）12 月 21 日合并；两份都排在 T15 升级，目前没有任何网络启用。"
+    "en": "TIP-1190 (SLH-DSA-SHAKE-128s) and TIP-1193 (ML-DSA-65) are merged but on no network yet. Tempo targets testnet on 7 January, mainnet on 12 January 2027; existing accounts keep their address.",
+    "zh": "TIP-1190（SLH-DSA-SHAKE-128s）和 TIP-1193（ML-DSA-65）已合并，目前没有任何网络启用。Tempo 的目标：测试网 2027-01-07，主网 2027-01-12；现有账户地址不变。"
    },
    "algo": {
     "en": "Merged, not yet switched on: ML-DSA-65 (FIPS 204) and SLH-DSA-SHAKE-128s (FIPS 205) account keys",
@@ -48618,8 +48618,8 @@
      "zh": "Tempo 主网和测试网上还不能用抗量子签名授权交易。两个网络都运行 T14 升级；抗量子密钥随 T15 到来。"
     },
     "watch": {
-     "en": "The specifications and code are merged, and the node code sets T15 for 7 January 2027 on the Moderato testnet and 12 January 2027 on mainnet. On 24 December both networks still reported T14 as the last upgrade in their schedules.",
-     "zh": "规范和代码已合并，节点代码把 T15 排在 2027-01-07（Moderato 测试网）和 2027-01-12（主网）。12 月 24 日两个网络自己报出的升级时间表都还只到 T14。"
+     "en": "The specifications and code are merged, and the node code sets T15 for 7 January 2027 on the Moderato testnet and 12 January 2027 on mainnet. On 30 December both networks still reported T14 as the last upgrade in their schedules.",
+     "zh": "规范和代码已合并，节点代码把 T15 排在 2027-01-07（Moderato 测试网）和 2027-01-12（主网）。12 月 30 日两个网络自己报出的升级时间表都还只到 T14。"
     },
     "can": {
      "en": "Configurable accounts are live, so an owner can later be changed to a post-quantum key at the same address. There is no post-quantum key to add yet.",
@@ -48876,8 +48876,8 @@
     }
    ],
    "note": {
-    "en": "The specifications and code are merged, and the node code sets T15 for 7 January 2027 on the Moderato testnet and 12 January 2027 on mainnet. On 24 December both networks still reported T14 as the last upgrade in their schedules.",
-    "zh": "规范和代码已合并，节点代码把 T15 排在 2027-01-07（Moderato 测试网）和 2027-01-12（主网）。12 月 24 日两个网络自己报出的升级时间表都还只到 T14。"
+    "en": "The specifications and code are merged, and the node code sets T15 for 7 January 2027 on the Moderato testnet and 12 January 2027 on mainnet. On 30 December both networks still reported T14 as the last upgrade in their schedules.",
+    "zh": "规范和代码已合并，节点代码把 T15 排在 2027-01-07（Moderato 测试网）和 2027-01-12（主网）。12 月 30 日两个网络自己报出的升级时间表都还只到 T14。"
    },
    "holder_can_use_today": {
     "en": "No post-quantum signature can authorize a transaction on Tempo mainnet or testnet yet. Both run the T14 upgrade; the post-quantum keys come with T15.",
