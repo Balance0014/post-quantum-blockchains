@@ -4350,7 +4350,7 @@
   "chips_card": 0,
   "ext_links": 31,
   "long": 7,
-  "over": 2,
+  "over": 1,
   "phrases": 2,
   "repeated": 0,
   "src_alone": 2
@@ -4953,7 +4953,7 @@
   "chips_card": 0,
   "ext_links": 28,
   "long": 5,
-  "over": 1,
+  "over": 0,
   "phrases": 2,
   "repeated": 1,
   "src_alone": 2
@@ -21629,7 +21629,7 @@
  "zh /listing/": {
   "chips_card": 0,
   "ext_links": 2,
-  "long": 9,
+  "long": 8,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
