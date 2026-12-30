@@ -1491,6 +1491,1804 @@
     "url": "https://github.com/pospos191-alt/zetaphy/blob/main/docs/SAPHAN-PQ-INBOUND.md",
     "checked": "2026-12-30"
    }
+  ],
+  "qanplatform": [
+   {
+    "part": "transfer",
+    "state": "testnet",
+    "en": "The documentation pairs an ML-DSA-65 key with a secp256k1 key on the testnet.",
+    "zh": "文档写测试网账户把 ML-DSA-65 密钥和 secp256k1 密钥配成一对。",
+    "url": "https://github.com/QANplatform/docs/blob/86e989de7ddee89ae737a5d191f7f806ba6c8e1a/testnet/setup/qan-xlink/desktop-app.md",
+    "checked": "2026-12-30",
+    "why_differs": {
+     "en": "Only the project's documentation says so; no public code or transaction confirms it.",
+     "zh": "只有官方文档这样写，没有公开代码或交易能证实。"
+    }
+   },
+   {
+    "part": "block",
+    "state": "unknown",
+    "en": "The testnet has dedicated validators; how they sign is not published.",
+    "zh": "测试网有专门的验证者，用哪种签名没有公开。",
+    "url": "https://github.com/QANplatform/docs/blob/86e989de7ddee89ae737a5d191f7f806ba6c8e1a/testnet/validation.md#L17",
+    "checked": "2026-12-30"
+   }
+  ],
+  "ethereum-classic": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "A draft would let accounts use leanSPHINCS signatures; no date.",
+    "zh": "有草案让账户能用 leanSPHINCS 签名，没有日期。",
+    "url": "https://github.com/ethereumclassic/ECIPs/blob/937799b9f7ee8199adcd06f833fffcf1ff1814cd/_specs/ecip-1133.md",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "no_signature",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://github.com/etclabscore/core-geth/blob/0db48683b98fb7136b70a51ded4813dfc852ed82/consensus/ethash/consensus.go#L541-L544",
+    "checked": "2026-12-30"
+   }
+  ],
+  "dash": [
+   {
+    "part": "transfer",
+    "state": "code",
+    "en": "Spending rules for ML-DSA-65 and SLH-DSA are merged, switched off and not released.",
+    "zh": "用 ML-DSA-65 或 SLH-DSA 花币的规则已合并，没启用，也没发布。",
+    "url": "https://github.com/dashpay/dash/pull/8421",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "no_signature",
+    "en": "Mined; masternodes then lock blocks with classical BLS signatures.",
+    "zh": "靠算力出块；主节点再用传统的 BLS 签名锁定区块。",
+    "url": "https://github.com/dashpay/dash/blob/c0f513601d8ea1fb715fb7d936ca07756aa054c7/src/chainlock/chainlock.h#L32-L36",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "privacy",
+    "state": "planned",
+    "en": "A developer proposes adding ML-KEM-768 to the encryption of private notes, in 2028 to 2030.",
+    "zh": "有开发者提议 2028 至 2030 年给隐私内容的加密加上 ML-KEM-768。",
+    "url": "https://github.com/dashpay/grovedb/pull/447",
+    "checked": "2026-12-30"
+   }
+  ],
+  "kaspa": [
+   {
+    "part": "transfer",
+    "state": "testnet",
+    "en": "On testnet 14 a script can require a hash-based signature; mainnet has it switched off.",
+    "zh": "14 号测试网上的脚本能要求哈希签名；主网没有启用。",
+    "url": "https://github.com/kaspanet/rusty-kaspa/blob/v2.3.0-tn14.1/consensus/core/src/config/params.rs#L727-L767",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "no_signature",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://github.com/kaspanet/rusty-kaspa/blob/2607c4629fe3eddad4e957247c6955358fc96e04/consensus/pow/src/lib.rs#L50-L55",
+    "checked": "2026-12-30"
+   }
+  ],
+  "beldex": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "The roadmap plans a post-quantum hard fork for the first quarter of 2027.",
+    "zh": "路线图计划 2027 年第一季度做抗量子硬分叉。",
+    "url": "https://beldex.io/roadmap",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "Masternodes sign each block with a classical elliptic-curve signature.",
+    "zh": "主节点给每个区块签名，用传统的椭圆曲线签名。",
+    "url": "https://github.com/Beldex-Coin/beldex/blob/0ec0fb2b07bd16b5a9331960a262edaadfa1b54e/src/cryptonote_core/pos.cpp#L700-L706",
+    "checked": "2026-12-30"
+   }
+  ],
+  "avalanche": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "Roadmap: P-Chain and X-Chain owners mixing in ML-DSA or SLH-DSA; no dates.",
+    "zh": "路线图：P 链、X 链账户混用 ML-DSA 或 SLH-DSA，没有日期。",
+    "url": "https://www.avalanche.com/about/blog/avalanche-publishes-working-proof-of-concept-post-quantum-signature-verification",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "planned",
+    "en": "An open pull request would let Simplex consensus sign with ML-DSA; not merged.",
+    "zh": "有代码提议让 Simplex 共识用 ML-DSA 签名，还没合并。",
+    "url": "https://github.com/ava-labs/avalanchego/pull/6507",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "contract",
+    "state": "testnet",
+    "en": "Contracts can check ML-DSA on a dedicated testnet, not on the C-Chain.",
+    "zh": "专用测试网的合约能查验 ML-DSA，C 链还不行。",
+    "url": "https://www.avalanche.com/about/blog/introducing-quill-quantum-resistance-on-avalanche",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "p2p",
+    "state": "planned",
+    "en": "The roadmap proposes ML-DSA in the certificates nodes use to connect; no date.",
+    "zh": "路线图提议节点连接用的证书改用 ML-DSA，没有日期。",
+    "url": "https://www.avalanche.com/about/blog/avalanche-publishes-working-proof-of-concept-post-quantum-signature-verification",
+    "checked": "2026-12-30"
+   }
+  ],
+  "polkadot": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "Parity aims to offer parachains ML-DSA accounts by the end of March 2027.",
+    "zh": "Parity 争取 2027 年 3 月底前让平行链能用 ML-DSA 账户。",
+    "url": "https://www.parity.io/blog/preparing-polkadot-for-the-post-quantum-era",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "planned",
+    "en": "In JAM, the next design, each operator would register one ML-DSA validator key.",
+    "zh": "下一代设计 JAM 里，每个运营者登记一把 ML-DSA 验证者密钥。",
+    "url": "https://www.parity.io/blog/preparing-polkadot-for-the-post-quantum-era",
+    "checked": "2026-12-30"
+   }
+  ],
+  "cosmos": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "A draft roadmap targets ML-DSA-65 accounts on the Hub by the end of June 2027.",
+    "zh": "路线图草案的目标：2027 年 6 月底前 Hub 账户换成 ML-DSA-65。",
+    "url": "https://github.com/cosmos/security/blob/8af3dbf237ee07059984ae5d7d08a36607be5c47/PQROADMAP.md",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "planned",
+    "en": "A release for post-quantum validator keys is planned for the first quarter of 2027.",
+    "zh": "计划 2027 年第一季度发布支持抗量子验证者密钥的版本。",
+    "url": "https://cosmos.network/blog/preparing-cosmos-stack-for-post-quantum-keys",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "contract",
+    "state": "optional",
+    "en": "The Hub can check ML-DSA-65 signatures in IBC messages from other chains.",
+    "zh": "Hub 能查验别的链经 IBC 传来的 ML-DSA-65 签名。",
+    "url": "https://github.com/cosmos/gaia/pull/4241",
+    "checked": "2026-12-30"
+   }
+  ],
+  "internet-computer": [
+   {
+    "part": "transfer",
+    "state": "code",
+    "en": "Code that checks ML-DSA-65 is merged; no account can use it yet.",
+    "zh": "查验 ML-DSA-65 的代码已合并，账户还用不了。",
+    "url": "https://github.com/dfinity/ic/pull/12490",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "planned",
+    "en": "The founder says the network’s own keys will add a post-quantum signature; no date.",
+    "zh": "创始人说网络自己的密钥会加一种抗量子签名，没有日期。",
+    "url": "https://x.com/dominic_w/status/2133958882758160823",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "p2p",
+    "state": "optional",
+    "en": "One mainnet subnet offers X25519 with ML-KEM-768 first.",
+    "zh": "主网一个子网连接时先提出 X25519 加 ML-KEM-768。",
+    "url": "https://github.com/dfinity/ic/commit/7a4b215330c455badfad2721089dc71363babffa",
+    "checked": "2026-12-30"
+   }
+  ],
+  "ton": [
+   {
+    "part": "transfer",
+    "state": "none",
+    "en": "Transfers use Ed25519; wallets can only record hashes of post-quantum backup keys.",
+    "zh": "转账仍用 Ed25519；钱包只能登记抗量子备用密钥的哈希。",
+    "url": "https://github.com/ton-blockchain/TEPs/blob/bcda2ece4e4c793bbcc2adc02b53a07af1a17890/text/0911-post-quantum-backup-commitments.md",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "Validators sign with Ed25519.",
+    "zh": "验证者用 Ed25519 签名。",
+    "url": "https://github.com/ton-blockchain/ton/blob/0488cdb7cd63d23a7b06df1d0ff009195c5f335d/crypto/block/block.tlb#L606-L609",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "contract",
+    "state": "planned",
+    "en": "An open pull request would let contracts check ML-DSA-44; not merged.",
+    "zh": "有代码提议让合约查验 ML-DSA-44，还没合并。",
+    "url": "https://github.com/ton-blockchain/ton/pull/2671",
+    "checked": "2026-12-30"
+   }
+  ],
+  "hedera": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "ML-DSA-87 account keys are planned for the testnet by the end of March 2027.",
+    "zh": "计划 2027 年 3 月底前让测试网账户能用 ML-DSA-87。",
+    "url": "https://hedera.com/blog/roadmap-to-post-quantum-cryptography-on-hedera/",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "planned",
+    "en": "Post-quantum signatures for the nodes' events and blocks are targeted for 2027.",
+    "zh": "节点给事件和区块的签名，目标 2027 年换成抗量子的。",
+    "url": "https://hedera.com/blog/roadmap-to-post-quantum-cryptography-on-hedera/",
+    "checked": "2026-12-30"
+   }
+  ],
+  "xdc-network": [
+   {
+    "part": "transfer",
+    "state": "none",
+    "en": "Accounts sign with secp256k1; no post-quantum signing is merged.",
+    "zh": "账户用 secp256k1 签名；没有合并抗量子签名。",
+    "url": "https://github.com/XinFinOrg/XDPoSChain/blob/e74d25c2b528e908b35f7ac4af7a352d62d6f696/core/types/transaction_signing.go#L126",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "planned",
+    "en": "A prototype signs for validators with XMSS; it is on an unmerged branch.",
+    "zh": "有原型让验证者用 XMSS 签名，代码在没合并的分支上。",
+    "url": "https://github.com/XinFinOrg/XDPoSChain/commit/a398a1444d8713f86eda6b731bbce38ca71b978a",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "contract",
+    "state": "testnet",
+    "en": "A prototype wallet contract on the Apothem testnet needs both ECDSA and ML-DSA-65.",
+    "zh": "Apothem 测试网有钱包合约原型，ECDSA 和 ML-DSA-65 都要签。",
+    "url": "https://www.xdc.dev/rushabh_parmar/xdc-goes-post-quantum-a-quantum-resistant-wallet-running-live-on-apothem-3boc",
+    "checked": "2026-12-30"
+   }
+  ],
+  "cronos": [
+   {
+    "part": "transfer",
+    "state": "testnet",
+    "en": "On Cronos POS Chain's testnet, accounts can sign with ML-DSA-65; Cronos (EVM) cannot yet.",
+    "zh": "Cronos POS 链的测试网能用 ML-DSA-65；EVM 链还不能。",
+    "url": "https://testnet-croeseid-4.crypto.org:1317/cosmos/auth/v1beta1/params",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "planned",
+    "en": "ML-DSA-65 validator keys go to the testnet first; mainnet validators keep Ed25519.",
+    "zh": "ML-DSA-65 验证者密钥先上测试网；主网验证者仍用 Ed25519。",
+    "url": "https://blog.cronos.com/p/whats-coming-on-cronos-network-v19",
+    "checked": "2026-12-30"
+   }
+  ],
+  "mantle": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "Mantle says it will change accounts together with Ethereum; no date.",
+    "zh": "Mantle 说账户会和以太坊一起改，没有日期。",
+    "url": "https://x.com/Mantle_Official/status/2128505666126147973",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "The sequencer signs blocks with secp256k1.",
+    "zh": "排序器用 secp256k1 给区块签名。",
+    "url": "https://github.com/mantle-xyz/mantle-v2/blob/de24e0e696955e8e45d4f4fcba9cc220331fbefa/op-node/p2p/gossip.go#L304-L305",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "contract",
+    "state": "planned",
+    "en": "The multisig that controls contract upgrades is to add post-quantum signers; no date.",
+    "zh": "控制合约升级的多签要加上抗量子签名者，没有日期。",
+    "url": "https://x.com/Mantle_Official/status/2128505666126147973",
+    "checked": "2026-12-30"
+   }
+  ],
+  "kcc": [
+   {
+    "part": "transfer",
+    "state": "none",
+    "en": "Its public proposals mention no post-quantum work.",
+    "zh": "公开的提案里没有提到抗量子。",
+    "url": "https://github.com/kcc-community/KIPs",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "Validators sign blocks with secp256k1.",
+    "zh": "验证者用 secp256k1 给区块签名。",
+    "url": "https://github.com/kcc-community/kcc/blob/793762310db110dd61fe11bb34cb5d68aaf9ef92/consensus/posa/posa.go#L105-L106",
+    "checked": "2026-12-30"
+   }
+  ],
+  "polygon": [
+   {
+    "part": "transfer",
+    "state": "none",
+    "en": "Accounts sign with secp256k1; the open proposals are for contracts only.",
+    "zh": "账户用 secp256k1 签名；现有提议只限合约。",
+    "url": "https://github.com/0xPolygon/bor/pull/2516",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "planned",
+    "en": "Polygon says validators' signatures come next, with no date.",
+    "zh": "Polygon 说下一步换验证者的签名，没有日期。",
+    "url": "https://polygon.technology/blog/polygon-post-quantum-readiness",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "contract",
+    "state": "optional",
+    "en": "Aragon says teams can use its multisig contract with post-quantum signatures here.",
+    "zh": "Aragon 说，它的多签合约在这条链上能用抗量子签名。",
+    "url": "https://blog.aragon.org/post-quantum-multisig/",
+    "checked": "2026-12-30"
+   }
+  ],
+  "gate-layer": [
+   {
+    "part": "transfer",
+    "state": "none",
+    "en": "Its public documentation mentions no post-quantum work.",
+    "zh": "公开文档没有提到抗量子。",
+    "url": "https://github.com/gatechain/gatechain-docs",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "unknown",
+    "en": "A sequencer makes the blocks; how it signs them is not published.",
+    "zh": "由排序器出块，用哪种签名没有公开。",
+    "url": "https://www.gatechain.io/docs/GateLayer/Introduction/TechnicalArchitecture/",
+    "checked": "2026-12-30"
+   }
+  ],
+  "pi-network": [
+   {
+    "part": "transfer",
+    "state": "none",
+    "en": "The core team has published no post-quantum proposal.",
+    "zh": "核心团队没有发布过抗量子提案。",
+    "url": "https://github.com/PiNetwork/PiRC",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "Each ledger is signed with a node’s Ed25519 key.",
+    "zh": "每个账本由节点用 Ed25519 签名。",
+    "url": "https://api.mainnet.minepi.com/ledgers/30537854",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "contract",
+    "state": "testnet",
+    "en": "The testnet runs protocol 30, which on Stellar lets contracts check ML-DSA.",
+    "zh": "测试网是第 30 版协议；Stellar 的这一版能让合约查验 ML-DSA。",
+    "url": "https://api.testnet.minepi.com/",
+    "checked": "2026-12-30"
+   }
+  ],
+  "stacks": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "Post-quantum signing for accounts is targeted for 31 March 2027.",
+    "zh": "账户用抗量子签名，目标是 2027-03-31。",
+    "url": "https://www.stacks.co/blog/stacks-post-quantum-roadmap",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "planned",
+    "en": "Block authorization is to change in the same upgrade, targeted for 31 March 2027.",
+    "zh": "批准区块的签名在同一次升级里换，目标也是 2027-03-31。",
+    "url": "https://www.stacks.co/blog/stacks-post-quantum-roadmap",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "contract",
+    "state": "testnet",
+    "en": "A vault contract on the testnet also needs an LMS signature.",
+    "zh": "测试网上有个保险库合约，取款还要一个 LMS 签名。",
+    "url": "https://www.stacks.co/blog/stacks-post-quantum-vault-testnet",
+    "checked": "2026-12-30"
+   }
+  ],
+  "memecore": [
+   {
+    "part": "transfer",
+    "state": "none",
+    "en": "Its documentation mentions no post-quantum work.",
+    "zh": "官方文档没有提到抗量子。",
+    "url": "https://docs.memecore.com/llms.txt",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "Validators sign blocks with secp256k1.",
+    "zh": "验证者用 secp256k1 给区块签名。",
+    "url": "https://github.com/MemeCore-Foundation/Go-MemeCore/blob/4ab3ee952cd00832a63bda66b6bc73f9575d1b77/consensus/posa/posa.go#L93-L95",
+    "checked": "2026-12-30"
+   }
+  ],
+  "x-layer": [
+   {
+    "part": "transfer",
+    "state": "none",
+    "en": "Ordinary accounts sign with ECDSA; the new checks are for contracts only.",
+    "zh": "普通账户用 ECDSA 签名；新增的查验只给合约用。",
+    "url": "https://github.com/okx/xlayer-reth/releases/tag/v0.0.8.2",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "The sequencer signs blocks with secp256k1.",
+    "zh": "排序器用 secp256k1 给区块签名。",
+    "url": "https://github.com/okx/optimism/blob/67e829d2858347bb47d4f32c6050449391741b08/op-node/p2p/gossip.go#L310-L311",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "contract",
+    "state": "optional",
+    "en": "Mainnet contracts can check ML-DSA-65 and SLH-DSA signatures.",
+    "zh": "主网合约能查验 ML-DSA-65 和 SLH-DSA 签名。",
+    "url": "https://github.com/okx/optimism/blob/ebaff34266fd161d3ea0c546b60b626e8cd9edb4/rust/alloy-op-evm/src/xlayer_precompiles.rs",
+    "checked": "2026-12-30"
+   }
+  ],
+  "bitway": [
+   {
+    "part": "transfer",
+    "state": "none",
+    "en": "Its public code mentions no post-quantum work.",
+    "zh": "公开的代码里没有提到抗量子。",
+    "url": "https://github.com/bitwaylabs/bitway",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "Validators sign with Ed25519.",
+    "zh": "验证者用 Ed25519 签名。",
+    "url": "https://bitway.rpc.kjnodes.com/consensus_params",
+    "checked": "2026-12-30"
+   }
+  ],
+  "filecoin": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "A draft would add addresses that sign with post-quantum keys; no date.",
+    "zh": "有草案要加入用抗量子密钥签名的地址，没有日期。",
+    "url": "https://github.com/filecoin-project/FIPs/pull/1339",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "The block producer signs with its worker key, which is a BLS key.",
+    "zh": "出块者用自己的工作密钥签名，这把密钥是 BLS 的。",
+    "url": "https://github.com/filecoin-project/lotus/blob/v1.34.0/chain/consensus/filcns/mine.go#L25-L36",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "p2p",
+    "state": "default",
+    "en": "Lotus nodes already use a hybrid key exchange when they connect, Filecoin says.",
+    "zh": "Lotus 节点之间已用混合密钥交换，这是 Filecoin 官方说的。",
+    "url": "https://filecoin.io/blog/filecoins-plan-for-quantum-safety",
+    "checked": "2026-12-30"
+   }
+  ],
+  "flare": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "Hybrid accounts, ECDSA with a post-quantum key, are targeted for the second quarter of 2027.",
+    "zh": "ECDSA 加抗量子密钥的混合账户，目标 2027 年第二季度。",
+    "url": "https://flare.network/news/flares-path-to-post-quantum",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "Block proposers sign with classical ECDSA or RSA keys.",
+    "zh": "提议区块的验证者用传统的 ECDSA 或 RSA 签名。",
+    "url": "https://github.com/flare-foundation/go-flare/blob/103a17525429cd6c84084884b415cc0813245c81/avalanchego/staking/verify.go#L32-L35",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "contract",
+    "state": "planned",
+    "en": "Checks for ML-DSA and SLH-DSA in contracts are targeted for the second quarter of 2027.",
+    "zh": "合约查验 ML-DSA 和 SLH-DSA，目标 2027 年第二季度。",
+    "url": "https://flare.network/news/flares-path-to-post-quantum",
+    "checked": "2026-12-30"
+   }
+  ],
+  "vechain": [
+   {
+    "part": "transfer",
+    "state": "none",
+    "en": "Its documentation mentions no post-quantum work.",
+    "zh": "官方文档没有提到抗量子。",
+    "url": "https://github.com/vechain/docs",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "Validators sign blocks with secp256k1.",
+    "zh": "验证者用 secp256k1 给区块签名。",
+    "url": "https://github.com/vechain/thor/blob/94747cd1f59f51313b4810f726573e68dff36fce/block/header.go#L199-L203",
+    "checked": "2026-12-30"
+   }
+  ],
+  "provenance": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "Account keys are to move to ML-DSA-65 from the second quarter of 2027.",
+    "zh": "账户密钥计划 2027 年第二季度起换成 ML-DSA-65。",
+    "url": "https://provenance.io/Provenance-Blockchain-Post-Quantum-Migration-Plan.pdf",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "planned",
+    "en": "Validator keys are to move to ML-DSA-65 in the second quarter of 2027.",
+    "zh": "验证者密钥计划 2027 年第二季度换成 ML-DSA-65。",
+    "url": "https://provenance.io/Provenance-Blockchain-Post-Quantum-Migration-Plan.pdf",
+    "checked": "2026-12-30"
+   }
+  ],
+  "celestia": [
+   {
+    "part": "transfer",
+    "state": "code",
+    "en": "ML-DSA-65 accounts are merged, switched off and not released.",
+    "zh": "ML-DSA-65 账户的代码已合并，没启用，也没发布。",
+    "url": "https://github.com/celestiaorg/celestia-app/pull/8941",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "code",
+    "en": "ML-DSA-65 validator keys are merged; they stay off until governance allows them.",
+    "zh": "ML-DSA-65 验证者密钥已合并，要治理投票放行才启用。",
+    "url": "https://github.com/celestiaorg/celestia-app/pull/8918",
+    "checked": "2026-12-30"
+   }
+  ],
+  "bittorrent-chain": [
+   {
+    "part": "transfer",
+    "state": "none",
+    "en": "Its documentation mentions no post-quantum work.",
+    "zh": "官方文档没有提到抗量子。",
+    "url": "https://github.com/bttcprotocol/bttc-docs",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "Block producers sign with secp256k1.",
+    "zh": "出块者用 secp256k1 签名。",
+    "url": "https://github.com/bttcprotocol/bttc/blob/d7cf007ce7983cffbf1f4a1ff55637b4860ae630/consensus/bor/bor.go#L93-L95",
+    "checked": "2026-12-30"
+   }
+  ],
+  "bitcoin-sv": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "A wallet for hash-based locking scripts is planned by 31 March 2027.",
+    "zh": "计划 2027-03-31 前推出支持哈希签名脚本的钱包。",
+    "url": "https://bsvassociation.org/news-and-insights/post-quantum-roadmap/",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "no_signature",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://github.com/bitcoin-sv/bitcoin-sv/blob/6504a3aff65ba97c0f6c80962b033e35ecbfed4b/src/validation.cpp#L5739-L5744",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "contract",
+    "state": "optional",
+    "en": "Two test scripts that check hash-based signatures were spent on mainnet.",
+    "zh": "主网上已花掉两笔要查验哈希签名的测试币。",
+    "url": "https://github.com/bsv-blockchain/ts-stack/pull/1858",
+    "checked": "2026-12-30"
+   }
+  ],
+  "terra-classic": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "An informal roadmap covers it; there is no vote, date or code.",
+    "zh": "有一份非正式路线图，没有投票、日期和代码。",
+    "url": "https://discourse.luncgoblins.com/t/486",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "planned",
+    "en": "The informal roadmap has validators change their keys; there is no date.",
+    "zh": "非正式路线图里有验证者换密钥这一步，没有日期。",
+    "url": "https://discourse.luncgoblins.com/t/640",
+    "checked": "2026-12-30"
+   }
+  ],
+  "tezos": [
+   {
+    "part": "transfer",
+    "state": "testnet",
+    "en": "On test networks such as Quantumnet accounts can sign with ML-DSA-44; mainnet cannot.",
+    "zh": "Quantumnet 等测试网的账户能用 ML-DSA-44 签名，主网不能。",
+    "url": "https://spotlight.tezos.com/introducing-quantumnet/",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "testnet",
+    "en": "On Quantumnet validators attest blocks with XMSS; mainnet does not.",
+    "zh": "Quantumnet 上的验证者用 XMSS 给区块作证，主网没有。",
+    "url": "https://spotlight.tezos.com/introducing-quantumnet/",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "privacy",
+    "state": "testnet",
+    "en": "TzEL, a layer 2 on a testnet, uses quantum-resistant encryption for payment details.",
+    "zh": "测试网上的二层 TzEL 用抗量子加密保护付款内容。",
+    "url": "https://tezos.com/media-center/2026/tzel-quantum-resistant-private-payments/",
+    "checked": "2026-12-30"
+   }
+  ],
+  "sei": [
+   {
+    "part": "transfer",
+    "state": "code",
+    "en": "Account code is in the second client, Axion; its default build leaves it out.",
+    "zh": "账户代码在第二个客户端 Axion 里，默认不带上。",
+    "url": "https://github.com/sei-protocol/axion/blob/09649ba28e6fe4a8b4d491b0d3c067266bc8203a/docs/pq-operations.md",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "code",
+    "en": "ML-DSA validator keys are merged, off until governance allows them, and not released.",
+    "zh": "ML-DSA 验证者密钥已合并，要治理放行，还没发布。",
+    "url": "https://github.com/sei-protocol/sei-chain/pull/5194",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "p2p",
+    "state": "planned",
+    "en": "A draft would use ML-KEM-1024 between nodes of Sei Giga, the coming network.",
+    "zh": "有草案让下一代网络 Sei Giga 的节点之间用 ML-KEM-1024。",
+    "url": "https://github.com/sei-protocol/sips/blob/9b774aec6cba8f4547218a3dba1b4600e8230101/sips/sip-9.md",
+    "checked": "2026-12-30"
+   }
+  ],
+  "plasma": [
+   {
+    "part": "transfer",
+    "state": "none",
+    "en": "Its documentation mentions no post-quantum work.",
+    "zh": "官方文档没有提到抗量子。",
+    "url": "https://www.plasma.org/docs/get-started/xpl/tokenomics",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "Validators vote with BLS keys.",
+    "zh": "验证者用 BLS 密钥投票。",
+    "url": "https://www.plasma.org/docs/node-operators/setup-and-configuration/node-types",
+    "checked": "2026-12-30"
+   }
+  ],
+  "gnosis": [
+   {
+    "part": "transfer",
+    "state": "none",
+    "en": "Its documentation mentions no post-quantum work.",
+    "zh": "官方文档没有提到抗量子。",
+    "url": "https://github.com/gnosischain/documentation",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "Runs Ethereum’s consensus rules: validators sign blocks and votes with BLS12-381.",
+    "zh": "沿用以太坊的共识规则：验证者用 BLS12-381 签区块和投票。",
+    "url": "https://github.com/ethereum/consensus-specs/blob/596eac64ef4e95e9110e6df5af23133294a8b45b/specs/phase0/beacon-chain.md#L1839-L1844",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "contract",
+    "state": "optional",
+    "en": "A third party says its wallet contract with leanSPHINCS keys is deployed here.",
+    "zh": "第三方说，它用 leanSPHINCS 密钥的钱包合约已部署在这条链上。",
+    "url": "https://github.com/BermudaBay/safu/blob/669c26862495df100a50c8bef10641b9570fe82a/README.md",
+    "checked": "2026-12-30"
+   }
+  ],
+  "monad": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "Post-quantum accounts are targeted for the first quarter of 2027.",
+    "zh": "抗量子账户的目标是 2027 年第一季度。",
+    "url": "https://monad.xyz/blog/pqai-readiness-q1-2027",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "planned",
+    "en": "Post-quantum consensus is targeted for the first half of 2027.",
+    "zh": "抗量子共识的目标是 2027 年上半年。",
+    "url": "https://monad.xyz/blog/pqai-readiness-q1-2027",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "contract",
+    "state": "optional",
+    "en": "Aragon says teams can use its multisig contract with post-quantum signatures here.",
+    "zh": "Aragon 说，它的多签合约在这条链上能用抗量子签名。",
+    "url": "https://blog.aragon.org/post-quantum-multisig/",
+    "checked": "2026-12-30"
+   }
+  ],
+  "ozone-chain": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "The roadmap only lists exploring new post-quantum signature schemes.",
+    "zh": "路线图只写了要探索新的抗量子签名方案。",
+    "url": "https://ozonechain.io/roadmap/",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "Validators sign blocks with secp256k1.",
+    "zh": "验证者用 secp256k1 给区块签名。",
+    "url": "https://github.com/Ozone-chain/Ozonechain/blob/9b598446d714661b8cf1c6eb5d4a18a035351107/consensus/qbft-core/src/main/java/org/hyperledger/besu/consensus/qbft/core/statemachine/QbftRound.java#L385-L389",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "p2p",
+    "state": "planned",
+    "en": "The roadmap lists “Quantum Tunnels between the Nodes” for the first quarter of 2027.",
+    "zh": "路线图写 2027 年第一季度做节点之间的「量子隧道」。",
+    "url": "https://ozonechain.io/roadmap/",
+    "checked": "2026-12-30"
+   }
+  ],
+  "beam": [
+   {
+    "part": "transfer",
+    "state": "none",
+    "en": "Its public code mentions no post-quantum work.",
+    "zh": "公开的代码里没有提到抗量子。",
+    "url": "https://github.com/BuildOnBeam",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "On Avalanche’s node software validators sign with ECDSA P-256 by default.",
+    "zh": "用 Avalanche 的节点程序，验证者默认签 ECDSA P-256。",
+    "url": "https://github.com/ava-labs/avalanchego/blob/e83cdeafb2963968832bd21af3d0e47d1e0bf232/staking/tls.go#L99",
+    "checked": "2026-12-30"
+   }
+  ],
+  "thorchain": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "ML-DSA-65 accounts are in an open merge request, not merged.",
+    "zh": "ML-DSA-65 账户的代码已提交，还没合并。",
+    "url": "https://gitlab.com/thorchain/thornode/-/merge_requests/5449",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "planned",
+    "en": "ML-DSA-65 validator keys are in an open merge request, not merged.",
+    "zh": "ML-DSA-65 验证者密钥的代码已提交，还没合并。",
+    "url": "https://gitlab.com/thorchain/thornode/-/merge_requests/5448",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "contract",
+    "state": "planned",
+    "en": "An open merge request would let CosmWasm contracts check ML-DSA-65.",
+    "zh": "有代码提议让 CosmWasm 合约查验 ML-DSA-65，还没合并。",
+    "url": "https://gitlab.com/thorchain/thornode/-/merge_requests/5451",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "p2p",
+    "state": "code",
+    "en": "A hybrid key exchange with ML-KEM is merged; no release has it.",
+    "zh": "加了 ML-KEM 的混合密钥交换已合并，还没有版本带上。",
+    "url": "https://gitlab.com/thorchain/thornode/-/merge_requests/5443",
+    "checked": "2026-12-30"
+   }
+  ],
+  "decred": [
+   {
+    "part": "transfer",
+    "state": "none",
+    "en": "Spending uses classical signatures; no proposal would change them.",
+    "zh": "花币用传统签名；没有提案要换。",
+    "url": "https://github.com/decred/dcps",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "Mined; ticket holders then vote on each block with classical signatures.",
+    "zh": "靠算力出块；持票人再用传统签名给区块投票。",
+    "url": "https://docs.decred.org/proof-of-stake/overview/",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "privacy",
+    "state": "optional",
+    "en": "Coin mixing, which is optional, adds a post-quantum key exchange.",
+    "zh": "可选的混币功能加了抗量子密钥交换。",
+    "url": "https://github.com/decred/dcrd/releases/tag/release-v2.0.0",
+    "checked": "2026-12-30"
+   }
+  ],
+  "kaia": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "Post-quantum account keys are targeted for mainnet by the end of March 2027.",
+    "zh": "抗量子账户密钥的目标是 2027 年 3 月底前上主网。",
+    "url": "https://blog.kaia.io/how-kaia-becomes-post-quantum-ready-by-q1-2027/",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "planned",
+    "en": "Post-quantum consensus is targeted for mainnet by the end of 2027.",
+    "zh": "抗量子共识的目标是 2027 年底前上主网。",
+    "url": "https://blog.kaia.io/how-kaia-becomes-post-quantum-ready-by-q1-2027/",
+    "checked": "2026-12-30"
+   }
+  ],
+  "conflux": [
+   {
+    "part": "transfer",
+    "state": "testnet",
+    "en": "On net8888, a public development network, accounts can sign with ML-DSA-44 and others.",
+    "zh": "公开开发网 net8888 上的账户能用 ML-DSA-44 等签名。",
+    "url": "https://net8888cfx.confluxscan.org/transaction/0xf679d792125e8bf398fa32c7362d274e805ed30ecbb107563ed8960911284243",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "planned",
+    "en": "The upgrade of proof-of-stake signatures is expected within 2028.",
+    "zh": "权益证明部分的签名升级，预计 2028 年内完成。",
+    "url": "https://forum.conflux.fun/t/24813",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "contract",
+    "state": "planned",
+    "en": "Contract wallets are planned for mainnet around mid 2027, after an audit.",
+    "zh": "合约钱包计划 2027 年年中审计后上主网。",
+    "url": "https://forum.conflux.fun/t/24813",
+    "checked": "2026-12-30"
+   }
+  ],
+  "soon": [
+   {
+    "part": "transfer",
+    "state": "none",
+    "en": "Its documentation mentions no post-quantum work.",
+    "zh": "官方文档没有提到抗量子。",
+    "url": "https://docs.soo.network/llms.txt",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "unknown",
+    "en": "We could not find how blocks are signed.",
+    "zh": "没查到区块用哪种签名。",
+    "url": "https://docs.soo.network/introduction/soon-mainnet.md",
+    "checked": "2026-12-30"
+   }
+  ],
+  "adi": [
+   {
+    "part": "transfer",
+    "state": "none",
+    "en": "No plan for its own accounts; joint research covers custody wallets only.",
+    "zh": "链上账户没有计划；合作研究只针对托管钱包。",
+    "url": "https://thevault.inc/company/newsroom/adi-foundation-vault-custody-post-quantum/",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "unknown",
+    "en": "A sequencer makes the blocks; how it signs them is not documented.",
+    "zh": "由排序器出块，文档没写用哪种签名。",
+    "url": "https://docs.adi.foundation/core-components/how-adi-chain-is-validated.md",
+    "checked": "2026-12-30"
+   }
+  ],
+  "iota": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "IOTA’s blog plans a path to quantum-resistant signatures in 2027.",
+    "zh": "官方博客计划 2027 年给出换抗量子签名的办法。",
+    "url": "https://blog.iota.org/iota-looking-ahead-2027/",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "Only a research prototype has signed blocks with ML-DSA or SLH-DSA.",
+    "zh": "只有研究原型用 ML-DSA 或 SLH-DSA 签过区块。",
+    "url": "https://github.com/iotaledger/starfish/commit/f6a3942d16272c45286aa2b8447f89f7664f11e4",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "contract",
+    "state": "planned",
+    "en": "A developer says contracts will get ML-DSA and SLH-DSA checks; no date.",
+    "zh": "开发者说合约以后能查验 ML-DSA 和 SLH-DSA，没有日期。",
+    "url": "https://github.com/iotaledger/iota/issues/14027",
+    "checked": "2026-12-30"
+   }
+  ],
+  "arweave": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "The founder says a hard fork will bring hash-based wallet signatures; no date.",
+    "zh": "创始人说会用硬分叉换成哈希签名，没有日期。",
+    "url": "https://x.com/samecwilliams/status/2131803251028697140",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "The block producer signs each block with RSA or secp256k1.",
+    "zh": "出块者用 RSA 或 secp256k1 给区块签名。",
+    "url": "https://github.com/ArweaveTeam/arweave/blob/933a8a99a12f4c1dfaab4a33ad02d002e2be1a0c/apps/arweave/src/ar_block.erl#L437-L460",
+    "checked": "2026-12-30"
+   }
+  ],
+  "akash": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "A draft targets ML-DSA-65 account keys for 31 March 2027.",
+    "zh": "有草案，账户用 ML-DSA-65 密钥的目标是 2027-03-31。",
+    "url": "https://github.com/akash-network/AEP/blob/7318454abf688503b752a4bcf19a64fbf082ac42/spec/aep-97/README.md#L6",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "planned",
+    "en": "The same draft targets ML-DSA-65 validator keys for 30 September 2027.",
+    "zh": "同一份草案，验证者密钥的目标是 2027-09-30。",
+    "url": "https://github.com/akash-network/AEP/blob/7318454abf688503b752a4bcf19a64fbf082ac42/spec/aep-97/README.md#L189",
+    "checked": "2026-12-30"
+   }
+  ],
+  "theta": [
+   {
+    "part": "transfer",
+    "state": "none",
+    "en": "Its documentation mentions no post-quantum work.",
+    "zh": "官方文档没有提到抗量子。",
+    "url": "https://docs.thetatoken.org/llms.txt",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "Validators sign blocks and votes with secp256k1.",
+    "zh": "验证者用 secp256k1 签区块和投票。",
+    "url": "https://github.com/thetatoken/theta-protocol-ledger/blob/f60ce0c87b92672986ba5dc7e22d3a61066feae6/crypto/signatureutils.go#L31",
+    "checked": "2026-12-30"
+   }
+  ],
+  "stable": [
+   {
+    "part": "transfer",
+    "state": "none",
+    "en": "Its documentation mentions no post-quantum work.",
+    "zh": "官方文档没有提到抗量子。",
+    "url": "https://docs.stable.xyz/llms-full.txt",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "unknown",
+    "en": "Validators sign, but the documentation does not name the signature.",
+    "zh": "验证者要签名，文档没写是哪一种。",
+    "url": "https://docs.stable.xyz/llms-full.txt",
+    "checked": "2026-12-30"
+   }
+  ],
+  "fetch-ai": [
+   {
+    "part": "transfer",
+    "state": "none",
+    "en": "No proposal for this network mentions post-quantum signatures.",
+    "zh": "这条链的提案里没有提到抗量子签名。",
+    "url": "https://github.com/fetchai/FIPs",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "Validators sign with Ed25519.",
+    "zh": "验证者用 Ed25519 签名。",
+    "url": "https://rest-fetchhub.fetch.ai/cosmos/staking/v1beta1/validators?status=BOND_STATUS_BONDED",
+    "checked": "2026-12-30"
+   }
+  ],
+  "kite-2": [
+   {
+    "part": "transfer",
+    "state": "none",
+    "en": "Its documentation mentions no post-quantum work.",
+    "zh": "官方文档没有提到抗量子。",
+    "url": "https://docs.gokite.ai/llms-full.txt",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "Validators sign the blocks they propose with a classical key, ECDSA P-256 by default.",
+    "zh": "提议区块的验证者用传统密钥签名，默认是 ECDSA P-256。",
+    "url": "https://github.com/gokite-ai/avalanchego/blob/89327256f71b9b5c6f96c61b9c7ceb95cff40217/staking/tls.go#L99",
+    "checked": "2026-12-30"
+   }
+  ],
+  "asentum": [
+   {
+    "part": "transfer",
+    "state": "testnet",
+    "en": "Testnet accounts sign only with ML-DSA-65, the project says.",
+    "zh": "测试网账户只用 ML-DSA-65 签名，这是项目说的。",
+    "url": "https://github.com/asentum-network/social/blob/4c7faf0f808fcba4f7c79778fb10712e0502f4ed/README.md",
+    "checked": "2026-12-30",
+    "why_differs": {
+     "en": "Only the project says so; the node code is not public.",
+     "zh": "只有项目自己这样说，节点代码没有公开。"
+    }
+   },
+   {
+    "part": "block",
+    "state": "testnet",
+    "en": "Testnet validators also sign with ML-DSA-65, the project says.",
+    "zh": "测试网验证者也用 ML-DSA-65 签名，这是项目说的。",
+    "url": "https://asentum.com/docs/concepts/post-quantum",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "privacy",
+    "state": "testnet",
+    "en": "Contract secrets are encrypted with X25519 and ML-KEM-768, the project says.",
+    "zh": "合约里的机密用 X25519 加 ML-KEM-768 加密，这是项目说的。",
+    "url": "https://www.asentum.com/devlog/secrets-on-chain",
+    "checked": "2026-12-30"
+   }
+  ],
+  "retium": [
+   {
+    "part": "transfer",
+    "state": "testnet",
+    "en": "Testnet transactions are signed only with ML-DSA-44, the project says.",
+    "zh": "测试网交易只用 ML-DSA-44 签名，这是项目说的。",
+    "url": "https://docs.retium.org/whitepaper",
+    "checked": "2026-12-30",
+    "why_differs": {
+     "en": "Only the project says so; the node code is not public.",
+     "zh": "只有项目自己这样说，节点代码没有公开。"
+    }
+   },
+   {
+    "part": "block",
+    "state": "testnet",
+    "en": "Testnet validators also sign with ML-DSA-44, the project says.",
+    "zh": "测试网验证者也用 ML-DSA-44 签名，这是项目说的。",
+    "url": "https://docs.retium.org/whitepaper",
+    "checked": "2026-12-30"
+   }
+  ],
+  "ritual": [
+   {
+    "part": "transfer",
+    "state": "none",
+    "en": "Its documentation mentions no post-quantum work.",
+    "zh": "官方文档没有提到抗量子。",
+    "url": "https://docs.ritualfoundation.org",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "unknown",
+    "en": "The public documentation does not name the validators’ signature.",
+    "zh": "公开文档没写验证者用哪种签名。",
+    "url": "https://docs.ritualfoundation.org/",
+    "checked": "2026-12-30"
+   }
+  ],
+  "aztec": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "Accounts with post-quantum signatures run on an internal testnet, not open to the public.",
+    "zh": "用抗量子签名的账户在内部测试网上跑，没有对外开放。",
+    "url": "https://aztec.network/blog/post-quantum-aztec-running-internally",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "Sequencers sign block proposals and attestations with secp256k1.",
+    "zh": "排序器用 secp256k1 签区块提议和见证。",
+    "url": "https://github.com/aztec-labs-eng/aztec-node/blob/f66de1c3134ad9a5d7a45c835c85b85367a2117e/yarn-project/stdlib/src/p2p/signature_utils.ts#L123-L126",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "privacy",
+    "state": "code",
+    "en": "Private messages encrypted with ECDH and ML-KEM-768 are merged, not released.",
+    "zh": "私密消息用 ECDH 加 ML-KEM-768 加密，代码已合并，没发布。",
+    "url": "https://github.com/aztec-labs-eng/aztec-node/pull/852",
+    "checked": "2026-12-30"
+   }
+  ],
+  "quantum-bitcoin": [
+   {
+    "part": "transfer",
+    "state": "code",
+    "en": "The network rules sign payments with ML-DSA-87; no public network runs them.",
+    "zh": "网络规则写付款用 ML-DSA-87 签名；没有对外开放的网络在用。",
+    "url": "https://github.com/Rezamoradifar/Quantum-Bitcoin/blob/98e3b962ca2f7f99cdb384d9a74a14a657ba63c0/devnet/lab/NETWORK-RULES.md",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "no_signature",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://github.com/Rezamoradifar/Quantum-Bitcoin/blob/31647c780b240afcf2cfd0828c1d3b6a836abaa3/devnet/lab/NETWORK-RULES.md#L54",
+    "checked": "2026-12-30"
+   }
+  ],
+  "nimiq": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "Signatures that add a post-quantum one to today’s are planned for 2027.",
+    "zh": "计划 2027 年在现有签名之外加抗量子签名。",
+    "url": "https://www.nimiq.com/roadmap/",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "planned",
+    "en": "New validator signatures are on the roadmap for 2027.",
+    "zh": "换验证者签名，路线图排在 2027 年。",
+    "url": "https://www.nimiq.com/roadmap/",
+    "checked": "2026-12-30"
+   }
+  ],
+  "rime-network": [
+   {
+    "part": "transfer",
+    "state": "testnet",
+    "en": "The testnet wallet’s default address needs ML-DSA-65 and SLH-DSA together.",
+    "zh": "测试网钱包的默认地址要 ML-DSA-65 和 SLH-DSA 一起签。",
+    "url": "https://github.com/rime-network/rime/blob/111ed04c4168aa49f3b0b36fbccb98f07c0c6fc1/README.md?plain=1#L3",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "no_signature",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://github.com/rime-network/rime/blob/111ed04c4168aa49f3b0b36fbccb98f07c0c6fc1/crates/rime-chain/src/pow.rs#L1-L2",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "p2p",
+    "state": "testnet",
+    "en": "Nodes use a hybrid key exchange, X25519 with ML-KEM-768, the project says.",
+    "zh": "节点之间用 X25519 加 ML-KEM-768 交换密钥，这是项目说的。",
+    "url": "https://github.com/rime-network/rime/blob/111ed04c4168aa49f3b0b36fbccb98f07c0c6fc1/docs/whitepaper.md?plain=1#L64",
+    "checked": "2026-12-30"
+   }
+  ],
+  "sonic": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "User accounts come in a later upgrade, with no date.",
+    "zh": "用户账户放在以后的升级里，没有日期。",
+    "url": "https://docs.soniclabs.com/technology/post-quantum-roadmap",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "planned",
+    "en": "ML-DSA-65 validator keys are planned for the first quarter of 2027.",
+    "zh": "验证者改用 ML-DSA-65 密钥，计划 2027 年第一季度。",
+    "url": "https://docs.soniclabs.com/technology/post-quantum-roadmap",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "contract",
+    "state": "planned",
+    "en": "An open pull request prepares for ML-DSA-44 checks in contracts; not merged.",
+    "zh": "有代码为合约查验 ML-DSA-44 做准备，还没合并。",
+    "url": "https://github.com/0xsoniclabs/sonic/pull/1404",
+    "checked": "2026-12-30"
+   }
+  ],
+  "neo": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "An open pull request would let an account change its signature and keep its address.",
+    "zh": "有代码提议让账户换签名而地址不变，还没合并。",
+    "url": "https://github.com/neo-project/neo/pull/5000",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "Consensus nodes sign blocks with secp256r1.",
+    "zh": "共识节点用 secp256r1 给区块签名。",
+    "url": "https://github.com/neo-project/neo/blob/ff3a42c9f2d4f753eab6187e5328db9f5a8a050d/src/Neo/Cryptography/Crypto.cs#L153-L158",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "contract",
+    "state": "code",
+    "en": "Checks for Falcon-1024, SQIsign and UOV are merged; the hard fork has no date.",
+    "zh": "Falcon-1024、SQIsign、UOV 的查验已合并；启用的硬分叉没有日期。",
+    "url": "https://github.com/neo-project/neo/pull/4929",
+    "checked": "2026-12-30"
+   }
+  ],
+  "zano": [
+   {
+    "part": "transfer",
+    "state": "testnet",
+    "en": "On the testnet Gateway addresses can pay with SLH-DSA; ordinary addresses cannot.",
+    "zh": "测试网的 Gateway 地址能用 SLH-DSA 付款，普通地址不能。",
+    "url": "https://testnet.explorer.zano.org/transaction/1fd4674088123606d1360478b63baf5eb1aed4ff96ec4fe11116f359c0becd4e",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "Mined or staked; staked blocks carry a classical elliptic-curve proof.",
+    "zh": "靠算力或权益出块；权益区块带传统的椭圆曲线证明。",
+    "url": "https://github.com/hyle-team/zano/blob/d49f34aa8d7978586990aa83922df0f567a8ae3b/src/currency_core/blockchain_storage.cpp#L7803-L7805",
+    "checked": "2026-12-30"
+   }
+  ],
+  "mina": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "o1Labs will consider post-quantum signatures for an upgrade around mid 2027.",
+    "zh": "o1Labs 说 2027 年年中的升级会考虑抗量子签名。",
+    "url": "https://www.o1labs.org/blog/path-to-post-quantum-security",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "no_signature",
+    "en": "A block carries a zero-knowledge proof, not a producer’s signature.",
+    "zh": "区块带零知识证明，没有出块者的签名。",
+    "url": "https://github.com/MinaProtocol/mina/blob/29701b2b7ff11639c1b6e6a09644ca3c89ad1f97/src/lib/mina_block/header.ml#L21-L28",
+    "checked": "2026-12-30"
+   }
+  ],
+  "kusama": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "An open draft says experimental Falcon accounts could be tried on Kusama; no date.",
+    "zh": "有草案说可以先在 Kusama 试 Falcon 账户，没有日期。",
+    "url": "https://github.com/polkadot-fellows/RFCs/pull/165",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "planned",
+    "en": "A researcher suggests trying Falcon 512 in consensus on Kusama for a time.",
+    "zh": "有研究员建议在 Kusama 上试一段时间 Falcon 512 共识签名。",
+    "url": "https://forum.polkadot.network/t/post-quantum-signatures/3456",
+    "checked": "2026-12-30"
+   }
+  ],
+  "naoris": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "On an invite-only network accounts sign with ECDSA and ML-DSA-87, the project says.",
+    "zh": "账户用 ECDSA 加 ML-DSA-87 签名，只在受邀网络上，这是项目说的。",
+    "url": "https://www.naox.org/blog/naox-pre-mainnet-passes-one-million-blocks",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "Finality with several validators still uses classical BLS signatures, the project says.",
+    "zh": "多个验证者确认区块仍用传统的 BLS 签名，这是项目说的。",
+    "url": "https://www.naox.org/blog/naox-unveils-native-post-quantum-verification",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "contract",
+    "state": "planned",
+    "en": "Contracts can check ML-DSA-87 on the invite-only network, the project says.",
+    "zh": "受邀网络上的合约能查验 ML-DSA-87，这是项目说的。",
+    "url": "https://www.naox.org/blog/naox-unveils-native-post-quantum-verification",
+    "checked": "2026-12-30"
+   }
+  ],
+  "midnight": [
+   {
+    "part": "transfer",
+    "state": "none",
+    "en": "A document describes the problem; there is no design for post-quantum signatures yet.",
+    "zh": "只有一份说明问题的文档，抗量子签名还没有设计。",
+    "url": "https://github.com/midnightntwrk/midnight-improvement-proposals/pull/401",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "Blocks are signed with sr25519, finality votes with Ed25519.",
+    "zh": "区块用 sr25519 签，最终确认投票用 Ed25519 签。",
+    "url": "https://github.com/midnightntwrk/midnight-docs/blob/708e68e946e083b396f465f1cd8cd5f788fb478a/docs/concepts/network-architecture/cryptography.mdx#L22-L26",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "privacy",
+    "state": "planned",
+    "en": "A draft would encrypt shielded coins with ML-KEM-768 and X25519.",
+    "zh": "有草案用 ML-KEM-768 加 X25519 加密屏蔽的币。",
+    "url": "https://github.com/midnightntwrk/midnight-improvement-proposals/pull/494",
+    "checked": "2026-12-30"
+   }
+  ],
+  "arc": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "Circle says it is building and exploring post-quantum transaction signing.",
+    "zh": "Circle 说正在研发和探索交易的抗量子签名。",
+    "url": "https://www.circle.com/blog/circles-post-quantum-readiness-targets",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "planned",
+    "en": "The roadmap puts validators last, in the long term.",
+    "zh": "路线图把验证者放在最后，属于长期。",
+    "url": "https://www.arc.io/blog/arcs-quantum-resistant-design-and-roadmap-why-it-matters",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "contract",
+    "state": "optional",
+    "en": "Mainnet contracts can check SLH-DSA signatures.",
+    "zh": "主网合约能查验 SLH-DSA 签名。",
+    "url": "https://docs.arc.io/arc/concepts/post-quantum-security",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "privacy",
+    "state": "code",
+    "en": "Private transactions use hybrid post-quantum encryption, on a devnet only.",
+    "zh": "隐私交易用混合抗量子加密，只在开发网。",
+    "url": "https://docs.arc.io/arc/concepts/post-quantum-security",
+    "checked": "2026-12-30"
+   }
+  ],
+  "tempo": [
+   {
+    "part": "transfer",
+    "state": "code",
+    "en": "The code sets post-quantum account keys for mainnet on 12 January 2027.",
+    "zh": "代码定在 2027-01-12 让主网账户能用抗量子密钥。",
+    "url": "https://github.com/tempoxyz/tempo/pull/10081",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "planned",
+    "en": "An open proposal would have validators vote with hash-based WOTS+C signatures.",
+    "zh": "有提案让验证者用哈希类的 WOTS+C 签名投票，还没合并。",
+    "url": "https://github.com/tempoxyz/tempo/pull/9857",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "privacy",
+    "state": "code",
+    "en": "A new way to deposit into private zones hides the recipient without elliptic curves.",
+    "zh": "新增一种存入隐私区的方式，不靠椭圆曲线隐藏收款人；还没启用。",
+    "url": "https://github.com/tempoxyz/tempo/pull/9817",
+    "checked": "2026-12-30"
+   }
+  ],
+  "iceroot": [
+   {
+    "part": "transfer",
+    "state": "testnet",
+    "en": "On the testnet accounts sign only with ML-DSA-65.",
+    "zh": "测试网账户只用 ML-DSA-65 签名。",
+    "url": "https://docs.iceroot.com/reference/whitepaper/",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "testnet",
+    "en": "On the testnet blocks and attestations are signed with ML-DSA-65.",
+    "zh": "测试网的区块和验证者见证都用 ML-DSA-65 签名。",
+    "url": "https://docs.iceroot.com/reference/whitepaper/",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "p2p",
+    "state": "testnet",
+    "en": "Testnet nodes use X25519 with ML-KEM-768 and prove identity with ML-DSA-65.",
+    "zh": "测试网节点用 X25519 加 ML-KEM-768，身份用 ML-DSA-65。",
+    "url": "https://docs.iceroot.com/reference/whitepaper/",
+    "checked": "2026-12-30"
+   }
+  ],
+  "iotex": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "A draft would let an account add an ML-DSA-65 key and keep its address.",
+    "zh": "有草案让账户加一把 ML-DSA-65 密钥，地址不变。",
+    "url": "https://github.com/iotexproject/iips/blob/532d3416a055471cd64cc6fd0558719062f08d70/iip-64.md",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "code",
+    "en": "The code of XMSS, drafted for validators, is merged; consensus does not use it yet.",
+    "zh": "给验证者准备的 XMSS 代码已合并，共识还没用上。",
+    "url": "https://github.com/iotexproject/iotex-core/pull/5138",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "contract",
+    "state": "code",
+    "en": "Code that lets contracts check ML-DSA and SLH-DSA is merged, not switched on.",
+    "zh": "让合约查验 ML-DSA 和 SLH-DSA 的代码已合并，没启用。",
+    "url": "https://github.com/iotexproject/iotex-core/pull/5111",
+    "checked": "2026-12-30"
+   }
+  ],
+  "casper": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "ML-DSA-65 accounts are targeted for mainnet in the first quarter of 2027.",
+    "zh": "ML-DSA-65 账户的目标是 2027 年第一季度上主网。",
+    "url": "https://www.casper.network/quantum",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "Validators keep classical signatures in the first phase; a change needs a separate upgrade.",
+    "zh": "第一步里验证者仍用传统签名，要另行升级才换。",
+    "url": "https://www.casper.network/quantum",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "p2p",
+    "state": "planned",
+    "en": "The same release targets post-quantum connections between nodes.",
+    "zh": "同一次升级还要让节点之间的连接抗量子。",
+    "url": "https://www.casper.network/quantum",
+    "checked": "2026-12-30"
+   }
+  ],
+  "syscoin": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "An open pull request would add SHRINCS payments; not merged.",
+    "zh": "有代码要加入 SHRINCS 付款，还没合并。",
+    "url": "https://github.com/syscoin/syscoin/pull/654",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "no_signature",
+    "en": "Mined; masternodes then lock blocks with classical BLS signatures.",
+    "zh": "靠算力出块；主节点再用传统的 BLS 签名锁定区块。",
+    "url": "https://github.com/syscoin/syscoin/blob/de30f6155497c33010697a61bc6f8797789a5491/src/llmq/quorums_chainlocks.h#L33",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "contract",
+    "state": "testnet",
+    "en": "On test networks smart accounts can require SLH-DSA through a contract.",
+    "zh": "测试网上的智能账户能通过合约要求 SLH-DSA 签名。",
+    "url": "https://github.com/syscoin/pali-wallet/blob/fed31e8e22962add1c8428233e52f5be413003f4/docs/portal/docs/users/smart-account-validators.md",
+    "checked": "2026-12-30"
+   }
+  ],
+  "firo": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "In December 2026 the team estimated 3 to 4 months for post-quantum transparent addresses.",
+    "zh": "团队 2026 年 12 月估计，抗量子的透明地址要 3 到 4 个月。",
+    "url": "https://forum.firo.org/t/post-quantum-and-ecc-updates-requiring-community-feedback/4597",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "no_signature",
+    "en": "Mined; masternodes then lock blocks with classical BLS signatures.",
+    "zh": "靠算力出块；主节点再用传统的 BLS 签名锁定区块。",
+    "url": "https://github.com/firoorg/firo/blob/001f74e4feb1e1f48da2975ce5b1da38a4949bc3/src/llmq/quorums_chainlocks.h#L31",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "privacy",
+    "state": "planned",
+    "en": "A lattice-based successor to Spark is estimated by the end of 2027.",
+    "zh": "用格密码接替 Spark 的协议，团队估计 2027 年底前做出。",
+    "url": "https://forum.firo.org/t/post-quantum-and-ecc-updates-requiring-community-feedback/4597",
+    "checked": "2026-12-30"
+   }
+  ],
+  "nexa": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "The roadmap plans Falcon on the testnet, then on mainnet in 2027.",
+    "zh": "路线图计划先在测试网用 Falcon，2027 年上主网。",
+    "url": "https://nexa.org/roadmap",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "no_signature",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://gitlab.com/nexa/nexa/-/blob/d0a5202cf02cc1a2b8da49462dde6442ada16db9/src/pow.cpp#L71-99",
+    "checked": "2026-12-30"
+   }
+  ],
+  "core-dao": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "Core plans to use both kinds of signature during the change; no date.",
+    "zh": "Core 计划过渡期两种签名一起用，没有日期。",
+    "url": "https://x.com/Coredao_Org/status/2034624024677073216",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "Validators sign blocks with secp256k1 and finality votes with BLS.",
+    "zh": "验证者用 secp256k1 签区块，用 BLS 签最终确认投票。",
+    "url": "https://github.com/coredao-org/core-chain/blob/06a3e0a9804f8d11f289e2b64ba211c17f18228a/consensus/satoshi/satoshi.go#L587-L591",
+    "checked": "2026-12-30"
+   }
+  ],
+  "qubic": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "Qubic says every holder will have to move; it names no algorithm or date.",
+    "zh": "Qubic 说每个持币人都要迁移，没说算法和日期。",
+    "url": "https://x.com/_Qubic_/status/2129583464261341536",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "Computors sign their votes with SchnorrQ, a classical signature.",
+    "zh": "投票的节点用传统的 SchnorrQ 签名。",
+    "url": "https://github.com/qubic/core/blob/e2ae0766f10316e41ac8c41db5097be4294edfdc/src/qubic.cpp#L1254-L1258",
+    "checked": "2026-12-30"
+   }
+  ],
+  "waves": [
+   {
+    "part": "transfer",
+    "state": "testnet",
+    "en": "On the testnet an account script can require an ML-DSA signature.",
+    "zh": "测试网上的账户脚本能要求 ML-DSA 签名。",
+    "url": "https://nodes-testnet.wavesnodes.com/activation/status",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "Blocks are still signed with Curve25519.",
+    "zh": "区块仍用 Curve25519 签名。",
+    "url": "https://github.com/wavesplatform/Waves/blob/cb33bc7f92157fd4f72e3e0835d57d1d55a35c65/node/src/main/scala/com/wavesplatform/block/package.scala#L32",
+    "checked": "2026-12-30"
+   }
+  ],
+  "digibyte": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "A research blueprint recommends SLH-DSA in a new address type; no code.",
+    "zh": "一份研究稿建议新增用 SLH-DSA 的地址，还没有代码。",
+    "url": "https://github.com/DigiByte-Core/digibyte/blob/52e046350d126071d2a06fd8bc3e89ae61c398a9/digiswarm/DIGIBYTE_POST_QUANTUM_COMPLETE_RESEARCH.md",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "no_signature",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://github.com/DigiByte-Core/digibyte/blob/c5449487c59e09171847255213d2d7b90122207b/src/validation.cpp#L5152-L5155",
+    "checked": "2026-12-30"
+   }
+  ],
+  "ergo": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "A core developer proposes adding leanSPHINCS or SHRINCS; neither is chosen.",
+    "zh": "核心开发者提议加入 leanSPHINCS 或 SHRINCS，还没选定。",
+    "url": "https://www.ergoforum.org/t/5447/15",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "no_signature",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://github.com/ergoplatform/ergo/blob/cf631e4c6abc6a50a559964272ee7e603cc2b12b/ergo-core/src/main/scala/org/ergoplatform/mining/AutolykosPowScheme.scala#L119-L123",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "contract",
+    "state": "testnet",
+    "en": "A community author reports spending test coins guarded by a hash-based check.",
+    "zh": "社区作者说，已在测试网花掉用哈希签名锁住的币。",
+    "url": "https://www.ergoforum.org/t/5369",
+    "checked": "2026-12-30"
+   }
+  ],
+  "secret-network": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "Version 2.0 moves 7 treasury wallets to ML-DSA-65; such accounts need the command line for now.",
+    "zh": "2.0 版把 7 个国库钱包换成 ML-DSA-65；这类账户目前只能用命令行管理。",
+    "url": "https://secret.zone/blog/secret-network-v2-0/",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "planned",
+    "en": "Version 2.0 supports ML-DSA-65 validator keys; governance must allow them first.",
+    "zh": "2.0 版支持 ML-DSA-65 验证者密钥，要治理先放行。",
+    "url": "https://secret.zone/docs/v2-upgrade/validator-pqc-key-rotation",
+    "checked": "2026-12-30"
+   }
+  ],
+  "mantra": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "Code for ML-DSA-65 accounts is on a development branch, in no release.",
+    "zh": "ML-DSA-65 账户的代码在开发分支上，没有版本带上。",
+    "url": "https://github.com/MANTRA-Chain/mantrachain/pull/720",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "Validators sign with Ed25519.",
+    "zh": "验证者用 Ed25519 签名。",
+    "url": "https://api.mantrachain.io/cosmos/staking/v1beta1/validators?status=BOND_STATUS_BONDED",
+    "checked": "2026-12-30"
+   }
+  ],
+  "multiversx": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "The plan names ML-DSA first and keeps addresses; no date.",
+    "zh": "计划首选 ML-DSA，地址不变，没有日期。",
+    "url": "https://x.com/MultiversX/status/2115833933409796474",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "Validators sign blocks with BLS12-381.",
+    "zh": "验证者用 BLS12-381 给区块签名。",
+    "url": "https://github.com/multiversx/mx-chain-go/blob/e984788ddee0f0fed944c4673ac2dad0d3212ec9/factory/crypto/cryptoComponents.go#L317-L320",
+    "checked": "2026-12-30"
+   }
+  ],
+  "falcon-pl": [
+   {
+    "part": "transfer",
+    "state": "testnet",
+    "en": "On the testnet transfers are signed with Falcon-512.",
+    "zh": "测试网转账用 Falcon-512 签名。",
+    "url": "https://github.com/ScottDog-dev/Falcon-PL/blob/386b1e81938201c8eb196ea42528d25a93118ef6/falcon-pl-rs/crates/fd-pl/src/lib.rs#L13694",
+    "checked": "2026-12-30"
+   },
+   {
+    "part": "block",
+    "state": "testnet",
+    "en": "On the testnet a block needs Falcon-512 signatures from four of six validators.",
+    "zh": "测试网每个区块要 6 个验证者里的 4 个用 Falcon-512 签名。",
+    "url": "https://github.com/ScottDog-dev/Falcon-PL/blob/c83c210b90fe346795fd6ed015aefb540cc74558/falcon-pl-rs/crates/fd-pl/README.md?plain=1#L7",
+    "checked": "2026-12-30"
+   }
   ]
  }
 }
