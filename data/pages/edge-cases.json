@@ -438,8 +438,8 @@
        "zh": "Solana：单独的测试集群 Edgenet 接受用 ML-DSA-44 签名的交易，它可能只开一段时间。"
       },
       {
-       "en": "Hyperliquid: its testnet accepts the setting for a second, SLH-DSA key. We found no address that uses it, and the node code is not public.",
-       "zh": "Hyperliquid：测试网接受登记第二把 SLH-DSA 密钥的操作；我们没找到用上它的地址，节点代码也没有公开。"
+       "en": "Hyperliquid: on 29 December 2026 it announced SLH-DSA-SHA2-128s signatures on its testnet. We read a testnet address with such a key set, but no transfer signed with one; the node code is not public.",
+       "zh": "Hyperliquid：2026-12-29 宣布 SLH-DSA-SHA2-128s 签名已在测试网上线。我们读到一个设了这种密钥的地址，没读到用它签的转账；节点代码没有公开。"
       }
      ]
     },
@@ -449,8 +449,8 @@
       "zh": "怎么判："
      },
      "p": {
-      "en": "A running test network counts if run by the project, on the chain's protocol and open to anyone: Ethereum and Solana are at stage 3. Hyperliquid stays at 2 until its chain shows such keys in use.",
-      "zh": "测试网由项目方运行、用这条链自己的协议、对所有人开放，运行期间就算数。所以以太坊和 Solana 在阶段 3。Hyperliquid 留在阶段 2，等链上能看到这种密钥在用。"
+      "en": "A running test network counts if run by the project, on the chain's protocol and open to anyone. So Ethereum, Solana and Hyperliquid are at stage 3.",
+      "zh": "测试网由项目方运行、用这条链自己的协议、对所有人开放，运行期间就算数。所以以太坊、Solana 和 Hyperliquid 都在阶段 3。"
      }
     }
    ],
