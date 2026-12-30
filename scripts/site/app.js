@@ -3944,9 +3944,10 @@ function xchkHTML(c) {
 }
 function blockHTML(c) {
   const b = c.net.block;
-  if (b.ok) return `${esc(oldDays(c) ? L("blk_old") : L("blk_l"))} <span class="mono">#${b.h.toLocaleString("en-US")}</span> · ${esc(L("blk_t")((b.t || "").slice(0, 10) === (c.net.q || "").slice(0, 10) ? blkT(b.t).slice(11) : blkT(b.t)))}${oldDays(c) ? " · " + esc(L("blk_ago")(oldDays(c))) : ""}${" · " + esc(L("checked_on")((c.net.q || b.q || "").slice(0, 10)))}${info(L("threshold")(c.net.threshold), L("d_net"))}<br>${netLink(b)}${c.net.own ? `<br><span class="note-small">${esc(L("own_src")[c.net.own])}</span>` : ""}${xchkHTML(c)}`;
+  const why = c.net.unread && c.net.status === "unknown" ? `<br><span class="note-small">${esc(T(c.net.unread))}</span>` : ""; /* 12-31: a chain nothing open can show says why */
+  if (b.ok) return `${esc(oldDays(c) ? L("blk_old") : T(c.net.hname) || L("blk_l"))} <span class="mono">#${b.h.toLocaleString("en-US")}</span> · ${esc(L("blk_t")((b.t || "").slice(0, 10) === (c.net.q || "").slice(0, 10) ? blkT(b.t).slice(11) : blkT(b.t)))}${oldDays(c) ? " · " + esc(L("blk_ago")(oldDays(c))) : ""}${" · " + esc(L("checked_on")((c.net.q || b.q || "").slice(0, 10)))}${info(L("threshold")(c.net.threshold), L("d_net"))}<br>${netLink(b)}${c.net.own ? `<br><span class="note-small">${esc(L("own_src")[c.net.own])}</span>` : ""}${why || xchkHTML(c)}`;
   if (!b.url) return `${esc(L("no_probe"))}${c.net.reason ? `<br><span class="note-small">${esc(T(c.net.reason))}</span>` : ""}${b.view ? `<br><a href="${esc(b.view)}" target="_blank" rel="noopener">${esc(L("net_view"))}\u00a0↗</a>` : b.noview ? "<br>" + noView(b) : ""}`;
-  return `${esc(L("no_block"))}<span class="note-small">${b.q ? PAR(L("queried") + " " + esc(b.q.slice(0, 16).replace("T", " ")) + " UTC") : ""}</span><br>${netLink(b)}`;
+  return `${esc(L("no_block"))}<span class="note-small">${b.q ? PAR(L("queried") + " " + esc(b.q.slice(0, 16).replace("T", " ")) + " UTC") : ""}</span>${why}<br>${netLink(b)}`;
 }
 function codeHTML(code) {
   const rel = code.rel ? `<span class="mono" translate="no">${esc(code.rel)}</span>${code.rel_pre ? esc(L("pre")) : ""}${code.rel_tag ? esc(L("tag_only")) : ""} · ${esc(fmtDate(code.rel_date))}` : esc(T(code.note) || L("v_ns"));

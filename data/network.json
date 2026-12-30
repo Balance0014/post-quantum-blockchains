@@ -566,10 +566,16 @@
   "qrl": {
    "threshold_min": 10,
    "block": {
-    "ok": false,
-    "queried_at_utc": "2026-12-30T02:38:16Z",
-    "source": "https://explorer.theqrl.org/api/status",
-    "error": "HTTPError: HTTP Error 403: Forbidden"
+    "ok": true,
+    "height": 4490398,
+    "time_utc": "2026-12-30T19:00:34Z",
+    "queried_at_utc": "2026-12-30T19:04:04Z",
+    "age_minutes": 3.5,
+    "source": "https://qrl.herominers.com/api/stats",
+    "reads": 2,
+    "heights_seen": [
+     4490398
+    ]
    },
    "code": {
     "repo": "theQRL/QRL",
@@ -582,42 +588,7 @@
     "queried_at_utc": "2026-12-30T02:38:51Z",
     "last_commit": "2026-12-29"
    },
-   "code_also": [
-    {
-     "repo": "theQRL/qrysm",
-     "release": "v0.2.2",
-     "release_date": "2025-08-08",
-     "prerelease": false,
-     "branch": "main",
-     "commits_90d": 103,
-     "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-30T02:38:53Z",
-     "last_commit": "2026-12-23"
-    },
-    {
-     "repo": "theQRL/go-qrl",
-     "release": "v0.3.3",
-     "release_date": "2026-04-08",
-     "prerelease": false,
-     "branch": "main",
-     "commits_90d": 306,
-     "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-30T02:38:56Z",
-     "last_commit": "2026-12-17"
-    },
-    {
-     "repo": "theQRL/go-qrllib",
-     "release": "v0.11.1",
-     "release_date": "2026-12-08",
-     "prerelease": false,
-     "branch": "main",
-     "commits_90d": 35,
-     "bot_commits_90d": 5,
-     "queried_at_utc": "2026-12-30T02:38:57Z",
-     "last_commit": "2026-12-29"
-    }
-   ],
-   "status": "unknown"
+   "status": "ok"
   },
   "tidecoin": {
    "threshold_min": 10,
@@ -677,9 +648,9 @@
    "threshold_min": 10,
    "block": {
     "ok": false,
-    "queried_at_utc": "2026-12-30T02:39:19Z",
+    "queried_at_utc": "2026-12-30T19:04:08Z",
     "source": "https://rpc.cellframe.net/",
-    "error": "URLError: <urlopen error timed out>"
+    "error": "URLError: <urlopen error _ssl.c:983: The handshake operation timed out>"
    },
    "code": {
     "repo": "demlabs-cellframe/cellframe-node",
@@ -692,17 +663,10 @@
     "queried_at_utc": "2026-12-30T02:43:11Z",
     "last_commit": "2026-12-23"
    },
-   "code_also": [
-    {
-     "repo": "demlabs-cellframe/dap-sdk",
-     "branch": "master",
-     "commits_90d": 30,
-     "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-30T02:43:22Z",
-     "last_commit": "2026-12-21"
-    }
-   ],
-   "status": "unknown"
+   "status": "unknown",
+   "unread": {
+    "block": "2026-12-30"
+   }
   },
   "quantumcoin": {
    "threshold_min": 10,
@@ -1587,14 +1551,18 @@
    "status": "ok"
   },
   "canton-network": {
-   "threshold_min": 10,
+   "threshold_min": 60,
    "block": {
-    "ok": false,
-    "source": null,
-    "error": {
-     "en": "Canton has no public chain of blocks, so there is no block height to read. An open copy of the network state (api.cantonnodes.com) shows that it is running: mining round 127,194 was opened on 23 December 2026, 18:15 UTC. The Super Validators' own interfaces answered 403 without credentials that day.",
-     "zh": "Canton 没有公开的区块链，读不到区块高度。一个开放的网络状态接口（api.cantonnodes.com）显示它在运行：第 127,194 轮挖矿于 2026-12-23 18:15 UTC 开始。超级验证者自己的接口当天未登录访问返回 403。"
-    }
+    "ok": true,
+    "height": 128181,
+    "time_utc": "2026-12-30T19:04:42Z",
+    "queried_at_utc": "2026-12-30T19:07:43Z",
+    "age_minutes": 3.0,
+    "source": "https://api.cantonnodes.com/v0/dso",
+    "reads": 2,
+    "heights_seen": [
+     128181
+    ]
    },
    "code": {
     "repo": "digital-asset/canton",
@@ -1607,28 +1575,7 @@
     "queried_at_utc": "2026-12-30T02:49:18Z",
     "last_commit": "2026-12-18"
    },
-   "code_also": [
-    {
-     "repo": "canton-network/splice",
-     "release": "next-cilr",
-     "release_date": "2026-05-06",
-     "tag_only": true,
-     "branch": "main",
-     "commits_90d": 799,
-     "bot_commits_90d": 132,
-     "queried_at_utc": "2026-12-30T02:49:36Z",
-     "last_commit": "2026-12-29"
-    },
-    {
-     "repo": "canton-foundation/cips",
-     "branch": "main",
-     "commits_90d": 28,
-     "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-30T02:49:47Z",
-     "last_commit": "2026-12-14"
-    }
-   ],
-   "status": "unknown"
+   "status": "ok"
   },
   "bittensor": {
    "threshold_min": 10,
@@ -2096,8 +2043,8 @@
     "ok": true,
     "height": 7082778,
     "time_utc": "2026-08-16T09:39:21Z",
-    "queried_at_utc": "2026-12-30T03:35:06Z",
-    "age_minutes": 195475.7,
+    "queried_at_utc": "2026-12-30T19:07:50Z",
+    "age_minutes": 196408.5,
     "source": "https://bitway.rpc.kjnodes.com",
     "reads": 2,
     "heights_seen": [
@@ -2115,17 +2062,10 @@
     "queried_at_utc": "2026-12-30T02:53:27Z",
     "last_commit": "2026-03-11"
    },
-   "code_also": [
-    {
-     "repo": "bitwaylabs/networks",
-     "branch": "main",
-     "commits_90d": 0,
-     "bot_commits_90d": 0,
-     "queried_at_utc": "2026-12-30T02:53:38Z",
-     "last_commit": "2025-11-20"
-    }
-   ],
-   "status": "unknown"
+   "status": "unknown",
+   "unread": {
+    "block": "2026-12-30"
+   }
   },
   "pearl": {
    "threshold_min": 19,
@@ -2311,10 +2251,16 @@
   "parano1d": {
    "threshold_min": 10,
    "block": {
-    "ok": false,
-    "queried_at_utc": "2026-12-30T02:54:44Z",
-    "source": "https://noidexplorer.org/",
-    "error": "HTTPError: HTTP Error 403: Forbidden"
+    "ok": true,
+    "height": 442430,
+    "time_utc": "2026-12-30T19:06:56Z",
+    "queried_at_utc": "2026-12-30T19:07:56Z",
+    "age_minutes": 1.0,
+    "source": "https://parano1d.herominers.com/api/stats",
+    "reads": 2,
+    "heights_seen": [
+     442430
+    ]
    },
    "code": {
     "repo": "ignotusnemo/parano1d",
@@ -2327,7 +2273,7 @@
     "queried_at_utc": "2026-12-30T02:55:19Z",
     "last_commit": "2026-12-09"
    },
-   "status": "unknown"
+   "status": "ok"
   },
   "aere-network": {
    "threshold_min": 10,
@@ -3435,12 +3381,16 @@
   "mercatura": {
    "threshold_min": 15,
    "block": {
-    "ok": false,
-    "source": null,
-    "error": {
-     "en": "No machine-readable block endpoint found: the official explorer explorer.mercaturacore.com serves blocks only as HTML pages, and its one data endpoint reports hashrate and difficulty.",
-     "zh": "没有找到机器可读的出块接口：官方区块浏览器 explorer.mercaturacore.com 只以网页显示区块，唯一的数据接口只给出算力和难度。"
-    }
+    "ok": true,
+    "height": 17001,
+    "time_utc": "2026-12-30T19:07:14Z",
+    "queried_at_utc": "2026-12-30T19:08:06Z",
+    "age_minutes": 0.9,
+    "source": "https://explorer.mercaturacore.com/",
+    "reads": 2,
+    "heights_seen": [
+     17001
+    ]
    },
    "code": {
     "repo": "Mercatura-Official/Mercatura-Core",
@@ -3453,7 +3403,7 @@
     "queried_at_utc": "2026-12-30T03:01:54Z",
     "last_commit": "2026-12-24"
    },
-   "status": "unknown"
+   "status": "ok"
   },
   "asentum": {
    "threshold_min": 10,
@@ -3676,8 +3626,8 @@
     "ok": true,
     "height": 4,
     "time_utc": "2026-12-16T02:37:17Z",
-    "queried_at_utc": "2026-12-30T03:35:48Z",
-    "age_minutes": 20218.5,
+    "queried_at_utc": "2026-12-30T19:08:15Z",
+    "age_minutes": 21151.0,
     "source": "https://explorer.qbxchain.org/chain.json",
     "reads": 2,
     "heights_seen": [
@@ -3692,7 +3642,10 @@
     "queried_at_utc": "2026-12-30T03:07:27Z",
     "last_commit": "2026-12-25"
    },
-   "status": "unknown"
+   "status": "unknown",
+   "unread": {
+    "block": "2026-12-30"
+   }
   },
   "nimiq": {
    "threshold_min": 10,
@@ -3876,17 +3829,17 @@
    "status": "ok"
   },
   "mina": {
-   "threshold_min": 10,
+   "threshold_min": 29,
    "block": {
     "ok": true,
-    "height": 586587,
-    "time_utc": "2026-12-30T03:22:30Z",
-    "queried_at_utc": "2026-12-30T03:35:52Z",
-    "age_minutes": 13.4,
+    "height": 586797,
+    "time_utc": "2026-12-30T19:04:30Z",
+    "queried_at_utc": "2026-12-30T19:08:21Z",
+    "age_minutes": 3.9,
     "source": "https://api.minascan.io/node/mainnet/v1/graphql",
     "reads": 2,
     "heights_seen": [
-     586587
+     586797
     ]
    },
    "code": {
@@ -3900,7 +3853,7 @@
     "queried_at_utc": "2026-12-30T03:10:41Z",
     "last_commit": "2026-12-28"
    },
-   "status": "unknown"
+   "status": "ok"
   },
   "kusama": {
    "threshold_min": 10,
@@ -3995,7 +3948,10 @@
      "zh": "没有公开的 RPC 或机器可读的区块数据：官网称 RPC、链 ID 和浏览器在公开主网时开放。"
     }
    },
-   "status": "unknown"
+   "status": "unknown",
+   "unread": {
+    "block": "2026-12-30"
+   }
   },
   "blazar-bot-chain": {
    "threshold_min": 10,
@@ -4027,12 +3983,16 @@
   "midnight": {
    "threshold_min": 10,
    "block": {
-    "ok": false,
-    "source": null,
-    "error": {
-     "en": "Every public node interface of Midnight mainnet needs a token, and the explorer shows blocks only in a browser. Read there on 24 December 2026: block 4,004,406.",
-     "zh": "Midnight 主网的公开节点接口都要令牌，区块浏览器只能用浏览器打开看。2026-12-24 在浏览器里读到第 4,004,406 个区块。"
-    }
+    "ok": true,
+    "height": 4094128,
+    "time_utc": "2026-12-30T19:08:18Z",
+    "queried_at_utc": "2026-12-30T19:08:28Z",
+    "age_minutes": 0.2,
+    "source": "https://midnight.subscan.io",
+    "reads": 2,
+    "heights_seen": [
+     4094128
+    ]
    },
    "code": {
     "repo": "midnightntwrk/midnight-node",
@@ -4045,7 +4005,7 @@
     "queried_at_utc": "2026-12-30T03:13:31Z",
     "last_commit": "2026-12-29"
    },
-   "status": "unknown"
+   "status": "ok"
   },
   "arc": {
    "threshold_min": 10,
@@ -4245,21 +4205,27 @@
    "status": "ok"
   },
   "nexa": {
-   "threshold_min": 10,
+   "threshold_min": 12,
    "block": {
-    "ok": false,
-    "source": null,
-    "error": {
-     "en": "No public JSON block API found; explorer.nexa.org shows blocks but returned HTTP 520 to some requests on 2026-12-24.",
-     "zh": "没有找到公开的出块数据接口；explorer.nexa.org 能看到区块，但 2026-12-24 部分请求返回 HTTP 520。"
-    }
+    "ok": true,
+    "height": 1223661,
+    "time_utc": "2026-12-30T19:08:36Z",
+    "queried_at_utc": "2026-12-30T19:09:08Z",
+    "age_minutes": 0.5,
+    "source": "https://nexa.2miners.com/api/stats",
+    "reads": 2,
+    "heights_seen": [
+     1223658,
+     1223661
+    ],
+    "height_only": true
    },
    "code": {
     "repo": "nexa/nexa",
     "host": "gitlab.com",
     "not_github": true
    },
-   "status": "unknown"
+   "status": "ok"
   },
   "core-dao": {
    "threshold_min": 10,
@@ -4511,12 +4477,18 @@
   "multiversx": {
    "threshold_min": 10,
    "block": {
-    "ok": false,
-    "source": null,
-    "error": {
-     "en": "The project's own API returns the latest block (metachain block 46,695,404 read on 27 December 2026), but this site's checker has no reader for that format.",
-     "zh": "官方接口读得到最新区块（2026-12-27 读到元链第 46,695,404 个区块），但本站的检查程序还不会读这种格式。"
-    }
+    "ok": true,
+    "height": 47224355,
+    "time_utc": "2026-12-30T19:09:18Z",
+    "queried_at_utc": "2026-12-30T19:09:18Z",
+    "age_minutes": 0.0,
+    "source": "https://gateway.multiversx.com/network/status/4294967295",
+    "reads": 3,
+    "heights_seen": [
+     47224341,
+     47224348,
+     47224355
+    ]
    },
    "code": {
     "repo": "multiversx/mx-chain-go",
@@ -4529,7 +4501,7 @@
     "queried_at_utc": "2026-12-30T03:15:49Z",
     "last_commit": "2026-12-02"
    },
-   "status": "unknown"
+   "status": "ok"
   },
   "falcon-pl": {
    "threshold_min": 10,

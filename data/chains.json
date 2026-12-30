@@ -12555,7 +12555,12 @@
     "probe_source": "Cellframe's public JSON-RPC node (rpc.cellframe.net, listed in the official developer wiki), newest Backbone main-chain block; the old /connect path now returns 404 and the root path answers (block 644,632 at 2026-12-16 03:07 UTC). The explorer API (api.explorer.cellframe.net) stopped at block 634,791 (2026-12-08 09:14 UTC), so the node is read instead. It is the project's own node, not an independent source. The node has not answered since 2026-12-25; the last block read was 650,982 (2026-12-24 10:14 UTC). On 2026-12-30 every cellframe.net address tried timed out (the node on ports 80 and 443, the explorer and its API, the wiki and the home page). No other public source was found: CoinGecko lists only this explorer for the native chain, and third-party wallet code on GitHub calls the same node.",
     "view_url": "https://scan.cellframe.net/",
     "block_interval_note": "No published target found; measured on the public node: blocks 636,411 to 636,610 took 3 h 28 min on 2026-12-09/10 (median gap 34 s, longest 6 min).",
-    "source_kind": "project"
+    "source_kind": "project",
+    "unread": {
+     "en": "The project's public node, website and explorer have not answered since 25 December 2026, and no other public source shows its blocks.",
+     "zh": "项目的公开节点、官网和区块浏览器从 2026-12-25 起都连不上，也没有别的公开来源能看到它的区块。",
+     "until": "2027-01-07"
+    }
    },
    "code": {
     "repo": "demlabs-cellframe/cellframe-node",
@@ -23758,16 +23763,32 @@
     "https://canton.foundation/canton-network-fast-tracks-its-first-post-quantum-upgrade-for-onchain-finance/"
    ],
    "network": {
-    "probe": null,
-    "no_probe_reason": {
-     "en": "Canton has no public chain of blocks, so there is no block height to read. It is running: the network state at api.cantonnodes.com shows mining round 127,194 opened on 23 December 2026, 18:15 UTC.",
-     "zh": "Canton 没有公开的区块链，读不到区块高度。它在运行：网络状态接口 api.cantonnodes.com 显示，第 127,194 轮挖矿于 2026-12-23 18:15 UTC 开始。"
+    "probe": {
+     "url": "https://api.cantonnodes.com/v0/dso",
+     "steps": [
+      {
+       "url": "https://api.cantonnodes.com/v0/dso",
+       "extract": {
+        "height": "latest_mining_round.contract.payload.round.number",
+        "time": "latest_mining_round.contract.created_at"
+       }
+      }
+     ],
+     "time_fmt": "iso"
     },
     "view_url": null,
     "view_none": {
      "en": "No official block explorer found (checked 2026-12-10).",
      "zh": "未找到官方区块浏览器（2026-12-10 核对）。"
-    }
+    },
+    "block_interval_s": 600,
+    "block_interval_source": "https://api.cantonnodes.com/v0/dso",
+    "height_name": {
+     "en": "Newest mining round",
+     "zh": "最新一轮挖矿"
+    },
+    "source_kind": "community",
+    "probe_source": "Canton has no public chain of blocks. An open copy of the network's state gives the newest mining round and when it was written; a new one comes about every 10 minutes (tickDuration in the same answer)."
    },
    "code": {
     "repo": "digital-asset/canton",
@@ -27748,6 +27769,11 @@
     "view_none": {
      "en": "No official block explorer found (checked 2026-12-10).",
      "zh": "未找到官方区块浏览器（2026-12-10 核对）。"
+    },
+    "unread": {
+     "en": "The one public node that answers has stood at block 7,082,778 since 16 August 2026; the other nine in the Cosmos chain registry do not answer.",
+     "zh": "还能连上的公开节点只有一个，从 2026-08-16 起停在第 7,082,778 个区块；Cosmos 链登记表里的另外九个都连不上。",
+     "until": "2027-01-14"
     }
    },
    "code": {
@@ -41374,8 +41400,8 @@
    },
    "agility": "unknown",
    "note": {
-    "en": "The mainnet is new, the project is small, and no audit was found. The network has no machine-readable block endpoint.",
-    "zh": "主网刚上线，项目规模小，也未找到审计。网络没有机器可读的出块接口。"
+    "en": "The mainnet is new, the project is small, and no audit was found.",
+    "zh": "主网刚上线，项目规模小，也未找到审计。"
    },
    "four": {
     "today": {
@@ -41383,8 +41409,8 @@
      "zh": "钱包默认用见证版本 2 的 ML-DSA-65 地址，由共识代码验证。"
     },
     "watch": {
-     "en": "The mainnet is new, the project is small, and no audit was found. The network has no machine-readable block endpoint.",
-     "zh": "主网刚上线，项目规模小，也未找到审计。网络没有机器可读的出块接口。"
+     "en": "The mainnet is new, the project is small, and no audit was found.",
+     "zh": "主网刚上线，项目规模小，也未找到审计。"
     },
     "can": {
      "en": "Nothing to move, as the chain has no classical-key coins; keep the wallet file private and backed up. If you use the optional grouped addresses (MercaWeave), back up the whole wallet after creating one, before you give it out. From an older backup, coins paid to it may not show up.",
@@ -41524,14 +41550,29 @@
     "https://github.com/Mercatura-Official/Mercatura-Core/blob/master/doc/mercaweave-backup-recovery.md"
    ],
    "network": {
-    "probe": null,
-    "no_probe_reason": {
-     "en": "No machine-readable block endpoint found: the official explorer explorer.mercaturacore.com serves blocks only as HTML pages, and its one data endpoint reports hashrate and difficulty.",
-     "zh": "没有找到机器可读的出块接口：官方区块浏览器 explorer.mercaturacore.com 只以网页显示区块，唯一的数据接口只给出算力和难度。"
+    "probe": {
+     "url": "https://explorer.mercaturacore.com/",
+     "steps": [
+      {
+       "url": "https://explorer.mercaturacore.com/",
+       "extract": {
+        "height": "re:href=\"/block/(\\d+)\\?network=mainnet\""
+       }
+      },
+      {
+       "url": "https://explorer.mercaturacore.com/block/{height}?network=mainnet",
+       "extract": {
+        "time": "re:(?s)Timestamp.{0,400}?(\\w{3} \\d+, \\d{4}, \\d+:\\d\\d:\\d\\d [AP]M)"
+       }
+      }
+     ],
+     "time_fmt": "en_utc"
     },
     "block_interval_s": 150,
     "block_interval_source": "https://github.com/Mercatura-Official/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/doc/mainnet-v1.0.0.md#L34",
-    "view_url": "https://explorer.mercaturacore.com/"
+    "view_url": "https://explorer.mercaturacore.com/",
+    "source_kind": "project",
+    "probe_source": "The project's explorer has no data interface for blocks; its own pages are read: the newest block's number on the first page, its time (UTC) on that block's page."
    },
    "code": {
     "repo": "Mercatura-Official/Mercatura-Core"
@@ -44706,7 +44747,12 @@
     "block_interval_source": null,
     "probe_source": "explorer.qbxchain.org/chain.json is the data file of the project explorer; on 2026-12-19 it showed three nodes at height 4 and a latest block time of 2026-12-16 02:37:17 UTC.",
     "source_kind": "project",
-    "view_url": "https://explorer.qbxchain.org/"
+    "view_url": "https://explorer.qbxchain.org/",
+    "unread": {
+     "en": "The project's explorer has shown block 4, from 16 December 2026, as the newest since then, and there is no other public source.",
+     "zh": "项目的区块浏览器上，最新的一直是 2026-12-16 的第 4 个区块，也没有别的公开来源。",
+     "until": "2027-01-14"
+    }
    },
    "code": {
     "repo": "Rezamoradifar/Quantum-Bitcoin"
@@ -47006,7 +47052,10 @@
      "time_fmt": "ms"
     },
     "view_url": "https://minascan.io/mainnet",
-    "source_kind": "community"
+    "source_kind": "community",
+    "block_interval_s": 288,
+    "block_interval_source": "https://api.minascan.io/node/mainnet/v1/graphql",
+    "block_interval_note": "A slot is 90 seconds (slotDuration in the node's answer) and many stay empty; average of the last 120 blocks on 2026-12-30 = 288 s."
    },
    "code": {
     "repo": "MinaProtocol/mina"
@@ -48118,6 +48167,11 @@
     "view_none": {
      "en": "No public block explorer: the project says one opens at public mainnet (checked 2026-12-23).",
      "zh": "没有公开的区块浏览器：项目称公开主网时开放（2026-12-23 核对）。"
+    },
+    "unread": {
+     "en": "The network is invite-only: the project says it opens nodes, explorer and chain ID to the public with its public mainnet.",
+     "zh": "网络只限邀请：项目称节点、区块浏览器和链 ID 要到公开主网时才开放。",
+     "until": "2027-01-14"
     }
    },
    "last_reviewed": "2026-12-26",
@@ -48713,14 +48767,24 @@
     }
    },
    "network": {
-    "probe": null,
-    "no_probe_reason": {
-     "en": "Every public node interface of Midnight mainnet needs a token, and the explorer shows blocks only in a browser. Read there on 24 December 2026: block 4,004,406.",
-     "zh": "Midnight 主网的公开节点接口都要令牌，区块浏览器只能用浏览器打开看。2026-12-24 在浏览器里读到第 4,004,406 个区块。"
+    "probe": {
+     "url": "https://midnight.subscan.io",
+     "steps": [
+      {
+       "url": "https://midnight.subscan.io",
+       "extract": {
+        "height": "re:\"block_num\":(\\d+),\"block_timestamp\":\\d+",
+        "time": "re:\"block_num\":\\d+,\"block_timestamp\":(\\d+)"
+       }
+      }
+     ],
+     "time_fmt": "s"
     },
     "block_interval_s": 6,
     "block_interval_source": "https://midnight.subscan.io/block",
-    "view_url": "https://midnight.subscan.io/"
+    "view_url": "https://midnight.subscan.io/",
+    "source_kind": "community",
+    "probe_source": "The first page of the Subscan explorer carries the newest blocks with their times. The project's own open node and indexer addresses answer HTTP 410 (closed) since they began to need a token."
    },
    "migration": {
     "value": "planned",
@@ -51086,12 +51150,24 @@
     "host_name": "GitLab"
    },
    "network": {
-    "probe": null,
-    "no_probe_reason": {
-     "en": "No public JSON block API found; explorer.nexa.org shows blocks but returned HTTP 520 to some requests on 2026-12-24.",
-     "zh": "没有找到公开的出块数据接口；explorer.nexa.org 能看到区块，但 2026-12-24 部分请求返回 HTTP 520。"
+    "probe": {
+     "url": "https://nexa.2miners.com/api/stats",
+     "steps": [
+      {
+       "url": "https://nexa.2miners.com/api/stats",
+       "extract": {
+        "height": "nodes.0.height"
+       }
+      }
+     ],
+     "height_only": true,
+     "wait_s": 600
     },
-    "view_url": "https://explorer.nexa.org/"
+    "view_url": "https://explorer.nexa.org/",
+    "block_interval_s": 120,
+    "block_interval_source": "https://nexa.2miners.com/api/stats",
+    "source_kind": "community",
+    "probe_source": "The mining pool 2Miners shows the height of its own Nexa node. It gives no block time, so the height is read again until it rises. The official explorer (explorer.nexa.org) answered HTTP 520 on 2026-12-24 and 2026-12-30."
    },
    "intro": {
     "en": "Nexa is a proof-of-work layer 1 with a UTXO model, scripting and native tokens. Its genesis block is dated June 2022.",
@@ -53555,14 +53631,24 @@
     "repo": "multiversx/mx-chain-go"
    },
    "network": {
-    "probe": null,
-    "no_probe_reason": {
-     "en": "The project's own API returns the latest block (metachain block 46,695,404 read on 27 December 2026), but this site's checker has no reader for that format.",
-     "zh": "官方接口读得到最新区块（2026-12-27 读到元链第 46,695,404 个区块），但本站的检查程序还不会读这种格式。"
+    "probe": {
+     "url": "https://gateway.multiversx.com/network/status/4294967295",
+     "steps": [
+      {
+       "url": "https://gateway.multiversx.com/network/status/4294967295",
+       "extract": {
+        "height": "data.status.erd_nonce",
+        "time": "data.status.erd_block_timestamp"
+       }
+      }
+     ],
+     "time_fmt": "s"
     },
     "block_interval_s": 0.6,
     "block_interval_source": "https://gateway.multiversx.com/network/config",
-    "view_url": "https://explorer.multiversx.com/"
+    "view_url": "https://explorer.multiversx.com/",
+    "source_kind": "project",
+    "probe_source": "The project's public gateway, the metachain's status: nonce and time of its newest block. Read three times on 2026-12-30, 7 blocks apart each time."
    },
    "intro": {
     "en": "MultiversX, called Elrond until 2022, is a proof-of-stake chain split into three shards and a metachain. Its mainnet started in July 2020.",
