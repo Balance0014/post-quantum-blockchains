@@ -191,7 +191,7 @@
    "stage": 3,
    "theft": {
     "en": "Elliptic-curve on mainnet; on the testnet, Gateway addresses can use SLH-DSA.",
-    "zh": "椭圆曲线；测试网上，Gateway 地址可用 SLH-DSA。",
+    "zh": "主网支出用椭圆曲线签名；测试网上，Gateway 地址可以用 SLH-DSA。",
     "src": [
      {
       "href": "https://testnet.explorer.zano.org/transaction/1fd4674088123606d1360478b63baf5eb1aed4ff96ec4fe11116f359c0becd4e",

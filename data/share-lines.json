@@ -112,14 +112,10 @@
   "src": "hold.today, hold.signal"
  },
  "hyperliquid": {
-  "stage": 2,
-  "en": "No mainnet date has been given.",
-  "zh": "主网日期还没公布。",
-  "src": "hold.today, hold.when",
-  "hook": {
-   "en": "Hyperliquid's documentation describes an extra quantum-resistant key, on its testnet only; nothing works for real coins yet.",
-   "zh": "Hyperliquid 的文档写明可以多加一把抗量子密钥，目前只限测试网，真币还用不上。"
-  }
+  "stage": 3,
+  "en": "It is on the testnet only, and no mainnet date has been given.",
+  "zh": "目前只在测试网上，主网日期还没公布。",
+  "src": "hold.today, hold.when"
  },
  "internet-computer": {
   "stage": 1,
@@ -291,5 +287,17 @@
   "en": "A core developer's target for mainnet is the end of January 2027; it is not decided.",
   "zh": "核心开发者想在 2027 年 1 月底上主网，还没有定。",
   "src": "hold.when"
+ },
+ "injective": {
+  "stage": 3,
+  "en": "It is on the testnet only, and no mainnet date has been given.",
+  "zh": "目前只在测试网上，主网日期还没公布。",
+  "src": "hold.today, hold.when"
+ },
+ "zano": {
+  "stage": 3,
+  "en": "It is for Gateway addresses, on the testnet only. Mainnet does not have it yet.",
+  "zh": "只给 Gateway 地址用，而且只在测试网上，主网还没有。",
+  "src": "hold.today"
  }
 }
