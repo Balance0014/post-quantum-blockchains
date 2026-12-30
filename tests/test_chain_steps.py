@@ -62,7 +62,8 @@ class Steps(Built):
                     continue
                 seen += 1
                 h = f.read_text(encoding='utf-8')
-                page, note = plain(h[:h.find('window.PQ=')]), '（项目自己说的）' if lang == 'zh' else '(Project statement)'
+                who = ('发布方自己说的', "Its maker's statement") if last.get('type') == 'thirdparty' else ('项目自己说的', 'Project statement')  # a third party's work is its maker's word, not the project's
+                page, note = plain(h[:h.find('window.PQ=')]), f'（{who[0]}）' if lang == 'zh' else f'({who[1]})'
                 if lang in AGAIN.said_by(last.get('news')):
                     named += 1
                     self.assertNotIn(f"{last['news'][lang]}{note}".replace(' ', ''), page.replace(' ', ''), f'{c["id"]} {lang}')

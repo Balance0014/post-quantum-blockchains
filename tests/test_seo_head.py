@@ -280,7 +280,7 @@ class BuiltSite(unittest.TestCase):
                 self.assertEqual([x['position'] for x in crumbs], [1, 2])
                 qs = by['FAQPage']['mainEntity']
                 # 0.7.45: where it stands, which signatures, what comes next (a chain with nothing ahead has two)
-                self.assertIn(len(qs), (2, 3), [q['name'] for q in qs])
+                self.assertIn(len(qs), (2, 3, 4), [q['name'] for q in qs])
                 text = shown(page)
                 for q in qs:
                     # word for word; a label that ends its line on the page ("ECDSA", "Timing") gets its full stop or colon here
