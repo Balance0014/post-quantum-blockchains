@@ -4165,7 +4165,7 @@ function signsBox(c, more = [], coins = "") {
   if (w) rows.push([L("k_where"), `${esc(T(w))} ${w.src.map((s) => stepSrc(s.url, s.n || L("source"))).join(" ")}`]);
   if (wh) rows.unshift([L("k_which"), esc(T(wh))]);
   /* 0.7.62: a block stands under the heading it belongs to. Whether the coins people already hold can move to the new keys stood at the very end, in the closed "Basics"; the scheme's sentence said there again what this box says */
-  if (!c.sig_sets && T(c.algo)) rows.push([L("k_pq"), esc(T(c.algo).replace(/^尚无抗量子账户签名/, "还没有").replace(/^No post-quantum account signatures yet/, "None yet"))]);
+  if (!c.sig_sets && T(c.algo)) rows.push([L("k_pq"), esc(T(c.algo).replace(/^尚无抗量子账户签名/, "尚未加入").replace(/^No post-quantum account signatures yet/, "None yet"))]);
   else if (c.snote) rows.push([L("k_pq"), esc(T(c.snote))]); /* what stands on mainnet beside the table: contracts only (Stellar), or said by the project and not confirmed (Canton) */
   if (coins) rows.push([L("k_mig"), coins]);
   if (std) rows.push([L("k_std"), esc(std)]);
