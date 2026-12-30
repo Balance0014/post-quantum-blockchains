@@ -1,0 +1,83 @@
+{
+ "date": "2026-12-30",
+ "kind": "corrections",
+ "version": "0.7.58",
+ "title": {
+  "en": "Injective, Zano and Hyperliquid reach stage 3; daily X counts",
+  "zh": "Injective、Zano、Hyperliquid 进到第 3 阶段；每日 X 帖数"
+ },
+ "about": "The three testnets were read directly: a transfer on Frontier with its signature checked, a transaction in a block of Zano's testnet, and an address on Hyperliquid's testnet API. Mainnet has none of these signatures yet.",
+ "chains": [
+  {
+   "chain": "injective",
+   "short": {
+    "en": "stage 1 raised to 3",
+    "zh": "阶段 1 升到 3"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "1 → 3: the public testnet Frontier opened on 29 December. We read one ordinary transfer signed with ML-DSA-65 there and checked its signature. On mainnet, accounts still sign with secp256k1.",
+     "zh": "1 → 3：公开测试网 Frontier 于 12 月 29 日开放，我们在上面读到一笔用 ML-DSA-65 签的普通转账，签名验过。主网账户仍用 secp256k1 签名。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 29 Dec 2026.",
+     "zh": "现为 2026-12-29。"
+    }
+   ]
+  },
+  {
+   "chain": "zano",
+   "short": {
+    "en": "stage 1 raised to 3",
+    "zh": "阶段 1 升到 3"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "1 → 3: on the public testnet, a Gateway address spent coins with only an SLH-DSA-SHAKE-128s signature. Ordinary private addresses do not have this option, and no release has the code yet.",
+     "zh": "1 → 3：公开测试网上，一个 Gateway 地址只用 SLH-DSA-SHAKE-128s 签名就花出了测试币。普通隐私地址没有这个选项，也还没有发布版包含这些代码。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 30 Dec 2026.",
+     "zh": "现为 2026-12-30。"
+    }
+   ]
+  },
+  {
+   "chain": "hyperliquid",
+   "short": {
+    "en": "stage 2 raised to 3",
+    "zh": "阶段 2 升到 3"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "2 → 3: on 29 December the team said SLH-DSA-SHA2-128s signatures are live on its public testnet. We read one testnet address with such a key set, but no transfer signed with it.",
+     "zh": "2 → 3：12 月 29 日团队宣布 SLH-DSA-SHA2-128s 签名已在公开测试网上线。我们读到一个设了这种密钥的测试网地址，还没读到用它签的转账。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 29 Dec 2026.",
+     "zh": "现为 2026-12-29。"
+    }
+   ]
+  },
+  {
+   "chain": "zcash",
+   "short": {
+    "en": "three polls on the Sapling pause",
+    "zh": "Sapling 暂停有三场投票"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The proposal to pause withdrawals from the Sapling pool has three non-binding polls, not two: a community panel, coinholders and miners. All run to 5 January.",
+     "zh": "暂停 Sapling 池转出的提议有三场投票，不是两场：社区顾问、持币人、矿工，都到 1 月 5 日为止，没有约束力。"
+    }
+   ]
+  }
+ ]
+}
