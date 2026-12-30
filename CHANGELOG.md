@@ -2,6 +2,20 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.61 — December 31, 2026
+
+Which parts of each chain are post-quantum, and pages in fewer words. No chain's stage changes.
+
+- Chain pages: a new block says which parts use post-quantum cryptography, one row a part. Transfers and making blocks stand on every chain; contracts, links between nodes and privacy where a source supports a row. 146 chains, 373 rows, each with its source.
+- Zcash: Hinoki, a plan for post-quantum proofs in the shielded pools, announced on 29 December.
+- Seven post-quantum native chains cite launch-day code or the first transaction for "by default from the first block".
+- Chain pages, topics and rules say a thing once and in fewer words, in both languages. Facts and sources stay.
+- Data page: `quiet` means blocks are made but the main repository had no commits in 90 days; `stalled` was missing from the list. An empty weekly count of posts means that a day is missing, 0 that none were found.
+- Methods: which release counts as the latest, when exposed coins have a row, and when an entry is flagged as old now match what the site does.
+- Updates: the table of stage changes covers the 90 days to the day it ends.
+- The page for a wrong address changes the browser bar's colour with the day and night switch.
+- The Chinese README opens the Chinese forms.
+
 ## 0.7.60 — December 30, 2026
 
 One search over everything that happened, chain pages with the answers in the open, and Bittensor's mainnet stop. No chain's stage changes.

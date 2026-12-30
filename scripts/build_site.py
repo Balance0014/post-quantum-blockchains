@@ -220,7 +220,7 @@ NF_CHROME_JS = r"""(function(){var T=$T[document.documentElement.lang==="zh-Hans
 cl=function(x){document.querySelectorAll(".ng-b[aria-expanded='true']").forEach(function(b){if(b!==x){b.setAttribute("aria-expanded","false");document.getElementById(b.getAttribute("aria-controls")).hidden=true}})};
 document.addEventListener("click",function(e){var b=e.target.closest(".ng-b");if(b){var o=b.getAttribute("aria-expanded")==="true";cl(b);b.setAttribute("aria-expanded",String(!o));document.getElementById(b.getAttribute("aria-controls")).hidden=o;return}
 if(!e.target.closest(".ng"))cl();var m=e.target.closest(".mf-b");if(m)m.setAttribute("aria-expanded",String(m.closest(".mf").classList.toggle("open")));
-var t=e.target.closest("#theme");if(t){var n=d.getAttribute("data-theme")==="light"?"dark":"light";d.setAttribute("data-theme",n);try{localStorage.setItem("pq-theme",n)}catch(x){}sync()}});
+var t=e.target.closest("#theme");if(t){var n=d.getAttribute("data-theme")==="light"?"dark":"light";d.setAttribute("data-theme",n);try{localStorage.setItem("pq-theme",n)}catch(x){}var c=document.querySelector('meta[name="color-scheme"]'),m=document.querySelector('meta[name="theme-color"]');if(c)c.content=n;if(m){var w=m.cloneNode();w.content=n==="dark"?"#0d0c13":"#f2f2f7";m.replaceWith(w)}sync()}});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){var b=document.querySelector(".ng-b[aria-expanded='true']");if(b){cl();b.focus()}}});
 function sync(){var b=document.getElementById("theme"),l=T[d.getAttribute("data-theme")==="light"?1:0];if(b){b.setAttribute("aria-label",l);b.title=l}}sync();
 var s=document.createElement("span");s.setAttribute("aria-hidden","true");s.style.cssText="position:absolute;visibility:hidden;font:10px/1 sans-serif;left:0;top:0";s.textContent="x";document.body.appendChild(s);
@@ -587,10 +587,11 @@ def progress(c, checked):
     (not our own checks, and not entries marked progress: false, such as ordinary releases, comments or target dates).
     n90 counts those with a primary source in the 90 days to the check date; latest is the newest of any grade."""
     today = date.fromisoformat(checked)
+    year_ago = f"{today.year - 1}{checked[4:10]}"  # compared as text: 29 February needs no day in the year before
     ev = [m for m in c.get('milestones', []) if m.get('verified', True) and m.get('pq') != 'none' and not m.get('checked') and m.get('progress', True) and DATED.match(m.get('date') or '')]
     age = lambda m: (today - date.fromisoformat(day_of(m['date']))).days
     n90 = sum(1 for m in ev if m.get('grade', 'primary') == 'primary' and 0 <= age(m) <= 90)
-    y1 = any(0 <= age(m) <= 365 for m in ev)
+    y1 = any(age(m) >= 0 and day_of(m['date']) >= year_ago for m in ev)  # 12 calendar months, as the home filter says
     last = max(ev, key=lambda m: day_of(m['date']), default=None)
     latest = {'date': last['date'], 'en': last['name'], 'zh': last.get('zh'), 'grade': last.get('grade', 'primary'),
               'url': last.get('source_url'), 'type': last['type']} if last else None
@@ -1164,7 +1165,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'reviewed': c['last_reviewed'], 'basis': c['stage_basis'],
         'x_talk': sorted(({**t, 'bare': AGAIN.bare(t, (c['name'], c.get('zh_name') or ''))} for t in c.get('x_talk') or []), key=lambda t: t['date'], reverse=True),  # `bare`: its sentence as it stands beside the author
         # no company or foundation and no named developer on X: the X block shows this note (and the 7-day community count, when there is one)
-        'use': usage_of(c),
+        'use': usage_of(c), 'parts': parts_of(c),
         'xc': XC.of_chain(x_community_doc(), c['id']),  # 0.7.29: community talk on X, the same 7-day windows for every chain
         # 0.7.4 (12-09): a stage sentence may be cut into parts, each with the source that backs it (basis_parts)
         'basis_parts': [{'en': x['en'], 'zh': x['zh'], 'url': x['url'], 'label': x['label']} for x in c.get('basis_parts') or []],
@@ -1574,6 +1575,7 @@ def chain_ld(v, nm, lang, card, url, home):
         {'@type': 'ListItem', 'position': 2, 'name': nm, 'item': url}]}
     one = lambda a: a.replace('\n', '' if lang == 'zh' else ' ')
     ask = {'ha-plan': (f'What stage is {nm} at?', '抗量子走到第几阶段？'), 'ha-sig': (f'Which signatures does {nm} use?', '用什么签名？'),
+           'ha-parts': (f'Which parts of {nm} are post-quantum?', '哪些部位换成了抗量子？'),
            'ha-next': (f'What comes next for {nm}?', '下一步是什么，官方给了什么日期？')}
     q = lambda sid: ask[sid][0] if lang == 'en' else f"{nm}{' ' if nm[-1].isascii() else ''}{ask[sid][1]}"
     qa = [(q(sid), one(f"{stage_line(v, lang)}\n{a}" if sid == 'ha-plan' else a), v['basis_src'] if sid == 'ha-plan' else None) for sid, (h, a) in card['rows'].items() if a]
@@ -2200,6 +2202,11 @@ def usage_of(c):
     h = x['history']
     return {'n': x['count'], 'd': x['as_of'], 'src': x['source'] if x.get('source_shows_count', True) else '', 'what': x['what'], 'how': x['how'], 'check': doc['checks'][x['check']], 'note': doc['note'], 'kind': x['kind'],
             **{k: x[k] for k in ('pct', 'amount', 'active', 'txs', 'newest', 'tip') if x.get(k)}, **({'hist': h} if len(h) >= 14 else {})}
+
+
+def parts_of(c):
+    """Which parts of the chain use post-quantum cryptography: data/parts.json, a row for transfers and one for blocks on every chain."""
+    return [{k: r[k] for k in ('part', 'state', 'en', 'zh', 'url')} for r in load('data/parts.json')['chains'].get(c['id'], [])] or None
 
 
 def usage_list(vs, nm):
@@ -4412,12 +4419,12 @@ def main():
     rel = release_diff(views, release, hist)
     recent = recent_events(views, release['date'])
     # /changes/ top line (12-03): the stage changes of the last 90 days, from the stage history, newest first (no release numbers)
-    lo90 = (date.fromisoformat(release['date']) - timedelta(days=90)).isoformat()
     # 0.7.26 (独立验收): up to the site's data date, not the release day: a change rated the day after the release (ETC 1→2 on
     # 12-21, Beijing) is on the chain page and in the stage history, so it is in this table too
     # 0.7.27 (独立验收 0.7.26 #2): and up to the newest dated stage change in the data, so the page's own HTML holds every change
     # its readers and crawlers should see, never fewer rows than a later render (a change rated after the data date counts too)
     hi90 = stream_upto(views, checked, release['date'])
+    lo90 = (date.fromisoformat(hi90) - timedelta(days=90)).isoformat()  # 90 days to the day the table ends
     stage90 = stage_moves(views, lo90, hi90)
     asof = data_as_of(views, checked)
     streams = {lang: stream(views, hi90, lang) for lang in ('en', 'zh')}

@@ -76,7 +76,7 @@ r8 的时间设定保留情景归属，历史容量算例单独说明。原图�
 
 ## 提交项目
 
-在做抗量子相关的项目，或者知道有谁在做？[填表提交](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=new-project.yml)就行，不用 fork 仓库，也不用提 PR。
+在做抗量子相关的项目，或者知道有谁在做？[填表提交](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=new-project-zh.yml)就行，不用 fork 仓库，也不用提 PR。
 
 **收录什么**
 
@@ -104,6 +104,6 @@ r8 的时间设定保留情景归属，历史容量算例单独说明。原图�
 
 ### 谁在用
 
-用了数据的话，欢迎开一个[「Used by」issue](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=used-by.yml) 告诉我们（自愿，不是条件）。告诉过我们的产品会列在这里。目前还没有。
+用了数据的话，欢迎开一个[「Used by」issue](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=used-by-zh.yml) 告诉我们（自愿，不是条件）。告诉过我们的产品会列在这里。目前还没有。
 
-发现错误请[纠错](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=correction.yml)，写清是哪一条、原始出处、对应的网络和版本，我核实后更新。想补项目请[提交项目](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=new-project.yml)。
+发现错误请[纠错](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=correction-zh.yml)，写清是哪一条、原始出处、对应的网络和版本，我核实后更新。想补项目请[提交项目](https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=new-project-zh.yml)。
