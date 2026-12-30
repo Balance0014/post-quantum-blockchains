@@ -26987,8 +26987,8 @@
      "date": "2026-11-27",
      "type": "research",
      "grade": "official",
-     "name": "docs.whitechain.io: no post-quantum item",
-     "zh": "docs.whitechain.io：没有抗量子条目",
+     "name": "Whitechain documentation: no post-quantum item",
+     "zh": "Whitechain 官方文档：没有抗量子条目",
      "status": {
       "en": "No public work",
       "zh": "暂无公开进展"
@@ -27116,8 +27116,8 @@
      "date": "2026-11-27",
      "type": "research",
      "grade": "official",
-     "name": "docs.memecore.com: no post-quantum item",
-     "zh": "docs.memecore.com：没有抗量子条目",
+     "name": "MemeCore documentation: no post-quantum item",
+     "zh": "MemeCore 官方文档：没有抗量子条目",
      "status": {
       "en": "No public work",
       "zh": "暂无公开进展"
@@ -37279,8 +37279,8 @@
      "date": "2026-12-02",
      "type": "research",
      "grade": "official",
-     "name": "Beam page in the Avalanche docs lists the EVM network details; no post-quantum content",
-     "zh": "Avalanche 文档中的 Beam 页面只列出 EVM 网络信息，没有抗量子内容",
+     "name": "Beam page in the Avalanche docs: EVM network details, no post-quantum content",
+     "zh": "Avalanche 文档中的 Beam 页：只列出 EVM 网络信息，没有抗量子内容",
      "status": {
       "en": "No public work",
       "zh": "暂无公开进展"
@@ -39799,7 +39799,7 @@
      "date": "2026-12-16",
      "type": "research",
      "grade": "official",
-     "name": "Theta documentation, official blog and every repository of the thetatoken GitHub organization: no post-quantum roadmap, proposal or code",
+     "name": "Theta documentation and blog and all thetatoken repositories: no post-quantum roadmap, proposal or code",
      "zh": "Theta 官方文档、官方博客和 thetatoken 组织下所有代码库：没有抗量子路线图、提案或代码",
      "status": {
       "en": "No public work",

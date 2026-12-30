@@ -1561,6 +1561,7 @@ def chain_card(app_html, where):
             out.append(now[:1].upper() + now[1:])
         out += [stop(clean(x)) for x in re.findall(r'<p class="hs-k">(.*?)</p>', body, re.S)]
         out += [f"{shown_text(k)}{'：' if zh else ': '}{stop(clean(x))}" for k, x in re.findall(r'<div><dt>(.*?)</dt><dd>(.*?)</dd></div>', part(r'<dl class="hs-f">(.*?)</dl>', body), re.S)]
+        out += [f"{shown_text(k)}{'：' if zh else ': '}{stop(clean(x))}" for k, x in re.findall(r'<tr><th scope="row">(.*?)</th><td>(.*?)</td></tr>', part(r'<table class="pt-t">(.*?)</table>', body), re.S)]
         out += [stop(tidy(clean(colon(x)))) for x in re.findall(r'<li>(.*?)</li>', part(r'<ul class="calls">(.*?)</ul>', body), re.S)]
         out += [f"{shown_text(k)}{'：' if zh else ': '}{lines(x)}" for k, x in re.findall(r'<dt>(.*?)</dt><dd>(.*?)</dd>', part(r'<ol class="wys">(.*?)</ol>', body), re.S)] if sid == 'ha-next' else []
         rows[sid] = (shown_text(re.sub(r'<span class="term i".*?</span>', '', part(r'<h2>(.*?)</h2>', body), flags=re.S)), '\n'.join(x for x in out if x.strip('。.')))

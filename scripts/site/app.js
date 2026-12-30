@@ -4133,7 +4133,7 @@ function usBox(c) {
   return wrap(`<p class="us-n"><b>${esc(N0(x.n))}</b> ${esc(x.n === 1 && lang !== "zh" ? T(x.what).replace(/^(address|account)(?:es|s) have/, "$1 has") : T(x.what))}</p>${bits.length ? `<p class="us-b">${esc(bits.join(" · "))}</p>` : ""}${chart}<p class="us-w">${esc(fmtDate(x.d))} · ${esc(T(x.how))}${lang === "zh" ? "" : " "}${esc(T(x.check))}</p><p class="us-s">${stepSrc(x.src, L("source"))} <a href="${blob("scripts/usage.py")}" target="_blank" rel="noopener">${esc(L("us_how"))}\u00a0↗</a></p>`);
 }
 /* 0.7.61 (P369): which parts of the chain use post-quantum cryptography, one row a part (data/parts.json); transfers and blocks on every chain */
-const partsBox = (c) => (c.parts ? `<section class="hs" id="ha-parts"><h2>${esc(L("pt_h"))}</h2><dl class="hs-f">${c.parts.map((r) => `<div><dt>${esc(L("pt")[r.part])}</dt><dd>${r.state === "no_signature" ? "" : `<b>${esc(L("pt_s")[r.state])}</b>${CO()}`}${esc(T(r))} ${stepSrc(r.url, L("source"), `${L("pt")[r.part]} · ${srcShort(r.url, true)}`)}</dd></div>`).join("")}</dl></section>` : "");
+const partsBox = (c) => (c.parts ? `<section class="hs" id="ha-parts"><h2>${esc(L("pt_h"))}</h2><table class="pt-t"><tbody>${c.parts.map((r) => `<tr><th scope="row">${esc(L("pt")[r.part])}</th><td>${r.state === "no_signature" ? "" : `<b>${esc(L("pt_s")[r.state])}</b>${CO()}`}${esc(T(r))}${lang === "zh" && /[。！？]$/.test(T(r)) ? "" : " "}${stepSrc(r.url, L("source"), `${L("pt")[r.part]} · ${srcShort(r.url, true)}`)}</td></tr>`).join("")}</tbody></table></section>` : "");
 /* 0.7.60: a paragraph a reader has to stop in is set in shorter ones, cut where a sentence ends (70 Chinese characters or 45 English words, scripts/density.py) */
 const cutP = (h) => { const zh = lang === "zh", size = (x) => { const t = bareText(x); return zh ? (t.match(/[\u4e00-\u9fff]|[A-Za-z0-9][\w.,%’'-]*/g) || []).length : t.split(/\s+/).filter(Boolean).length; }, max = zh ? 68 : 43; /* a little under: a source link after it counts too */
   if (size(h) <= max) return h;
@@ -5019,7 +5019,7 @@ const METHOD = {
       ["抗量子首次可用日期", "抗量子签名第一次能在现行主网上用的那天", "创世区块或升级生效记录：区块浏览器、固定版本的代码或发布说明；找不到更直接的记录时才用项目自述，并标 †", "录入一次；每月随整行重核", "找不到出处的链单独列出，不做推测", ["data/chains.json"]],
       ["最新区块（背景）", "最新区块的高度、时间和距今多久，读两到三次取最高；不超过 10 分钟与 6 倍目标出块间隔中较大的那个，算正常出块", "每条链写明的区块浏览器或公开 RPC", "每天", "公开接口可能落后；只有一个来源时不会判定「近期无新区块」", ["scripts/patrol.py"]],
       ["主仓库提交（背景）", "核查日之前 90 天主节点代码库默认分支上的提交，不论改了什么；不含机器人账户", "GitHub API", "每天", "反映有没有人维护，不反映抗量子工作；大链的工作分散在很多仓库", ["scripts/patrol.py"]],
-      ["最新发布版本（背景）", "主节点代码库在 GitHub 上标为 Latest 的发布，没有就取最新的稳定版；测试版不算（都没有时取最新标签）", "GitHub 发布记录", "每天", "各项目的版本命名不同", ["scripts/patrol.py"]],
+      ["最新发布版本（背景）", "主节点代码库在 GitHub 上标为最新的发布，没有就取最近的稳定版；测试版不算（都没有时取最新标签）", "GitHub 发布记录", "每天", "各项目的版本命名不同", ["scripts/patrol.py"]],
       ["市值排名（背景）", `取数当日的 CoinGecko 排名，只看前 ${D.top_n}`, "CoinGecko", "每月", "仅作背景，不代表质量", ["scripts/rank.py"]],
       ["变化记录", "与上一次巡查相比的差异，逐条对过出处", "巡查输出", "每天", "核对后才会出现", ["scripts/patrol.py"]],
     ],

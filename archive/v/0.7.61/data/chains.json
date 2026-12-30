@@ -11447,13 +11447,13 @@
    ],
    "network": {
     "probe": {
-     "url": "https://explorer.theqrl.org/api/status",
+     "url": "https://qrl.herominers.com/api/stats",
      "steps": [
       {
-       "url": "https://explorer.theqrl.org/api/status",
+       "url": "https://qrl.herominers.com/api/stats",
        "extract": {
-        "height": "block_timeseries.-1.number",
-        "time": "block_timeseries.-1.timestamp"
+        "height": "lastblock.height",
+        "time": "lastblock.timestamp"
        }
       }
      ],
@@ -11461,9 +11461,9 @@
     },
     "block_interval_s": 60,
     "block_interval_source": "https://explorer.theqrl.org/api/status",
-    "source_kind": "project",
+    "source_kind": "community",
     "view_url": "https://explorer.theqrl.org/",
-    "probe_source": "The official explorer API answers normal requests but returned HTTP 403 to the patrol's GitHub Actions runner on 2026-12-09; it answered the same request from elsewhere on 2026-12-10, so on such days the status shows as check unavailable."
+    "probe_source": "The mining pool HeroMiners reads the newest block from its own QRL node and publishes its height, time and hash; its robots.txt allows programs. On 2026-12-30 it gave the same newest block as the official explorer (explorer.theqrl.org), which was read here before and has refused the patrol's GitHub Actions runner with HTTP 403 on almost every day since 2026-12-09."
    },
    "code": {
     "repo": "theQRL/QRL",
@@ -12526,8 +12526,8 @@
     "zh": "签名类型按钱包选择：Dilithium、Falcon 或 SPHINCS+。"
    },
    "note": {
-    "en": "This covers native CF-20 assets only, not ERC-20 or BEP-20 tokens. All three schemes are earlier revisions of published designs, not the project's own variants. Picnic is an old scheme, deprecated, and current wallets cannot choose it. The dap-sdk code still has a verifier flaw that Fireblocks published for Shipovnik; the build files suggest current nodes do not compile Shipovnik in. The Fireblocks write-up does not name Cellframe. The mainnet date rests on the project's own Telegram post, and releases are not published on GitHub. We have not been able to read Cellframe's public node since 25 December 2026. The last block we read was 650,982, on 24 December. This does not mean the chain has stopped.",
-    "zh": "这里说的只是原生 CF-20 资产，不含 ERC-20、BEP-20 代币。三种签名方案都是已发表方案的旧版本，不是项目自己的变体。Picnic 是以前的方案，已弃用，现在的钱包不能选。dap-sdk 代码里仍有 Fireblocks 公布过的 Shipovnik 验签漏洞；从构建文件看，当前节点没有编译 Shipovnik。Fireblocks 的文章没有点名 Cellframe。主网日期只出自项目自己的 Telegram 帖子，版本没有在 GitHub 上发布。2026 年 12 月 25 日起，我们读不到 Cellframe 的公开节点；最后读到的是 12 月 24 日的第 650,982 块。这不等于链停了。"
+    "en": "The project's public node has not answered since 25 December 2026; the last block we read was 650,982, on 24 December. We found no other public source, so we cannot say whether the chain is still producing blocks. This covers native CF-20 assets only, not ERC-20 or BEP-20 tokens. All three schemes are earlier revisions of published designs, not the project's own variants. Picnic is an old scheme, deprecated, and current wallets cannot choose it. The dap-sdk code still has a verifier flaw that Fireblocks published for Shipovnik; the build files suggest current nodes do not compile Shipovnik in. The Fireblocks write-up does not name Cellframe. The mainnet date rests on the project's own Telegram post, and releases are not published on GitHub. We have not been able to read Cellframe's public node since 25 December 2026. The last block we read was 650,982, on 24 December. This does not mean the chain has stopped.",
+    "zh": "项目的公开节点从 2026-12-25 起连不上，最后读到的是 12 月 24 日的第 650,982 个区块。没有找到别的公开来源，所以说不准链现在还出不出块。这里说的只是原生 CF-20 资产，不含 ERC-20、BEP-20 代币。三种签名方案都是已发表方案的旧版本，不是项目自己的变体。Picnic 是以前的方案，已弃用，现在的钱包不能选。dap-sdk 代码里仍有 Fireblocks 公布过的 Shipovnik 验签漏洞；从构建文件看，当前节点没有编译 Shipovnik。Fireblocks 的文章没有点名 Cellframe。主网日期只出自项目自己的 Telegram 帖子，版本没有在 GitHub 上发布。2026 年 12 月 25 日起，我们读不到 Cellframe 的公开节点；最后读到的是 12 月 24 日的第 650,982 块。这不等于链停了。"
    },
    "latest_step": {
     "date": "2026-12-22",
@@ -12611,7 +12611,7 @@
     },
     "block_interval_s": 63,
     "block_interval_source": "https://rpc.cellframe.net/",
-    "probe_source": "Cellframe's public JSON-RPC node (rpc.cellframe.net, listed in the official developer wiki), newest Backbone main-chain block; the old /connect path now returns 404 and the root path answers (block 644,632 at 2026-12-16 03:07 UTC). The explorer API (api.explorer.cellframe.net) stopped at block 634,791 (2026-12-08 09:14 UTC), so the node is read instead. It is the project's own node, not an independent source.",
+    "probe_source": "Cellframe's public JSON-RPC node (rpc.cellframe.net, listed in the official developer wiki), newest Backbone main-chain block; the old /connect path now returns 404 and the root path answers (block 644,632 at 2026-12-16 03:07 UTC). The explorer API (api.explorer.cellframe.net) stopped at block 634,791 (2026-12-08 09:14 UTC), so the node is read instead. It is the project's own node, not an independent source. The node has not answered since 2026-12-25; the last block read was 650,982 (2026-12-24 10:14 UTC). On 2026-12-30 every cellframe.net address tried timed out (the node on ports 80 and 443, the explorer and its API, the wiki and the home page). No other public source was found: CoinGecko lists only this explorer for the native chain, and third-party wallet code on GitHub calls the same node.",
     "view_url": "https://scan.cellframe.net/",
     "block_interval_note": "No published target found; measured on the public node: blocks 636,411 to 636,610 took 3 h 28 min on 2026-12-09/10 (median gap 34 s, longest 6 min).",
     "source_kind": "project"
@@ -12720,7 +12720,8 @@
     "GitHub releases are still not published for any of the three repositories",
     "2026-12-24: 30 Backbone main-chain blocks read through rpc.cellframe.net: 26 transfer signatures, all sig_dil with a 1,196-byte public key and a 2,096-byte signature; mode 1 of the code gives 1,184 and 2,044 before headers, mode 2 would give 1,472 and 2,701",
     "2026-12-24: the project's channel, 3 December: it is hardening its bridge's cryptography and may rework it for the post-quantum era; nothing decided",
-    "2026-12-29: how blocks accept transfers read in cellframe-sdk 8b51359d (23 December 2026) with dap-sdk 8c889bd7: BLISS, qTESLA and Picnic signatures only log a deprecation warning and are then checked like the others. The public node (rpc.cellframe.net) returned nothing when asked for its version, so which version mainnet nodes run is not known; the finding holds for this code only"
+    "2026-12-29: how blocks accept transfers read in cellframe-sdk 8b51359d (23 December 2026) with dap-sdk 8c889bd7: BLISS, qTESLA and Picnic signatures only log a deprecation warning and are then checked like the others. The public node (rpc.cellframe.net) returned nothing when asked for its version, so which version mainnet nodes run is not known; the finding holds for this code only",
+    "2026-12-30: rpc.cellframe.net, scan.cellframe.net, api.explorer.cellframe.net, wiki.cellframe.net and cellframe.net all timed out; no second public source of Backbone blocks was found on CoinGecko or in public code on GitHub"
    ],
    "sig_sets": [
     {
@@ -27145,8 +27146,8 @@
      "date": "2026-11-27",
      "type": "research",
      "grade": "official",
-     "name": "docs.whitechain.io: no post-quantum item",
-     "zh": "docs.whitechain.io：没有抗量子条目",
+     "name": "Whitechain documentation: no post-quantum item",
+     "zh": "Whitechain 官方文档：没有抗量子条目",
      "status": {
       "en": "No public work",
       "zh": "暂无公开进展"
@@ -27277,8 +27278,8 @@
      "date": "2026-11-27",
      "type": "research",
      "grade": "official",
-     "name": "docs.memecore.com: no post-quantum item",
-     "zh": "docs.memecore.com：没有抗量子条目",
+     "name": "MemeCore documentation: no post-quantum item",
+     "zh": "MemeCore 官方文档：没有抗量子条目",
      "status": {
       "en": "No public work",
       "zh": "暂无公开进展"
@@ -29954,25 +29955,23 @@
    ],
    "network": {
     "probe": {
-     "url": "https://noidexplorer.org/",
+     "url": "https://parano1d.herominers.com/api/stats",
      "steps": [
       {
-       "url": "https://noidexplorer.org/api/v1/blocks?limit=1",
-       "method": "GET",
+       "url": "https://parano1d.herominers.com/api/stats",
        "extract": {
-        "height": "0.height",
-        "time": "0.timestamp"
+        "height": "lastblock.height",
+        "time": "lastblock.timestamp"
        }
       }
      ],
-     "time_fmt": "s",
-     "height_fmt": "int"
+     "time_fmt": "s"
     },
     "block_interval_s": 30,
     "block_interval_source": "https://github.com/ignotusnemo/parano1d/blob/bf9175a2aa8a95998e8b25c8ae9ce7ac03eed1f2/README.md#L127",
     "source_kind": "community",
     "view_url": "https://noidexplorer.org/",
-    "probe_source": "The community explorer API answers normal requests but returned HTTP 403 to the patrol's GitHub Actions runner on 2026-12-09; it answered the same request from elsewhere on 2026-12-10, so on such days the status shows as check unavailable."
+    "probe_source": "The mining pool HeroMiners reads the newest block from its own Parano1d node and publishes its height, time and hash; its robots.txt allows programs. On 2026-12-30 it gave the same newest block as the community explorer (noidexplorer.org), which was read here before and has refused the patrol's GitHub Actions runner with HTTP 403 on almost every day since 2026-12-09."
    },
    "code": {
     "repo": "ignotusnemo/parano1d",
@@ -37525,8 +37524,8 @@
      "date": "2026-12-02",
      "type": "research",
      "grade": "official",
-     "name": "Beam page in the Avalanche docs lists the EVM network details; no post-quantum content",
-     "zh": "Avalanche 文档中的 Beam 页面只列出 EVM 网络信息，没有抗量子内容",
+     "name": "Beam page in the Avalanche docs: EVM network details, no post-quantum content",
+     "zh": "Avalanche 文档中的 Beam 页：只列出 EVM 网络信息，没有抗量子内容",
      "status": {
       "en": "No public work",
       "zh": "暂无公开进展"
@@ -40075,7 +40074,7 @@
      "date": "2026-12-16",
      "type": "research",
      "grade": "official",
-     "name": "Theta documentation, official blog and every repository of the thetatoken GitHub organization: no post-quantum roadmap, proposal or code",
+     "name": "Theta documentation and blog and all thetatoken repositories: no post-quantum roadmap, proposal or code",
      "zh": "Theta 官方文档、官方博客和 thetatoken 组织下所有代码库：没有抗量子路线图、提案或代码",
      "status": {
       "en": "No public work",

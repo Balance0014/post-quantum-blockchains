@@ -2898,8 +2898,8 @@
    {
     "part": "block",
     "state": "none",
-    "en": "Blocks are signed with sr25519, finality votes with Ed25519.",
-    "zh": "区块用 sr25519 签，最终确认投票用 Ed25519 签。",
+    "en": "Blocks are signed with Sr25519, finality votes with Ed25519.",
+    "zh": "区块用 Sr25519 签，最终确认投票用 Ed25519 签。",
     "url": "https://github.com/midnightntwrk/midnight-docs/blob/708e68e946e083b396f465f1cd8cd5f788fb478a/docs/concepts/network-architecture/cryptography.mdx#L22-L26",
     "checked": "2026-12-30"
    },
