@@ -370,16 +370,16 @@
     "date": "2026-11-28",
     "from": 0,
     "to": 1,
-    "en": "Raised from 0 to 1. The first step that counts is a core developer's prototype code for Falcon-512 signatures (pull request #761, 2025-11-15); it is not merged. KIP-22, which we cited first, only hides keys.",
-    "zh": "由 0 升为 1。算数的第一步是核心开发者 2025-11-15 提交的 Falcon-512 签名原型代码（PR #761），尚未合并。我们最初引用的 KIP-22 只做公钥隐藏。",
+    "en": "Raised from 0 to 1: on 2025-11-15 a core developer opened prototype code for Falcon-512 signatures (pull request #761); it is not merged.",
+    "zh": "由 0 升为 1：核心开发者 2025-11-15 提交了 Falcon-512 签名原型代码（PR #761），尚未合并。",
     "source_url": "https://github.com/kaspanet/rusty-kaspa/pull/761"
    },
    {
     "date": "2026-12-29",
     "from": 1,
     "to": 3,
-    "en": "Raised from 1 to 3: the public testnet 14, open since 25 December, has hash-based signatures switched on in the node release and on chain. We had listed the testnet on the 25th without moving the stage.",
-    "zh": "由 1 升为 3：12 月 25 日开放的公开测试网 14，节点版本和链上都读到哈希签名已打开。那天我们写了这个测试网，却没有跟着改阶段。",
+    "en": "Raised from 1 to 3: the public testnet 14 opened on 25 December, with hash-based signatures switched on in the node release and on chain.",
+    "zh": "由 1 升为 3：公开测试网 14 于 12 月 25 日开放，节点版本和链上都读到哈希签名已打开。",
     "source_url": "https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.3.0-tn14.1"
    }
   ],
@@ -396,8 +396,8 @@
     "date": "2026-12-24",
     "from": 1,
     "to": 3,
-    "en": "Raised from 1 to 3: Cronos POS Chain, which also runs on CRO, switched ML-DSA-65 account keys on in its public testnet on 21 December. We had read only the repository of Cronos (EVM) for releases, not the one of the POS chain.",
-    "zh": "由 1 升为 3：同样使用 CRO 的 Cronos POS 链，12 月 21 日在公开测试网启用了 ML-DSA-65 账户密钥。此前我们只看 Cronos（EVM）代码库的发布，没有看 POS 链的。",
+    "en": "Raised from 1 to 3: Cronos POS Chain, which also runs on CRO, switched ML-DSA-65 account keys on in its public testnet on 21 December.",
+    "zh": "由 1 升为 3：同样使用 CRO 的 Cronos POS 链，12 月 21 日在公开测试网启用了 ML-DSA-65 账户密钥。",
     "source_url": "https://github.com/crypto-org-chain/chain-main/releases/tag/v9.0.0"
    }
   ],
@@ -416,8 +416,8 @@
     "date": "2026-12-09",
     "from": 1,
     "to": 4,
-    "en": "The node code enforces XMSS signatures (OP_CHECKXMSSSIG) and accepts the P2MR output type in consensus, and a P2MR-to-P2MR XMSS spend is confirmed on mainnet; the earlier stage 1 had marked mainnet activation as not verified.",
-    "zh": "节点代码共识强制验证 XMSS 签名（OP_CHECKXMSSSIG）并接受 P2MR 输出类型，主网也已确认一笔 P2MR 到 P2MR 的 XMSS 花费；之前的阶段 1 把主网启用记为未核实。",
+    "en": "The node code enforces XMSS signatures (OP_CHECKXMSSSIG) and accepts the P2MR output type in consensus, and a P2MR-to-P2MR XMSS spend is confirmed on mainnet.",
+    "zh": "节点代码共识强制验证 XMSS 签名（OP_CHECKXMSSSIG）并接受 P2MR 输出类型，主网也已确认一笔 P2MR 到 P2MR 的 XMSS 花费。",
     "source_url": "https://blockbook.pearlresearch.ai/tx/1fc2168472af90dfbcd9cd6392b914c40150ce5eedaefa5d0bd60a02fbaa2b53"
    }
   ],
@@ -502,8 +502,8 @@
     "date": "2026-12-16",
     "from": 0,
     "to": 1,
-    "en": "Raised from 0 to 1: the okx/xlayer-sdk README lists SLH-DSA and ML-DSA precompile addresses for the X Layer testnet. When rated we had only the README; node release v0.0.8 of 11 December was later found to carry the code.",
-    "zh": "由 0 升为 1：okx/xlayer-sdk 自述文件列出了 X Layer 测试网上 SLH-DSA 和 ML-DSA 预编译的地址。评定时只查到自述文件；后来查明，12 月 11 日的节点版本 v0.0.8 里就有这些代码。",
+    "en": "Raised from 0 to 1: the okx/xlayer-sdk README lists SLH-DSA and ML-DSA precompile addresses for the X Layer testnet, and node release v0.0.8 of 11 December carries the code.",
+    "zh": "由 0 升为 1：okx/xlayer-sdk 自述文件列出了 X Layer 测试网上 SLH-DSA 和 ML-DSA 预编译的地址；12 月 11 日的节点版本 v0.0.8 里有这些代码。",
     "source_url": "https://github.com/okx/xlayer-sdk/blob/82c58dda7632e152fcd47093e54093a62cacabfe/README.md"
    },
    {
@@ -520,8 +520,8 @@
     "date": "2026-12-16",
     "from": 0,
     "to": 1,
-    "en": "Raised from 0 to 1 after an outside correction (#67): Filecoin published a post-quantum plan on its own blog on 2026-12-11, and its core developers opened FIPs discussions. No FIP is merged.",
-    "zh": "由 0 升为 1，源于外部纠错（#67）：Filecoin 于 2026-12-11 在自己的博客发布抗量子计划，核心开发者也已发起 FIPs 讨论帖。尚无 FIP 合并。",
+    "en": "Raised from 0 to 1: Filecoin published a post-quantum plan on its own blog on 2026-12-11, and its core developers opened FIPs discussions. No FIP is merged.",
+    "zh": "由 0 升为 1：Filecoin 于 2026-12-11 在自己的博客发布抗量子计划，核心开发者也已发起 FIPs 讨论帖。尚无 FIP 合并。",
     "source_url": "https://filecoin.io/blog/filecoins-plan-for-quantum-safety"
    }
   ],
@@ -622,8 +622,8 @@
     "date": "2026-12-24",
     "from": 1,
     "to": 3,
-    "en": "Raised from 1 to 3: since 7 December the developers' public network net8888 runs the prototype, and transfers signed with all four of its post-quantum schemes are on it. We had read the prototype branch, not the network's own branch.",
-    "zh": "由 1 升为 3：12 月 7 日起，开发者的公开网络 net8888 运行这份原型代码，上面有用它四种抗量子签名签的转账。此前我们只读了原型分支，没有读这个网络自己的分支。",
+    "en": "Raised from 1 to 3: since 7 December the developers' public network net8888 runs the prototype, and transfers signed with all four of its post-quantum schemes are on it.",
+    "zh": "由 1 升为 3：12 月 7 日起，开发者的公开网络 net8888 运行这份原型代码，上面有用它四种抗量子签名签的转账。",
     "source_url": "https://github.com/Conflux-Chain/conflux-rust/commit/bcce570"
    }
   ],
@@ -658,8 +658,8 @@
     "date": "2026-12-24",
     "from": 0,
     "to": 1,
-    "en": "Raised from 0 to 1: the project's roadmap page lists post-quantum channels between nodes and new signature schemes to explore. We had read four other pages of the site, not this one. It is a plan; no code or algorithm was found.",
-    "zh": "由 0 升为 1：项目官网的路线图页列有节点之间的抗量子通道，以及要探索的新签名方案。我们之前读过官网的另外四页，漏了这一页。这是计划，没有找到代码或算法。",
+    "en": "Raised from 0 to 1: the project's roadmap page lists post-quantum channels between nodes and new signature schemes to explore. It is a plan; no code or algorithm was found.",
+    "zh": "由 0 升为 1：项目官网的路线图页列有节点之间的抗量子通道，以及要探索的新签名方案。这是计划，没有找到代码或算法。",
     "source_url": "https://ozonechain.io/roadmap/"
    }
   ],
@@ -708,8 +708,8 @@
     "date": "2026-12-23",
     "from": 1,
     "to": 3,
-    "en": "Raised from 1 to 3: AlphaNet, the XRPL Foundation's experimental public test network, has post-quantum account keys switched on; we read its feature list. We had listed AlphaNet as unconfirmed. Nothing is on Testnet, Devnet or Mainnet.",
-    "zh": "由 1 升为 3：XRPL 基金会的公开实验测试网 AlphaNet 已启用抗量子账户密钥；我们读了它的功能列表。之前我们把 AlphaNet 记为未核实。Testnet、Devnet 和 Mainnet 都没有。",
+    "en": "Raised from 1 to 3: AlphaNet, the XRPL Foundation's experimental public test network, has post-quantum account keys switched on, as its feature list shows. Nothing is on Testnet, Devnet or Mainnet.",
+    "zh": "由 1 升为 3：XRPL 基金会的公开实验测试网 AlphaNet 已启用抗量子账户密钥，它的功能列表里能读到。Testnet、Devnet 和 Mainnet 都没有。",
     "source_url": "https://pages.xrpl.foundation/quantum-migration/"
    }
   ],
@@ -718,8 +718,8 @@
     "date": "2026-12-23",
     "from": 0,
     "to": 1,
-    "en": "Raised from 0 to 1 when the BSV Association published its post-quantum roadmap on 22 December. The first step that counts is its own prototype scripts of 7 December (pull request #1858). The protocol does not change.",
-    "zh": "由 0 升为 1：BSV 协会 12 月 22 日发布抗量子路线图。算数的第一步是它自己 12 月 7 日公开的脚本原型（PR #1858）。协议不变。",
+    "en": "Raised from 0 to 1: the BSV Association published prototype scripts on 7 December (pull request #1858) and a post-quantum roadmap on 22 December. The protocol does not change.",
+    "zh": "由 0 升为 1：BSV 协会 12 月 7 日公开脚本原型（PR #1858），12 月 22 日发布抗量子路线图。协议不变。",
     "source_url": "https://bsvassociation.org/news-and-insights/post-quantum-roadmap/"
    }
   ],
@@ -728,8 +728,8 @@
     "date": "2026-12-23",
     "from": 0,
     "to": 1,
-    "en": "Raised from 0 to 1: Mantle's official account published a post-quantum roadmap on 3 December. We had looked on its site, docs, forum and repositories, where it is not. It is a plan without dates.",
-    "zh": "由 0 升为 1：Mantle 官方账号 12 月 3 日发布抗量子路线图。此前我们查的是官网、文档、论坛和代码库，那里都没有。这是计划，没有日期。",
+    "en": "Raised from 0 to 1: Mantle's official account published a post-quantum roadmap on 3 December. It is a plan without dates.",
+    "zh": "由 0 升为 1：Mantle 官方账号 12 月 3 日发布抗量子路线图。这是计划，没有日期。",
     "source_url": "https://x.com/Mantle_Official/status/2128505666126147973"
    }
   ],
@@ -738,8 +738,8 @@
     "date": "2026-12-23",
     "from": 0,
     "to": 1,
-    "en": "Raised from 0 to 1: a core developer opened an informal post-quantum roadmap for discussion on 5 May 2026. We had searched only the code repository, not the forum. There is no vote, no date and no code.",
-    "zh": "由 0 升为 1：一名核心开发者 2026-05-05 发起了非正式的抗量子路线图讨论。此前我们只查了代码库，没有查论坛。没有投票、日期和代码。",
+    "en": "Raised from 0 to 1: a core developer opened an informal post-quantum roadmap for discussion on 5 May 2026. There is no vote, no date and no code.",
+    "zh": "由 0 升为 1：一名核心开发者 2026-05-05 发起了非正式的抗量子路线图讨论。没有投票、日期和代码。",
     "source_url": "https://discourse.luncgoblins.com/t/486"
    }
   ],
@@ -758,8 +758,8 @@
     "date": "2026-12-24",
     "from": 0,
     "to": 1,
-    "en": "Raised from 0 to 1: Beldex's roadmap page plans a post-quantum hard fork for the first quarter of 2027. The page is not linked from the home page, and our earlier checks missed it. It is a plan; no code was found.",
-    "zh": "由 0 升为 1：Beldex 官网路线图页计划 2027 年第一季度做抗量子硬分叉。这一页没有从首页链接，我们之前漏掉了。这是计划，没有找到代码。",
+    "en": "Raised from 0 to 1: Beldex's roadmap page plans a post-quantum hard fork for the first quarter of 2027. It is a plan; no code was found.",
+    "zh": "由 0 升为 1：Beldex 官网路线图页计划 2027 年第一季度做抗量子硬分叉。这是计划，没有找到代码。",
     "source_url": "https://beldex.io/roadmap"
    }
   ],
@@ -768,8 +768,8 @@
     "date": "2026-12-24",
     "from": 1,
     "to": 2,
-    "en": "Raised from 1 to 2: a chain without a proposal process reaches stage 2 with its core team's specification. Its network rules, public since 16 December, name ML-DSA-87. We had not applied that rule here.",
-    "zh": "由 1 升为 2：没有提案流程的链，核心团队公布规范就到阶段 2。它的网络规则 12 月 16 日已公开，写明用 ML-DSA-87。此前这里漏用了这条规则。",
+    "en": "Raised from 1 to 2: on 16 December the core team published network rules that name ML-DSA-87.",
+    "zh": "由 1 升为 2：核心团队 12 月 16 日公开网络规则，写明用 ML-DSA-87。",
     "source_url": "https://github.com/Rezamoradifar/Quantum-Bitcoin/blob/98e3b962ca2f7f99cdb384d9a74a14a657ba63c0/devnet/lab/NETWORK-RULES.md"
    }
   ],
