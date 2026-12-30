@@ -2141,7 +2141,8 @@ const sigTable = (c) => {
   if (!c.sig_sets) return "";
   const seen = new Set(), cols = [...L("sigs_cols")], td = (k, h, label) => `<td data-l="${esc(label || cols[k])}"><div class="v">${h}</div></td>`;
   if (c.sig_sets.some((r) => r.role === "scheduled")) cols[3] = L("sigs_date_when");
-  const all = sigOrdered(c), main = all.filter((r) => r.role === "default" || r.break), rest = main.length ? all.length - main.length : 0;
+  /* 0.7.60: the rows on show come first and the folded ones after them: Raqcoin's old set stood last, six folded rows opened above it, over the reader's head */
+  const got = sigOrdered(c), main = got.filter((r) => r.role === "default" || r.break), all = main.length ? [...main, ...got.filter((r) => !main.includes(r))] : got, rest = main.length ? all.length - main.length : 0;
   const rows = all.map((r) => {
     const lk = (r.signed_by || {}).looked, nt = [r.note && T(r.note), lk && L("sgn_looked")(T(lk))].filter(Boolean).join(lang === "zh" ? "" : " "); /* 0.7.52: "not confirmed" says what was read */
     const first = !seen.has(r.scheme), combo = sigComboWord(r); seen.add(r.scheme);
@@ -3761,7 +3762,7 @@ function renderHome() {
     if (a) { const id = a.dataset.anchor, qs = id === "chains" ? stateQS() : ""; const hash = "#" + id + (qs ? "?" + qs : ""); if (id === "chains" || !/^#(chains|v)\?/.test(location.hash)) history.replaceState(history.state, "", hash); /* 0.7.60: the filters and the order in the address stay: only the link copied is the section's */ TIP.copy(a, location.origin + location.pathname + hash, L("link_copied")); return; }
     /* "Show all" expands in place; "Show fewer" folds the list and returns the reader to where they opened it */
     if (e.target.closest("#showall button")) {
-      if (!expanded) { expanded = true; openY = document.querySelector("#showall button").getBoundingClientRect().top; const nv = [...document.querySelectorAll(".ledger tr.row")].filter((r) => r.getClientRects().length).length; renderTable(true); const r = document.querySelectorAll(".ledger tr.row")[nv]; /* the first row the cut had hidden */ if (r) r.querySelector("a").focus({ preventScroll: true }); }
+      if (!expanded) { expanded = true; openY = document.querySelector("#showall button").getBoundingClientRect().top; const was = new Set([...document.querySelectorAll(".ledger tr.row")].filter((r) => r.getClientRects().length).map((r) => r.dataset.id)); renderTable(true); const r = [...document.querySelectorAll(".ledger tr.row")].find((x) => !was.has(x.dataset.id)); /* the first row the cut had hidden */ if (r) r.querySelector("a").focus({ preventScroll: true }); }
       else { expanded = false; renderTable(true); const b = document.querySelector("#showall button"); window.scrollBy(0, b.getBoundingClientRect().top - openY); b.focus({ preventScroll: true }); }
       return;
     }
@@ -4241,6 +4242,30 @@ function foldList(fd) {
   fd.setAttribute("aria-expanded", String(open));
   fd.textContent = open ? L("list_less") : L(fd.dataset.more || "list_more")(+fd.dataset.n);
   if (!open) window.scrollBy(0, fd.getBoundingClientRect().top - y);
+}
+/* 0.7.60: what a "Show more" button opens stands where the button was, wherever the browser leaves the page: a browser that keeps the pressed button
+   still (Safari of iOS 27 in X) let the new rows grow above the screen, and nothing seemed to happen. One place for every such button: the first
+   thing that was not on the page before is put at the button's height, again until it has stood there for four frames (the browser moves the page after the script), or
+   until the reader touches the page. Closing keeps the button in place (foldList). A press by the script (Back, an opened link) moves nothing */
+const MORE_B = "[data-fold], [data-wf], [data-run], [data-rel], #showall button, #st-more, #xmore";
+if (!PRE) {
+  let at = null;
+  const items = (b) => (b.closest(".sigs, ul, ol") || document.getElementById("app")).querySelectorAll("li, tr, .upd-day");
+  const key = (e) => (e.matches("tr.row") && e.dataset.id) || e; /* the home table draws its rows anew */
+  const shown = (b) => [...items(b)].filter((e) => e.getClientRects().length && !e.contains(b));
+  document.addEventListener("click", (e) => { const b = e.isTrusted && e.target.closest("#app :is(" + MORE_B + ")");
+    at = b && b.getAttribute("aria-expanded") !== "true" ? { b, y: b.getBoundingClientRect().top, was: new Set(shown(b).map(key)) } : null; }, true);
+  window.addEventListener("click", () => {
+    if (!at) return;
+    const { b, y, was } = at, first = shown(b).find((e) => !was.has(key(e))); at = null;
+    if (!first) return;
+    let n = 0, ok = 0, off = false;
+    const IN = ["wheel", "touchstart", "keydown", "pointerdown"], stop = () => { off = true; IN.forEach((k) => window.removeEventListener(k, stop, true)); };
+    IN.forEach((k) => window.addEventListener(k, stop, { capture: true, passive: true }));
+    const put = () => { if (off) return; const d = first.getBoundingClientRect().top - y; if (Math.abs(d) > 32) { window.scrollBy({ top: d, behavior: "instant" }); ok = 0; } else ok++; /* less is the space around the button */
+      if (ok < 4 && n++ < 12) requestAnimationFrame(put); else stop(); };
+    put();
+  });
 }
 const XMAX = 3; // posts on X shown per chain before "Show N more"
 const xItem = (t, who, o = {}) => `<li><span class="when mono">${esc(fmtDate(t.date))}</span><div class="xb"><div class="xh">${who || ""}<b>${esc(t.who)}</b>${t.role && L("x_role")[t.role] ? `<span class="xrole">${esc(L("x_role")[t.role])}</span>` : ""}${o.rel === false || (t.role === "official" && /official|官方/i.test(T(t.relation) || "")) ? "" : `<span class="xr">${esc(PAR(T(t.relation)).trim())}</span>`}<span class="ttag">${esc(L("xt_type")[t.type])}</span></div><p>${esc(T(t.summary))}</p><span class="note-small nt-in"><a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(L("xt_post"))}\u00a0↗</a>${o.nock || t.checked === o.day ? "" : ` · ${esc(L(o.day ? "xt_checked_s" : "xt_checked")(fmtDate(t.checked)))}`}</span></div></li>`;

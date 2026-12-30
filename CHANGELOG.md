@@ -25,6 +25,7 @@ Topics read like articles, and a chart leaves the site as you see it. No chain's
 - The data page in Chinese links the same llms.txt in both places.
 - Present step: a sentence that tells several things links a source for each (Bitcoin, BNB Chain, Kaspa, Cronos, Zcash and six more).
 - Share texts say the condition with the fact: Cellframe (its own chain only), Zcash (amounts are public), Raqcoin (new keys) and the Ethereum layer 2s (six named networks, and Starknet).
+- "Show more" buttons: what opens stands where the button was, on every page. Raqcoin's folded signature sets used to open above the row being read.
 - After a change of language, Back opens the page as it was left.
 
 ## 0.7.59 — December 30, 2026

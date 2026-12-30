@@ -13,10 +13,13 @@ test.describe('Signature algorithms', () => {
     expect(t).toMatch(lang === 'zh' ? /非标准参数/ : /Non-standard parameters/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
   });
-  test('one table of six columns: no overflow at 390 and 1024, no clipped cell, a visible label on every phone cell, the legacy row last, in the same style as the others', async ({ page, u }) => {
+  test('one table of six columns: no overflow at 390 and 1024, no clipped cell, a visible label on every phone cell, the legacy row last of those on show, in the same style as the others', async ({ page, u }) => {
     for (const w of [390, 1024]) {
       await page.setViewportSize({ width: w, height: 900 });
-      await page.goto(u('chains/raqcoin/')); await openEverything(page);
+      await page.goto(u('chains/raqcoin/'));
+      /* 0.7.60: last of the rows on show; the folded rows open after it, where the button was (show-more.spec.js) */
+      const lastOld = await page.evaluate(() => /Rainbow\(16,32,32,32\)/.test([...document.querySelectorAll('table.sigtab tr.sig-r:not([data-x])')].pop().textContent));
+      await openEverything(page);
       const r = await page.evaluate(() => {
         const t = document.querySelector('table.sigtab'), box = t.closest('.sigs').getBoundingClientRect();
         const rows = [...t.querySelectorAll('tr.sig-r')];
@@ -26,13 +29,13 @@ test.describe('Signature algorithms', () => {
           clipped: cells.filter((c) => c.getBoundingClientRect().right > box.right + 1 || c.scrollWidth > c.clientWidth + 1).length,
           cols: t.querySelectorAll('thead th').length,
           unlabelled: rows.flatMap((x) => [...x.children]).filter((c) => !c.dataset.l || (innerWidth < 760 && getComputedStyle(c, '::before').content === 'none')).length,
-          lastOld: /Rainbow\(16,32,32,32\)/.test(rows[rows.length - 1].innerText), styles: new Set(rows.map((x) => getComputedStyle(x.children[1]).backgroundColor)).size, firstDefault: /Rainbow\(16,72,8,48\)/.test(rows[0].innerText),
+          styles: new Set(rows.map((x) => getComputedStyle(x.children[1]).backgroundColor)).size, firstDefault: /Rainbow\(16,72,8,48\)/.test(rows[0].innerText),
           breaks: [...t.querySelectorAll('td')].filter((c) => /^\s*[—–-]\s*$/.test(c.textContent)).length,
         };
       });
       expect(r.sw, 'page width at ' + w).toBeLessThanOrEqual(r.iw);
       expect(r.cols).toBe(6); expect(r.clipped, 'clipped cells at ' + w).toBe(0); expect(r.unlabelled).toBe(0);
-      expect(r.lastOld).toBe(true); expect(r.styles, 'one background for every row').toBe(1); expect(r.firstDefault).toBe(true); expect(r.breaks).toBe(0);
+      expect(lastOld).toBe(true); expect(r.styles, 'one background for every row').toBe(1); expect(r.firstDefault).toBe(true); expect(r.breaks).toBe(0);
     }
   });
   test('the summary line is made from the rows; the combination row says both signatures must verify', async ({ page, u, lang }) => {
