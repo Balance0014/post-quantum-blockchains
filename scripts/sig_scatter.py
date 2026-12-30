@@ -74,9 +74,11 @@ def sig_tags(chain, planned=None):
     (steps.json `planned`); with neither, no names: "none yet"."""
     rows, tags = current_sets(chain) or [], []
     for role in ROLE_ORDER:
-        for n in short_names([r for r in rows if r['role'] == role]):
-            if n not in [t['n'] for t in tags]:
-                tags.append({'n': n, 'r': early(chain, role)})
+        of = [r for r in rows if r['role'] == role]
+        for part, word in (([r for r in of if not r.get('contracts_on')], early(chain, role)), ([r for r in of if r.get('contracts_on')], 'contracts')):  # 0.7.63: contracts on a testnet can check it, no account can sign with it (BNB Chain)
+            for n in short_names(part):
+                if n not in [t['n'] for t in tags]:
+                    tags.append({'n': n, 'r': word})
     one = {t['n']['en'] for t in tags}
     tags = [t for t in tags if not (' + ' in t['n']['en'] and set(t['n']['en'].split(' + ')) <= one)]  # Rainbow, UOV and "Rainbow + UOV" are two names
     if not rows and planned:

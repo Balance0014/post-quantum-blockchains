@@ -366,7 +366,7 @@ def goal_of(rec, lang, today):
     ts = targets_of(rec, today)
     t = next((x for x in ts if not x['past']), ts[-1] if ts else None)
     if t:
-        return {'t': t['when'][lang], 's': t[lang] + ((f"（{t['only'][lang]}）" if lang == 'zh' else f" ({t['only'][lang]})") if t.get('only') else ''), 'b': t['by'][lang], 'u': t['url'], **({'p': 1} if t['past'] else {})}
+        return {'t': t['when'][lang], 's': t[lang] + ((f"（{t['only'][lang]}）" if lang == 'zh' else f" ({t['only'][lang]})") if t.get('only') else ''), 'b': t['by'][lang], 'u': t['url'], **({'o': 1} if t.get('only') else {}), **({'p': 1} if t['past'] else {})}
     return {'t': NO_ANNOUNCED[lang], **({'u': rec['plan']['url']} if rec['plan'].get('url') else {})} if 'plan' in rec else None
 
 

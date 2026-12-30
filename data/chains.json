@@ -15680,7 +15680,7 @@
      "params": "SHA-256, n=32, w=4, p=67, 2144 B",
      "param_std": false,
      "track": "var",
-     "role": "testnet",
+     "role": "experimental",
      "since": {
       "en": "Chipnet demo 2025-11; mainnet building blocks 2026-05-15",
       "zh": "chipnet 演示 2025-11；主网积木 2026-05-15"
@@ -15692,14 +15692,7 @@
       "zh": "只有第三方 Quantumroot 保险库合约用，协议本身不用。RFC 8554 的一次性签名，不带 LMS 树。演示在测试网上；OPTN 钱包里有实验选项。"
      },
      "since_source": "https://blog.bitjson.com/quantumroot-on-chipnet/",
-     "level": null,
-     "signed_by": {
-      "kind": "one",
-      "with": [
-       "LM-OTS"
-      ],
-      "source": "https://github.com/bitjson/quantumroot/blob/4c512ad16c04aac68defd99ae8e4afd742c06196/quantumroot-schnorr-lm-ots-vault.json#L1167-L1191"
-     }
+     "level": null
     }
    ],
    "agility_note": {
@@ -21986,7 +21979,7 @@
      "params": "h=7, SHA-256, 128 x 1",
      "param_std": false,
      "track": "var",
-     "role": "testnet",
+     "role": "experimental",
      "since": {
       "en": "Third-party wallet testnet, 2026-05-17",
       "zh": "第三方钱包测试网，2026-05-17"
@@ -21998,14 +21991,7 @@
       "zh": "项目自述：XMSS 式的默克尔树加 WOTS+，实验性质，没有审计。"
      },
      "since_source": "https://github.com/ton-blockchain/TEPs/issues/618",
-     "level": null,
-     "signed_by": {
-      "kind": "one",
-      "with": [
-       "XMSS"
-      ],
-      "source": "https://github.com/egor-ml-research/ton-xmss-wallet/blob/dd2057d477d16cf5051045db93b9ea25a4a6c3cb/contracts/xmss_wallet.fc#L471"
-     }
+     "level": null
     }
    ],
    "agility_note": {
