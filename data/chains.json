@@ -24250,7 +24250,7 @@
      "checked": false,
      "pq": "core",
      "news": {
-      "en": "Holders could not use Bittensor for about 11 hours, after one quantum-resistant key was attached to six accounts.",
+      "en": "Bittensor could not be used for about 11 hours, after one quantum-resistant key was attached to six accounts.",
       "zh": "Bittensor 约 11 个小时用不了；此前六个账户被挂上同一把抗量子密钥。"
      }
     }
