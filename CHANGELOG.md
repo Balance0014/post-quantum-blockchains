@@ -15,6 +15,11 @@ Which parts of each chain are post-quantum, and pages in fewer words. No chain's
 - Updates: the table of stage changes covers the 90 days to the day it ends.
 - The page for a wrong address changes the browser bar's colour with the day and night switch.
 - The Chinese README opens the Chinese forms.
+- A screen says a number, a button or a sentence once.
+- Every hour the chains that take post-quantum signatures on mainnet are read for new blocks; one that stops says so on its page, with the last block and its day.
+- An entry of the updates opened by its link is shared as that entry.
+- Posts on X about a coin: the chart names the days counted above it.
+- A statement by a third party is tagged as its maker's, not the project's.
 
 ## 0.7.60 — December 30, 2026
 
