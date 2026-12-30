@@ -1,0 +1,41 @@
+{
+ "date": "2026-12-30",
+ "kind": "corrections",
+ "version": "0.7.60",
+ "title": {
+  "en": "Bittensor: mainnet stopped on 30 December; what the chain shows",
+  "zh": "Bittensor：主网 12 月 30 日停了，写明链上读到了什么"
+ },
+ "about": "Read from Bittensor's mainnet nodes on 30 December 2026. The stage stays 4.",
+ "chains": [
+  {
+   "chain": "bittensor",
+   "short": {
+    "en": "mainnet stopped; stage stays 4",
+    "zh": "主网停了；阶段仍是 4"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 30 December 2026: mainnet stopped at block 9,833,943, after one ML-DSA-65 key was attached to six accounts without their signature. No official cause yet.",
+     "zh": "新增 2026-12-30：主网停在第 9,833,943 个区块；此前六个账户被挂上同一把 ML-DSA-65 密钥，没用到账户签名。官方还没说原因。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 30 Dec 2026.",
+     "zh": "现为 2026-12-30。"
+    },
+    {
+     "field": "data",
+     "en": "Corrected: the page said that changing keys with a proof from the old seed works only after governance freezes the old signatures. One such call works without the freeze.",
+     "zh": "更正：页面原来写，凭旧助记词的证明换密钥，要等治理冻结旧签名后才能用。其中一个操作不用等冻结就能用。"
+    },
+    {
+     "field": "data",
+     "en": "Updated: what a holder can do, how to switch and the stage note now say that mainnet has stopped.",
+     "zh": "更新：现在能不能用、怎么换、走到哪一步，都写明主网停了。"
+    }
+   ]
+  }
+ ]
+}

@@ -3,37 +3,140 @@
  "kind": "corrections",
  "version": "0.7.60",
  "title": {
-  "en": "Bittensor: mainnet stopped on 30 December; what the chain shows",
-  "zh": "Bittensor：主网 12 月 30 日停了，写明链上读到了什么"
+  "en": "XRP Ledger's AlphaNet drill; new steps of THORChain, IoTeX and Retium; testnet readings of Cronos and Tempo",
+  "zh": "XRP Ledger 的 AlphaNet 演练；THORChain、IoTeX、Retium 的新进展；Cronos 和 Tempo 测试网的读数"
  },
- "about": "Read from Bittensor's mainnet nodes on 30 December 2026. The stage stays 4.",
+ "about": "Each project's own page was read. On Cronos the setting was read from the testnet itself; on Tempo both networks were asked for their upgrade schedule.",
  "chains": [
   {
-   "chain": "bittensor",
+   "chain": "xrp-ledger",
    "short": {
-    "en": "mainnet stopped; stage stays 4",
-    "zh": "主网停了；阶段仍是 4"
+    "en": "AlphaNet refuses old signatures",
+    "zh": "AlphaNet 拒收旧签名"
    },
    "items": [
     {
      "field": "timeline",
-     "en": "Added 30 December 2026: mainnet stopped at block 9,833,943, after one ML-DSA-65 key was attached to six accounts without their signature. No official cause yet.",
-     "zh": "新增 2026-12-30：主网停在第 9,833,943 个区块；此前六个账户被挂上同一把 ML-DSA-65 密钥，没用到账户签名。官方还没说原因。"
+     "en": "Added 29 December 2026: the test network AlphaNet refuses secp256k1 and Ed25519 account signatures until its next reset. Mainnet is unchanged.",
+     "zh": "新增 2026-12-29：测试网 AlphaNet 拒收 secp256k1 和 Ed25519 账户签名，到下次重置为止。主网不变。"
     },
     {
      "field": "latest",
-     "en": "Now 30 Dec 2026.",
-     "zh": "现为 2026-12-30。"
+     "en": "Now 29 Dec 2026.",
+     "zh": "现为 2026-12-29。"
+    }
+   ]
+  },
+  {
+   "chain": "thorchain",
+   "short": {
+    "en": "nodes can register ML-DSA-65 keys in the code",
+    "zh": "代码里节点可以登记 ML-DSA-65 密钥"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 29 December 2026: merged code lets a node register its ML-DSA-65 key on chain (merge request !5518). It is off by default.",
+     "zh": "新增 2026-12-29：合入的代码让节点把 ML-DSA-65 密钥登记上链（第 5518 号合并请求），默认关闭。"
     },
     {
-     "field": "data",
-     "en": "Corrected: the page said that changing keys with a proof from the old seed works only after governance freezes the old signatures. One such call works without the freeze.",
-     "zh": "更正：页面原来写，凭旧助记词的证明换密钥，要等治理冻结旧签名后才能用。其中一个操作不用等冻结就能用。"
+     "field": "latest",
+     "en": "Now 29 Dec 2026.",
+     "zh": "现为 2026-12-29。"
+    }
+   ]
+  },
+  {
+   "chain": "iotex",
+   "short": {
+    "en": "XMSS code merged",
+    "zh": "XMSS 代码已合并"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 29 December 2026: code for XMSS-SHA2_16_192 is merged into iotex-core. Consensus does not use it yet.",
+     "zh": "新增 2026-12-29：XMSS-SHA2_16_192 的代码合并进 iotex-core，共识还没有用它。"
     },
     {
+     "field": "latest",
+     "en": "Now 29 Dec 2026.",
+     "zh": "现为 2026-12-29。"
+    }
+   ]
+  },
+  {
+   "chain": "retium",
+   "short": {
+    "en": "the source of the validator app",
+    "zh": "验证者应用公开源码"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 27 December 2026: the validator app that makes ML-DSA-44 keys has public source. The node code is not public.",
+     "zh": "新增 2026-12-27：生成 ML-DSA-44 密钥的验证者应用公开了源码，节点代码没有公开。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 27 Dec 2026.",
+     "zh": "现为 2026-12-27。"
+    }
+   ]
+  },
+  {
+   "chain": "cronos",
+   "short": {
+    "en": "the testnet setting, read on the chain",
+    "zh": "测试网参数已在链上读到"
+   },
+   "items": [
+    {
      "field": "data",
-     "en": "Updated: what a holder can do, how to switch and the stage note now say that mainnet has stopped.",
-     "zh": "更新：现在能不能用、怎么换、走到哪一步，都写明主网停了。"
+     "en": "The testnet's settings include the cost of checking an ML-DSA-65 account signature. We have not seen a transaction signed with one yet.",
+     "zh": "测试网的链上参数里有验证 ML-DSA-65 账户签名的费用；还没有看到用它签名的交易。"
+    }
+   ]
+  },
+  {
+   "chain": "tempo",
+   "short": {
+    "en": "both networks still on T14",
+    "zh": "两个网络都还在 T14"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "On 30 December both networks still reported T14 as the last upgrade in their schedules. The targets stay 7 January for testnet and 12 January 2027 for mainnet.",
+     "zh": "12 月 30 日两个网络报出的升级时间表都还只到 T14。目标不变：测试网 2027-01-07，主网 2027-01-12。"
+    }
+   ]
+  },
+  {
+   "chain": "hyperliquid",
+   "short": {
+    "en": "29 December is the announcement",
+    "zh": "12-29 是宣布的日子"
+   },
+   "items": [
+    {
+     "field": "latest",
+     "en": "Now says that 29 December is the day Hyperliquid announced it. The testnet had accepted a key on 26 December.",
+     "zh": "改成：12-29 是 Hyperliquid 宣布的日子；测试网 12-26 就收下过密钥。"
+    }
+   ]
+  },
+  {
+   "chain": "bitcoin",
+   "short": {
+    "en": "BitGo's statement added",
+    "zh": "加入 BitGo 的说法"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 21 December 2026: BitGo says over 115,000 BTC moved to addresses with hidden public keys. It is a company's statement, not a step of Bitcoin.",
+     "zh": "新增 2026-12-21：BitGo 说有超过 11.5 万枚比特币搬到没露公钥的地址。这是公司的说法，不算比特币的进展。"
     }
    ]
   }
