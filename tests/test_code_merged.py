@@ -202,9 +202,11 @@ class DidNotFinish(unittest.TestCase):
             self.assertFalse(claims.exists())
         self.assertIn('sys.exit(run())', (ROOT / 'scripts/code_merged.py').read_text(encoding='utf-8'))
 
-    def shell(self, script, claims):
+    def shell(self, script, claims, unfinished=''):
         """Runs a piece of the workflow's shell the way the runner does; claims says whether the check wrote its file."""
         with tempfile.TemporaryDirectory() as t:
+            if unfinished is not None:
+                (Path(t) / 'unfinished.md').write_text(unfinished, encoding='utf-8')
             if claims:
                 (Path(t) / 'claims.md').write_text('', encoding='utf-8')
             (Path(t) / 'stage.md').write_text('', encoding='utf-8')
@@ -220,11 +222,13 @@ class DidNotFinish(unittest.TestCase):
         self.assertEqual(self.shell(part, True)[2], '')
 
     def test_the_run_ends_red_so_that_the_alert_sees_it(self):
-        step = self.step("Finally, turn the run red when the check of the chains' code did not finish")
+        step = self.step('Finally, turn the run red when a step did not finish')
         self.assertIn('if: always()', step)
         run = step.split('run: |\n', 1)[1]
         self.assertEqual(self.shell(run, False)[0], 1)
         self.assertEqual(self.shell(run, True)[0], 0)
+        self.assertEqual(self.shell(run, True, '- the source links (failure)')[0], 1)  # 12-30: any step, not only this one
+        self.assertEqual(self.shell(run, True, None)[0], 1)  # nor may the list itself be missing
         alert = (ROOT / '.github/workflows/ops-alert.yml').read_text(encoding='utf-8')
         self.assertIn("'Daily patrol'", alert)
         self.assertIn('name: Daily patrol', self.wf)

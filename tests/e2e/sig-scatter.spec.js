@@ -104,6 +104,24 @@ test.describe('Signature size scatter', () => {
     await expect(page.locator('#sigsz-sheet')).toBeHidden();
   });
 
+  test('A family picked goes with the link: whoever opens it finds it picked, with the group beside it', async ({ page, u }) => {
+    for (const all of [false, true]) {
+      await page.goto(u('designers/'));
+      if (all) await page.locator('[data-sigszm="all"]').click();
+      await page.locator('[data-sigszf="hash-based"]').click();
+      await page.locator('#sig-sizes .share-b').click();
+      const url = new URL(new URL(await page.locator('#sh-sig-sizes a[data-net="x"]').getAttribute('href')).searchParams.get('url'));
+      expect(url.pathname).toMatch(all ? /designers\/share\/sizes-all\/$/ : /designers\/share\/sizes\/$/);
+      expect(url.searchParams.get('family')).toBe('hash-based');
+      await page.goto('about:blank');
+      await page.goto(u(url.pathname.replace(/^\/post-quantum-blockchains\/(zh\/)?/, '') + url.search));
+      await expect(page).toHaveURL(all ? /designers\/#v\?sizes=all&family=hash-based$/ : /designers\/#v\?family=hash-based$/);
+      await expect(page.locator('[data-sigszf="hash-based"]')).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.locator(`[data-sigszm="${all ? 'all' : 'main'}"]`)).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.locator('#sig-sizes')).toBeInViewport();
+    }
+  });
+
   test('mainnet toggle hides proposal-only points; share panel opens for the chart', async ({ page, u }) => {
     await page.goto(u('designers/share/sizes/'));
     await expect(page).toHaveURL(/designers\/#sig-sizes$/);
@@ -118,7 +136,7 @@ test.describe('Signature size scatter', () => {
     const x = new URL(await panel.locator('a[data-net="x"]').getAttribute('href'));
     const plotted = await page.evaluate(() => new Set(D.scatter.points.flatMap((point) => Object.values(point.chains).flat())).size);
     expect(x.searchParams.get('text')).toContain(String(plotted));
-    expect(new URL(x.searchParams.get('url')).pathname).toMatch(/designers\/share\/sizes\/$/);
+    expect(new URL(x.searchParams.get('url')).pathname).toMatch(/designers\/share\/sizes-all\/$/); // 0.7.60: the group picked
     await expect(panel.locator('[data-ready="1"] img')).toBeVisible();
     expect(await panel.locator('img').evaluate((im) => [im.naturalWidth, im.naturalHeight])).toEqual([1200, 630]);
     await expect(panel.locator('.sp-wait')).toBeHidden();
@@ -132,12 +150,12 @@ test.describe('Signature size scatter', () => {
   });
 
   test('an offline image leaves a clear failure and a usable share link', async ({ page, u, lang }) => {
-    await page.route('**/og/*/designers/share/sizes.png', (route) => route.abort());
+    await page.route(/assets\/cards\.js/, (route) => route.abort()); // 0.7.60: the picture is drawn here, for the group picked
     await page.goto(u('designers/#sig-sizes'));
     await page.locator('#sig-sizes .share-b').click();
     const panel = page.locator('#sh-sig-sizes');
-    await expect(panel.locator('.sp-error')).toBeVisible();
-    await expect(panel.locator('.sp-error')).toContainText(lang === 'zh' ? '图没画出来' : /image/i);
+    await expect(panel.locator('.sp-wait')).toBeVisible();
+    await expect(panel.locator('.sp-wait')).toContainText(lang === 'zh' ? '图没画出来' : /image/i);
     await expect(panel.locator('[data-sv]')).toBeHidden();
     await expect(panel.locator('[data-cpl]')).toBeVisible();
   });

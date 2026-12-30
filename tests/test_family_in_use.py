@@ -31,7 +31,8 @@ class FamilyInUse(unittest.TestCase):
         self.assertEqual(B.scheme_roles(chain(4, SETS)), {'mldsa': 'proposed'})
         self.assertEqual([k for k, _ in B.schemes(chain(4, SETS))], ['slhdsa', 'mldsa'])
         src = (ROOT / 'scripts' / 'site' / 'app.js').read_text(encoding='utf-8')
-        self.assertEqual(src.count('ssTag(c, '), 1)  # the Algorithm section; since 0.7.31 the tags of the table, the page and the comparison come from sig_scatter.sig_tags (test_sig_tags.py)
+        self.assertEqual(src.count('ssTag(c, '), 0)  # 0.7.60: the chain page says a scheme's role at the head of its group of rows; the tags come from sig_scatter.sig_tags (test_sig_tags.py)
+        self.assertIn('role = (r) => r.accepted_in === "code" ? L("sigs_code") : L("sigs_role")[r.role]', src)
         self.assertNotIn('ssText(c, k, st, true)', src)  # no place names a scheme without its role
         self.assertEqual(src.count('role_not_live: {'), 2)
 

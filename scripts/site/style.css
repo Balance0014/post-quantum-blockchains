@@ -193,7 +193,7 @@ kbd{font:500 11px/1 var(--f-mono);border:1px solid var(--line-2);border-bottom-w
 .logo{flex:none;width:26px;height:26px;display:block}
 nav.main{display:flex;gap:2px}
 nav a{text-decoration:none;color:var(--ink-2);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-md);font-weight:500;font-size:var(--t-md);transition:background var(--ease),color var(--ease)}@media (hover:hover){nav a:hover{background:var(--sunk);color:var(--ink)}}
-nav a[aria-current="page"],nav a[aria-current="location"],.ng-a[aria-current]{color:var(--accent-ink);background:var(--accent-soft)}
+nav a:is([aria-current="page"],[aria-current="true"],[aria-current="location"]),.ng-a[aria-current]{color:var(--accent-ink);background:var(--accent-soft)}
 .tools{display:flex;gap:var(--sp-2);align-items:center;flex:none}
 .theme .sun{display:none}
 :root[data-theme="dark"] .theme .sun{display:block}:root[data-theme="dark"] .theme .moon{display:none}
@@ -541,7 +541,7 @@ table.ledger{width:100%;border-collapse:separate;border-spacing:0;font-size:var(
 .latest.open .x{-webkit-line-clamp:unset;display:block}
 .more{font:inherit;font-size:var(--t-xs);font-weight:500;border:0;background:none;color:var(--accent-ink);padding:0;cursor:pointer}@media (hover:hover){.more:hover{text-decoration:underline}}
 .empty{padding:var(--sp-10) var(--sp-6);text-align:center;color:var(--ink-2)}
-.empty .ei{display:grid;gap:var(--sp-3);justify-items:center}
+.empty .ei{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-3);justify-items:center;word-break:break-word;overflow-wrap:anywhere}
 .empty b{font-family:var(--f-display);font-size:var(--t-lg);color:var(--ink)}
 /* table rows become cards below 980px */
 @media (max-width:980px){
@@ -605,8 +605,6 @@ code.cite{display:block;padding:10px var(--sp-3);border-radius:var(--r-md);backg
 /* ---------- chain page ---------- */
 .crumb{font-size:var(--t-sm);color:var(--ink-3)} .crumb a{color:var(--ink-2);text-decoration:none}@media (hover:hover){.crumb a:hover{text-decoration:underline}}
 /* 0.7.43: swiping a page of a phone to the right goes back (initSwipeBack): the page slides off its place, and an arrow beside it fills in once letting go would go back */
-html.sb #app{touch-action:pan-y pinch-zoom}html.sb-on main{overflow-x:clip}html.sb-on #app{will-change:transform}
-.sb-m{position:fixed;left:14px;top:50%;margin-top:-22px;z-index:30;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line-2);background:var(--surface);color:var(--ink-3);font-size:20px;line-height:1;pointer-events:none}.sb-m[hidden]{display:none}.sb-m.sb-go{background:var(--accent);border-color:var(--accent);color:var(--bg)}
 .dhead{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-4)}
 .dhead h1 .alt{font-size:.5em;color:var(--ink-3);font-weight:500}
 .dzp h1 .alt{font-size:.6em;color:var(--ink-3);font-weight:500;white-space:nowrap}.dz-hn .alt{color:var(--ink-3);font-size:var(--t-sm)}
@@ -1298,6 +1296,8 @@ footer.site{contain-intrinsic-size:auto 280px}
   .sigsz-t,.sigsz-ax{font-size:23px}
   .sigsz-n{font-size:19px}
   .sigsz-leg{flex-wrap:wrap;gap:4px}
+  /* 0.7.60: mainnet or all was pressed above a long legend, and the chart that changed was below the screen: the chart comes first, its legend under it */
+  .sigsz{display:flex;flex-direction:column}.sigsz>*{order:3;min-width:0}.sigsz>:is(.sigsz-h,.sigsz-tog,.sigsz-num,.sigsz-picker){order:0}.sigsz>.sigsz-tog{align-self:flex-start}.sigsz>.sigsz-stage{order:1}.sigsz>.sigsz-leg{order:2;margin-top:var(--sp-3)}
   .sigsz-fam{padding:2px 6px;font-size:var(--t-sm)}
 }
 
@@ -1749,6 +1749,8 @@ section.arch-i{margin-block:var(--sp-6)}
 .ld-n .ld-y{padding:1px 2px;font:500 11px/1 var(--f-body);white-space:nowrap;background:var(--surface)}.ld-n.on .ld-y{background:none}
 @media (max-width:940px){.ld-n.ld-lo .ld-y{margin-top:13px}.ld-track:has(.ld-lo){min-height:67px}}
 .ld-n .ld-mk{margin-top:2px}
+/* 0.7.60: what a date says opens under its own row; under the whole chart it was below the screen */
+.ld-grid>.ld-panel{position:relative;z-index:2;padding:var(--sp-3) var(--sp-4);border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--bg);margin:0 0 var(--sp-3)}
 .ld-n.on .ld-mk,.ld-n:focus-visible .ld-mk{transform:scale(1.3)}@media (hover:hover){.ld-n:hover .ld-mk{transform:scale(1.3)}}
 .ld-n.k-disallow.on .ld-mk,.ld-n.k-disallow:focus-visible .ld-mk{transform:rotate(45deg) scale(1.15)}@media (hover:hover){.ld-n.k-disallow:hover .ld-mk{transform:rotate(45deg) scale(1.15)}}
 .ld-n.on{color:var(--ink);background:var(--sunk)}
@@ -1950,6 +1952,8 @@ footer.site .fcredit > span{display:block;overflow-wrap:anywhere}
 @media (max-width:640px){footer.site .fmain a{min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box}}
 /* an open Share menu sits above the blocks that follow its own and is not clipped by its section (a later chart showed through it) */
 :is(.fig,.card,.answer,.figs,.layer,section,main section,#fig-algo):has(.share-b[aria-expanded="true"]){position:relative;z-index:56;content-visibility:visible} /* content-visibility:auto clips what overflows it; #fig-algo is listed so this beats its own id rule (0.7.6: its open share menu was cut off above the card) */
+/* that block is above the header too: on a computer, where the menu opens below the header, the header goes over it (0.7.60: the topics' covers ran over it while the menu was open) */
+@media (min-width:641px) and (min-height:521px){html:has(.share-b[aria-expanded="true"]) .top{z-index:57}}
 /* home: one card for quantum talk on X (0.7.3), and the lead-in before the chains on mainnet today */
 .kpis:has(> .talk){display:block;max-width:620px;margin-inline:0;padding:0;overflow:visible}
 .kpi.talk{display:grid;gap:6px}
@@ -2392,7 +2396,7 @@ a.dz-pl:focus-visible{color:var(--accent-ink);text-decoration-color:currentColor
 .qls-bar{display:flex;gap:4px;border-radius:var(--r-md);overflow:hidden}
 .qls-bar a{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:72px;text-decoration:none;font-size:var(--t-sm);line-height:1.4}
 .qls-bar a.p0{background:var(--s5);color:var(--s5-ink)}.qls-bar a.p1{background:var(--s4);color:var(--s4-ink)}.qls-bar a.p2{border:2px solid var(--s4);border-radius:0 var(--r-md) var(--r-md) 0;color:var(--ink)}
-.qls-bar b{font-size:32px;font-weight:600;line-height:1}.qls-bar span{font-weight:600}.qls-bar small{display:block;font-size:inherit;font-weight:400}
+.qls-bar b{font-size:32px;font-weight:600;line-height:1}.qls-bar span{font-weight:600}.qls-bar small{display:block;font-size:inherit;font-weight:400}.qls-bar .nb-w{display:inline;margin:0;font-weight:inherit}
 .qls-r{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px}.qls-r .pg-share{margin:0}.qls-txt[open]{flex-basis:100%}.qls-txt>.lede{margin:0 0 var(--sp-3);font-size:15px}.prose.qlist>.pg-date{margin:0}
 .prose.qlist h2+p{margin-top:-4px;color:var(--ink-3)}
 .prose.qlist :is(.qls-cards,.qls-t ul){list-style:none;padding:0;margin:0;max-width:none}.prose.qlist :is(.qls-cards,.qls-t) li{max-width:none}
@@ -2557,8 +2561,8 @@ html:is(:not(.js),[data-app="failed"]) .rel-more{display:none}
 a[href]:active,button:not(:disabled):active,summary:active,[role=button]:active,[role=tab]:active,select:active,.term[tabindex]:active{opacity:.7;transition-duration:.05s}
 .btn:active,.fbtn:active,.fchip:active,.share-b:active,.link-btn:active{transform:translateY(1px) scale(.98)}
 @media (pointer:coarse){
-  li>a:not(.btn):not(.hot-c):not(.news-a),td>a,td .zh-keep>a,dd>a,.sr-cl a,.fcol a,.fmain a,.mg a,.ng-pop a,.tok a,.gov a,.of-mean-a a,.go-line a,.sub-l a{position:relative}
-  li>a:not(.btn):not(.hot-c):not(.news-a)::after,td>a::after,td .zh-keep>a::after,dd>a::after,.sr-cl a::after,.fcol a::after,.fmain a::after,.tok a::after,.gov a::after,.of-mean-a a::after,.go-line a::after,.sub-l a::after{content:"";position:absolute;left:min(0px,calc(50% - 22px));right:min(0px,calc(50% - 22px));top:50%;height:44px;transform:translateY(-50%)} /* 0.7.25: 44 px wide too (a short name, "TON") */
+  li>a:not(.btn):not(.hot-c):not(.news-a),td>a,td .zh-keep>a,dd>a,dd .zh-keep>a,.sr-cl a,.fcol a,.fmain a,.mg a,.ng-pop a,.tok a,.gov a,.of-mean-a a,.go-line a,.sub-l a{position:relative}
+  li>a:not(.btn):not(.hot-c):not(.news-a)::after,td>a::after,td .zh-keep>a::after,dd>a::after,dd .zh-keep>a::after,.sr-cl a::after,.fcol a::after,.fmain a::after,.tok a::after,.gov a::after,.of-mean-a a::after,.go-line a::after,.sub-l a::after{content:"";position:absolute;left:min(0px,calc(50% - 22px));right:min(0px,calc(50% - 22px));top:50%;height:44px;transform:translateY(-50%)} /* 0.7.25: 44 px wide too (a short name, "TON") */
 }
 /* 0.7.14 (A6): no clipped facts. The milestone, algorithm and strip cells wrap; nothing in them is cut with an ellipsis or a line clamp */
 /* more link kinds whose hit area is under 44 px on a phone (their size stays; the area around them answers the tap) */
@@ -2768,18 +2772,36 @@ html.bt .row-btns .btn{white-space:normal;max-width:100%}
 html.bt .frow{flex-wrap:wrap}html.bt .frow .lab{min-width:0}html.bt .fopts{row-gap:8px}
 html.bt .section-h > *{min-width:0}
 html.bt h1,html.bt h2,html.bt h3{overflow-wrap:break-word}
-html.bt h1 .nw,html.bt h2 .nw,html.bt h3 .nw,html.bt .hero h1 .nw,html.bt .en-n .nw,html.bt .nb-w{display:inline-block;max-width:100%;white-space:normal} /* a term kept whole when it fits a line, wrapped when it is wider than one */
+html.bt .xrole{white-space:normal}html.bt .xc-k{grid-template-columns:minmax(0,1fr)}html.bt h1 .nw,html.bt h2 .nw,html.bt h3 .nw,html.bt .hero h1 .nw,html.bt .en-n .nw,html.bt .nb-w{display:inline-block;max-width:100%;white-space:normal} /* a term kept whole when it fits a line, wrapped when it is wider than one */
 html.bt .entries .entry > .en-n{min-width:0}
 .sigs-h{font-size:var(--t-md)}
 .sigs{margin-top:var(--sp-2)}
-.sigtab{width:100%;font-size:var(--t-sm)}
-.sigtab th,.sigtab td{text-align:left;vertical-align:top;padding:6px var(--sp-2)}
-@media (min-width:761px){.sigtab .sig-again,.sigtab br:has(+ .sig-again){display:none}}
-.sigtab td,.sigtab td:first-child{white-space:normal}.sigtab .chip{white-space:nowrap}.sigtab td:first-child b{overflow-wrap:anywhere}
+.sigtab{width:100%;border-collapse:collapse;font-size:15px}
+.sigtab th,.sigtab td{text-align:left;vertical-align:top;padding:10px 0;border:0}
+.sigtab thead th{padding:4px 0;font-size:13px;font-weight:500;color:var(--ink-3);text-transform:none;letter-spacing:0;background:none}
+.sigtab :is(th,td):nth-child(n+2){width:7.2em;padding-left:var(--sp-3);text-align:right;font-variant-numeric:tabular-nums}
+.sigtab .sig-g th{padding:16px 0 4px;font-size:13px;font-weight:600;color:var(--ink-2)}.sigtab .sig-r td{border-top:1px solid var(--line)}
+.sigtab .sg-n{display:block;font-weight:600;overflow-wrap:anywhere}.sg-s{display:block;margin-top:2px;font-size:13px;line-height:1.5385;color:var(--ink-3);overflow-wrap:anywhere}.sg-c{font-weight:500;color:var(--ink-2)}.sg-0{font-family:var(--f-body);font-size:13px;color:var(--ink-3)}
+.sigtab .sig-n td{padding:0 0 10px;text-align:left;font-size:14px;line-height:1.5714;color:var(--ink-2);padding-right:max(0px,calc(100% - var(--read)))}
+.sig-u{padding-top:10px;border-top:1px solid var(--line);font-size:14px;line-height:1.5714;color:var(--ink-2)}.sig-u p{margin:0 0 8px;max-width:var(--read)}
+.sigtab a,.sig-u a{display:inline!important;min-height:0!important;position:relative}.sigtab a::after,.sig-u a::after{content:"";position:absolute;inset:50% -4px auto;height:44px;transform:translateY(-50%)}
+@media (max-width:640px){.sigtab :is(th,td):nth-child(n+2){width:5.4em;padding-left:var(--sp-2)}.sigtab td.mono,.sigtab td.mono .nb-w{white-space:normal}} /* with larger text a range of sizes breaks at its dash instead of pushing the table out */
+@media (max-width:360px){.sigtab{font-size:14px}.sigtab .sg-n{overflow-wrap:break-word;letter-spacing:-.01em}.sigtab :is(th,td):nth-child(n+2){width:4.7em;padding-left:4px}} /* the narrowest phone: "leanSPHINCS" stays whole */
+.xcb .xc-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3);max-width:640px;margin:var(--sp-2) 0 var(--sp-3)}.xc-k b{display:block;font:600 24px/1.25 var(--f-display);font-variant-numeric:tabular-nums}.xc-k span{font-size:13px;line-height:1.5385;color:var(--ink-3)}
+.xc-f{margin:0}.xc-f svg{display:block;width:100%;height:150px;border-bottom:1px solid var(--line-2)}.xcbar{fill:var(--accent)}.xcbar-o{opacity:.4}
+.xc-top{position:relative;height:0}.xc-top span{position:absolute;top:0;transform:translateX(-50%);font-size:12px;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.xc-ax{display:flex;justify-content:space-between;margin-top:4px;font-size:12px;color:var(--ink-3)}.xc-few{margin:0}
+.pvs h3{margin:var(--sp-3) 0 0;font-size:13px;font-weight:600;color:var(--ink-3)}.ev-b .pvs ul.src{display:block;padding:0;list-style:none;font-size:15px}.ev-b .pvs ul.src li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-3);padding:10px 0;border-top:1px solid var(--line);line-height:1.4667}
+.ev-b .pvs li a{white-space:nowrap}.pv-w{text-align:right;max-width:11em}.ev-b .pvs ul.src li.pv-b{grid-template-columns:8.5em minmax(0,1fr)}.pvs .pv-t{max-width:var(--read)}.pv-b .pv-t{color:var(--ink-3)}.pv-b .pv-w{max-width:none;text-align:left}.ev-b .pvs li.pv-b a{white-space:normal;margin-right:10px}
+.xt-hh{margin:var(--sp-4) 0 var(--sp-2);font-size:var(--t-md)}
+.nwf{margin:0 0 var(--sp-4)}.nwf .search{position:relative;display:block;max-width:560px}.nwf .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--ink-3);pointer-events:none}
+.nwf input{width:100%;height:48px;padding:0 14px 0 42px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);color:var(--ink);font:400 16px/1.4 var(--f-body)}
+.page.nw-on>:not(.issue,.nwf,.nw-r,.vh){display:none!important}
+.nw-r{max-width:var(--read);overflow-wrap:anywhere}.nw-r .nw-s{margin:var(--sp-4) 0 var(--sp-2);font-size:var(--t-md)}.nw-c{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);margin:0 0 var(--sp-2)}.nw-c a{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:44px}
+.nw-l{margin:0;padding:0;list-style:none}.nw-i{padding:12px 0;border-top:1px solid var(--line)}.nw-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 4px;font-size:13px;color:var(--ink-3)}.nw-h a{display:inline-flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none;font-size:15px}.nw-w{display:inline-flex;align-items:center;gap:4px}.nw-t{margin:0;font-size:15px;line-height:1.6}.nw-no{margin:0 0 var(--sp-2)}
+.fd-nw .fd-nt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fd-nw time{flex:none;font-size:12px;color:var(--ink-3)}
+.mk-team{margin-top:var(--sp-6);padding-top:var(--sp-4);border-top:1px solid var(--line)}.mk-team h2{margin:0 0 var(--sp-2);font-size:var(--t-md)}.mk-team p{margin:0 0 var(--sp-3)}.mk-tf{display:flex;gap:var(--sp-2);max-width:480px}.mk-tf .search{flex:1;min-width:0}
 .sigs-sum{margin:0 0 var(--sp-2);line-height:1.5}
-@media (min-width:761px){.sigtab td:nth-child(1){min-width:10.5em}.sigtab td:nth-child(3){min-width:6.5em}.sigtab td:nth-child(4){min-width:8em}.sigtab td:nth-child(6){white-space:nowrap}.sigtab td:nth-child(5){min-width:10em}}
-.sigtab .sig-n td{padding-top:0}
-@media (max-width:760px){.sigtab .mono{white-space:normal;overflow-wrap:anywhere}.sigs .tscroll{border:0;overflow:visible}.sigtab,.sigtab tbody{display:block}.sigtab thead{display:none}.sigtab tr{display:block}table.sigtab .sig-r,table.sigtab .sig-n{padding:0;background:var(--surface)}.sigtab .sig-r{border:1px solid var(--line);border-radius:var(--r-md);margin-top:var(--sp-2);overflow:hidden}.sigtab .sig-r.has-n{border-bottom:0;border-radius:var(--r-md) var(--r-md) 0 0;margin-bottom:0}.sigtab .sig-n{border:1px solid var(--line);border-top:0;border-radius:0 0 var(--r-md) var(--r-md)}table.sigtab td{display:grid;grid-template-columns:5.5rem 1fr;gap:var(--sp-2);padding:4px var(--sp-3)}table.sigtab .sig-r td::before{content:attr(data-l);display:block;margin:0;color:var(--ink-3);font-size:var(--t-xs);font-weight:600;text-transform:uppercase;letter-spacing:.05em}.sigtab .v{min-width:0}table.sigtab .sig-n td{display:block}}
 .sigs .tscroll{border:1px solid var(--line);border-radius:var(--r-md)}
 .sec-hd,.sigs-hd{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-3)}
 .sec-hd h2,.sigs-hd h3{margin:0;min-width:0;flex:1 1 auto}
@@ -2880,6 +2902,13 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 :lang(zh) :is(.page,.prose):has(> .toc) > .toc::before{letter-spacing:0} /* on its own: a browser without :has() drops the whole rule */
 :lang(zh) .ttag{font-size:13px} /* bold Han strokes run together at 11px */
 
+/* 0.7.60: how many addresses (usBox on a chain page, usList on the list of chains usable on mainnet) */
+.us-n{margin:0;font-size:16px;line-height:1.5;color:var(--ink)}.us-n b{font:600 30px/1.25 var(--f-display);font-variant-numeric:tabular-nums;margin-right:4px}
+.sigtab.no-b thead th{padding:0;border:0}
+.us-n0 b{font-size:22px;line-height:1.35}.us-b,.us-no{margin:4px 0 0;font-size:15px;line-height:1.6;color:var(--ink-2)}.us-w{margin:var(--sp-2) 0 0;font-size:14px;line-height:1.6;color:var(--ink-3)}.us-s{margin:4px 0 0;font-size:14px}
+.us-f{max-width:640px;margin-top:var(--sp-3)}.us-f svg{height:96px}.us-f polygon{fill:var(--accent);opacity:.16}.us-f polyline{fill:none;stroke:var(--accent);stroke-width:2;vector-effect:non-scaling-stroke}
+.us-h3{font-size:16px;margin:var(--sp-5) 0 0}.us-l{list-style:none;margin:0;padding:0}.us-l li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 var(--sp-3);align-items:center;padding:var(--sp-2) 0;border-bottom:1px solid var(--line);margin:0}
+.us-l b{font-variant-numeric:tabular-nums}.us-l small{grid-column:1/-1;font-size:13px;line-height:1.5385;color:var(--ink-3)}.us-x{margin-top:var(--sp-4)}.us-w{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);margin-top:var(--sp-2)}
 /* 0.7.29 breathing room (12-22 review): the text people read is 15px on a phone and 16px from 641px up; tables, chips and labels keep their sizes.
    Spacing here uses only 4, 8, 12, 16, 24, 32, 48. */
 .progress-body .ev,.progress-body p,.prose p,.prose li,.dsec > p,.xtalk p{font-size:15px;line-height:1.6}
@@ -2942,9 +2971,7 @@ section.hs h2{font-size:var(--t-xl);line-height:1.35;margin:0 0 var(--sp-3)}
   main :is(.src,.sources,.scale,.tl,.ev-b) a{overflow-wrap:anywhere}.nv-yrs span:nth-child(odd){display:none}
 }
 @media (max-width:350px){.att-ctl .btn.sm{padding-inline:6px}}@media (max-width:300px){.att-ctl,.att-g{flex-wrap:wrap}}
-@media (max-width:760px){table.sigtab .sig-n{margin-top:0}table.sigtab .sig-n td,table.sigtab .sig-n:last-child td{padding:4px 12px 8px}table.sigtab td{grid-template-columns:6.6rem 1fr}:lang(en) table.sigtab .sig-r td::before{letter-spacing:0}}
 @media (max-width:640px){
-  table.sigtab td .v a:not([href^="#"]){display:inline;min-height:0;position:relative}table.sigtab td .v a::after{content:"";position:absolute;inset:50% -4px auto;height:44px;transform:translateY(-50%)}
   .dcard-b .dcode{flex-basis:100%;order:-1}
 }
 /* 0.7.31: the address check (/quantum-address-check/). Amber, not red: a visible key is a fact, not an alarm; "not visible" is
@@ -3031,12 +3058,10 @@ section.hs h2{font-size:var(--t-xl);line-height:1.35;margin:0 0 var(--sp-3)}
 /* ---------- 0.7.44: the first screen of a phone: the question, the box, one number ----------
    The words are the ones a computer shows; here the number that matters is large, the marks between the parts are left out, and the six stages are a list of
    rows under the first screen. Five sizes of type: 13, 14, 16, 30, 52 */
-.mk-chips,.v-bar,.mn-th{display:none}.sst-h{grid-column:1/-1;font-size:15px;color:var(--ink-2)}.sst-h b{font-weight:600}.sst-h a{display:none}
+.mk-chips,.v-bar{display:none}.sst-h{grid-column:1/-1;font-size:15px;color:var(--ink-2)}.sst-h b{font-weight:600}.sst-h a{display:none}
 @media (min-width:641px){.v-kk,.v-big:lang(zh){white-space:nowrap}}
 @media (max-width:640px){
-  /* the theme switch is the last line of the menu, on every page: hidden on the home page alone, the language button beside it would stand elsewhere there */
-  #theme,body:has(#check):not(.q-past) #hd-check{display:none}
-  .mn-th{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:0 var(--sp-3);border:0;border-radius:var(--r-md);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+  body:has(#check):not(.q-past) #hd-check{display:none}
   #overview{gap:0}.hero{display:contents}
   #overview h1{margin:24px 0 16px;font-size:30px;line-height:1.12;letter-spacing:-.022em}
   .check{gap:0}
@@ -3200,3 +3225,36 @@ html.js:not([data-app="failed"]) .page[data-v="s"] [data-rel]{display:none}
 .need{margin-bottom:4px}/* fit: a label in a dense table */.need .chip{white-space:normal;border-radius:var(--r-md);font-size:var(--t-xs)}/* end fit */.need b{color:var(--ink);font-weight:600}
 /* 0.7.56: at a large text size the columns of these rows, set in em, were wider than the phone: one under another */
 @media (max-width:760px){html.bt :is(.tb-ad,.tb-ml,.tb-as) tr,html.bt:lang(zh) .tb-ml tr{display:block}html.bt .tb-ml tr td:last-child{text-align:left!important}}
+
+/* ---------- topics (0.7.60): cards with a cover, and each topic as an article ---------- */
+.tp-cv{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;border:1px solid var(--line)}
+.page.tpp .prose{gap:48px}.page.tpp .prose>#all{margin-bottom:-48px}.page.tpp .prose>h1{font-size:44px;line-height:1.2;letter-spacing:-.02em;max-width:none}
+/* the air of the approved sample (not above the list's title: the menu's pages keep theirs in one place): above an article, between the lines of an article's head, around its cover */
+@media (min-width:641px){.page.art{padding-top:48px}.art .prose>.art-k{margin:16px 0 0}.art .prose>:is(.lede,.qls-lead){margin-block:16px 24px}.art .prose>.art-by{margin-bottom:16px}.art .prose>.tp-cv{margin:12px 0 32px}.art .prose>h2{margin-top:48px}}
+
+.prose .tpc{list-style:none;margin:0;padding:0;max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 32px}.prose .tpc>li{max-width:none;display:grid;font-size:inherit}
+.tpc-a{display:block;color:inherit;text-decoration:none;border-radius:12px}.tpc-a:focus-visible{outline-offset:6px;border-radius:12px}
+.tpc-k{display:block;margin:16px 0 4px;font-size:15px;line-height:1.4;font-weight:500;color:var(--accent-ink)}.prose .tpc h2{margin:0;font-size:21px;line-height:1.35;letter-spacing:0;max-width:none}
+.prose .tpc p{margin:8px 0 12px;max-width:none;font-size:15.5px;line-height:1.65;color:var(--ink-3);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.tpc-d{font-size:15px;line-height:1.4;color:var(--ink-3)}
+.tpc .tp-cv{transition:border-color var(--ease)}@media (hover:hover){.tpc-a:hover .tp-cv{border-color:var(--accent)}.tpc-a:hover h2{color:var(--accent-ink)}}
+@media (max-width:900px){.prose .tpc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.page.tpp .prose{gap:24px}.page.tpp .prose>#all{margin-bottom:-24px}.page.tpp .prose>h1{font-size:32px}.prose .tpc{grid-template-columns:minmax(0,1fr);gap:32px}}
+.art{--read:720px;gap:32px}.art>.crumb,.art .prose{width:100%;max-width:720px;margin-inline:auto}.art .prose{gap:16px}
+.art .prose>.art-k{font-size:15px;line-height:1.4;font-weight:500;color:var(--accent-ink)}
+.art .prose>h1{font-size:44px;line-height:1.22;letter-spacing:-.02em}html:not(:lang(zh)) .art .prose>h1{font-size:40px}
+.art .prose>:is(p,ul,ol,h1,h2),.art .prose li{max-width:none}
+.art .prose :is(p,li){font-size:18px;line-height:1.8}.art .prose>:is(.lede,.qls-lead){font-size:20px;line-height:1.7}
+.art-by{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:15px;color:var(--ink-3)}.art .art-by .pg-date{margin:0;font-size:15px;line-height:1.6}.art-by .pg-share{margin:0 0 0 auto}
+.art .prose>h2{font-size:28px;line-height:1.35}
+.art .prose .tb-f{margin:0 0 8px}.art .prose .tb-f,.art .tb-f :is(p,li,small){font-size:15px;line-height:1.6}
+.art .prose :is(.note-small,.nums *){line-height:1.5}.art .prose .note-small{font-size:15px}
+@media (min-width:761px){.art .tb-f :is(th,td){padding-block:14px}}
+@media (min-width:1100px){.art .prose:has(>.toc){max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,720px) minmax(0,1fr);column-gap:32px}.art .prose:has(>.toc)>*{grid-column:2}.art .prose:has(>.toc)>.toc{grid-column:3}}
+@media (max-width:640px){.art .prose>.art-k{margin:0 0 -8px}.art{gap:16px}.art .prose{gap:16px}.art .prose>h1,html:not(:lang(zh)) .art .prose>h1{font-size:30px}.art .prose>:is(.lede,.qls-lead){font-size:18px}.art .prose>h2{font-size:24px;margin-top:24px}.art .prose>.tp-cv{margin:4px 0 12px}}
+@media (min-width:641px){.art .prose .qls-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.art .qls-bar>a:not(.p0){min-width:200px}}
+.art .prose .qls-cards li{font-size:var(--t-base);line-height:1.6}.art .qls-t{font-size:15px}.art .qls-t :is(a,.qls-ol,.nb-w){font-size:15px;line-height:1.5}.art .qls-o .nb-w{white-space:normal}.art .prose .qa-coin li{font-size:16px;line-height:1.65}
+@media (max-width:360px){html:not(:lang(zh)) .art .tb-ml tr{grid-template-columns:minmax(0,1fr) minmax(min-content,3.7em) 7.5em}} /* the narrowest phone: "Dilithium3" stays whole */
+@media (min-width:761px){.art .tb-ml th:first-child{width:25%}.art .tb-ml thead th:nth-child(2){width:27%}.art .tb-ml thead th:nth-child(3){width:15%}.art .tb-ml thead th:nth-child(4){width:21%}.art .tb-ml thead th:nth-child(5){width:12%}.art .tb-4 td:last-child a{white-space:nowrap}}
+@media (max-width:640px){.art-by{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;font-size:15px}.art .art-by .pg-date{font-size:15px}.art-by .art-m{grid-column:1}.art-by .pg-share{grid-column:2;grid-row:1/span 2}}
+/* a button pressed before the page's script has come: seen as pressed until it answers (0.7.60) */
+.pq-w{opacity:.55}

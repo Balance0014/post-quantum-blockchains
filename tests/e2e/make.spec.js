@@ -88,7 +88,9 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
         if (u === 'notool' && !/official tool|官方工具/.test(h)) bad.push(`${c.id}: the headline leaves out the tool: ${h}`);
         if (u === 'sdk' && !/developers|开发/.test(h)) bad.push(`${c.id}: the headline leaves out who the tool is for: ${h}`);
         if (c.stage < 4 && o.tone !== 'no') bad.push(`${c.id}: not orange`);
-        if (c.stage >= 4 && o.tone !== 'yes') bad.push(`${c.id}: not green`);
+        /* 0.7.60: a chain whose mainnet has stopped can sign nothing now: orange, and the headline says that it has stopped */
+        if (c.stage >= 4 && o.tone !== (u === 'stopped' ? 'no' : 'yes')) bad.push(`${c.id}: ${u === 'stopped' ? 'has stopped and is not orange' : 'not green'}`);
+        if (u === 'stopped' && !/has stopped|停了/.test(h)) bad.push(`${c.id}: the headline leaves out that its mainnet has stopped: ${h}`);
         if (o.fig.at !== c.stage) bad.push(`${c.id}: stands on step ${o.fig.at}, stage ${c.stage}`);
       }
       return bad;
@@ -241,16 +243,12 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
   });
 
   test('The news moment and the project team: ready images on /changes/ and the chain page, the badge code on every chain page', async ({ page, u, request }) => {
-    await page.goto(u('chains/bitcoin/'));
-    const team = page.locator('#d-team');
-    await expect(team).toBeVisible();
-    // 0.7.29: on a phone the section is a closed fold with its heading and count; a tap opens it
-    if (!(await team.locator('details').evaluate((d) => d.open))) await team.locator('summary').click();
-    await expect(team.locator('img[src*="/badges/"]')).toBeVisible();
-    await expect(team.locator('a[href*="make/?k="]')).toHaveCount(1);
-    expect(await team.innerText(), 'stage names only').not.toMatch(/certif|secure|rat(ed|ing)|认证|安全|评级/i);
-    // the badge code has one home, the Share menu's embed section: the team's button opens it with the HTML and Markdown
-    await team.locator('a.tm-code').click();
+    // 0.7.60: the project team's block left the chain page; it has one home, on this page, and leads to the badge code of the coin typed in
+    await page.goto(u('make/')); const team = page.locator('#team'); await expect(team).toBeVisible();
+    await page.goto(u('chains/bitcoin/')); await expect(page.locator('#d-team')).toHaveCount(0);
+    await page.goto(u('make/')); expect(await team.innerText(), 'stage names only').not.toMatch(/certif|secure|rat(ed|ing)|认证|安全|评级/i);
+    await page.locator('#team-q').fill('Bitcoin'); await page.locator('#team-q').press('Enter');
+    await expect(page).toHaveURL(/chains\/bitcoin\/#d-embed$/);
     await expect(page.locator('#d-embed')).toHaveAttribute('open', '');
     await expect(page.locator('#d-embed pre').first()).toBeVisible();
     const code = (await page.locator('#d-embed pre').allTextContents()).join('\n');
@@ -536,7 +534,7 @@ test.describe('/make/: News, Back and the other language (0.7.8 item 13)', () =>
       expect(said.sub, `${f.slug}: the picture`).toContain(day);
       if (f.nd) expect(said.sub, `${f.slug}: a day we only found it on says so`).toMatch(/查到|Found on/);
       else expect(said.text, `${f.slug}: the text`).toContain(day);
-      if (f.news && f.to < 4) expect(said.text.toLowerCase(), `${f.slug}: what happened`).toContain(f.news[lang].slice(1).toLowerCase());
+      if (f.news && f.to < 4) expect(said.text.toLowerCase(), `${f.slug}: what happened`).toContain((zh ? f.news.zh : f.news.en.replace(/ now(?= )/, '')).slice(1).toLowerCase()); // 0.7.60: the date stands before it, so its own "now" is left out
     }
     for (const f of news) {
       expect(ago(f.date), f.slug).toBeLessThan(7);

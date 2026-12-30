@@ -439,18 +439,18 @@
        it, a few gridlines, the years under it and a dot on the busiest one. f.v: [[english, chinese, other], …], f.yr: [[index, year]],
        f.at: the busiest, f.key: the three names. Text at the floor size or above, like every other figure */
     lines(x, B, f, tone, fl) {
-      const v = f.v, n = v.length, COL = ["#8d7cf0", "#4ec9e0", "#7c78a0"], px = fl;
+      const v = f.v, n = v.length, COL = C !== LIGHT ? ["#8fb2ff", "#4fd1bf", "#6b61a9"] : ["#2f58cf", "#14917f", "#8e7ff0"], px = fl; /* 0.7.60: the page's own colours of the three languages (style.css, --att-en, --att-zh, --att-o); English was violet here and blue there */
       if (n < 2) return true;
-      const tot = v.map((r) => r[0] + r[1] + r[2]), mx = Math.max(...tot, 1), raw = mx / 3, p10 = Math.pow(10, Math.floor(Math.log10(raw)));
-      const stp = [1, 2, 5, 10].map((m) => m * p10).find((q) => q >= raw), top = Math.ceil(mx / stp) * stp, ticks = [];
-      for (let t = 0; t <= top + 1e-9; t += stp) ticks.push(t);
-      const lab = (t) => t >= 1000 ? `${+(t / 1000).toFixed(1)}k` : String(t);
+      const tot = v.map((r) => r[0] + r[1] + r[2]), mx = Math.max(...tot, 1), raw = mx / 3, p10 = Math.pow(10, Math.floor(Math.log10(raw))), lg = Math.log10, night = C !== LIGHT; /* 0.7.60: the scale and the theme the reader has on the page */
+      const stp = [1, 2, 5, 10].map((m) => m * p10).find((q) => q >= raw), top = f.log ? Math.pow(10, Math.ceil(lg(mx))) : Math.ceil(mx / stp) * stp, ticks = [];
+      if (f.log) for (let t = 100; t <= top; t *= 10) ticks.push(t); else for (let t = 0; t <= top + 1e-9; t += stp) ticks.push(t);
+      const lab = (t) => zh() && t >= 1e4 ? `${+(t / 1e4).toFixed(1)} 万` : t >= 1e6 ? `${+(t / 1e6).toFixed(1)}M` : t >= 1000 && !zh() ? `${+(t / 1000).toFixed(1)}k` : t >= 1000 ? t.toLocaleString("en-US") : String(t); /* as on the page's own axis */
       fnt(x, 500, px); const ml = Math.max(...ticks.map((t) => x.measureText(lab(t)).width)) + 14;
       /* the key, over the top left */
       let kx = B.X; const sw = Math.round(px * 0.8);
       f.key.forEach((k, i) => { x.fillStyle = COL[i]; rr(x, kx, B.Y + px * 0.84 - sw, sw, sw, 4); x.fill(); kx += sw + 10; fnt(x, 500, px); x.fillStyle = C.ink2; text(x, k, kx, B.Y + px * 0.84); kx += x.measureText(k).width + 30; });
-      const Y0 = B.Y + px * 1.7, Y1 = B.Y + B.H - px * 1.5, X0 = B.X + ml, X1 = B.X + B.W - 4, xs = (i) => X0 + i / (n - 1) * (X1 - X0), ys = (q) => Y1 - q / top * (Y1 - Y0);
-      x.lineWidth = 1; x.strokeStyle = "#2a2740"; fnt(x, 500, px); x.fillStyle = C.label;
+      const Y0 = B.Y + px * 1.7, Y1 = B.Y + B.H - px * 1.5, X0 = B.X + ml, X1 = B.X + B.W - 4, xs = (i) => X0 + i / (n - 1) * (X1 - X0), ys = (q) => Y1 - (f.log ? lg(Math.max(q, 10) / 10) / lg(top / 10) : q / top) * (Y1 - Y0);
+      x.lineWidth = 1; x.strokeStyle = night ? "#2a2740" : "#dcdbe6"; fnt(x, 500, px); x.fillStyle = C.label;
       ticks.forEach((t) => { x.beginPath(); x.moveTo(X0, ys(t)); x.lineTo(X1, ys(t)); x.stroke(); if (t > 0) { x.textAlign = "right"; text(x, lab(t), X0 - 10, ys(t) + px * 0.34); x.textAlign = "left"; } });
       handle(x, X0, Y0, X1 - X0, Y1 - Y0);
       const cum = (i, j) => { let q = 0; for (let k = 0; k <= j; k++) q += v[i][k]; return q; };
@@ -516,18 +516,18 @@
       const Lx = 124, By = 70, Ty = 10, Rx = 16, PW = B.W - Lx - Rx, PH = B.H - Ty - By;
       const X = (v) => B.X + Lx + (Math.log10(v) - xmin) / (xmax - xmin) * PW;
       const Y = (v) => B.Y + Ty + PH - (Math.log10(v) - ymin) / (ymax - ymin) * PH;
-      const COL = { "lattice-based": "#6ea8ff", "hash-based": "#ffb066", multivariate: "#54e0a0", classical: "#a19db8" };
+      const COL = SZ_CARD(), night = C !== LIGHT;
       const ticks = (lo, hi) => { const a = Math.ceil(lo), b = Math.floor(hi), o = []; for (let e = a; e <= b; e++) o.push(10 ** e); return o; };
       const lab = (v) => v >= 1e6 ? (v / 1e6) + "M" : v >= 1e3 ? (v / 1e3) + "k" : String(v);
-      x.lineWidth = 1; x.strokeStyle = "rgba(255,255,255,0.12)";
+      x.lineWidth = 1; x.strokeStyle = night ? "rgba(255,255,255,0.12)" : "rgba(20,19,31,0.12)";
       for (const v of ticks(xmin, xmax)) { const px = X(v); x.beginPath(); x.moveTo(px, B.Y + Ty); x.lineTo(px, B.Y + Ty + PH); x.stroke(); }
       for (const v of ticks(ymin, ymax)) { const py = Y(v); x.beginPath(); x.moveTo(B.X + Lx, py); x.lineTo(B.X + Lx + PW, py); x.stroke(); }
-      x.strokeStyle = "rgba(255,255,255,0.38)"; x.lineWidth = 1.5;
+      x.strokeStyle = night ? "rgba(255,255,255,0.38)" : "rgba(20,19,31,0.38)"; x.lineWidth = 1.5;
       x.beginPath(); x.moveTo(B.X + Lx, B.Y + Ty); x.lineTo(B.X + Lx, B.Y + Ty + PH); x.lineTo(B.X + Lx + PW, B.Y + Ty + PH); x.stroke();
       x.lineWidth = 1.25;
       for (const v of ticks(xmin, xmax)) { const px = X(v); x.beginPath(); x.moveTo(px, B.Y + Ty + PH); x.lineTo(px, B.Y + Ty + PH + 6); x.stroke(); }
       for (const v of ticks(ymin, ymax)) { const py = Y(v); x.beginPath(); x.moveTo(B.X + Lx - 6, py); x.lineTo(B.X + Lx, py); x.stroke(); }
-      fnt(x, 500, Math.max(fl, 24)); x.fillStyle = "#cbd5e1"; x.textAlign = "center";
+      fnt(x, 500, Math.max(fl, 24)); x.fillStyle = night ? "#cbd5e1" : C.label; x.textAlign = "center";
       for (const v of ticks(xmin, xmax)) text(x, lab(v), X(v), B.Y + Ty + PH + 26);
       x.textAlign = "right";
       for (const v of ticks(ymin, ymax)) text(x, lab(v), B.X + Lx - 10, Y(v) + 7);
@@ -537,13 +537,14 @@
       x.save(); x.translate(B.X + 18, B.Y + Ty + PH / 2); x.rotate(-Math.PI / 2); text(x, zh() ? "签名（字节）" : "Signature (bytes)", 0, 0); x.restore();
       x.textAlign = "left";
       handle(x, B.X + Lx, B.Y + Ty, PW, PH);
-      for (const p of pts) {
+      for (const p of f.on ? [...pts].sort((a, b) => (a.fam === f.on) - (b.fam === f.on)) : pts) {
         const r = 9 + Math.sqrt(p.n || 0) * 1.4;
-        const col = COL[p.fam] || COL.classical;
+        const col = COL[p.fam] || COL.classical; x.globalAlpha = f.on && p.fam !== f.on ? .16 : 1; /* the family picked on the page stands out here as it does there (0.7.60) */
         x.beginPath(); x.arc(X(p.pk), Y(p.sig), r, 0, 2 * Math.PI);
         x.fillStyle = p.n ? col : C.bg; x.fill();
         x.strokeStyle = p.n ? C.bg : col; x.lineWidth = 2; x.stroke();
       }
+      x.globalAlpha = 1;
       return true;
     },
     bubble(x, B, f, tone, fl) {
@@ -894,6 +895,8 @@
     if (brk) { const by2 = base; x.save(); x.strokeStyle = C.label; x.lineWidth = 2; for (const q of [-4, 4]) { x.beginPath(); x.moveTo(brk + q - 5, by2 + 6); x.lineTo(brk + q + 5, by2 - 10); x.stroke(); } x.restore(); }
     BOARD = { rows: out }; ALT = `${PQSay.plain(o.h)}${en ? ". " : "。"}${out.map((r) => (en ? `${r.name}, ${r.step}: ${r.lines.join("; ")}.` : `${r.name}，${r.step}：${r.lines.join("；")}。`)).join(en ? " " : "")}`;
   }
+  /* the families' colours in the size chart: the page's own by day, brighter ones by night */
+  function SZ_CARD() { return C === LIGHT ? { "lattice-based": "#2866b2", "hash-based": "#b84d21", multivariate: "#157952", classical: "#69647b" } : { "lattice-based": "#6ea8ff", "hash-based": "#ffb066", multivariate: "#54e0a0", classical: "#a19db8" }; }
   function scatterCard(x, W, H, job, o) {
     const en = !zh(), sq = H >= W, pad = sq ? 64 : 56, CW = W - pad * 2, fl = floorOf(W), col = TONE[o.tone][0];
     x.fillStyle = C.bg; x.fillRect(0, 0, W, H);
@@ -904,7 +907,7 @@
     if (!h) { CUTS.push(PQSay.plain(o.h)); return; }
     drawLines(x, h.ls, pad, y + h.px * 0.92, h.lh); y += h.h + 8;
     const sub = Array.isArray(o.sub) ? o.sub[0] : o.sub;
-    const COL = { "lattice-based": "#6ea8ff", "hash-based": "#ffb066", multivariate: "#54e0a0", classical: "#a19db8" };
+    const COL = SZ_CARD();
     const FAM = zh() ? { "lattice-based": "格密码", "hash-based": "哈希签名", multivariate: "多变量", classical: "传统对照" } : { "lattice-based": "Lattice", "hash-based": "Hash-based", multivariate: "Multivariate", classical: "Classical" };
     const subPx = Math.max(fl, 26), legPx = Math.max(fl, 24);
     fnt(x, 500, legPx); let legW = 0; for (const k of Object.keys(COL)) legW += 18 + x.measureText(FAM[k]).width + 22;
@@ -915,8 +918,8 @@
     let lx = oneRow ? pad + CW - legW : pad;
     if (!oneRow && line) y += 32;
     fnt(x, 500, legPx);
-    for (const k of Object.keys(COL)) { x.fillStyle = COL[k]; x.beginPath(); x.arc(lx + 7, y + 10, 7, 0, 7); x.fill(); x.fillStyle = C.ink2; text(x, FAM[k], lx + 18, y + 16); lx += 18 + x.measureText(FAM[k]).width + 22; }
-    y += 30;
+    for (const k of Object.keys(COL)) { x.globalAlpha = o.fig.on && k !== o.fig.on ? .4 : 1; x.fillStyle = COL[k]; x.beginPath(); x.arc(lx + 7, y + 10, 7, 0, 7); x.fill(); x.fillStyle = C.ink2; text(x, FAM[k], lx + 18, y + 16); lx += 18 + x.measureText(FAM[k]).width + 22; }
+    x.globalAlpha = 1; y += 30;
     const bottom = H - (sq ? 110 : 96), want = Math.round(H * 0.54), top = Math.max(y + 6, Math.round(H * 0.27));
     const figH = Math.min(bottom - top, Math.max(want, bottom - top));
     FIG.scatter(x, { X: pad, Y: bottom - figH, W: CW, H: figH }, o.fig, o.tone, fl);

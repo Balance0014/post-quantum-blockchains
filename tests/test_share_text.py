@@ -32,7 +32,7 @@ FIXED = {  # the lines the standard writes itself, with nothing from the data in
            'An upgrade is proposed but not live.', 'Its developers are working on it; nothing is live on mainnet yet.', 'There is no public plan yet.'],
     'zh': ['每个账户都是，不用自己开启。', '新账户不用自己开启。', '真币现在还用不上。', '有升级提案，还没上线。', '团队还在研究，主网还用不上。', '还没有公开的计划。'],
 }
-STAGE_WORDS = re.compile(r'\bstages?\b|阶段|\bopt[- ]?in\b|\bmainnet default\b|阶段\s*\d|主网可选|主网默认|原生抗量子', re.I)
+STAGE_WORDS = re.compile(r'\bstages?\b|阶段|\bopt[- ]?in\b|\bmainnet default\b|阶段\s*\d|主网可选|主网默认(?!就用)|原生抗量子', re.I)
 PRAISE = re.compile(r'\b(safe|secure|safest|best|first-ever|guaranteed)\b|安全|最强|第一名|稳赚', re.I)
 CJK = re.compile(r'[㐀-鿿]')
 
@@ -106,7 +106,19 @@ class ShareText(unittest.TestCase):
                 elif f.get('nw'):
                     # 0.7.38: a common word after "On 24 December, " is written small ("Experimental releases" stood there with a capital)
                     self.assertNotRegex(p, r'\bOn \d+ [A-Z][a-z]+, (?:A|An|The|One|Two|Ten|After|All|New|Developers|Experimental) ')
-                    self.assertIn(f['nw'][lang][1:], p, f'its news sentence is too long for one post ({xlen(f["nw"][lang])} as X counts): shorten it in data/chains.json')
+                    says = f['nw'][lang][1:] if lang == 'zh' else re.sub(r' now(?= )', '', f['nw'][lang], count=1)[1:]  # 0.7.60: the date stands before it, so its own "now" is left out
+                    self.assertIn(says, p, f'its news sentence is too long for one post ({xlen(f["nw"][lang])} as X counts): shorten it in data/chains.json')
+
+    def test_a_text_says_once_that_mainnet_does_not_have_it(self):
+        """0.7.60: Zano's text said it three times: in its first line, in the news and in the chain's own line."""
+        once = re.compile(r'真币(?:现在)?还用不上|主网(?:上)?还(?:没有|不能|不行|用不上)|主网没变|(?:只|而且只)在(?:测试网|开发网络)上|'
+                          r'not yet for real coins|\bmainnet (?:cannot|does not|doesn.t|do not|has no|is unchanged|is not)|\bnot mainnet|on the testnet only|nothing is live', re.I)
+        texts = [(lang, rel, o['post']) for lang, rel, o in self.each()] + [(lang, f"news of {f['c']['id']} {f['d']}", p) for lang, f, p in self.news]
+        said = [t for t in texts if once.search(t[2])]
+        self.assertGreater(len(said), 40)
+        for lang, rel, p in said:
+            with self.subTest(lang=lang, page=rel):
+                self.assertEqual(len(once.findall(p)), 1, p)
 
     def test_a_line_on_who_had_them_first_names_what_they_had(self):
         """12-23, Quantaureum: "Only 16 of the chains we track have had them from the start" after a news line, with nothing "them" could mean."""

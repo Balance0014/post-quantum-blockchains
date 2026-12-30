@@ -3,13 +3,14 @@
    share card (1200 x 630 PNG, and SVG), in English and Chinese, each with the credit lines, the chart ID and the logo that
    the home page lays out under ?shot=1 (scripts/site/app.js, buildShots).
 
-   Usage: node scripts/site/shots.js <built site folder> <output folder> [base path] [charts]   (charts: no share cards)
+   Usage: node scripts/site/shots.js <built site folder> <output folder> [base path] [charts|seen]   (charts: no share cards;
+   seen: every chart as readers have it on the screen, by night and by day and in each of its ranges, for the Share panels)
    Called by scripts/archive.py. Needs Chrome (CHROME=path, else the usual install) and Node 22 or newer (WebSocket). */
 "use strict";
 const fs = require("fs");
 const path = require("path");
 
-const [site, outDir, base = "/post-quantum-blockchains/", only] = process.argv.slice(2);
+const [site, outDir, base = "/post-quantum-blockchains/", only] = process.argv.slice(2), seen = only === "seen";
 if (!site || !outDir) { console.error("usage: shots.js <site> <out> [base] [charts]"); process.exit(2); }
 const { serve, chrome, cdp, stop } = require("./cdp.js");
 const { shotFonts } = require("./shot_fonts.js");
@@ -141,7 +142,7 @@ const pngSize = (b) => [b.readUInt32BE(16), b.readUInt32BE(20)];
     /* the home page holds most charts and every share card; the milestones page holds the charts shown only there */
     for (const lang of ["en", "zh"]) for (const pg of ["", "milestones/"]) {
       const sfx = lang === "zh" ? "-zh" : "";
-      await c.send("Page.navigate", { url: `${origin}${base}${lang === "zh" ? "zh/" : ""}${pg}?shot=1` }, S);
+      await c.send("Page.navigate", { url: `${origin}${base}${lang === "zh" ? "zh/" : ""}${pg}?shot=1${seen ? "&seen=1" : ""}` }, S);
       let shots = null;
       for (let t = 0; t < 120 && !shots; t++) { await sleep(250); shots = await ev("window.SHOTS ? JSON.stringify(window.SHOTS) : null").catch(() => null); }
       if (!shots) throw new Error(`the ${lang} ${pg || "home"} page did not lay out its images (?shot=1)`);

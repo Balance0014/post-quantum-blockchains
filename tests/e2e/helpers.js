@@ -216,12 +216,8 @@ async function brokenPage(page, broken, how = '') {
 const SORTS = ':is(#sortdd .dd-list:not([hidden]), .dd-pop.dd-sheet:not([hidden]) [role=listbox])';
 async function pickSort(page, opt) { await page.locator('#sortdd .dd-btn').click(); await page.locator(`${SORTS} [role=option]${opt}`).first().click(); }
 
-// the theme switch: a button of the header on a computer, the last line of the menu on a phone (0.7.44)
-async function flipTheme(page) {
-  if (await page.locator('#theme').isVisible()) { await page.locator('#theme').click(); return; }
-  const menu = page.locator('header details.menu'); await menu.locator('> summary').click(); await page.locator('#theme-m').click();
-  await menu.locator('> summary').click(); await expect(menu).not.toHaveAttribute('open'); await page.waitForTimeout(100); // the menu's own step back is over
-}
+// the theme switch: a button of the header, on a phone too (0.7.60)
+async function flipTheme(page) { await page.locator('#theme').click(); }
 
 /* long enough for what a press starts, then until every panel has stood where it is for 8 frames in a row (5 s at most): on a busy cloud machine a sheet
    had not begun to slide 300 ms after the press, so "no slide is running" was true too early (27 December). Everything that measures a panel waits with this */

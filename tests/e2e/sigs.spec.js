@@ -6,17 +6,21 @@ test.describe('Signature algorithms', () => {
     await page.goto(u('chains/raqcoin/'));
     const rows = page.locator('table.sigtab tbody tr.sig-r');
     await expect(rows).toHaveCount(8);
-    await openEverything(page); // 0.7.45: the table stands in a fold
-    const t = await page.locator(".sigs").first().innerText();
+    await expect(page.locator('#ha-sig table.sigtab')).toBeVisible(); // 0.7.60: the table stands open, right under the lines
+    const t = (await page.locator(".sigs").first().innerText()).replace(/ 彩虹/g, ''); // its Chinese name stands between the name and the numbers
     expect(t).toContain('Rainbow(16,72,8,48)');
     expect(t).toContain('Rainbow(16,32,32,32)');
-    expect(t).toMatch(lang === 'zh' ? /非标准参数/ : /Non-standard parameters/);
+    await expect(page.locator('#ha-sig')).toContainText(lang === 'zh' ? /非标准参数/ : /non-standard parameters/i); // said once, in the lines above the table
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
   });
-  test('one table of six columns: no overflow at 390 and 1024, no clipped cell, a visible label on every phone cell, the legacy row last, in the same style as the others', async ({ page, u }) => {
+  test('one table: no overflow at 390 and 1024, no clipped cell, sizes with their heading, those in use first and the old keys last, in the same style as the others', async ({ page, u }) => {
     for (const w of [390, 1024]) {
       await page.setViewportSize({ width: w, height: 900 });
-      await page.goto(u('chains/raqcoin/')); await openEverything(page);
+      await expect.poll(() => page.evaluate(() => !(history.state || {}).pqo)).toBe(true); /* a sheet the last round opened closes on the wider screen with a step back in the history, which would stop the page being opened next */
+      await page.goto(u('chains/raqcoin/'));
+      /* 0.7.60: nothing is folded: every set is on show */
+      const lastOld = await page.evaluate(() => /Rainbow(?: 彩虹)?\(16,32,32,32\)/.test([...document.querySelectorAll('table.sigtab tr.sig-r')].pop().textContent));
+      await openEverything(page);
       const r = await page.evaluate(() => {
         const t = document.querySelector('table.sigtab'), box = t.closest('.sigs').getBoundingClientRect();
         const rows = [...t.querySelectorAll('tr.sig-r')];
@@ -25,14 +29,14 @@ test.describe('Signature algorithms', () => {
           sw: document.documentElement.scrollWidth, iw: innerWidth,
           clipped: cells.filter((c) => c.getBoundingClientRect().right > box.right + 1 || c.scrollWidth > c.clientWidth + 1).length,
           cols: t.querySelectorAll('thead th').length,
-          unlabelled: rows.flatMap((x) => [...x.children]).filter((c) => !c.dataset.l || (innerWidth < 760 && getComputedStyle(c, '::before').content === 'none')).length,
-          lastOld: /Rainbow\(16,32,32,32\)/.test(rows[rows.length - 1].innerText), styles: new Set(rows.map((x) => getComputedStyle(x.children[1]).backgroundColor)).size, firstDefault: /Rainbow\(16,72,8,48\)/.test(rows[0].innerText),
+          unlabelled: rows.flatMap((x) => [...x.children].slice(1)).filter((c) => !c.dataset.l).length, hidden: rows.filter((x) => !x.getClientRects().length).length,
+          styles: new Set(rows.map((x) => getComputedStyle(x.children[0]).backgroundColor)).size, firstDefault: /Rainbow(?: 彩虹)?\(16,72,8,48\)/.test(rows[0].innerText),
           breaks: [...t.querySelectorAll('td')].filter((c) => /^\s*[—–-]\s*$/.test(c.textContent)).length,
         };
       });
       expect(r.sw, 'page width at ' + w).toBeLessThanOrEqual(r.iw);
-      expect(r.cols).toBe(6); expect(r.clipped, 'clipped cells at ' + w).toBe(0); expect(r.unlabelled).toBe(0);
-      expect(r.lastOld).toBe(true); expect(r.styles, 'one background for every row').toBe(1); expect(r.firstDefault).toBe(true); expect(r.breaks).toBe(0);
+      expect(r.cols, 'no sizes measured for these sets: no empty columns').toBe(1); expect(r.hidden).toBe(0); expect(r.clipped, 'clipped cells at ' + w).toBe(0); expect(r.unlabelled).toBe(0);
+      expect(lastOld).toBe(true); expect(r.styles, 'one background for every row').toBe(1); expect(r.firstDefault).toBe(true); expect(r.breaks).toBe(0);
     }
   });
   test('the summary line is made from the rows; the combination row says both signatures must verify', async ({ page, u, lang }) => {
@@ -61,12 +65,12 @@ test('pre-standard versions are named as such, with the exact FIPS number only o
   expect(t.replace(/\s+/g, '')).toContain(lang === 'zh' ? '标准前版本（第2轮）' : 'Pre-standard(round2)');
   expect(t.replace(/\s+/g, '')).toContain(lang === 'zh' ? '标准前版本（第3轮）' : 'Pre-standard(round3)');
   expect(t).not.toContain('FIPS 204/205');
-  // the three older schemes the node still accepts were never standard drafts of today's names: their rows, the last three, say so; no row above them does
-  const own = (await page.locator('.sigs').first().locator('tr.sig-r').allInnerTexts()).map((x) => x.includes(lang === 'zh' ? '非标准参数' : 'Non-standard parameters'));
+  // the three older schemes the node still accepts were never standard drafts of today's names: their rows, the last three, say what became of them; no row above them does
+  const own = (await page.locator('.sigs').first().locator('tr.sig-r').allInnerTexts()).map((x) => (lang === 'zh' ? /没有参加 NIST|没有进入第 3 轮|未被选用/ : /never in the NIST|not advanced|not selected/).test(x.replace(/\s/g, ' ')));
   expect(own).toEqual([false, false, false, false, true, true, true]);
   expect((await page.locator('#ha-sig').innerText()).replace(/\s+/g, '')).toMatch(lang === 'zh' ? /Dilithium、Falcon、SPHINCS\+：标准前版本/ : /Dilithium,Falcon,SPHINCS\+:pre-standardversions?/i);
   await page.goto(u('chains/dogecoin/')); await openEverything(page);
-  expect(await page.locator('table.sigtab').innerText()).toContain(lang === 'zh' ? 'NIST 正式标准（FIPS 204）' : 'NIST standard (FIPS 204)');
+  expect(await page.locator('#ha-sig .sigs').innerText()).toContain(lang === 'zh' ? 'NIST 正式标准（FIPS 204）' : 'NIST standard (FIPS 204)');
 });
 
 test('every chain with sig_sets shows its table (or the one line when the list is empty), and its lines at the top say no more than the table', async ({ lang }) => {
@@ -100,9 +104,9 @@ expect(html.includes('id="d-sigs"'), id).toBe(true);
       if (claims.includes(id)) expect(all, id).toMatch(lang === 'zh' ? /称主网[^。]{0,40}[，；]我们还没有核实/ : /not (yet )?(been )?(confirmed|verified)/);
     }
     if (!/不用签名，用证明|proof, no signature/.test(line)) expect(line, `${id}: whether an attack is published`).toMatch(lang === 'zh' ? /公开的?攻击|被公开攻破/ : /published (attack|break)|publicly broken/);
-    // the 起用 / Since cell (4th column) never shows one date twice, and no track line is an either-or
+    // a row never shows one date twice, and no track line is an either-or
     for (const r of rows) {
-      const t = r[3] || '';
+      const t = r[0] || '';
       const days = t.match(/\d{4}-\d{2}-\d{2}/g) || [];
       expect(new Set(days).size, `${id}: the same date twice in: ${t}`).toBe(days.length);
       for (const day of days) expect(t.replace(/\d{4}-\d{2}-\d{2}/g, '').includes(day.slice(0, 7)), `${id}: the month of ${day} is also written beside it: ${t}`).toBe(false);
@@ -120,18 +124,13 @@ test('no rendered chain page says "204/205": each standard is named on its own',
   for (const id of ids) expect(fs.readFileSync(path.join(root, id, 'index.html'), 'utf8').includes('204/205'), `${id}: 204/205 on the page`).toBe(false);
 });
 
-test('Mochimo: its signature on the page, its table in the fold, its progress and what the project says on X', async ({ page, u, lang }) => {
+test('Mochimo: its signature on the page, its table, its progress and what the project says on X', async ({ page, u, lang }) => {
   await page.goto(u('chains/mochimo/'));
   await expect(page.locator('#ha-sig')).toContainText('WOTS+');
-  await expect(page.locator('#d-algo table.sigtab')).toBeHidden();
-  await page.locator('#d-algo details > summary').first().click();
-  await expect(page.locator('#d-algo table.sigtab')).toBeVisible();
-  await expect(page.locator('#d-algo')).toContainText(lang === 'zh' ? '签名方案' : 'Signature scheme');
+  await expect(page.locator('#ha-sig table.sigtab')).toBeVisible();
   const progress = page.locator('#d-prog');
   await expect(progress.locator('.timeline .body')).not.toHaveCount(0);
   await expect(progress.locator('.timeline .body a').first()).toBeVisible();
-  await expect(progress.locator('.xtalk')).toBeHidden();
-  await progress.locator('.prog-x summary').first().click();
   await expect(progress.locator('.xtalk a[href*="/status/"]').first()).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
 });

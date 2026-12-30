@@ -175,12 +175,13 @@ class OneStory(Built):
             for m in done:
                 self.assertRegex(text, re.escape(f'{m[k]} · ') + (r'done by [^·]{0,14}' if not p else '') + str(m['year']), m['url'])
 
-    def test_both_days_of_a_step_stand_in_the_stage_history(self):
+    def test_the_day_of_a_step_is_the_day_it_happened(self):
         """THORChain: "16 December" alone read as the day of the event, which was the 3rd."""
-        for p, a, b in (('', 'Happened 3 Dec 2026', 'Rated by us 16 Dec 2026'), ('zh/', '事情发生 2026-12-03', '本站评定 2026-12-16')):
-            text = re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', ' ', self.page(p + 'chains/thorchain'))))
+        for p, a, b in (('', '3 Dec 2026', '16 Dec 2026'), ('zh/', '2026-12-03', '2026-12-16')):  # 0.7.60: the stage history went; the step itself carries the day
+            h = self.page(p + 'chains/thorchain')
+            text = re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', ' ', h[h.index('id="ha-plan"'):h.index('id="ha-sig"')])))
             self.assertIn(a, text)
-            self.assertIn(b, text)
+            self.assertNotIn(b, text)
 
     def test_a_card_of_a_chain_whose_contracts_check_signatures_says_who_cannot(self):
         """X Layer: "mainnet can verify ML-DSA" beside "Now: Proposal". The half sentence was written in 0.7.39 and never drawn: these two pages did not carry the field."""
@@ -193,6 +194,31 @@ class OneStory(Built):
                     n += len(mine)
                     self.assertEqual([x for x in mine if 'class="upd-con"' not in x], [], f'{p}: {c["id"]}')
             self.assertGreater(n, 0, p)
+
+    def test_a_table_with_a_column_of_stages_gives_each_chain_its_own(self):
+        """12-30: the hard cases said in a sentence that Hyperliquid is at stage 3, and in the table above it "2": a number in a cell of its
+        own stands beside no chain's name, so the reading of sentences above never saw it."""
+        names, seen = names_of(json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains'], 'en'), 0
+
+        def tables(o):
+            if isinstance(o, dict):
+                if 'table' in o:
+                    yield o['table']
+                for v in o.values():
+                    yield from tables(v)
+            elif isinstance(o, list):
+                for v in o:
+                    yield from tables(v)
+        for f in sorted((ROOT / 'data/pages').glob('*.json')):
+            for t in tables(json.loads(f.read_text(encoding='utf-8'))):
+                at = [i for i, h in enumerate(t.get('head') or t.get('cols') or []) if h.get('en') == 'Stage']
+                for r in t['rows'] if at else []:
+                    said = r[at[0]]
+                    for n in re.split(r', | and ', (r[0].get('t') or r[0])['en']):
+                        if n in names and said['en'].isdigit():
+                            seen += 1
+                            self.assertEqual((said['en'], said['zh']), (str(names[n]['stage']),) * 2, f'{f.name}: {n}')
+        self.assertGreater(seen, 7)
 
 
 if __name__ == '__main__':

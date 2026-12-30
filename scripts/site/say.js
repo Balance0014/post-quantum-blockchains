@@ -52,8 +52,12 @@ const PQSay = (() => {
   /* the freshest dated event that has a plain sentence of its own (share.py fresh_of: the milestone's `news`, only inside 30 days of the
      data date), said with its date: for a chain it is line 2; for a list, a comparison or the overview it is the latest among them. The
      sentence comes from the data and names who did what; never "just" or "today": the date is the claim. No sentence, no news line. */
-  const NEWS_LOW = /^(?:A|An|The|One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|After|On|All|New|Developers|Researchers|Validators|Experimental|Shielded)(?= )/;
-  const freshOf = (nw) => (nw && nw.d && nw[isZh() ? "zh" : "en"] ? z(`${date(nw.d)}，${nw.zh}`, `On ${date(nw.d)}, ${nw.en.replace(NEWS_LOW, (w) => w.toLowerCase())}`) : "");
+  const NEWS_LOW = /^(?:A|An|The|One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|After|On|All|Accounts|New|Developers|Researchers|Validators|Experimental|Shielded)(?= )/;
+  /* 0.7.60: "not on mainnet yet" is said once in a text. The hook says it ("not yet for real coins"), so the news under it leaves that clause out; where the news opens the text and says it, nothing repeats it */
+  const NOT_MAIN = /主网(?:还没有|还不能|还不行|没变)|\bmainnet (?:cannot|does not|doesn|do not|has no|is unchanged|is not)|\bnot mainnet/i;
+  const TAIL = /；(?:供测试，)?主网(?:还没有|还不能|还不行|没变)[^；。]*。$|; (?:for testing, not mainnet|mainnet (?:cannot|does not|do not|has no|is unchanged|is not)[^;.]*)\.$/i;
+  const noTail = (t) => t.replace(TAIL, z("。", "."));
+  const freshOf = (nw) => (nw && nw.d && nw[isZh() ? "zh" : "en"] ? z(`${date(nw.d)}，${nw.zh}`, `On ${date(nw.d)}, ${nw.en.replace(NEWS_LOW, (w) => w.toLowerCase()).replace(/ now(?= )/, "") /* 0.7.60: "On 6 December, Q-BitX now encrypts" had two times in it */}`) : "");
   /* common words a news line may begin with: after "On 24 December, " they are written small (scripts/validate.py reads this list). Core is not one of them: it is also the name of a chain */
   /* a chain's post, in the owner's words (2026-12-17): the hook says who it is for and where the chain stands; the value is the chain's
      own plain line (data/share-lines.json, c.v) or, where there is none, the home page's own pair (up: k of the n major chains that
@@ -65,6 +69,8 @@ const PQSay = (() => {
     const x = c.x ? plain(expoT(c.x)).trim() : "";
     let h, e, m = [c.v], hm = null;
     const seeTodo = z("看看它的下一步。", "See what comes next."), seeLeft = z("看看它还差哪几步。", "See what it still has to do.");
+    /* the sentence that stands by itself: after a news line, or a first line of the chain's own, nothing says what "them" is. Not "from the start": some pages say the start could not be checked (0.7.60) */
+    const many = up && up.nat ? z(`我们收录的链里，${up.nat} 条的主网默认就用抗量子签名。`, `On mainnet, ${up.nat} of the chains we track use quantum-resistant signatures by default.`) : "";
     if (c.u === "default") {
       if (native && c.ns) { /* no sourced start date (share.py ns): the page says so, and the post claims no start */
         h = c.ns === 2 ? who(`${n} 现在只接受抗量子签名。`, `${n} accepts only quantum-resistant signatures today.`) : who(`${n} 默认就用抗量子签名。`, `${n} uses quantum-resistant signatures by default.`);
@@ -76,12 +82,14 @@ const PQSay = (() => {
         e = z("看看它和别的链差在哪。", "See how it compares.");
       } else if (native) {
         h = who(rl ? `${n}从现在这条网络启动起，就用抗量子签名。` : `${n}从第一个区块起就用抗量子签名。`, rl ? `${n} has signed with quantum-resistant keys since its current network started.` : `${n} has signed with quantum-resistant keys since its first block.`);
-        m = [up && up.nat ? z(`我们收录的链里，只有 ${up.nat} 条从一开始就用。`, `Only ${up.nat} of the chains we track have had them from the start.`) : "", c.v];
-        if (up && up.nat) hm = [z(`我们收录的链里，只有 ${up.nat} 条从一开始就用抗量子签名。`, `Only ${up.nat} of the chains we track have used quantum-resistant signatures from the start.`), c.v]; /* where the news is the first line, nothing before it says what "them" is */
+        m = [up && up.nat ? (c.hk || (c.nw && freshOf(c.nw)) ? many : z(`我们收录的链里，${up.nat} 条的主网默认就用。`, `On mainnet, ${up.nat} of the chains we track use them by default.`)) : "", c.v];
+        if (up && up.nat) hm = [many, c.v];
         e = z("看看它和别的链差在哪。", "See how it compares.");
       } else { h = who(`${n} 的新账户已经默认用抗量子签名了。`, `${n} now uses quantum-resistant signatures by default for new accounts.`); e = z("看看它和别的链差在哪。", "See how it compares."); }
     } else if (c.u === "switch") {
       h = who(`${n} 能用抗量子签名了，但你的币不会自动升级。`, `${n} now supports quantum-resistant signatures, but your coins don't switch over by themselves.`); e = seeTodo;
+    } else if (c.u === "stopped") {
+      h = who(`${n} 的主网停了，恢复之前不能转账，也换不了密钥。`, `${n}'s mainnet has stopped. Until it restarts, nothing can be sent and no key switched.`); e = seeTodo;
     } else if (c.u === "nowallet") {
       h = who(`${n} 的网络已经支持抗量子签名，但官方钱包还不支持。`, `${n}'s network accepts quantum-resistant signatures, but its official wallet doesn't support them yet.`); e = seeTodo;
     } else if (c.u === "notool") {
@@ -118,7 +126,8 @@ const PQSay = (() => {
       if (!/签名|signature/i.test(fr)) return { h, m: ms, e, n: fr }; /* the news is about something else: it never takes the place of the limit */
       return { h, m: ms, e, n: fr, hn, hm: [...(says(c.v) ? [] : [`${contractLine(c)}${z("。", ".")}`]), c.v].filter(Boolean) }; /* the limit stays where the news becomes the hook */
     }
-    return { h, m: ms, e, ...(fr ? { n: fr } : {}), ...(hn ? { hn, ...(hm ? { hm: hm.filter(Boolean) } : {}) } : {}) };
+    if (c.hk) return { h, m: ms, e, ...(fr ? { n: fr } : {}) }; /* 0.7.60: its first line is a limit a holder must know (Raqcoin's broken old keys): the news never takes its place */
+    return { h, m: ms, e, ...(fr ? { n: /真币还用不上|not yet for real coins/.test(h) ? noTail(fr) : fr } : {}), ...(hn ? { hn, ...(hm ? { hm: hm.filter(Boolean) } : {}) } : {}) };
   }
 
   /* ---------- one chain ---------- */
@@ -127,6 +136,8 @@ const PQSay = (() => {
       t: z(`${n}的新账户默认就用抗量子签名，不用自己开启。`, `${n} uses quantum-resistant signatures by default: new accounts have nothing to switch on.`), q: z("用的是哪种签名、证据在哪：", "Which signature it uses, with the evidence:") }),
     switch: (n) => ({ tone: "yes", h: z("[今天就能用]\n抗量子签名", "[You can use]\nquantum-resistant\nsignatures today"), sub: z("要自己开启，不是默认", "You can turn them on yourself"),
       t: z(`${n}今天就能用抗量子签名，不过要自己开启，不是默认。`, `${n} lets you use quantum-resistant signatures today, but you have to turn them on yourself.`), q: z("怎么开、还差什么：", "How to turn them on, and what is still missing:") }),
+    stopped: (n) => ({ tone: "no", h: z("[主网停了]\n现在换不了密钥", "[Mainnet has stopped:]\nno key can be\nswitched now"), sub: z("恢复之前也不能转账", "Nothing can be sent until it restarts"),
+      t: z(`${n}的主网停了，恢复之前不能转账，也换不了密钥。`, `${n}'s mainnet has stopped. Until it restarts, nothing can be sent and no key switched.`), q: z("停之前做到哪一步：", "How far it had got:") }),
     nowallet: (n) => ({ tone: "yes", warn: true, h: z("抗量子签名能用了\n[但官方钱包不支持]", "Quantum-resistant\nsignatures work,\n[but not in the\nofficial wallet]"), sub: z("要用别的工具自己签名", "You need other tools to sign"),
       t: z(`${n}的网络已经支持抗量子签名，但官方钱包还不支持。`, `${n}'s network accepts quantum-resistant signatures, but its official wallet does not support them yet.`), q: z("现在还能怎么用：", "What holders can do for now:") }),
     notool: (n) => ({ tone: "yes", warn: true, h: z("抗量子签名能用了\n[但没查到官方工具]", "Quantum-resistant\nsignatures work,\n[but we found no\nofficial tool]"), sub: z("要自己开启，不是默认", "They are not the default"),
@@ -161,7 +172,7 @@ const PQSay = (() => {
 
   /* ---------- several chains ---------- */
   /* what each chain of a comparison has done, grouped, furthest behind first: "比特币和以太坊还在提案，Solana 还在研究" */
-  const DID = (u, s, k) => ({ default: z("默认就用", k > 1 ? "use them by default" : "uses them by default"), switch: z("已经能用了", "can use them today"), nowallet: z("能用，但官方钱包不支持", k > 1 ? "have them, but not in the official wallet" : "has them, but not in the official wallet"),
+  const DID = (u, s, k) => ({ default: z("默认就用", k > 1 ? "use them by default" : "uses them by default"), switch: z("已经能用了", "can use them today"), stopped: z("主网停了，现在用不了", k > 1 ? "cannot use them now, their mainnets have stopped" : "cannot use them now, its mainnet has stopped"), nowallet: z("能用，但官方钱包不支持", k > 1 ? "have them, but not in the official wallet" : "has them, but not in the official wallet"),
     notool: z("能用，但没查到官方工具", k > 1 ? "have them, but we found no official tool" : "has them, but we found no official tool"), sdk: z("能用，但官方工具只有开发包", k > 1 ? "have them, but the official tool is for developers" : "has them, but the official tool is for developers"), test: z("还在测试", k > 1 ? "are still testing" : "is still testing"), pre: z("主网还没上线", k > 1 ? "have not launched" : "has not launched") })[u]
     || [z(k > 1 ? "都还没有计划" : "还没有计划", k > 1 ? "have no public plan" : "has no public plan"), z(k > 1 ? "都还在研究" : "还在研究", k > 1 ? "are still studying them" : "is still studying them"), z(k > 1 ? "都还在提案" : "还在提案", k > 1 ? "are at the proposal step" : "is at the proposal step")][s];
   function did(cs) {
@@ -174,15 +185,16 @@ const PQSay = (() => {
   /* what stands between the holders and a network that already takes the signatures */
   const LACK = (c) => c.u === "nowallet" ? z(`${nm(c)}官方钱包不支持`, `not in ${nm(c)}'s official wallet`) : z(`${nm(c)}没查到官方工具`, `no official tool found on ${nm(c)}`);
   function compare(cs) {
+    const off = (c) => c.u === "stopped"; /* it has them, and its mainnet makes no blocks */
     const ok = cs.filter(can), hf = cs.filter(half), no = cs.filter((c) => !can(c) && !half(c)), N = cs.length; let h;
     if (N === 1) { /* one chain left on the timeline: named, not "None of these 1" */
       const a = nm(cs[0]);
-      h = ok.length ? z(`${a}\n[今天能用]抗量子签名`, `${a}: [yes], quantum-resistant signatures can be used today`) : hf.length ? z(`${a}\n网络支持抗量子签名\n[但${cs[0].u === "nowallet" ? "官方钱包不支持" : "没查到官方工具"}]`, `Quantum-resistant signatures: [${LACK(cs[0])}]`) : z(`${a}\n[还用不上]抗量子签名`, `${a} [has no] quantum-resistant signatures yet`);
+      h = ok.length ? z(`${a}\n[今天能用]抗量子签名`, `${a}: [yes], quantum-resistant signatures can be used today`) : hf.length ? z(`${a}\n网络支持抗量子签名\n[但${cs[0].u === "nowallet" ? "官方钱包不支持" : "没查到官方工具"}]`, `Quantum-resistant signatures: [${LACK(cs[0])}]`) : z(`${a}\n[还用不上]抗量子签名`, off(cs[0]) ? `${a}: [mainnet has stopped], quantum-resistant signatures cannot be used now` : `${a} [has no] quantum-resistant signatures yet`);
     } else if (N === 2) {
       const [a, b] = cs.map(nm), pair = z(`${a}和${b}`, `${a} and ${b}`);
       if (ok.length === 2) h = z(`${pair}的主网\n[都能用]抗量子签名`, `${pair}: [both offer] quantum-resistant signatures on mainnet`);
-      else if (no.length === 2) h = z(`${pair}的主网\n[都还用不上]抗量子签名`, `${pair}: [neither] has quantum-resistant signatures on mainnet yet`);
-      else if (ok.length && no.length) h = z(`[${nm(ok[0])}主网能用]抗量子签名\n${nm(no[0])}主网还没有`, `Quantum-resistant signatures on mainnet: [yes on ${nm(ok[0])}], not yet on ${nm(no[0])}`);
+      else if (no.length === 2) h = z(`${pair}的主网\n[都还用不上]抗量子签名`, no.some(off) ? `${pair}: [neither] can use quantum-resistant signatures on mainnet now` : `${pair}: [neither] has quantum-resistant signatures on mainnet yet`);
+      else if (ok.length && no.length) h = z(`[${nm(ok[0])}主网能用]抗量子签名\n${nm(no[0])}主网${off(no[0]) ? "停了" : "还没有"}`, `Quantum-resistant signatures on mainnet: [yes on ${nm(ok[0])}], ${off(no[0]) ? `not now on ${nm(no[0])}, which has stopped` : `not yet on ${nm(no[0])}`}`);
       else if (hf.length === 2) h = hf.every((c) => c.u === "nowallet") ? z(`${pair}\n网络支持抗量子签名\n[但官方钱包都不支持]`, `${pair}: the networks are ready, [the official wallets are not]`) : z(`${pair}\n网络支持抗量子签名\n[但没查到官方工具]`, `${pair}: the networks are ready, but [we found no official tool]`);
       else if (ok.length) h = z(`[${nm(ok[0])}主网能用]抗量子签名\n${LACK(hf[0])}`, `Quantum-resistant signatures on mainnet: [yes on ${nm(ok[0])}], ${LACK(hf[0])}`);
       else h = z(`抗量子签名，[${LACK(hf[0])}]\n${nm(no[0])}还用不上`, `Quantum-resistant signatures: [${LACK(hf[0])}], nothing live on ${nm(no[0])}`);
@@ -190,11 +202,11 @@ const PQSay = (() => {
       /* 0.7.46: one or two are named, and it says mainnet; "2 of these 4" sent the reader to the rows below to find out which */
       : ok.length <= 2 && ok.length ? ((w, opt) => z(`[${w}]的主网\n${opt ? "可以选用" : "能用"}抗量子签名`, opt ? `[${w}] let${ok.length === 1 ? "s" : ""} holders opt in to quantum-resistant signatures on mainnet` : `[${w}] offer${ok.length === 1 ? "s" : ""} quantum-resistant signatures on mainnet`))(join(ok.map(nm)), ok.every((c) => c.u !== "default"))
       : ok.length ? z(`这 ${N} 条链里，[${ok.length} 条]的主网\n能用抗量子签名`, `[${ok.length} of these ${N}] offer quantum-resistant signatures on mainnet`)
-        : hf.length ? z(`这 ${N} 条链，抗量子签名\n[都没查到官方工具能用]`, `Quantum-resistant signatures: [no official tool] found on any of these ${N}`) : z(`这 ${N} 条链的主网\n[都还用不上]抗量子签名`, `[None of these ${N}] has quantum-resistant signatures on mainnet yet`);
+        : hf.length ? z(`这 ${N} 条链，抗量子签名\n[都没查到官方工具能用]`, `Quantum-resistant signatures: [no official tool] found on any of these ${N}`) : z(`这 ${N} 条链的主网\n[都还用不上]抗量子签名`, no.some(off) ? `[None of these ${N}] can use quantum-resistant signatures on mainnet now` : `[None of these ${N}] has quantum-resistant signatures on mainnet yet`);
     const o = { tone: "v", h, fig: onSteps(cs), t: did(cs), t2: `${isZh() ? h.replace(/[[\]]/g, "").replace(/([^，])\n(?=\S)/, N === 2 ? "$1，" : "$1").replace(/\n/g, "") : plain(h)}${z("。", ".")}`, q: z(N === 2 ? "两条链的抗量子进度，并排看：" : `${N} 条链的抗量子进度，并排看：`, "What each one still lacks, side by side:") };
     /* hook: who is ahead; value: where each one stands in plain words; end: add your own */
     const WHERE = [z("还没有计划", "no public plan yet"), z("还在研究", "still studying it"), z("还在提案，没上线", "a proposal, not live"), z("只在测试网上", "on a testnet only"), z("能用，要自己开启", "live, but you turn it on yourself"), z("默认就用", "on by default")];
-    const where = (c) => (can(c) ? (c.u === "default" ? WHERE[5] : WHERE[4]) : half(c) ? (c.u === "nowallet" ? z("网络支持，官方钱包不支持", "the network accepts them, the official wallet does not") : z("网络支持，没查到官方工具", "the network accepts them, no official tool found")) : c.u === "pre" ? z("主网还没上线", "mainnet not launched") : c.s === 3 && c.tk ? z(`只在${c.tk}上`, `on ${c.tk} only`) : c.s === 2 && c.cc ? z("合约能验证，还不能用来转账", "contracts can check them, transfers can't use them") : WHERE[Math.min(c.s, 3)]);
+    const where = (c) => (can(c) ? (c.u === "default" ? WHERE[5] : WHERE[4]) : half(c) ? (c.u === "nowallet" ? z("网络支持，官方钱包不支持", "the network accepts them, the official wallet does not") : z("网络支持，没查到官方工具", "the network accepts them, no official tool found")) : off(c) ? z("主网停了，现在用不了", "its mainnet has stopped, so not now") : c.u === "pre" ? z("主网还没上线", "mainnet not launched") : c.s === 3 && c.tk ? z(`只在${c.tk}上`, `on ${c.tk} only`) : c.s === 2 && c.cc ? z("合约能验证，还不能用来转账", "contracts can check them, transfers can't use them") : WHERE[Math.min(c.s, 3)]);
     o.pl = { h: o.t2, m: [cs.slice(0, 4).map((c) => `${nm(c)}${z("", ": ")}${where(c)}`).join(z("；", "; ")) + z("。", ".")], e: N === 2 ? z("你的币呢？加进来比一比。", "And your coin? Add it and compare.") : z("你的币呢？也加进来比一比。", "And your coin? Add it to the comparison.") };
     return o;
   }
@@ -421,14 +433,16 @@ const PQSay = (() => {
       rows: f.cs.map((c) => { const T = f.tl[c.id] || { m: [] }; return { id: c.id, n: nm(c), s: c.s, w: S[c.s], m: T.m.map(([, d, s]) => [S[s], d, s]), g: goal(T.g),
         ...(T.m.length || !c.s ? {} : { z: z("没有日期", "No date") }) }; }) } };
   }
+  const cnt = (n) => z("零一二三四五六七八九十"[n] || `${n} `, ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][n] || String(n));
   const PAGE = {
     said: saidOf, tl: tlOf,
     home: big, eco,
     chain: (f) => chain(f.c, f.up), cmp: (f) => compare(f.cs), view, list, group, des: designer, news,
     scatter: (f) => ({ tone: "v", h: z(`你的币签一笔交易，[公钥和签名有多大]？`, `How large is [your coin's] public key and signature?`),
-      sub: z(`${f.n} 条链有公开尺寸数据`, `${f.n} chains with published sizes`),
-      fig: { k: "scatter", pts: f.pts || [] },
-      t: z(`你的币签一笔交易，公钥和签名有多大？${f.n} 条链有公开尺寸数据，放在一张图上。`, `How large is your coin's public key and signature? Compare published sizes from ${f.n} chains.`),
+      sub: f.m === "main" ? z(`主网在用、公开了尺寸的 ${f.n} 条链`, `${f.n} chains using one on mainnet, with published sizes`) : z(`${f.n} 条链有公开尺寸数据`, `${f.n} chains with published sizes`), /* 0.7.60: the group picked on the page */
+      fig: { k: "scatter", pts: f.pts || [], on: f.on },
+      t: f.m === "main" ? z(`你的币签一笔交易，公钥和签名有多大？主网在用抗量子签名、公开了尺寸的 ${f.n} 条链，放在一张图上。`, `How large is your coin's public key and signature? Compare published sizes from the ${f.n} chains that use a post-quantum signature on mainnet.`)
+        : z(`你的币签一笔交易，公钥和签名有多大？${f.n} 条链有公开尺寸数据，放在一张图上。`, `How large is your coin's public key and signature? Compare published sizes from ${f.n} chains.`),
       q: z("点开看你的币落在哪：", "See where your coin sits:") }),
     sigs: (f) => { const n = nm(f.c), sch = f.sch || n, k = f.n || 0, std = f.std || 0, cb = f.cb ?? f.brk ?? 0, pre = f.pre || 0, s1 = k === 1 ? "" : "s";
       /* 0.7.29: a chain with no parameter set (Nimiq, Ozone Chain) gets no share of this section, as no share page is built for it
@@ -477,7 +491,7 @@ const PQSay = (() => {
       const R = f.r === "win" ? z(`${f.a} 到 ${f.b} 之间`, `between ${f.a} and ${f.b}`) : z({ "3m": "近 3 个月里", "1y": "近 1 年里", "2y": "近 2 年里", "5y": "近 5 年里", all: `${f.y0} 年以来` }[f.r], { "3m": "in the last 3 months", "1y": "in the last year", "2y": "in the last 2 years", "5y": "in the last 5 years", all: `since ${f.y0}` }[f.r]);
       const en = dy ? "day" : mo ? "month" : "week", one = z(dy ? "一天" : mo ? "一个月" : "一周", ""), thisZ = dy ? "这一天" : mo ? "这个月" : "这一周", key = [z("英文", "English"), z("中文", "Chinese"), z("其他语言", "Other languages")];
       const P = z(dy || mo ? f.d : `${f.d}那一周`, dy || mo ? f.d : `the week of ${f.d}`), Pz = z(dy || mo ? f.d : `${f.d}那一周`, dy || mo ? f.d : `the week of ${f.d}`);
-      const fig = { k: "lines", v: f.v, yr: f.yr, at: f.at, key };
+      const fig = { k: "lines", v: f.v, yr: f.yr, at: f.at, key, ...(f.log ? { log: 1 } : {}) };
       if (f.run) { /* the period still running is already the busiest: said as unfinished, with the last day of data */
         return { tone: "v", fig,
           h: z(`X 上聊量子和加密的帖子\n${thisZ}已有 [${f.n} 条]`, `Posts on X about quantum and crypto have hit [${f.n} in the ${en} so far]`),
@@ -503,7 +517,7 @@ const PQSay = (() => {
     alg: (f) => ({ tone: "v", h: z(`已选定抗量子方案的 ${f.n} 条链里，\n[${f.k} 条]选了${f.f}签名`, `[${f.k} of ${f.n}] blockchains with a chosen quantum-resistant scheme use ${f.f.toLowerCase()} signatures`), sub: z("按签名背后的数学分类", "Grouped by the maths behind each signature"),
       fig: f.ids && f.ids.length ? { k: "grid", ids: f.ids, on: f.on || [], all: f.n } : logo(), ...CHART["fig-algo"](f) }),
     ms: (f) => ({ tone: "yes", h: z(`已有 [${f.n} 条]区块链的主网\n支持抗量子签名`, `[${f.n} blockchains] now support quantum-resistant signatures`), fig: { k: "years", v: f.years || [] },
-      t: z(`已有 ${f.n} 条区块链的主网支持抗量子签名${f.first ? `，最早的是 ${f.first[1]} 年的 ${f.first[0]}` : ""}。`, `${f.n} blockchains support quantum-resistant signatures on mainnet${f.first ? `. The first was ${f.first[0]}, in ${f.first[1]}` : ""}.`), q: f.first ? z("后来是谁：", "Who came next:") : z("都有谁：", "Who they are:") }),
+      t: z(`已有 ${f.n} 条区块链的主网支持抗量子签名${f.first ? `，最早的从 ${f.first[1]} 年就有` : ""}。`, `${f.n} blockchains support quantum-resistant signatures on mainnet${f.first ? `. The first dates from ${f.first[1]}` : ""}.`), q: f.first ? z("后来是谁：", "Who came next:") : z("都有谁：", "Who they are:") }),
     /* the last 30 days, for /changes/ and the maker's figure alike (share.py up30) */
     ch: (f) => ({ tone: "v", h: f.n ? z(`近 30 天，[${f.n} 条]链的\n抗量子进度往前走了一步`, `[${f.n} blockchain${f.n === 1 ? "" : "s"}] moved a step toward quantum resistance in 30 days`) : z("谁的抗量子升级\n[往前走了]", "Who [moved closer] to quantum resistance"), fig: f.ids && f.ids.length ? { k: "grid", ids: f.ids, all: f.n } : logo(),
       t: f.n ? z(`近 30 天，${f.n} 条区块链在这张进度表上往前走了一步。`, `${f.n} blockchain${f.n === 1 ? "" : "s"} moved a step forward on this tracker in the last 30 days.`) : z("每条链的抗量子升级有没有往前走，按日期记在一页上。", "Every step blockchains take toward quantum resistance, listed by date."), q: z("是哪几条、走到哪了：", "Which ones, and where they are now:") }),
@@ -545,9 +559,9 @@ const PQSay = (() => {
       sub: z("没有人公开证明过：方法没有公开", "Not that anyone has shown: no method is published"), fig: logo("?"),
       t: z("AI 攻破比特币的签名了吗？没有人公开证明过。两家 AI 公司在部分现用的密码学算法里找到弱点，但没有公开方法，也没有点名是哪些曲线。", "Did AI break Bitcoin's signatures? Not that anyone has shown. Two AI labs found weaknesses in some cryptography in use, but published no method and named no curve."),
       q: z("谁说了什么，逐条附出处：", "Who said what, with sources:") }),
-    "ethereum-layer-2": () => ({ tone: "no", h: z("以太坊 layer 2\n[抗量子走到哪一步]", "Ethereum layer 2s:\n[how far on quantum resistance]"),
-      sub: z("普通账户仍用 ECDSA 签名", "Ordinary accounts still sign with ECDSA"), fig: logo("?"),
-      t: z("以太坊 layer 2 的普通账户仍用 ECDSA 签名。各条链自己说过什么，都附日期和出处。", "On Ethereum layer 2s, ordinary accounts still sign with ECDSA. What each network has said, dated and sourced."),
+    "ethereum-layer-2": (f) => ({ tone: "no", h: z("以太坊 layer 2\n[抗量子走到哪一步]", "Ethereum layer 2s:\n[how far on quantum resistance]"),
+      sub: z(`${cnt(f.n)}条的普通账户仍用 ECDSA 签名${f.s ? "；Starknet 可以自选" : ""}`, `Ordinary accounts on ${cnt(f.n)} still sign with ECDSA${f.s ? "; Starknet has an opt-in" : ""}`), fig: logo("?"),
+      t: z(`Arbitrum、Base 等${cnt(f.n)}条以太坊 layer 2 的普通账户仍用 ECDSA 签名${f.s ? "；Starknet 可以自选抗量子账户" : ""}。各条链自己说过什么，都附日期和出处。`, `Ordinary accounts on ${cnt(f.n)} Ethereum layer 2s, Arbitrum and Base among them, still sign with ECDSA${f.s ? "; Starknet lets you choose a quantum-resistant account" : ""}. What each network has said, dated and sourced.`),
       q: z("各条链打算怎么做：", "What each network plans:") }),
     "quantum-resistant-privacy-coins": (f) => ({ tone: "no", h: z("[隐私币]的\n抗量子进度", "[Privacy coins] and quantum resistance"),
       sub: z(`${f.n} 个币，两个问题分开答：会被偷吗，会被读出来吗`, `${f.n} coins, two answers each: theft, and past payments`), fig: f.ids && f.ids.length ? { k: "grid", ids: f.ids, all: f.n } : logo("?"),
@@ -623,13 +637,13 @@ const PQSay = (() => {
     if (f.k === "stage" && f.to >= 4) { return { h: who(`${n} 的抗量子签名${d}能用了。`, `${n}'s quantum-resistant signatures became usable on ${d}.`), m: c.v ? [c.v] : [z("你的币不会自动升级，要自己动手。", "Your coins don't switch over by themselves.")], e: z("看看它的下一步。", "See what comes next.") }; }
     if (f.k === "stage") { /* our own stage change is not news by itself: the text leads with what happened (f.nw: the sentence of the entry behind it, or the change's own reason), then says where that leaves the chain. No day in it where the source gives none */
       const own = f.nw && f.nw[isZh() ? "zh" : "en"], fr = own ? (f.nd ? own : freshOf(f.nw)) : freshOf(c.nw);
-      return { h: fr ? who(fr, fr) : who(at(f.to), at(f.to)), m: [fr ? left(f.to) : "", c.v].filter(Boolean), e: z("看看它还差哪几步。", "See what it still has to do.") };
+      return { h: fr ? who(fr, fr) : who(at(f.to), at(f.to)), m: [fr && !NOT_MAIN.test(fr) ? left(f.to) : "", c.v].filter(Boolean), e: z("看看它还差哪几步。", "See what it still has to do.") };
     }
     /* any other event: its own plain sentence (the data's `news`) when the chain's newest news is this event, else where the chain stands */
     /* the event's own sourced title, when it is short enough to read at a glance, is the plain sentence where the data has no `news` for it */
     const tx0 = f.tx && f.tx[isZh() ? "zh" : "en"], tx = tx0 && sents(tx0)[0], own = tx && tx.length <= (isZh() ? 75 : 150) && !/[「」『』【】"“”]/.test(tx) ? z(`${d}，${n}：${tx.replace(/[。.]$/, "")}。`, `On ${d}, ${n}: ${tx.replace(/[。.]$/, "")}.`) : "";
     const fr = f.nw ? freshOf(f.nw) : c.nw && c.nw.d === f.d ? freshOf(c.nw) : own;
-    return { h: fr ? who(fr, fr) : who(`${at(c.s)}${d}有更新。`, `${at(c.s)} Update dated ${d}.`), m: [fr ? left(Math.min(c.s, 4)) : "", c.v].filter(Boolean), e: z("看看说了什么、出处在哪。", "See what it says and where it comes from.") };
+    return { h: fr ? who(fr, fr) : who(`${at(c.s)}${d}有更新。`, `${at(c.s)} Update dated ${d}.`), m: [fr && !(c.s < 4 && NOT_MAIN.test(fr)) ? left(Math.min(c.s, 4)) : "", c.v].filter(Boolean), e: z("看看说了什么、出处在哪。", "See what it says and where it comes from.") };
   });
   /* every other page type: the first sentence of its conclusion is the hook, the rest is the value, and the end says what the link shows */
   const ENDS = {
@@ -678,7 +692,7 @@ const PQSay = (() => {
   /* ---------- the charts on the home and milestones pages ---------- */
   const CHART_END = { "fig-stages": ["你的币是哪一条？看看每条链走到哪一步了。", "Which one is your coin? See where each chain stands."], "fig-since": ["谁运行得最久？看看谁最早、谁最新。", "Who has run the longest? See who was first and who is newest."],
     "fig-years": ["你的链是哪一年来的？看看每一年有谁。", "Which year did your chain arrive? See who came each year."],
-    "fig-months": ["最近有动静的是哪几条？看看哪几个月动作最多。", "Which chains moved lately? See which months were busiest."], "fig-algo": ["你的链选了哪一种？看看各家选了什么。", "Which kind did your chain choose? See what each one picked."] };
+    "fig-months": (o) => [`最近有动静的是哪几条？看看${{ all: "哪一年", y2: "哪几个月", m3: "哪几周" }[o.r]}动作最多。`, `Which chains moved lately? See which ${{ all: "year was", y2: "months were", m3: "weeks were" }[o.r]} busiest.`], "fig-algo": ["你的链选了哪一种？看看各家选了什么。", "Which kind did your chain choose? See what each one picked."] };
   /* line 2 of a chart's post: what the number means for the reader, from the chart's own numbers */
   const CHART_MID = { "fig-stages": (o) => o.k && o.n > o.k ? [z(`这 ${o.n} 条里其余 ${o.n - o.k} 条，现在还用不上。`, `On the other ${o.n - o.k} of these, you cannot use them yet.`)] : [],
     "fig-since": (o) => [z("只有已经在主网上线的才算，没上线的不计入。", "Only chains that are live count here; a plan alone does not.")], "fig-years": () => [],
@@ -688,7 +702,9 @@ const PQSay = (() => {
     "fig-stages": (o) => ({ t: o.k ? z(`需要升级的 ${o.n} 条主流区块链里，只有 ${o.k} 条的主网支持抗量子签名。`, `Only ${o.k} of the ${o.n} major blockchains that need upgrading support${o.k === 1 ? "s" : ""} quantum-resistant signatures on mainnet.`) : z(`需要升级的 ${o.n} 条主流区块链里，还没有一条支持抗量子签名。`, `None of the ${o.n} major blockchains that need upgrading supports quantum-resistant signatures yet.`), q: z("你的币走到哪一步了：", "Where your coin stands:") }),
     "fig-since": (o) => ({ t: z(`${o.n} 条区块链的主网已经支持抗量子签名，其中 ${o.k} 条是 ${o.y} 年才有的。`, `${o.n} blockchains support quantum-resistant signatures on mainnet, ${o.k} of them since the start of ${o.y}.`), q: z("谁最早、谁最新：", "Who was first, who is newest:") }),
     "fig-years": (o) => ({ t: z(`${o.y0} 年第一条链用上抗量子签名，${o.y} 年最多，一年来了 ${o.k} 条。`, `The first blockchain got quantum-resistant signatures in ${o.y0}. The busiest year was ${o.y}, with ${o.k}.`), q: z("每一年都有谁：", "Who arrived each year:") }),
-    "fig-months": (o) => ({ t: z(`${o.n} 条区块链的抗量子进展，逐月画在一张图上，一共 ${o.k} 件。`, `${o.k} steps toward quantum resistance by ${o.n} blockchains, month by month in one chart.`), q: z("哪几个月动作最多：", "Which months were the busiest:") }),
+    /* 0.7.60: the range and its unit are those on the screen */
+    "fig-months": (o) => { const zr = { all: [`从 ${o.y} 年起，`, "逐年"], y2: ["近两年，", "逐月"], m3: ["近三个月，", "逐周"] }[o.r], er = { all: [` since ${o.y}`, "year by year"], y2: [" in the last two years", "month by month"], m3: [" in the last three months", "week by week"] }[o.r];
+      return { t: z(`${zr[0]}${o.n} 条区块链的抗量子进展，${zr[1]}画在一张图上，一共 ${o.k} 件。`, `${o.k} steps toward quantum resistance by ${o.n} blockchains${er[0]}, ${er[1]} in one chart.`), q: z(`${{ all: "哪一年", y2: "哪几个月", m3: "哪几周" }[o.r]}动作最多：`, `Which ${{ all: "year was", y2: "months were", m3: "weeks were" }[o.r]} the busiest:`) }; },
     "fig-algo": (o) => ({ t: z(`${o.n} 条区块链在用、在试或提议了抗量子方案，${o.k} 条是${o.f}签名。`, `Of the ${o.n} blockchains that use, test or propose a quantum-resistant scheme, ${o.k} have ${o.f.toLowerCase()} signatures.`), q: z("你的链是哪一种：", "Which kind yours has:") }),
   };
 
@@ -731,5 +747,5 @@ const PQSay = (() => {
   /* the words on the picture follow the same rule as the post: a state is "now", not "today" */
   const nowAll = (v) => (typeof v === "string" ? now(v) : Array.isArray(v) ? v.map(nowAll) : v);
   const of = (f) => { const o = PAGE[f.t](f); const fr = f.lt && o.pl ? freshOf(f.lt) : ""; if (fr) o.pl = { ...o.pl, n: fr, na: 1 }; /* a list's numbers come first and the news after them: "the other 7" keeps what it refers to */ return { ...o, ...(o.asis ? {} : { h: nowAll(o.h), sub: nowAll(o.sub) }), post: post(o) }; }; /* asis: a headline that names our steps as the staircase under it does */
-  return { of, desFacts, ECO_KEYS, FEATURED_NATIVE, shownIds, dzTop, faults, onSteps, chart: (id, o) => { const c = CHART[id](o), ts = sents(c.t); return post({ ...c, pl: { h: ts[0] || c.t, m: [...ts.slice(1), ...(CHART_MID[id] ? CHART_MID[id](o) : [])], e: z(CHART_END[id][0], CHART_END[id][1]) } }); }, post, xlen, X_MAX, X_LINK, JARGON, STEPS, contractLine, moreOf, plain, viewOf, can, half };
+  return { of, desFacts, ECO_KEYS, FEATURED_NATIVE, shownIds, dzTop, faults, onSteps, chart: (id, o) => { const c = CHART[id](o), ts = sents(c.t), end = typeof CHART_END[id] === "function" ? CHART_END[id](o) : CHART_END[id]; return post({ ...c, pl: { h: ts[0] || c.t, m: [...ts.slice(1), ...(CHART_MID[id] ? CHART_MID[id](o) : [])], e: z(end[0], end[1]) } }); }, post, xlen, X_MAX, X_LINK, JARGON, STEPS, contractLine, moreOf, plain, viewOf, can, half };
 })();

@@ -58,7 +58,7 @@ const BATCHES = Array.from({ length: Math.ceil(CHAIN_IDS.length / 15) }, (_, i) 
 // a sentence that stands twice in the running text of a page (Rule C, 'Each thing said once' below)
 const repeated = (main) => {
   /* per-item fields: a designer card's NIST status and names, a flagged week's reason on the attention page */
-  const SKIP = 'table, summary, .note-small, small, figure, figcaption, .xl, nav, footer, [hidden], .disclaimer, button, .chip, .ttag, .l2, .of-meta, .kv .k, .dz-st, .dz-names, .att-ev, .upd-w, .upd-ck, .tl-d, .own, .tl-src'; // 0.7.31: on a card of the stream, who posted and "We verified" (the chain's newest step, side by side with the post)
+  const SKIP = 'table, summary, .note-small, small, figure, figcaption, .xl, nav, footer, [hidden], .disclaimer, button, .chip, .ttag, .l2, .of-meta, .kv .k, .dz-st, .dz-names, .att-ev, .upd-w, .upd-ck, .tl-d, .own, .tl-src, .pvs'; // 0.7.60 .pvs: a source in the closed fold names the statement it stands behind; 0.7.31: on a card of the stream, who posted and "We verified" (the chain's newest step, side by side with the post)
   const zh = document.documentElement.lang.startsWith('zh');
   const seen = new Map();
   const BLOCK = 'p, dd, blockquote, li, .txt, .basis';
@@ -252,8 +252,7 @@ test.describe('Chain pages', () => {
     test.skip(!busy, 'no chain has more than three posts yet');
     const n = busy.x_talk.length;
     await page.goto(u(`chains/${busy.id}/`));
-    await expect(page.locator('.xtalk')).toBeHidden();
-    await page.locator('.prog-x > summary').click();
+    await expect(page.locator('.xtalk')).toBeVisible();
     const items = page.locator('.xtalk ol.xl > li:not(.more-n)');
     await expect(items).toHaveCount(n);
     await expect(page.locator('.xtalk ol.xl > li:not(.more-n):visible')).toHaveCount(3);
@@ -812,7 +811,7 @@ test.describe('Chain page top card says each thing once', () => {
       await expect(page.locator('.dhead .ans')).toHaveCount(0);
       expect(await page.locator('.answer > *').first().evaluate((el) => el.matches('section.steps'))).toBe(true);
       await expect(page.locator('.answer .wy-s.now')).toHaveCount(1);
-      const facts = await page.locator('.answer').innerText();
+      const facts = await page.locator('.answer').evaluate((a) => [...a.querySelectorAll('.wys, .hs-f, .us-n')].map((e) => e.innerText).join('\n')); // 0.7.60: the full table stands open under these lines
       expect(facts, 'top card algorithm row is short').not.toMatch(/NIST round 3|第三轮/);
     });
   }
@@ -832,12 +831,9 @@ test.describe('Sharing and citing', () => {
       // no share card or "other formats" in any share menu (0.7.3); since 0.7.6 (专页 12-10) each chart's menu offers the chart
       // itself as PNG and SVG, one row, and nothing else as an image
       await expect(page.locator('.share-pop img:not(.sp-img img), .share-pop .sp-card, .share-pop .sp-more')).toHaveCount(0); // 0.7.13: the one picture is the panel's own, the image that goes out
-      // fig-stages (C01) draws which chains are in the top: after the daily ranks move a coin in or out, the build leaves its
-      // PNG and SVG out until the next data version (scripts/archive.py), so that one chart may offer the CSV only
-      const c01wait = p === '' && (await page.locator('#fig-stages .share-pop .sp-dl a[href$=".png"]').count()) === 0;
-      const ni = n - (c01wait ? 1 : 0);
-      await expect(page.locator('figure.fig .share-pop .sp-dl a[href$=".png"]')).toHaveCount(ni);
-      await expect(page.locator('figure.fig .share-pop .sp-dl a[href$=".svg"]')).toHaveCount(ni);
+      // 0.7.60: drawn from the site at every deploy, so no chart waits for the next data version any more (C01 did when the daily ranks moved a coin)
+      await expect(page.locator('figure.fig .share-pop .sp-dl a[href$=".png"]')).toHaveCount(n);
+      await expect(page.locator('figure.fig .share-pop .sp-dl a[href$=".svg"]')).toHaveCount(n);
       await expect(page.locator('.share-pop :not(.sp-dl) > a[href$=".png"], .share-pop :not(.sp-dl) > a[href$=".svg"]')).toHaveCount(0);
       // one menu, one order on every chart (专页 12-10; 0.7.13): share targets, a divider, the ready-made text and link (a small row), one Download group
       // (PNG, SVG, CSV), then Cite
@@ -846,7 +842,6 @@ test.describe('Sharing and citing', () => {
           : e.matches('.sp-dlg') ? `download:${[...e.querySelectorAll('.sp-dl a')].map((a) => a.textContent.trim()).join(',')}` : e.matches('.sp-cite') ? 'cite' : 'other')
         .filter((k) => k !== 'other').join(' > ')));
       const want = Array(n).fill('targets > divider > link > download:PNG,SVG,CSV > cite');
-      if (c01wait) want[0] = 'targets > divider > link > download:CSV > cite';
       expect(orders).toEqual(want);
     }
     // the attention chart offers its image in the same order
@@ -1000,7 +995,7 @@ test.describe('Warning labels', () => {
     await expect(page.locator('#ha-sig')).toContainText(/broken in 2022|2022\s*年已被公开攻破/);
     const top = await page.evaluate(() => { const a = document.querySelector('.answer').cloneNode(true); a.querySelector('#ha-sig').remove(); return document.querySelector('.dhead').textContent + a.textContent; });
     expect(top).not.toMatch(/broken|caveat|攻破|需要注意/i);
-    await expect(page.locator('table.sigtab tr.sig-r', { hasText: 'Rainbow(16,32,32,32)' })).toContainText(/2022/);
+    await expect(page.locator('table.sigtab tr.sig-r', { hasText: /Rainbow(?: 彩虹)?\(16,32,32,32\)/ }).locator('xpath=self::tr | following-sibling::tr[1]').filter({ hasText: /2022/ })).not.toHaveCount(0);
     await openEverything(page);
     await expect(page.locator('#d-bg .ln-independent')).toHaveText(/single source|只有一个来源/);
     await page.goto(u('#chains?view=broken'));

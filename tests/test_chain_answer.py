@@ -102,7 +102,7 @@ class Pages(unittest.TestCase):
     def test_3_no_verdict_no_advice_no_internal_numbers(self):
         for c, lang, h in self.each(self.all):
             # what a team says on X stands under its name, as its own claim
-            body = re.sub(r'<details class="[^"]*prog-x".*?</details>', '', h[h.index('<main'):h.index('</main>')], flags=re.S)
+            body = re.sub(r'<section class="xtalk".*?</section>', '', h[h.index('<main'):h.index('</main>')], flags=re.S)
             t = text_of(re.sub(r'“[^”]*”|「[^」]*」|&quot;(?:(?!&quot;)[^<])*&quot;|"[^"]*"', '', body))
             for rx in (VERDICT, re.compile(r'\bv?0\.7\.\d+\b(?=.{0,20}(?:release|version|版))|\bP\d{3}\b')):
                 m = rx.search(t)

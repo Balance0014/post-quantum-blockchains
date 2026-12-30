@@ -75,6 +75,7 @@ Measured on the site deployed on 26 December 2026 (data version 0.7.42), unpacke
 | Preview cards published on 10 December, six folders `/og/<fingerprint>/` | 145 MB | nothing: copies of today's cards, kept until 9 January 2027 (`data/og-published.json`) |
 | Preview cards of the pages, `/og/en/` and `/og/zh/` | 61 MB | the two of its update page |
 | Everything else: ready-made images, data files, charts, scripts | 23 MB | little |
+| The charts as a reader sees them, `/shots/` (56 files, measured on 30 December 2026) | 8 MB | nothing: drawn again on every build (`draw_seen` in `scripts/archive.py`), never archived. By night and by period; the archive and the citation keep the light one |
 | **The whole site** | **569 MB** | |
 
 - **What grows is the cards and the pages, not the archive.** From the evening of 24 December to 26 December the site went from 554 to

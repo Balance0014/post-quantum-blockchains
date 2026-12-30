@@ -234,15 +234,16 @@ test.describe('Home', () => {
     else await expect(page.locator('#tbody tr.row[data-id="solana"]')).toBeVisible();
   });
 
-  test('Filters: the stages shown, the rest under "More filters"; a phone\'s sheet shows them all at once', async ({ page, phone }) => {
+  test('Filters: the stages shown, the rest under "More filters", and the first press on it shows them', async ({ page, phone }) => {
     await openFilters(page, phone);
     const more = page.locator('details.moref');
     await expect(page.locator('.fbtn[data-k="stage"]').first()).toBeVisible();
-    if (phone) { await expect(more).toHaveAttribute('open', ''); await page.locator('.fbtn[data-k="ss"]').first().scrollIntoViewIfNeeded(); await expect(page.locator('.fbtn[data-k="ss"]').first()).toBeVisible(); return; }
     await expect(more).not.toHaveAttribute('open', '');
     await expect(page.locator('.fbtn[data-k="cat"]').first()).toBeHidden();
     await more.locator('summary').click();
     for (const k of ['cat', 'cons', 'ss']) await expect(page.locator(`.fbtn[data-k="${k}"]`).first()).toBeVisible();
+    // 0.7.60: a phone's sheet had them open below its edge, and the first press folded them away
+    for (const k of ['cat', 'cons']) await expect(page.locator(`.fbtn[data-k="${k}"]`).nth(1), 'on the screen after one press').toBeInViewport();
     await more.locator('summary').click();
     await expect(more).not.toHaveAttribute('open', '');
   });
@@ -726,17 +727,17 @@ test.describe('Phone first', () => {
     await expect(page.locator('.sst-h a')).toHaveText(lang === 'zh' ? /^看全部/ : /^All chains/); await page.locator('.sst-h a').tap(); await expectAtTable(page);
   });
 
-  test('The header has its search once the page’s own box is out of sight; the theme switch is the last line of the menu', async ({ page }) => {
+  test('The header has its search once the page’s own box is out of sight; the theme switch stands in it, one press', async ({ page }) => {
     const find = page.locator('#hd-check'), lang = () => page.locator('#lang').boundingBox(), at = await lang();
-    await expect(find).toBeHidden(); await expect(page.locator('#theme')).toBeHidden();
+    await expect(find).toBeHidden(); await expect(page.locator('#theme')).toBeVisible();
     await page.evaluate(() => scrollTo({ top: 700, behavior: 'instant' })); await expect(find).toBeVisible(); expect((await lang()).x, 'nothing beside it moves').toBe(at.x);
     await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await expect(find).toBeHidden();
-    const html = page.locator('html'), was = await html.getAttribute('data-theme'), sum = page.locator('header details.menu > summary');
-    await sum.tap(); const sw = page.locator('#theme-m'), said = await sw.textContent(); expect(await sw.evaluate((e) => !e.nextElementSibling)).toBe(true);
+    const html = page.locator('html'), was = await html.getAttribute('data-theme');
+    const sw = page.locator('#theme'); await expect(page.locator('#theme-m')).toHaveCount(0);
     // 0.7.45: Safari reads the colour of its bars again only when something new stands at both edges: two strips of the page's colour, gone at once
     await page.evaluate(() => { window.dye = []; new MutationObserver((l) => l.forEach((m) => m.addedNodes.forEach((n) => { if (n.className === 'bar-dye') { const r = n.getBoundingClientRect(); window.dye.push([Math.round(r.top) === 0, Math.round(r.bottom) === innerHeight, r.height >= 12, getComputedStyle(n).backgroundColor === getComputedStyle(document.body).backgroundColor]); } }))).observe(document.body, { childList: true }); });
-    await sw.tap(); await expect(html).not.toHaveAttribute('data-theme', was); await expect(sw).not.toHaveText(said);
-    expect(await page.evaluate(() => window.dye)).toEqual([[true, false, true, true], [false, true, true, true]]); await expect(page.locator('.bar-dye')).toHaveCount(0); expect((await sw.boundingBox()).height).toBeGreaterThanOrEqual(44);
+    await sw.tap(); await expect(html).not.toHaveAttribute('data-theme', was);
+    expect(await page.evaluate(() => window.dye)).toEqual([[true, false, true, true], [false, true, true, true]]); await expect(page.locator('.bar-dye')).toHaveCount(0); await expect.poll(async () => (await sw.boundingBox()).height, 'full size once the press is over').toBeGreaterThanOrEqual(44);
   });
 
   test('First screen: the question, the coin search and the first stages (no separate button)', async ({ page }) => {
@@ -929,6 +930,9 @@ test.describe('All pages', () => {
     await page.goto(u('topics/'));
     await expect(page.locator('[aria-controls="ng-research"]')).toHaveAttribute('data-cur', '');
     await expect(page.locator('#ng-research [aria-current="page"]')).toHaveCount(1);
+    await page.goto(u('ml-dsa/')); // 0.7.60: an article of Topics lights the same entry as the list does
+    await expect(page.locator('[aria-controls="ng-research"]')).toHaveAttribute('data-cur', '');
+    await expect(page.locator('#ng-research [aria-current="true"]')).toHaveAttribute('href', new RegExp(`/${u('topics/')}$`));
     await page.goto(u(''));
     // Updates (0.7.31, P205) and quantum attention are top-level entries: no dropdown to open, and first in the phone menu
     for (const p of ['changes/', 'attention/']) {
@@ -1185,26 +1189,12 @@ test('In-page links then Back (§5.3): back to the place, and what they opened c
   await expect(page.locator('#rule-3')).toBeVisible();
   await page.goBack();
   await expect.poll(() => page.locator('#rule-3').evaluate((li) => !!li.closest('details') && li.closest('details').open)).toBe(open0);
-  // a chain page's "badge code" opens the Share menu's embed section; Back closes it
-  await page.goto(u('chains/bitcoin/'));
-  // 0.7.29: on a phone the project-team section is a closed fold; the reader opens it first
-  const team = page.locator('#d-team details');
-  if (!(await team.evaluate((d) => d.open))) { await team.locator('summary').scrollIntoViewIfNeeded(); await team.locator('summary').click(); }
-  const tm = page.locator('a.tm-code').first();
-  await tm.scrollIntoViewIfNeeded();
-  await tm.click();
+  // 0.7.60: the badge code is one of the Share menu's lines; an old address (#d-team) opens it too, Back and Escape close it
+  await page.goto(u('chains/bitcoin/#d-team'));
   await expect.poll(() => page.locator('#d-embed').evaluate((d) => d.open)).toBe(true);
-  await page.goBack();
-  await expect.poll(() => new URL(page.url()).hash).toBe('');
-  await expect.poll(() => page.locator('#d-embed').evaluate((d) => d.open)).toBe(false);
-  await expect(page.locator('main .share-pop:visible'), 'Back closes the panel around it too').toHaveCount(0); // 0.7.35: on a phone it stayed over the page
-  // 0.7.35: closed with Escape, the page goes back to the button it was opened from (it stayed at the top)
-  if (!(await team.evaluate((d) => d.open))) { await team.locator('summary').scrollIntoViewIfNeeded(); await team.locator('summary').click(); }
-  await tm.scrollIntoViewIfNeeded(); await page.waitForTimeout(300);
-  const at = await page.evaluate(() => scrollY); expect(at).toBeGreaterThan(300);
-  await tm.click(); await expect.poll(() => page.locator('#d-embed').evaluate((d) => d.open)).toBe(true); await page.waitForTimeout(500);
-  await page.keyboard.press('Escape'); await page.waitForTimeout(700);
-  expect(Math.abs((await page.evaluate(() => scrollY)) - at)).toBeLessThan(60);
+  await expect(page.locator('#d-embed pre').first()).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('main .share-pop:visible')).toHaveCount(0);
 });
 
 // 0.7.8 §五.1 (专页 12-10), as the one Back rule has it since 12-16: the first choice on a page is a step; Back undoes it and

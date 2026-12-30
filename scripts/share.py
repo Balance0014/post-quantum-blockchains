@@ -44,10 +44,6 @@ def _first_sentence(text, lang):
     return text
 
 
-# a sentence of data/stage-history.json that says the earlier stage was our mistake
-OWN_ERROR = re.compile(r'\bour (?:own )?(?:error|mistake)\b|我们的错|我们记错', re.I)
-OWN_LAG = 30  # days: a chain usable this long before the change did not take that step now
-
 
 def event_row(v, h):
     """The dated timeline entry behind a stage change: the one with the same source address, on or before the day we rated it.
@@ -59,6 +55,8 @@ def event_date(v, h):
     """The day a stage change happened, or its month, or None where nothing on record says (0.7.39: only an entry with the same address was
     looked at, so /changes/ said "no date given" of Zcash's upgrade, whose day stands on its own page). In this order: that entry; the
     day the chain's own page gives the step it moved to; the newest entry from the same place (another merge request of the same work)."""
+    if own_correction(v, h):
+        return None
     t = event_row(v, h)
     step = next((r['date'] for r in v.get('steps') or [] if r['k'] in ('done', 'now') and h['to'] in r['lv'] and r.get('date')), None)
     if t and t.get('type') != 'testnet' and h['to'] == 3 and (h.get('from') or 0) < 3 and step and step <= h['date'] and any(
@@ -66,7 +64,7 @@ def event_date(v, h):
         return step  # the source is a release, the step is the network: Cronos 17 and 21 December, Zcash 15 and 11
     if t:  # the source names one entry; where the page dates the step by an earlier one, the step was reached that day
         return min(t['date'], step) if step and h.get('from') is not None and h['to'] > h['from'] else t['date']
-    if h.get('from') is None or h['to'] < h['from'] or own_correction(v, h):
+    if h.get('from') is None or h['to'] < h['from']:
         return None
     if step and step <= h['date']:
         return step
@@ -93,13 +91,10 @@ def reached(v, r):
 
 
 def own_correction(v, h):
-    """The change only corrects our own record; the chain took no step that day (Quantaureum, 2 to 5 on 2026-12-17, live since September).
-    Both must hold: the sentence says the error was ours, and the chain's own dates do not put a step near it (no dated entry with the
-    change's source, and its signatures were usable more than OWN_LAG days before, or are not usable at all)."""
-    if h.get('from') is None or not OWN_ERROR.search(f"{h.get('en') or ''} {h.get('zh') or ''}") or event_row(v, h):
-        return False
-    since = (v.get('since') or {}).get('date')
-    return not since or since[:10] < (date.fromisoformat(h['date']) - timedelta(days=OWN_LAG)).isoformat()
+    """No step of the chain stands behind the change; only the rating changed (Quantaureum, 2 to 5 on 2026-12-17, live since September). Said by
+    `chain_step`: false on the change in data/stage-history.json (build_site.py stage_history makes `own` of it; validate.py asks for the
+    field on every change). 0.7.60: it was read out of the sentence ("our error"), so Q-BitX, whose sentence said it in other words, counted as a new step."""
+    return bool(h.get('own'))
 
 
 def up30(v, asof):
@@ -216,9 +211,12 @@ def og_rel(rel):
 def use_of(v):
     """What holders can do, in one word, for the share images (PQSay, CHAIN): default (new accounts use it), switch (an
     official wallet or command for holders is recorded, pq_tool), nowallet (the chain's entry says the official wallet does not support it),
+    stopped (it could, but its mainnet has stopped: data/share-lines.json),
     notool (on mainnet, no official tool known), sdk (on mainnet, the only official tool known is for developers), test, pre (no mainnet yet), low (stages 0 to 2)."""
     if v['category'] == 'pre_mainnet':
         return 'pre'
+    if v['stage'] >= 4 and (_lines().get(v['id']) or {}).get('stopped'):  # its mainnet makes no blocks (0.7.60, Bittensor): no text says that it can be used today
+        return 'stopped'
     if v['stage'] == 5:
         return 'default'
     if v['stage'] == 4:
@@ -761,9 +759,14 @@ def prog_rows(v, lang):
     return [[_day(t['date'], lang), (t.get('zh') if lang == 'zh' and t.get('zh') else t.get('en')) or '', _dom(t.get('url'))] for t in tl]
 
 
-def scatter_pts(scatter):
-    return [{'id': p['id'], 'name': p['name'], 'fam': p['family'], 'pk': p['pk'], 'sig': p['sig'], 'n': p['n_all'],
-             'ids': [i for k in ('mainnet', 'verify', 'proposal', 'testnet') for i in p['chains'][k]]} for p in scatter['points']]
+def scatter_facts(scatter, mode):
+    """The size chart as its share picture tells it, in one of the two groups the page offers (scatterShare in scripts/site/app.js): 'main', the chains
+    that sign with one on mainnet, as the page opens; or 'all'. (0.7.60: the picture always held every chain and the link always opened the first group.)"""
+    bags = ('mainnet',) if mode == 'main' else ('mainnet', 'verify', 'proposal', 'testnet')
+    count = 'n_main' if mode == 'main' else 'n_all'
+    return {'t': 'scatter', 'n': scatter['groups'][mode]['drawn'], **({'m': 'main'} if mode == 'main' else {}),
+            'pts': [{'id': p['id'], 'name': p['name'], 'fam': p['family'], 'pk': p['pk'], 'sig': p['sig'], 'n': p[count], 'ids': [i for k in bags for i in p['chains'][k]]}
+                    for p in scatter['points'] if p[count] or p.get('ref') or p['family'] == 'classical']}
 
 
 # 0.7.26 (A4): each home chart shares an address of its own (charts/<slug>/), whose preview image tells the same numbers as the

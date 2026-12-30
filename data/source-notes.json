@@ -1,0 +1,1814 @@
+{
+ "ethereum": {
+  "https://github.com/ethereum/EIPs/pull/12945": {
+   "g": "next",
+   "en": "Proposes protocol-level SLH-DSA verification",
+   "zh": "提议协议直接验证 SLH-DSA 签名"
+  }
+ },
+ "bnb-chain": {
+  "https://www.bnbchain.org/en/blog/new-l1-devnet-3-is-coming-whats-new-and-migration-guidance": {
+   "g": "step",
+   "en": "Devnet-3 adds opt-in post-quantum signing",
+   "zh": "开发网 3 可选用抗量子签名"
+  }
+ },
+ "xrp-ledger": {
+  "https://github.com/pqov/pqov/blob/fac2ec1fe6d8ea508eab4b98eb5341e1eed930a4/src/params.h": {
+   "g": "sig",
+   "en": "UOV signature parameter settings",
+   "zh": "UOV 签名的参数设置"
+  },
+  "https://github.com/pq-crystals/dilithium/commit/444cdcc84eb36b66fe27b3a2529ee48f6d8150c2": {
+   "g": "sig",
+   "en": "Dilithium code adds internal functions",
+   "zh": "Dilithium 代码加入内部签名函数"
+  },
+  "https://xrpl.org/docs/concepts/accounts/cryptographic-keys": {
+   "g": "sig",
+   "en": "Many XRPL libraries default to Ed25519",
+   "zh": "钱包库默认常用 Ed25519"
+  }
+ },
+ "solana": {
+  "https://edgenet.solana.com/info.json": {
+   "g": "step",
+   "en": "Node info for temporary pq network",
+   "zh": "名为 pq 的临时网络节点信息"
+  }
+ },
+ "tron": {
+  "https://github.com/tronprotocol/java-tron/blob/4e8389f159d0782f1ebcd9dab2fd88388c0e6fe9/actuator/src/main/java/org/tron/core/utils/ProposalUtil.java#L1064": {
+   "g": "step",
+   "en": "Governance proposal types nodes accept",
+   "zh": "节点接受的治理提案类型清单"
+  }
+ },
+ "zcash": {
+  "https://github.com/ZcashFoundation/zcashd/releases/tag/zebra-compat-v1.4.0": {
+   "g": "step",
+   "en": "Compatibility release adds post-quantum transparent addresses",
+   "zh": "zcashd 兼容版加入抗量子透明地址"
+  },
+  "https://github.com/hhanh00/zkool2/releases/tag/zkool-v6.40.1": {
+   "g": "use",
+   "en": "Zkool pays and spends post-quantum coins",
+   "zh": "Zkool 钱包能收付抗量子的币"
+  },
+  "https://github.com/zodl-inc/zodl-android/releases/tag/3.22.1-4025": {
+   "g": "use",
+   "en": "Zodl Android 3.22.1 lacks post-quantum addresses",
+   "zh": "Zodl 安卓 3.22.1 版还不支持抗量子地址"
+  },
+  "https://github.com/zodl-inc/zodl-ios/blob/main/CHANGELOG.md": {
+   "g": "use",
+   "en": "Zodl iOS changelog",
+   "zh": "Zodl 苹果版更新记录"
+  },
+  "https://itunes.apple.com/lookup?id=1672392439&country=us": {
+   "g": "use",
+   "en": "Zodl's App Store version listing",
+   "zh": "苹果商店里 Zodl 的版本信息"
+  },
+  "https://zodl.com/navigating-nu8-with-zodl/": {
+   "g": "use",
+   "en": "Zodl moves funds to post-quantum addresses",
+   "zh": "Zodl 可把资金转到抗量子地址"
+  },
+  "https://zodl.com/zcashs-transition-to-post-quantum-security/": {
+   "g": "next",
+   "en": "Zcash's staged post-quantum upgrade plan",
+   "zh": "Zcash 分步升级抗量子的计划"
+  }
+ },
+ "dogecoin": {
+  "https://github.com/dogecoinfoundation/libdogecoin/blob/bf3f9df41263a67bf54e6ca6329fa74432c05067/depends/packages/liboqs.mk#L6": {
+   "g": "sig",
+   "en": "libdogecoin bundles liboqs signature library",
+   "zh": "libdogecoin 打包 liboqs 签名库"
+  },
+  "https://github.com/dogecoinfoundation/libdogecoin/blob/bf3f9df41263a67bf54e6ca6329fa74432c05067/src/raccoon_g/README.md": {
+   "g": "sig",
+   "en": "Experimental Raccoon-G port, unaudited",
+   "zh": "Raccoon-G 签名移植，实验阶段"
+  },
+  "https://dogecoin.com/zh-cn/dogepedia/articles/what-is-a-miner/": {
+   "g": "base",
+   "en": "How miners confirm transactions",
+   "zh": "矿工怎样打包确认交易"
+  }
+ },
+ "monero": {
+  "https://github.com/monero-project/monero/blob/master/src/hardforks/hardforks.cpp": {
+   "g": "step",
+   "en": "Mainnet upgrade heights, up to v16",
+   "zh": "主网历次升级高度，最高版本 16"
+  }
+ },
+ "nexus": {
+  "https://nexus-wiki.org/index.php/Quantum_Resistance": {
+   "g": "sig",
+   "en": "Nexus describes FALCON and Signature Chains",
+   "zh": "Nexus 介绍用 FALCON 和签名链"
+  },
+  "https://github.com/Nexusoft/LLL-TAO/blob/1185145534a20ed4d2288e4513c505f271be536d/src/TAO/Ledger/transaction.cpp#L521-L533": {
+   "g": "sig",
+   "en": "Node verifies FALCON transaction signatures",
+   "zh": "节点能验 FALCON 交易签名"
+  }
+ },
+ "starknet": {
+  "https://github.com/starknet-io/starknet.js/blob/6594d7644ad836c2c66338e37ddefc5a310c2880/src/falcon/accountType.ts#L1-L17": {
+   "g": "use",
+   "en": "starknet.js signs for Falcon-512 accounts",
+   "zh": "starknet.js 支持 Falcon-512 账户签名"
+  },
+  "https://github.com/OpenZeppelin/cairo-pq-verifiers": {
+   "g": "sig",
+   "en": "Experimental post-quantum verifiers, unaudited",
+   "zh": "抗量子验签合约实验，未审计"
+  }
+ },
+ "algorand": {
+  "https://algorand.co/blog/is-q-day-the-new-y2k": {
+   "g": "step",
+   "en": "Algorand Mainnet has Falcon-1024 accounts",
+   "zh": "Algorand 主网已有 Falcon-1024 账户"
+  }
+ },
+ "nervos-ckb": {
+  "https://github.com/quantumpurse/quantum-purse": {
+   "g": "use",
+   "en": "Wallet code with SPHINCS+ signatures",
+   "zh": "钱包代码，用 SPHINCS+ 签名"
+  },
+  "https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/a4c988a3ca2165581469b440f99aa4c8835abe35/deployment/mainnet/README.md": {
+   "g": "step",
+   "en": "Guide to checking the lock deployment",
+   "zh": "怎样核对抗量子锁脚本的主网部署"
+  },
+  "https://github.com/tea2x/quantum-purse/blob/main/README.md": {
+   "g": "use",
+   "en": "Quantum Purse says externally audited",
+   "zh": "Quantum Purse 自述已做外部审计"
+  }
+ },
+ "raqcoin": {
+  "https://github.com/abcmint/abcmint/blob/50594f47b04b1f0119804eafda9fc9d58ad712cb/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L179": {
+   "g": "sig",
+   "en": "Rainbow parameters in abcmint code",
+   "zh": "abcmint 代码里的 Rainbow 参数"
+  },
+  "https://www.raqcoin.top/": {
+   "g": "base",
+   "en": "Official site: UOV post-quantum coin",
+   "zh": "官网自称抗量子币，用 UOV 签名"
+  },
+  "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L155": {
+   "g": "sig",
+   "en": "Code lists Rainbow and UOV parameters",
+   "zh": "代码列出 Rainbow 和 UOV 参数"
+  }
+ },
+ "mochimo": {
+  "https://api.mochimo.org/stats/staking": {
+   "g": "base",
+   "en": "Live staking and supply data",
+   "zh": "主网质押和发行量实时数据"
+  },
+  "https://mochimo.org/faq": {
+   "g": "base",
+   "en": "Official FAQ",
+   "zh": "官网常见问题"
+  },
+  "https://github.com/mochimodev/mochimo/tree/bbbaceabe5c21b5d8a094cf34c050d28e4ae93f4": {
+   "g": "base",
+   "en": "Mainnet node code",
+   "zh": "主网节点代码"
+  },
+  "https://github.com/adequatelimited/Tawara-wallet/blob/HEAD/docs/THREAT_MODEL.md": {
+   "g": "use",
+   "en": "Tawara wallet threat model",
+   "zh": "Tawara 钱包的风险和防护清单"
+  }
+ },
+ "qrl": {
+  "https://github.com/theQRL/go-qrllib/blob/main/README.md": {
+   "g": "sig",
+   "en": "QRL library offers ML-DSA-87, XMSS",
+   "zh": "QRL 密码库支持 ML-DSA-87 等签名"
+  },
+  "https://github.com/theQRL/go-qrl/blob/7fc537503648d6008f36ab9a8e34bd8ced1c2733/crypto/pqcrypto/crypto.go#L40": {
+   "g": "sig",
+   "en": "go-qrl verifies ML-DSA-87 signatures",
+   "zh": "新版节点代码用 ML-DSA-87 验签"
+  },
+  "https://github.com/theQRL/qrllib": {
+   "g": "sig",
+   "en": "QRL 1.x library uses XMSS",
+   "zh": "QRL 1.x 密码库，用 XMSS"
+  },
+  "https://docs.theqrl.org/build/fundamentals/ots-keys": {
+   "g": "use",
+   "en": "Each XMSS key index signs once",
+   "zh": "XMSS 每个密钥序号只能签一次"
+  }
+ },
+ "tidecoin": {
+  "https://github.com/tidecoin/tidecoin/blob/master/doc/managing-wallets.md": {
+   "g": "use",
+   "en": "How to back up wallets",
+   "zh": "钱包创建、备份和加密方法"
+  }
+ },
+ "abelian": {
+  "https://api.pqabelian.io/v2/block/detail?height=300000": {
+   "g": "step",
+   "en": "Data for mainnet block 300000",
+   "zh": "主网第 300000 块的数据"
+  },
+  "https://github.com/pqabelian/aips": {
+   "g": "base",
+   "en": "All improvement proposals",
+   "zh": "改进提案都在这里"
+  },
+  "https://community.pqabelian.io/en/learn/abel-tokenomics": {
+   "g": "base",
+   "en": "ABEL supply and block rewards",
+   "zh": "ABEL 总量和出块奖励"
+  },
+  "https://community.pqabelian.io/en/learn/post-quantum-cryptography.md": {
+   "g": "sig",
+   "en": "Transactions use custom lattice signatures",
+   "zh": "交易用自研格基签名授权"
+  },
+  "https://www.pqabelian.io/blog/qday-building-the-bridge-to-a-post-quantum-future": {
+   "g": "news",
+   "en": "2024 post introducing Abelian's QDAY",
+   "zh": "Abelian 2024 年介绍 QDAY 计划"
+  }
+ },
+ "cellframe": {
+  "https://cellframe.net/blog/ama-with-ceo-dmitry-gerasimov-july-13-2023/": {
+   "g": "news",
+   "en": "CEO Q&A of July 2023",
+   "zh": "2023 年 7 月 CEO 问答"
+  },
+  "https://www.fireblocks.com/blog/shipovnik-signature-forgery-discovered": {
+   "g": "sig",
+   "en": "Fireblocks: Shipovnik signatures can be forged",
+   "zh": "Fireblocks：Shipovnik 签名可被伪造"
+  },
+  "https://github.com/demlabs-cellframe/dap-sdk/blob/36ae0a27058cbf461d0747f6d62e6e5a599598e2/crypto/src/dap_enc_sphincsplus.c": {
+   "g": "sig",
+   "en": "SPHINCS+ code defaults to SHA2-128f",
+   "zh": "SPHINCS+ 代码默认用 SHA2-128f"
+  },
+  "https://web.archive.org/web/20260608142610/https://cellframe.net/faq/": {
+   "g": "base",
+   "en": "Archived copy of official FAQ",
+   "zh": "官网常见问题的存档"
+  },
+  "https://web.archive.org/web/20260608144931/https://cellframe.net/blog/what-is-cf-20-quantum-resistant-token-standard-in-cellframe-ecosystem/": {
+   "g": "base",
+   "en": "Archived introduction to CF-20 tokens",
+   "zh": "CF-20 代币标准介绍的存档"
+  },
+  "https://cellframe.medium.com/ama-with-dmitry-gerasimov-february-26-2026-5816917a7f7e": {
+   "g": "news",
+   "en": "CEO Q&A of February 2026",
+   "zh": "2026 年 2 月 CEO 问答"
+  }
+ },
+ "quantumcoin": {
+  "https://github.com/quantumcoinproject/quantum-coin-go/releases/tag/v2.0.84": {
+   "g": "base",
+   "en": "Node release v2.0.84",
+   "zh": "节点版本 v2.0.84 的发布页"
+  },
+  "https://github.com/quantumcoinproject/qcip": {
+   "g": "base",
+   "en": "All improvement proposals",
+   "zh": "改进提案都在这里"
+  },
+  "https://quantumcoin.org/faq.html": {
+   "g": "sig",
+   "en": "FAQ describes hybrid post-quantum signatures",
+   "zh": "常见问题写明用混合抗量子签名"
+  },
+  "https://github.com/quantumcoinproject/quantum-coin-go/blob/v2.0.84/README.md#L103": {
+   "g": "sig",
+   "en": "Default signing: Ed25519 plus ML-DSA",
+   "zh": "默认签名用 Ed25519 加 ML-DSA"
+  }
+ },
+ "neptune-cash": {
+  "https://github.com/Neptune-Crypto/nips": {
+   "g": "base",
+   "en": "All improvement proposals",
+   "zh": "改进提案都在这里"
+  },
+  "https://docs.neptune.cash/print.html": {
+   "g": "sig",
+   "en": "Default locks use hash preimages",
+   "zh": "默认花费锁靠哈希原像"
+  },
+  "https://talk.neptune.cash/t/a-brief-history-of-neptune/250": {
+   "g": "news",
+   "en": "Mainnet launched February 2025",
+   "zh": "主网 2025 年 2 月上线"
+  }
+ },
+ "quantus": {
+  "https://neodyme.io/reports/Quantus_Dilithium_HDWallet.pdf": {
+   "g": "use",
+   "en": "Neodyme audited Dilithium and HDWallet",
+   "zh": "Neodyme 审计 Dilithium 和 HD 钱包"
+  },
+  "https://www.quantus.com/roadmap/": {
+   "g": "next",
+   "en": "Roadmap: mainnet live Q3 2026",
+   "zh": "路线图写主网 2026 三季度上线"
+  },
+  "https://github.com/Quantus-Network/improvement-proposals": {
+   "g": "base",
+   "en": "All improvement proposals",
+   "zh": "改进提案都在这里"
+  },
+  "https://www.quantus.com/whitepaper/": {
+   "g": "sig",
+   "en": "Whitepaper: ML-DSA signs all transactions",
+   "zh": "白皮书：所有交易用 ML-DSA"
+  },
+  "https://github.com/Quantus-Network/quantus-apps/blob/main/quantus_sdk/lib/src/extensions/dilithium_scheme_extension.dart": {
+   "g": "sig",
+   "en": "New accounts default to ML-DSA-87",
+   "zh": "钱包新账户默认用 ML-DSA-87"
+  },
+  "https://github.com/Quantus-Network/chain/blob/2415b81dff11033dbdaeef1a37e7a572cb58282c/primitives/dilithium-crypto/src/types.rs#L75": {
+   "g": "sig",
+   "en": "Chain signature types include SLH-DSA",
+   "zh": "链上签名类型含 SLH-DSA"
+  },
+  "https://github.com/Quantus-Network/chain/blob/main/pallets/reversible-transfers/README.md": {
+   "g": "use",
+   "en": "High-security transfers can be cancelled",
+   "zh": "转账可设延迟、可取消的账户"
+  },
+  "https://github.com/Quantus-Network/quantus-cli/blob/main/README.md": {
+   "g": "use",
+   "en": "CLI wallet uses Dilithium",
+   "zh": "命令行钱包用 Dilithium 签名"
+  }
+ },
+ "qtcchain": {
+  "https://github.com/qtcchain/qtc/blob/0fcae58a017b10d5c0a5793cef39373bca0898c1/src/validation.cpp#L6862-L6868": {
+   "g": "step",
+   "en": "FIPS-205 SLH-DSA activates by height",
+   "zh": "到指定高度后按 FIPS-205 验签"
+  },
+  "https://github.com/qtcchain/qtc/blob/0fcae58a017b10d5c0a5793cef39373bca0898c1/src/script/interpreter.cpp#L403": {
+   "g": "sig",
+   "en": "Consensus rejects ECDSA and Schnorr",
+   "zh": "共识拒绝 ECDSA 和 Schnorr 签名"
+  }
+ },
+ "soqucoin": {
+  "https://soqu.org/security": {
+   "g": "sig",
+   "en": "Every transaction uses ML-DSA-44",
+   "zh": "每笔交易用 ML-DSA-44 签名"
+  },
+  "https://github.com/soqucoin/soqucoin/blob/68b3ed073fada6ffcdef119f27a7b5bceb2ac7c6/src/chainparams.cpp#L372-L415": {
+   "g": "step",
+   "en": "Mainnet activates Dilithium scripts at 131000",
+   "zh": "主网 131000 高度启用 Dilithium 脚本"
+  },
+  "https://github.com/soqucoin/soqtec/blob/0f2399262c91e5c3715aabc24d3221e8006604c9/README.md#soqushield-mobile-bridge": {
+   "g": "use",
+   "en": "Post-quantum custody software, demo only",
+   "zh": "跨链托管软件，只做过演示"
+  }
+ },
+ "qanplatform": {
+  "https://learn.qanplatform.com/audits/qan-xlink-audit": {
+   "g": "use",
+   "en": "Hacken audited the XLINK protocol",
+   "zh": "XLINK 签名协议通过 Hacken 审计"
+  }
+ },
+ "bitcoin-cash": {
+  "https://github.com/bitjson/quantumroot/blob/4c512ad16c04aac68defd99ae8e4afd742c06196/test-suite/lm-ots.ts": {
+   "g": "sig",
+   "en": "Test code for LM-OTS signatures",
+   "zh": "一次性哈希签名 LM-OTS 测试代码"
+  }
+ },
+ "litecoin": {
+  "https://github.com/litecoin-project/lips/blob/master/lip-0003.mediawiki": {
+   "g": "next",
+   "en": "MWEB draft includes quantum switch",
+   "zh": "MWEB 草案提到量子威胁时切换"
+  },
+  "https://github.com/litecoin-project/lips/blob/master/lip-0004.mediawiki": {
+   "g": "base",
+   "en": "Draft for one-sided MWEB transactions",
+   "zh": "MWEB 单边转账的草案"
+  },
+  "https://github.com/litecoin-project/litecoin/pull/1084": {
+   "g": "base",
+   "en": "MWEB doc updates, merged",
+   "zh": "MWEB 技术文档更新，已合并"
+  }
+ },
+ "ethereum-classic": {
+  "https://github.com/ethereumclassic/ECIPs/blob/master/_specs/ecip-1130.md": {
+   "g": "next",
+   "en": "Draft Bastion upgrade, no block",
+   "zh": "Bastion 升级草案，区块未定"
+  },
+  "https://github.com/classix-dev/skinnyCAT": {
+   "g": "use",
+   "en": "Unaudited post-quantum payment demo",
+   "zh": "抗量子支付演示，未审计"
+  }
+ },
+ "dash": {
+  "https://github.com/dashpay/dips": {
+   "g": "base",
+   "en": "All improvement proposals",
+   "zh": "改进提案都在这里"
+  },
+  "https://github.com/dashpay/platform/pull/6582": {
+   "g": "sig",
+   "en": "Merged: composite post-quantum keys on Platform",
+   "zh": "Platform 地址支持组合密钥，已合并"
+  },
+  "https://github.com/dashpay/dash/pull/8422": {
+   "g": "step",
+   "en": "Post-quantum output spending code merged",
+   "zh": "花费抗量子输出的共识代码已合并"
+  }
+ },
+ "kaspa": {
+  "https://github.com/kaspanet/kips/blob/master/kip-0016.md": {
+   "g": "base",
+   "en": "ZK verification opcode KIP, active",
+   "zh": "零知识证明验证操作码提案，已生效"
+  },
+  "https://github.com/kaspanet/rusty-kaspa/issues/767": {
+   "g": "news",
+   "en": "Developers call quantum work low-priority",
+   "zh": "开发者称抗量子暂不优先"
+  },
+  "https://research.kas.pa/t/kip-22-pay-to-public-key-hash-via-p2sh/545": {
+   "g": "next",
+   "en": "Discussion thread for KIP-22 addresses",
+   "zh": "KIP-22 公钥哈希地址讨论帖"
+  },
+  "https://github.com/kaspanet/rusty-kaspa/blob/2cfe2daa322d17cc87ff1409ea9cfc53fb8fc3d0/consensus/core/src/config/params.rs": {
+   "g": "step",
+   "en": "Post-quantum on testnet 14, not mainnet",
+   "zh": "测试网 14 启用抗量子，主网未启用"
+  },
+  "https://github.com/kaspanet/rusty-kaspa/blob/08c686251478ae7523ed8b6d5c994fa3eecf3c54/consensus/core/src/config/params.rs#L666-L667": {
+   "g": "step",
+   "en": "Code keeps it off on mainnet",
+   "zh": "代码里主网设为不启用"
+  }
+ },
+ "near": {
+  "https://www.near.org/blog/introducing-top-level-accounts-and-recovery-keys-on-near": {
+   "g": "news",
+   "en": "NEAR launches accounts, recovery keys",
+   "zh": "主网推出顶级账户和恢复密钥"
+  }
+ },
+ "avalanche": {
+  "https://github.com/avalanche-foundation/ACPs": {
+   "g": "base",
+   "en": "All improvement proposals",
+   "zh": "改进提案都在这里"
+  },
+  "https://github.com/ava-labs/avalanchego": {
+   "g": "base",
+   "en": "Node code",
+   "zh": "节点代码"
+  },
+  "https://www.avalanche.com/quill": {
+   "g": "use",
+   "en": "Quill: post-quantum signing for multisig wallets",
+   "zh": "Quill 给多签钱包做抗量子签名"
+  }
+ },
+ "cosmos": {
+  "https://github.com/cosmos/cosmos-sdk/blob/0c3dd0e3eb5413ea86fddaa9e8fbe8c16fda815b/CHANGELOG.md": {
+   "g": "step",
+   "en": "Cosmos SDK adds ML-DSA-65 keys",
+   "zh": "Cosmos SDK 加入 ML-DSA-65 密钥"
+  },
+  "https://github.com/cosmos/gaia/blob/f4e63e3abe4a4ced05533ca572d344bf774a2cad/go.mod#L25": {
+   "g": "base",
+   "en": "Gaia uses Cosmos SDK v0.53.8",
+   "zh": "Hub 节点用 Cosmos SDK v0.53.8"
+  },
+  "https://github.com/cosmos/cosmos-sdk/issues/26954": {
+   "g": "news",
+   "en": "Issue: ML-DSA rotation reuses seed",
+   "zh": "报告：换 ML-DSA 密钥可能同种子"
+  }
+ },
+ "stellar": {
+  "https://github.com/stellar/stellar-docs/blob/5b2be57f924bde425ab4ee291d1877e809801dbe/docs/build/quantum-readiness/index.mdx": {
+   "g": "use",
+   "en": "Contract accounts can require ML-DSA",
+   "zh": "合约账户现在可要求 ML-DSA 签名"
+  },
+  "https://github.com/stellar/stellar-protocol/blob/d28dd0096313b8b0209d5975f478f30b493398d2/core/cap-0087.md": {
+   "g": "sig",
+   "en": "ML-DSA verification CAP, implemented",
+   "zh": "ML-DSA 验签函数提案，已实现"
+  },
+  "https://developers.stellar.org/docs/networks/audits/stellar-core": {
+   "g": "use",
+   "en": "Stellar Core audit reports",
+   "zh": "节点软件的历次审计报告"
+  },
+  "https://stellar.org/quantum-readiness": {
+   "g": "step",
+   "en": "Smart accounts have post-quantum signatures",
+   "zh": "智能账户抗量子签名已上主网"
+  },
+  "https://developers.stellar.org/docs/build/quantum-readiness/choosing-a-setup": {
+   "g": "use",
+   "en": "Choosing an ML-DSA setup",
+   "zh": "怎样给合约账户选 ML-DSA 方案"
+  }
+ },
+ "ton": {
+  "https://github.com/ton-blockchain/ton/releases/tag/v2026.11": {
+   "g": "step",
+   "en": "TON v2026.11 release notes",
+   "zh": "节点版本 2026.11 的发布说明"
+  }
+ },
+ "sui": {
+  "https://github.com/MystenLabs/sui/releases/tag/mainnet-v1.84.2": {
+   "g": "step",
+   "en": "Mainnet hotfix, protocol stays 142",
+   "zh": "主网紧急修复版，协议仍是 142"
+  },
+  "https://docs.sui.io/develop/transactions/transaction-auth/address-aliases": {
+   "g": "use",
+   "en": "Addresses can switch to ML-DSA-65",
+   "zh": "老地址可换用 ML-DSA-65 密钥"
+  }
+ },
+ "hedera": {
+  "https://github.com/hiero-ledger/hiero-consensus-node/issues/24840": {
+   "g": "next",
+   "en": "Investigating post-quantum TLS",
+   "zh": "调研节点通信的抗量子 TLS"
+  },
+  "https://github.com/hiero-ledger/hiero-consensus-node/pull/25325": {
+   "g": "next",
+   "en": "Proposes post-quantum TLS research doc",
+   "zh": "提议加入抗量子 TLS 调研文档"
+  }
+ },
+ "canton-network": {
+  "https://canton.foundation/canton-network-fast-tracks-its-first-post-quantum-upgrade-for-onchain-finance/": {
+   "g": "news",
+   "en": "Announces coming ML-DSA-65 support",
+   "zh": "宣布钱包和验证者将支持 ML-DSA-65"
+  }
+ },
+ "bittensor": {
+  "https://github.com/RaoFoundation/subtensor/releases": {
+   "g": "base",
+   "en": "Release notes of every version",
+   "zh": "每个节点版本的发布说明"
+  },
+  "https://www.bittensor.com/docs/guides/post-quantum": {
+   "g": "use",
+   "en": "Blocks use post-quantum keys; wallets don't",
+   "zh": "出块已用抗量子签名，钱包另算"
+  },
+  "https://github.com/RaoFoundation/subtensor/blob/1291cbb03b1b970f7f95412190b6acfa5a2b7231/common/src/pq_signature.rs#L18": {
+   "g": "sig",
+   "en": "Code has ML-DSA-65, SLH-DSA signatures",
+   "zh": "代码含 ML-DSA-65 和 SLH-DSA 签名类型"
+  }
+ },
+ "cronos": {
+  "https://github.com/crypto-org-chain/cronos/blob/63f2d11859c67885920df88259f56e06f274d546/docs/migrations/v1.8-to-v1.9.md": {
+   "g": "next",
+   "en": "v1.9 guide prepares for ML-DSA-65",
+   "zh": "v1.9 升级指南为 ML-DSA-65 留位"
+  },
+  "https://github.com/crypto-org-chain/chain-main": {
+   "g": "base",
+   "en": "Node code",
+   "zh": "节点代码"
+  },
+  "https://github.com/crypto-org-chain/cronos": {
+   "g": "base",
+   "en": "Node code",
+   "zh": "节点代码"
+  },
+  "https://rest.mainnet.crypto.org/cosmos/gov/v1/proposals/38": {
+   "g": "news",
+   "en": "Proposal 38 passed: burn 50B CRO",
+   "zh": "提案 38 通过：销毁 500 亿 CRO，停增发"
+  }
+ },
+ "mantle": {
+  "https://github.com/mantle-xyz/mantle-v2": {
+   "g": "base",
+   "en": "Node code",
+   "zh": "节点代码"
+  }
+ },
+ "injective": {
+  "https://github.com/InjectiveFoundation/injective-core/releases/tag/v1.21.1-1796733962": {
+   "g": "news",
+   "en": "v1.21.1 upgrades mainnet and testnet",
+   "zh": "v1.21.1 版主网和测试网升级"
+  }
+ },
+ "pi-network": {
+  "https://github.com/PiNetwork/PiRC": {
+   "g": "base",
+   "en": "All improvement proposals",
+   "zh": "改进提案都在这里"
+  },
+  "https://stellar.org/blog/developers/introducing-bell-protocol-30-on-stellar": {
+   "g": "next",
+   "en": "Stellar Bell proposes post-quantum signature verification",
+   "zh": "Stellar Bell 升级提议让合约验抗量子签名"
+  }
+ },
+ "stacks": {
+  "https://github.com/stacksgov/sips": {
+   "g": "base",
+   "en": "All improvement proposals",
+   "zh": "改进提案都在这里"
+  },
+  "https://forum.stacks.org/t/19385": {
+   "g": "next",
+   "en": "Post-quantum upgrade targets March 31, 2027",
+   "zh": "Stacks 抗量子升级目标：2027 年 3 月 31 日"
+  }
+ },
+ "x-layer": {
+  "https://crypto-economy.com/okxs-x-layer-brings-quantum-proof-signatures-to-mainnet/": {
+   "g": "step",
+   "en": "Press: mainnet verifies post-quantum signatures",
+   "zh": "媒体：主网能验抗量子签名"
+  }
+ },
+ "pearl": {
+  "https://github.com/pearl-research-labs/pearl/pull/137": {
+   "g": "step",
+   "en": "Merged: post-quantum XMSS module README",
+   "zh": "XMSS 抗量子签名模块补说明文档，已合并"
+  },
+  "https://github.com/pearl-research-labs/pearl/issues/389": {
+   "g": "news",
+   "en": "Open bug: XMSS last index fails",
+   "zh": "问题单：XMSS 最后一个序号签名验不过"
+  }
+ },
+ "splendor-quantum": {
+  "https://github.com/Splendor-Protocol/splendor-quantum-blockchain/blob/9321102e9f19d480d94adb68a6cdc1eafc00ede9/core/authpolicy/policy.go#L54-L110": {
+   "g": "sig",
+   "en": "Validator admission needs ML-DSA and SLH-DSA",
+   "zh": "验证者准入要 ML-DSA 和 SLH-DSA 两种签名"
+  }
+ },
+ "qbit": {
+  "https://csrc.nist.gov/pubs/fips/205/final": {
+   "g": "sig",
+   "en": "NIST final standard for SLH-DSA",
+   "zh": "NIST 正式发布 SLH-DSA 标准 FIPS 205"
+  },
+  "https://csrc.nist.gov/pubs/sp/800/230/ipd": {
+   "g": "sig",
+   "en": "NIST draft adds limited-use SLH-DSA parameters",
+   "zh": "NIST 草案：限签名次数的 SLH-DSA 新参数"
+  }
+ },
+ "discrete": {
+  "https://github.com/discretecoin/discrete/commit/95271fc6b72a434014c53308f2820553417527e3": {
+   "g": "use",
+   "en": "walletd stops if local chain fails",
+   "zh": "walletd 打不开本地链就停止"
+  }
+ },
+ "dilithion": {
+  "https://github.com/dilithion/dilithion/releases/tag/v4.5.1": {
+   "g": "news",
+   "en": "v4.5.1 mandatory security update, details withheld",
+   "zh": "v4.5.1 必须更新，细节暂不公开"
+  },
+  "https://github.com/dilithion/dilithion/commit/2afb0e96b064741fa2bfb92d5b9b8c0e61734769": {
+   "g": "base",
+   "en": "Tests now skip busy ports",
+   "zh": "测试改为跳过被占用端口"
+  },
+  "https://www.dilithion.org/wallet.html?mode=light": {
+   "g": "use",
+   "en": "Web wallet keeps keys in browser",
+   "zh": "网页钱包：密钥留在浏览器"
+  }
+ },
+ "parano1d": {
+  "https://github.com/ignotusnemo/parano1d": {
+   "g": "base",
+   "en": "Node code",
+   "zh": "节点代码"
+  },
+  "https://github.com/ignotusnemo/parano1d/blob/bf9175a2aa8a95998e8b25c8ae9ce7ac03eed1f2/docs/concepts/signatureless-ownership.md": {
+   "g": "sig",
+   "en": "Spending uses zero-knowledge proof, no signature",
+   "zh": "花币不用签名，用零知识证明"
+  },
+  "https://eprint.iacr.org/2025/1893": {
+   "g": "sig",
+   "en": "Paper on the Poseidon2b hash",
+   "zh": "Poseidon2b 哈希函数的设计论文"
+  },
+  "https://github.com/ignotusnemo/parano1d/blob/main/docs/wallet/index.md": {
+   "g": "use",
+   "en": "Native wallet runs a full node",
+   "zh": "原生钱包本身就是完整节点应用"
+  },
+  "https://github.com/ignotusnemo/parano1d/blob/main/docs/wallet/backup-recovery.md": {
+   "g": "use",
+   "en": "Back up master secret, receipts separately",
+   "zh": "主密钥和收据要分开备份"
+  }
+ },
+ "aere-network": {
+  "https://aere.network/press-release-post-quantum-identity.html": {
+   "g": "step",
+   "en": "Team: mainnet has post-quantum transactions",
+   "zh": "官方称主网启用抗量子身份和交易"
+  }
+ },
+ "qorechain": {
+  "https://github.com/qorechain/qorechain-core/releases/tag/v3.2.8": {
+   "g": "news",
+   "en": "v3.2.8 reached mainnet on November 18",
+   "zh": "v3.2.8 版于 11 月 18 日上主网"
+  },
+  "https://github.com/qorechain/qorechain-docs/blob/main/docs/architecture/tokenomics.md": {
+   "g": "base",
+   "en": "QOR supply, emission and burns",
+   "zh": "QOR 代币供应量和销毁机制"
+  },
+  "https://github.com/qorechain/qorechain-docs/blob/main/docs/getting-started/wallet-setup.md": {
+   "g": "use",
+   "en": "QoreX transfers use hybrid post-quantum signatures",
+   "zh": "QoreX 原生转账用混合抗量子签名"
+  },
+  "https://api.qore.host/qorechain/pqc/v1/params": {
+   "g": "sig",
+   "en": "Mainnet requires hybrid signatures, Dilithium5 default",
+   "zh": "主网要求混合签名，默认 Dilithium5"
+  }
+ },
+ "minima": {
+  "https://github.com/minima-global/Minima": {
+   "g": "base",
+   "en": "Node code",
+   "zh": "节点代码"
+  },
+  "https://docs.minima.global/docs/run-a-node/minima-core": {
+   "g": "base",
+   "en": "Official node client runs just chain",
+   "zh": "Minima Core 是只跑链的官方节点"
+  }
+ },
+ "quantaureum": {
+  "https://github.com/Quantaureum/qau/blob/main/sdks/DERIVATION.md": {
+   "g": "sig",
+   "en": "Mnemonic derives Dilithium3 keys and addresses",
+   "zh": "助记词派生 Dilithium3 密钥和地址"
+  }
+ },
+ "filecoin": {
+  "https://github.com/filecoin-project/lotus": {
+   "g": "base",
+   "en": "Node code",
+   "zh": "节点代码"
+  }
+ },
+ "vechain": {
+  "https://github.com/vechain/VIPs": {
+   "g": "base",
+   "en": "All improvement proposals",
+   "zh": "改进提案都在这里"
+  },
+  "https://github.com/vechain/docs": {
+   "g": "base",
+   "en": "Official docs source code",
+   "zh": "官方文档源码"
+  }
+ },
+ "aptos": {
+  "https://github.com/aptos-foundation/AIPs/commit/6d5186529c796c724df69524aec2d3e3a94bc70f": {
+   "g": "step",
+   "en": "AIP-137 post-quantum accounts marked accepted",
+   "zh": "AIP-137 抗量子账户提案改为已接受"
+  },
+  "https://archive.testnet.aptoslabs.com/v1/blocks/by_version/862330278": {
+   "g": "step",
+   "en": "Testnet block containing version 862330278",
+   "zh": "测试网版本 862330278 所在区块及时间"
+  },
+  "https://github.com/aptos-foundation/mainnet-proposals/blob/db6c64f90f279b48a172dd1fe4e964b56ff8e2e7/metadata/2026-12-16-enable-slh-dsa-sha2-128s/enable-slh-dsa-sha2-128s.json": {
+   "g": "next",
+   "en": "Mainnet proposal to enable SLH-DSA signatures",
+   "zh": "主网提案：启用 SLH-DSA 签名"
+  },
+  "https://petra.app/faq": {
+   "g": "use",
+   "en": "Restoring post-quantum accounts needs Petra Mobile",
+   "zh": "抗量子账户要用支持的 Petra Mobile 恢复"
+  },
+  "https://petra.app/docs/use": {
+   "g": "use",
+   "en": "Petra Extension cannot restore post-quantum accounts",
+   "zh": "Petra 浏览器扩展恢复不了抗量子账户"
+  },
+  "https://fullnode.mainnet.aptoslabs.com/v1": {
+   "g": "base",
+   "en": "Mainnet node status and version",
+   "zh": "主网节点当前状态和版本"
+  },
+  "https://github.com/aptos-labs/aptos-core/pull/21331": {
+   "g": "use",
+   "en": "Proposed CLI migration to post-quantum accounts",
+   "zh": "提议命令行迁移到抗量子混合账户"
+  }
+ },
+ "celestia": {
+  "https://github.com/celestiaorg/celestia-app": {
+   "g": "base",
+   "en": "Node code",
+   "zh": "节点代码"
+  }
+ },
+ "bittorrent-chain": {
+  "https://github.com/bttcprotocol/delivery": {
+   "g": "base",
+   "en": "Node code",
+   "zh": "节点代码"
+  }
+ },
+ "bitcoin-sv": {
+  "https://github.com/bsv-blockchain/bsv-wallet/pull/129": {
+   "g": "step",
+   "en": "Merged: vault uses RFC 8391 WOTS+",
+   "zh": "保险库改用 RFC 8391 WOTS+ 脚本，已合并"
+  },
+  "https://github.com/bsv-blockchain/ts-stack/pull/1970": {
+   "g": "step",
+   "en": "Merged: hybrid ECDSA plus WOTS+ template",
+   "zh": "新增 ECDSA 加 WOTS+ 混合脚本模板，已合并"
+  }
+ },
+ "terra-classic": {
+  "https://cosmos.network/blog/preparing-cosmos-stack-for-post-quantum-keys": {
+   "g": "next",
+   "en": "Cosmos post-quantum release due Q1 2027",
+   "zh": "Cosmos 计划 2027 年一季度发抗量子版"
+  }
+ },
+ "tezos": {
+  "https://gitlab.com/tezos/tezos/-/blob/master/docs/protocols/025_ushuaia.rst": {
+   "g": "step",
+   "en": "ML-DSA-44 in protocol, off on mainnet",
+   "zh": "协议加入 ML-DSA-44，主网默认关闭"
+  },
+  "https://research-development.nomadic-labs.com/vienna-heads-up.html": {
+   "g": "next",
+   "en": "Vienna proposal plans post-quantum signatures",
+   "zh": "Tezos 拟提交 Vienna 提案加抗量子签名"
+  },
+  "https://quantumnet.pqpark.dal.nomadic-labs.com/": {
+   "g": "step",
+   "en": "Post-quantum testnet quantumnet connection info",
+   "zh": "抗量子测试网 quantumnet 的接入信息"
+  }
+ },
+ "sei": {
+  "https://github.com/sei-protocol/sei-docs": {
+   "g": "base",
+   "en": "Official docs source code",
+   "zh": "官方文档源码"
+  }
+ },
+ "plasma": {
+  "https://www.plasma.org/docs/get-started/xpl/mica-whitepaper": {
+   "g": "base",
+   "en": "XPL MiCA whitepaper",
+   "zh": "XPL 代币的 MiCA 白皮书"
+  }
+ },
+ "gnosis": {
+  "https://forum.gnosis.io/t/12894": {
+   "g": "next",
+   "en": "Proposal: $37,500 post-quantum key prep",
+   "zh": "提议花 37,500 美元准备抗量子密钥迁移"
+  }
+ },
+ "monad": {
+  "https://github.com/category-labs/monad-bft": {
+   "g": "base",
+   "en": "Node code",
+   "zh": "节点代码"
+  },
+  "https://docs.monad.xyz": {
+   "g": "base",
+   "en": "Developer docs list a post-quantum page",
+   "zh": "开发者文档首页，目录含抗量子页"
+  },
+  "https://www.category.xyz/team": {
+   "g": "base",
+   "en": "Category Labs team list",
+   "zh": "Category Labs 团队成员名单"
+  },
+  "https://github.com/monad-xyz/MIPs/pull/129": {
+   "g": "base",
+   "en": "Merged: SLH-DSA precompile moves to 0x1003",
+   "zh": "SLH-DSA 预编译地址改为 0x1003，已合并"
+  }
+ },
+ "ozone-chain": {
+  "https://ozonechain.io/post-quantum-cryptography/": {
+   "g": "sig",
+   "en": "Claims lattice cryptography between nodes",
+   "zh": "项目称节点间通信用格密码"
+  },
+  "https://github.com/Ozone-chain/Ozonechain": {
+   "g": "base",
+   "en": "Node code, forked from Besu",
+   "zh": "节点代码，分叉自 Besu"
+  }
+ },
+ "thorchain": {
+  "https://blog.thorchain.org/soda-labs-on-thorchains-real-crypto-risk-and-its-post-quantum-path": {
+   "g": "use",
+   "en": "Soda Labs: post-quantum TSS ~6 signers",
+   "zh": "Soda Labs：抗量子 TSS 约 6 人签名"
+  },
+  "https://gitlab.com/thorchain/thornode/-/releases/v3.22.0": {
+   "g": "base",
+   "en": "Node release 3.22.0",
+   "zh": "节点版本 3.22.0 的发布页"
+  }
+ },
+ "decred": {
+  "https://github.com/decred/dcrdocs/blob/master/docs/research/elliptic-curve-signature-algorithms.md": {
+   "g": "sig",
+   "en": "Soft fork can add post-quantum signatures",
+   "zh": "Decred 称可软分叉加抗量子签名"
+  }
+ },
+ "conflux": {
+  "https://net8888cfx.confluxscan.org": {
+   "g": "base",
+   "en": "Block explorer of the development network",
+   "zh": "开发网的区块浏览器"
+  }
+ },
+ "soon": {
+  "https://forum.soon.foundation": {
+   "g": "base",
+   "en": "SOON governance forum and proposals",
+   "zh": "SOON 治理论坛和提案列表"
+  }
+ },
+ "adi": {
+  "https://docs.adi.foundation/adi-networks/adi-mainnet": {
+   "g": "base",
+   "en": "Mainnet chain ID and RPC",
+   "zh": "主网 Chain ID 和节点地址"
+  }
+ },
+ "iota": {
+  "https://github.com/iotaledger/IIPs": {
+   "g": "base",
+   "en": "All improvement proposals",
+   "zh": "改进提案都在这里"
+  },
+  "https://github.com/iotaledger/iota/pull/14017": {
+   "g": "step",
+   "en": "Merged: testnet enables SmartAccounts",
+   "zh": "测试网启用 SmartAccounts，已合并"
+  },
+  "https://blog.iota.org/chrysalis-update-december-11/": {
+   "g": "sig",
+   "en": "Plan: move from W-OTS to Ed25519",
+   "zh": "IOTA 计划从 W-OTS 换成 Ed25519"
+  },
+  "https://blog.iota.org/chrysalis-network-migration-release-date/": {
+   "g": "news",
+   "en": "Token migration starts April 21, 2021",
+   "zh": "IOTA 代币迁移定于 2021 年 4 月 21 日"
+  }
+ },
+ "arweave": {
+  "https://docs.arweave.org/developers/llms.txt": {
+   "g": "sig",
+   "en": "Developer docs index lists ECDSA keys",
+   "zh": "开发者文档目录，列有 ECDSA 密钥页"
+  }
+ },
+ "genoryn": {
+  "https://genoryn.io/v1/info": {
+   "g": "sig",
+   "en": "Mainnet: zk-STARK spends, ML-KEM encryption",
+   "zh": "主网用 zk-STARK 花币证明和 ML-KEM 加密"
+  },
+  "https://github.com/genoryn/genoryn/releases/tag/v1.0.0": {
+   "g": "step",
+   "en": "1.0.0 launches mainnet with post-quantum cryptography",
+   "zh": "1.0.0 版启动主网，用抗量子密码"
+  },
+  "https://github.com/genoryn/genoryn/releases/tag/v1.0.65": {
+   "g": "news",
+   "en": "1.0.65: every wallet runs a node",
+   "zh": "1.0.65 版：每个钱包都是节点"
+  },
+  "https://github.com/genoryn/genoryn/blob/main/CRYPTOGRAPHIC_AGILITY.md": {
+   "g": "sig",
+   "en": "Cryptographic agility design in 1.0.82",
+   "zh": "1.0.82 版的密码算法可替换设计"
+  },
+  "https://github.com/genoryn/genoryn/blob/6b985fa038fdfb6f05c98cfe3745b85e74b8460c/README.md#L389-L390": {
+   "g": "sig",
+   "en": "Spends prove key knowledge with zk-STARK",
+   "zh": "花币靠 zk-STARK 证明知道密钥"
+  }
+ },
+ "neptune-privacy": {
+  "https://api.coingecko.com/api/v3/coins/neptune-privacy": {
+   "g": "base",
+   "en": "CoinGecko tags it post-quantum",
+   "zh": "CoinGecko 把它归为抗量子"
+  },
+  "https://github.com/neptuneprivacy/xnt-core/releases/tag/v0.1.0": {
+   "g": "news",
+   "en": "v0.1.0 ships node, CLI, dashboard",
+   "zh": "v0.1.0 版发布节点、命令行和面板程序"
+  },
+  "https://github.com/neptuneprivacy/xnt-core/releases/tag/v0.3.2": {
+   "g": "news",
+   "en": "v0.3.2 fixes mining, mempool, wallet issues",
+   "zh": "v0.3.2 修复挖矿、交易池和钱包扫描问题"
+  },
+  "https://github.com/neptuneprivacy/xnt-core/blob/main/xnt-core/src/state/wallet/address/generation_address.rs": {
+   "g": "sig",
+   "en": "Generation addresses use lattice-KEM encryption",
+   "zh": "Generation 地址用格密钥加密收款信息"
+  },
+  "https://github.com/neptuneprivacy/xnt-core/blob/main/xnt-core/src/state/wallet/address/viewing_address.rs": {
+   "g": "sig",
+   "en": "Code that derives viewing addresses",
+   "zh": "查看地址怎么算的代码"
+  },
+  "https://leviathandev.neptune.io/docs/build/clients/rust-client/cli/": {
+   "g": "use",
+   "en": "Layer-2 Leviathan CLI defaults to Falcon-512",
+   "zh": "二层 Leviathan 的命令行默认用 Falcon-512"
+  }
+ },
+ "stable": {
+  "https://docs.stable.xyz/en/reference/tokenomics": {
+   "g": "base",
+   "en": "STABLE supply 100 billion, allocation",
+   "zh": "STABLE 总量 1000 亿和分配"
+  },
+  "https://docs.stable.xyz/en/reference/mainnet-information": {
+   "g": "base",
+   "en": "Mainnet chain ID and RPC",
+   "zh": "主网 Chain ID 和节点地址"
+  },
+  "https://docs.stable.xyz/en/explanation/tech-overview": {
+   "g": "base",
+   "en": "Mainnet runs v1.8.0, Ethereum-compatible",
+   "zh": "主网运行 v1.8.0 版，兼容以太坊工具"
+  }
+ },
+ "fetch-ai": {
+  "https://network.fetch.ai/docs/guides/ledger/references/active-networks": {
+   "g": "base",
+   "en": "Mainnet and testnet parameters, versions",
+   "zh": "主网和测试网的参数与版本"
+  },
+  "https://github.com/fetchai/fetchd/blob/master/docs/docs/live-networks.md": {
+   "g": "base",
+   "en": "Mainnet fetchhub-4 parameters and endpoints",
+   "zh": "主网 fetchhub-4 参数和节点地址"
+  },
+  "https://github.com/cosmos/chain-registry/blob/master/fetchhub/chain.json": {
+   "g": "base",
+   "en": "Registry recommends v0.10.5 for mainnet",
+   "zh": "登记表：主网推荐版本 v0.10.5"
+  }
+ },
+ "kite-2": {
+  "https://docs.gokite.ai/about/tokenomics": {
+   "g": "base",
+   "en": "Kite is an Ethereum-compatible PoS chain",
+   "zh": "Kite 是兼容以太坊的 PoS 链"
+  },
+  "https://docs.gokite.ai/kite-chain/7-kite-node/mainnet-network-information": {
+   "g": "base",
+   "en": "Mainnet chain ID and RPC",
+   "zh": "主网 Chain ID 和节点地址"
+  },
+  "https://docs.gokite.ai/kite-chain/1-getting-started/add-kite-tokens-external-wallet": {
+   "g": "use",
+   "en": "Ethereum wallets like MetaMask can connect",
+   "zh": "MetaMask 等以太坊钱包可接 Kite"
+  }
+ },
+ "kvanta5": {
+  "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/kernel/chainparams.cpp#L141": {
+   "g": "base",
+   "en": "Mainnet genesis and node parameters",
+   "zh": "主网创世区块和节点参数"
+  },
+  "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/consensus/tx_check.cpp": {
+   "g": "sig",
+   "en": "Outputs limited to P2QR or wrapped-P2SH",
+   "zh": "交易输出只许 P2QR 或封装 P2SH"
+  },
+  "https://kvanta5.org/explorer/api/block/225033": {
+   "g": "sig",
+   "en": "17-input transaction takes 124236 bytes",
+   "zh": "17 个输入的交易占 124236 字节"
+  },
+  "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/consensus/devfund.h": {
+   "g": "base",
+   "en": "21M dev fund, 21 staged unlocks",
+   "zh": "开发基金 2100 万币分 21 笔解锁"
+  },
+  "https://github.com/Kvanta-Organization/Kvanta5-Core/releases/tag/1.0.4": {
+   "g": "news",
+   "en": "1.0.4 hard fork switches to RandomX v2",
+   "zh": "1.0.4 版硬分叉换成 RandomX v2 挖矿"
+  }
+ },
+ "mercatura": {
+  "https://github.com/Mercatura-Official/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/src/wallet/wallet.cpp#L4029": {
+   "g": "sig",
+   "en": "Wallet issues only post-quantum addresses",
+   "zh": "钱包新地址只用抗量子类型"
+  },
+  "https://github.com/Mercatura-Official/Mercatura-Core/blob/master/doc/mercaweave-backup-recovery.md": {
+   "g": "use",
+   "en": "Stale backups miss deposits, repeat addresses",
+   "zh": "旧备份恢复可能漏收款、重发地址"
+  }
+ },
+ "asentum": {
+  "https://asentum.com/docs/concepts/post-quantum": {
+   "g": "sig",
+   "en": "ML-DSA-65 signs transactions and consensus",
+   "zh": "交易和共识签名都用 ML-DSA-65"
+  }
+ },
+ "retium": {
+  "https://retium.org/testnet": {
+   "g": "step",
+   "en": "Public testnet open; coins lack value",
+   "zh": "公开测试网已开放，测试币无价值"
+  },
+  "https://chromewebstore.google.com/detail/retium-wallet/hmhfghjamdacmjiphpkamkdoegpnbbfe": {
+   "g": "use",
+   "en": "Chrome wallet signs with ML-DSA-44",
+   "zh": "Chrome 钱包用 ML-DSA-44 签名"
+  }
+ },
+ "ritual": {
+  "https://tokenomics.ritualfoundation.org": {
+   "g": "base",
+   "en": "RITUAL token supply, allocation, unlocks",
+   "zh": "RITUAL 代币分配和解锁"
+  }
+ },
+ "q-bitx": {
+  "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/README.md#L218-L224": {
+   "g": "use",
+   "en": "Wallet command generates post-quantum addresses",
+   "zh": "钱包命令可生成抗量子地址"
+  },
+  "https://exchange.qbitx.org/base": {
+   "g": "use",
+   "en": "QBX to wQBX bridge is custodial",
+   "zh": "wQBX 跨链桥由项目方托管"
+  }
+ },
+ "pqch": {
+  "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/script/interpreter.cpp#L1962-L1967": {
+   "g": "sig",
+   "en": "Elliptic-curve scripts also require post-quantum signature",
+   "zh": "椭圆曲线脚本须同时验抗量子签名"
+  },
+  "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/wallet/wallet.cpp#L3831": {
+   "g": "sig",
+   "en": "Wallet creates only post-quantum P2MR addresses",
+   "zh": "钱包只建抗量子 P2MR 地址"
+  },
+  "https://t.me/s/pqch_official": {
+   "g": "next",
+   "en": "Mainnet tentatively March 15, 2027",
+   "zh": "主网暂定 2027 年 3 月 15 日"
+  },
+  "https://github.com/pqch-core/pqch/blob/v1.0.0/contrib/seeds/nodes_main.txt": {
+   "g": "base",
+   "en": "Mainnet seed node addresses",
+   "zh": "主网公共节点地址清单"
+  }
+ },
+ "verona": {
+  "https://github.com/cosmos/cosmos-sdk/blob/64fd208a11fb54f7ffdca1a1290c2cfbbc254e49/crypto/keyring/keyring.go#L213": {
+   "g": "sig",
+   "en": "SDK wallet supports ML-DSA-65 keys",
+   "zh": "SDK 钱包默认支持 ML-DSA-65"
+  },
+  "https://github.com/burnt-labs/xion/blob/b5ce16d26f9bd33a1d2631df36355a507a02c63b/go.mod#L43": {
+   "g": "base",
+   "en": "Node code uses Cosmos SDK v0.55.0",
+   "zh": "节点代码依赖 Cosmos SDK v0.55.0"
+  }
+ },
+ "zetaphy": {
+  "https://github.com/pospos191-alt/zetaphy/blob/372a5e6ab8d488d1496aee4b3c7c28457f5ba4a9/docs/SECURITY-CORE.md": {
+   "g": "next",
+   "en": "ECDSA cutoff needs vote, off now",
+   "zh": "投票启用后才拒绝 ECDSA，现默认关闭"
+  }
+ },
+ "quantum-bitcoin": {
+  "https://github.com/Rezamoradifar/Quantum-Bitcoin/blob/98e3b962ca2f7f99cdb384d9a74a14a657ba63c0/README.md": {
+   "g": "sig",
+   "en": "Experimental devnet verifies ML-DSA-87 signatures",
+   "zh": "实验开发网验 ML-DSA-87 签名"
+  },
+  "https://qbxchain.org/team": {
+   "g": "base",
+   "en": "One operator runs research testnet",
+   "zh": "研究测试网由单一运营方出块"
+  }
+ },
+ "nimiq": {
+  "https://nimiq.dev/protocol": {
+   "g": "base",
+   "en": "Albatross proof-of-stake consensus explained",
+   "zh": "Albatross 权益证明共识介绍"
+  },
+  "https://github.com/nimiq/core-rs-albatross/releases": {
+   "g": "base",
+   "en": "Release notes of every version",
+   "zh": "每个节点版本的发布说明"
+  }
+ },
+ "rime-network": {
+  "https://rime.network/llms.txt": {
+   "g": "sig",
+   "en": "Vaults need ML-DSA and SLH-DSA",
+   "zh": "保险库地址要 ML-DSA 和 SLH-DSA 两种签名"
+  }
+ },
+ "neural-engine-byte": {
+  "https://neuralenginebyte.org/#/explorer": {
+   "g": "base",
+   "en": "Block explorer",
+   "zh": "区块浏览器"
+  },
+  "https://github.com/SilasEigen/neb/blob/main/docs/mainnet.md": {
+   "g": "step",
+   "en": "Post-quantum locks from block 41940",
+   "zh": "主网区块 41940 起支持抗量子锁"
+  },
+  "https://github.com/SilasEigen/neb/blob/main/docs/testnet.md": {
+   "g": "base",
+   "en": "Testnet parameters and node setup",
+   "zh": "测试网参数和运行节点方法"
+  }
+ },
+ "sonic": {
+  "https://github.com/0xsoniclabs/sonic": {
+   "g": "base",
+   "en": "Node code",
+   "zh": "节点代码"
+  }
+ },
+ "zano": {
+  "https://blog.zano.org/zano-monthly-project-update-24-september-october-2026/": {
+   "g": "news",
+   "en": "Update links post-quantum roadmap post",
+   "zh": "月报提到抗量子路线图文章"
+  }
+ },
+ "mina": {
+  "https://minaprotocol.com/blog/mina-post-quantum-security-roadmap": {
+   "g": "next",
+   "en": "Official post-quantum roadmap post",
+   "zh": "官方博客的抗量子路线图"
+  },
+  "https://github.com/MinaProtocol/mina/blob/master/docs/specs/signatures/description.md": {
+   "g": "sig",
+   "en": "Draft spec: Schnorr over Pallas",
+   "zh": "签名规范草案：Pallas 曲线 Schnorr"
+  }
+ },
+ "btx": {
+  "https://github.com/btxchain/btx/blob/92c2a3dee5506cc10908a860c32967eec6884a00/src/kernel/chainparams.cpp#L745-L746": {
+   "g": "step",
+   "en": "Mainnet enforces P2MR-only outputs",
+   "zh": "主网只允许 P2MR 输出"
+  },
+  "https://github.com/btxchain/btx/blob/92c2a3dee5506cc10908a860c32967eec6884a00/doc/btx-validation-and-handover.md": {
+   "g": "news",
+   "en": "From 0.34.1, monetary changes need forks",
+   "zh": "0.34.1 起改货币规则要靠社区分叉"
+  },
+  "https://github.com/btxchain/btx/blob/92c2a3dee5506cc10908a860c32967eec6884a00/doc/btx-pqc-spec.md": {
+   "g": "sig",
+   "en": "ML-DSA-44 primary, SLH-DSA backup",
+   "zh": "用 ML-DSA-44，SLH-DSA 作备用"
+  },
+  "https://github.com/btxchain/btx/blob/92c2a3dee5506cc10908a860c32967eec6884a00/src/consensus/params.h#L922": {
+   "g": "step",
+   "en": "Shielded SLH-DSA starts at block 123,000",
+   "zh": "屏蔽交易的 SLH-DSA 从区块 123,000 启用"
+  },
+  "https://github.com/btxchain/btx/blob/main/doc/btx-key-management-guide.md": {
+   "g": "use",
+   "en": "Wallet key custody and backup",
+   "zh": "钱包密钥保管和备份指南"
+  }
+ },
+ "midstate": {
+  "https://github.com/ciphernom/midstate/blob/d7dab18d3b33ae3736208b5249b6435483a372a0/src/core/wots.rs": {
+   "g": "sig",
+   "en": "WOTS signature code, 576 bytes",
+   "zh": "WOTS 签名代码，每个 576 字节"
+  },
+  "https://github.com/ciphernom/midstate/blob/d7dab18d3b33ae3736208b5249b6435483a372a0/MANUAL.md": {
+   "g": "use",
+   "en": "WOTS addresses are single-use",
+   "zh": "WOTS 地址只能花一次"
+  },
+  "https://github.com/ciphernom/midstate/blob/main/MANUAL.md": {
+   "g": "use",
+   "en": "24-word phrase restores the wallet",
+   "zh": "钱包靠 24 个单词的助记词恢复"
+  },
+  "https://github.com/ciphernom/midstate/commit/2ae6b20608165d5e8e30ba3da523b3a3d3ba0184": {
+   "g": "news",
+   "en": "Version 2 reset to genesis",
+   "zh": "v2 版把链重置回创世区块"
+  }
+ },
+ "naoris": {
+  "https://www.naox.org/mica-compliance-white-paper": {
+   "g": "sig",
+   "en": "MiCA whitepaper describes ML-DSA-87 signatures",
+   "zh": "MiCA 白皮书：交易签名含 ML-DSA-87"
+  }
+ },
+ "blazar-bot-chain": {
+  "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/7e67347ac95d44added6d02e1717a46b108e80c5/crates/bbc-crypto/src/sig.rs#L86-L137": {
+   "g": "sig",
+   "en": "Two libraries must verify ML-DSA-65",
+   "zh": "验签代码：ML-DSA-65，两个库都要通过"
+  },
+  "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/7e67347ac95d44added6d02e1717a46b108e80c5/README.md#L16-L18": {
+   "g": "step",
+   "en": "Beta mainnet live, not audited",
+   "zh": "测试版主网已上线，未经独立审计"
+  },
+  "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/7e67347ac95d44added6d02e1717a46b108e80c5/docs/ML-DSA-PREMAINNET.md#L9-L12": {
+   "g": "use",
+   "en": "ML-DSA library lacks independent audit",
+   "zh": "ML-DSA 验证库尚无独立审计"
+  },
+  "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/7e67347ac95d44added6d02e1717a46b108e80c5/SPEC.md#L105": {
+   "g": "sig",
+   "en": "ML-DSA-65 is default since genesis",
+   "zh": "ML-DSA-65 为默认签名，创世即启用"
+  },
+  "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/main/README.md": {
+   "g": "sig",
+   "en": "Beta mainnet signs with ML-DSA-65",
+   "zh": "账户用 ML-DSA-65 签名，主网测试版"
+  }
+ },
+ "midnight": {
+  "https://github.com/midnightntwrk/midnight-ledger/blob/80cdb4c8ef8fd392e805aacd6c8c8e1e61e907cd/ledger/src/structure.rs#L3608": {
+   "g": "base",
+   "en": "NIGHT max supply is 24 billion",
+   "zh": "NIGHT 最大供应量 240 亿"
+  }
+ },
+ "iceroot": {
+  "https://github.com/iceroot-network/heartwood-core/releases/tag/v0.2.1-testnet.1": {
+   "g": "news",
+   "en": "Testnet node update, no rule changes",
+   "zh": "测试网节点更新，交易和区块规则不变"
+  }
+ },
+ "iotex": {
+  "https://github.com/iotexproject/iips/blob/532d3416a055471cd64cc6fd0558719062f08d70/iip-63.md": {
+   "g": "next",
+   "en": "Draft post-quantum security charter IIP-63",
+   "zh": "抗量子章程草案 IIP-63"
+  },
+  "https://github.com/iotexproject/iotex-core/pull/5123": {
+   "g": "step",
+   "en": "Post-quantum key registry proposal, closed unmerged",
+   "zh": "提议抗量子公钥登记合约，没合并就关了"
+  },
+  "https://iotex.io/blog/iotex-full-stack-post-quantum-inventory/": {
+   "g": "next",
+   "en": "Blog maps cryptography and upgrades",
+   "zh": "官方盘点四层密码学和抗量子升级"
+  },
+  "https://github.com/iotexproject/iips/blob/master/iip-63.md": {
+   "g": "next",
+   "en": "IIP-63 still draft, updated 12-28",
+   "zh": "IIP-63 仍是草案，12-28 更新"
+  },
+  "https://github.com/iotexproject/iips/pull/98": {
+   "g": "step",
+   "en": "IIP-64 account draft revision merged",
+   "zh": "IIP-64 抗量子账户草案修订已合并"
+  }
+ },
+ "casper": {
+  "https://chainwire.org/2026/05/12/casper-network-publishes-the-casper-manifest-a-multi-year-roadmap-to-power-regulated-real-world-assets-and-the-machine-economy/": {
+   "g": "next",
+   "en": "Roadmap: post-quantum work through 2027",
+   "zh": "路线图：抗量子工作做到 2027 年"
+  }
+ },
+ "syscoin": {
+  "https://docs.syscoin.org/docs/architecture/post-quantum": {
+   "g": "sig",
+   "en": "Design uses SHRINCS for payments",
+   "zh": "抗量子设计：付款用 SHRINCS 签名"
+  },
+  "https://docs.syscoin.org/docs/intro/status": {
+   "g": "use",
+   "en": "Mainnet accounts still use secp256k1",
+   "zh": "主网普通账户仍用 secp256k1"
+  },
+  "https://syscoin.org/news/zksys-update": {
+   "g": "step",
+   "en": "zkSYS testnet demonstrates post-quantum accounts",
+   "zh": "zkSYS 测试网演示抗量子账户签名"
+  },
+  "https://github.com/syscoin/syscoin/blob/9639c6c87ac4c2551dbc28c2be13ecc1b61a5b98/src/crypto/shrincs_dev.h": {
+   "g": "sig",
+   "en": "SHRINCS verification interface in code",
+   "zh": "代码里的 SHRINCS 验签接口"
+  }
+ },
+ "firo": {
+  "https://gist.github.com/reubenyap/361e60853ce997f87f9b9d7d7c76e4af": {
+   "g": "next",
+   "en": "Draft plan: post-quantum successor protocol",
+   "zh": "计划草稿：做抗量子的后续协议"
+  }
+ },
+ "nexa": {
+  "https://gitlab.com/nexa/specification/-/blob/2d30a6e100f2e4052b9d1a9c491d0d08b92f49e8/docs/cryptography/signatures.md": {
+   "g": "sig",
+   "en": "Transactions use Schnorr signatures",
+   "zh": "交易签名用 Schnorr"
+  }
+ },
+ "core-dao": {
+  "https://t.me/s/CoreDAOTelegram/345": {
+   "g": "next",
+   "en": "Announces hybrid post-quantum migration roadmap",
+   "zh": "公告：抗量子路线图，采用混合迁移"
+  },
+  "https://github.com/coredao-org/core-chain/tree/06a3e0a9804f8d11f289e2b64ba211c17f18228a/crypto/secp256k1": {
+   "g": "sig",
+   "en": "secp256k1 signature library in node",
+   "zh": "节点代码里的 secp256k1 签名库"
+  }
+ },
+ "qubic": {
+  "https://github.com/qubic/core/blob/9078b911e31e4d98c433a81fa54a0eb87ee13e24/src/four_q.h": {
+   "g": "sig",
+   "en": "FourQ elliptic curve code",
+   "zh": "代码里的 FourQ 椭圆曲线实现"
+  },
+  "https://qubic.org/blog/quantum-proof-crypto-threats-standards-and-qubic-security": {
+   "g": "use",
+   "en": "Official blog claims no NIST algorithms",
+   "zh": "官方博客：没说用了 NIST 抗量子算法"
+  },
+  "https://github.com/qubic/proposal/pull/62": {
+   "g": "next",
+   "en": "Proposed post-quantum readiness brief, open",
+   "zh": "提议评估抗量子准备，尚未合并"
+  }
+ },
+ "waves": {
+  "https://github.com/wavesplatform/Waves/blob/132437ddd1719ec2f80dde6e07a9ca46763b5e33/node/tests/src/test/scala/com/wavesplatform/state/diffs/smart/MlDsaAccountVerifierTest.scala#L19-L42": {
+   "g": "step",
+   "en": "Test: account script verifies ML-DSA",
+   "zh": "测试：账户脚本能验 ML-DSA 签名"
+  },
+  "https://t.me/wavesnews/4622": {
+   "g": "news",
+   "en": "v1.7.0 adds post-quantum ML-DSA signatures",
+   "zh": "v1.7.0 发布，带 ML-DSA 抗量子签名"
+  },
+  "https://github.com/wavesplatform/Waves/blob/4f1ebba97281d3ab54d351b1d382f5b9504ce51a/node/src/main/scala/com/wavesplatform/crypto/package.scala#L35-L43": {
+   "g": "sig",
+   "en": "Node code signs with Curve25519",
+   "zh": "节点签名代码用 Curve25519"
+  },
+  "https://github.com/wavesplatform/Waves/blob/4f1ebba97281d3ab54d351b1d382f5b9504ce51a/node/src/main/scala/com/wavesplatform/transaction/EthereumTransaction.scala#L66": {
+   "g": "sig",
+   "en": "Ethereum-style transactions use ECDSA",
+   "zh": "以太坊式交易用 ECDSA"
+  },
+  "https://docs.waves.tech/en/blockchain/transaction/transaction-proof": {
+   "g": "use",
+   "en": "Signatures in proofs authorize transactions",
+   "zh": "交易靠证明字段（proofs）里的签名授权"
+  },
+  "https://docs.waves.tech/en/blockchain/blockchain-network/": {
+   "g": "base",
+   "en": "Mainnet, testnet and stagenet explained",
+   "zh": "主网、测试网和实验网说明"
+  },
+  "https://docs.waves.tech/en/ecosystem/waves-explorer/account-balance-top-up-in-the-test-network": {
+   "g": "base",
+   "en": "How to get testnet coins",
+   "zh": "测试网水龙头领币方法"
+  },
+  "https://docs.waves.tech/en/blockchain/waves-protocol/cryptographic-practical-details#signing": {
+   "g": "sig",
+   "en": "Signatures created and verified: Curve25519",
+   "zh": "用 Curve25519 创建和验证签名"
+  }
+ },
+ "digibyte": {
+  "https://github.com/DigiByte-Core/digibyte/blob/d7265fb05e26e1e799876bcd526225e4826c3ba8/src/script/interpreter.cpp#L1817-L1868": {
+   "g": "sig",
+   "en": "Node verifies ECDSA and Schnorr",
+   "zh": "节点用 ECDSA 和 Schnorr 验签"
+  }
+ },
+ "ergo": {
+  "https://github.com/ergoplatform/sigmastate-interpreter/blob/64147617400d8f5a13ecbb552dc56e0b62b77969/data/shared/src/main/scala/sigma/crypto/CryptoConstants.scala#L11": {
+   "g": "sig",
+   "en": "Signature scheme uses secp256k1 curve",
+   "zh": "签名方案用 secp256k1 曲线"
+  },
+  "https://github.com/ergoplatform/sigmastate-interpreter/blob/64147617400d8f5a13ecbb552dc56e0b62b77969/core/jvm/src/main/scala/sigma/crypto/Platform.scala#L134": {
+   "g": "sig",
+   "en": "JVM crypto code uses secp256k1",
+   "zh": "JVM 版密码库用 secp256k1"
+  },
+  "https://github.com/ergoplatform/sigmastate-interpreter/blob/64147617400d8f5a13ecbb552dc56e0b62b77969/interpreter/shared/src/main/scala/sigmastate/crypto/DLogProtocol.scala#L92-L102": {
+   "g": "sig",
+   "en": "Discrete-log signature proof code",
+   "zh": "基于离散对数的签名证明代码"
+  },
+  "https://github.com/ergoplatform/ergo/blob/c1a69f65df2228ce26b7d1c2360b472ef79fc55c/ergo-wallet/src/main/scala/org/ergoplatform/wallet/interpreter/ErgoInterpreter.scala#L42-L84": {
+   "g": "use",
+   "en": "Old coins pay rent without signature",
+   "zh": "闲置过久的币无需签名可扣存储费"
+  },
+  "https://www.ergoforum.org/t/40": {
+   "g": "base",
+   "en": "Address types and encoding",
+   "zh": "地址类型和编码方式"
+  },
+  "https://docs.ergoplatform.com/faq/": {
+   "g": "next",
+   "en": "FAQ: post-quantum changes are premature",
+   "zh": "官方问答：现在改抗量子为时过早"
+  }
+ },
+ "secret-network": {
+  "https://secret.zone/docs/trinity": {
+   "g": "step",
+   "en": "Trinity upgrade still in alphanet",
+   "zh": "Trinity 升级还在 alphanet 预览"
+  },
+  "https://secret3.dev/": {
+   "g": "step",
+   "en": "Alphanet uses post-quantum key management",
+   "zh": "Alphanet 用抗量子密钥管理系统"
+  },
+  "https://scrt.network/": {
+   "g": "step",
+   "en": "Mainnet v1.27.3, Trinity in alphanet",
+   "zh": "主网 v1.27.3，Trinity 仍在 alphanet"
+  },
+  "https://github.com/Secret3dev/SecretNetwork/releases/tag/v1.27.3": {
+   "g": "news",
+   "en": "v1.27.3 updates host binary only",
+   "zh": "v1.27.3 只更新节点程序"
+  },
+  "https://github.com/Secret3dev/SecretNetwork/blob/bcc9e888db875dfe7c07d588fe44099dd677fc38/app/ante.go": {
+   "g": "sig",
+   "en": "Uses Cosmos SDK signature checks",
+   "zh": "交易验签沿用 Cosmos SDK 默认流程"
+  },
+  "https://github.com/Secret3dev/SecretNetwork/blob/bcc9e888db875dfe7c07d588fe44099dd677fc38/cosmwasm/enclaves/shared/contract-engine/src/io.rs#L127-L132": {
+   "g": "sig",
+   "en": "Contract encryption uses elliptic-curve exchange",
+   "zh": "合约数据加密靠椭圆曲线密钥交换"
+  },
+  "https://lcd.secret.mainnet.secret3.dev/cosmos/auth/v1beta1/params": {
+   "g": "sig",
+   "en": "Mainnet lists Ed25519, secp256k1 costs",
+   "zh": "主网账户参数只列 Ed25519 和 secp256k1"
+  },
+  "https://lcd.secret.mainnet.secret3.dev/cosmos/consensus/v1/params": {
+   "g": "sig",
+   "en": "Mainnet validators use Ed25519 keys",
+   "zh": "主网验证者只用 Ed25519 密钥"
+  },
+  "https://github.com/SecretFoundation/docs/blob/6ed4f467c782078370466610487c4b6ee58e1eb8/introduction/secret-network-techstack/privacy-technology/encryption-key-management/key-derivation-and-encryption-techniques.md#elliptic-curve-diffie-hellman": {
+   "g": "sig",
+   "en": "Encryption key exchange uses x25519",
+   "zh": "加密密钥交换用 x25519"
+  }
+ },
+ "mantra": {
+  "https://github.com/MANTRA-Chain/mantrachain/blob/9e9d0f4b91c7003ed0fa0e54b0fb945610d6247b/app/ante/sigverify.go": {
+   "g": "step",
+   "en": "Node code accepts ML-DSA-65 signatures",
+   "zh": "节点验签代码接受 ML-DSA-65"
+  },
+  "https://github.com/MANTRA-Chain/mantrachain/blob/9e9d0f4b91c7003ed0fa0e54b0fb945610d6247b/CHANGELOG.md": {
+   "g": "step",
+   "en": "Unreleased version adds ML-DSA-65 accounts",
+   "zh": "未发布版本支持 ML-DSA-65 账户签名"
+  },
+  "https://github.com/MANTRA-Chain/mantrachain/pull/719": {
+   "g": "step",
+   "en": "Draft PR: Cosmos SDK v0.55",
+   "zh": "提议升级 Cosmos SDK v0.55，草稿"
+  },
+  "https://github.com/MANTRA-Chain/mantrachain/releases/tag/v8.10.1": {
+   "g": "news",
+   "en": "v8.10.1 fixes unpaid transaction handling",
+   "zh": "v8.10.1 修手续费问题"
+  },
+  "https://api.dukong.mantrachain.io/cosmos/auth/v1beta1/params": {
+   "g": "sig",
+   "en": "Testnet lists Ed25519, secp256k1 costs",
+   "zh": "测试网账户参数只列 Ed25519 和 secp256k1"
+  }
+ },
+ "lmeow": {
+  "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/README.md#L123-L130": {
+   "g": "use",
+   "en": "New mainnet, no outside audit",
+   "zh": "主网很新，没做过外部审计"
+  },
+  "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/src/core/params.ts#L88-L125": {
+   "g": "base",
+   "en": "Mainnet parameters: 50 billion premine",
+   "zh": "主网参数：预挖 500 亿枚"
+  },
+  "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/src/core/params.ts#L136-L137": {
+   "g": "base",
+   "en": "Reserve address holds the premine",
+   "zh": "主网储备地址，存放预挖币"
+  },
+  "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/src/core/state.ts#L42-L55": {
+   "g": "base",
+   "en": "Reserve only releases against burns",
+   "zh": "储备地址只能凭销毁记录放币"
+  },
+  "https://explorer.lmeow.org/explorer/tx/71a3c6951afa3e5c654cccacffa1eae91c38e48397bcb7ea04da6d208ee49ee2": {
+   "g": "use",
+   "en": "Repeat transfer omits the public key",
+   "zh": "主网转账例子，重复付款省去公钥"
+  },
+  "https://www.coingecko.com/en/coins/lmeow-2": {
+   "g": "base",
+   "en": "CoinGecko price page",
+   "zh": "CoinGecko 行情页"
+  }
+ },
+ "jetsam": {
+  "https://github.com/jetsam-chain/jetsam/blob/936642365e5eb88f22bd27b662bc063f9acbf7b0/docs/concepts/signatureless-ownership.md": {
+   "g": "sig",
+   "en": "Spending uses proofs, no signatures",
+   "zh": "花币用零知识证明，不用签名"
+  },
+  "https://github.com/jetsam-chain/jetsam/releases/tag/v1.7.4": {
+   "g": "news",
+   "en": "1.7.4 hard fork adds 5 bridge keys",
+   "zh": "1.7.4 硬分叉：跨链桥加 5 把钥匙"
+  },
+  "https://jetsamchain.com/blog/five-keys-on-the-bridge/": {
+   "g": "news",
+   "en": "Bridge needs 3 of 5 signatures",
+   "zh": "跨链桥需 5 把钥匙中 3 把签名"
+  },
+  "https://jetsamchain.com/blog/two-chains-that-read-each-other/": {
+   "g": "news",
+   "en": "Bridge to Base is live",
+   "zh": "到 Base 的跨链桥已上主网"
+  },
+  "https://jetsamchain.com/blog/no-curve-to-break/": {
+   "g": "sig",
+   "en": "Coins locked by hash, not curves",
+   "zh": "币靠哈希锁定，不靠椭圆曲线"
+  },
+  "https://github.com/jetsam-chain/jetsam/blob/936642365e5eb88f22bd27b662bc063f9acbf7b0/jetsam_chain/src/consensus/development_allocation.rs#L11-L20": {
+   "g": "base",
+   "en": "Funds get 10% for two years",
+   "zh": "前两年区块奖励的 10% 给项目基金"
+  }
+ },
+ "multiversx": {
+  "https://github.com/multiversx/mx-chain-mainnet-config/blob/b7a4215ce61dbbaaf00410166e8fdd5c2199ae3a/economics.toml#L3-L26": {
+   "g": "base",
+   "en": "eGLD genesis supply and inflation",
+   "zh": "eGLD 创世总量和增发率"
+  }
+ },
+ "falcon-pl": {
+  "https://github.com/ScottDog-dev/Falcon-faucet-wallet/blob/f1a55c88d1d46ef23dc1ce882797376a8dabff4b/src/lib/pl-wallet-sign.ts#L147": {
+   "g": "sig",
+   "en": "Wallet signs payments with Falcon",
+   "zh": "钱包代码用 Falcon 密钥签付款"
+  },
+  "https://falcon-fpl.com/scan": {
+   "g": "step",
+   "en": "Testnet explorer shows Falcon-512",
+   "zh": "测试网浏览器：用 Falcon-512"
+  }
+ },
+ "frostbit": {
+  "https://frostbit.io/": {
+   "g": "base",
+   "en": "Layer-1 for spot and perps",
+   "zh": "做现货和永续合约交易的公链"
+  }
+ },
+ "nostra": {
+  "https://nostra.sh/limits": {
+   "g": "use",
+   "en": "What two signatures can't stop",
+   "zh": "两套签名挡不住哪些风险"
+  },
+  "https://nostra.sh/bridge": {
+   "g": "use",
+   "en": "Bridge open, 6-of-8 keys sign",
+   "zh": "跨链桥已开，放款需 8 中 6 签名"
+  }
+ },
+ "lataris": {
+  "https://github.com/lataris-network/lataris/blob/3dc326036031d74efad3152d0451571161ec6247/docs/CRYPTOGRAPHY.md": {
+   "g": "sig",
+   "en": "Every wallet signs with ML-DSA-65",
+   "zh": "钱包交易都用 ML-DSA-65 签名"
+  },
+  "https://github.com/lataris-network/lataris/blob/3dc326036031d74efad3152d0451571161ec6247/docs/LAUNCH.md": {
+   "g": "base",
+   "en": "No premine, every coin mined",
+   "zh": "启动原则：无预挖，每枚币靠挖"
+  }
+ },
+ "scruple": {
+  "https://github.com/scruple-money/scruple/blob/e54a4699b98ab5d738e30fbc71b7ee8d8a492138/SPEC.md": {
+   "g": "sig",
+   "en": "Frozen mainnet spec uses SQIsign",
+   "zh": "主网规范已冻结，用 SQIsign 签名"
+  },
+  "https://github.com/scruple-money/scruple/blob/e54a4699b98ab5d738e30fbc71b7ee8d8a492138/docs/THREAT_MODEL.md": {
+   "g": "sig",
+   "en": "Signatures use SQIsign Round-3 Level 1",
+   "zh": "签名用 SQIsign 第三轮一级参数"
+  },
+  "https://docs.scruple.money/": {
+   "g": "step",
+   "en": "Alpha release, a mainnet candidate",
+   "zh": "目前是 alpha 版主网候选"
+  }
+ }
+}

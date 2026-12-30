@@ -2,6 +2,45 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.60 — December 30, 2026
+
+One search over everything that happened, chain pages with the answers in the open, and Bittensor's mainnet stop. No chain's stage changes.
+
+- Bittensor: until mainnet restarts nothing can be sent and no key switched. Earlier that day one ML-DSA-65 key was attached to six accounts without an account signature. The team says it halted the chain itself and gave no restart date.
+- Share texts, share pictures and comparisons of a chain whose mainnet has stopped say so.
+- "Show all" on the home page keeps its place.
+- Updates have a search box: a coin, a word or both, in either language. A letter wrong, pinyin and former names are understood. What has the words as typed comes first, similar wording after it, with the word it was found by. The words stand in the address.
+- Attention has the same box for the posts on X; a coin shows its own chart first. The search in the header finds updates too.
+- Chain pages: the signature table stands open under the lines about signatures, the ones in use first and the old ones last. A fact true of every row is said once.
+- Chain pages: posts on X about the coin and quantum, one bar a day, with the number of the week, its place among the chains, and the share of all posts that name the coin. With under five posts it is one sentence.
+- Chain pages: a source says what it proves, and who wrote it (code, chain data, official, document). The limits we found stand open. The stage history left; its address leads to the steps.
+- The badge for a project's own site moved to "Make an image"; old addresses open the badge code.
+- Phones: the day and night switch stands in the header. A swipe in the middle of a page no longer goes back; the edge of the screen does.
+- Compare with one chain left no longer lists that chain among the others.
+- How many addresses hold or have switched to post-quantum signatures, on the page of each chain usable on mainnet and in one list: 22 chains have a number, each with its day and how far it was checked; 16 link to a page that shows the same number, for the other 6 the way of counting is written. Where there is no number, the page says why: not public, being counted, or not available.
+- Topics: a cover drawn from the data, the question and its answer on each card; the articles have one narrow column, larger text, and the date and minutes to read under the title.
+- Charts: a shared, saved or copied chart follows day and night and the period picked. The archived and cited copies stay light.
+- Milestones: the image, the CSV file and the link keep the period on the screen.
+- The day and night switch answers at once while a page is still opening; other buttons show that they were pressed.
+- XRP Ledger: its test network AlphaNet refuses the old account signatures until its next reset. Mainnet is unchanged.
+- THORChain, IoTeX and Retium: a new latest step each. Zcash: the two proposals of 29 December are final, and the fees are written with their conditions.
+- Every signature set named by a standard is checked against the category that standard gives it.
+- Share texts of chains on a test network say once, not three times, that mainnet does not have it yet.
+- Submissions: a step a person set stays until the submitter adds something.
+- X posts by official accounts of 29 and 30 December.
+- Size of keys and signatures: the image and the link are of the group picked, mainnet or all, and the link opens at the chart in that group.
+- Attention: the shared image follows day and night, and the logarithmic scale when it is on.
+- The list of chains: the link keeps the order picked, with the filters or alone.
+- Compare: the image prints the address of these chains. One chain alone has nothing to share yet.
+- The link button beside a heading no longer clears the filters and the order from the address.
+- Share has a button "Make an image", the name of the page it opens; it said "Progress board". In Chinese the attention picture counts in 万, as the page does.
+- The data page in Chinese links the same llms.txt in both places.
+- Present step: a sentence that tells several things links a source for each (Bitcoin, BNB Chain, Kaspa, Cronos, Zcash and six more).
+- Share texts say the condition with the fact: Cellframe (its own chain only), Zcash (amounts are public), Raqcoin (new keys) and the Ethereum layer 2s (six named networks, and Starknet).
+- "Show more" buttons: what opens stands where the button was, on every page. Raqcoin's folded signature sets used to open above the row being read.
+- Official deadlines: what a date says opens under its own row. Size chart on a phone: the chart comes before its legend.
+- After a change of language, Back opens the page as it was left.
+
 ## 0.7.59 — December 30, 2026
 
 Data only. Waves moves from stage 1 to 3: its public testnet switched on ML-DSA checks for account scripts on 30 December.
@@ -1289,14 +1328,12 @@ Every one of the 121 chain pages has now been read sentence by sentence against 
 - Renamed the title to Post-Quantum Blockchains, matching the repository name. Old links to the repository redirect.
 - No data or research changes.
 
-
 ## 0.2.1 — November 3, 2026
 
 - Replaced the newly adapted Bitcoin diagrams with unchanged copies of the original English and Chinese four-panel editions.
 - Recorded original filenames, hashes, dimensions and publication links; identified the editions' different scope.
 - Removed the adaptation source and diagram builder. The homepage still displays all four panels after the two original maps.
 - Preserved all original project and algorithm data.
-
 
 ## 0.2.0 — November 3, 2026
 

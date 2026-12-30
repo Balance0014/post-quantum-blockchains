@@ -17,6 +17,8 @@ NET = 'data/network.json'
 MARKET = 'data/market_cap.json'
 STATE_FIELDS = {
     'data/authority-candidates.json': {'sources': dict, 'candidates': list, 'dismissed': list},
+    'data/usage.json': {'chains': dict, 'checks': dict, 'none': dict, 'private': list},
+    'data/usage-state.json': {},
     'data/source-state.json': {'sources': dict},
     'data/content-state.json': {'code': dict, 'content': dict, 'eprint': dict},
     'data/attention/wiki_monthly.json': {'through': str, 'articles': list},

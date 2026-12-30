@@ -146,6 +146,8 @@ class Reader(HTMLParser):
             self.prev = ''
         elif skip:
             self.prev = 'x'  # a skipped name or code stands between the punctuation and what follows
+        elif tag == 'span' and 'ssw' in (a.get('class') or '').split():
+            self.prev = 'x'  # a scheme's colour mark stands between the colon and its name (0.7.60)
         if tag not in VOID:
             self.stack.append((tag, skip, path_link))
 
@@ -178,10 +180,10 @@ class Reader(HTMLParser):
 
 
 def words(s):
+    # English titles quoted in 「」 or “” stay in English; before the paths, one of which may run into the opening mark (gitlab.com「feat(bifrost/p2p): …, 0.7.60)
+    s = re.sub(r'「[^」一-鿿]*」|“[^”一-鿿]*”', ' ', s)
     for rx in NOISE:
         s = rx.sub(' ', s)
-    # English titles quoted in 「」 or “” stay in English
-    s = re.sub(r'「[^」一-鿿]*」|“[^”一-鿿]*”', ' ', s)
     return LATIN.findall(s)
 
 
@@ -231,7 +233,7 @@ def data_names():
                 zh_words.update(words(o))
             else:
                 en_words.update(LATIN.findall(o))
-    for f in ('chains.json', 'steps.json', 'said.json', 'network.json', 'sources.json', 'release.json', 'projects.json',
+    for f in ('chains.json', 'steps.json', 'said.json', 'network.json', 'sources.json', 'source-notes.json', 'usage.json', 'release.json', 'projects.json',
               # the reference pages: NIST's signature submissions, official documents and their Chinese labels
               'nist-signature-people.json', 'nist-signature-labels.json', 'authority-timeline.json', 'authority-timeline-labels.json', 'authority-deadlines.json',
               'token-economics.json', 'token-economics-labels.json',

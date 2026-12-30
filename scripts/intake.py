@@ -459,7 +459,7 @@ def entry_words(m, lang):
     return f'{code(nm)} ({label})'
 
 
-def reply_text(issue, c, phrase=None, labeled=True, now=None):
+def reply_text(issue, c, phrase=None, labeled=True, now=None, step=None):
     """The one reply: facts from checks(), the verification line and the label note. All submitter text is inside code spans."""
     lang = 'zh' if c['zh'] else 'en'
     t = T[lang]
@@ -513,7 +513,7 @@ def reply_text(issue, c, phrase=None, labeled=True, now=None):
     if c['testnet']:
         L.append(t['testnet'])
     L.append('')
-    key = 'waiting' if gaps(c) else 'received'
+    key = step or ('waiting' if gaps(c) else 'received')  # `step`: the one a person chose (person_step)
     L.append(t['step'].format(l=LABELS[key][0], z={'waiting': '等待材料', 'received': '已收到'}[key]) if labeled else t['step_nolabel'])
     L.append(t['time'].format(t=(now or datetime.now(timezone.utc)).strftime('%Y-%m-%d %H:%M')))
     return MARK + '\n' + '\n'.join(L)
@@ -592,6 +592,26 @@ def set_status_label(api, issue, want, current):
         if other in names:
             api.call('DELETE', f"/issues/{issue['number']}/labels/{urllib.parse.quote(other)}")
     return True
+
+
+def person_step(api, issue, comments):
+    """The step ('received' or 'waiting') a person of ours put on the issue, while the submitter has added nothing since; None when the program decides.
+    30 December: #236 was answered and set to "waiting for material" by hand; three hours later the daily re-check put "received" back, as every field
+    of the form was filled in. It reads only the form; what we asked for in our answer it cannot know. A submitter's edit runs handle_event at once,
+    and a comment of theirs after our label hands the step back to the daily run too. '' when the history could not be read: then nothing is touched."""
+    on = {l['name'] for l in issue.get('labels') or []} & AUTO
+    if not on:
+        return None
+    ev = api.pages(f"/issues/{issue['number']}/events")
+    if ev is None:
+        return ''
+    last = max((e for e in ev if e.get('event') == 'labeled' and (e.get('label') or {}).get('name') in on), key=lambda e: e['created_at'], default=None)
+    if not last or is_bot(last.get('actor')):
+        return None
+    author = (issue.get('user') or {}).get('login')
+    if any((c.get('user') or {}).get('login') == author and c['created_at'] > last['created_at'] for c in comments):
+        return None
+    return next(k for k, l in LABELS.items() if l[0] == last['label']['name'])
 
 
 def _no_time(text):
@@ -731,8 +751,12 @@ def daily(api, today=None, fetcher=fetch, report=None):
         c = checks(issue, fetcher=fetcher, extra_text=author_links(comments, author))
         c['dups'] = duplicates(api, issue, c)
         phrase = verify_report(issue, c, fetcher)
-        labeled = set_status_label(api, issue, wanted_label(c), issue.get('labels') or [])
-        r = keep_reply(api, n, reply_text(issue, c, phrase=phrase['line'], labeled=labeled))
+        step = person_step(api, issue, comments)
+        if step == '':
+            print(f'#{n}: could not read who set the label; left as it is')
+            continue
+        labeled = True if step else set_status_label(api, issue, wanted_label(c), issue.get('labels') or [])
+        r = keep_reply(api, n, reply_text(issue, c, phrase=phrase['line'], labeled=labeled, step=step))
         print(f'#{n}: reply {r}')
         if not gaps(c) and phrase['found']:
             lines.append(f'- #{n}: the required answers are in, the mainnet date is acceptable and the verification line was found. Ready for a person to review: {REPO_URL}/issues/{n}')

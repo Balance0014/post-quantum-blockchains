@@ -57,7 +57,9 @@ def missing(site):
         page = {lang: words((site / d / 'chains' / c['id'] / 'index.html').read_text(encoding='utf-8')) for lang, d in (('en', ''), ('zh', 'zh'))}
         for path, x in [*texts(c, 'chains'), *texts(holders.get(c['id'], {}), 'holders')]:
             fields[path] += 1
-            if not all(flat(x[lang]) in page[lang] for lang in page):
+            # the audit's sentence, also a field of its own and looked for as such, is left out of the note that repeats it (0.7.60)
+            once = {lang: x[lang].replace((c.get('audit') or {}).get(lang) or '\0', '') if path in ('chains.note', 'chains.four.watch') else x[lang] for lang in page}
+            if not all(flat(once[lang]) in page[lang] for lang in page):
                 out[path].append(c['id'])
     return out, fields
 

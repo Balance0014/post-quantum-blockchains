@@ -274,6 +274,25 @@ def draw_charts(site, version, files):
             shutil.copyfile(Path(tmp) / Path(f).name, Path(site) / f)
 
 
+def draw_seen(site, files):
+    """At every deploy (scripts/og_cards.py): the pictures the Share panel of a chart gives (shots/C03-m3-dark.png, ...): the chart as the reader has it
+    on the screen, by night or by day and in the range picked (0.7.60: they were always the light archived original, at its first range). `files`
+    is what the pages ask for (build_site.py seen_files): one that was not drawn stops the deploy."""
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        subprocess.run(['node', str(B.SITE_SRC / 'shots.js'), str(site), str(tmp), B.PUBLIC_BASE, 'seen'], check=True)
+        (tmp / 'shots.json').unlink()
+        gone = [f for f in files if not (tmp / Path(f).name).is_file()]
+        if gone:
+            sys.exit(f'{len(gone)} pictures of charts as they are on the screen were not drawn: {", ".join(gone[:5])}')
+        if shutil.which('pngquant'):
+            subprocess.run(['pngquant', '--quality=80-98', '--speed=3', '--strip', '--skip-if-larger', '--force', '--ext', '.png', *map(str, sorted(tmp.glob('*.png')))], check=False)
+        stamp(tmp, B.data_version(B.load('data/release.json')['version']))
+        (Path(site) / 'shots').mkdir(exist_ok=True)
+        for f in files:
+            shutil.copyfile(tmp / Path(f).name, Path(site) / f)
+
+
 def render(pictures=False):
     """Make the folder of the current data version; pictures=True keeps its pictures whatever the day."""
     cur = current()

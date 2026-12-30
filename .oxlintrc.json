@@ -29,6 +29,7 @@
         "scripts/site/**"
       ],
       "globals": {
+        "PQNews": "readonly",
         "PQSay": "readonly",
         "PQSearch": "readonly",
         "PQ_LEFT": "readonly",

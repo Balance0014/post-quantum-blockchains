@@ -7,6 +7,7 @@ numbers only from {placeholders} the entry fills, each "src" a field the entry h
 the entry's stage (otherwise the generic line is used and the build warns).
 """
 import copy
+import json
 import re
 import sys
 import unittest
@@ -41,11 +42,23 @@ class ShareLines(unittest.TestCase):
             with self.subTest(chain=i):
                 self.assertIn(i, self.views)
                 self.assertIn(e['stage'], range(6))
-                self.assertEqual(set(e) - {'hook', 'news'}, {'stage', 'en', 'zh', 'src'})
+                self.assertEqual(set(e) - {'hook', 'news', 'stopped'}, {'stage', 'en', 'zh', 'src'})
+                if e.get('stopped'):  # 0.7.60 (Bittensor): the pages say it too, and when they no longer do, this comes off with it
+                    today = json.loads((ROOT / 'data/holders.json').read_text(encoding='utf-8'))[i]['today']
+                    self.assertRegex(today['en'], r'[Mm]ainnet (?:has )?stopped')
+                    self.assertRegex(today['zh'], r'停')
                 self.assertIs(e.get('news', False), False, 'news is only ever false: leave this chain\'s news out of its share text')
                 for lang in ('en', 'zh'):  # hook: where the stage's own first line would mislead (scripts/share.py hook_of); it names the limit: not confirmed by us, testnet only, or switched off
                     h = (e.get('hook') or {}).get(lang)
-                    self.assertTrue('hook' not in e or h and re.search(r'not confirmed|testnet only|switched off|cannot sign with one|没有核实|只限测试网|没打开|不能用它签名', h) and not BANNED.search(h), h)
+                    self.assertTrue('hook' not in e or h and re.search(r'not confirmed|testnet only|switched off|cannot sign with one|\'s new keys |does not\.|没有核实|只限测试网|没打开|不能用它签名|的新密钥|上的 [A-Z]+ 不是', h) and not BANNED.search(h), h)
+
+    def test_a_chain_that_works_only_in_part_says_so_first(self):
+        """0.7.60: Raqcoin's text spoke of every key, and only its new keys are of the present sets (that the old set is broken is said on its own page only,
+        P217); a holder of CELL on Ethereum took Cellframe's text for theirs. Such a chain opens with a line of its own (hook)."""
+        holders = json.loads((ROOT / 'data/holders.json').read_text(encoding='utf-8'))
+        part = {i for i, v in self.views.items() if v['stage'] >= 4 and (any(r.get('break') and r.get('role') == 'legacy' for r in v.get('sig_sets') or []) or (holders.get(i) or {}).get('which'))}
+        self.assertTrue(part)
+        self.assertEqual([i for i in sorted(part) if not S.hook_of(self.views[i], 'en')], [], 'write "hook" for them in data/share-lines.json')
 
     def test_plain_words_one_or_two_sentences_in_each_language(self):
         for i, e in self.lines.items():

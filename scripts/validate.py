@@ -21,12 +21,30 @@ from rank import TOP_N, PENDING_DAYS, overdue
 
 ROOT = Path(__file__).resolve().parents[1]
 
+def nist_level(params):
+    """The NIST security category the standards give the parameter set named in params (FIPS 204, FIPS 205, Falcon), or None when none or several are named.
+    Hyperliquid's row says only "SHA2-128s", without the scheme."""
+    p=params.upper()
+    out={{'44':2,'65':3,'87':5}[x] for x in re.findall(r'ML-DSA-(44|65|87)(?!\d)',p)}
+    out|={{'512':1,'1024':5}[x] for x in re.findall(r'(?:FALCON|FN-DSA)-(512|1024)(?!\d)',p)}
+    out|={{'128':1,'192':3,'256':5}[x] for x in re.findall(r'(?:SLH-DSA|SPHINCS\+?|SHA2|SHAKE|SHA-256|SHAKE256)[-_](128|192|256)[SF](?![A-Z0-9])',p)}
+    return out.pop() if len(out)==1 else None
+
+
 def require(condition, message):
     if not condition:
         raise ValueError(message)
 
 def read(name):
     return json.loads((ROOT/'data'/name).read_text(encoding='utf-8'))
+
+def one_key(file):
+    """0.7.60: two branches each added "waves" to share-lines.json; the merge kept both without a word, and the older sentence would have won."""
+    def pairs(ps):
+        keys=[k for k,_ in ps]
+        require(len(keys)==len(set(keys)),f'{file}: the same key twice in one object: {[k for k in keys if keys.count(k)>1][:2]}')
+        return dict(ps)
+    return pairs
 
 def unique(rows, name):
     ids = [r['id'] for r in rows]
@@ -333,6 +351,8 @@ def x_date_errors(chains):
     return out
 
 def validate_chains():
+    for f in sorted((ROOT/'data').rglob('*.json')):
+        json.loads(f.read_text(encoding='utf-8'),object_pairs_hook=one_key(f.name))
     """data/chains.json feeds the website; data/projects.json stays the list of projects that already use post-quantum signatures."""
     data=read('chains.json')
     chains=data['chains']
@@ -669,6 +689,8 @@ def validate_chains():
                 # 0.7.45: the strength level of the set, and who states it; null = no one does
                 require(r.get('level') is None or (type(r['level']) is int and 1<=r['level']<=5),f'sig_sets level is a whole number from 1 to 5, or null: {w}')
                 require(r.get('level_by') in ((None,) if r.get('level') is None else ('standard','project')),f'sig_sets level_by is standard or project, and stands only beside a level: {w}')
+                std=nist_level(r['params'])  # 0.7.60: Zano's and Hyperliquid's 128s sets stood at category 3 on the live pages
+                require(r.get('level_by')!='standard' or std is None or std==r['level'],f"sig_sets level is the standard's own for {r['params']}: {std}, not {r['level']}: {w}")
                 # 0.7.27: conformance = why a set named ML-DSA is not shown to be FIPS 204 ML-DSA itself (its source never says so, or no conformance test); such a set never counts as ML-DSA on mainnet
                 require(r.get('conformance') is None or (isinstance(r['conformance'],dict) and str(r['conformance'].get('en') or '').strip() and str(r['conformance'].get('zh') or '').strip()),f'sig_sets conformance is {{en, zh}}: {w}')
                 require(r.get('track') in ('std','sel','hash','round3','dropped','var','custom','pre2','pre3'),f'sig_sets track is a status: {w}')
@@ -909,6 +931,14 @@ def holder_stage_errors(chains,holders):
     their sentences still described the stage before)."""
     return [f"data/holders.json {c['id']}: written for stage {holders[c['id']].get('stage')}, the chain is now stage {c['stage']} (re-read the three sentences, then set stage)"
             for c in chains if c['id'] in holders and holders[c['id']].get('stage')!=c['stage']]
+
+
+def chain_step_errors(history):
+    """0.7.60: every change says whether a step of the chain or its project stands behind it (`chain_step`: true; the step has a day of its
+    own, which can be long before) or only our rating changed (false).
+    Asked for on each one, never assumed: a change left without it would be counted, shown and shared as news of the chain."""
+    return [f"{cid} {x['date']}: chain_step must be true (a step of the chain stands behind it, whatever its day) or false (only the rating changed)"
+            for cid,ch in (history.get('changes') or {}).items() for x in ch if not isinstance(x.get('chain_step'),bool)]
 
 
 def restage_errors(chains,history):
@@ -1388,6 +1418,8 @@ def validate():
     require(not bad,'Draft or Final for a proposal differs from its latest timeline row (0.7.29):\n'+'\n'.join('  '+x for x in bad))
     bad=review_data_errors(read('chains.json')['chains'],read('stage-history.json'),[('holders.json',read('holders.json'))])
     require(not bad,'Data text (双语审稿 §4):\n'+'\n'.join('  '+x for x in bad[:60]))
+    bad=chain_step_errors(read('stage-history.json'))
+    require(not bad,'Did the chain take a step, or did only the rating change (data/stage-history.json, 0.7.60):\n'+'\n'.join('  '+x for x in bad))
     bad=restage_errors(read('chains.json')['chains'],read('stage-history.json'))
     require(not bad,'Data after a stage change (双语审稿 §4):\n'+'\n'.join('  '+x for x in bad))
     bad=listed_errors(read('chains.json')['chains'],read('stage-history.json'),first_release_ids())

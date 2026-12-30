@@ -5,7 +5,26 @@
   "bitcoin": {
    "now": {
     "date": "2026-02-11",
-    "url": "https://github.com/bitcoin/bips/commit/eae7d9fc57a5f3a2b0c4853c127cb4d27377dbf3"
+    "url": "https://github.com/bitcoin/bips/commit/eae7d9fc57a5f3a2b0c4853c127cb4d27377dbf3",
+    "en": "BIP-360, a new address type that hides the public key, and BIP-361, on retiring old signatures, are merged as Draft; neither adds a post-quantum signature. Nine developers intend to draft proposals that do by the end of January 2027.",
+    "zh": "BIP-360 是把公钥藏起来的新地址类型，BIP-361 讲停用旧签名；两份都以草案状态合并，都不含抗量子签名。九位开发者打算在 2027 年 1 月底前起草含抗量子签名的提案。",
+    "src": [
+     {
+      "url": "https://github.com/bitcoin/bips/blob/e7263a4cfe500c89e4269889244606953691ca33/bip-0360.mediawiki",
+      "en": "BIP-360 text",
+      "zh": "BIP-360 正文"
+     },
+     {
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki",
+      "en": "BIP-361 text",
+      "zh": "BIP-361 正文"
+     },
+     {
+      "url": "https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166",
+      "en": "Nine developers' statement",
+      "zh": "九位开发者的声明"
+     }
+    ]
    },
    "need": {
     "zh": "还需把新签名提案 BIP 363 合并为草案，并有代码和测试网",
@@ -125,8 +144,15 @@
    "now": {
     "date": "2026-12-03",
     "url": "https://github.com/bnb-chain/BEPs/pull/736",
-    "en": "BEP-736 (Draft) is merged. It named ML-DSA-44 at first and ML-DSA-65 since 17 December 2026. On the Chapel testnet, contracts can check ML-DSA-65 and SLH-DSA-SHA2-128s signatures since 21 December 2026.",
-    "zh": "BEP-736（草案）已合并，当时写的是 ML-DSA-44，2026-12-17 起改为 ML-DSA-65。2026-12-21 起，Chapel 测试网上的合约可以验证 ML-DSA-65 和 SLH-DSA-SHA2-128s 签名。"
+    "en": "BEP-736 was merged as a Draft. Since 21 December 2026, contracts on the Chapel testnet can check ML-DSA-65 and SLH-DSA-SHA2-128s signatures. Mainnet aims for mid to late January 2027, also for contracts only; ordinary accounts keep ECDSA.",
+    "zh": "BEP-736 以草案状态合并。2026-12-21 起，Chapel 测试网的合约可以验证 ML-DSA-65 和 SLH-DSA-SHA2-128s 签名。主网目标是 2027 年 1 月中下旬，也只限合约；普通账户仍用 ECDSA 签名。",
+    "src": [
+     {
+      "url": "https://docs.bnbchain.org/announce/hooke-bsc/",
+      "en": "Hooke upgrade notice",
+      "zh": "Hooke 升级公告"
+     }
+    ]
    },
    "targets": [
     {
@@ -314,8 +340,8 @@
     "2": {
      "date": "2025-10-28",
      "url": "https://github.com/zcash/zips/commit/9bcb1acb176563878843c77b9cdeed2b6321cb8f",
-     "zh": "一份「量子攻击后找回资金」的草案合并进提案库；透明支付的抗量子协议草案（ZIP 273）2026-12-09 跟上。",
-     "en": "A draft on recovering funds after a quantum attack was merged into the proposal repository; a draft protocol for post-quantum transparent payments (ZIP 273) followed on 9 December 2026."
+     "zh": "一份「量子攻击后找回资金」的草案合并进提案库。",
+     "en": "A draft on recovering funds after a quantum attack was merged into the proposal repository."
     },
     "3": {
      "date": "2026-12-11",
@@ -337,6 +363,17 @@
    "old_coins": {
     "value": "new_address",
     "url": "https://github.com/zodl-inc/zodl-android/releases/tag/3.23.0-4446"
+   },
+   "now": {
+    "en": "Since NU8 (2026-12-17), holders can move ZEC to a new post-quantum transparent address, where amounts are public. ZEC that is not moved still uses classical signatures. A proposal, not decided, would stop ZEC leaving the old Sapling pool for a time from 12 January 2027.",
+    "zh": "自 NU8（2026-12-17）起，可以把 ZEC 转到新的抗量子透明地址，转过去后金额公开；不转的还是传统签名。有提案要在 2027-01-12 暂停从旧 Sapling 池转出，还没有定案。",
+    "src": [
+     {
+      "url": "https://forum.zcashcommunity.com/t/proposal-to-disable-sapling-withdrawals-on-jan-12th-until-quantum-recovery-goes-live/60414",
+      "en": "Withdrawal pause proposal",
+      "zh": "暂停转出的提案"
+     }
+    ]
    }
   },
   "dogecoin": {
@@ -690,8 +727,15 @@
    "now": {
     "date": "2026-12-25",
     "url": "https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.3.0-tn14.1",
-    "en": "A public testnet opened with hash-based signatures switched on. Current mainnet releases leave it switched off; the roadmap’s hard fork at the end of January 2027 is not decided.",
-    "zh": "公开测试网开放，哈希签名从一开始就打开。现在的主网版本没有启用；路线图里 2027 年 1 月底的硬分叉还没有定。"
+    "en": "A public testnet opened with hash-based signatures switched on; current mainnet releases leave it off. A core developer's roadmap targets a hard fork for the end of January 2027, not decided; existing addresses would keep working.",
+    "zh": "公开测试网开放，已打开基于哈希的签名；现在的主网版本没有启用。核心开发者的路线图目标是 2027 年 1 月底硬分叉，还没有定案；原有地址照常能用。",
+    "src": [
+     {
+      "url": "https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e",
+      "en": "Core developer's roadmap",
+      "zh": "核心开发者的路线图"
+     }
+    ]
    },
    "path": {
     "1": {
@@ -1067,7 +1111,14 @@
     "date": "2026-04-10",
     "url": "https://hedera.com/blog/post-quantum-cryptography-and-blockchain",
     "en": "Hedera published its first post-quantum plan. The roadmap of 10 December 2026 targets ML-DSA-87 account keys on testnet in Q1 2027; three draft HIPs are open.",
-    "zh": "Hedera 第一次公布抗量子计划。2026-12-10 的路线图计划 2027 年第一季度在测试网推出 ML-DSA-87 账户密钥；三份 HIP 草案都没有合并。"
+    "zh": "Hedera 第一次公布抗量子计划。2026-12-10 的路线图计划 2027 年第一季度在测试网推出 ML-DSA-87 账户密钥；三份 HIP 草案都没有合并。",
+    "src": [
+     {
+      "url": "https://hedera.com/blog/roadmap-to-post-quantum-cryptography-on-hedera/",
+      "en": "Roadmap",
+      "zh": "路线图"
+     }
+    ]
    }
   },
   "xdc-network": {
@@ -1182,8 +1233,15 @@
    "now": {
     "date": "2026-12-21",
     "url": "https://testnet-croeseid-4.crypto.org:1317/cosmos/auth/v1beta1/params",
-    "en": "Accounts can use ML-DSA-65 keys, only on the public testnet of Cronos POS Chain.",
-    "zh": "账户能用 ML-DSA-65 密钥，只限 Cronos POS 链的公开测试网。"
+    "en": "Accounts can use ML-DSA-65 keys, only on the public testnet of Cronos POS Chain; its mainnet targets 12 January 2027. Existing accounts keep classical signatures; using the new keys takes a new account. Cronos (EVM) has no date.",
+    "zh": "账户能用 ML-DSA-65 密钥，只限 Cronos POS 链的公开测试网；这条链的主网目标是 2027-01-12。现有账户照旧用传统签名，要用新密钥得开新账户。Cronos（EVM）没有日期。",
+    "src": [
+     {
+      "url": "https://cronos-pos.org/explorer/proposal/38",
+      "en": "Proposal 38",
+      "zh": "第 38 号提案"
+     }
+    ]
    },
    "targets": [
     {
@@ -1303,7 +1361,14 @@
     "date": "2026-10-15",
     "url": "https://github.com/stx-labs/stacks-quantum",
     "en": "A Stacks Labs contract released sBTC on mainnet after checking a hash-based signature. Its roadmap targets protocol-level signatures by 31 March 2027; SIP #287 is an open draft.",
-    "zh": "Stacks Labs 自己的合约在主网上验证哈希签名后放出了 sBTC。路线图把协议层签名的目标定在 2027-03-31；SIP（#287）仍是未合并的草案。"
+    "zh": "Stacks Labs 自己的合约在主网上验证哈希签名后放出了 sBTC。路线图把协议层签名的目标定在 2027-03-31；SIP（#287）仍是未合并的草案。",
+    "src": [
+     {
+      "url": "https://www.stacks.co/blog/stacks-post-quantum-roadmap",
+      "en": "Roadmap",
+      "zh": "路线图"
+     }
+    ]
    }
   },
   "x-layer": {
@@ -1507,7 +1572,14 @@
     "date": "2022-07-05",
     "url": "https://github.com/flare-foundation/developer-hub/blob/8df58d2f3af1c7e54459973ae75c9ee64aeb3eeb/docs/support/whitepapers.mdx",
     "en": "Flare's whitepaper proposed transactions that carry both an ECDSA and a Dilithium signature. Its plan of 14 December 2026 targets Q2 2027; there is no proposal, client code or testnet.",
-    "zh": "Flare 的白皮书提出一种同时带 ECDSA 和 Dilithium 签名的交易。2026-12-14 公布的计划目标是 2027 年第二季度；还没有提案、客户端代码或测试网。"
+    "zh": "Flare 的白皮书提出一种同时带 ECDSA 和 Dilithium 签名的交易。2026-12-14 公布的计划目标是 2027 年第二季度；还没有提案、客户端代码或测试网。",
+    "src": [
+     {
+      "url": "https://flare.network/news/flares-path-to-post-quantum",
+      "en": "Post-quantum plan",
+      "zh": "抗量子计划"
+     }
+    ]
    }
   },
   "aptos": {
@@ -1664,7 +1736,14 @@
     "date": "2026-12-07",
     "url": "https://github.com/bsv-blockchain/ts-stack/pull/1858/commits/07c3dff13954b085eb613e67f34f7e58c5160d16",
     "en": "The BSV Association opened prototype scripts that need a hash-based signature beside ECDSA. Its roadmap of 22 December 2026 aims to have them checked by 31 March 2027; the protocol does not change.",
-    "zh": "BSV 协会提交了脚本原型：除 ECDSA 外，还要一个基于哈希的签名。2026-12-22 的路线图打算在 2027-03-31 前核查完；协议不变。"
+    "zh": "BSV 协会提交了脚本原型：除 ECDSA 外，还要一个基于哈希的签名。2026-12-22 的路线图打算在 2027-03-31 前核查完；协议不变。",
+    "src": [
+     {
+      "url": "https://bsvassociation.org/news-and-insights/post-quantum-roadmap/",
+      "en": "Roadmap",
+      "zh": "路线图"
+     }
+    ]
    }
   },
   "terra-classic": {
@@ -2253,7 +2332,14 @@
     "date": "2026-04-20",
     "url": "https://www.soniclabs.com/blog/sonics-road-to-quantum-resistance/",
     "en": "Sonic Labs wrote how its consensus could change to Dilithium or Falcon signatures. Its roadmap of 10 December 2026 plans ML-DSA-65 validator keys for Q1 2027; nothing is live.",
-    "zh": "Sonic Labs 写明共识怎样换成 Dilithium 或 Falcon 签名。2026-12-10 的路线图计划 2027 年第一季度提供 ML-DSA-65 验证者密钥；目前都没有上线。"
+    "zh": "Sonic Labs 写明共识怎样换成 Dilithium 或 Falcon 签名。2026-12-10 的路线图计划 2027 年第一季度提供 ML-DSA-65 验证者密钥；目前都没有上线。",
+    "src": [
+     {
+      "url": "https://docs.soniclabs.com/technology/post-quantum-roadmap",
+      "en": "Roadmap",
+      "zh": "路线图"
+     }
+    ]
    }
   },
   "neo": {
@@ -2701,7 +2787,14 @@
     "date": "2026-05-12",
     "url": "https://www.casper.network/news/manifest",
     "en": "Casper's roadmap set out quantum-resistant keys, hybrid accounts and migration tools. The current one targets mainnet in Q1 2027; no public proposal or test network was found.",
-    "zh": "Casper 的路线图写明要做抗量子密钥、混合账户和迁移工具。现在的目标是 2027 年第一季度上主网；没查到公开提案或公开测试网。"
+    "zh": "Casper 的路线图写明要做抗量子密钥、混合账户和迁移工具。现在的目标是 2027 年第一季度上主网；没查到公开提案或公开测试网。",
+    "src": [
+     {
+      "url": "https://www.casper.network/quantum",
+      "en": "Roadmap",
+      "zh": "路线图"
+     }
+    ]
    }
   },
   "syscoin": {

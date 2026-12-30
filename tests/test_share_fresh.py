@@ -88,7 +88,7 @@ class Fresh(unittest.TestCase):
 
     def test_a_comparison_names_the_one_or_two_chains_that_have_them_and_says_mainnet(self):
         # 0.7.46: "2 of these 4 offer them today" named neither the two nor the network
-        for ids, live in ((('bitcoin', 'bittensor', 'zcash', 'solana'), ('bittensor', 'zcash')), (('bitcoin', 'zcash', 'solana'), ('zcash',)),
+        for ids, live in ((('bitcoin', 'nexus', 'zcash', 'solana'), ('nexus', 'zcash')), (('bitcoin', 'zcash', 'solana'), ('zcash',)),
                           (('bitcoin', 'ethereum', 'solana'), ()), (('bitcoin', 'algorand'), ('algorand',)), (('algorand', 'zcash', 'near', 'solana'), ())):
             for lang in ('en', 'zh'):
                 first = say(lang, [{'t': 'cmp', 'cs': [S.mini(self.by[i], lang) for i in ids]}])[0].split('\n')[0]
@@ -96,6 +96,11 @@ class Fresh(unittest.TestCase):
                 self.assertNotRegex(first, r'today|今天')
                 for i in live:
                     self.assertIn(S.mini(self.by[i], lang)['n'], first)
+        # 0.7.60: a chain whose mainnet has stopped offers nothing today, so it is not named as one that does
+        for i in json.loads((ROOT / 'data/share-lines.json').read_text(encoding='utf-8')).get('stopped') or {}:
+            for lang in ('en', 'zh'):
+                first = say(lang, [{'t': 'cmp', 'cs': [S.mini(self.by[k], lang) for k in ('bitcoin', i, 'zcash', 'solana')]}])[0].split('\n')[0]
+                self.assertTrue(S.mini(self.by[i], lang)['n'] not in first or re.search('stopped|停', first), first)
 
     def test_the_news_never_pushes_out_the_meaning_the_number_or_the_action(self):
         # Bitcoin: the exposed coins and the question stay; Zcash: which coins it covers; Aztec: the reason
@@ -132,11 +137,16 @@ class Fresh(unittest.TestCase):
         for lang in ('en', 'zh'):
             lt = S.latest_of(self.views, '2026-12-17', lang)
             self.assertIsNotNone(lt)
+            bare = say(lang, [{'t': 'home', 'maj': 1, 'n': 70, 'can': []}])[0]
+            if lang == 'en' and len(bare) + 23 + len(lt['en']) + len('On 17 December, ') + 2 > 280:  # a post holds 280 characters: news too long for it is left out, whole
+                self.assertNotIn(lt['en'][:30], say(lang, [{'t': 'home', 'maj': 1, 'n': 70, 'can': [], 'lt': lt}])[0])
+                lt = {**lt, 'en': 'Cronos POS Chain released version 9; accounts can use quantum-resistant keys.'}
+            says = lt[lang] if lang == 'zh' else re.sub(r' now(?= )', '', lt[lang], count=1)  # 0.7.60: after "On 17 December, " its own "now" is left out
             p = say(lang, [{'t': 'home', 'maj': 1, 'n': 70, 'can': [], 'lt': lt}])[0]
             self.assertIn(day(lt['d'], lang), p)
-            self.assertIn(lt[lang], p)
+            self.assertIn(says, p)
             if 'The other' in p or '另外' in p:  # the numbers come first, the news after them: "the other 7" keeps what it refers to
-                self.assertGreater(p.index(lt[lang]), p.index('The other' if lang == 'en' else '另外'), p)
+                self.assertGreater(p.index(says), p.index('The other' if lang == 'en' else '另外'), p)
             self.assertIsNone(S.latest_of(self.views, '2027-03-01', lang), 'nothing is fresh three months later')
             q = say(lang, [{'t': 'home', 'maj': 1, 'n': 70, 'can': []}])[0]
             self.assertNotIn(day(lt['d'], lang), q)
@@ -187,6 +197,8 @@ class Fresh(unittest.TestCase):
     def test_a_change_is_dated_by_the_day_it_happened(self):
         seen = 0
         for v, h in self.rows():
+            if S.own_correction(v, h):  # no step of the chain, so no day of one: it keeps the day we rated it (below)
+                continue
             days = [t['date'] for t in v.get('timeline') or [] if t.get('date') and t.get('url') == h.get('url') and len(t['date']) == 10 and t['date'] <= h['date']]
             with self.subTest(chain=v['id'], rated=h['date']):
                 # an entry with the change's own address is the day; without one, a day the chain's own page gives, or the day we rated it
@@ -203,14 +215,29 @@ class Fresh(unittest.TestCase):
         for key, d in {('solana', 3): '2026-12-17', ('injective', 1): '2026-12-04', ('zcash', 4): '2026-12-17', ('aptos', 4): '2026-12-21'}.items():
             self.assertIn(got.get(key, d), (d,), key)
 
-    def test_our_own_corrected_mistake_is_never_news(self):
-        own = [(v['id'], h['date']) for v, h in self.rows() if S.own_correction(v, h)]
-        self.assertIn(('quantaureum', '2026-12-17'), own)
-        for cid, d in own:
-            self.assertNotIn(f'{cid}-{d}', [f['slug'] for f in self.flash])
-        for v, h in self.rows():  # a chain that really moved is not taken for one: the source of the change is an event with a day
-            if S.event_row(v, h):
-                self.assertFalse(S.own_correction(v, h), v['id'])
+    def test_a_change_of_our_rating_alone_is_never_news(self):
+        """0.7.60: told by `chain_step` in data/stage-history.json, not by words in its sentence. Q-BitX's change has the address of a dated
+        entry of February, and its sentence never said "our error": it was counted as a step of 29 December."""
+        own = {(v['id'], h['date']): v for v, h in self.rows() if S.own_correction(v, h)}
+        said = json.loads((ROOT / 'data/stage-history.json').read_text(encoding='utf-8'))['changes']
+        self.assertEqual({k for k in own}, {(c, x['date']) for c, ch in said.items() for x in ch if x['chain_step'] is False and any(v['id'] == c for v in self.views)})
+        for k in (('quantaureum', '2026-12-17'), ('q-bitx', '2026-12-29'), ('litecoin', '2026-12-16'), ('ozone-chain', '2026-12-16')):
+            self.assertIn(k, own)
+        moves = {(x['id'], x['date']) for x in B.stage_moves(self.views, '2026-01-01', self.asof)}
+        for (cid, d), v in own.items():
+            with self.subTest(chain=cid, rated=d):
+                self.assertNotIn(f'{cid}-{d}', [f['slug'] for f in self.flash])
+                self.assertNotIn((cid, d), moves)
+                h = next(h for h in v['history'] if h['date'] == d and h.get('from') is not None)
+                self.assertIsNone(S.event_date(v, h))
+                self.assertFalse(S.up30(dict(v, history=[h]), self.asof))
+
+    def test_a_change_without_the_mark_stops_the_check(self):
+        import validate
+        said = json.loads((ROOT / 'data/stage-history.json').read_text(encoding='utf-8'))
+        self.assertEqual(validate.chain_step_errors(said), [])
+        for bad in ({}, {'chain_step': None}, {'chain_step': 0}, {'chain_step': 'false'}):
+            self.assertEqual(len(validate.chain_step_errors({'changes': {'x': [{'date': '2099-01-01', **bad}]}})), 1, bad)
 
     def test_one_count_of_the_chains_that_moved_in_30_days(self):
         n = sum(S.up30(v, self.asof) for v in self.views)
