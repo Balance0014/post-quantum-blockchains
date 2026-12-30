@@ -84,7 +84,7 @@ test.describe('The stream', () => {
       return [x.id, window.PQ.stage90.some((s) => s.id === id && s.from === t[0] && s.to === t[1] && (!s.event || s.event === day))]; }).filter(([, ok]) => !ok));
     expect(off).toEqual([]);
     expect(marks.length).toBeLessThanOrEqual(await page.evaluate(() => window.PQ.stage90.length));
-    await page.locator('[data-tos]').click();
+    await page.locator('.upd-tabs a[data-v="s"]').click();
     await expect(page).toHaveURL(/#stages$/);
     await expect(page.locator('.upd-tabs a[aria-current="page"]')).toHaveAttribute('data-v', 's');
   });
@@ -94,7 +94,7 @@ test.describe('The stream', () => {
     const stage = Object.fromEntries(data.chains.map((c) => [c.id, c.stage]));
     await page.goto(u('changes/'));
     const rows = await page.locator('#stream .upd-x').evaluateAll((l) => l.map((x) => ({ id: x.querySelector('a.upd-c').getAttribute('href').match(/\/chains\/([^/]+)\/$/)[1], ck: (x.querySelector('.upd-ck') || { textContent: '' }).textContent.trim(),
-      told: !x.querySelector('.upd-ck') && [...x.parentElement.children].some((y) => y !== x && y.querySelector('.upd-now') && (y.querySelector('a.upd-c') || {}).href === x.querySelector('a.upd-c').href),
+      told: !x.querySelector('.upd-ck') && [...x.parentElement.children].some((y) => y !== x && y.querySelector('.upd-now, .upd-mv') && (y.querySelector('a.upd-c') || {}).href === x.querySelector('a.upd-c').href),
       step: [...x.parentElement.children].some((y) => y !== x && !y.classList.contains('upd-x') && (y.querySelector('a.upd-c') || {}).href === x.querySelector('a.upd-c').href),
       st: (x.querySelector('.upd-ck .badge') || { textContent: '' }).textContent.match(/\d/), src: (x.querySelector('.upd-src') || {}).href || '', k: x.querySelector('.upd-k').textContent })));
     expect(rows.length).toBeGreaterThan(0);
@@ -180,6 +180,7 @@ test.describe('The news card on the first screen', () => {
   });
 
   test('nothing on the first screen shifts when the card appears; Share keeps its size', async ({ page, u, phone }) => {
+    page.ownFonts = true; await page.addInitScript(() => { window.__ownFonts = true; }); // off CI the tests' stand-in font arrives after the first paint and moves the page by itself (0.7.61)
     await page.addInitScript(() => { window.__cls = 0; try { new PerformanceObserver((l) => l.getEntries().forEach((e) => { if (!e.hadRecentInput) window.__cls += e.value; })).observe({ type: 'layout-shift', buffered: true }); } catch (e) { /* only Chromium reports shifts */ } });
     await page.goto(u(''));
     await page.locator('.news').scrollIntoViewIfNeeded();
@@ -190,4 +191,18 @@ test.describe('The news card on the first screen', () => {
     expect(await page.evaluate(() => window.__cls)).toBeLessThan(0.01);
     if (a[1]) expect(a[1][3], 'the Share button is a button, not a bar').toBeLessThan(50);
   });
+});
+
+test('With one entry in the address, Share sends that entry: its sentence and its place', async ({ page, u, lang }) => {
+  await page.goto(u('changes/'));
+  const li = page.locator('#app li.upd[id]').first(), id = await li.getAttribute('id');
+  await page.goto(u(`changes/#${id}`)); await page.reload();
+  await page.locator('#app .pg-share .share-b[aria-controls="sh-page"]').click();
+  const pop = page.locator('#sh-page');
+  await expect(pop).toBeVisible();
+  const at = await pop.getAttribute('data-u');
+  expect(at).toMatch(new RegExp(`${lang === 'zh' ? '/zh' : ''}/changes/20\\d\\d-\\d\\d/#${id}$`));
+  expect(await pop.getAttribute('data-t')).toContain((await li.locator('.upd-c').textContent()).trim());
+  await page.goto(u(`changes/${at.split('/changes/')[1]}`));
+  await expect(page.locator(`[id="${id}"]`)).toBeInViewport();
 });

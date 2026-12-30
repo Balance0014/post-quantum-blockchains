@@ -24,7 +24,7 @@ test.describe('Search answers', () => {
       for (const s of ['#ha-plan', '#ha-sig', '#ha-next', '#d-prog']) await expect(page.locator(`${s} h2`).first(), s).toBeVisible();
       expect(await page.locator('#ha-plan a[target="_blank"]').count(), 'the stage has a source').toBeGreaterThan(0);
       const faq = (await ld(page)).find((j) => j['@type'] === 'FAQPage').mainEntity;
-      expect(faq.map((x) => x.name).filter((q) => (lang === 'zh' ? /？$/ : /\?$/).test(q))).toHaveLength(3);
+      expect(faq.map((x) => x.name).filter((q) => (lang === 'zh' ? /？$/ : /\?$/).test(q))).toHaveLength(4); // 0.7.62: which parts are post-quantum
       const words = (await page.locator('.answer').innerText()).replace(/[\s\u2060↗]+/g, '');
       // each value the FAQ names is on the page: the signature in use, word for word
       const sig = await page.locator('#ha-sig dd').first().innerText();
@@ -34,9 +34,8 @@ test.describe('Search answers', () => {
     });
   }
 
-  test('Chain text links use the heading of the section they open', async ({ page, u, lang }) => {
-    const ids = ['pearl', 'starknet', 'nervos-ckb', 'xrp-ledger'];
-    if (lang === 'zh') ids.push('bnb-chain');
+  test('Chain text links use the heading of the section they open', async ({ page, u }) => {
+    const ids = ['pearl', 'starknet', 'nervos-ckb', 'xrp-ledger']; // 0.7.62: BNB Chain's shorter Chinese text no longer points to that section
     for (const id of ids) {
       await page.goto(u(`chains/${id}/`));
       const links = page.locator('.answer a.wy-a[href="#d-prog"], .nt-b a.wy-a[href="#d-prog"]');

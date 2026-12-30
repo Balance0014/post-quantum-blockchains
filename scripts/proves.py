@@ -7,14 +7,15 @@ nothing is written twice. What no field cites gets its words from data/source-no
 page says only who wrote it.
 
 rows(c, hold, step, econ, urls) gives [{g, en, zh, urls}], one row for each fact, in the order of the page; g is the group: step, sig, next, news, use, base,
-and "rest" for a source without words."""
+and "rest" for a source without words. A place we searched and found nothing in proves no sentence: it is in the group "none", which the page leaves
+out (scripts/build_site.py chain_view); a chain at stage 0 lists those places by name (searched)."""
 import json
 import re
 from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-GROUPS = ('step', 'sig', 'next', 'news', 'use', 'base', 'rest')
+GROUPS = ('step', 'sig', 'next', 'news', 'use', 'base', 'rest', 'none')
 W = {
     'code': ('How {n} is checked', '{n} 怎么验'),
     'since': ('Since when: {n}', '哪天起用：{n}'),
@@ -36,7 +37,7 @@ W = {
     'closed': ('A proposal that was closed', '关掉没采用的提案'),
     'recent': ('Recent work', '最近在做的'),
     'unv': ('A claim we could not confirm', '还没核实的说法'),
-    'chk': ('What we looked at and found nothing in', '查过、没有相关内容'),
+    'read': ('Read from the network, the code or the docs', '从网络、代码或文档里读到的'),
 }
 
 
@@ -105,7 +106,9 @@ def facts(c, hold, step, econ):
     n = c.get('network') or {}
     out.append(('base', say('net'), [u for u in (n.get('view_url'), n.get('block_interval_source'), (n.get('probe') or {}).get('url'), *_urls((c.get('listing') or {}))) if u]))
     out.append(('rest', say('unv'), _urls(c.get('unverified') or [])))
-    out.append(('rest', say('chk'), _urls(c.get('nothing_public') or {}) + _urls(c.get('checks') or [])))
+    # 0.7.61: a check that found something is a source; one that found nothing proves no sentence of the page (group "none": searched())
+    out.append(('rest', say('read'), _urls([x for x in c.get('checks') or [] if not x.get('nothing_found')])))
+    out.append(('none', {'en': 'nothing', 'zh': 'nothing'}, _urls(c.get('nothing_public') or {}) + _urls([x for x in c.get('checks') or [] if x.get('nothing_found')])))
     return out
 
 
@@ -129,6 +132,47 @@ def rows(c, hold, step, econ, urls):
             left = [u for u in left if u not in hit]
     out.sort(key=lambda r: GROUPS.index(r['g']))
     return out + ([{'g': 'rest', 'en': '', 'zh': '', 'urls': left}] if left else [])
+
+
+PLACE_VERB = re.compile(r'^(?:重读|再次搜索|搜索了?|通过公开接口读) ?|(?: re-read| searched again| searched| read through its public API)$')
+
+
+def place(u, text=''):
+    """The name of a place we searched: what stands before the colon of the check's own sentence, else the account or the site of its address."""
+    t = re.sub(r' ?[（(][^（）()]*[）)]', '', re.split(r'：|: ', text or '', maxsplit=1)[0]) if re.search(r'：|: ', text or '') else ''
+    t = re.sub(r'(?<=[A-Za-z0-9])(?=[\u4e00-\u9fff])', ' ', PLACE_VERB.sub('', PLACE_VERB.sub('', t.strip())).strip())
+    if t and sum(2 if ord(x) > 0x2e80 else 1 for x in t) <= 72 and not re.search(r'，|, every page|\d{4}-\d\d|\b20\d\d\b', t):
+        return t
+    host, path = re.match(r'https?://(?:www\.)?([^/?#]+)([^?#]*)', u).groups()
+    p = [x for x in path.split('/') if x]
+    if host in ('github.com', 'x.com'):
+        return ('X: @' if host == 'x.com' else '') + '/'.join(p[:1] if host == 'x.com' else p[:2])
+    return host
+
+
+def searched(c, checks):
+    """[{url, en, zh}]: the places a chain at stage 0 was looked for in, one line an address (of the checks that share it, the newest that names the place)."""
+    out = {}
+    for x in sorted(checks, key=lambda x: x.get('date') or ''):
+        n, bare = {'en': place(x['source_url'], x.get('name')), 'zh': place(x['source_url'], x.get('zh'))}, place(x['source_url'])
+        if x['source_url'] not in out or bare not in n.values():
+            out[x['source_url']] = n
+    u = (c.get('nothing_public') or {}).get('url')
+    if u and u not in out:
+        out[u] = {'en': place(u), 'zh': place(u)}
+    return [{'url': k, **{l: site(k, c, l) if t == place(k) and '/' not in t else t for l, t in v.items()}} for k, v in out.items()]
+
+
+# whose site it is, where the address is not the project's own
+HOSTS = {'docs.avax.network': 'Avalanche'}
+
+
+def site(u, c, lang):
+    """A place we know only by its host, named as a reader would: "Whitechain docs", never "docs.whitechain.io"."""
+    host = re.match(r'https?://(?:www\.)?([^/?#]+)', u).group(1)
+    en, zh = next((w for k, w in (('docs.', ('docs', '文档')), ('blog.', ('blog', '博客')), ('forum.', ('forum', '论坛'))) if host.startswith(k)), ('website', '官网'))
+    name = HOSTS.get(host) or c['name']
+    return f'{name} {en}' if lang == 'en' else f'{name} {zh}'
 
 
 # the explorers and nodes our records cite, by the words in their host names

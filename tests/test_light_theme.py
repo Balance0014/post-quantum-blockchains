@@ -111,7 +111,7 @@ class LightTheme(unittest.TestCase):
         for f in ('scripts/site/page.html', 'scripts/site/app.js', 'scripts/site/sw.js', 'scripts/build_site.py'):
             with self.subTest(file=f):
                 src = (ROOT / f).read_text(encoding='utf-8')
-                self.assertRegex(src, r'(?:data-theme=light\]\{background:|content="|: ")' + t('bg'), 'the light page color')
+                self.assertRegex(src, r'(?:data-theme=light\]\{background:|content="|: ["\'])' + t('bg'), 'the light page color')
                 self.assertNotIn('#f8f8fb', src, 'the page color of 0.7.31')
 
     def test_the_dark_theme_says_the_same_twice(self):

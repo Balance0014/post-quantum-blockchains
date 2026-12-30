@@ -49,13 +49,6 @@ MIN_PHRASE = {'zh': 10, 'en': 30}
 TEMPLATE_ROWS = {'en': ('Status: ', ' · Source ↗'), 'zh': ('状态：', ' · 出处 ↗')}
 
 
-# An X post's fixed check line, "Post ↗ · this post checked <date>" (app.js), is the same template under every post: the
-# same check day under two posts is not a fact written twice. Only this exact prefix followed by a date in the page's own
-# format (zh 2026-12-09, en 9 Dec 2026), nothing else (0.7.4, 12-09).
-POST_CHECKED = {'en': 'Post ↗ · this post checked ', 'zh': '原帖 ↗ · 本帖核对 '}
-POST_DATE = {'en': re.compile(r'\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}'), 'zh': re.compile(r'\d{4}-\d{2}-\d{2}')}
-
-
 ARCHIVED = {'en': ' Archived ↗', 'zh': ' 存档 ↗'}  # 12-22: the patrol's source_archive.py adds this link after the source on some rows
 
 
@@ -64,10 +57,7 @@ def is_template_row(text, lang):
     if text.endswith(suf + ARCHIVED[lang]):
         text = text[:-len(ARCHIVED[lang])]
     mid = text[len(pre):-len(suf)] if text.startswith(pre) and text.endswith(suf) else None
-    if mid is not None and 0 < len(mid) <= 40 and ' · ' not in mid:
-        return True
-    pre = POST_CHECKED[lang]
-    return text.startswith(pre) and bool(POST_DATE[lang].fullmatch(text[len(pre):]))
+    return mid is not None and 0 < len(mid) <= 40 and ' · ' not in mid
 # X posts in the list (/x/ and the chain pages), 0.7.12 (12-16): new posts arrive every day by design, so a post's summary (the
 # <p> directly inside <div class="xb">) is not counted among a page's long blocks and cannot make a page "denser" than its
 # baseline. Instead each summary has its own hard limit, just above the longest summary approved on 2026-12-16 (256 English
@@ -190,9 +180,10 @@ DATE_ONLY = re.compile(r'(?:(?:[于在]|截至)\s*)?\d{4}-\d{2}-\d{0,2}(?:\s+\d{
 # sentence written twice. Only a short name after the date is let through.
 DATE_NAME = re.compile(r'\d{4}-\d{2}-\d{2}\s*[^\s\d，。；：、,.;:]{1,6}')
 
-# 0.7.45: what opens the details of a timeline row ("Proposal (Not counted as a milestone) · Status: Draft;"), a row's two links, and the
+# 0.7.45: what opens the details of a timeline row ("Proposal · Draft;"), a row's two links, and the
 # signature that begins a chain's line on a page of many chains are labels: the same one on two rows is not a sentence written twice. Whole matches only.
-ROW_LABEL = re.compile(r"[^·；;。]{2,50} · (?:Status: |状态：)[^；;。]{1,50}[；;]|(?:Source|出处) ↗ (?:Archived|存档) ↗|(?:Mainnet: |主网：)[^；;。]{1,40}[；;]")
+ROW_TYPE = r"(?:Research|Proposal|Code|Testnet|Mainnet|Planned|Wallet|Third party|Tracker|Network|研究|提案|代码|测试网|主网|计划|钱包|第三方|本站|网络)"  # app.js types
+ROW_LABEL = re.compile(ROW_TYPE + r" · [^·；;。]{1,50}[；;]|(?:Source|出处) ↗ (?:Archived|存档) ↗|(?:Mainnet: |主网：)[^；;。]{1,40}[；;]")
 
 
 def repeated_phrases(blocks, n, kinds=None):

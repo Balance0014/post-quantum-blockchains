@@ -337,8 +337,8 @@
    "zh": "NU8 之后协议已支持，能不能用看钱包：Zkool 的发布说明列出可收、可花抗量子币；Zodl 从 3.23.0（12 月 18 日）起，安卓版和 iPhone 版都有抗量子透明地址。"
   },
   "signal": {
-   "en": "Watch for the Bonsai audit report, for more wallets offering these addresses, and for post-quantum shielded payments.",
-   "zh": "关注 Bonsai 的审计报告、更多钱包提供这类地址，以及抗量子的屏蔽支付。"
+   "en": "Watch for a block height for NU9, which is planned to bring post-quantum proofs to shielded payments, for the Bonsai audit report, and for more wallets offering these addresses.",
+   "zh": "关注 NU9 定在哪个区块（计划给屏蔽支付换上抗量子证明）、Bonsai 的审计报告，以及更多钱包提供这类地址。"
   },
   "action": {
    "en": "If you hold ZEC in the old Sapling pool or in a FROST multisig, their developers ask you to move it out now; a pause of Sapling withdrawals is proposed for 12 January 2027, or sooner if attacks improve, so do not leave it to the last day. For the rest, the Zodl wallet's maker recommends the newer Ironwood pool or a post-quantum transparent address, whose amounts and balances are public.",
@@ -436,8 +436,8 @@
      "zh": "十家 Zcash 机构（联名提案）",
      "en": "Ten Zcash organizations (joint proposal)"
     },
-    "en": "They propose to pause withdrawals from the old Sapling pool until a post-quantum recovery method is live (aimed at January), or sooner if attacks improve. Keys exported from zcashd, or not made from a recovery phrase you still have, may not be covered, so those funds should leave before the pause. Not decided: three non-binding polls (community panel, coinholders, miners) run to 5 January, and miners must adopt it.",
-    "zh": "提议暂停从旧 Sapling 池转出，等抗量子的恢复办法上线（争取 1 月）；攻击有进展，暂停可能提前。zcashd 导出的、或你手里没有助记词的密钥，可能恢复不了，要赶在暂停前转出。未定案：社区顾问、持币人、矿工三场投票都到 1 月 5 日，没有约束力；还要矿工采纳。",
+    "en": "Not decided: they propose to pause withdrawals from the old Sapling pool until a post-quantum recovery method is live (aimed at January), or sooner if attacks improve. Keys exported from zcashd, or not made from a recovery phrase you still have, may not be covered, so move those funds before the pause. Three non-binding polls (community panel, coinholders, miners) run to 5 January, and miners must adopt it.",
+    "zh": "还没定：提议暂停从旧 Sapling 池转出，等抗量子的恢复办法上线（争取 1 月）；攻击有进展，暂停可能提前。zcashd 导出的、或你手里没有助记词的密钥可能恢复不了，要赶在暂停前转出。社区顾问、持币人、矿工三场投票都到 1 月 5 日，没有约束力，还要矿工采纳。",
     "due": "2027-01-12",
     "url": "https://forum.zcashcommunity.com/t/proposal-to-disable-sapling-withdrawals-on-jan-12th-until-quantum-recovery-goes-live/60414"
    }
@@ -2992,8 +2992,8 @@
   },
   "stage": 2,
   "answer": {
-   "en": "Sei's post-quantum proposal SIP-5 is Final, but the software that runs the network has no code for such accounts.",
-   "zh": "Sei 的抗量子提案 SIP-5 已定稿，但运行网络的软件里还没有这种账户的代码。"
+   "en": "Sei's post-quantum proposal SIP-5 is Final, but its node software, sei-chain, has no code for such accounts.",
+   "zh": "Sei 的提案 SIP-5 已定稿，节点软件 sei-chain 里还没有抗量子账户的代码。"
   },
   "signs": {
    "en": "ECDSA (secp256k1); Sr25519 or ECDSA (P-256) also accepted",
@@ -3018,7 +3018,7 @@
     },
     "zh": "规定链上治理以后可以定一个区块：从那时起，EVM 账户不能再用传统签名发交易，没绑定抗量子密钥的账户也发不了。区块还没有定。",
     "en": "It lets governance set a block after which EVM accounts can no longer send transactions with classical signatures; an account without a bound post-quantum key could not send any. No block is set.",
-    "url": "https://github.com/sei-protocol/sips/blob/main/sips/sip-5.md"
+    "url": "https://github.com/sei-protocol/sips/blob/212165a87b7bed50d1e3b369fd3cab6f54da7abb/sips/sip-0005.md"
    }
   ]
  },

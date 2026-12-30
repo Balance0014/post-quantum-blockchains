@@ -5,6 +5,7 @@ import json
 import re
 import struct
 from datetime import date, datetime, timezone
+from html import unescape
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -17,6 +18,7 @@ import sigline as SGL
 import signed_by as SB
 import said as SAID_PAIRS
 import steps as STEPS
+import parts as PARTS
 from rank import TOP_N, PENDING_DAYS, overdue
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -578,6 +580,14 @@ def validate_chains():
                 require(pr.get('time_fmt','s') in patrol.TIME_FMTS and pr.get('height_fmt','int') in ('int','hex'),f'{cid}.network.probe time_fmt or height_fmt')
         else:
             bilingual(n.get('no_probe_reason'),f'{cid}.network.no_probe_reason')
+        # 12-31: a chain nothing open can show, looked at by a person: why, and the day to look again (scripts/unread.py lists it after that day)
+        if n.get('unread'):
+            bilingual({k:n['unread'].get(k) for k in ('en','zh')},f'{cid}.network.unread')
+            require(re.fullmatch(r'20\d\d-\d\d-\d\d',n['unread'].get('until') or ''),f'{cid}.network.unread.until: the day to look again')
+        if n.get('height_name'):
+            bilingual(n['height_name'],f'{cid}.network.height_name')
+        if n.get('probe') and n['probe'].get('wait_s') is not None:
+            require(n['probe'].get('height_only') is True and n['probe']['wait_s'] in range(120,901),f'{cid}.network.probe.wait_s: 120 to 900 seconds, only with height_only')
         # 12-10: a chain page with no explorer to open says why (no official explorer found, or the official ones are down)
         if not n.get('view_url'):
             vn=n.get('view_none') or {}
@@ -1121,6 +1131,7 @@ def now_texts(c,holders,lines):
     ln=lines.get(cid) or {}
     add(f'share-lines.json {cid}',{'en':ln.get('en'),'zh':ln.get('zh')})
     st=STEPS.load()['chains'].get(cid) or {}
+    for r in PARTS.load()['chains'].get(cid) or []: add(f"parts.json {cid}.{r['part']}",{'en':r.get('en'),'zh':r.get('zh')})
     for x in (st.get('need'),st.get('now')): add(f'steps.json {cid}',{l:(x or {}).get(l) for l in ('en','zh')})
     return out
 
@@ -1290,9 +1301,23 @@ def retired_hits(strings,terms,where):
     out=[]
     for s in strings:
         for t in terms:
+            if t['match']=='page':  # looked for in the built pages (page_hits)
+                continue
             if (s==t['term']) if t['match']=='exact' else (t['term'] in s):
                 out.append(f"{where}: retired wording \"{t['term']}\"; now \"{t['now']}\" (data/retired-terms.json)")
     return out
+
+def page_text(html):
+    """The words a reader sees on a page, one line a piece; what stands in an attribute (a tip, a label) is left out."""
+    t=re.sub(r'(?s)<(script|style|template|noscript)\b.*?</\1>',' ',html[html.find('<body'):] if '<body' in html else html)
+    t=re.sub(r'</(?:p|li|dd|dt|div|h\d|tr|td|th|section|summary|figcaption|blockquote)>|<br ?/?>','\n',t)
+    return re.sub(r'[ \t]+',' ',unescape(re.sub(r'<[^>]+>','',t)).replace('\u00a0',' '))
+
+def page_hits(html,terms,where):
+    """0.7.61: retired sentences on a built page: the terms marked "page", and the patterns of match "page"."""
+    text=page_text(html)
+    return [f"{where}: retired wording \"{t['term']}\"; now \"{t['now']}\" (data/retired-terms.json)" for t in terms
+            if (re.search(t['term'],text) if t['match']=='page' else t.get('page') and t['term'] in text)]
 
 def json_strings(x):
     if isinstance(x,str):
@@ -1322,7 +1347,8 @@ def wording_errors(root=ROOT):
             out+=retired_hits(strings,terms,rel)
     for p in sorted((root/'data').rglob('*.json')):
         if p.name!='retired-terms.json':
-            out+=retired_hits(json_strings(json.loads(p.read_text(encoding='utf-8'))),terms,p.relative_to(root).as_posix())
+            rel=p.relative_to(root).as_posix()  # the record of what a version changed names the old words; the built pages are read for them (page_hits)
+            out+=retired_hits(json_strings(json.loads(p.read_text(encoding='utf-8'))),[t for t in terms if not (t.get('page') and rel.startswith('data/changes/'))],rel)
     out+=zh_quote_errors(root)
     return sorted(set(out))
 
@@ -1395,6 +1421,8 @@ def validate():
     require(not bad,'/notes/ is withdrawn:\n'+'\n'.join('  '+x for x in bad))
     bad=holder_stage_errors(read('chains.json')['chains'],read('holders.json'))
     require(not bad,'For holders out of date:\n'+'\n'.join('  '+x for x in bad))
+    bad=PARTS.errors(PARTS.load(),read('chains.json')['chains'])
+    require(not bad,'data/parts.json:\n  '+'\n  '.join(bad))
     bad=STEPS.errors(read('steps.json'),read('chains.json')['chains'])
     require(not bad,'The steps of a chain page (data/steps.json, 0.7.31):\n'+'\n'.join('  '+x for x in bad))
     bad=SAID_PAIRS.errors(read('said.json'),read('chains.json')['chains'],read('steps.json'))

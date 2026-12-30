@@ -69,6 +69,12 @@ test.describe('Room to read on a computer', () => {
       // and without a tap: a section scrolled to its place takes the mark
       await page.evaluate((i) => { const e = document.getElementById(i); scrollTo({ top: e.getBoundingClientRect().top + scrollY - 90, behavior: 'instant' }); }, ids[3]);
       await expect(page.locator('nav.toc a[aria-current="location"]')).toHaveAttribute('href', `#${ids[3]}`);
+      // 0.7.62: a heading in the top third of the screen is being read (on Bittensor's page it stood at 188 px of 900 with the entry before it lit)
+      // (after a section taller than a third of the screen: the heading of a shorter one would still stand at the top, and keeps the mark)
+      const third = await page.evaluate((all) => { const y = all.map((i) => document.getElementById(i).getBoundingClientRect().top + scrollY); const k = y.findIndex((v, n) => n > 0 && v - y[n - 1] > innerHeight / 3 && v < document.documentElement.scrollHeight - innerHeight);
+        scrollTo({ top: y[k] - innerHeight / 3 + 20, behavior: 'instant' }); return all[k]; }, ids);
+      expect(third, p).toBeTruthy();
+      await expect(page.locator('nav.toc a[aria-current="location"]'), `${p}#${third} in the top third`).toHaveAttribute('href', `#${third}`);
     }
   });
 });

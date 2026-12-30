@@ -143,5 +143,26 @@ class CiTimeouts(unittest.TestCase):
             self.assertRegex(why, r'found \d{4}-\d{2}-\d{2}', host)
 
 
+class ASiteThatNeverEnds(unittest.TestCase):
+    """12-30: one connection that never ended held the daily patrol for over two hours."""
+    def test_the_run_ends_and_only_the_hanging_link_has_no_answer(self):
+        import subprocess
+        code = """
+import sys, time
+sys.path.insert(0, %r)
+import check_links as C
+C.collect = lambda read=None: {'https://ok.example/a': ['a'], 'https://slow.example/b': ['b']}
+C.fetch = lambda u: time.sleep(60) if 'slow' in u else (200, '')
+C.LIMIT = 1
+C.view_only = lambda read=None: {}
+sys.argv = ['check_links.py']
+exec(compile(open(C.__file__, encoding='utf-8').read().split("if __name__ == '__main__':")[1].join(["if True:", ""]), 'end', 'exec'), C.__dict__)
+""" % str(ROOT / 'scripts')
+        r = subprocess.run([sys.executable, '-B', '-c', code], capture_output=True, text=True, timeout=20)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn('NOT JUDGED, source (warning, never fails the run) no answer when the run\'s time was up: https://slow.example/b', r.stdout)
+        self.assertIn('2 links: 1 open', r.stdout)
+
+
 if __name__ == '__main__':
     sys.exit(unittest.main(verbosity=2))

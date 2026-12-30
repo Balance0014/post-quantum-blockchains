@@ -27,12 +27,13 @@ test('Every listed chain is in the table; each number opens exactly its chains, 
     if (k === 'all') for (const x of got) (seen[x.id] = seen[x.id] || []).push(f);
   }
   expect(Object.keys(seen).sort()).toEqual(want.map((c) => c.id).sort());
-  // the line above the table: how many chains there are, and how many are in more than one row
-  const said = (await fig.locator('.fig-h > p').textContent()).match(/\d+/g).map(Number);
-  expect(said).toEqual([want.length, Object.values(seen).filter((r) => r.length > 1).length]);
+  // the title says how many chains there are, the line under it how many are in more than one row
+  const num = async (q) => (await fig.locator(q).textContent()).match(/\d+/g).map(Number);
+  expect((await num('.fig-h h3'))[0]).toBe(want.length);
+  expect(await num('.fig-h > p')).toEqual([Object.values(seen).filter((r) => r.length > 1).length]);
   // the families on NIST's list that no chain chose are one row with a 0
   const rest = fig.locator('.am-rest');
-  await expect(rest).toContainText(lang === 'zh' ? '目前没有链在用' : 'no chain uses them');
+  await expect(rest).toContainText(lang === 'zh' ? 'NIST 名单上有' : 'On NIST\'s list');
   await expect(rest.locator('.am-t')).toHaveText('0');
 });
 

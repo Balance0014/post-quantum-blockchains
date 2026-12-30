@@ -675,6 +675,8 @@ def handle_event(event, name, api, dry=False, fetcher=fetch):
     if not dry:
         r = keep_reply(api, issue['number'], text)
         print('reply:', r)
+        if r is None:  # 0.7.61: nobody was told: the run was green and the submitter had no answer. A failed run raises an alert (ops-alert.yml)
+            raise SystemExit(f"the automatic reply on #{issue['number']} could not be written")
     return text
 
 
@@ -719,7 +721,7 @@ def daily(api, today=None, fetcher=fetch, report=None):
     issues = api.pages('/issues?state=open&labels=' + urllib.parse.quote('project submission'))
     if issues is None:
         print('could not read the open submissions; nothing was changed')
-        return write_report(report, review_lines(today))  # these come from the data, so they never wait for GitHub
+        return write_report(report, ['- The open submissions could not be read this morning: look at them by hand, someone may be waiting.'] + review_lines(today))  # these come from the data, so they never wait for GitHub
     alerts = api.pages('/issues?state=all&labels=' + ALERT_LABEL) or []
     seen_keys = set()
     for a in alerts:
@@ -732,8 +734,9 @@ def daily(api, today=None, fetcher=fetch, report=None):
             continue
         n = issue['number']
         comments = api.pages(f'/issues/{n}/comments')
-        if comments is None:
-            continue  # a failed read: skip this one quietly, never alert on a guess
+        if comments is None:  # never an alert on a guess, and never silence either
+            lines.append(f'- #{n}: its comments could not be read this morning: look by hand whether someone is waiting: {REPO_URL}/issues/{n}')
+            continue
         wait = pending_wait(issue, comments)
         if wait:
             since, key = wait
@@ -758,6 +761,8 @@ def daily(api, today=None, fetcher=fetch, report=None):
         labeled = True if step else set_status_label(api, issue, wanted_label(c), issue.get('labels') or [])
         r = keep_reply(api, n, reply_text(issue, c, phrase=phrase['line'], labeled=labeled, step=step))
         print(f'#{n}: reply {r}')
+        if r is None:
+            lines.append(f'- #{n}: the automatic reply could not be brought up to date this morning: {REPO_URL}/issues/{n}')
         if not gaps(c) and phrase['found']:
             lines.append(f'- #{n}: the required answers are in, the mainnet date is acceptable and the verification line was found. Ready for a person to review: {REPO_URL}/issues/{n}')
         elif not gaps(c) and not c['own_team']:

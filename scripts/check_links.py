@@ -58,7 +58,7 @@ import threading
 import time
 import urllib.error
 import urllib.request
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, wait as wait_for
 from pathlib import Path
 from urllib.parse import quote, unquote, urlparse
 
@@ -421,6 +421,20 @@ def recheck_timeouts(results, fetch_one=None, wait=RECHECK_WAIT, rounds=RECHECK_
 SEEN_DAYS = 14
 
 
+# 12-30: one site kept a connection open and sent next to nothing; the 20 s limit starts again with every byte, so the whole run stood still
+# for over two hours. What has no answer when the time is up is listed as not judged; the others keep their answer.
+LIMIT = 30 * 60
+
+
+def fetch_all(links, fetch_one=None, limit=None):
+    pool = ThreadPoolExecutor(max_workers=16)
+    jobs = {pool.submit(fetch_one or fetch, u): u for u in links}
+    done, _ = wait_for(jobs, timeout=LIMIT if limit is None else limit)
+    pool.shutdown(wait=False, cancel_futures=True)
+    got = {jobs[j]: j.result() for j in done}
+    return {u: got.get(u, (0, 'no answer when the run\'s time was up')) for u in links}
+
+
 def went_away(broken, results, seen, today):
     """(broken, gone, seen): a link that opened on an earlier run of this pull request, within SEEN_DAYS, and no longer does is gone, not broken.
     seen: {link: the last day it opened}, brought up to date with this run."""
@@ -450,8 +464,7 @@ def main():
         links = {u: w for u, w in links.items() if u not in on_base}
         print(f'{n - len(links)} links are on {args.base_rev[:10]} already and are left to the run on main')
     allowed = allowlist()
-    with ThreadPoolExecutor(max_workers=16) as pool:
-        results = dict(zip(links, pool.map(fetch, links)))
+    results = fetch_all(links)
     again = recheck_timeouts(results)
     if again:
         print(f'{len(again)} links timed out or were refused, asked again (up to {RECHECK_ROUNDS} more times, {RECHECK_WAIT} s apart)')
@@ -504,4 +517,17 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    code = 0
+    try:
+        main()
+    except SystemExit as e:
+        code = e.code if isinstance(e.code, int) else 1
+        if e.code and not isinstance(e.code, int):
+            print(e.code, file=sys.stderr)
+    except BaseException:
+        import traceback
+        traceback.print_exc()
+        code = 1
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(code)  # a connection that still hangs must not keep the program from ending

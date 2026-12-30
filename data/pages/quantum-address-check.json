@@ -306,7 +306,7 @@
    },
    "rule": {
     "en": "We found no public service to look this up on {c}, so this is the rule, not a finding. Receiving alone does not show the key.",
-    "zh": "{c} 没有本页能用的公开查询服务，所以这里只讲规则，没有查过这个地址。只收款不会公开公钥。"
+    "zh": "{c} 没有本页能用的公开查询服务，所以这里只说明规则，没有查过这个地址。只收款不会公开公钥。"
    },
    "own": {
     "en": "We did not check {c}. If this wallet has ever sent there, its public key is already visible.",
@@ -314,7 +314,7 @@
    },
    "ruleyes": {
     "en": "Hedera keeps each account’s public key in its public record. This is the rule; we did not look the account up.",
-    "zh": "Hedera 把每个账户的公钥存在公开记录里。这里只讲规则，没有查过这个账户。"
+    "zh": "Hedera 把每个账户的公钥存在公开记录里。这里只说明规则，没有查过这个账户。"
    },
    "unsure": {
     "en": "Aptos’s counter shows zero transactions from this address, but it doesn’t include every type of transaction. If you have ever sent from it, the key is visible.",
@@ -619,7 +619,7 @@
     },
     "rule": {
      "en": "The rule only, no lookup",
-     "zh": "只讲规则，不查链上"
+     "zh": "只说明规则，不查链上"
     }
    }
   }
@@ -629,7 +629,7 @@
    "id": "types",
    "h": {
     "en": "Addresses it can check: {chains} chains. The rule only: {rules} more",
-    "zh": "能查 {chains} 条链的地址，另有 {rules} 条只讲规则"
+    "zh": "能查 {chains} 条链的地址，另有 {rules} 条只说明规则"
    },
    "faq": false,
    "body": [
@@ -1020,8 +1020,32 @@
   {
    "c": "eth",
    "pre": {
-    "en": "An ordinary 0x… account on other EVM networks. Looked up too: BNB Chain, Base, Arbitrum One, Polygon, OP Mainnet, Avalanche. The rule only: {evm-rule}, and others",
-    "zh": "其他 EVM 网络的普通账户 0x…。也去链上查：BNB Chain、Base、Arbitrum One、Polygon、OP Mainnet、Avalanche。只讲规则：{evm-rule} 等"
+    "t": {
+     "en": "0x…, an ordinary account on other EVM networks",
+     "zh": "0x…，其他 EVM 网络的普通账户"
+    },
+    "two": [
+     [
+      {
+       "en": "Looked up on chain",
+       "zh": "会去链上查"
+      },
+      {
+       "en": "BNB Chain, Base, Arbitrum One, Polygon, OP Mainnet, Avalanche",
+       "zh": "BNB Chain、Base、Arbitrum One、Polygon、OP Mainnet、Avalanche"
+      }
+     ],
+     [
+      {
+       "en": "The rule only",
+       "zh": "只说明规则"
+      },
+      {
+       "en": "{evm-rule}, and others",
+       "zh": "{evm-rule} 等"
+      }
+     ]
+    ]
    },
    "when": "first",
    "note": {

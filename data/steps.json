@@ -129,8 +129,8 @@
     }
    },
    "need": {
-    "zh": "测试网上由协议认可的抗量子签名转账（合约账户的演示不算）",
-    "en": "A testnet transfer the protocol itself accepts with a post-quantum signature (smart-account demos do not count)"
+    "zh": "测试网上由协议认可的抗量子签名转账",
+    "en": "A testnet transfer the protocol itself accepts with a post-quantum signature"
    },
    "code": {
     "state": "running_testnet",
@@ -1262,8 +1262,8 @@
   },
   "mantle": {
    "need": {
-    "zh": "还需在 mantle-v2 合并抗量子改动，或由团队发布协议规范",
-    "en": "Merge a post-quantum change into mantle-v2, or publish a team protocol specification"
+    "zh": "抗量子改动合并进 mantle-v2",
+    "en": "A post-quantum change merged into mantle-v2"
    },
    "plan": {
     "url": "https://x.com/Mantle_Official/status/2128505666126147973"
@@ -1499,8 +1499,8 @@
   },
   "filecoin": {
    "need": {
-    "zh": "还需把一份抗量子 FIP 合并进提案库",
-    "en": "Merge a post-quantum FIP"
+    "zh": "一份抗量子 FIP 被收进提案库",
+    "en": "A merged post-quantum FIP"
    },
    "targets": [
     {
@@ -1654,12 +1654,16 @@
    "proposal": {
     "kind": "plan",
     "url": "https://provenance.io/Provenance-Blockchain-Post-Quantum-Migration-Plan.pdf"
+   },
+   "need": {
+    "zh": "团队发布抗量子升级的规范",
+    "en": "The team’s specification of the post-quantum upgrade"
    }
   },
   "celestia": {
    "need": {
-    "zh": "还需把一份抗量子签名的 CIP 合并进提案库",
-    "en": "Merge a CIP for post-quantum signatures"
+    "zh": "一份抗量子签名的 CIP 被收进提案库",
+    "en": "A merged CIP for post-quantum signatures"
    },
    "targets": [
     {
@@ -1729,8 +1733,8 @@
     "url": "https://bsvassociation.org/news-and-insights/post-quantum-roadmap/"
    },
    "need": {
-    "en": "A post-quantum address or key type in the protocol; the Association plans scripts and a wallet, not a protocol change",
-    "zh": "协议里有抗量子的地址或密钥类型；协会只计划做脚本和钱包，不改协议"
+    "en": "A post-quantum address or key type in the protocol",
+    "zh": "协议里有抗量子的地址或密钥类型"
    },
    "now": {
     "date": "2026-12-07",
@@ -1926,8 +1930,8 @@
   },
   "decred": {
    "need": {
-    "zh": "还需把抗量子签名提案合并进 decred/dcps",
-    "en": "Merge a post-quantum signature proposal into decred/dcps"
+    "zh": "抗量子签名提案被收进 decred/dcps",
+    "en": "A post-quantum signature proposal merged into decred/dcps"
    },
    "code": {
     "state": "no_record"
@@ -2303,6 +2307,10 @@
     "zh": "账户方案未定：经典与抗量子混合",
     "en": "Account scheme not chosen; a hybrid design",
     "url": "https://www.nimiq.com/blog/nimiq-road-to-quantum-resistance-2/"
+   },
+   "need": {
+    "zh": "团队发布混合签名的规范",
+    "en": "The team’s specification of the hybrid signatures"
    }
   },
   "sonic": {
@@ -2399,8 +2407,8 @@
   },
   "mina": {
    "need": {
-    "zh": "还需合并一份抗量子提案（MIP），或由团队发布协议规范",
-    "en": "Either merge a post-quantum proposal (MIP) or have the team publish a specification"
+    "zh": "一份抗量子提案（MIP）被收进提案库",
+    "en": "A merged post-quantum proposal (MIP)"
    },
    "targets": [
     {
@@ -2478,6 +2486,10 @@
     "source_url": "https://www.naox.org/blog/naox-pre-mainnet-passes-one-million-blocks",
     "grade": "official",
     "date": "2026-12-29"
+   },
+   "need": {
+    "zh": "公开的协议规范",
+    "en": "A public protocol specification"
    }
   },
   "injective": {
@@ -2531,6 +2543,10 @@
    "proposal": {
     "kind": "plan",
     "url": "https://beldex.io/roadmap"
+   },
+   "need": {
+    "zh": "团队发布抗量子硬分叉的规范",
+    "en": "The team’s specification of the post-quantum hard fork"
    }
   },
   "ozone-chain": {
@@ -2766,8 +2782,8 @@
   },
   "casper": {
    "need": {
-    "en": "Merge a post-quantum proposal into Casper’s proposal repository (CEPs)",
-    "zh": "还需把抗量子提案合并进 Casper 的提案库（CEP）"
+    "en": "A post-quantum proposal merged into Casper’s proposal repository (CEPs)",
+    "zh": "抗量子提案被收进 Casper 的提案库（CEP）"
    },
    "targets": [
     {
@@ -2976,8 +2992,8 @@
   },
   "digibyte": {
    "need": {
-    "en": "Merge a post-quantum proposal into DigiByte-Core/dips",
-    "zh": "还需把抗量子提案合并进 DigiByte-Core/dips"
+    "en": "A post-quantum proposal merged into DigiByte-Core/dips",
+    "zh": "抗量子提案被收进 DigiByte-Core/dips"
    },
    "code": {
     "state": "no_record"
@@ -3008,8 +3024,8 @@
   },
   "ergo": {
    "need": {
-    "en": "Merge a formal proposal into ergoplatform/eips",
-    "zh": "还需把正式提案合并进 ergoplatform/eips"
+    "en": "A formal proposal merged into ergoplatform/eips",
+    "zh": "正式提案被收进 ergoplatform/eips"
    },
    "code": {
     "state": "no_core_code",

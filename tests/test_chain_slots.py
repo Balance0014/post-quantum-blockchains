@@ -38,6 +38,7 @@ SLOTS = [
     ('card ha-plan', None),
     ('card ha-use', lambda c, lang: c['stage'] >= 4),  # 0.7.60: how many addresses, on every chain usable on mainnet; without a number it says why
     ('card ha-sig', None),
+    ('card ha-parts', None),  # 0.7.61: which parts are post-quantum
     ('card ha-next', 'some'),  # what comes next: there when somebody official said something or a date stands ahead
     ('card wy-foot', None),
     ('stale', 'some'),
@@ -118,6 +119,9 @@ def top_of(page):
             for x in kids(n):
                 if x['a'].get('id') == 'd-prog':
                     break
+                if 'was' in cls(x):  # 0.7.61: the old address of a block with nothing to say on this page: it holds nothing and takes no room
+                    assert x['tag'] == 'span' and not kids(x), x
+                    continue
                 out.append(name_of(x))
         elif 'crumb' in cls(n) or 'cnav' in cls(n):
             continue

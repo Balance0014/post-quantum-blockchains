@@ -40,7 +40,8 @@ WINDOW_DAYS = 90
 # Public endpoints often sit behind load balancers, and a lagging backend can answer with an old block. Each probe is
 # read at least twice, a few seconds apart, and a third time when the two reads disagree; the highest block wins.
 READS_MIN, READS_MAX, READ_GAP_S = 2, 3, 3
-HEIGHT_ONLY_WAIT_S = 120  # endpoints with a block count but no block time (network.probe.height_only)
+HEIGHT_ONLY_WAIT_S = 120  # endpoints with a block count but no block time (network.probe.height_only); probe.wait_s sets a longer wait
+HEIGHT_ONLY_STEP_S = 30   # such an endpoint is asked again this often, so the wait ends soon after the next block
 
 CTX = ssl.create_default_context()
 if os.path.exists('/etc/ssl/cert.pem'):  # macOS Python ships without a CA bundle
@@ -142,7 +143,7 @@ def fill(template, values):
     return template
 
 
-TIME_FMTS = ('iso', 'iso_space', 'rfc2822', 's', 'ms', 'us', 'ns', 'hex_s', 'hex_ms', 'hex_le_ms', 'ripple')
+TIME_FMTS = ('iso', 'iso_space', 'rfc2822', 's', 'ms', 'us', 'ns', 'hex_s', 'hex_ms', 'hex_le_ms', 'ripple', 'en_utc')
 
 
 def parse_time(v, fmt):
@@ -156,6 +157,8 @@ def parse_time(v, fmt):
         return parsedate_to_datetime(str(v)).astimezone(timezone.utc)
     if fmt == 'iso_space':  # "2026-11-27 11:40:12", UTC
         return datetime.strptime(str(v), '%Y-%m-%d %H:%M:%S').replace(tzinfo=timezone.utc)
+    if fmt == 'en_utc':  # "Dec 30, 2026, 6:42:05 PM", UTC (the page of the Mercatura explorer)
+        return datetime.strptime(str(v), '%b %d, %Y, %I:%M:%S %p').replace(tzinfo=timezone.utc)
     n = {'s': lambda x: float(x), 'ms': lambda x: float(x) / 1e3, 'us': lambda x: float(x) / 1e6, 'ns': lambda x: float(x) / 1e9,
          'hex_s': lambda x: int(x, 16), 'hex_ms': lambda x: int(x, 16) / 1e3,
          'hex_le_ms': lambda x: int.from_bytes(bytes.fromhex(x[2:]), 'little') / 1e3,  # SCALE: least significant byte first
@@ -240,17 +243,20 @@ def read_probe(probe):
 
 
 def read_height_only(probe):
-    """An endpoint that gives a block count but no block time: read it, wait HEIGHT_ONLY_WAIT_S, read again. A higher
+    """An endpoint that gives a block count but no block time: read it, then again every HEIGHT_ONLY_STEP_S until it rises (at most wait_s). A higher
     count means a block was added after the first read, so the first read's time is the newest block's earliest possible
     time (its age is overstated by at most the wait). No rise is not a stopped chain: the read fails and the status is
     could not check, since one source never marks a chain stopped."""
     h1, _ = latest_block(probe)
     q1 = now_utc()
-    time.sleep(HEIGHT_ONLY_WAIT_S)
-    h2, _ = latest_block(probe)
+    wait, waited, h2 = probe.get('wait_s', HEIGHT_ONLY_WAIT_S), 0, h1
+    while h2 <= h1 and waited < wait:
+        time.sleep(HEIGHT_ONLY_STEP_S)
+        waited += HEIGHT_ONLY_STEP_S
+        h2, _ = latest_block(probe)
     q2 = now_utc()
     if h2 <= h1:
-        raise RuntimeError(f'block count did not rise in {HEIGHT_ONLY_WAIT_S} s ({h1} then {h2}); the endpoint gives no block time')
+        raise RuntimeError(f'block count did not rise in {wait} s ({h1} then {h2}); the endpoint gives no block time')
     return {'ok': True, 'height': h2, 'time_utc': iso(q1), 'queried_at_utc': iso(q2),
             'age_minutes': round((q2 - q1).total_seconds() / 60, 1), 'source': probe['url'],
             'reads': 2, 'heights_seen': [h1, h2], 'height_only': True}
@@ -401,6 +407,25 @@ def status(entry):
     return 'ok'
 
 
+def not_read(entry):
+    """What the last patrol could not read for one chain: 'block' (status could not be checked), 'code', 'code <repo>', 'watch <label>'."""
+    keys = ['block'] if entry.get('status') == 'unknown' else []
+    keys += ['code'] if 'error' in (entry.get('code') or {}) else []
+    keys += [f"code {a['repo']}" for a in entry.get('code_also') or [] if 'error' in a]
+    return keys + [f'watch {k}' for k, w in (entry.get('watch') or {}).items() if str(w.get('state')).startswith('error')]
+
+
+def keep_unread(entry, was, today, was_day):
+    """entry['unread']: what could not be read -> the first day of the failures in a row. scripts/unread.py opens an issue from the second day.
+    12-31: QRL was grey for seven days and nobody was told. The day's issue listed it every morning under 'Chains not marked running', the same
+    line on day 1 and day 7, among chains that have no source at all."""
+    was = was or {}
+    since, failed = was.get('unread') or {}, not_read(was)
+    entry['unread'] = {k: since.get(k) or (was_day if k in failed else today) for k in not_read(entry)}
+    if not entry['unread']:
+        del entry['unread']
+
+
 STATE_ZH = {'open': '开放', 'closed': '已关闭', 'merged': '已合并', 'draft': '草案', 'review': '审核中', 'last call': '最后征求意见',
             'final': '定稿', 'stagnant': '停滞', 'withdrawn': '已撤回', 'living': '持续更新', 'complete': '已完成', 'deployed': '已部署',
             'proposed': '已提议', 'not found': '找不到'}
@@ -412,7 +437,7 @@ def zh_state(s):
 
 STATUS_TEXT = {
     'ok': ('running', '运行中'),
-    'quiet': ('running · main branch quiet for 90 days', '运行中 · 主分支 90 天无提交'),
+    'quiet': ('running · default branch quiet for 90 days', '运行中 · 默认分支 90 天无提交'),
     'stalled': ('no recent block', '近期无新区块'),
     'unknown': ('could not be checked', '暂时无法检查'),
 }
@@ -522,7 +547,7 @@ def main():
                 failures += 1
                 entry['code'] = {'repo': repo, 'error': str(e)[:200]}
         elif repo and old and c['id'] in old.get('chains', {}):
-            entry['code'] = old['chains'][c['id']].get('code')
+            entry.update({k: old['chains'][c['id']][k] for k in ('code', 'code_also') if k in old['chains'][c['id']]})
         for w in c.get('watch', []):
             url = f"https://github.com/{w['repo']}/{'pull' if w['type'] == 'pr' else 'issues'}/{w['number']}" if w['type'] in ('pr', 'issue') \
                 else f"https://github.com/{w['repo']}/blob/HEAD/{w['path']}"
@@ -539,6 +564,9 @@ def main():
     if not only and not args.dry_run:
         read_again({c['id']: c for c in chains}, result['chains'], last=last)
     today = start.strftime('%Y-%m-%d')
+    for cid, entry in result['chains'].items():
+        if not only or cid in only:
+            keep_unread(entry, ((old or {}).get('chains') or {}).get(cid), today, ((old or {}).get('checked_at_utc') or today)[:10])
     items = changes(chains, old, result, today) if old else []
     if args.dry_run:
         print(json.dumps(items, ensure_ascii=False, indent=1))

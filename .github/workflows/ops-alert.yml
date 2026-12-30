@@ -5,7 +5,7 @@ name: Scheduled run alert
 # `workflow_run` is silent: they start this one themselves, with their result (0.7.42).
 on:
   workflow_run:
-    workflows: ['Daily patrol', 'Release']
+    workflows: ['Daily patrol', 'Release', 'Triage submissions', 'Halt watch']
     types: [completed]
   workflow_dispatch:
     inputs:
@@ -21,8 +21,10 @@ concurrency:
   cancel-in-progress: false
 jobs:
   alert:
-    if: github.event.workflow_run.conclusion != 'cancelled' && github.event.workflow_run.conclusion != 'skipped'
+    # 0.7.61: a cancelled run is an alert too: that is how a run that hung until its time limit ends, and none of these is cancelled by a newer one
+    if: github.event.workflow_run.conclusion != 'skipped'
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
     steps:
       - name: Open, update or close the alert issue
         env:

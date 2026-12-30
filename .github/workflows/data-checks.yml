@@ -15,6 +15,7 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-24.04
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
@@ -54,6 +55,7 @@ jobs:
   tests:
     # the other half of the unit tests, on a machine of its own (0.7.44: all of them on one took 21 of the data checks' 26 minutes)
     runs-on: ubuntu-24.04
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
@@ -68,6 +70,7 @@ jobs:
     # A block explorer page for readers (network.view_url) that times out or answers 401/403/429/5xx only warns, on a pull request and on main;
     # a 404, a 410 or a host that does not exist still fails. The daily patrol lists such a page in its issue only after a second day in a row.
     runs-on: ubuntu-24.04
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
