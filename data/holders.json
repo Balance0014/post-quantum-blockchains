@@ -337,8 +337,8 @@
    "zh": "NU8 之后协议已支持，能不能用看钱包：Zkool 的发布说明列出可收、可花抗量子币；Zodl 从 3.23.0（12 月 18 日）起，安卓版和 iPhone 版都有抗量子透明地址。"
   },
   "signal": {
-   "en": "Watch for the Bonsai audit report, for more wallets offering these addresses, and for post-quantum shielded payments.",
-   "zh": "关注 Bonsai 的审计报告、更多钱包提供这类地址，以及抗量子的屏蔽支付。"
+   "en": "Watch for a block height for NU9, which is planned to bring post-quantum proofs to shielded payments, for the Bonsai audit report, and for more wallets offering these addresses.",
+   "zh": "关注 NU9 定在哪个区块（计划给屏蔽支付换上抗量子证明）、Bonsai 的审计报告，以及更多钱包提供这类地址。"
   },
   "action": {
    "en": "If you hold ZEC in the old Sapling pool or in a FROST multisig, their developers ask you to move it out now; a pause of Sapling withdrawals is proposed for 12 January 2027, or sooner if attacks improve, so do not leave it to the last day. For the rest, the Zodl wallet's maker recommends the newer Ironwood pool or a post-quantum transparent address, whose amounts and balances are public.",

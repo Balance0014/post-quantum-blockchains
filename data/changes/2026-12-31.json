@@ -1,0 +1,31 @@
+{
+ "date": "2026-12-31",
+ "kind": "corrections",
+ "version": "0.7.61",
+ "title": {
+  "en": "Zcash: a plan for post-quantum proofs in the shielded pools",
+  "zh": "Zcash：屏蔽池计划换成抗量子证明"
+ },
+ "about": "From the announcement and plan published by Zakura, and the draft NU9 deployment ZIP. The stage stays 4.",
+ "chains": [
+  {
+   "chain": "zcash",
+   "short": {
+    "en": "Hinoki added as a plan; stage stays 4",
+    "zh": "新增 Hinoki 计划；阶段仍是 4"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 29 December 2026: Zakura announced Hinoki, post-quantum proofs for the shielded pools, planned for NU9 and targeted for January; no block height is set.",
+     "zh": "新增 2026-12-29：Zakura 公布 Hinoki，给屏蔽池换上抗量子证明，计划随 NU9 上线，目标 1 月，区块高度还没定。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 29 Dec 2026.",
+     "zh": "现为 2026-12-29。"
+    }
+   ]
+  }
+ ]
+}
