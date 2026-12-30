@@ -43,9 +43,15 @@ def patrol_problems(text):
     return [] if 0 <= gate < push < exact else ['patrol.yml must check the data, push it, then dispatch that commit']
 
 
+def no_limit(text):
+    """12-30: the check of the source links hung for over two hours; every step before the day's data goes out has a time limit."""
+    steps = text.split('- name: Check and publish the patrol snapshot')[0].split('      - name: ')[1:]
+    return [f'patrol.yml: no timeout-minutes on "{x.splitlines()[0][:60]}"' for x in steps if 'timeout-minutes:' not in x] or ([] if len(steps) > 10 else ['patrol.yml: its steps were not found'])
+
+
 def main():
     pages, release, patrol = ((WF / f).read_text(encoding='utf-8') for f in ('pages.yml', 'release.yml', 'patrol.yml'))
-    bad = pages_problems(pages) + release_problems(release) + patrol_problems(patrol)
+    bad = pages_problems(pages) + release_problems(release) + patrol_problems(patrol) + no_limit(patrol)
     # planted faults: each must be caught
     planted = [
         ('a push to main deploys again', pages_problems(pages.replace('on:\n', 'on:\n  push:\n    branches: [main]\n', 1))),
@@ -53,6 +59,7 @@ def main():
         ('the release no longer passes the tag', release_problems(release.replace('-f ref="$GITHUB_REF_NAME"', '', 1))),
         ('the patrol data check is missing', patrol_problems(patrol.replace('bash scripts/patrol_prepare.sh', 'true', 1))),
         ('the patrol no longer deploys its data', patrol_problems(patrol.replace('gh workflow run pages.yml --ref main', 'true', 1))),
+        ('a step of the patrol can hang for hours', no_limit(patrol.replace('        timeout-minutes: 40\n', '', 1))),
     ]
     bad += [f'planted fault not caught: {what}' for what, found in planted if not found]
     for b in bad:

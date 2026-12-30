@@ -50,11 +50,13 @@ jobs:
         with:
           node-version: '22'
       - name: Read blocks, releases, commits and watched proposals
+        timeout-minutes: 120
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
         run: python3 -B scripts/patrol.py --no-changes-file --report "$RUNNER_TEMP/report.md" 2>&1 | tee "$RUNNER_TEMP/readings.log"
       - name: Read the monthly Wikipedia page views (attention page; no key)
+        timeout-minutes: 10
         continue-on-error: true
         run: python3 -B scripts/wiki_views.py
       - name: Count the addresses with post-quantum signatures (a source that fails keeps its last number and day)
@@ -66,13 +68,16 @@ jobs:
         timeout-minutes: 10
         run: python3 -B scripts/source_archive.py
       - name: Refresh the market-cap ranks (every day; a new top-200 coin waits up to 7 days for a person to classify it)
+        timeout-minutes: 10
         id: market
         continue-on-error: true
         run: python3 -B scripts/rank.py --daily "$RUNNER_TEMP/rank.md"
       - name: Look for new official post-quantum documents (candidates for review only; the website does not read them)
+        timeout-minutes: 15
         continue-on-error: true
         run: python3 -B scripts/official_watch.py --report "$RUNNER_TEMP/official.md"
       - name: Look for changes in the content of the sources the stages rest on (a proposal's status line, an issue, a release page; one short line each; the site does not read them)
+        timeout-minutes: 15
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -87,12 +92,14 @@ jobs:
         # exit 3, a crash or the time limit: claims.md, which the script writes last, is missing; the issue says so and the last step turns the run red
         run: python3 -B scripts/new_proposals.py --report "$RUNNER_TEMP/proposals.md" || [ $? -le 1 ]
       - name: Look for cited pull requests and proposal files whose content was rewritten (head commit / file blob changed; scripts/content_watch.py; state in data/content-state.json)
+        timeout-minutes: 15
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         # exit 1 is a change (listed in the issue), exit 2 a failed lookup with no change (named in the issue); the SHAs are kept in data/content-state.json
         run: python3 -B scripts/content_watch.py --write --report "$RUNNER_TEMP/content.md" || [ $? -le 2 ]
       - name: Read each stage 2-4 chain's signal for its next stage (chain parameters, proposal files, releases; scripts/stage_triggers.py; probes in data/stage-triggers.json)
+        timeout-minutes: 10
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -109,9 +116,11 @@ jobs:
         # exit 3, a crash or the time limit: claims.md, which the script writes last, is missing; the issue says so and the last step turns the run red
         run: python3 -B scripts/code_merged.py --write --report "$RUNNER_TEMP/codemerged.md" --claims "$RUNNER_TEMP/claims.md" || [ $? -le 1 ]
       - name: Look for new IACR ePrint papers naming a signature scheme we track (public RSS, last 4 days; scripts/eprint_watch.py; NIST is read by official_watch.py)
+        timeout-minutes: 10
         continue-on-error: true
         run: python3 -B scripts/eprint_watch.py --write --report "$RUNNER_TEMP/eprint.md" || [ $? -le 1 ]
       - name: Check that every source link still opens
+        timeout-minutes: 40
         id: links
         continue-on-error: true
         env:
