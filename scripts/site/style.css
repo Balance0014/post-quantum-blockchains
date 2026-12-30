@@ -3225,7 +3225,7 @@ html.js:not([data-app="failed"]) .page[data-v="s"] [data-rel]{display:none}
 @media (max-width:640px){.art{gap:16px}.art .prose{gap:16px}.art .prose>h1,html:not(:lang(zh)) .art .prose>h1{font-size:30px}.art .prose>:is(.lede,.qls-lead){font-size:18px}.art .prose>h2{font-size:24px;margin-top:24px}.art .prose>.tp-cv{margin:4px 0 12px}}
 @media (min-width:641px){.art .prose .qls-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.art .qls-bar>a:not(.p0){min-width:200px}}
 .art .prose .qls-cards li{font-size:var(--t-base);line-height:1.6}.art .qls-t{font-size:15px}.art .qls-t :is(a,.qls-ol,.nb-w){font-size:15px;line-height:1.5}.art .qls-o .nb-w{white-space:normal}.art .prose .qa-coin li{font-size:16px;line-height:1.65}
-@media (max-width:360px){html:not(:lang(zh)) .art .tb-ml tr{grid-template-columns:minmax(0,1fr) 3.7em 7.5em}} /* the narrowest phone: "Dilithium3" stays whole */
+@media (max-width:360px){html:not(:lang(zh)) .art .tb-ml tr{grid-template-columns:minmax(0,1fr) minmax(min-content,3.7em) 7.5em}} /* the narrowest phone: "Dilithium3" stays whole */
 @media (min-width:761px){.art .tb-ml th:first-child{width:25%}.art .tb-ml thead th:nth-child(2){width:27%}.art .tb-ml thead th:nth-child(3){width:15%}.art .tb-ml thead th:nth-child(4){width:21%}.art .tb-ml thead th:nth-child(5){width:12%}.art .tb-4 td:last-child a{white-space:nowrap}}
 @media (max-width:640px){.art-by{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;font-size:14px}.art .art-by .pg-date{font-size:14px}.art-by .art-m{grid-column:1}.art-by .pg-share{grid-column:2;grid-row:1/span 2}}
 /* a button pressed before the page's script has come: seen as pressed until it answers (0.7.59) */
