@@ -274,8 +274,8 @@
  },
  "hyperliquid": {
   "today": {
-   "en": "Nothing on mainnet: accounts and validators sign with ECDSA (secp256k1). On testnet only, the documentation lets an address add an SLH-DSA-SHA2-128s key beside its ECDSA key; from then on, every action it signs must carry both signatures. The documentation says HyperEVM does not support it.",
-   "zh": "主网没有：账户和验证者都用 ECDSA（secp256k1）签名。只在测试网，文档允许地址在 ECDSA 密钥之外再加一把 SLH-DSA-SHA2-128s 密钥；加了之后，这个地址签的每个操作都要带两个签名。文档写明 HyperEVM 不支持。"
+   "en": "Nothing on mainnet: accounts and validators sign with ECDSA (secp256k1). On testnet only, the documentation lets an address add an SLH-DSA-SHA2-128s key beside its ECDSA key; from then on, it says, every action must carry both signatures. The documentation says HyperEVM does not support it.",
+   "zh": "主网没有：账户和验证者都用 ECDSA（secp256k1）签名。只在测试网，文档允许地址在 ECDSA 密钥之外再加一把 SLH-DSA-SHA2-128s 密钥。按文档，加了之后，这个地址签的每个操作都要带两个签名。文档写明 HyperEVM 不支持。"
   },
   "signal": {
    "en": "The technical proposal, which the team expects in Q1 2027.",
