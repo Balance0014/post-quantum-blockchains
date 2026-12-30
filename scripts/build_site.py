@@ -2935,6 +2935,13 @@ def people_view(P, lab):
     algos.sort(key=lambda a: (order.index(a['step']), a['name'].lower()))
     orig = sum(1 for a in P['algorithms'] if a['call'] == 'original' and 1 in a['rounds_listed'] and a['id'] not in lab['kem_with_signature'])
     add = sum(1 for a in P['algorithms'] if a['call'] == 'additional' and 1 in a['rounds_listed'])
+    # 0.7.63: "No draft yet (checked 9 Dec 2026)" stood for three weeks while the daily patrol read NIST's publication list every day: the date is
+    # the patrol's, as long as it could read the list and nothing on it names that standard (scripts/official_watch.py)
+    seen = json.loads((ROOT / 'data' / 'authority-candidates.json').read_text(encoding='utf-8'))
+    if str(seen['sources'].get('CSRC publication search')).startswith('read '):
+        for a in algos:
+            if a['std'] and a['std']['status'] == 'in_development' and not any(a['std']['fips'] in c['title'] for c in seen['candidates']):
+                a['std'] = {**a['std'], 'checked': max(a['std']['checked'], seen['checked_at'])}
     for a in algos:  # §6.2 (12-09): each standard's status and date as NIST states them
         if a['std'] and (a['std'].get('status') not in ('final', 'in_development') or not (a['std'].get('date') or a['std'].get('checked'))
                          or not a['std'].get('url', '').startswith('https://csrc.nist.gov/')):

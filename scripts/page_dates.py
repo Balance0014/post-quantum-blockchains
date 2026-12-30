@@ -43,7 +43,7 @@ SKIP_ID = {'cite'}  # the citation block of the data page
 SKIP_REF = {'bg_rank'}  # a chain's market-cap rank
 # an element marked data-live in scripts/site/app.js holds what a machine reads every day (block height and time, market cap)
 DATE = r'(?:\d{4}-\d{2}-\d{2}|\d{1,2} [A-Z][a-z]{2} \d{4})'
-AS_OF = re.compile(rf'(?:[Aa]s of|days to|months to|market caps from|截至|市值取自)\s*{DATE}|\s?[(（](?:#|市值第 )\d+[)）]')  # and a rank in brackets after a name
+AS_OF = re.compile(rf'(?:[Aa]s of|days to|months to|market caps from|截至|市值取自)\s*{DATE}|\s?[(（](?:checked\s*{DATE}|{DATE}\s*核对)[)）]|\s?[(（](?:#|市值第 )\d+[)）]')  # and a rank in brackets after a name
 
 
 class Words(HTMLParser):

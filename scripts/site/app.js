@@ -5832,7 +5832,7 @@ const scatterNum = (mode) => L("sz_num")(D.scatter.groups[mode].drawn, outN(mode
 const OUT_MAX = 12; /* chains named per reason before "Show N more" */
 const scatterOut = (mode) => { const n = outN(mode); if (!n) return "";
   return `<div class="sigsz-outb"><h3>${esc(L("sz_out")(n))}</h3>${D.scatter.groups[mode].out.map(([why, ids]) => { const rest = ids.length - OUT_MAX;
-    return `<div class="sigsz-why" data-why="${why}"><b>${esc(L("sz_why")[why])}<span> · ${ids.length}</span></b><ul class="chs pill">${ids.map((id, i) => `<li${rest > 1 && i >= OUT_MAX ? " data-x hidden" : ""}>${chainLink(szChain(id), 20)}</li>`).join("")}${rest > 1 ? `<li><button type="button" class="link-btn" data-fold data-n="${rest}" aria-expanded="false">${esc(L("list_more")(rest))}</button></li>` : ""}</ul></div>`; }).join("")}</div>`; };
+    return `<div class="sigsz-why" data-why="${why}"><b>${esc(L("sz_why")[why])}<span>\u00a0·\u00a0${ids.length}</span></b><ul class="chs pill">${ids.map((id, i) => `<li${rest > 1 && i >= OUT_MAX ? " data-x hidden" : ""}>${chainLink(szChain(id), 20)}</li>`).join("")}${rest > 1 ? `<li><button type="button" class="link-btn" data-fold data-n="${rest}" aria-expanded="false">${esc(L("list_more")(rest))}</button></li>` : ""}</ul></div>`; }).join("")}</div>`; };
 function scatterCount(p, mode) {
   if (mode === "main") return p.n_main;
   return p.n_all;
