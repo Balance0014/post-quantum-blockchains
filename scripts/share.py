@@ -19,7 +19,7 @@ import answer as ANS
 import attention
 import steps as STEPS
 from sig_scatter import proof_only
-from sigline import DISPLAY_ROLES
+from sigline import DISPLAY_ROLES, early
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -656,9 +656,9 @@ GRID_MAX = 20  # icons on a card's grid (say.js and cards.js draw no more than f
 
 ROLE = {
     'en': {'default': 'Default for new keys', 'selectable': 'Selectable', 'legacy': 'Legacy, still accepted', 'testnet': 'Testnet',
-           'proposed': 'Proposal', 'experimental': 'Experimental, not enabled', 'validators': 'Validators only', 'verify': 'Verification only'},
+           'proposed': 'Proposal', 'candidate': 'Candidate', 'experimental': 'Experimental, not enabled', 'validators': 'Validators only', 'verify': 'Verification only'},
     'zh': {'default': '新密钥默认', 'selectable': '可选用', 'legacy': '仍被接受', 'testnet': '测试网',
-           'proposed': '提案', 'experimental': '实验版本，未启用', 'validators': '仅验证者', 'verify': '只能验证，账户不能用它签'},
+           'proposed': '提案', 'candidate': '候选', 'experimental': '实验版本，未启用', 'validators': '仅验证者', 'verify': '只能验证，账户不能用它签'},
 }
 
 
@@ -751,7 +751,7 @@ def sigs_rows(v, lang):
     out = []
     for r in rows:
         role = r.get('role')
-        label = DISPLAY_ROLES[role][lang == 'en'] if role in DISPLAY_ROLES else ROLE[lang].get(role, role or '')
+        label = DISPLAY_ROLES[role][lang == 'en'] if role in DISPLAY_ROLES else ROLE[lang].get(early(v, role), role or '')
         if r.get('accepted_in') == 'code':  # only the code was read (scripts/sigline.py still)
             label = 'Legacy, still accepted by the node code' if lang == 'en' else '节点代码仍接受'
         bits = [label]

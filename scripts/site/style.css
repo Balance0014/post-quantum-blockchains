@@ -215,6 +215,7 @@ nav a:is([aria-current="page"],[aria-current="true"],[aria-current="location"]),
 @media (hover:hover){a:hover>.q-dot::after{animation:breathe2 1.6s ease-out 2}}
 @keyframes breathe2{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(2.6);opacity:0}}
 .q-dot[hidden]{display:none}
+#mnav a[data-w]::after{content:attr(data-w) / "";margin-left:auto;padding-left:var(--sp-3);font-size:var(--t-sm);font-weight:400;color:var(--ink-3)}#mnav a:has(.q-dot[hidden])::after{content:none} /* 0.7.63: the phone menu has room to say what the dot and the flame mean */
 /* 0.7.31 the news card on the first screen: beside the question from 1000px, one line under it on narrower screens */
 .news{min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
 .news-h{display:flex;align-items:center;gap:6px;padding:11px 16px 10px;border-bottom:1px solid var(--line)}

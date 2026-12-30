@@ -81,6 +81,12 @@ def classic(h, lang):
     return ((c['default'] or {}).get(lang, ''), (c.get('also') or {}).get(lang, '')) if c else ('', '')
 
 
+def early(c, role):
+    """The word for a scheme that was only put forward. "Proposal" is the name of stage 2, so below it the scheme is a candidate (0.7.63: Flare's
+    page said "no proposal yet" and, one block further down, "Proposal: ML-DSA")."""
+    return 'candidate' if role == 'proposed' and c['stage'] < 2 else role
+
+
 def unfilled(c, h):
     """No signature of the table is the default, and the field for the classical one is missing."""
     return not rows(c, 'default') and 'classic' not in h
@@ -92,7 +98,7 @@ def rows(c, *roles):
 
 LABEL = {'default': ('默认', 'Default'), 'also': ('也接受', 'Also accepted'), 'selectable': ('可选', 'Optional'), 'validators': ('验证者', 'Validators'),
          'legacy': ('旧密钥', 'Old keys'), 'classic': ('主网', 'Mainnet'), 'said': ('项目称', 'The project says'), 'verify': ('合约能验证', 'Contracts can check'), 'peers': ('能验证，不能用来签', 'Checks, cannot sign'), 'testnet': ('测试网', 'Testnet'),
-         'experimental': ('实验代码', 'Experimental code'), 'proposed': ('提案', 'Proposed'),
+         'experimental': ('实验代码', 'Experimental code'), 'proposed': ('提案', 'Proposed'), 'candidate': ('候选', 'Candidate'),
          'pq_not_live': ('抗量子账户签名', 'Post-quantum accounts')}
 
 
@@ -200,7 +206,7 @@ def items(c, h, lang):
         for r in rows(c, 'scheduled'):
             days.setdefault(due(r, lang), []).append(r)
         out += [('scheduled', J(rs) + ((f'，{d}' if zh else f', {d}') if d else '')) for d, rs in days.items()]
-        out += [(k, J(rows(c, k))) for k in ('experimental', 'proposed') if rows(c, k)]
+        out += [(early(c, k), J(rows(c, k))) for k in ('experimental', 'proposed') if rows(c, k)]
     tidy = lambda t: re.sub(r' \(([^()]*[\u4e00-\u9fff][^()]*|[A-Z][\w-]+)\)', r'（\1）', re.sub(r'(?<=[\u4e00-\u9fff）]) (?=[\u4e00-\u9fff（])', '', t)).replace('） 和 ', '）和 ') if zh else t if re.match(r'secp|zk-|lean', t) else t[:1].upper() + t[1:]
     return [(LABEL[k][0 if zh else 1], tidy(t)) for k, t in out]
 

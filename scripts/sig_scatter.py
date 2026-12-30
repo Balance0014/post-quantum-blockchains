@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 import sys
 if str(ROOT / 'scripts') not in sys.path:
     sys.path.insert(0, str(ROOT / 'scripts'))
+from sigline import early
 
 # The signature families a chain has chosen (0.7.31): the family table, the "Signature family" filter and the list under the size chart
 # all read families_of, so "not chosen yet" is one number everywhere. A chain has chosen what its sig_sets name: the project's own code,
@@ -75,7 +76,7 @@ def sig_tags(chain, planned=None):
     for role in ROLE_ORDER:
         for n in short_names([r for r in rows if r['role'] == role]):
             if n not in [t['n'] for t in tags]:
-                tags.append({'n': n, 'r': role})
+                tags.append({'n': n, 'r': early(chain, role)})
     one = {t['n']['en'] for t in tags}
     tags = [t for t in tags if not (' + ' in t['n']['en'] and set(t['n']['en'].split(' + ')) <= one)]  # Rainbow, UOV and "Rainbow + UOV" are two names
     if not rows and planned:
