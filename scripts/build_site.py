@@ -659,7 +659,7 @@ TEXT = {
            'data_desc': 'Download the data, read it as a JSON API, embed a live badge or card for any chain, and see the license. CC BY 4.0: free to republish with credit.',
            'changes_title': 'Updates: latest post-quantum blockchain milestones',
            'feed_title': 'Changes in post-quantum blockchains',
-           'changes_desc': 'What the daily automated check found: new releases, proposal status changes, network status changes and stage changes, each with its source; and the facts we corrected, by chain.',
+           'changes_desc': 'What the daily automated check found: new releases, proposal status changes, network status changes and stage changes, each with its source.',
            'att_title': 'Quantum attention: posts on X about quantum and crypto, week by week',
            'att_desc': 'Posts on X mentioning quantum and crypto keywords, daily counts since 2018 from X’s official counts, with the peaks and what happened at the same time. CC BY 4.0: free to republish with credit.',
            'x_title': 'What blockchains say about their quantum plans on X',
@@ -689,7 +689,7 @@ TEXT = {
            'data_desc': '下载数据、按 JSON 接口读取、给任意一条链嵌入实时更新的徽章或卡片，以及授权说明。CC BY 4.0：注明出处即可转载。',
            'changes_title': '动态：最新抗量子进展',
            'feed_title': '变化记录',
-           'changes_desc': '每日巡查发现的变化：新发布版本、提案状态、网络状态和阶段调整，每条都附出处；以及我们更正过的事实，按链列出。',
+           'changes_desc': '每日巡查发现的变化：新发布版本、提案状态、网络状态和阶段调整，每条都附出处。',
            'att_title': '量子关注度：X 上谈量子和加密的帖子，按周',
            'att_desc': 'X 上提到量子和加密关键词的帖子，2018 年起逐日统计，来自 X 官方计数，标出高峰和同期发生的事。',
            'x_title': '各条链在 X 上怎么谈抗量子',
@@ -1004,7 +1004,7 @@ def stage_history(c, hist):
     for x in changes:
         if x['from'] != rows[-1]['to']:
             sys.exit(f"data/stage-history.json: {c['id']} change on {x['date']} starts at {x['from']}, but the stage before it is {rows[-1]['to']}")
-        rows.append({'date': x['date'], 'from': x['from'], 'to': x['to'], 'en': x['en'], 'zh': x['zh'], 'url': x['source_url']})
+        rows.append({'date': x['date'], 'from': x['from'], 'to': x['to'], 'en': x['en'], 'zh': x['zh'], 'url': x['source_url'], **({} if x['chain_step'] else {'own': 1})})
     if rows[-1]['to'] != c['stage']:
         sys.exit(f"data/stage-history.json: {c['id']} history ends at stage {rows[-1]['to']}, but data/chains.json says {c['stage']}")
     return rows
@@ -2411,7 +2411,7 @@ def write_llms_zh(out, views, checked, release, base, asof, extra=(), watch=()):
              '## 页面',
              f'- [全部链]({oz})：表格、阶段图表和时间线', f'- [进度清单]({oz}view/)：哪些链今天能用抗量子签名、哪些还只有提案，按持币人能做什么分组（不是排行）',
              f'- [对比]({oz}compare/)：市值最大的几条链并排，每两条链一页', f'- [方法说明]({oz}method/)：阶段怎么定、证据等级、网络检查、覆盖范围和局限',
-             f'- [动态]({oz}changes/)：{stream_since(checked)} 以来项目做了什么、在 X 上说了什么，新的在前，每条发言旁附这条链最近一步和现在的阶段；另有阶段变化和本站更正过的事实',
+             f'- [动态]({oz}changes/)：{stream_since(checked)} 以来项目做了什么、在 X 上说了什么，新的在前，每条发言旁附这条链最近一步和现在的阶段；另有阶段变化',
              f'- [免责声明]({oz}disclaimer/)：不是投资建议，不是对链的整体评级，也不做预测',
              *[f'- [{d["nav"]["zh"]}]({oz}{d["slug"]}/)：{d["desc"]["zh"]}' for d in extra], '',
              '## 数据（CC BY 4.0：注明出处即可使用、转载和改编，商用也可以，无需申请；见 LICENSE）',
@@ -2493,7 +2493,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
              f'- [Method]({ORIGIN + base}method/): how stages are rated, evidence grades, network checks, coverage and limits']
     lines.append(f'- [On X]({ORIGIN + base}x/): every post on X we have recorded, newest first (headline numbers cover the last {X_DAYS} days), by official accounts '
                  f'and people with a public identity around each chain, about its post-quantum plans; each original post checked; claims only, they never change a stage')
-    lines.append(f'- [Updates]({ORIGIN + base}changes/): what projects did and what they said on X since {stream_since(checked)}, newest first, each post beside the latest step on that chain and its stage now; then stage changes and the facts corrected in a release, one page per issue (changes/YYYY-MM-DD/), '
+    lines.append(f'- [Updates]({ORIGIN + base}changes/): what projects did and what they said on X since {stream_since(checked)}, newest first, each post beside the latest step on that chain and its stage now; then stage changes; '
                  f'also as RSS ({ORIGIN + base}changes/feed.xml)')
     if att:
         l7 = att['last7']
@@ -3174,8 +3174,6 @@ def site_all():
         v['stale_days'] = (today - date.fromisoformat(v['reviewed'])).days
         v['cchk'] = STEPS.contract_checks(v['stage'], recs.get(v['id'], {}), (v['alab'] or {}).get('en'))
         for h in v['history']:
-            if S.own_correction(v, h):
-                h['own'] = 1
             if h.get('from') is not None and not h.get('own') and (ev := S.event_date(v, h)):  # 0.7.40: both days on the chain's page: when it happened, when we rated it
                 h['ev'] = ev
     watch = [v for v in views if LST.is_watch_view(v)]

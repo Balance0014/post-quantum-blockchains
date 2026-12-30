@@ -44,10 +44,6 @@ def _first_sentence(text, lang):
     return text
 
 
-# a sentence of data/stage-history.json that says the earlier stage was our mistake
-OWN_ERROR = re.compile(r'\bour (?:own )?(?:error|mistake)\b|我们的错|我们记错', re.I)
-OWN_LAG = 30  # days: a chain usable this long before the change did not take that step now
-
 
 def event_row(v, h):
     """The dated timeline entry behind a stage change: the one with the same source address, on or before the day we rated it.
@@ -59,6 +55,8 @@ def event_date(v, h):
     """The day a stage change happened, or its month, or None where nothing on record says (0.7.39: only an entry with the same address was
     looked at, so /changes/ said "no date given" of Zcash's upgrade, whose day stands on its own page). In this order: that entry; the
     day the chain's own page gives the step it moved to; the newest entry from the same place (another merge request of the same work)."""
+    if own_correction(v, h):
+        return None
     t = event_row(v, h)
     step = next((r['date'] for r in v.get('steps') or [] if r['k'] in ('done', 'now') and h['to'] in r['lv'] and r.get('date')), None)
     if t and t.get('type') != 'testnet' and h['to'] == 3 and (h.get('from') or 0) < 3 and step and step <= h['date'] and any(
@@ -66,7 +64,7 @@ def event_date(v, h):
         return step  # the source is a release, the step is the network: Cronos 17 and 21 December, Zcash 15 and 11
     if t:  # the source names one entry; where the page dates the step by an earlier one, the step was reached that day
         return min(t['date'], step) if step and h.get('from') is not None and h['to'] > h['from'] else t['date']
-    if h.get('from') is None or h['to'] < h['from'] or own_correction(v, h):
+    if h.get('from') is None or h['to'] < h['from']:
         return None
     if step and step <= h['date']:
         return step
@@ -93,13 +91,10 @@ def reached(v, r):
 
 
 def own_correction(v, h):
-    """The change only corrects our own record; the chain took no step that day (Quantaureum, 2 to 5 on 2026-12-17, live since September).
-    Both must hold: the sentence says the error was ours, and the chain's own dates do not put a step near it (no dated entry with the
-    change's source, and its signatures were usable more than OWN_LAG days before, or are not usable at all)."""
-    if h.get('from') is None or not OWN_ERROR.search(f"{h.get('en') or ''} {h.get('zh') or ''}") or event_row(v, h):
-        return False
-    since = (v.get('since') or {}).get('date')
-    return not since or since[:10] < (date.fromisoformat(h['date']) - timedelta(days=OWN_LAG)).isoformat()
+    """The chain took no step that day; only the rating changed (Quantaureum, 2 to 5 on 2026-12-17, live since September). Said by
+    `chain_step`: false on the change in data/stage-history.json (build_site.py stage_history makes `own` of it; validate.py asks for the
+    field on every change). 0.7.58: it was read out of the sentence ("our error"), so Q-BitX, whose sentence said it in other words, counted as a new step."""
+    return bool(h.get('own'))
 
 
 def up30(v, asof):
