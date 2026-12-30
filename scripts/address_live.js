@@ -8,7 +8,7 @@
 
    What turns the daily check red: an endpoint that answers in another form or stops allowing browsers (twice, a minute apart), a
    wrong result (twice), or no usable source for Bitcoin or for Ethereum (three times over ten minutes). One source that is down or
-   busy only adds a warning: the page works with the other one. The other chains (0.7.41) turn it red only for another form or a wrong result:
+   busy only adds a warning: the page works with the other one. The other chains (0.7.41) turn it red for another form, a wrong result or no service left after three tries:
    a chain whose one service is down gets "could not check" on the page, and a warning here. PQ_BREAK=form|cors|result|down breaks it on purpose, to see it fail. */
 "use strict";
 const fs = require("fs"), path = require("path"), ROOT = path.join(__dirname, "..");
@@ -82,18 +82,20 @@ const PROBES = [
   ...P.ETH.map(([n, u]) => [`${n} Ethereum`, "eth", async () => { await P.rpc(io, u, 1, A_ETH, true); await P.fresh(io, "eth", u); }]),
   ...P.NETS.map(([n, id, u]) => [`PublicNode ${n}`, "", () => P.rpc(io, u, id, A_ETH, false)]),
   /* the other chains: the page's own run for one address, and what each of its services did ("late": the other one was enough) */
-  ...CASES.filter((c) => c.probe).map((c) => [`${c.probe} services`, "", async () => { const r = await P.run(read(c), { fetch: liveFetch, now: io.now }), why = r.src.map((s) => (s.ok || s.why === "late" ? "" : s.why)).filter(Boolean); if (why.length) throw { why: why.includes("odd") ? "odd" : why[0] }; }]),
+  ...CASES.filter((c) => c.probe).map((c) => [`${c.probe} services`, "", async () => { const r = await P.run(read(c), { fetch: liveFetch, now: io.now }), why = r.src.map((s) => (s.ok || s.why === "late" ? "" : s.why)).filter(Boolean); if (why.length) throw { why: why.includes("odd") ? "odd" : why[0], all: !r.src.some((s) => s.ok) }; }]),
 ];
-const probe = async (list) => { const out = []; for (const [n, chain, f] of list) { let why = "ok"; try { await f(); } catch (e) { why = e.why || "odd"; } out.push([n, chain, why]); await sleep(1200); } return out; };
+const probe = async (list) => { const out = []; for (const [n, chain, f] of list) { let why = "ok", all = false; try { await f(); } catch (e) { why = e.why || "odd"; all = !!e.all || (/^PublicNode /.test(n) && n !== "PublicNode Ethereum"); } out.push([n, chain, why, all]); await sleep(1200); } return out; };
 async function live() {
   const fast = !!BREAK, note = (kind, t) => console.log(process.env.GITHUB_ACTIONS ? `::${kind}::${t}` : `${kind}: ${t}`), red = [];
   let st = await probe(PROBES);
   const again = async (pick, ms) => { const l = PROBES.filter(([n]) => pick(st.find((x) => x[0] === n))); if (!l.length) return; await sleep(fast ? 500 : ms); const n = await probe(l); st = st.map((x) => n.find((y) => y[0] === x[0]) || x); };
   await again((x) => x[2] !== "ok", 60000);
   const dead = (ch) => st.filter((x) => x[1] === ch).every((x) => x[2] !== "ok");
-  for (let i = 0; i < 2 && (dead("btc") || dead("eth")); i++) await again((x) => x[1] && x[2] !== "ok", 270000);
+  /* 0.7.61: a chain none of whose services answers is an alarm as well, after the same three tries: a reader who pastes an address there gets no answer, and a warning told nobody */
+  for (let i = 0; i < 2 && (dead("btc") || dead("eth") || st.some((x) => x[3])); i++) await again((x) => (x[1] || x[3]) && x[2] !== "ok", 270000);
   for (const [n, , why] of st) { console.log(`${why.padEnd(5)} ${n}`); if (why === "odd") red.push(`${n}: the answer has another form, or browsers may no longer read it`); else if (why !== "ok") note("warning", `${n}: ${why}; ${n === "PublicNode Ethereum" ? "until it is back the page can only show visible keys" : / services$/.test(n) ? "the page says it could not check, or uses the other source" : "the page uses the other source"}`); }
   for (const [ch, t] of [["btc", "Bitcoin"], ["eth", "Ethereum"]]) if (dead(ch)) red.push(`${t}: no source gives a usable answer`);
+  for (const [n, , why, all] of st) if (all && why !== "odd") red.push(`${n}: none of them gives a usable answer`);
   const wrong = async (l) => { const o = []; for (const c of l) { const r = await one(c, io), got = r.vis === null && ["down", "unread", "unsure"].includes(r.k) ? null : r.k === "differ" ? "differ" : BREAK === "result" ? "broken" : String(r.vis); console.log(`${got === null ? "none " : got === String(c.expect.vis) ? "ok   " : "WRONG"} ${c.id}: ${verdict(r)}`); if (got !== null && got !== String(c.expect.vis)) o.push(c); await sleep(2500); } return o; };
   const w1 = await wrong(CASES.filter((c) => c.live)); let w2 = []; if (w1.length) { await sleep(fast ? 500 : 60000); w2 = await wrong(w1); }
   for (const c of w2) red.push(`${c.id}: the result is not "${c.expect.k}"`);

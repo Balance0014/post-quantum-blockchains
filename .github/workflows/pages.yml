@@ -29,6 +29,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     outputs:
       site_size: ${{ steps.size.outcome }}
     env:
@@ -83,6 +84,7 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -102,7 +104,7 @@ jobs:
   # so `workflow_run` was silent after all of those, and a failed one would have raised no alert. A workflow may start another by name.
   after:
     needs: [build, deploy]
-    if: ${{ !cancelled() && !contains(needs.*.result, 'cancelled') }}
+    if: always()  # 0.7.61: also when a job was cancelled, which is how one that hung until its time limit ends
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -110,7 +112,7 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GH_REPO: ${{ github.repository }}
-      RESULT: ${{ (contains(needs.*.result, 'failure') || needs.build.outputs.site_size == 'failure') && 'failure' || 'success' }}
+      RESULT: ${{ (contains(needs.*.result, 'failure') || needs.build.outputs.site_size == 'failure') && 'failure' || contains(needs.*.result, 'cancelled') && 'cancelled' || 'success' }}
     steps:
       - name: Check the published site (live-smoke.yml)
         if: ${{ needs.deploy.result == 'success' }}

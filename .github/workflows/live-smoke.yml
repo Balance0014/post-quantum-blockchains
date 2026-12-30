@@ -95,7 +95,7 @@ jobs:
   # so `workflow_run` was silent after all of those, and a failed one would have raised no alert. A workflow may start another by name.
   after:
     needs: [live, address, share-full]
-    if: ${{ !cancelled() && !contains(needs.*.result, 'cancelled') }}
+    if: always()  # 0.7.61: also when a job was cancelled, which is how one that hung until its time limit ends
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -103,7 +103,7 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GH_REPO: ${{ github.repository }}
-      RESULT: ${{ contains(needs.*.result, 'failure') && 'failure' || 'success' }}
+      RESULT: ${{ contains(needs.*.result, 'failure') && 'failure' || contains(needs.*.result, 'cancelled') && 'cancelled' || 'success' }}
     steps:
       - name: Open, update or close the alert issue
         if: always()

@@ -29,7 +29,9 @@ class Trigger(unittest.TestCase):
             last, others = jobs[-1], [j.split(':', 1)[0] for j in jobs[:-1]]
             self.assertTrue(last.startswith('after:\n'), f)
             self.assertEqual(re.search(r'needs: \[(.+)\]', last)[1].split(', '), others, f'{f}: it waits for every other job')
-            self.assertIn('!cancelled()', last)
+            # 0.7.61: a job that hangs until its time limit ends as "cancelled", and nobody was told
+            self.assertRegex(last, r'\n    if: always\(\)')
+            self.assertIn("contains(needs.*.result, 'cancelled') && 'cancelled' || 'success'", last)
             self.assertIn('actions: write', last)
             self.assertIn(f"gh workflow run ops-alert.yml --ref main -f name='{NAME[f]}' -f conclusion=\"$RESULT\"", last)
         self.assertRegex(READ['pages.yml'], r"if: \$\{\{ needs\.deploy\.result == 'success' \}\}\n        run: gh workflow run live-smoke\.yml --ref main")
@@ -39,6 +41,18 @@ class Trigger(unittest.TestCase):
         for k in ('name', 'conclusion', 'run_url', 'event'):
             self.assertIn(f'      {k}: {{', inputs)
             self.assertIn(f'${{{{ inputs.{k} || github.event.workflow_run.', READ['ops-alert.yml'])
+
+    def test_a_cancelled_run_is_an_alert_and_so_is_an_unanswered_reader(self):
+        s = READ['ops-alert.yml']
+        self.assertNotIn("!= 'cancelled'", s)
+        self.assertIn("'Triage submissions'", re.search(r'workflow_run:\n    workflows: \[(.+)\]', s)[1])
+
+    def test_no_job_can_hang_for_hours(self):
+        # without a limit GitHub waits six hours; every job says how long it may take, or each of its steps does
+        for f, s in READ.items():
+            for j in re.split(r'^  (?=[\w-]+:\n)', s.split('\njobs:\n', 1)[1], flags=re.M)[1:]:
+                steps = j.split('\n      - ')[1:]
+                self.assertTrue(re.search(r'^    timeout-minutes: \d+', j, re.M) or all('timeout-minutes:' in x for x in steps), f'{f}: {j.split(chr(10), 1)[0]} has no time limit')
 
     def test_the_schedule_and_the_manual_start_stay(self):
         self.assertEqual(READ['live-smoke.yml'].count('- cron:'), 2)
