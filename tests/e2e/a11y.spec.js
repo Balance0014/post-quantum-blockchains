@@ -167,7 +167,9 @@ test('axe finds nothing on one page of each kind', async ({ page, u }, info) => 
     await page.goto(u(p));
     // what a fold holds is looked at too (axe leaves closed content out), from the top of the page (a header over a link is not the link's fault)
     await page.evaluate(() => { document.querySelectorAll('details').forEach((d) => { d.open = true; }); window.scrollTo(0, 0); });
-    // /chains/ jumps to its table once it is drawn: back to the top until it stays there, or the links under the header are measured
+    // /chains/ jumps to its table once it is drawn, unless the reader has begun to scroll: a turn of the wheel says so. 12-30: without it the jump
+    // came while axe was measuring, and three links under the header were called too small
+    await page.evaluate(() => window.dispatchEvent(new WheelEvent('wheel', { bubbles: true })));
     await expect(async () => { await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(150); expect(await page.evaluate(() => window.scrollY)).toBe(0); }).toPass();
     const found = await page.evaluate(async (ignored) => {
       const r = await window.axe.run(document, {
@@ -179,6 +181,7 @@ test('axe finds nothing on one page of each kind', async ({ page, u }, info) => 
         .map((n) => `${v.id} ${n.target.join(' ')}`));
     }, AXE_IGNORED);
     for (const f of found) bad.push(`/${u(p)}: ${f}`);
+    expect(await page.evaluate(() => window.scrollY), `/${u(p)} stood still while it was measured`).toBe(0);
   };
   for (const p of AXE_PAGES) await look(p);
   // and one month's changes (0.7.45: no page of a single day any more) and one designer's page, whose addresses move with the data
