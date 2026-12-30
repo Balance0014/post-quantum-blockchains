@@ -1784,7 +1784,7 @@ const suggest = (q, cs) => PQSearch.suggest(cs || D.chains.concat(D.watch || [])
 const dymHTML = (sug) => sug.length ? `<span class="dym">${esc(L("dym"))}${sug.map((c) => `<a href="${chainURL(c.id)}">${chainLab(c)} <span class="mono">${esc(c.ticker)}</span></a>`).join(" ")}</span>` : "";
 const passes = (c, k, v) => k === "q" ? hitQ(c, v) : (v == null || F[k].test(c, v));
 const matches = (c, over) => [...KEYS, "q"].every((k) => passes(c, k, over && k in over ? over[k] : state[k]));
-/* 0.7.33: "4–5 · On mainnet" (view=use) sits in the stage row, so it and a stage are one choice: pressing one lets go of the other, and each count is made without the other */
+/* 0.7.33: "4+5 · On mainnet" (view=use; 0.7.62: a plus, its number is that of the two added up) sits in the stage row, so it and a stage are one choice: pressing one lets go of the other, and each count is made without the other */
 const ONE = (k, v) => (k === "stage" ? (state.view === "use" ? { view: null } : {}) : k === "view" && v === "use" ? { stage: null } : {});
 const countWith = (k, v) => D.chains.filter((c) => matches(c, { ...ONE(k, v), [k]: v })).length;
 /* A chain pending listing takes part in the filters on the fields it carries (build_site.py WATCH_KEYS): category, stage, standard status,
@@ -2312,9 +2312,9 @@ const zTip = () => L(nOn() ? "f_zero_f" : "f_zero");
 /* the number is the listed chains; the chains pending listing that the same press would show are counted under the table (countText), not on the chip */
 const nwText = (k, v) => { const w = watchWith(k, v); return w ? "+" + w : ""; };
 const fOn = (k, v) => state[k] === v && !(k === "stage" && v == null && state.view === "use");
-function fbtn(k, v, inner) {
+function fbtn(k, v, inner) { /* 0.7.62: the words are one piece; the button sets its parts apart, and "SP 800-208" had a gap before its bracket */
   const n = countWith(k, v), on = fOn(k, v), off = !on && !n;
-  return `<button type="button" class="fbtn" data-k="${k}" data-v="${v == null ? "" : v}" aria-pressed="${on}"${off ? ' aria-disabled="true"' : ""}${!on && ratedNone(k, v) ? " hidden" : ""}>${inner}<span class="n"${k === "net" ? " data-live" : ""}>${n}</span></button>`;
+  return `<button type="button" class="fbtn" data-k="${k}" data-v="${v == null ? "" : v}" aria-pressed="${on}"${off ? ' aria-disabled="true"' : ""}${!on && ratedNone(k, v) ? " hidden" : ""}>${inner.replace(/^((?:<i\b[^>]*><\/i>)*)([\s\S]*)$/, "$1<span>$2</span>")}<span class="n"${k === "net" ? " data-live" : ""}>${n}</span></button>`;
 }
 /* 欠账总表 §6.8: the table's "Chains that need upgrading" counts more chains than the home cards (73 vs 78, and 6 vs 11 at
    stage 4): the cards count the CoinGecko top 200 only. The option's note says how the two numbers split, from the data */
@@ -2329,8 +2329,8 @@ function frow(k) {
     : k === "net" ? `<span class="dot ${v}" aria-hidden="true"></span>${esc(f.lab(v))}` : k === "ss" ? `<i class="ssw ${v}" aria-hidden="true"></i>${esc(f.lab(v))}` : esc(f.lab(v));
   /* the row's "?" lists every option with its definition (the same text as the method page) */
   const multi = MULTI.includes(k), vals = shownVals(k);
-  const all = (multi ? [k === "fam" ? DF.sfam_src : "", k === "fam" ? DF.sfam_note : k === "sgn" ? DF.sgn_note : DF.ssf_note].filter(Boolean).join(lang === "zh" ? "" : " ") + "\n" : "") + (k === "stage" ? `4–5 · ${L("on_main")}${CO()}${L("use_tip")}\n` : "") + vals.map((v) => `${f.lab(v)}${CO()}${f.def(v)}${k === "cat" && v === "needs_upgrade" ? (lang === "zh" ? "" : " ") + catSplit() : ""}`).join("\n");
-  return `<div class="frow" role="group" aria-label="${esc(L(LAB[k]))}"><span class="lab">${esc(L(LAB[k]))}${info(all, L(LAB[k]))}</span><div class="fopts">${fbtn(k, null, esc(L("any")))}${k === "stage" ? fbtn("view", "use", `<i class="sw s4" aria-hidden="true"></i><i class="sw s5" aria-hidden="true"></i>4–5 · ${esc(L("on_main"))}`) : ""}${vals.map((v) => fbtn(k, v, inner(v))).join("")}${multi ? `<span class="fmul">${esc(L("f_multi"))}</span>` : ""}</div></div>`;
+  const all = (multi ? [k === "fam" ? DF.sfam_src : "", k === "fam" ? DF.sfam_note : k === "sgn" ? DF.sgn_note : DF.ssf_note].filter(Boolean).join(lang === "zh" ? "" : " ") + "\n" : "") + (k === "stage" ? `4+5 · ${L("on_main")}${CO()}${L("use_tip")}\n` : "") + vals.map((v) => `${f.lab(v)}${CO()}${f.def(v)}${k === "cat" && v === "needs_upgrade" ? (lang === "zh" ? "" : " ") + catSplit() : ""}`).join("\n");
+  return `<div class="frow" role="group" aria-label="${esc(L(LAB[k]))}"><span class="lab">${esc(L(LAB[k]))}${info(all, L(LAB[k]))}</span><div class="fopts">${fbtn(k, null, esc(L("any")))}${k === "stage" ? fbtn("view", "use", `<i class="sw s4" aria-hidden="true"></i><i class="sw s5" aria-hidden="true"></i>4+5 · ${esc(L("on_main"))}`) : ""}${vals.map((v) => fbtn(k, v, inner(v))).join("")}${multi ? `<span class="fmul">${esc(L("f_multi"))}</span>` : ""}</div></div>`;
 }
 const nOn = () => KEYS.filter((k) => state[k] != null).length; /* filters set, shown on the phone's "Filter" button */
 const ICON_CMP = `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5H3v11h3M10 2.5h3v11h-3M8 1v14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -5119,7 +5119,7 @@ function howHTML() {
     ${H("groups", "groups_h")}${table(M.groups_cols, groups)}<p class="note-small">${esc(M.groups_ag)}${lang === "zh" ? "" : " "}<a href="https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final" target="_blank" rel="noopener">${esc(M.groups_ag_l)}\u00a0↗</a></p>
     ${H("network", "net_h")}${table(M.net_cols, net)}<p>${esc(M.net_rule)}</p>
     ${H("algorithms", "algo_h")}${table(M.algo_cols, algo)}
-    <h3 id="nist">${esc(L("nist_h"))}</h3><p>${esc(L("nist_p"))}</p>${table(L("nist_cols"), NSTS.map((k) => `<tr><td><span class="nk"><i class="ssw n-${k}"></i>${esc(L("nist")[k])}</span></td><td>${esc(DF.nist[k])}</td><td>${(NIST_SRC[k] || []).map(([u, t]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)}\u00a0↗</a>`).join("<br>") || esc(L("v_none"))}</td></tr>`).join(""))}<p class="note-small">${esc(L("nist_snova"))}${SEP(L("nist_snova"))}<a href="https://eprint.iacr.org/2026/2154" target="_blank" rel="noopener">ePrint 2026/2154\u00a0↗</a></p>
+    <h3 id="nist">${esc(L("nist_h"))}</h3><p>${esc(L("nist_p"))}</p>${table(L("nist_cols"), NSTS.map((k) => `<tr><td><span class="nk"><i class="ssw n-${k}"></i><span>${esc(L("nist")[k])}</span></span></td><td>${esc(DF.nist[k])}</td><td>${(NIST_SRC[k] || []).map(([u, t]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)}\u00a0↗</a>`).join("<br>") || esc(L("v_none"))}</td></tr>`).join(""))}<p class="note-small">${esc(L("nist_snova"))}${SEP(L("nist_snova"))}<a href="https://eprint.iacr.org/2026/2154" target="_blank" rel="noopener">ePrint 2026/2154\u00a0↗</a></p>
     ${H("evidence", "grades_h")}${grades}<p>${esc(M.cite_rule)}</p>
     ${H("xtalk", "x_h")}${ul(M.x_list)}
     ${numbersHTML()}${H("charts", "charts_h")}${ul(M.charts)}
@@ -5250,7 +5250,7 @@ function renderProse() {
   const byCoin = (b) => !b.ordered && b.list.length > 1 && b.list.every((x) => x.chain);
   /* 0.7.41: a folded list says its rule and names its chains; the rows, with their marks (65 KB), come when it is opened */
   const block = (b) => b.fold ? `<details class="dsc fold-l"><summary><span><b>${esc(b.label)}</b>${CO()}${b.list.map((x) => esc(x.chain.name)).join(lang === "zh" ? "、" : ", ")}</span>${ICON_CHEV}</summary>${block({ list: b.list })}</details>` : b.topics ? topics(b.topics) : b.cards ? `<ul class="qls-cards">${b.cards.map((x) => `<li>${coin(x)}</li>`).join("")}</ul>` : b.rows ? rows(b) : b.table ? table(b.table) : b.usage ? usList(b) : b.coin ? coinRow(b) : b.p ? `<p>${b.label ? `<b>${esc(b.label)}</b>${SEP(b.label)}` : ""}${esc(b.p)}</p>` : b.list ? `${b.label ? `<p class="ul-l"><b>${esc(b.label)}</b></p>` : ""}${b.ordered ? `<ol class="ol-n">` : byCoin(b) ? `<ul class="by-coin">` : "<ul>"}${b.list.map((x) => `<li>${li(x)}</li>`).join("")}${b.ordered ? "</ol>" : "</ul>"}`
-    : b.links ? `<p class="row-btns">${b.label ? `<b class="rb-l">${esc(b.label)}</b>` : ""}${b.links.map((a) => { const own = siteLink(a.href); return own ? `<a class="btn" href="${esc(own)}">${a.mark ? chainIcon(a.mark, 20) : ""}<span>${esc(a.text)}${SEP(a.text)}→</span></a>` : `<a class="btn" href="${esc(tplZh(a.href))}" target="_blank" rel="noopener">${esc(a.text)}\u00a0↗</a>`; }).join("")}</p>` : `<p class="note-small">${esc(b.note)}</p>`;
+    : b.links ? `<p class="row-btns">${b.label ? `<b class="rb-l">${esc(b.label)}</b>` : ""}${b.links.map((a) => { const own = siteLink(a.href); return own ? `<a class="btn" href="${esc(own)}">${a.mark ? chainIcon(a.mark, 20) : ""}<span>${esc(a.text)}${SEP(a.text)}→</span></a>` : `<a class="btn" href="${esc(tplZh(a.href))}" target="_blank" rel="noopener"><span>${esc(a.text)}\u00a0↗</span></a>`; }).join("")}</p>` : `<p class="note-small">${esc(b.note)}</p>`;
   const heads = d.sections.filter((x) => x.h && x.toc !== false);
   const toc = heads.length > 2 && !d.bar ? /* the bar's three parts lead to their lists */ tocNav([...heads.map((x) => [x.id, x.h]), ...(d.slug === "questions" ? [["terms", L("gl_h")]] : [])], d.slug === "questions" ? " toc-w" : "") : ""; /* 0.7.14: on a phone the questions are scanned as headings, with no list of them above; 0.7.32: a computer has them at the right, where the page stood empty */
   /* a topic reads as an article: its kind, the question, the answer, a line with the day, the time it takes and Share, its cover, the text */

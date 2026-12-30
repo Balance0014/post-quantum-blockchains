@@ -37,3 +37,12 @@ test.describe('Small marks', () => {
     for (const x of await marks(page, phone)) expect(x.name === 'none' || x.secs < 0.1, `${x.what} rests`).toBe(true);
   });
 });
+
+test('the words on a button are one piece: no gap inside them', async ({ page, u }) => { // a flex button sets every child apart; a word kept whole ("800-208") in the middle of the text became a child of its own (0.7.62)
+  for (const p of ['', 'method/', 'questions/', 'chains/bitcoin/', 'data/', 'make/']) {
+    await page.goto(u(p), { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('html')).toHaveAttribute('data-app', 'ready');
+    const bad = await page.evaluate(() => [...document.querySelectorAll('button, a.btn, .fbtn, .nk')].filter((e) => /flex/.test(getComputedStyle(e).display) && [...e.childNodes].some((x) => x.nodeType === 3 && x.textContent.trim()) && e.querySelector(':scope > .nb-w')).map((e) => e.textContent.trim()));
+    expect(bad, `/${p}`).toEqual([]);
+  }
+});
