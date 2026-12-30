@@ -50,20 +50,24 @@ jobs:
         with:
           node-version: '22'
       - name: Read blocks, releases, commits and watched proposals
+        id: read
         timeout-minutes: 120
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
         run: python3 -B scripts/patrol.py --no-changes-file --report "$RUNNER_TEMP/report.md" 2>&1 | tee "$RUNNER_TEMP/readings.log"
       - name: Read the monthly Wikipedia page views (attention page; no key)
+        id: wiki
         timeout-minutes: 10
         continue-on-error: true
         run: python3 -B scripts/wiki_views.py
       - name: Count the addresses with post-quantum signatures (a source that fails keeps its last number and day)
+        id: usage
         continue-on-error: true
         timeout-minutes: 20
         run: python3 -B scripts/usage.py --report "$RUNNER_TEMP/usage.md"
       - name: Look up web-archive copies of the sources (capped; never x.com; a failure is logged, never red)
+        id: copies
         continue-on-error: true
         timeout-minutes: 10
         run: python3 -B scripts/source_archive.py
@@ -73,10 +77,12 @@ jobs:
         continue-on-error: true
         run: python3 -B scripts/rank.py --daily "$RUNNER_TEMP/rank.md"
       - name: Look for new official post-quantum documents (candidates for review only; the website does not read them)
+        id: official
         timeout-minutes: 15
         continue-on-error: true
         run: python3 -B scripts/official_watch.py --report "$RUNNER_TEMP/official.md"
       - name: Look for changes in the content of the sources the stages rest on (a proposal's status line, an issue, a release page; one short line each; the site does not read them)
+        id: sources
         timeout-minutes: 15
         continue-on-error: true
         env:
@@ -84,6 +90,7 @@ jobs:
         # exit 1 is a change (listed in the issue), exit 2 a failed lookup with no change; the new lines are kept in data/source-state.json
         run: python3 -B scripts/source_change.py --write --report "$RUNNER_TEMP/sources.md" || [ $? -le 2 ]
       - name: Look for new post-quantum pull requests in the official proposal repositories (opened in the last 3 days, not in our data; scripts/new_proposals.py)
+        id: proposals
         continue-on-error: true
         timeout-minutes: 20
         env:
@@ -92,6 +99,7 @@ jobs:
         # exit 3, a crash or the time limit: claims.md, which the script writes last, is missing; the issue says so and the last step turns the run red
         run: python3 -B scripts/new_proposals.py --report "$RUNNER_TEMP/proposals.md" || [ $? -le 1 ]
       - name: Look for cited pull requests and proposal files whose content was rewritten (head commit / file blob changed; scripts/content_watch.py; state in data/content-state.json)
+        id: content
         timeout-minutes: 15
         continue-on-error: true
         env:
@@ -99,6 +107,7 @@ jobs:
         # exit 1 is a change (listed in the issue), exit 2 a failed lookup with no change (named in the issue); the SHAs are kept in data/content-state.json
         run: python3 -B scripts/content_watch.py --write --report "$RUNNER_TEMP/content.md" || [ $? -le 2 ]
       - name: Read each stage 2-4 chain's signal for its next stage (chain parameters, proposal files, releases; scripts/stage_triggers.py; probes in data/stage-triggers.json)
+        id: triggers
         timeout-minutes: 10
         continue-on-error: true
         env:
@@ -116,6 +125,7 @@ jobs:
         # exit 3, a crash or the time limit: claims.md, which the script writes last, is missing; the issue says so and the last step turns the run red
         run: python3 -B scripts/code_merged.py --write --report "$RUNNER_TEMP/codemerged.md" --claims "$RUNNER_TEMP/claims.md" || [ $? -le 1 ]
       - name: Look for new IACR ePrint papers naming a signature scheme we track (public RSS, last 4 days; scripts/eprint_watch.py; NIST is read by official_watch.py)
+        id: eprint
         timeout-minutes: 10
         continue-on-error: true
         run: python3 -B scripts/eprint_watch.py --write --report "$RUNNER_TEMP/eprint.md" || [ $? -le 1 ]
@@ -129,6 +139,7 @@ jobs:
         run: python3 -B scripts/check_links.py --state data/source-state.json --report "$RUNNER_TEMP/links.md"
       - name: Check and publish the patrol snapshot, then request a site build
         id: publish
+        timeout-minutes: 30
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -196,6 +207,7 @@ jobs:
           } > "$RUNNER_TEMP/audit.md"
           if [ -n "$n" ]; then gh issue edit "$n" --body-file "$RUNNER_TEMP/audit.md"; else gh issue create --title "$title" --body-file "$RUNNER_TEMP/audit.md"; fi
       - name: Submissions - re-check each open one, keep its reply and label up to date, alert on one nobody answered in 36 hours (scripts/intake.py; changes no status)
+        id: intake
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -236,6 +248,11 @@ jobs:
           else
             gh issue create --title "$title" --body-file "$RUNNER_TEMP/claims-issue.md"
           fi
+      - name: List the steps that did not finish (scripts/patrol_unfinished.py; they stand first in the day's issue, and the last step turns the run red)
+        if: always()
+        env:
+          STEPS: ${{ toJSON(steps) }}
+        run: python3 -B scripts/patrol_unfinished.py "$RUNNER_TEMP" > "$RUNNER_TEMP/unfinished.md"
       - name: Open one issue with what a person must check today
         if: always()
         env:
@@ -246,6 +263,7 @@ jobs:
           judge=0
           # 12-22: what may change a stage comes first, upkeep after, so a stage signal is not buried under link and rank lines
           stage="$r/stage.md"; : > "$stage"
+          [ -s "$r/unfinished.md" ] && { cat "$r/unfinished.md"; echo ""; } >> "$stage"
           if [ -s "$r/triggers.md" ] && grep -q '^### Stage trigger reads that failed' "$r/triggers.md"; then
             sed -n '/^### Stage trigger reads that failed/,$p' "$r/triggers.md" >> "$stage"; echo "" >> "$stage"
           fi
@@ -299,9 +317,14 @@ jobs:
           if [ "$(date -u +%d)" -le 7 ] && [ "$(date -u +%u)" = 1 ]; then
             gh issue create --title "Monthly re-check $(date -u +%Y-%m)" --body "Re-check every row of data/chains.json against its sources (rules: docs/stages.md) and update last_reviewed. Classify any coin that the daily patrol lists as new to the market-cap top TOP_N (set in scripts/rank.py): add it to chains.json or to not_listed with a reason. Check that every source link still opens."
           fi
-      - name: Finally, turn the run red when the check of the chains' code did not finish (the failure alert, ops-alert.yml, reads the run's result)
+      - name: Finally, turn the run red when a step did not finish (the failure alert, ops-alert.yml, reads the run's result)
         if: always()
         run: |
+          if [ ! -e "$RUNNER_TEMP/unfinished.md" ] || [ -s "$RUNNER_TEMP/unfinished.md" ]; then
+            echo "::error::steps of today's patrol did not finish. See the issue opened by this run."
+            cat "$RUNNER_TEMP/unfinished.md" || true
+            exit 1
+          fi
           [ -e "$RUNNER_TEMP/claims.md" ] && exit 0
           echo "::error::scripts/code_merged.py did not finish (step result: ${{ steps.code.outcome }}): no chain page was compared with its code today. See the issue opened by this run."
           exit 1
