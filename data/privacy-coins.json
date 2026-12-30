@@ -1,20 +1,27 @@
 {
  "about": "The answers of /quantum-resistant-privacy-coins/ (0.7.31): for each privacy coin we track, which signature spends the coins (theft) and whether it could read past payments (past), each from a primary source opened on `reviewed`. `stage` is the chain's stage when the answers were written: the build stops when it differs, so nobody forgets to rewrite them. `not_checked`: privacy coins in CoinGecko's ten largest that we do not track; they are named as not checked, never as stage 0. `pending`: privacy coins still pending listing here; named with a link to their page, without an answer.",
- "reviewed": "2026-12-22",
+ "reviewed": "2026-12-30",
  "coins": [
   {
    "id": "zcash",
    "group": "classical",
    "stage": 4,
    "theft": {
-    "en": "Elliptic-curve; on new Bonsai addresses, post-quantum.",
-    "zh": "隐私池（屏蔽池）和旧地址用椭圆曲线，新的 Bonsai 地址用抗量子签名。",
+    "en": "Elliptic-curve; on new Bonsai addresses, post-quantum. A proposal, not decided, would pause withdrawals from the old Sapling pool on 12 January 2027.",
+    "zh": "隐私池（屏蔽池）和旧地址用椭圆曲线，新的 Bonsai 地址用抗量子签名。有提案要在 2027-01-12 暂停从旧 Sapling 池转出，还没有定案。",
     "src": [
      {
       "href": "https://github.com/zcash/zips/blob/13b8af0ef39562f030c1f3c258bf6a604c97273d/zips/zip-2005.md",
       "text": {
        "en": "source",
        "zh": "出处"
+      }
+     },
+     {
+      "href": "https://forum.zcashcommunity.com/t/60414",
+      "text": {
+       "en": "the proposal",
+       "zh": "提案"
       }
      }
     ]
@@ -118,7 +125,7 @@
     "zh": "用传统签名。",
     "src": [
      {
-      "href": "https://github.com/decred/dcrd/releases/tag/release-v2.0.0",
+      "href": "https://github.com/decred/dcrd/blob/release-v2.0.0/txscript/sign/sign.go#L40",
       "text": {
        "en": "source",
        "zh": "出处"
@@ -262,7 +269,7 @@
     "zh": "账户用 Schnorr 或 ECDSA，都是传统签名。",
     "src": [
      {
-      "href": "https://aztec.network/blog/post-quantum-aztec",
+      "href": "https://github.com/AztecProtocol/aztec-packages/blob/e999dfc7ded7591a8778c03c6b2dd10a165d28b9/docs/developer_versioned_docs/version-v6.1.0/docs/foundational-topics/accounts/index.md#L268-L269",
       "text": {
        "en": "source",
        "zh": "出处"
@@ -293,7 +300,7 @@
     "zh": "每笔转账都要基于格的签名。这是项目自己的方案，不是 NIST 标准。",
     "src": [
      {
-      "href": "https://github.com/pqabelian/abec/blob/35799bed12f326b10df8227aa93646c563d79cb7/chaincfg/params.go#L386-L403",
+      "href": "https://github.com/pqabelian/pqringctx/blob/a5290eb8e5b8e6f9e58e53042d63df65874a080e/mlptransaction.go#L905-L962",
       "text": {
        "en": "source",
        "zh": "出处"
@@ -365,8 +372,8 @@
    "group": "native",
    "stage": 5,
    "theft": {
-    "en": "A fork of Neptune Cash with the same kind of hash lock. We could not confirm recent blocks.",
-    "zh": "Neptune Cash 的分叉，用同一类哈希锁。我们没能确认它近期有没有出块。",
+    "en": "A fork of Neptune Cash with the same kind of hash lock.",
+    "zh": "Neptune Cash 的分叉，用同一类哈希锁。",
     "src": [
      {
       "href": "https://github.com/neptuneprivacy/xnt-core/blob/626a221196cd3bced1361041780d12cac3b04dc2/xnt-core/src/protocol/consensus/transaction/lock_script.rs#L68",
@@ -408,8 +415,8 @@
  "not_checked_src": {
   "href": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&category=privacy-coins&order=market_cap_desc&per_page=10",
   "text": {
-   "en": "CoinGecko, 22 Dec 2026",
-   "zh": "CoinGecko，2026-12-22"
+   "en": "CoinGecko, 30 Dec 2026",
+   "zh": "CoinGecko，2026-12-30"
   }
  }
 }
