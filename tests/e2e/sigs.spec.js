@@ -10,7 +10,7 @@ test.describe('Signature algorithms', () => {
     const t = (await page.locator(".sigs").first().innerText()).replace(/ 彩虹/g, ''); // its Chinese name stands between the name and the numbers
     expect(t).toContain('Rainbow(16,72,8,48)');
     expect(t).toContain('Rainbow(16,32,32,32)');
-    expect(t).toMatch(lang === 'zh' ? /非标准参数/ : /Non-standard parameters/);
+    await expect(page.locator('#ha-sig')).toContainText(lang === 'zh' ? /非标准参数/ : /non-standard parameters/i); // said once, in the lines above the table
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
   });
   test('one table: no overflow at 390 and 1024, no clipped cell, sizes with their heading, those in use first and the old keys last, in the same style as the others', async ({ page, u }) => {

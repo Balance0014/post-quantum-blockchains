@@ -87,6 +87,7 @@ test('How many addresses: the number of the file, its day, a source and how far 
     await expect(b.locator('.us-n b'), id).toHaveText(no(x.count)); await expect(b.locator('.us-n')).toContainText(x.what[lang].split(' ')[0]);
     expect((await b.innerText()).replace(/[\s\u2060]+/g, ''), id).toContain(doc.checks[x.check][lang].replace(/\s+/g, '')); await expect(b.locator(`a[href="${x.source}"]`)).toBeVisible();
     await expect(b.locator('svg[role=img]')).toHaveCount(x.history.length >= 14 ? 1 : 0); expect(await noSideScroll(page), id).toBe(true); }
+  if (doc.chains.midstate.tip) { await page.goto(u('quantum-resistant-blockchains/')); await expect(page.locator('.us-l li', { hasText: 'Midstate' })).toContainText(doc.chains.midstate.tip[lang]); }
   await page.goto(u('chains/abelian/')); await expect(page.locator('#ha-use')).toContainText(lang === 'zh' ? '隐私链，地址不公开' : 'Private by design');
   await page.goto(u('chains/bitcoin/')); await expect(page.locator('#ha-use')).toHaveCount(0);
   await page.goto(u('quantum-resistant-blockchains/#addresses')); for (const l of await page.locator('.us-l').all()) { const n = (await l.locator('b').allTextContents()).map((t) => +t.replace(/,/g, '')); expect(n.length).toBeGreaterThan(3); expect(n).toEqual([...n].sort((a, b) => b - a)); }

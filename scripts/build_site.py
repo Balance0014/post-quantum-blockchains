@@ -2189,12 +2189,12 @@ def usage_of(c):
         return {'no': doc['none']['private' if c['id'] in doc['private'] else 'none']}
     h = x['history']
     return {'n': x['count'], 'd': x['as_of'], 'src': x['source'], 'what': x['what'], 'how': x['how'], 'check': doc['checks'][x['check']], 'note': doc['note'], 'kind': x['kind'],
-            **{k: x[k] for k in ('pct', 'amount', 'active', 'txs', 'newest') if x.get(k)}, **({'hist': h} if len(h) >= 14 else {})}
+            **{k: x[k] for k in ('pct', 'amount', 'active', 'txs', 'newest', 'tip') if x.get(k)}, **({'hist': h} if len(h) >= 14 else {})}
 
 
 def usage_list(vs, nm):
     """The same numbers for the list page: two groups that count different things, each by its number; then the chains without one, by the reason."""
-    say = lambda v: {'id': v['id'], 'icon': v['icon'], 'name': nm(v), 'ticker': v['ticker'], **{k: x for k, x in v['use'].items() if k in ('n', 'd', 'pct', 'amount', 'txs', 'newest', 'kind')}}
+    say = lambda v: {'id': v['id'], 'icon': v['icon'], 'name': nm(v), 'ticker': v['ticker'], **{k: x for k, x in v['use'].items() if k in ('n', 'd', 'pct', 'amount', 'txs', 'newest', 'kind', 'tip')}}
     no = {}
     for v in vs:
         if v['use'].get('no'):

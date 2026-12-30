@@ -125,7 +125,11 @@
     "en": "As stated by a public node (\"holders\"). An address is used once, so one person has many.",
     "zh": "公开节点给的数（holders）。这条链的地址用一次就换，一个人会有很多个。"
    },
-   "check": "one"
+   "check": "one",
+   "tip": {
+    "en": "each address is used once",
+    "zh": "地址用一次就换"
+   }
   },
   "parano1d": {
    "kind": "native",
@@ -1006,7 +1010,7 @@
     ]
    ],
    "as_of": "2026-12-30",
-   "height": 33831768,
+   "height": 33833968,
    "source": "https://explorer.aere.network/block/19900028",
    "what": {
     "en": "addresses have signed with ML-DSA",
@@ -1015,6 +1019,50 @@
    "how": {
     "en": "Every transaction since it became possible on 2026-09-23.",
     "zh": "从 2026-09-23 开通起，每一笔交易都读过。"
+   },
+   "check": "chain"
+  },
+  "verona": {
+   "kind": "optin",
+   "count": 0,
+   "history": [
+    [
+     "2026-12-30",
+     0
+    ]
+   ],
+   "as_of": "2026-12-30",
+   "height": 27711941,
+   "source": "https://api.xion-mainnet-1.burnt.com/cosmos/base/tendermint/v1beta1/blocks/latest",
+   "what": {
+    "en": "accounts have signed with ML-DSA-65",
+    "zh": "个账户用 ML-DSA-65 签过交易"
+   },
+   "how": {
+    "en": "Every transaction since it became possible on 2026-10-28.",
+    "zh": "从 2026-10-28 开通起，每一笔交易都读过。"
+   },
+   "check": "chain"
+  },
+  "starknet": {
+   "kind": "optin",
+   "count": 40,
+   "history": [
+    [
+     "2026-12-30",
+     40
+    ]
+   ],
+   "as_of": "2026-12-30",
+   "height": 20313504,
+   "source": "https://voyager.online/class/0xa60c75061c9650d7f15e11e1bb687917da5bddf23a36eeddee24b2611d6754",
+   "what": {
+    "en": "accounts run a post-quantum account contract",
+    "zh": "个账户用的是抗量子账户合约"
+   },
+   "how": {
+    "en": "New and upgraded accounts are found by their events, then each is asked which contract it runs. Not checked: how many hold coins or are developer tests.",
+    "zh": "从链上事件找出新开和换过合约的账户，再逐个问它现在用哪份合约。没核有多少里面有币、多少是开发者测试用的。"
    },
    "check": "chain"
   },
@@ -1035,13 +1083,13 @@
     "zh": "个地址已换成抗量子签名"
    },
    "how": {
-    "en": "Read from the on-chain registry at the newest final block.",
-    "zh": "读最新确认区块里的链上登记表。"
+    "en": "The on-chain registry, at the newest final block.",
+    "zh": "最新确认区块里的链上登记表。"
    },
    "check": "chain"
   }
  },
- "checked_at_utc": "2026-12-30T11:32:45Z",
+ "checked_at_utc": "2026-12-30T11:59:08Z",
  "checks": {
   "two": {
    "en": "Two sources agree.",
@@ -1056,8 +1104,8 @@
    "zh": "直接从链上读的。"
   },
   "one": {
-   "en": "Only one source so far.",
-   "zh": "目前只有这一个来源。"
+   "en": "Only one source for the number of addresses so far.",
+   "zh": "地址数目前只有这一个来源。"
   }
  },
  "none": {

@@ -40,7 +40,7 @@ CASES = [  # typed, the coin it is about, what an entry holds
     ('以太坊 钱包', 'ethereum', WALLET), ('ethereum wallet', 'ethereum', WALLET), ('solana testnet', 'solana', TEST), ('sol 测试网', 'solana', TEST), ('比特币 提案', 'bitcoin', PROP), ('bitcoin proposal', 'bitcoin', PROP),
     ('比特币什么时候升级', 'bitcoin', UP), ('when will bitcoin upgrade', 'bitcoin', UP), ('以太坊最近怎么样', 'ethereum', ''), ('what is new with ethereum', 'ethereum', ''),
 ]
-SAME = [('审计', 'audit'), ('测试网', 'testnet'), ('falcon', '猎鹰'), ('ML-DSA', 'dilithium'), ('投票', 'vote'), ('路线图', 'roadmap'), ('二层', 'layer 2'), ('以太坊 钱包', 'ethereum wallet'), ('比特币什么时候升级', 'when will bitcoin upgrade'), ('停链', 'halt'), ('bip360', 'BIP-360')]
+SAME = [('索拉纳', 'solana'), ('姨太', 'ethereum'), ('哈希图', 'hedera'), ('审计', 'audit'), ('测试网', 'testnet'), ('falcon', '猎鹰'), ('ML-DSA', 'dilithium'), ('投票', 'vote'), ('路线图', 'roadmap'), ('二层', 'layer 2'), ('以太坊 钱包', 'ethereum wallet'), ('比特币什么时候升级', 'when will bitcoin upgrade'), ('停链', 'halt'), ('bip360', 'BIP-360')]
 APART = [('ledger', '硬件钱包'), ('coinbase', '币安'), ('路线图', '计划')]  # not one thing: neither may bring the other's entries as a similar wording
 
 

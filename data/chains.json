@@ -1044,7 +1044,9 @@
    "aliases": [
     "以太币",
     "以太",
-    "Ether"
+    "Ether",
+    "二饼",
+    "姨太"
    ],
    "pinyin": [
     "yitaifang",
@@ -3856,7 +3858,10 @@
    "id": "solana",
    "name": "Solana",
    "zh_name": null,
-   "aliases": [],
+   "aliases": [
+    "索拉纳",
+    "索拉那"
+   ],
    "pinyin": [],
    "ticker": "SOL",
    "kind": "upgrading",
@@ -8586,7 +8591,9 @@
    "id": "algorand",
    "name": "Algorand",
    "zh_name": null,
-   "aliases": [],
+   "aliases": [
+    "阿尔戈兰德"
+   ],
    "pinyin": [],
    "ticker": "ALGO",
    "kind": "upgrading",
@@ -17143,7 +17150,9 @@
    "id": "kaspa",
    "name": "Kaspa",
    "zh_name": null,
-   "aliases": [],
+   "aliases": [
+    "卡斯帕"
+   ],
    "pinyin": [],
    "ticker": "KAS",
    "kind": "upgrading",
@@ -18577,7 +18586,9 @@
    "id": "near",
    "name": "NEAR Protocol",
    "zh_name": null,
-   "aliases": [],
+   "aliases": [
+    "近协议"
+   ],
    "pinyin": [],
    "ticker": "NEAR",
    "kind": "upgrading",
@@ -21603,7 +21614,9 @@
    "aliases": [
     "Toncoin",
     "The Open Network",
-    "Telegram Open Network"
+    "Telegram Open Network",
+    "电报币",
+    "吨币"
    ],
    "pinyin": [],
    "ticker": "GRAM",
@@ -22725,7 +22738,10 @@
    "id": "hedera",
    "name": "Hedera",
    "zh_name": null,
-   "aliases": [],
+   "aliases": [
+    "哈希图",
+    "海德拉"
+   ],
    "pinyin": [],
    "ticker": "HBAR",
    "kind": "upgrading",
@@ -34713,7 +34729,9 @@
    "id": "tezos",
    "name": "Tezos",
    "zh_name": null,
-   "aliases": [],
+   "aliases": [
+    "特所思"
+   ],
    "pinyin": [],
    "ticker": "XTZ",
    "kind": "upgrading",
@@ -38841,7 +38859,8 @@
    "zh_name": null,
    "aliases": [
     "MIOTA",
-    "埃欧塔"
+    "埃欧塔",
+    "艾欧塔"
    ],
    "pinyin": [
     "aiouta",
@@ -53339,7 +53358,8 @@
    "name": "MultiversX",
    "aliases": [
     "Elrond",
-    "EGLD"
+    "EGLD",
+    "埃隆德"
    ],
    "ticker": "EGLD",
    "kind": "upgrading",

@@ -318,14 +318,67 @@ def verona():
     return scan('verona', 24718000, int(js(u + 'base/tendermint/v1beta1/blocks/latest')['block']['header']['height']) - 2, 10000, read)
 
 
+
+PQ_CLASS = {  # account contracts whose own code checks a post-quantum signature
+    '0x14660ce3739fbde6e33d994cebd6a9fb20e800516b2e1b6c253d4d09baa9ae0',  # OpenZeppelin Falcon-512
+    '0x16111958d61eedfa5a950b608997abb4981b548f1862d620cc9247461ddeeb1',  # OpenZeppelin Falcon-512 (2)
+    '0x24c8f3dfa5425b4436f859316920f738fdddcc96d42a5c3ed174e084ad20b93',  # S2morrow / OpenZeppelin
+    '0x7447ab103ca93652ba42729ff22f60f68784a7b57ac4383b71be5a159b3bd9',  # SLH-DSA BLAKE2s
+    '0x77bbf717b8d23178d2e21e9373e05526cc042c762a4421e65fcb9695f2b4c9c',  # SLH-DSA BLAKE2s (2)
+    '0x37c7626b50ba517835c9556b53bce57cb6633704bb702f8c2f13a44cf151d5',  # S2morrow
+    '0xa60c75061c9650d7f15e11e1bb687917da5bddf23a36eeddee24b2611d6754',  # Bramble
+}
+
+
+def starknet():
+    """Accounts running one of those contracts now. A new or upgraded account leaves an event; each one found is then asked which contract it runs."""
+    st = STATE.setdefault('starknet', {'next': 7185000, 'who': []})
+    norm = lambda h: hex(int(h, 16))
+    key = {'owner': '0x38f6a5b87c23cee6e7294bcc3302e95019f70f81586ff3cac38581f5ca96381', 'upgraded': '0x2db340e6c609371026731f47050d3976552c89b4fbb012941663841c59d1af3',
+           'deployed': '0x26b160f10156dea0639bec90696772c640b9706a47f5b8c52ea1abe5858b34d'}
+    deployers = ('0x41a78e741e5af2fec34b695679bc6891742439f7afb8484ecd7766661ad02bf', '0x2ceed65a4bd731034c01113685c831b01c15d7d432f71afb1cf1634b53a2125')
+
+    def read(u):
+        tip = rpc(u, 'starknet_blockNumber', [])
+        found = set(st['who'])
+        for k, at in (('owner', None), ('upgraded', None), ('deployed', deployers[0]), ('deployed', deployers[1])):
+            for a in range(st['next'], tip + 1, 20000):
+                token = None
+                while True:
+                    f = {'from_block': {'block_number': a}, 'to_block': {'block_number': min(a + 19999, tip)}, 'keys': [[key[k]]], 'chunk_size': 1000}
+                    f.update({'address': at} if at else {}, **({'continuation_token': token} if token else {}))
+                    r = rpc(u, 'starknet_getEvents', {'filter': f})
+                    for e in r['events']:
+                        if k == 'owner' or k == 'upgraded' and e['data'] and norm(e['data'][0]) in PQ_CLASS:
+                            found.add(norm(e['from_address']))
+                        elif k == 'deployed' and any(norm(d) in PQ_CLASS for d in e['data'][1:5]):
+                            found.add(norm(e['data'][0]))
+                    token = r.get('continuation_token')
+                    if not token:
+                        break
+        ask, who = sorted(found), []
+        for i in range(0, len(ask), 50):
+            d = js(u, [{'jsonrpc': '2.0', 'id': k, 'method': 'starknet_getClassHashAt', 'params': {'block_id': {'block_number': tip}, 'contract_address': a}} for k, a in enumerate(ask[i:i + 50])])
+            if not isinstance(d, list) or len(d) != len(ask[i:i + 50]) or any('result' not in x and (x.get('error') or {}).get('code') != 20 for x in d):  # 20: no such contract
+                raise RuntimeError(str(d)[:120])
+            who += [ask[i + x['id']] for x in d if x.get('result') and norm(x['result']) in PQ_CLASS]
+        st.update(next=tip + 1, who=who)
+        return {'n': len(who), 'height': tip}
+    try:
+        return read('https://api.zan.top/public/starknet-mainnet')
+    except Exception:
+        return read('https://starknet-rpc.publicnode.com')
+
+
 HOLD = {'en': 'addresses with a balance', 'zh': '个地址有余额'}
 SW = {'en': 'addresses have switched', 'zh': '个地址已换成抗量子签名'}
 # How far a number was checked. Fixed words, one per chain, shown with the number.
+TIP = {'midstate': {'en': 'each address is used once', 'zh': '地址用一次就换'}}  # shown under the name in the list, where `how` is not
 CHECK = {
     'two': {'en': 'Two sources agree.', 'zh': '两个来源对得上。'},
     'sum': {'en': 'The balances listed add up to the supply.', 'zh': '名单里的余额加起来等于发行量。'},
     'chain': {'en': 'Read from the chain itself.', 'zh': '直接从链上读的。'},
-    'one': {'en': 'Only one source so far.', 'zh': '目前只有这一个来源。'},
+    'one': {'en': 'Only one source for the number of addresses so far.', 'zh': '地址数目前只有这一个来源。'},
 }
 # A chain with no number says why, in fixed words.
 NONE = {
@@ -351,7 +404,8 @@ C = {  # id: (kind, reader, a page where a reader finds the same number, what is
     'nexus': ('optin', nexus, 'https://explorer.nexus.io/api/v1/mainnet/register/list/crypto?limit=1000&where=results.auth%3D01%2A', {'en': 'accounts have registered a Falcon key', 'zh': '个账户登记了 Falcon 密钥'}, {'en': "Counted in the official explorer's API; the share is of all accounts.", 'zh': '用官方区块链浏览器的接口数；占比是占全部账户。'}, 'chain'),
     'aere-network': ('optin', aere, 'https://explorer.aere.network/block/19900028', {'en': 'addresses have signed with ML-DSA', 'zh': '个地址用 ML-DSA 签过交易'}, {'en': 'Every transaction since it became possible on 2026-09-23.', 'zh': '从 2026-09-23 开通起，每一笔交易都读过。'}, 'chain'),
     'verona': ('optin', verona, 'https://api.xion-mainnet-1.burnt.com/cosmos/base/tendermint/v1beta1/blocks/latest', {'en': 'accounts have signed with ML-DSA-65', 'zh': '个账户用 ML-DSA-65 签过交易'}, {'en': 'Every transaction since it became possible on 2026-10-28.', 'zh': '从 2026-10-28 开通起，每一笔交易都读过。'}, 'chain'),
-    'bittensor': ('optin', bittensor, 'https://archive.chain.opentensor.ai', SW, {'en': 'Read from the on-chain registry at the newest final block.', 'zh': '读最新确认区块里的链上登记表。'}, 'chain'),
+    'starknet': ('optin', starknet, 'https://voyager.online/class/0xa60c75061c9650d7f15e11e1bb687917da5bddf23a36eeddee24b2611d6754', {'en': 'accounts run a post-quantum account contract', 'zh': '个账户用的是抗量子账户合约'}, {'en': 'New and upgraded accounts are found by their events, then each is asked which contract it runs. Not checked: how many hold coins or are developer tests.', 'zh': '从链上事件找出新开和换过合约的账户，再逐个问它现在用哪份合约。没核有多少里面有币、多少是开发者测试用的。'}, 'chain'),
+    'bittensor': ('optin', bittensor, 'https://archive.chain.opentensor.ai', SW, {'en': 'The on-chain registry, at the newest final block.', 'zh': '最新确认区块里的链上登记表。'}, 'chain'),
 }
 
 
@@ -422,7 +476,7 @@ def main():
                     ask.append(f'- {i}: {why}; the page keeps {c["count"]} of {last or "—"}')
                 continue
             day = r.get('day') or NOW().strftime('%Y-%m-%d')
-            c.update(kind=kind, count=r['n'], as_of=day, height=r['height'], source=src, what=what, how=how, check=chk)
+            c.update(kind=kind, count=r['n'], as_of=day, height=r['height'], source=src, what=what, how=how, check=chk, **({'tip': TIP[i]} if i in TIP else {}))
             if r.get('second'):
                 c['second'] = {'source': r['second'][0], 'count': r['second'][1]}
             for k in ('pct', 'amount', 'txs', 'active', 'of', 'newest'):

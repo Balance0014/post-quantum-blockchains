@@ -2270,7 +2270,7 @@
  "en /chains/dilithion/": {
   "chips_card": 0,
   "ext_links": 26,
-  "long": 5,
+  "long": 6,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -3206,7 +3206,7 @@
  "en /chains/mochimo/": {
   "chips_card": 0,
   "ext_links": 25,
-  "long": 5,
+  "long": 6,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -3350,7 +3350,7 @@
  "en /chains/neo/": {
   "chips_card": 0,
   "ext_links": 18,
-  "long": 10,
+  "long": 11,
   "over": 2,
   "phrases": 3,
   "repeated": 0,
@@ -3728,7 +3728,7 @@
  "en /chains/pqch/": {
   "chips_card": 0,
   "ext_links": 27,
-  "long": 4,
+  "long": 5,
   "over": 0,
   "phrases": 2,
   "repeated": 0,
@@ -4394,7 +4394,7 @@
  "en /chains/starknet/": {
   "chips_card": 0,
   "ext_links": 46,
-  "long": 11,
+  "long": 12,
   "over": 4,
   "phrases": 7,
   "repeated": 1,
@@ -4619,7 +4619,7 @@
  "en /chains/tidecoin/": {
   "chips_card": 0,
   "ext_links": 29,
-  "long": 8,
+  "long": 9,
   "over": 1,
   "phrases": 3,
   "repeated": 0,
@@ -4709,7 +4709,7 @@
  "en /chains/verona/": {
   "chips_card": 0,
   "ext_links": 39,
-  "long": 10,
+  "long": 12,
   "over": 4,
   "phrases": 4,
   "repeated": 1,
@@ -15104,7 +15104,7 @@
  "zh /chains/verona/": {
   "chips_card": 0,
   "ext_links": 39,
-  "long": 10,
+  "long": 11,
   "over": 1,
   "phrases": 14,
   "repeated": 1,
