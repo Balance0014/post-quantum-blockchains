@@ -4217,7 +4217,7 @@ function renderChain() {
   const unv = c.unverified && c.unverified.length ? `<section class="unv"><h3>${esc(L("d_unv"))}${info(L("d_unv_note"), L("d_unv"))}</h3>${c.unverified.map((u) => `<div class="it"><span>${esc(T(u.claim))}</span><span class="why">${esc(T(u.reason))}</span><a href="${esc(u.url)}" target="_blank" rel="noopener" style="font-size:13px">${esc(L("lead"))}${CO()}${esc(srcShort(u.url))}\u00a0↗</a></div>`).join("")}</section>` : "";
   const hid = Math.max(0, tl.length - TL_SHOW);
   const earlier = hid ? `<li class="more-n tl-more"><button type="button" class="link-btn" data-fold data-more="tl_earlier" aria-expanded="false" data-n="${hid}">${esc(L("tl_earlier")(hid))}</button></li>` : "";
-  const closed = (c.closed || []).length ? `${c.closed.map((x) => `${esc(T(x))}${x.date ? esc(PAR(fmtDate(x.date))) : ""}${x.url ? (lang === "zh" ? "" : " ") + srcLink(x.url) : ""}`).join(lang === "zh" ? "；" : "; ")}` : "";
+  const closed = (c.closed || []).map((x) => `<li>${x.date ? `<span class="wy-d">${esc(fmtDate(x.date))}</span> ` : ""}${esc(T(x))}${x.url ? " " + srcLink(x.url) : ""}</li>`).join("");
   const nd = nodate.length ? `<div class="tl-nd"><h3>${esc(L("tl_nd_h"))}</h3><ol class="timeline">${nodate.map((m) => tlItem(m)).join("")}</ol></div>` : "";
   /* what the dots of this timeline are: only the kinds it has (0.7.39), behind the heading's mark */
   const kinds = [["on", (m) => !m.np && m.grade !== "official"], ["np", (m) => m.np]].filter(([, f]) => c.timeline.some(f)).map(([k]) => L("tk")[k]);
@@ -4251,7 +4251,7 @@ function renderChain() {
   const coins = c.stage >= 2 && c.mig ? rfield(c.mig, { ...L("mig"), ...(c.mig_part ? { native: L("mig_part") } : c.gen_open ? { native: L("mig_open") } : {}) /* its start could not be read (Quantaureum, Cellframe): no "from the start" */, testnet: tnSay(c, L("mig").testnet) }) : "";
   if (c.expo) sigMore.splice(exposed ? sigMore.findIndex(([k]) => k === L("ask").exposed) + 1 : sigMore.length, 0, [L("k_expo"), expo, expoDef]);
   const talkNote = (c.x_talk || []).length ? `<div class="prog-x"><h3 class="xt-hh">${esc(L("xt_h"))}</h3>${xtalkHTML(c)}</div>` : "";
-  const shut = closed ? `<div class="tl-nd"><h3>${esc(L("tl_closed"))}</h3><p>${closed}</p></div>` : "";
+  const shut = closed ? `<div class="tl-nd"><h3>${esc(L("tl_closed"))}</h3><ul class="cl-list">${closed}</ul></div>` : "";
   const prog = timeline || talkNote || shut ? `<div class="progress-body${tl.length + nodate.length <= 2 ? " compact" : ""}">${timeline}${shut}${talkNote}</div>` : "", watch = watchList(c);
   const gone = [...(prog ? [] : ["d-prog"]), ...(watch ? [] : ["d-note"])]; /* 0.7.61: a block with nothing to say is not drawn; an address that names it opens the place where it stood */
   /* 0.7.61: a chain at stage 0 lists where we looked, by name; from stage 1 on, the places with nothing in them are in the data only */

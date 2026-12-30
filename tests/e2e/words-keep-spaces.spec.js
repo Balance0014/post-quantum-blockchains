@@ -24,3 +24,32 @@ for (const path of PAGES) test(`no space between two words is lost: /${path}`, a
   });
   expect(lost).toEqual([]);
 });
+
+// 0.7.63: "post-quantum signature" ended a line on Bitcoin's page on a phone and its full stop began the next one: the empty box drawn after
+// a defined term for the finger let the line break there. It takes a line that ends at the word, so each kind of word is put in one: a box a
+// hair too narrow for the mark behind it. The mark has to take the word along or stay beside it.
+for (const path of ['chains/bitcoin/', 'chains/raqcoin/', 'questions/']) test(`a full stop is never left alone at the start of a line: /${path}`, async ({ page, u }) => {
+  await page.goto(u(path));
+  await expect(page.locator('html')).toHaveAttribute('data-app', 'ready');
+  const r = await page.evaluate(() => {
+    document.querySelectorAll('details').forEach((d) => { d.open = true; });
+    const kinds = new Map(), bad = [], g = document.createRange();
+    for (const t of document.querySelectorAll('main .term, main a')) {
+      const x = t.nextSibling;
+      if (!x || x.nodeType !== 3 || !/^[.,;:。，；：]/.test(x.data) || !t.getClientRects().length || getComputedStyle(t).display !== 'inline') continue;
+      const k = t.tagName + '.' + t.className; if (!kinds.has(k)) kinds.set(k, t);
+    }
+    for (const [k, t] of kinds) {
+      const box = document.createElement('div'), w = t.cloneNode(true), dot = document.createTextNode('.');
+      box.style.cssText = 'position:absolute;left:0;top:0;width:2000px;white-space:normal;overflow-wrap:normal;word-break:normal'; box.append(w, dot); t.parentElement.append(box);
+      box.style.width = `${w.getBoundingClientRect().width + 1}px`;
+      g.setStart(dot, 0); g.setEnd(dot, 1);
+      const at = [...w.getClientRects()].filter((q) => q.width > 1).pop(), q = g.getBoundingClientRect();
+      if (q.top > at.top + 8 && q.left < at.left + 1) bad.push(`${k}: ${t.textContent.trim()}`);
+      box.remove();
+    }
+    return { bad, n: kinds.size };
+  });
+  expect(r.n, 'kinds of words with a mark behind them').toBeGreaterThan(0);
+  expect(r.bad).toEqual([]);
+});
