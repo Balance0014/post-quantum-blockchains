@@ -25,7 +25,7 @@ test('The same entries for a word of either language; a letter wrong is read as 
   await said('bitcion'); await expect(page.locator('#nw-r')).toContainText(lang === 'zh' ? '按「比特币」找的' : 'Showing “Bitcoin”');
 });
 
-test('A day as people write it gives that day; until the updates are here the page keeps its list (0.7.62)', async ({ page, u, lang }) => {
+test('A day as people write it gives that day; until the updates are here the page keeps its list (0.7.63)', async ({ page, u, lang }) => {
   let go; const held = new Promise((r) => { go = r; });
   await page.route('**/news.json*', async (r) => { await held; await r.continue(); });
   await page.goto(u('changes/')); const box = page.locator('#nw-q'), all = page.locator('.page > .stream, .page .stream').first();

@@ -119,7 +119,7 @@ class Classes(unittest.TestCase):
         return next((w for k, w in self.WANT if k in (scheme or '')), None)
 
     def test_scheme_to_status(self):
-        """One status per scheme as used, read from the signature table (0.7.62; the hand-kept tags said otherwise for 18 chains): the standard's own
+        """One status per scheme as used, read from the signature table (0.7.63; the hand-kept tags said otherwise for 18 chains): the standard's own
         parameters count with the standard, a variant or parameters of its own only as 'var', and WOTS+ alone is never SP 800-208. A chain at
         stage 4 or 5 counts by what its mainnet runs: Algorand's ML-DSA, on a preview network only, is not its status yet."""
         rows = {c['id']: [s for s in c.get('sig_sets') or [] if s.get('track') and s['role'] != 'legacy' and (c['stage'] < 4 or s['role'] in B.LIVE_ROLES)]
@@ -160,7 +160,7 @@ class Classes(unittest.TestCase):
                 self.assertEqual(missing, set(), v['id'])
 
     def test_a_standards_card_says_what_is_not_the_standard(self):
-        """0.7.62: the designers page listed QRL under "SP 800-208, final standard" beside the chains that run a standard; its XMSS is older."""
+        """0.7.63: the designers page listed QRL under "SP 800-208, final standard" beside the chains that run a standard; its XMSS is older."""
         people = B.people_view(json.loads((ROOT / 'data/nist-signature-people.json').read_text(encoding='utf-8')), json.loads((ROOT / 'data/nist-signature-labels.json').read_text(encoding='utf-8')))
         uses, _ = B.designer_uses(self.all, people)
         marked = {u['id'] for aid in uses for u in uses[aid] if u.get('var')}

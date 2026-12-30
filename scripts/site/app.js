@@ -1587,7 +1587,7 @@ function chrome(view) {
   const HOT_X = 2, flame = D.att_x >= HOT_X ? `<svg class="flame" width="18" height="18" viewBox="0 0 24 24" role="img" aria-label="${esc(L("flame_t")(D.att_x))}"><g class="fl-o"><path d="M12 23c-4 0-7-3-7-7 0-3 2-5 3-7 1-2 2-3 2-6 3 1 5 4 5 7 1-1 2-2 2-3 2 2 3 4 3 7 0 5-4 9-8 9z"/></g><g class="fl-i"><path d="M12 23c-3 0-4-2-4-4 0-2 2-3 2-5 0-1 1-2 1-3 2 1 3 3 3 5 1-1 1-1 2-2 1 1 2 3 2 5 0 3-3 4-6 4z"/></g></svg>` : "";
   const att = ex.attention ? `<a class="ng-a" href="${href("attention/")}"${here("attention/") ? ' aria-current="page"' : ""}>${esc(L("nav_att_s"))}${flame}</a>` : ""; /* the bar says "Attention" (the full name clips the site name at 1000 to 1059 px); the page itself keeps the full name */
   /* what the posts on X say is one view of Updates, so both addresses light this entry */
-  /* 0.7.62: both marks stand at the shoulder of their word, the words of the menu keep one left edge; purple says "new", green is kept for a network that runs */
+  /* 0.7.63: both marks stand at the shoulder of their word, the words of the menu keep one left edge; purple says "new", green is kept for a network that runs */
   const upd = D.has_changes ? `<a class="ng-a" href="${href("changes/")}"${view === "x" ? ' aria-current="true"' : here("changes/") ? ' aria-current="page"' : ""}>${esc(L("nav_changes"))}<span class="q-dot" role="img" aria-label="${esc(L("new_dot"))}"${hasNew() ? "" : " hidden"}></span></a>` : "";
   const navG = groups.map(([g, items]) => `<div class="ng"><button type="button" class="ng-b" aria-expanded="false" aria-controls="ng-${g}"${items.some(([p]) => here(p)) ? " data-cur" : ""}>${esc(L("ng")[g])}${ICON_CHEV}</button><div class="ng-pop" id="ng-${g}" hidden>${items.map(navA).join("")}</div></div>`);
   const top = [upd, att].filter(Boolean);
@@ -1784,7 +1784,7 @@ const suggest = (q, cs) => PQSearch.suggest(cs || D.chains.concat(D.watch || [])
 const dymHTML = (sug) => sug.length ? `<span class="dym">${esc(L("dym"))}${sug.map((c) => `<a href="${chainURL(c.id)}">${chainLab(c)} <span class="mono">${esc(c.ticker)}</span></a>`).join(" ")}</span>` : "";
 const passes = (c, k, v) => k === "q" ? hitQ(c, v) : (v == null || F[k].test(c, v));
 const matches = (c, over) => [...KEYS, "q"].every((k) => passes(c, k, over && k in over ? over[k] : state[k]));
-/* 0.7.33: "4+5 · On mainnet" (view=use; 0.7.62: a plus, its number is that of the two added up) sits in the stage row, so it and a stage are one choice: pressing one lets go of the other, and each count is made without the other */
+/* 0.7.33: "4+5 · On mainnet" (view=use; 0.7.63: a plus, its number is that of the two added up) sits in the stage row, so it and a stage are one choice: pressing one lets go of the other, and each count is made without the other */
 const ONE = (k, v) => (k === "stage" ? (state.view === "use" ? { view: null } : {}) : k === "view" && v === "use" ? { stage: null } : {});
 const countWith = (k, v) => D.chains.filter((c) => matches(c, { ...ONE(k, v), [k]: v })).length;
 /* A chain pending listing takes part in the filters on the fields it carries (build_site.py WATCH_KEYS): category, stage, standard status,
@@ -1801,7 +1801,7 @@ const allShown = (n, all = D.chains.length) => n === all ? " sr" : "";
 /* an option with no chain at all, in the whole data, is not drawn; only the network-status row keeps its empty states (a chain can reach one any day) */
 const optionN = (k, v) => { const key = k + "=" + v; if (!(key in OPT_N)) OPT_N[key] = D.chains.filter((c) => F[k].test(c, v)).length + (W_KEYS.includes(k) ? (D.watch || []).filter((c) => F[k].test(c, v)).length : 0); return OPT_N[key]; };
 const OPT_N = {};
-/* 0.7.62: a row is the full set: every chain stands under one of its options, so what is not audited or needs no move has a chip with its number too (from 0.7.25
+/* 0.7.63: a row is the full set: every chain stands under one of its options, so what is not audited or needs no move has a chip with its number too (from 0.7.25
    to 0.7.61 four options that repeated another row had none, and "6 + 41" beside "All 120" read as a mistake) */
 const shownVals = (k) => F[k].vals.filter((v) => k === "net" || optionN(k, v) > 0);
 /* 0.7.25: an option no rated chain has (only chains pending listing, or a network state no chain is in today) lists no row: its chip is hidden, and shown again while an address chooses it, so the link keeps working */
@@ -2312,7 +2312,7 @@ const zTip = () => L(nOn() ? "f_zero_f" : "f_zero");
 /* the number is the listed chains; the chains pending listing that the same press would show are counted under the table (countText), not on the chip */
 const nwText = (k, v) => { const w = watchWith(k, v); return w ? "+" + w : ""; };
 const fOn = (k, v) => state[k] === v && !(k === "stage" && v == null && state.view === "use");
-function fbtn(k, v, inner) { /* 0.7.62: the words are one piece; the button sets its parts apart, and "SP 800-208" had a gap before its bracket */
+function fbtn(k, v, inner) { /* 0.7.63: the words are one piece; the button sets its parts apart, and "SP 800-208" had a gap before its bracket */
   const n = countWith(k, v), on = fOn(k, v), off = !on && !n;
   return `<button type="button" class="fbtn" data-k="${k}" data-v="${v == null ? "" : v}" aria-pressed="${on}"${off ? ' aria-disabled="true"' : ""}${!on && ratedNone(k, v) ? " hidden" : ""}>${inner.replace(/^((?:<i\b[^>]*><\/i>)*)([\s\S]*)$/, "$1<span>$2</span>")}<span class="n"${k === "net" ? " data-live" : ""}>${n}</span></button>`;
 }
@@ -2523,7 +2523,7 @@ const hashOpened = (el, close) => { const h = HOPEN.find((x) => x.el === el); if
 const openFold = (t, a) => { const d = t && (t.matches("section.dsec") ? t.querySelector(":scope > details.ev-d:not([open])") : t.closest("details.dsc:not([open])")); /* a place inside a closed fold opens it too; not when the link is in that fold itself: the timeline marks its first dot by a click from the script, and "All sources" stood open on every visit */ if (d && !(a && d.contains(a))) { d.open = true; hashOpened(d, () => { d.open = false; }); return true; } return false; };
 /* the browser opens a closed fold around a link's #target by itself (Chromium): the folds closed at the tap are noted then */
 /* the address is read from the attribute: a link inside a chart's SVG (the flags on /attention/) has no .hash */
-/* 0.7.62: a phone's row of a long table opens under itself (renderProse, `fold`); an address that names a row opens it */
+/* 0.7.63: a phone's row of a long table opens under itself (renderProse, `fold`); an address that names a row opens it */
 const foldRow = (tr, on) => { if (tr && !tr.closest(".tb-fold")) { const b = tr.querySelector(".tb-x"); b.setAttribute("aria-expanded", tr.classList.toggle("on", on == null ? undefined : on)); return; } while (tr && tr.classList.contains("tb-c")) tr = tr.previousElementSibling; const b = tr && tr.querySelector(".tb-x"); if (!b) return; if (on == null) on = !tr.classList.contains("on"); b.setAttribute("aria-expanded", on); do { tr.classList.toggle("on", on); tr = tr.nextElementSibling; } while (tr && tr.classList.contains("tb-c")); };
 if (!PRE) {
   const to = () => { const t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t && t.closest(".tb-fold")) foldRow(t.closest("tr"), true); };
@@ -4164,12 +4164,12 @@ function signsBox(c, more = [], coins = "") {
   const w = c.hold && c.hold.where, wh = c.hold && c.hold.which;
   if (w) rows.push([L("k_where"), `${esc(T(w))} ${w.src.map((s) => stepSrc(s.url, s.n || L("source"))).join(" ")}`]);
   if (wh) rows.unshift([L("k_which"), esc(T(wh))]);
-  /* 0.7.62: a block stands under the heading it belongs to. Whether the coins people already hold can move to the new keys stood at the very end, in the closed "Basics"; the scheme's sentence said there again what this box says */
+  /* 0.7.63: a block stands under the heading it belongs to. Whether the coins people already hold can move to the new keys stood at the very end, in the closed "Basics"; the scheme's sentence said there again what this box says */
   if (!c.sig_sets && T(c.algo)) rows.push([L("k_pq"), esc(T(c.algo).replace(/^尚无抗量子账户签名/, "尚未加入").replace(/^No post-quantum account signatures yet/, "None yet"))]);
   else if (c.snote) rows.push([L("k_pq"), esc(T(c.snote))]); /* what stands on mainnet beside the table: contracts only (Stellar), or said by the project and not confirmed (Canton) */
   if (coins) rows.push([L("k_mig"), coins]);
   if (std) rows.push([L("k_std"), esc(std)]);
-  const an = c.stage >= 3 && a && T(a) ? `<br>${cutP(esc(T(a)))}` : ""; /* 0.7.62: whether it was audited, and what the search found, in one row; they were two of the same name */
+  const an = c.stage >= 3 && a && T(a) ? `<br>${cutP(esc(T(a)))}` : ""; /* 0.7.63: whether it was audited, and what the search found, in one row; they were two of the same name */
   if (a && a.value !== "na" && c.stage >= 3) rows.push([L("k_audit_short"), `${esc(L("audit")[a.value])}${a.auditor ? esc(PAR((lang === "zh" ? a.auditor.replace(/; /g, "、") : a.auditor) + (a.date ? " · " + fmtDate(a.date) : ""))) : ""}${a.source_url ? ` ${srcRow(a.source_url)}` : ""}${an}`]);
   else if (c.stage >= 3 && !a) rows.push([L("k_audit_short"), esc(L("audit").unknown)]);
   const dl = (xs) => `<dl class="hs-f">${xs.map(([k, v, def]) => `<div><dt>${def ? term(esc(k), def, k) : esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
@@ -4235,7 +4235,7 @@ function renderChain() {
   const sizes = ap.params.filter((p) => p.pk && p.sig).map((p) => esc(L("size_row")(p.name, p.pk, p.sig)) + (p.ref ? `<br><span class="note-small">${esc(L("size_ref")(p.ref))}</span>` : "")).join("<br>");
   const agilityNote = T(c.agility_note || {});
   const exposed = ((c.hold || {}).asks || []).find((a) => a.k === "exposed");
-  /* 0.7.60: what the table does not say itself: how the chain changes signatures and what the audit search found (0.7.62: not our notes from checking the code, "Signing details" on 33 pages). The scheme's own sentence and its designers are in Basics */
+  /* 0.7.60: what the table does not say itself: how the chain changes signatures and what the audit search found (0.7.63: not our notes from checking the code, "Signing details" on 33 pages). The scheme's own sentence and its designers are in Basics */
   const sigMore = [!c.sig_sets && sizes ? [L("k_sizes"), sizes] : null,
     [L("k_ag"), `${esc(L("agility")[c.agility])}${agilityNote ? `${CO()}${cutP(esc(agilityNote))}` : ""}`], c.audit && T(c.audit) && (c.stage < 3 || c.audit.value === "na") ? [L("k_audit_short"), cutP(esc(T(c.audit)))] : null,
     exposed ? [L("ask").exposed, `${esc(T(exposed))}${SEP(T(exposed))}${exposed.src.map((x) => srcRow(x.url)).join(" ")}`] : null].filter(Boolean);
@@ -4265,7 +4265,7 @@ function renderChain() {
      consensus, issuance, burning (only where it exists), max supply, the network, and one plain line that the code is still maintained.
      No version numbers, commit counts or tokenomics paragraphs. */
   const introSrc = (c.intro_sources || []).map((u) => srcLink(u)).join(" · ");
-  /* 0.7.62: what there is to say about the supply stands with the supply, not in a row called "Note"; "Recent work" (code with nothing to do with signatures, on 17 pages) and "Design" (the same words on 8) are gone */
+  /* 0.7.63: what there is to say about the supply stands with the supply, not in a row called "Note"; "Recent work" (code with nothing to do with signatures, on 17 pages) and "Design" (the same words on 8) are gone */
   const capNote = `${c.econ && c.econ.note ? `<br>${esc(T(c.econ.note))}` : ""}${c.supply ? `<br>${esc(T(c.supply))} <span class="note-small">${srcLink(c.supply.source_url)}${dagger(c.supply.grade)}</span>` : ""}`;
   const bg = `<div class="card dcard kvgrid" id="d-cov">
     ${(c.intro && T(c.intro)) || c.formerly ? kv(L("intro_label"), `${esc([c.formerly && !(c.intro && T(c.intro).includes(c.formerly)) ? `${L("formerly")(c.formerly).replace(/^f/, "F")}${lang === "zh" ? "。" : "."}` : "", (c.intro && T(c.intro)) || ""].filter(Boolean).join(lang === "zh" ? "" : " "))}${introSrc ? `<br><span class="note-small">${esc(L("source"))}${CO()}${introSrc}</span>` : ""}${listNote(c, "disclosure")}`) : ""}
@@ -4325,7 +4325,7 @@ function chainNav() {
 }
 /* a chain's scheme names, each linking to the scheme's card on the designers page */
 const DZ_OF = { fips204: ["crystals-dilithium", "ML-DSA", /ML-DSA|Dilithium/], falcon: ["falcon", "Falcon", /FALCON|Falcon|FN-DSA/], fips205: ["sphincs-plus", "SLH-DSA", /SLH-DSA|SPHINCS\+/] };
-/* 0.7.62: from the schemes of the signature table itself. The labels named ML-DSA on QRL (it signs with XMSS) and left Falcon out on the XRP Ledger */
+/* 0.7.63: from the schemes of the signature table itself. The labels named ML-DSA on QRL (it signs with XMSS) and left Falcon out on the XRP Ledger */
 const designerLinks = (c) => { if (!(D.extra && D.extra.designers)) return "";
   const has = (c.sig_sets || []).map((r) => r.scheme).join(" "), ls = Object.values(DZ_OF).filter(([, n, w]) => w.test(has));
   return ls.length ? `<span class="dz-lk">${ls.map(([id, n]) => `<a href="${href("designers/")}#a-${id}" translate="no">${esc(n)}</a>`).join(lang === "zh" ? "、" : ", ")}</span>` : ""; };
@@ -5150,7 +5150,7 @@ function numbersHTML() {
     <p>${esc(L("scope_eyebrow")(H.top, fmtDate(D.mcap_date || D.checked)))}${lang === "zh" ? "。" : ". "}${esc(L("who"))}</p></section>`;
 }
 /* the glossary (data/glossary.json): on /questions/ since 0.7.4 §6.4; the method page keeps the #terms anchor with a link to it */
-const foldBtn = (n) => `<button type="button" class="tb-x" aria-expanded="false" aria-label="${esc(L("tb_x")(n))}">${ICON_CHEV}</button>`; /* 0.7.62: what opens a line of a list on a phone; not there on a desk */
+const foldBtn = (n) => `<button type="button" class="tb-x" aria-expanded="false" aria-label="${esc(L("tb_x")(n))}">${ICON_CHEV}</button>`; /* 0.7.63: what opens a line of a list on a phone; not there on a desk */
 const glossHTML = () => (D.gloss || []).length ? `<section class="layer how" id="terms"><div class="sec-h"><div class="h2row"><h2>${esc(L("gl_h"))}</h2></div></div>
     <div class="tscroll"><table class="scale gl-t"><thead><tr><th scope="col">${esc(L("gl_cols")[0])}</th><th scope="col">${esc(L("gl_cols")[1])}</th></tr></thead><tbody>${D.gloss.map((g) => `<tr><th scope="row">${esc(g.t)}${foldBtn(g.t)}</th><td>${esc(g.d)}</td></tr>`).join("")}</tbody></table></div></section>` : "";
 function renderMethod() {
@@ -5234,7 +5234,7 @@ function renderProse() {
   const cellT = (x) => typeof x === "string" ? esc(x) : x.by ? named1(x) : x.t == null ? x.src.map(srcA).join(" · ") : `${x.chain ? (x.chain.own === false ? `<span class="li-c">${chainIcon(x.chain, 20)}<span>${esc(x.t)}</span></span>` : `<a class="li-c" href="${href(`chains/${x.chain.id}/`)}">${chainIcon(x.chain, 20)}<span>${esc(x.t)}</span></a>`) : x.href ? srcA({ href: x.href, text: x.t }) : esc(x.t)}${x.sub ? `<small>${esc(x.sub)}</small>` : ""}${x.two ? `<div class="tb-two">${x.two.map(([h, w]) => `<div><b>${esc(h)}</b><p>${esc(w)}</p></div>`).join("")}</div>` : ""}${(x.src || []).map((a) => `${sp}<span class="nb-l">${bo}${srcA(a)}${bc}</span>`).join("")}`;
   const plainT = (x) => typeof x === "string" ? x : x.t || "", cellK = (x) => { const w = cellT(x), k = esc(plainT(x)); return w.startsWith(k) ? `<span class="tb-a">${k}</span>${w.slice(k.length)}` : `<span class="tb-a">${w}</span>`; };
   /* `group`: several rows of one chain stand under its name and mark, said once; `mute`: columns a phone shows without their name (the words say it) */
-  /* `fold` (0.7.62): the column that answers. On a phone a row is one line, the name and that answer, and the rest opens under it; on a desk nothing changes */
+  /* `fold` (0.7.63): the column that answers. On a phone a row is one line, the name and that answer, and the rest opens under it; on a desk nothing changes */
   const table = (t) => {
     const fo = t.fold;
     const of1 = (r) => t.group && r[0].chain ? r[0].chain.id : null, mute = new Set(t.mute || []);
@@ -6851,7 +6851,7 @@ function initFeel() {
   const show = (a, how) => { if (!a || (toc.scrollWidth <= toc.clientWidth && toc.scrollHeight <= toc.clientHeight)) return;
     const r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
     toc.scrollTo({ left: toc.scrollLeft + r.left - t.left - (t.width - r.width) / 2, top: toc.scrollTop + r.top - t.top - (t.height - r.height) / 2, behavior: how }); };
-  const spy = () => { let i = 0; /* 0.7.62: the last section whose heading is in the upper part of the screen, the one being read; it had to reach the very top, so the entry before it stayed lit with the next section filling the screen */
+  const spy = () => { let i = 0; /* 0.7.63: the last section whose heading is in the upper part of the screen, the one being read; it had to reach the very top, so the entry before it stayed lit with the next section filling the screen */
     const y = secs.map((x) => (x ? x.getBoundingClientRect().top : Infinity)), top = parseFloat(getComputedStyle(one).scrollMarginTop), line = Math.max(top + 40, innerHeight * .42), at = y.findIndex((t) => Math.abs(t - top) < 40);
     y.forEach((t, k) => { if (t <= line) i = k; });
     if (at >= 0) i = at; /* a tap on an entry puts its section at the top; a short one has the next close below it */
@@ -7771,7 +7771,7 @@ const nwBox = (ph, t) => `<form class="nwf" id="nw" role="search" onsubmit="retu
 function initUpd(posts) {
   const f = document.getElementById("nw"), inp = document.getElementById("nw-q"), box = document.getElementById("nw-r"), st = document.getElementById("nw-s"); if (!f) return; const page = f.closest(".page"); let t = 0;
   const addr = () => new URLSearchParams(location.search).get("q") || "";
-  const draw = () => { const q = inp.value.trim(); page.classList.toggle("nw-on", !!q && !!(NW.idx || NW.bad)); box.hidden = !q; /* until the updates are here the page keeps its list: it went blank for the first second (0.7.62) */ if (!q) { setHTML(box, ""); st.textContent = ""; return; }
+  const draw = () => { const q = inp.value.trim(); page.classList.toggle("nw-on", !!q && !!(NW.idx || NW.bad)); box.hidden = !q; /* until the updates are here the page keeps its list: it went blank for the first second (0.7.63) */ if (!q) { setHTML(box, ""); st.textContent = ""; return; }
     if (!NW.idx) { setHTML(box, `<p class="note-small">${esc(L(NW.bad ? "nw_fail" : "nw_wait"))}</p>`); nwLoad().then(() => { if (inp.value.trim()) { if (NW.idx) draw(); else page.classList.add("nw-on"), setHTML(box, `<p class="note-small">${esc(L("nw_fail"))}</p>`); } }); return; }
     const r = nwHTML(q, posts); setHTML(box, r.h); st.textContent = r.n ? L("nw_n")(N0(r.n)) : L("nw_no")(q); };
   const write = () => { const q = inp.value.trim().slice(0, 80), u = new URLSearchParams(location.search); if (q) u.set("q", q); else u.delete("q"); const s = u.toString(); setURL(location.pathname + (s ? "?" + s : "") + (q ? "" : HASH())); };

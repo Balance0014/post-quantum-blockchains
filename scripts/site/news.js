@@ -6,7 +6,7 @@
    - words that ask rather than name (什么时候, 怎么样, when, which) are left out;
    - the rest must all be in the entry, in either language: an entry that has the words as typed comes first (newest first), then those that have another word
      for the same thing, under a heading that says which word it was;
-   - a day, a month, "yesterday" or "this week", as people write them (2026-12-29, 12-29, 12/29, 12月29日, Dec 29, December 2026), keeps the entries of that time (0.7.62);
+   - a day, a month, "yesterday" or "this week", as people write them (2026-12-29, 12-29, 12/29, 12月29日, Dec 29, December 2026), keeps the entries of that time (0.7.63);
    - a Latin word nothing has, one or two letters from a word the entries do have, is read as that word, and the page says so. */
 (function (root) {
   "use strict";

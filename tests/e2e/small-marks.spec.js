@@ -1,4 +1,4 @@
-// The small marks of the menu (0.7.62): a dot behind "Updates" and a flame behind "Attention". Both stand at the shoulder of their word, so the
+// The small marks of the menu (0.7.63): a dot behind "Updates" and a flame behind "Attention". Both stand at the shoulder of their word, so the
 // words keep one left edge; green belongs to a network that runs; what moves can be seen to move, stops by itself within five seconds
 // (WCAG 2.2.2), and never moves for a reader who has turned motion off.
 const { test, expect } = require('./helpers');
@@ -38,7 +38,7 @@ test.describe('Small marks', () => {
   });
 });
 
-test('the words on a button are one piece: no gap inside them', async ({ page, u }) => { // a flex button sets every child apart; a word kept whole ("800-208") in the middle of the text became a child of its own (0.7.62)
+test('the words on a button are one piece: no gap inside them', async ({ page, u }) => { // a flex button sets every child apart; a word kept whole ("800-208") in the middle of the text became a child of its own (0.7.63)
   for (const p of ['', 'method/', 'questions/', 'chains/bitcoin/', 'data/', 'make/']) {
     await page.goto(u(p), { waitUntil: 'domcontentloaded' });
     await expect(page.locator('html')).toHaveAttribute('data-app', 'ready');

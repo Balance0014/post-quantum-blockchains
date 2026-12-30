@@ -92,7 +92,7 @@ class NewsSearch(unittest.TestCase):
                 self.assertEqual([x for x in r['via'] if re.search(r'[㐀-鿿]', x)], [], q)
 
     def test_a_time_as_people_write_it_keeps_that_time_s_entries(self):
-        """0.7.62: "12-29" found nothing. Every way to write a day gives the entries of that day; with a word or a coin beside it, those of them that have it."""
+        """0.7.63: "12-29" found nothing. Every way to write a day gives the entries of that day; with a word or a coin beside it, those of them that have it."""
         days = [e['d'] for e in self.n if len(e['d']) == 10]
         top = max(set(days), key=days.count)
         y, m, d = top.split('-')

@@ -210,7 +210,7 @@ nav a:is([aria-current="page"],[aria-current="true"],[aria-current="location"]),
 .ng-b,.ng-a{font:inherit;font-weight:500;font-size:var(--t-md);color:var(--ink-2);background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-md);transition:background var(--ease),color var(--ease)}
 .ng-b[aria-expanded="true"]{background:var(--sunk);color:var(--ink)}@media (hover:hover){.ng-b:hover,.ng-a:hover{background:var(--sunk);color:var(--ink)}}
 .ng-a{text-decoration:none}
-/* 0.7.62: something new since yesterday: a small dot at the word's shoulder. Two rings go out when the page opens, then it rests; again under the pointer */
+/* 0.7.63: something new since yesterday: a small dot at the word's shoulder. Two rings go out when the page opens, then it rests; again under the pointer */
 .q-dot{position:relative;top:-.42em;flex:none;display:inline-block;width:7px;height:7px;margin-left:-1px;border-radius:50%;background:var(--accent)}
 @media (prefers-reduced-motion:no-preference){.q-dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--accent);opacity:0;animation:breathe 1.6s ease-out .6s 2}}
 @media (hover:hover){a:hover>.q-dot::after{animation:breathe2 1.6s ease-out 2}}
@@ -2442,7 +2442,7 @@ a.dz-pl:focus-visible{color:var(--accent-ink);text-decoration-color:currentColor
   .tb-ml tr{grid-template-columns:minmax(0,1fr) minmax(min-content,5.6em) 9.2em;column-gap:8px}:lang(zh) .tb-ml tr{grid-template-columns:minmax(0,1fr) 5.1em 8.5em}.tb-q tbody th a{display:inline-block;padding:5px 0}.tb-f tbody :is(th,td)>a{margin-inline:0;padding-inline:0}.tb-ml td{overflow-wrap:break-word}.tb-ml tr:not(.tb-c) td:last-child{grid-column:2/-1;grid-row:1;line-height:32px;text-align:right}.tb-ml tbody th{grid-column:1}.tb-ml th:has(small){grid-column:1/-1;grid-row:1}.tb-ml .tb-c td:first-child{grid-row:1/span 2}.tb-ml .tb-c td:last-child{grid-column:2/-1;grid-row:2;text-align:right}
 }
 .tb-x{display:none}.tb-as .nb-l a{display:inline} /* the bracket stood on a line of its own beside a long link */
-/* 0.7.62: a phone's long table, one line a chain: name and answer; the line is the button, what it opens stands under it */
+/* 0.7.63: a phone's long table, one line a chain: name and answer; the line is the button, what it opens stands under it */
 @media (max-width:760px){
   html.js .tb-fold tbody tr{display:grid;grid-template-columns:minmax(6.5em,1fr) fit-content(58%) 16px;gap:0 8px;padding:0;position:relative;align-items:center}
   html.js .tb-fold tbody tr.tb-c:not(.on),html.js .tb-fold tr:not(.on) td:not(.tb-k),html.js .tb-fold tr:not(.on) small,html.js .tb-fold tr.tb-g:not(.on) td{display:none}
@@ -2561,7 +2561,7 @@ html:is(:not(.js),[data-app="failed"]) .rel-more{display:none}
 /* /x/ on a phone: its toolbar holds only the Filter button; the home page's two-column grid left an empty column and gap in front of it (the button sat 8px in from the heading) */
 @media (max-width:640px){ .xbar .toolbar{display:flex} }
 /* 0.7.14 (A1): on the home page the header's "Check a coin" waits until the search boxes have scrolled out of view */
-/* the flame beside "Attention" (0.7.16; 0.7.62: at the shoulder of the word like the dot of "Updates"): two filled layers in colours of their own, the same in
+/* the flame beside "Attention" (0.7.16; 0.7.63: at the shoulder of the word like the dot of "Updates"): two filled layers in colours of their own, the same in
    both themes. At 14px a sway of 2 degrees could not be seen; now it leans and leaps for four seconds when the page opens, then rests, and again under the pointer */
 .flame{position:relative;top:-.3em;flex:none;width:13px;height:13px;margin-left:-2px;overflow:visible}
 .flame g{transform-box:fill-box;transform-origin:50% 100%}.fl-o{fill:var(--flame-o)}.fl-i{fill:var(--flame-i)}

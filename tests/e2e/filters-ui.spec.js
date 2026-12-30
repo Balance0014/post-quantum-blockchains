@@ -108,7 +108,7 @@ test.describe('Home filters: look, place and behaviour', () => {
     expect(c.text).toBe(c.want);
   });
 
-  test('filter choices: no availability row, every row the full set (0.7.62), "Other / L2", old links still open the same chains', async ({ page, u, lang }) => {
+  test('filter choices: no availability row, every row the full set (0.7.63), "Other / L2", old links still open the same chains', async ({ page, u, lang }) => {
     await expect(page.locator('.fbtn[data-k="cov"]')).toHaveCount(0);
     for (const [k, v] of [['mig', 'native'], ['mig', 'testnet'], ['audit', 'na'], ['ss', 'none']]) await expect(page.locator(`.fbtn[data-k="${k}"][data-v="${v}"]`), `${k}=${v}`).toHaveCount(1);
     const other = page.locator('#fsheet .fbtn[data-k="cons"][data-v="other"]');

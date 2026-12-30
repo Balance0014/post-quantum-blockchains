@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Every block, row and button of a chain page has a reason to be there (0.7.62).
+"""Every block, row and button of a chain page has a reason to be there (0.7.63).
 
 The other checks ask whether a thing is right, readable and works. None asked whether it belongs: the card "Images to share" stood on 35 of
 146 chain pages between the counts of posts and the posts, for a reason no reader could see (a stage change in the last 30 days), and only

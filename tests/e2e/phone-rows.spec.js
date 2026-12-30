@@ -1,4 +1,4 @@
-// 0.7.62: a phone is not a narrow desk. A long table is one line a chain (its name and the answer), and the rest of it opens under that line;
+// 0.7.63: a phone is not a narrow desk. A long table is one line a chain (its name and the answer), and the rest of it opens under that line;
 // a page may not grow longer on a phone than what was read and agreed (screens of 664 px at 390 px wide, the reader's first look, everything closed).
 const { test, expect } = require('./helpers');
 const open = (page, url) => page.goto(url); // waits until the page says it is ready (helpers.js)

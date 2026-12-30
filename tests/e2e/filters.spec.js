@@ -4,7 +4,7 @@
 // without a line changed here.
 //  (a) every filter row shown: every chain (listed, and pending listing where it carries the field) is in at least one option; a row that is
 //      not marked "a chain can be in several" puts each chain in exactly one, so the numbers a reader sees add up to the one on "All";
-//      the marked rows say so behind their options and in the "?" text (0.7.62: 6 + 41 beside "All 120" on the audit row; the test had let the row leave out what it hid);
+//      the marked rows say so behind their options and in the "?" text (0.7.63: 6 + 41 beside "All 120" on the audit row; the test had let the row leave out what it hid);
 //  (b) no option with no chain is drawn, except the network-status states (a chain can reach one any day);
 //  (c) every chain, listed or pending listing, is found by its name, its Chinese name and its ticker in the table's search box and in the header finder;
 //  (d) the old addresses (fam=mldsa, netw=testnet) still open a filter; RAQ is reachable from "Not selected by NIST" and "Multivariate".

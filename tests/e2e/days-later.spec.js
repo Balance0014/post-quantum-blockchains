@@ -1,5 +1,5 @@
 // A page is read for days after it was built. Opened a week and five weeks later it has the same blocks, says nothing broken, and no count goes
-// below nothing (0.7.62; until then only the calendar tests moved the clock, on three pages).
+// below nothing (0.7.63; until then only the calendar tests moved the clock, on three pages).
 const { test, expect } = require('./helpers');
 
 const PAGES = ['', 'changes/', 'attention/', 'milestones/', 'official/', 'quantum-threat/', 'chains/bitcoin/', 'chains/xrp-ledger/', 'chains/bittensor/', 'chains/tempo/', 'chains/cronos/', 'chains/zcash/', 'chains/raqcoin/'];

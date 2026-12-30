@@ -500,7 +500,7 @@ def row_status(c, s):
 
 
 def ss_filter(c):
-    """Every standard status of the chain, read from its signature table (0.7.62). It came from the tags, which are kept by hand: Bitcoin and
+    """Every standard status of the chain, read from its signature table (0.7.63). It came from the tags, which are kept by hand: Bitcoin and
     Ethereum Classic, each with a numbered proposal that names its scheme, stood under "No post-quantum signature scheme", and QRL's XMSS,
     older than SP 800-208, under that standard. A chain at stage 4 or 5 counts by what it runs on mainnet, as sig_families does."""
     live, rows = live_families(c), [s for s in c.get('sig_sets') or [] if s.get('track') and s['role'] != 'legacy']
@@ -1556,7 +1556,7 @@ def chain_card(app_html, where):
                              re.sub(r'<span class="nb-w">([^<]*)</span>', r'\1', x), count=1)
     lines = lambda x: ('' if zh else ' ').join(stop(clean(y)) for y in re.findall(r'<p class="wy-t">(.*?)</p>', x, re.S) or [x])  # two target days, two sentences
     tidy = lambda x: re.sub(r'：\s+', '：', x)
-    # a cell of several lines is several sentences; its line of sources is links (0.7.62: "No audit found The project's page says ..." was one)
+    # a cell of several lines is several sentences; its line of sources is links (0.7.63: "No audit found The project's page says ..." was one)
     cell = lambda x: ('' if zh else ' ').join(stop(t) for t in (clean(y) for y in re.sub(r'<span class="note-small">.*?</span>', '', x, flags=re.S).split('<br>')) if t)
     rows = {}
     for sid, body in re.findall(r'<section class="(?:steps|hs)" id="([^"]*)">(.*?)</section>', app_html, re.S):
@@ -3024,7 +3024,7 @@ def designer_uses(views, people):
             aids = [a for a in aids if a[0] != 'crystals-dilithium']
             apart.setdefault('crystals-dilithium', []).append(mini(v))
         aids += [(MAP_SUBMISSION.get(m['scheme']), m['var']) for m in v['nist']]
-        # 0.7.62: a standard's card names only what is that standard, or says so: QRL's XMSS is older than SP 800-208, Algorand's Falcon is its own
+        # 0.7.63: a standard's card names only what is that standard, or says so: QRL's XMSS is older than SP 800-208, Algorand's Falcon is its own
         own = lambda aid: {row_status({'scheme_label': v['slab']}, r) for r in sets if r.get('track') and r['role'] != 'legacy' and KEY.get(aid, 'xmss') in scheme_best_roles(dict(v, sig_sets=[r]))} == {'var'}
         aids = [(aid, var or bool(aid) and aid in ('falcon', 'sphincs-plus', *(o['id'] for o in people['more_std'])) and own(aid)) for aid, var in aids]
         for aid, var in aids:

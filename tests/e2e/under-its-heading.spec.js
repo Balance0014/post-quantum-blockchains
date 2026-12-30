@@ -1,4 +1,4 @@
-// 0.7.62: what stands under a heading belongs to it, and the entry lit in the contents list is the part on the screen.
+// 0.7.63: what stands under a heading belongs to it, and the entry lit in the contents list is the part on the screen.
 // Read on a phone on 31 December: the scheme of the XRP Ledger filled the screen with "What happened recently" lit above it, a mark said
 // "pre-standard version" and not of which scheme, and whether the coins people already hold can move stood at the very end, in the closed "Basics".
 const { test, expect } = require('./helpers');
