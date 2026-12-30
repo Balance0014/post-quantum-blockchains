@@ -4906,7 +4906,7 @@
  },
  "en /chains/zcash/": {
   "chips_card": 0,
-  "ext_links": 48,
+  "ext_links": 49,
   "long": 10,
   "over": 3,
   "phrases": 3,
@@ -11071,7 +11071,7 @@
  },
  "en /quantum-resistant-privacy-coins/": {
   "chips_card": 0,
-  "ext_links": 31,
+  "ext_links": 32,
   "long": 15,
   "over": 0,
   "phrases": 1,
@@ -15301,7 +15301,7 @@
  },
  "zh /chains/zcash/": {
   "chips_card": 0,
-  "ext_links": 48,
+  "ext_links": 49,
   "long": 8,
   "over": 3,
   "phrases": 6,
@@ -21466,7 +21466,7 @@
  },
  "zh /quantum-resistant-privacy-coins/": {
   "chips_card": 0,
-  "ext_links": 31,
+  "ext_links": 32,
   "long": 15,
   "over": 0,
   "phrases": 4,

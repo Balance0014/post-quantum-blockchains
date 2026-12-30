@@ -16906,7 +16906,7 @@
      "type": "code",
      "grade": "primary",
      "name": "From protocol version 16, ML-DSA-65 alone is no longer enough for a new master key: it needs ECDSA P-384 beside it, or SLH-DSA instead. It is about Platform identities, not DASH coins.",
-     "zh": "从协议版本 16 起，新主密钥单用 ML-DSA-65 不再够，要加 ECDSA P-384，或改用 SLH-DSA。这只管 Platform 的身份，不管 DASH 币。",
+     "zh": "从协议版本 16 起，ML-DSA-65 不能单独作新主密钥：要再配一把 P-384 的 ECDSA 密钥，或改用 SLH-DSA。这只管 Platform 的身份，不管 DASH 币。",
      "status": {
       "en": "In prerelease v5.2.0-dev.3 (29 December); no stable release",
       "zh": "已进预发布版 v5.2.0-dev.3（12 月 29 日）；没有正式版"
@@ -22881,7 +22881,7 @@
      "type": "research",
      "grade": "official",
      "name": "On the Hedera blog, Chief Scientist Leemon Baird's roadmap puts ML-DSA-87 account keys on testnet first, with mainnet to follow. It also targets post-quantum event and block signatures for consensus nodes in 2027.",
-     "zh": "首席科学家 Leemon Baird 在 Hedera 博客上写的路线图：ML-DSA-87 账户密钥先上测试网，主网随后。路线图还计划 2027 年让共识节点改用抗量子的事件和区块签名。",
+     "zh": "首席科学家 Leemon Baird 在 Hedera 博客上写明了顺序：ML-DSA-87 密钥先给测试网的账户用，主网随后。路线图还计划 2027 年让共识节点改用抗量子的事件和区块签名。",
      "status": {
       "en": "Plan (testnet target Q1 2027)",
       "zh": "计划（目标 2027 年第一季度上测试网）"
@@ -43224,8 +43224,8 @@
    },
    "agility": "yes",
    "note": {
-    "en": "We did not check which wallets can create a post-quantum account, or whether any mainnet account already uses an ML-DSA-65 key. The rating covers account (holder) signatures; validator consensus keys on mainnet are still Ed25519. Verona was formerly called XION.",
-    "zh": "没有核实哪些钱包能建抗量子账户，也没有核实主网上是否已有账户在用 ML-DSA-65 密钥。阶段只看持币人账户的签名；主网验证者的共识密钥仍是 Ed25519。Verona 原名 XION。"
+    "en": "We did not check which wallets can create a post-quantum account. From the start to 30 December 2026, no mainnet account had signed a transaction with ML-DSA-65. The rating covers account (holder) signatures; validator consensus keys on mainnet are still Ed25519. Verona was formerly called XION.",
+    "zh": "没有核实哪些钱包能建抗量子账户。从开通到 2026-12-30，主网上还没有账户用 ML-DSA-65 签过交易。阶段只看持币人账户的签名；主网验证者的共识密钥仍是 Ed25519。Verona 原名 XION。"
    },
    "latest_step": {
     "date": "2026-12-24",
