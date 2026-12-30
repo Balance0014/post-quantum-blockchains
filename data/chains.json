@@ -49634,7 +49634,7 @@
    "layer": "L1",
    "mcap_rank": null,
    "unverified": [],
-   "last_reviewed": "2026-12-29",
+   "last_reviewed": "2026-12-30",
    "name": "IoTeX",
    "aliases": [
     "IOTX"
@@ -49802,13 +49802,32 @@
      "extra_sources": [
       "https://github.com/iotexproject/iotex-core/pull/5108"
      ]
+    },
+    {
+     "date": "2026-12-29",
+     "type": "code",
+     "grade": "primary",
+     "name": "Code for XMSS-SHA2_16_192, the scheme IIP-66 drafts for validators' consensus votes, is merged into iotex-core as a separate package. Consensus does not use it yet.",
+     "zh": "XMSS-SHA2_16_192 的代码作为独立的包合并进 iotex-core；IIP-66 草案用它给验证者的共识投票签名。共识还没有用它。",
+     "status": {
+      "en": "Merged, not in use",
+      "zh": "已合并，还没用上"
+     },
+     "source_url": "https://github.com/iotexproject/iotex-core/pull/5138",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "IoTeX merged quantum-resistant XMSS signature code meant for validators' votes; consensus does not use it yet.",
+      "zh": "IoTeX 合并了给验证者投票准备的抗量子 XMSS 签名代码；共识还没有用它。"
+     }
     }
    ],
    "searched": [
     "iotexproject/iips at 532d341: IIP-63 to IIP-67 (all Draft); PRs #72, #92, #94, #95, #97 merged 2026-12-16; #98 merged 2026-12-28, #101 on 2026-12-29 (UTC+8)",
     "iotexproject/iotex-core: #5106, #5108, #5110, #5111 merged; #5059, #5131 and others open; #5123 to #5125 closed unmerged on 2026-12-21; latest release v2.5.3 (2026-12-07) predates the precompile",
     "babel-api.testnet.iotex.io on 2026-12-24: client v2.5.3.2; no code at 0x64000B (a precompile would also return none, so this alone proves nothing)",
-    "BunkerNet: IIP-67 describes it; bunkernet.iotex.io did not answer; no launch found"
+    "BunkerNet: IIP-67 describes it; bunkernet.iotex.io did not answer; no launch found",
+    "2026-12-30: iotex-core #5138 (merged 2026-12-29 02:28 UTC), #5139 and #5150 read; no consensus code calls the XMSS package"
    ],
    "sources": [
     "https://github.com/iotexproject/iips/blob/532d3416a055471cd64cc6fd0558719062f08d70/iip-63.md",
@@ -49925,13 +49944,13 @@
    },
    "stage_label": "Proposal",
    "latest_step": {
-    "date": "2026-12-17",
-    "text": "Post-quantum signature package and verification precompile (0x64000B) merged into iotex-core, not switched on.",
-    "zh": "抗量子签名包和验证预编译（0x64000B）合并进 iotex-core，尚未启用。",
+    "date": "2026-12-29",
+    "text": "Code for XMSS-SHA2_16_192, the scheme IIP-66 drafts for validators' consensus votes, is merged into iotex-core as a separate package. Consensus does not use it yet.",
+    "zh": "XMSS-SHA2_16_192 的代码作为独立的包合并进 iotex-core；IIP-66 草案用它给验证者的共识投票签名。共识还没有用它。",
     "pq": "core",
     "news": {
-     "en": "IoTeX merged quantum-resistant verification code; it is not active yet.",
-     "zh": "IoTeX 合并抗量子验签代码，尚未启用。"
+     "en": "IoTeX merged quantum-resistant XMSS signature code meant for validators' votes; consensus does not use it yet.",
+     "zh": "IoTeX 合并了给验证者投票准备的抗量子 XMSS 签名代码；共识还没有用它。"
     }
    },
    "migration": {
