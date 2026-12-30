@@ -145,6 +145,26 @@ class Reply(unittest.TestCase):
         # a site that is down does not make the submission "waiting for material"
         self.assertEqual([s for _, s in c['links']], ['retry', 'not_found'])
 
+    def test_a_page_the_submitter_says_is_closed(self):
+        """12-30, #232: "market.html now returns HTTP 404" was the point of the submission, and the issue was marked as waiting for material."""
+        u = 'https://gone.example.org/market.html'
+        for say in (f'The shop was shut down. {u} now returns HTTP 404 and the docs are updated.', f'Prior issue (shut down on 2026-12-26 ({u} now returns 404)', f'{u} has been removed', f'{u} 已下线'):
+            t, c = reply(form(links='https://example.org/', src=say))
+            self.assertIn((u, 'said'), c['links'], say)
+            self.assertNotIn('links_open', I.gaps(c), say)
+            self.assertNotIn('did not open', t, say)
+        # not said, said of another link, or the opposite: still missing
+        for say in (u, f'{u} — our explorer', f'{u} https://gone.example.org/old was removed', f'{u}\nThe old site was removed', f'{u} is our site. The old one was removed', f'{u} is not closed'):
+            _, c = reply(form(links='https://example.org/', src=say))
+            self.assertIn((u, 'not_found'), c['links'], say)
+            self.assertIn('links_open', I.gaps(c), say)
+
+    def test_a_link_on_x_is_not_missing_material(self):
+        t, c = reply(form(responsible='The team https://x.com/example'))
+        self.assertEqual(I.wanted_label(c), 'status: received')
+        self.assertIn('a person looks at it', t)
+        self.assertIn('3 of 3 opened', t)
+
     def test_down_site_only(self):
         _, c = reply(form(links='https://down.example.org/', src=''))
         self.assertNotIn('links_open', I.gaps(c))
@@ -203,7 +223,7 @@ class Hostile(unittest.TestCase):
         self.assertEqual(called, [])
         t = I.reply_text(issue(form(links=links, src='')), c, now=NOW)
         self.assertNotIn('is now listed', t)
-        self.assertTrue(all(s in ('skipped', 'not_https') for _, s in c['links']))
+        self.assertTrue(all(s in ('skipped', 'not_https', 'x') for _, s in c['links']))
 
     def test_only_public_https_is_requested(self):
         called = []

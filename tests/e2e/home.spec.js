@@ -430,8 +430,9 @@ test.describe('Home', () => {
     const go = page.locator('#sr-p4 a.sr-go');
     await go.scrollIntoViewIfNeeded();
     await page.waitForTimeout(400); /* the place where the link is tapped */
-    const yChart = await pos();
+    await page.evaluate(() => addEventListener('click', () => { window.__tap = Math.round(scrollY); }, { capture: true, once: true }));
     await go.click();
+    const yChart = await page.evaluate(() => window.__tap); // where it was tapped: read before the click, the click itself could still scroll the link into view (12-30)
     await expect.poll(() => hash(page)).toBe('#chains?scope=top&stage=4');
     await expectAtTable(page);
     // Back: the filter and the sort as they were, at the chart
@@ -550,7 +551,7 @@ test.describe('Home', () => {
        (WebKit lets a running smooth scroll win over a scroll made from a script) */
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.locator('.hero .sst-k').nth(3).click();
-    await page.waitForTimeout(150);
+    await expect.poll(() => page.evaluate(() => window.scrollY), 'the page went to the table').toBeGreaterThan(100); await page.waitForTimeout(150);
     /* the reader takes over (a wheel turn or a touch) and goes back to the top of the page */
     await page.evaluate((k) => { window.dispatchEvent(new Event(k)); window.scrollTo(0, 0); }, phone ? 'touchstart' : 'wheel');
     await page.waitForTimeout(1300);
@@ -698,7 +699,7 @@ test.describe('Back to top', () => {
       await expect(b).toBeHidden();
       await page.evaluate(() => scrollTo(0, innerHeight * 1.5));
       if (phone) {
-        await page.waitForTimeout(150);
+        await page.waitForTimeout(150); // (the page has drawn this scroll by then: with no frame between the two it sees only one, downwards. 12-30)
         await expect(b, 'hidden while reading down').toBeHidden();
         await page.evaluate(() => scrollTo(0, innerHeight * 1.2));
       }

@@ -31,7 +31,7 @@ test('Chinese: no heading, table head or fold title splits a word at the end of 
   test.skip(!isMobile, 'a phone line is the narrow one');
   await page.goto(u(''));
   test.skip(!(await page.locator('html').getAttribute('lang')).startsWith('zh'), 'Chinese only');
-  for (const path of ['', 'attention/', 'method/', 'official/', 'edge-cases/', 'questions/', 'changes/', 'chains/cronos/']) {
+  for (const path of ['', 'attention/', 'method/', 'official/', 'edge-cases/', 'questions/', 'changes/', 'chains/cronos/', 'view/sgn-both/', 'view/sgn-pqs/']) {
     await page.goto(u(path));
     for (const wider of ['0px', '0.35px', '0.8px']) {
       const [n, cut] = await page.evaluate((w) => {
@@ -51,6 +51,7 @@ test('Chinese: no heading, table head or fold title splits a word at the end of 
         return [n, out];
       }, wider);
       expect(n, `/${path}: the headings are marked`).toBeGreaterThan(0);
+      if (path.startsWith('view/sgn-')) expect(await page.locator('#app .vw-s.wb').count(), `/${path}: the sentences under the title are marked too`).toBeGreaterThan(0);
       expect(cut, `/${path}, letters ${wider} wider: words split over two lines`).toEqual([]);
     }
   }

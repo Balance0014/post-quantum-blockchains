@@ -1897,15 +1897,17 @@ function offTap(el, shut) {
   el.addEventListener("touchend", (e) => { const t = e.changedTouches[0]; if (s && e.target === el && Math.hypot(t.clientX - s[0], t.clientY - s[1]) < 10) { if (e.cancelable) e.preventDefault(); shut(); } s = null; });
 }
 /* 0.7.50: a key of the filter sheet pressed while the sheet is still moving counts as the key the finger went down on. The sheet slides on under the finger, so the
-   browser gives the click to whatever has come there by the time it lifts */
+   browser gives the click to whatever has come there by the time it lifts. 0.7.57: also when it starts to move only after the finger went down (the sheet grows a moment
+   after its list was scrolled): the key was then left unpressed */
 function initMovingPress() {
   let p = null;
   const moving = (el) => { for (let x = el; x && x !== document.body; x = x.parentElement) if (x.getAnimations && x.getAnimations().some((a) => a.playState === "running" && a.effect && a.effect.getKeyframes().some((k) => k.transform))) return true; return false; };
-  document.addEventListener("pointerdown", (e) => { const b = e.isPrimary && !e.button && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) && e.target.closest("#fsheet button, #fsheet summary"); p = b && moving(b) ? { b, x: e.clientX, y: e.clientY, t: e.timeStamp } : null; }, true);
+  document.addEventListener("pointerdown", (e) => { const b = e.isPrimary && !e.button && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) && e.target.closest("#fsheet button, #fsheet summary"); p = b ? { b, m: moving(b), top: b.getBoundingClientRect().top, x: e.clientX, y: e.clientY, t: e.timeStamp } : null; }, true);
   document.addEventListener("pointercancel", () => { p = null; }, true);
   document.addEventListener("click", (e) => {
     const q = p; p = null;
     if (!q || !e.isTrusted || !e.detail || q.b.contains(e.target) || !q.b.isConnected || e.timeStamp - q.t > 700 || Math.hypot(e.clientX - q.x, e.clientY - q.y) > 10) return;
+    if (!q.m && Math.abs(q.b.getBoundingClientRect().top - q.top) < 3) return; /* it stayed where it was: the finger itself left it */
     e.preventDefault(); e.stopImmediatePropagation(); q.b.click();
   }, true);
 }
@@ -7068,7 +7070,7 @@ function renderView() {
       ${((g) => s === 1 || s === 2 ? earlyTable(g) : chainList(g, 18, "vw-list"))(at(s).sort((a, b) => a.name.localeCompare(b.name, "en")))}</section>`).join("");
   if (LIST) { title = L("vw_use_h")(D.chain_count); def = L("vw_use_d")(at(4).length + at(5).length, D.chain_count, at(3).length, at(2).length, fmtDate(D.asof)); }
   else if (V && k === "top") { title = L("vw_top")(use); def = L("vw_top_d"); }
-  else if (V) { title = NET && !n ? L("vw_net_h")(F[k].lab(v)) : L("vw_h")(n, D.chain_count, inTitle(k, v)); def = k === "sgn" && ["both", "pqs"].includes(v) ? Object.keys(L("need_l")).filter((h) => cs.some((c) => ((c.pr || {})[v] || {}).h === h)).map((h) => L("need_l")[h]).join(lang === "zh" ? "" : " ") : F[k].def(v) || ""; }
+  else if (V) { title = NET && !n ? L("vw_net_h")(F[k].lab(v)) : L("vw_h")(n, D.chain_count, inTitle(k, v)); def = k === "sgn" && ["both", "pqs"].includes(v) ? Object.keys(L("need_l")).filter((h) => cs.some((c) => ((c.pr || {})[v] || {}).h === h)).map((h) => L("need_l")[h]) : F[k].def(v) || ""; }
   else if (pk.length) { title = L("vw_h")(n, D.chain_count, cs.map(name).join(" · ")); def = ""; }
   else { const on = KEYS.filter((kk) => state[kk] != null).map((kk) => inTitle(kk, state[kk])).concat(state.q ? [QT(state.q)] : []);
     title = on.length ? L("vw_h")(n, D.chain_count, on.join(" · ")) : L("vw_all_h")(n); def = ""; }
@@ -7079,7 +7081,7 @@ function renderView() {
   put("app", () => `<div class="page vw">
     <div class="crumb"><a href="${href("")}#chains">← ${esc(L("vw_back"))}</a></div>
     <header class="dhead"><h1>${esc(title)}</h1>
-      <p class="vw-d" data-desc>${esc(def || L("vw_d")(D.chain_count))}</p>
+      <p class="vw-d" data-desc>${Array.isArray(def) ? def.map((s) => `<span class="vw-s">${esc(s)}</span>`).join(lang === "zh" ? "" : " ") : esc(def || L("vw_d")(D.chain_count))}</p>
       <div class="pg-share">${shareMenu({ id: "view", label: L("sh_page"), url, date: D.asof, make: n ? mk : "", ...(V || LIST ? { card: ogOf(V ? url : D.site_url + "view/") } : { job: { kind: "view", size: "og", path: "view/", f: viewFacts }, fn: "post-quantum-view" + (lang === "zh" ? "-zh" : "") }), say: NET && n !== V.ids.length ? PQSay.of({ t: "view", slug: VIEW_SLUG(k, v), n, N: D.chain_count }).post : V ? undefined : PQSay.of(pk.length || KEYS.some((kk) => state[kk] != null) || state.q ? viewFacts : D.sf).post })}</div></header>
     ${n ? (LIST ? groups() : D.early && cs.every((c) => D.early[c.id]) ? earlyTable(cs) : ledger(cs)) : `<p class="vw-none">${esc(L("vw_none"))}${stale ? `${lang === "zh" ? "" : " "}<a href="${href(viewPath("net", "old"))}">${esc(L("st_old"))}${CO()}${stale}</a>` : ""}</p>`}
     <p class="row-btns"><a class="btn" href="${full}">${esc(L("vw_all"))} →</a><a class="btn quiet" href="${href("fix/")}">${esc(L("fx_title"))}${SEP(L("fx_title"))}→</a></p>

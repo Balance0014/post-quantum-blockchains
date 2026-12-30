@@ -11,6 +11,9 @@ Ethereum's upgrade for accounts has a new name and the same target. No chain's s
 - Aere Network: the switch of its validators from ECDSA to Falcon-512 can be read in the block headers.
 - PQCH: block data can also be read from the two public nodes the project runs.
 - KVANTA5: the date its mainnet started cites block 1 on the project's explorer.
+- Phones: no page is wider than the screen while it opens.
+- Filters on a phone: a choice tapped just as the panel grows is kept. The search box of a page that does not exist keeps the first letters typed.
+- The two-signature lists: Chinese sentences break between words.
 
 ## 0.7.56 — December 30, 2026
 

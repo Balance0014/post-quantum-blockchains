@@ -242,7 +242,9 @@ With none, the box stays empty: "/en/" is no chain, and what was typed after a l
 var at=find(w),near=at.exact?at.hits.filter(function(h){return h.tier<2}).slice(0,3).map(function(h){return h.c}):at.token?[]:suggest(w);
 if(near.length&&!/^(chains|zh|method|\d+)$/.test(w)){i.value=w;dym(r,near)}
 /* the first press in the box selects what is in it, so typing replaces it */
-var fresh=1;i.addEventListener("focus",function(){fresh=1;i.select()});i.addEventListener("click",function(){if(fresh)setTimeout(function(){i.select()},0);fresh=0}); /* after the press is over: Safari puts the caret back at its end */
+var fresh=1,late=0,all=function(){clearTimeout(late);late=0;i.select()};i.addEventListener("focus",function(){fresh=1;i.select()});i.addEventListener("click",function(){if(fresh)late=setTimeout(all,0);fresh=0}); /* after the press is over: Safari puts the caret back at its end */
+/* a key pressed before that has run (a slow phone) selects first; later, it would have replaced the first letters typed */
+i.addEventListener("keydown",function(){if(late)all()});
 f.addEventListener("submit",function(e){e.preventDefault();var q=i.value.trim(),n=norm(q);r.textContent="";
 if(PQSearch.isAddr(q)){r.appendChild(el("b",null,T.nf_addr));r.appendChild(document.createTextNode(" "));var ad=el("a",null,T.ac_go+" →");ad.href=home+"quantum-address-check/";r.appendChild(ad);return}
 if(!n){location.href=home+"#chains";return}
