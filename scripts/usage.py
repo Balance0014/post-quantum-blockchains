@@ -397,6 +397,8 @@ C = {  # id: (kind, reader, a page where a reader finds the same number, what is
     'xcoin': ('native', xcoin, 'https://superknet.com/richlist', HOLD, {'en': "As stated by the project's explorer.", 'zh': '区块链浏览器上写的数。'}, 'sum'),
     'tidecoin': ('native', tidecoin, 'https://tidecoin.org/explorer/holders', HOLD, {'en': "As stated by the project's explorer.", 'zh': '官方区块链浏览器上写的数。'}, 'one'),
     'qbit': ('native', qbit, 'https://qbitinfo.org/api/summary', HOLD, {'en': 'As stated by a block explorer ("holders").', 'zh': '区块链浏览器上写的数（holders）。'}, 'sum'),
+    # no reader: 80 MB of coins have to be kept to count this one, so it is counted on our own machine once a week and written into the file
+    'btx': ('native', None, 'https://btxscan.io/', HOLD, {'en': "From the project's list of unspent coins at block 228,000, every later transaction read. Counted once a week.", 'zh': '从官方公布的第 228,000 块未花费清单起，把之后每一笔都读过。每周数一次。'}, 'chain'),
     'quantaureum': ('native', quantaureum, 'https://quantaureum.com/explorer/', HOLD, {'en': 'Every address in any transaction, in genesis or producing blocks, asked for its balance; contracts left out.', 'zh': '把交易、创世分配和出块人里出现过的地址逐个查余额，不含合约。'}, 'sum'),
     'zcash': ('optin', zcash, 'https://api.zecblock.com/v1/network/supply/transparent-breakdown', {'en': 'post-quantum addresses with a balance', 'zh': '个抗量子地址有余额'}, {'en': 'As stated by ZecBlock; the share is of all ZEC on transparent addresses. Another node gives the same amount of ZEC.', 'zh': '区块链浏览器 ZecBlock 上写的数；占比是占全部透明地址里的 ZEC。ZEC 的总额和另一个节点对得上。'}, 'one'),
     'algorand': ('optin', algorand, 'https://algotables.github.io/quantum/', {'en': 'accounts have signed with Falcon', 'zh': '个账户用 Falcon 签过名'}, {'en': 'Counted by ALGO Tables since 2026-08-22; its number for each day is checked against the chain.', 'zh': 'ALGO Tables 从 2026-08-22 起累计的数；每天的数我们回链上核一遍。'}, 'two'),
@@ -450,8 +452,12 @@ def main():
     if os.path.exists(state):
         with open(state, encoding='utf-8') as f:
             STATE.update(json.load(f))
-    ids = [i for i in C if not a.only or i in a.only.split(',')]
+    ids = [i for i in C if C[i][1] and (not a.only or i in a.only.split(','))]
     bad, ask = [], []
+    for i in C:
+        last = (data['chains'].get(i) or {}).get('as_of')
+        if not C[i][1] and not a.only and (not last or (NOW().date() - datetime.date.fromisoformat(last)).days > 9):
+            ask.append(f'- {i}: counted by us once a week, last on {last or "—"}; count it again')
 
     def one(i):
         t = time.time()

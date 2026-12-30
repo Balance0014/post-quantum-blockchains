@@ -1087,6 +1087,28 @@
     "zh": "最新确认区块里的链上登记表。"
    },
    "check": "chain"
+  },
+  "btx": {
+   "kind": "native",
+   "count": 34932,
+   "history": [
+    [
+     "2026-12-30",
+     34932
+    ]
+   ],
+   "as_of": "2026-12-30",
+   "height": 321808,
+   "source": "https://btxscan.io/",
+   "what": {
+    "en": "addresses with a balance",
+    "zh": "个地址有余额"
+   },
+   "how": {
+    "en": "From the project's list of unspent coins at block 228,000, every later transaction read. Counted once a week.",
+    "zh": "从官方公布的第 228,000 块未花费清单起，把之后每一笔都读过。每周数一次。"
+   },
+   "check": "chain"
   }
  },
  "checked_at_utc": "2026-12-30T11:59:08Z",
