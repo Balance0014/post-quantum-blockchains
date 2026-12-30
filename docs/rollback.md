@@ -34,16 +34,35 @@ it. Then do way B so `main` agrees, and tag the fix as the next release.
 2. Create a branch, revert it, and open a pull request:
 
    ```
-   git switch -c revert-<short-name> origin/main
+   git fetch origin
+   git switch -c revert-<short-name> origin/main   # make the branch first: git will not switch in the middle of a revert
    git revert -m 1 <merge-commit>     # a merge commit needs -m 1; a plain commit does not
    git push origin revert-<short-name>
    ```
 
-3. Merge the pull request, then tag the merge commit as the next version (`git tag v<next> <commit> && git push origin v<next>`):
-   the tag starts **Website** and Pages rebuilds from the reverted tree. (A merge alone does not deploy.)
-4. If `main` is protected and nobody can merge for the moment, start with way A to restore the site, then do this.
-5. After the deploy, check the live site (below). The data files and the pages come from the same build, so a revert also returns
+3. Merge the pull request, then publish the new commit on `main` by its number (a merge alone does not deploy):
+
+   ```
+   gh workflow run pages.yml --ref main -f ref=<the new merge commit>
+   ```
+
+   No new tag is needed to go back. Tag the next version when the fix is ready.
+
+   When the tree after the revert is the one that was live before (`git diff --quiet <last good commit on main> HEAD`), its checks have
+   already passed, so do not wait for them again.
+4. **At once, stop the checks still running for that pull request.** GitHub runs about 20 jobs at a time for this account and the browser
+   tests alone take 18, so the deploy job waits behind them. The pull request is merged; their result is no longer needed.
+
+   ```
+   gh run list --branch revert-<short-name>       # everything still running for that branch
+   gh run cancel <run id>                         # each of them
+   ```
+
+5. If `main` is protected and nobody can merge for the moment, start with way A to restore the site, then do this.
+6. After the deploy, check the live site (below). The data files and the pages come from the same build, so a revert also returns
    `data/*.json` and the downloads to the older version.
+
+To bring the version back later, revert the revert the same way: `git revert -m 1 <the merge commit of the revert>`.
 
 Do not force-push `main` and do not delete the bad commit: the history is the record of what was live.
 
@@ -90,8 +109,37 @@ python3 -B scripts/smoke_live.py --version <version>
 
 To go forward again, re-run the latest `main` run the same way (or start **Website** with "Run workflow" on `main`).
 
-Way B was not drilled: it needs a revert merged into `main`, and way A covered both directions. Expect it to take the review and
-merge time plus about the same one to two minutes of build and deploy.
+### Way B, run on 2026-12-29 (UTC)
+
+0.7.54 was reverted on `main` ([#229](https://github.com/Balance0014/post-quantum-blockchains/pull/229)), then the revert was reverted
+([#230](https://github.com/Balance0014/post-quantum-blockchains/pull/230)). No tag, no force-push. "Live" again means `smoke_live.py` passed with the
+expected version. The site served 0.7.53 from about 14:40 to 14:57.
+
+| Step | Back to 0.7.53 (run 52540264763, `be26cda`) | Forward to 0.7.54 (run 52545001626, `cde8ec9`) |
+|---|---|---|
+| Merged into `main` | 14:21:51 | 14:47:46 |
+| Website requested | 14:21:54 | 14:47:49 |
+| Checks of the merged pull request cancelled | 14:39:22 (too late to help) | 14:48:11 |
+| Build job | 14:21:58 to 14:30:59 (9 min 1 s) | 14:48:11 to 14:55:26 (7 min 15 s) |
+| Deploy job waiting for a machine | 14:30:59 to 14:38:56 (**7 min 57 s lost**) | 4 s |
+| Deploy job | 14:38:56 to 14:39:42 (46 s) | 14:55:30 to 14:56:45 (1 min 15 s) |
+| `smoke_live.py` passes with the expected version | 14:40:21 | 14:56:59 |
+| **Merge to passing check** | **18 min 30 s** | **9 min 13 s** |
+
+What it showed:
+
+- Going back, the deploy waited while the checks of the merged pull request held the machines, until one came free. Going forward, those
+  checks were cancelled right after the merge: the build started in the same second and the deploy waited 4 seconds (step 4 above).
+- The build now takes 7 to 9 minutes; it took under 30 seconds in the drill of 2026-12-02. Way A builds the site again too, so do not
+  count on its 74 seconds any more.
+- After way B, `main` itself holds the older version, so what the patrol publishes is the older version with the day's data. While `main` was
+  reverted, the patrol's own publish command (`gh workflow run pages.yml --ref main -f ref=<head of main> -f patrol=true`, run 52543362499) was
+  sent by hand: the site still served 0.7.53 afterwards. The reverted tree was identical to `1cc7de9`, the commit the patrol itself had made and
+  published that day. A whole patrol was not run inside the window: it takes about 100 minutes to reach its publish step.
+- Not tested: a patrol that starts before the revert and publishes after it. Before going back, look for one with
+  `gh run list --workflow patrol.yml -L 3`; if one is running, check the live version again after it ends.
+- The day's data stayed: `data/network.json` carried the same reading time before, during and after. Pages that only the newer version has
+  (three chain pages here) answered 404 while the older one was live.
 
 If `smoke_live.py` reports `FAIL 0` for every address on a Mac, Python cannot find its root certificates; run it with
 `SSL_CERT_FILE=/etc/ssl/cert.pem` in front.
