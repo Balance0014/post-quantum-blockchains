@@ -1161,7 +1161,8 @@ const DEFS = {
     st_ok: "The newest block is recent, and the main public repository had commits in the last 90 days (or no repository is tracked).",
     st_quiet: "The newest block is recent, but the default branch of the main public repository had no commits in the last 90 days.",
     st_stalled: "The chain's endpoint and an independent explorer both show a newest block older than the limit: 10 minutes, or six target block times for chains whose target block time is over 100 seconds.",
-    st_unknown: "The block endpoint did not answer, the chain has no public endpoint, or the endpoint shows an old block and no independent explorer confirms it. We record that instead of guessing.",
+    st_unknown: "The block endpoint did not answer, or the chain has no public endpoint.",
+    st_late: "The chain's own endpoint answers, and its newest block is older than the limit. There is no second place to compare it with.",
     st_old: "The last check of this chain is more than 36 hours old, so no status is shown: only the day it was checked and the time of the block it read. Every chain follows the same rule.",
     chips: {
       fips204: "ML-DSA as published in NIST FIPS 204 (August 2024).",
@@ -1272,7 +1273,8 @@ const DEFS = {
     st_ok: "最新区块在时限以内，且主代码库最近 90 天有提交（或没有跟踪代码库）。",
     st_quiet: "最新区块在时限以内，但主代码库的默认分支最近 90 天没有提交。",
     st_stalled: "链自己的接口和一个独立的区块浏览器都显示最新区块已超出时限：一般为 10 分钟；目标出块间隔超过 100 秒的链，时限为 6 倍目标出块间隔。",
-    st_unknown: "出块接口没有响应，或这条链没有公开接口，或接口显示的区块过旧、又没有独立的区块浏览器可以印证。我们如实记录，不做推测。",
+    st_unknown: "出块接口没有响应，或这条链没有公开接口。",
+    st_late: "这条链自己的接口有回应，但最新的区块已超出时限；没有第二个地方可以对照。",
     st_old: "这条链最近一次查询已超过 36 小时，所以不显示状态，只写查询日和当时读到的区块时间。所有链同一规则。",
     chips: {
       fips204: "ML-DSA，即 NIST 于 2024 年 8 月发布的 FIPS 204 标准。",
@@ -1550,7 +1552,7 @@ const kindTerm = (c) => termRef(esc(L(kindKey(c))), kindKey(c), L(kindKey(c)));
 /* C3 (0.7.4): a chain with no mainnet yet says which network is running */
 /* its own source answers and shows no new block: that is a reading, not a failed check (0.7.61, Bittensor on 30 December) */
 const stLab = (c) => c.net.status === "unknown" && c.net.block.ok ? L("st_late") : L("st_" + c.net.status + (c.netw === "testnet" && /^(ok|quiet)$/.test(c.net.status) ? "_t" : ""));
-const statusTerm = (st, c) => termRef(esc(c ? stLab(c) : L("st_" + st)), "st_" + st, c ? stLab(c) : L("st_" + st));
+const statusTerm = (st, c) => termRef(esc(c ? stLab(c) : L("st_" + st)), c && stLab(c) === L("st_late") ? "st_late" : "st_" + st, c ? stLab(c) : L("st_" + st));
 const ICON_SEARCH = `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 const ICON_GO = `<svg class="go" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 

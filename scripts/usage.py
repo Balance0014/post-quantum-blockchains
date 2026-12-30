@@ -386,7 +386,7 @@ CHECK = {
 NONE = {
     'private': {'word': {'en': 'Not public', 'zh': '不公开'}, 'en': 'A privacy chain: nobody outside can see how many addresses it has.', 'zh': '隐私链，看不到一共有多少地址。'},
     'counting': {'word': {'en': 'Being counted', 'zh': '还在数'}, 'en': 'Every transaction has to be read first. The number goes here when that is done.', 'zh': '每一笔都要读过才准，读完就放上来。'},
-    'none': {'word': {'en': 'Not available', 'zh': '暂时没有'}, 'en': 'No public total can be found, and we have not been able to count one yet.', 'zh': '没有查得到的公开总数，我们也还没数出来。'},
+    'none': {'word': {'en': 'Not available', 'zh': '暂无数据'}, 'en': 'No public total can be found, and we have not been able to count one yet.', 'zh': '没有查得到的公开总数，我们也还没数出来。'},
 }
 COUNTING = ('q-bitx', 'sui', 'aptos', 'pearl')  # leaves this list the day its number is in
 PRIVATE = ('abelian', 'neptune-cash', 'neptune-privacy', 'discrete')
@@ -438,7 +438,7 @@ def main():
     except FileNotFoundError:
         data = {'license': {'name': 'CC BY 4.0', 'url': 'https://creativecommons.org/licenses/by/4.0/',
                             'attribution': 'Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014)'},
-                'note': {'en': 'An address is not a person: one person can have many.', 'zh': '一个地址不等于一个人，一个人可以有很多个。'}, 'chains': {}}
+                'note': {'en': 'An address is not a person: one person can have many. The source shows a live figure, so it can differ a little from the one here.', 'zh': '一个地址不等于一个人，一个人可以有很多个。出处显示的是实时的数，会和这里差一点。'}, 'chains': {}}
 
     def save():  # after every chain, so a run that is cut off keeps what it read
         data['checked_at_utc'] = NOW().strftime('%Y-%m-%dT%H:%M:%SZ')
