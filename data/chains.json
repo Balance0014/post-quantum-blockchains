@@ -481,6 +481,28 @@
      }
     },
     {
+     "date": "2026-12-21",
+     "type": "thirdparty",
+     "grade": "primary",
+     "name": "BitGo, a custodian, says BiT Global used its tools to move more than 115,000 BTC on 12 December to addresses whose public keys are not visible. The coins keep today's signatures.",
+     "zh": "托管商 BitGo 说，BiT Global 在 12-12 用它的工具把超过 11.5 万枚比特币搬到没露公钥的地址。用的还是现在的签名。",
+     "status": {
+      "en": "Company statement",
+      "zh": "公司说法"
+     },
+     "source_url": "https://www.bitgo.com/resources/blog/bitgo-quantum-readiness-a-dated-roadmap-starting-with-over-115-000-btc-already-migrated/",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Custodian BitGo says its tools helped move over 115,000 BTC to addresses with hidden public keys; these are not quantum-resistant signatures.",
+      "zh": "托管商 BitGo 说，有机构用它的工具把超过 11.5 万枚比特币搬到没露公钥的地址；这不是换成抗量子签名。"
+     },
+     "extra_sources": [
+      "https://www.bitgo.com/press/bitgo-publishes-post-quantum-security-roadmap-and-sets-2027-milestones/"
+     ],
+     "progress": false
+    },
+    {
      "date": "2026-12-22",
      "type": "research",
      "grade": "primary",
