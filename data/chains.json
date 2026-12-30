@@ -29816,7 +29816,7 @@
    },
    "supply": {
     "en": "Up to block 3,223,778, block subsidies go 90% to miners, 5% to the O(1) Network Fund and 5% to Parano1d Lab.",
-    "zh": "到第 3,223,778 个区块为止，区块补贴 90% 给矿工，5% 给 O（1）网络基金，5% 给 Parano1d Lab。",
+    "zh": "到第 3,223,778 个区块为止，区块补贴 90% 给矿工，5% 给 O(1) 网络基金，5% 给 Parano1d Lab。",
     "source_url": "https://github.com/ignotusnemo/parano1d/blob/bf9175a2aa8a95998e8b25c8ae9ce7ac03eed1f2/docs/protocol/economics.md#L56-L62",
     "grade": "official"
    },
@@ -53327,6 +53327,12 @@
    "algo_note": {
     "en": "The owner of a coin is the Poseidon2b hash of a 256-bit secret, and a spend proves knowledge of that secret. 10% of each block reward goes to a network fund and the developers until block 369,600; there was no premine.",
     "zh": "币的所有者是一个 256 位秘密值的 Poseidon2b 哈希，花费时证明知道这个秘密。在第 369,600 个区块之前，每个区块奖励的 10% 归网络基金和开发方；没有预挖。"
+   },
+   "supply": {
+    "en": "Up to block 369,600, block subsidies go 90% to miners, up to 5% to the Network Fund and up to 5% to the Lab Fund.",
+    "zh": "到第 369,600 个区块为止，区块补贴 90% 给矿工，网络基金和开发方的 Lab 基金各得至多 5%。",
+    "source_url": "https://github.com/jetsam-chain/jetsam/blob/62baff7f33080f068b236c2e1e5ccfd69e27d703/jetsam_chain/src/consensus/development_allocation.rs#L11-L37",
+    "grade": "primary"
    },
    "intro": {
     "en": "Jetsam (JTM) is a proof-of-work layer-1 chain mined on ordinary processors, with a cap of 21 million coins. Its mainnet started in September 2026, with code taken from Parano1d; it is a separate network.",
