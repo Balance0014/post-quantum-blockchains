@@ -23939,26 +23939,26 @@
     "zh": "权威证明（PoA）· Aura + GRANDPA"
    },
    "holder_can_use_today": {
-    "en": "On mainnet, a holder can opt in to an ML-DSA-44, ML-DSA-65 or Falcon key, while Sr25519 and Ed25519 stay the default; a live mainnet transfer signed this way has not been verified here.",
-    "zh": "在主网上，持币人可以选用 ML-DSA-44、ML-DSA-65 或 Falcon 密钥，默认仍是 Sr25519 和 Ed25519；本站尚未核实主网上有这样签名的真实转账。"
+    "en": "Mainnet stopped on 30 December at block 9,833,943, so nothing can be sent or switched until it restarts. Before that, a holder could opt in to an ML-DSA-44, ML-DSA-65 or Falcon key; Sr25519 and Ed25519 stay the default.",
+    "zh": "主网 12 月 30 日停在第 9,833,943 个区块，恢复之前不能转账，也不能换密钥。停之前，持币人可以选用 ML-DSA-44、ML-DSA-65 或 Falcon 密钥，默认仍是 Sr25519 和 Ed25519。"
    },
    "agility": "yes",
    "note": {
-    "en": "At mainnet block 9,796,938 (2026-12-25) two accounts had attached an ML-DSA-44 key and one an ML-DSA-65 key; the code also accepts SLH-DSA-SHAKE-128s keys. Another path, which proves ownership from the old seed, works only after governance freezes the old signatures. Falcon here is the original format, not FIPS 206.",
-    "zh": "到主网第 9,796,938 个区块（2026-12-25），两个账户挂上了 ML-DSA-44 密钥，一个账户挂上了 ML-DSA-65 密钥；代码也接受 SLH-DSA-SHAKE-128s。另一条用旧助记词证明归属的路，要等治理冻结旧签名后才能用。这里的 Falcon 是原始格式，不是 FIPS 206。"
+    "en": "When mainnet stopped (block 9,833,943), nine accounts had a post-quantum key on record: three ML-DSA-44, six ML-DSA-65. Five of the six share one key, attached on 30 December; another account is registered for the same key. The call used takes a proof made from the old seed instead of an account signature. Nothing we read shows the ML-DSA signature itself being broken. SLH-DSA-SHAKE-128s keys are accepted too. Falcon here is the original format, not FIPS 206.",
+    "zh": "主网停在第 9,833,943 个区块时，有九个账户登记了抗量子密钥：三个是 ML-DSA-44，六个是 ML-DSA-65。这六个里有五个是同一把密钥，12 月 30 日才挂上；还有一个账户登记了同一把，没用过。用的是换密钥功能，按设计凭旧助记词生成的证明就行，不需要账户签名。我们没有看到 ML-DSA 签名本身被破解的证据。代码也接受 SLH-DSA-SHAKE-128s。这里的 Falcon 是原始格式，不是 FIPS 206。"
    },
    "four": {
     "today": {
-     "en": "On mainnet, a holder can opt in to an ML-DSA-44, ML-DSA-65 or Falcon key, while Sr25519 and Ed25519 stay the default; a live mainnet transfer signed this way has not been verified here.",
-     "zh": "在主网上，持币人可以选用 ML-DSA-44、ML-DSA-65 或 Falcon 密钥，默认仍是 Sr25519 和 Ed25519；本站尚未核实主网上有这样签名的真实转账。"
+     "en": "Mainnet stopped on 30 December at block 9,833,943, so nothing can be sent or switched until it restarts. Before that, a holder could opt in to an ML-DSA-44, ML-DSA-65 or Falcon key; Sr25519 and Ed25519 stay the default.",
+     "zh": "主网 12 月 30 日停在第 9,833,943 个区块，恢复之前不能转账，也不能换密钥。停之前，持币人可以选用 ML-DSA-44、ML-DSA-65 或 Falcon 密钥，默认仍是 Sr25519 和 Ed25519。"
     },
     "watch": {
-     "en": "At mainnet block 9,796,938 (2026-12-25) two accounts had attached an ML-DSA-44 key and one an ML-DSA-65 key; the code also accepts SLH-DSA-SHAKE-128s keys. Another path, which proves ownership from the old seed, works only after governance freezes the old signatures. Falcon here is the original format, not FIPS 206.",
-     "zh": "到主网第 9,796,938 个区块（2026-12-25），两个账户挂上了 ML-DSA-44 密钥，一个账户挂上了 ML-DSA-65 密钥；代码也接受 SLH-DSA-SHAKE-128s。另一条用旧助记词证明归属的路，要等治理冻结旧签名后才能用。这里的 Falcon 是原始格式，不是 FIPS 206。"
+     "en": "When mainnet stopped (block 9,833,943), nine accounts had a post-quantum key on record: three ML-DSA-44, six ML-DSA-65. Five of the six share one key, attached on 30 December; another account is registered for the same key. The call used takes a proof made from the old seed instead of an account signature. Nothing we read shows the ML-DSA signature itself being broken. SLH-DSA-SHAKE-128s keys are accepted too. Falcon here is the original format, not FIPS 206.",
+     "zh": "主网停在第 9,833,943 个区块时，有九个账户登记了抗量子密钥：三个是 ML-DSA-44，六个是 ML-DSA-65。这六个里有五个是同一把密钥，12 月 30 日才挂上；还有一个账户登记了同一把，没用过。用的是换密钥功能，按设计凭旧助记词生成的证明就行，不需要账户签名。我们没有看到 ML-DSA 签名本身被破解的证据。代码也接受 SLH-DSA-SHAKE-128s。这里的 Falcon 是原始格式，不是 FIPS 206。"
     },
     "can": {
-     "en": "The project's guide says most holders should wait and, for now, keep their recovery phrase offline. A browser extension's JSON backup does not contain it. If you do switch: with the command-line tool btcli you can add an ML-DSA-44 key to an account and keep the address. First remove proxies and finish pending multisig operations, coldkey swaps and limit orders. Never attach a key to a multisig's own address: its members could no longer approve anything. Attaching cannot be undone. For now browser extensions and Ledger cannot sign for the account, and it cannot sign messages that some sites use to check ownership. Do not add --generate-pq: your recovery phrase cannot restore a key made that way. Or create an ML-DSA-65 or Falcon wallet, which extensions and Ledger cannot use until they add support, and move TAO into it. Record the signature type and mode. The same recovery phrase can open a different account if you restore it with a different type or mode. If on-chain governance ever freezes old signatures in an emergency, old keys could no longer move funds; you could still move the account to a new key at the same address, with a proof made from your recovery phrase or btcli wallet file. By default that new key is a rotating classical one, not post-quantum; you have to choose ML-DSA-65.",
-     "zh": "项目的指南说，多数持币人应该再等等，现在先离线保管好助记词。浏览器插件导出的 JSON 备份里没有助记词，不够用。要换的话：可以用命令行工具 btcli（要会敲命令）给现有账户挂上 ML-DSA-44 密钥，地址不变。挂之前，先移除代理，办完多签操作、冷密钥更换和限价单。千万不要把密钥挂到多签自己的地址上：成员会再也批准不了任何操作。挂上不能撤销。浏览器插件和 Ledger 暂时不能再为这个账户签名，它也签不了有些网站用来核对归属的消息。不要加 --generate-pq：那样生成的密钥，助记词恢复不了。也可以新建 ML-DSA-65 或 Falcon 钱包并转入 TAO；插件和 Ledger 加上支持之前，用不了这种钱包。要记下签名类型和模式：恢复时选错，同一组助记词会打开另一个账户。以后如果链上治理紧急冻结旧签名，旧密钥就不能再转账；但仍可用助记词或 btcli 钱包文件生成证明，给账户换上新密钥，地址不变。默认换上的是一把会轮换的传统密钥，不抗量子；要抗量子，得另选 ML-DSA-65。"
+     "en": "Mainnet stopped on 30 December, so no key can be switched until it restarts. The project's guide says most holders should wait and, for now, keep their recovery phrase offline. A browser extension's JSON backup does not contain it. If you do switch: with the command-line tool btcli you can add an ML-DSA-44 key to an account and keep the address. First remove proxies and finish pending multisig operations, coldkey swaps and limit orders. Never attach a key to a multisig's own address: its members could no longer approve anything. Attaching cannot be undone. For now browser extensions and Ledger cannot sign for the account, and it cannot sign messages that some sites use to check ownership. Do not add --generate-pq: your recovery phrase cannot restore a key made that way. Or create an ML-DSA-65 or Falcon wallet, which extensions and Ledger cannot use until they add support, and move TAO into it. Record the signature type and mode. The same recovery phrase can open a different account if you restore it with a different type or mode. If on-chain governance ever freezes old signatures in an emergency, old keys could no longer move funds; you could still move the account to a new key at the same address, with a proof made from your recovery phrase or btcli wallet file. By default that new key is a rotating classical one, not post-quantum; you have to choose ML-DSA-65.",
+     "zh": "主网 12 月 30 日停了，恢复之前换不了密钥。项目的指南说，多数持币人应该再等等，现在先离线保管好助记词。浏览器插件导出的 JSON 备份里没有助记词，不够用。要换的话：可以用命令行工具 btcli（要会敲命令）给现有账户挂上 ML-DSA-44 密钥，地址不变。挂之前，先移除代理，办完多签操作、冷密钥更换和限价单。千万不要把密钥挂到多签自己的地址上：成员会再也批准不了任何操作。挂上不能撤销。浏览器插件和 Ledger 暂时不能再为这个账户签名，它也签不了有些网站用来核对归属的消息。不要加 --generate-pq：那样生成的密钥，助记词恢复不了。也可以新建 ML-DSA-65 或 Falcon 钱包并转入 TAO；插件和 Ledger 加上支持之前，用不了这种钱包。要记下签名类型和模式：恢复时选错，同一组助记词会打开另一个账户。以后如果链上治理紧急冻结旧签名，旧密钥就不能再转账；但仍可用助记词或 btcli 钱包文件生成证明，给账户换上新密钥，地址不变。默认换上的是一把会轮换的传统密钥，不抗量子；要抗量子，得另选 ML-DSA-65。"
     },
     "next": {
      "en": "Whether the post-quantum account types become the default in btcli and the SDK (stage 5), and the final FIPS 206 standard for Falcon.",
@@ -23966,8 +23966,8 @@
     }
    },
    "stage_basis": {
-    "en": "Mainnet offers opt-in ML-DSA-65 or Falcon accounts; classical keys stay the default. Validators sign blocks and finality votes with ML-DSA-44. These accounts started at block 9,484,619.",
-    "zh": "持币人可以在主网上选用 ML-DSA-65 或 Falcon 账户，默认仍是传统密钥；验证者用 ML-DSA-44 签区块和终局投票。这类账户在第 9,484,619 个区块启用。"
+    "en": "Mainnet stopped on 30 December. Until then it offered opt-in ML-DSA-65 or Falcon accounts; classical was the default. Validators signed blocks with ML-DSA-44. These accounts started at block 9,484,619.",
+    "zh": "主网 12 月 30 日停了，恢复之前用不了。停之前，持币人可以选用 ML-DSA-65 或 Falcon 账户，默认仍是传统密钥；验证者用 ML-DSA-44 签区块和终局投票。这类账户在第 9,484,619 个区块启用。"
    },
    "pq_mainnet_since": {
     "date": "2026-11-11",
@@ -23980,14 +23980,15 @@
     "grade": "primary"
    },
    "latest_step": {
-    "date": "2026-12-18",
-    "text": "An existing account can attach an ML-DSA-44 key and keep its address, balance and stake. The first one did so on mainnet at block 9,750,673, the second at block 9,794,747 (24 December). The project's guide calls this optional and says most holders should wait.",
-    "zh": "现有账户可以挂上 ML-DSA-44 密钥，地址、余额、质押都不变。主网上第一个这样做的账户在第 9,750,673 个区块，第二个在第 9,794,747 个区块（12 月 24 日）。项目指南写明这是可选的，多数持币人应该再等等。",
+    "date": "2026-12-30",
+    "text": "Mainnet stopped at block 9,833,943 (06:22 UTC). Earlier, calls with no account signature attached one ML-DSA-65 key to six accounts. One of them had 108,063 TAO before and about 0 after. No official cause yet.",
+    "zh": "主网停在第 9,833,943 个区块（06:22 UTC）。此前六个账户被挂上同一把 ML-DSA-65 密钥，没用到账户签名；其中一个由 108,063 TAO 变成约 0。官方还没说原因。",
     "pq": "core",
     "news": {
-     "en": "Bittensor accounts can attach a quantum-resistant ML-DSA-44 key and keep their address.",
-     "zh": "Bittensor 现有账户可以挂上抗量子的 ML-DSA-44 密钥，地址不变。"
-    }
+     "en": "Bittensor stopped after one quantum-resistant key was attached to six accounts.",
+     "zh": "Bittensor 主网停了；此前六个账户被挂上同一把抗量子密钥。"
+    },
+    "is_check_date": false
    },
    "milestones": [
     {
@@ -24089,8 +24090,8 @@
      "date": "2026-12-09",
      "type": "code",
      "grade": "primary",
-     "name": "PR #3397 \"Post-quantum key migration (ML-DSA-65, same-address binding, RISC Zero proof)\" merged into release-500. Read from mainnet on 2026-12-16 (runtime v507, block 9,735,000): the binding call is in the runtime and no account has used it; migration by proof from the old seed works only after Sudo freezes the old signatures. The docs call the code an unaudited prototype.",
-     "zh": "PR #3397「Post-quantum key migration (ML-DSA-65, same-address binding, RISC Zero proof)」合并进 release-500。2026-12-16 从主网读取（运行时 v507，区块 9,735,000）：绑定功能已在运行时里，还没有账户用过；用旧助记词证明的迁移要等 Sudo 冻结旧签名后才能用。文档称代码是未经审计的原型。",
+     "name": "PR #3397 \"Post-quantum key migration (ML-DSA-65, same-address binding, RISC Zero proof)\" merged into release-500. Read from mainnet on 2026-12-16 (runtime v507, block 9,735,000): the binding call is in the runtime and no account has used it; one migration call accepts a proof from the old seed without waiting for a freeze. The docs call the code an unaudited prototype.",
+     "zh": "PR #3397「Post-quantum key migration (ML-DSA-65, same-address binding, RISC Zero proof)」合并进 release-500。2026-12-16 从主网读取（运行时 v507，区块 9,735,000）：绑定功能已在运行时里，还没有账户用过；其中一个迁移操作凭旧助记词的证明就能用，不必等冻结旧签名。文档称代码是未经审计的原型。",
      "status": {
       "en": "Merged; on mainnet the first account attached an ML-DSA-44 key on 18 December (block 9,750,673), and the first ML-DSA-65 key came on 24 December (block 9,788,832)",
       "zh": "已合并；主网上第一个账户 12 月 18 日挂上 ML-DSA-44 密钥（第 9,750,673 个区块），第一个 ML-DSA-65 密钥是 12 月 24 日（第 9,788,832 个区块）"
@@ -24160,21 +24161,37 @@
       "en": "Bittensor accounts can attach a quantum-resistant ML-DSA-44 key and keep their address.",
       "zh": "Bittensor 现有账户可以挂上抗量子的 ML-DSA-44 密钥，地址不变。"
      }
-    }
-   ],
-   "unverified": [
+    },
     {
-     "claim": {
-      "en": "A mainnet transaction signed with an ML-DSA or Falcon account.",
-      "zh": "主网上存在由 ML-DSA 或 Falcon 账户签名的交易。"
+     "date": "2026-12-30",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "Mainnet stopped at block 9,833,943 (06:22 UTC). Earlier, calls with no account signature attached one ML-DSA-65 key to six accounts. One of them had 108,063 TAO before and about 0 after. No official cause yet.",
+     "zh": "主网停在第 9,833,943 个区块（06:22 UTC）。此前六个账户被挂上同一把 ML-DSA-65 密钥，没用到账户签名；其中一个由 108,063 TAO 变成约 0。官方还没说原因。",
+     "status": {
+      "en": "Read from the chain",
+      "zh": "从链上读到"
      },
-     "reason": {
-      "en": "We read the runtime version and the enable switch, but did not decode blocks for such a transaction.",
-      "zh": "我们读到了运行时版本和开关状态，但没有解码区块去找这类交易。"
-     },
-     "url": "https://taostats.io/blocks"
+     "source_url": "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9833874",
+     "extra_sources": [
+      "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9833875",
+      "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9832964",
+      "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9833544",
+      "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9833666",
+      "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9833678",
+      "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9833777",
+      "https://github.com/RaoFoundation/subtensor/blob/c8bd005c7df37d4144a8d11881c51f6cfd2392d1/pallets/pq-keys/src/lib.rs#L725-L763"
+     ],
+     "verified": true,
+     "checked": false,
+     "pq": "core",
+     "news": {
+      "en": "Bittensor stopped after one quantum-resistant key was attached to six accounts.",
+      "zh": "Bittensor 主网停了；此前六个账户被挂上同一把抗量子密钥。"
+     }
     }
    ],
+   "unverified": [],
    "x_talk": [
     {
      "date": "2026-12-18",
@@ -24295,7 +24312,7 @@
      "opentensor/bittensor"
     ]
    },
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-30",
    "migration": {
     "value": "available",
     "en": "Two ways: attach an ML-DSA-44 key to an existing account, which keeps its address and cannot be undone; or create an ML-DSA-65 or Falcon account and transfer TAO to it. Rotating-key accounts pay a permanent registration deposit, 0.2 TAO by default.",
@@ -24525,8 +24542,8 @@
    ],
    "basis_parts": [
     {
-     "en": "Mainnet offers opt-in ML-DSA-65 or Falcon accounts; classical keys stay the default. Validators sign blocks and finality votes with ML-DSA-44.",
-     "zh": "持币人可以在主网上选用 ML-DSA-65 或 Falcon 账户，默认仍是传统密钥；验证者用 ML-DSA-44 签区块和终局投票。",
+     "en": "Mainnet stopped on 30 December. Until then it offered opt-in ML-DSA-65 or Falcon accounts; classical was the default. Validators signed blocks with ML-DSA-44.",
+     "zh": "主网 12 月 30 日停了，恢复之前用不了。停之前，持币人可以选用 ML-DSA-65 或 Falcon 账户，默认仍是传统密钥；验证者用 ML-DSA-44 签区块和终局投票。",
      "url": "https://github.com/RaoFoundation/subtensor/blob/0ad057e7/docs/guides/post-quantum.mdx",
      "label": {
       "en": "Bittensor post-quantum guide",
