@@ -5661,7 +5661,7 @@ const szChain = (id) => { const c = (D.scatter && D.scatter.chains || []).find((
 const szName = (id) => { const c = szChain(id); return c ? (lang === "zh" && c.zh_name ? c.zh_name : c.name) : id; };
 function scatterSection() {
   const S = D.scatter; if (!S) return "";
-  const share = "designers/share/sizes/", plot = scatterSVG("main");
+  const plot = scatterSVG("main");
   return `<section class="sigsz" id="sig-sizes" aria-labelledby="sig-sizes-h">
     <div class="sigsz-h"><h2 id="sig-sizes-h">${esc(L("sz_h"))}</h2>${shareMenu(scatterShare("main", true))}</div>
     <div class="sigsz-tog" role="group" aria-label="${esc(L("sz_h"))}">
