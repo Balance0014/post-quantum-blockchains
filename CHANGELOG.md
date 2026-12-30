@@ -2,6 +2,25 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.63 — December 31, 2026
+
+Seven long pages read well on a phone, and every block stands under the heading it belongs to. No chain's stage changes.
+
+- Phones: seven long pages give each chain one line with the answer first; a tap opens the rest. Two-column tables stay tables, a day is never split over two lines, and every filter choice is whole on the screen.
+- Chain pages: each block stands under its own heading, and the box of ready pictures is gone. A signature table says whether a length is the key's or the signature's.
+- Filters: every row is a full set, so its numbers add up to "All", or it says that a chain can count more than once.
+- Updates: the search finds dates.
+- Compare: every published figure of exposed coins, as on the chain's page. Whether a coin can be used today no longer stands in red, amber and green.
+- Standards: a parameter set of a project's own is marked as such (Pearl, Abelian, QRL, Algorand), and a level a project claims is not called a NIST category.
+- Pearl: 13 addresses have signed with XMSS, read from every payment since the first.
+- Jetsam: how its block subsidies are split stands in a row of its own, from the consensus code.
+- Raqcoin: coins at addresses from before 1 February 2023 keep their old keys until they are moved.
+- Methods: every fold says its answer. A chain with something new is checked that day, every other row at least every 45 days; the site said every month.
+- Edge cases, government deadlines and ten more pages say a thing once, in tables and short lines.
+- Old links to a section still land on the row they were about.
+- Every hour: a source that gives no block times is watched for ten block times before it counts as not read, and an issue stays open until a person has put the page right.
+- After each release, the browser tests that the version changed run against the published site.
+
 ## 0.7.62 — December 31, 2026
 
 Which parts of each chain are post-quantum, and pages in fewer words. No chain's stage changes.
