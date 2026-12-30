@@ -1403,7 +1403,6 @@ details.dz-g summary .n{font:500 12px/1.5 var(--f-mono);color:var(--ink-3);backg
 .of-q .note-small{display:block}
 .of-panel .of-d + .of-d{border-top:1px solid var(--line);padding-top:var(--sp-3);margin-top:var(--sp-3)}
 .of-yh{margin:0 0 var(--sp-2)}
-.of-scope{padding:var(--sp-3) var(--sp-4);border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:var(--r-sm);color:var(--ink)}
 .of-sched{border-collapse:collapse;font-size:var(--t-sm);margin:6px 0;min-width:420px}
 .of-sched caption{text-align:left;font-weight:600;padding-bottom:4px}
 .of-sched th,.of-sched td{text-align:left;vertical-align:top;padding:4px var(--sp-2);border-top:1px solid var(--line)}
@@ -1698,7 +1697,7 @@ section.arch-i{margin-block:var(--sp-6)}
 .att-day,.att-back{color:var(--ink-3);font-size:var(--t-sm)}.att-day{white-space:nowrap}.att-what{font-weight:600;min-width:0;line-height:1.4}
 .att-mult{display:grid;white-space:nowrap;grid-template-columns:minmax(0,1fr) minmax(4.6ch,max-content);align-items:center;gap:8px;font-size:var(--t-sm);font-variant-numeric:tabular-nums}.att-mult>i{height:8px;border-radius:4px;background:var(--sunk)}.att-mult i i{display:block;height:100%;border-radius:4px;background:var(--accent)}
 .att-ev-b{display:grid;gap:4px;min-width:0;padding:0 0 16px 40px}.att-ev-b p{margin:0}
-@media (max-width:640px){.att-hdr{display:none}.att-mult{grid-template-columns:auto minmax(0,1fr) minmax(4.6ch,max-content)}.att-ev summary{grid-template-columns:28px auto minmax(0,1fr) 16px;gap:4px 8px}.att-ev summary .chev{grid-area:1/4}.att-what{grid-area:2/2/auto/5}.att-back{grid-area:3/2/auto/5}.att-n.now{justify-self:start}.att-ev-b{padding-left:36px}}
+@media (max-width:640px){.att-hdr{display:none}:lang(zh) .att-day>.mono{margin-left:4px}.att-evs+.att-none{margin-bottom:var(--sp-5)}.att-mult{grid-template-columns:auto minmax(0,1fr) minmax(4.6ch,max-content)}.att-ev summary{grid-template-columns:28px auto minmax(0,1fr) 16px;gap:4px 8px}.att-ev summary .chev{grid-area:1/4}.att-what{grid-area:2/2/auto/5}.att-back{grid-area:3/2/auto/5}.att-n.now{justify-self:start}.att-ev-b{padding-left:36px}}
 /* 0.7.63: on the narrowest phones the date and how many times the average do not fit in one line: the number stood outside its place, under the arrow */
 @media (max-width:350px){.att-mult{grid-area:2/2/auto/5}.att-ev summary:has(.att-mult) .att-what{grid-area:3/2/auto/5}.att-ev summary:has(.att-mult) .att-back{grid-area:4/2/auto/5}}
 .att-q{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;padding:var(--sp-3);background:var(--sunk);border-radius:var(--r-md)}

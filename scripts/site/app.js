@@ -6417,7 +6417,7 @@ function renderOfficial() {
   }
   /* 3. what it means for coins */
   const kr = items.find((x) => /fsc\.go\.kr/.test(x.url || "")); /* 0.7.56: said without a source, and no Korean row in the chart */
-  const mean = `<h2 id="coins">${esc(L("of_mean_h"))}</h2><p><b>${esc(L("of_mean_a"))}</b>${kr ? `${lang === "zh" ? "" : " "}${esc(L("of_mean_kr")[0])}${CO()}<a href="${esc(kr.url)}" target="_blank" rel="noopener">${esc(L("of_mean_kr")[1])}\u00a0↗</a>` : ""}</p><p class="of-scope">${esc(T(TL.scope))}</p>
+  const mean = `<h2 id="coins">${esc(L("of_mean_h"))}</h2><p><b>${esc(L("of_mean_a"))}</b>${kr ? `${lang === "zh" ? "" : " "}${esc(L("of_mean_kr")[0])}${CO()}<a href="${esc(kr.url)}" target="_blank" rel="noopener">${esc(L("of_mean_kr")[1])}\u00a0↗</a>` : ""}</p>
     <p class="of-mean-a"><a href="${href("")}#chains?sort=stage_d">${esc(L("of_mean_link"))} →</a></p>`;
   put("app", () => `<div class="page"><section class="how of"><article class="prose wide">
     <h1 id="of-h1">${esc(L("nav_official"))}</h1>
