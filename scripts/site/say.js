@@ -653,7 +653,7 @@ const PQSay = (() => {
     ch: ["是哪几条、各做了什么？看看名单。", "Which chains, and what did they do? See the list."], chm: ["是哪几条、各做了什么？看看名单。", "Which chains, and what did they do? See the list."],
     dzs: ["是谁设计的？看看每个人和他们的方案。", "Who designed them? See each person and their schemes."], x: ["你的币的团队说过什么？看看他们的原话。", "What has your coin's team said? See their own posts."],
     topics: ["你想先看哪个问题？点进去有出处。", "Which question is yours? Each one leads to its sources."],
-    questions: ["你也有这个疑问吗？先看第一个问题。", "Got the same question? Start with the first."], "edge-cases": ["Kaspa、Solana 这些链算到哪一步？一行一条。", "Where do Kaspa and Solana stand? One row each."],
+    questions: ["你也有这个疑问吗？先看第一个问题。", "Got the same question? Start with the first."], "edge-cases": ["有的链为什么算在这一步？一行一条。", "Why does a chain stand where it stands? One row each."],
     use: ["想用我们的数据？看看怎么引用、怎么接入。", "Want to use our data? See how to cite it or plug it in."], method: ["每一步要什么证据？看看判定方法。", "What does each step need? See the evidence required."],
     about: ["谁在做、守什么规矩？往下看。", "Who runs this, and by what rules? Read on."], disclaimer: ["这些结论能说明什么、不能说明什么？看看说明。", "What do these results mean, and what don't they? See the limits."],
     data: ["想要原始数据？看看表格和下载。", "Want the raw numbers? See the tables and downloads."], verify: ["这张图是真的吗？输入图上的编号核对。", "Is this image real? Enter its ID to check."],

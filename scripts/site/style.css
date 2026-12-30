@@ -232,7 +232,7 @@ nav a:is([aria-current="page"],[aria-current="true"],[aria-current="location"]),
 /* 0.7.31 Updates: the stream's cards (/changes/, /x/) */
 .day-j{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:0 0 var(--sp-3)}.day-jl{flex:0 0 100%;font-size:var(--t-xs);color:var(--ink-2)}.day-j a{display:inline-flex;align-items:baseline;justify-content:center;gap:3px;min-width:44px;min-height:44px;padding:0 6px;box-sizing:border-box;line-height:42px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600}.day-j small{font-size:11px;font-weight:400;color:var(--ink-2)}@media (hover:hover){.day-j a:hover{border-color:var(--accent)}}.stream .upd-day[id]{scroll-margin-top:calc(var(--hh) + 8px)}
 .cl-w{font-size:var(--t-xs);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cmp-sum table.cmp tbody th{text-transform:none;letter-spacing:0;font-size:var(--t-sm);color:var(--ink)}
+.cmp-sum table.cmp tbody th,.gl-t tbody th{text-transform:none;letter-spacing:0;font-size:var(--t-sm);color:var(--ink)}
 .h-mk .cic{margin-right:8px;vertical-align:-4px}
 .upd-tabs{display:inline-flex;justify-self:start;max-width:100%;gap:2px;margin:var(--sp-1) 0 var(--sp-2);padding:4px;border:1px solid var(--line);border-radius:var(--r-full);background:var(--surface)}
 .upd-tabs a{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:var(--r-full);font-size:var(--t-base);color:var(--ink-2);text-decoration:none;white-space:nowrap}
@@ -771,7 +771,6 @@ table.scale{width:100%;border-collapse:collapse;font-size:var(--t-md)}
 .scale th,.scale td{text-align:left;padding:var(--sp-3) 14px;border-bottom:1px solid var(--line);vertical-align:top}
 .scale tbody tr:last-child td{border-bottom:0}
 .scale th{font-size:var(--t-xs);color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
-.gl-t tbody th{font-size:var(--t-sm);color:var(--ink);text-transform:none;letter-spacing:0} /* 0.7.63: a term is a name: Shor, Schnorr and Taproot stood there in capitals */
 .scale td:first-child{white-space:nowrap}
 .scale td:first-child .nk{white-space:normal} /* long NIST status names wrap on a phone */
 .scalebox{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);overflow-x:auto}
