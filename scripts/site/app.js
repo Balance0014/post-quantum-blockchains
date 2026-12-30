@@ -7745,7 +7745,7 @@ function nwHTML(q, posts) {
   h += sec(L("nw_near")(r.via.slice(0, 3).join(lang === "zh" ? "」「" : "”, “")), r.near) + sec(L("nw_also")(r.coins.map(name).join(lang === "zh" ? "、" : ", ")), r.also);
   return { h, n: all };
 }
-const nwBox = (ph, t) => `<form class="nwf" id="nw" role="search" action="" onsubmit="return false"><span class="search">${ICON_SEARCH}<input id="nw-q" name="q" type="search" enterkeyhint="search" aria-label="${esc(L(t))}" placeholder="${esc(L(ph))}" ${RAW}></span></form><div id="nw-r" class="nw-r" hidden></div><p class="vh" id="nw-s" role="status" aria-live="polite"></p>`;
+const nwBox = (ph, t) => `<form class="nwf" id="nw" role="search" onsubmit="return false"><span class="search">${ICON_SEARCH}<input id="nw-q" name="q" type="search" enterkeyhint="search" aria-label="${esc(L(t))}" placeholder="${esc(L(ph))}" ${RAW}></span></form><div id="nw-r" class="nw-r" hidden></div><p class="vh" id="nw-s" role="status" aria-live="polite"></p>`;
 function initUpd(posts) {
   const f = document.getElementById("nw"), inp = document.getElementById("nw-q"), box = document.getElementById("nw-r"), st = document.getElementById("nw-s"); if (!f) return; const page = f.closest(".page"); let t = 0;
   const addr = () => new URLSearchParams(location.search).get("q") || "";
