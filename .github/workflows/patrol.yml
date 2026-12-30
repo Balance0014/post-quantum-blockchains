@@ -17,7 +17,6 @@ name: Daily patrol
 #   it gets an issue of its own (scripts/code_claims.py), kept up to date every day and closed when the page is corrected.
 #   The patrol never changes a stage or the timeline. Opening one of these issues
 #   closes the earlier ones the owner has commented on, with a pointer to it; one nobody has looked at stays open (scripts/old_issues.py).
-# On the first Monday of a month it also opens the re-check issue for the monthly review of every row.
 # Every day, scheduled for 01:47 UTC, a separate job (pr-status) compares the state of each GitHub pull request linked from a chain
 # milestone (open, draft, merged, closed) with the status text on the site (scripts/pr_drift.py) and opens, or updates,
 # one issue listing the pull requests whose text is out of date. The same job compares each milestone that cites a GitHub
@@ -310,14 +309,6 @@ jobs:
             [ "$n" = "$new" ] && continue
             gh issue close "$n" --comment "Superseded by #$new." || true
           done
-      - name: Open the monthly re-check issue
-        if: github.event_name == 'schedule'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          if [ "$(date -u +%d)" -le 7 ] && [ "$(date -u +%u)" = 1 ]; then
-            gh issue create --title "Monthly re-check $(date -u +%Y-%m)" --body "Re-check every row of data/chains.json against its sources (rules: docs/stages.md) and update last_reviewed. Classify any coin that the daily patrol lists as new to the market-cap top TOP_N (set in scripts/rank.py): add it to chains.json or to not_listed with a reason. Check that every source link still opens."
-          fi
       - name: Finally, turn the run red when a step did not finish (the failure alert, ops-alert.yml, reads the run's result)
         if: always()
         run: |

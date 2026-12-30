@@ -28,7 +28,7 @@ def run(flow, issues, broken=False):
     """(numbers closed, the new issue's text)"""
     text = flow.read_text(encoding='utf-8')
     start = text.index('          { echo ""; echo "Run: $GITHUB_SERVER_URL')
-    step = '\n'.join(x[10:] for x in text[start:text.index('\n      - name: Open the monthly re-check issue')].split('\n'))
+    step = '\n'.join(x[10:] for x in text[start:text.index('\n      - name: Finally, turn the run red')].split('\n'))
     with tempfile.TemporaryDirectory() as t:
         t = Path(t)
         (t / 'data.json').write_text(json.dumps(issues), encoding='utf-8')

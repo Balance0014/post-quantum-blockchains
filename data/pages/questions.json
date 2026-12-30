@@ -380,8 +380,8 @@
     },
     {
      "p": {
-      "en": "Every month, we check each row again against its sources.",
-      "zh": "每月按出处逐行复核。"
+      "en": "A chain with something new is checked against its sources that day; every other row at least every 45 days.",
+      "zh": "链上有新动作的，当天对着出处核；没有新动作的，最长 45 天重核一遍。"
      }
     },
     {

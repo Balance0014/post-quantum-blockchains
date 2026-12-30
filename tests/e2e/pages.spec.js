@@ -1140,9 +1140,7 @@ test.describe('Dates', () => {
       expect(text.match(re), `${p || 'home'}: ${(text.match(new RegExp(`.{0,40}${re.source}.{0,20}`)) || [''])[0]}`).toBeNull();
     }
   });
-  // 0.7.4 §6.6 (12-09): next to the check date, the next monthly re-check: the first Monday of a month after it, or
-  // "under way this month" once that Monday has passed
-  // 0.7.14 (A3, cuts.md row 10): the header says when the chain was checked; the schedule (a first Monday each month) is the method page's
+  // 0.7.14 (A3, cuts.md row 10): the header says when the chain was checked; the schedule is the method page's (0.7.63: at least every 45 days, as it is done; it said every month)
   test('A chain page header shows the check date and no re-check schedule (that is on the method page)', async ({ page, u, lang }) => {
     for (const id of ['bitcoin', 'raqcoin']) {
       await page.goto(u(`chains/${id}/`));
@@ -1151,7 +1149,7 @@ test.describe('Dates', () => {
       expect(meta).not.toMatch(/Next re-check|Re-check under way|下次复核/);
     }
     await page.goto(u('method/'));
-    await expect(page.locator('main')).toContainText(lang === 'zh' ? /每月/ : /first Monday|every month|once a month/i);
+    await expect(page.locator('main')).toContainText(lang === 'zh' ? /45 天/ : /every 45 days/i);
   });
 
   test('A chain page shows one "Data checked", whose ⓘ lists each part\'s own date', async ({ page, u }) => {
