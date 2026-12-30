@@ -1109,6 +1109,28 @@
     "zh": "从官方公布的第 228,000 块未花费清单起，把之后每一笔都读过。每周数一次。"
    },
    "check": "chain"
+  },
+  "quantumcoin": {
+   "kind": "native",
+   "count": 899,
+   "history": [
+    [
+     "2026-12-30",
+     899
+    ]
+   ],
+   "as_of": "2026-12-30",
+   "height": 5337675,
+   "source": "https://quantumscan.com/",
+   "what": {
+    "en": "addresses with a balance",
+    "zh": "个地址有余额"
+   },
+   "how": {
+    "en": "Every address in any transaction, in genesis or producing blocks, asked for its balance; contracts left out. Counted once a week.",
+    "zh": "把交易、创世分配和出块人里出现过的地址逐个查余额，不含合约。每周数一次。"
+   },
+   "check": "sum"
   }
  },
  "checked_at_utc": "2026-12-30T11:59:08Z",

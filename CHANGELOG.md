@@ -17,7 +17,7 @@ One search over everything that happened, chain pages with the answers in the op
 - The badge for a project's own site moved to "Make an image"; old addresses open the badge code.
 - Phones: the day and night switch stands in the header. A swipe in the middle of a page no longer goes back; the edge of the screen does.
 - Compare with one chain left no longer lists that chain among the others.
-- How many addresses hold or have switched to post-quantum signatures, on the page of each chain usable on mainnet and in one list: 20 chains have a number, each with its day, its source and how far it was checked. It is read again every day.
+- How many addresses hold or have switched to post-quantum signatures, on the page of each chain usable on mainnet and in one list: 21 chains have a number, each with its day, its source and how far it was checked. It is read again every day.
 - Topics: a cover drawn from the data, the question and its answer on each card; the articles have one narrow column, larger text, and the date and minutes to read under the title.
 - Charts: a shared, saved or copied chart follows day and night and the period picked. The archived and cited copies stay light.
 - Milestones: the image, the CSV file and the link keep the period on the screen.

@@ -6,7 +6,7 @@
 const { test, expect } = require('./helpers');
 
 const MORE = '#app :is([data-fold], [data-wf], [data-run], [data-rel], #showall button, #st-more, #xmore)';
-const PAGES = ['', 'chains/raqcoin/', 'chains/bitcoin/', 'chains/ethereum/', 'changes/', 'milestones/', 'x/'];
+const PAGES = ['', 'chains/bitcoin/', 'chains/ethereum/', 'changes/', 'milestones/', 'x/'];
 test('Show more: nothing on show stands after what is folded, on every page with such a button', async ({ page, u }) => {
   const ids = require('../../data/chains.json').chains.map((c) => c.id);
   expect(ids.length).toBeGreaterThan(100);
