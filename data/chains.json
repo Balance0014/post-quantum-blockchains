@@ -23939,8 +23939,8 @@
     "zh": "权威证明（PoA）· Aura + GRANDPA"
    },
    "holder_can_use_today": {
-    "en": "Mainnet stopped on 30 December at block 9,833,943, so nothing can be sent or switched until it restarts. Before that, a holder could opt in to an ML-DSA-44, ML-DSA-65 or Falcon key; Sr25519 and Ed25519 stay the default.",
-    "zh": "主网 12 月 30 日停在第 9,833,943 个区块，恢复之前不能转账，也不能换密钥。停之前，持币人可以选用 ML-DSA-44、ML-DSA-65 或 Falcon 密钥，默认仍是 Sr25519 和 Ed25519。"
+    "en": "Mainnet stopped on 30 December at block 9,833,943, so nothing can be sent or switched until it restarts. The team says it halted the chain itself and gave no restart date. Before that, a holder could opt in to an ML-DSA-44, ML-DSA-65 or Falcon key; Sr25519 and Ed25519 stay the default.",
+    "zh": "主网 12 月 30 日停在第 9,833,943 个区块，恢复之前不能转账，也不能换密钥。团队称是自己暂停的，没说哪天恢复。停之前，持币人可以选用 ML-DSA-44、ML-DSA-65 或 Falcon 密钥，默认仍是 Sr25519 和 Ed25519。"
    },
    "agility": "yes",
    "note": {
@@ -23949,8 +23949,8 @@
    },
    "four": {
     "today": {
-     "en": "Mainnet stopped on 30 December at block 9,833,943, so nothing can be sent or switched until it restarts. Before that, a holder could opt in to an ML-DSA-44, ML-DSA-65 or Falcon key; Sr25519 and Ed25519 stay the default.",
-     "zh": "主网 12 月 30 日停在第 9,833,943 个区块，恢复之前不能转账，也不能换密钥。停之前，持币人可以选用 ML-DSA-44、ML-DSA-65 或 Falcon 密钥，默认仍是 Sr25519 和 Ed25519。"
+     "en": "Mainnet stopped on 30 December at block 9,833,943, so nothing can be sent or switched until it restarts. The team says it halted the chain itself and gave no restart date. Before that, a holder could opt in to an ML-DSA-44, ML-DSA-65 or Falcon key; Sr25519 and Ed25519 stay the default.",
+     "zh": "主网 12 月 30 日停在第 9,833,943 个区块，恢复之前不能转账，也不能换密钥。团队称是自己暂停的，没说哪天恢复。停之前，持币人可以选用 ML-DSA-44、ML-DSA-65 或 Falcon 密钥，默认仍是 Sr25519 和 Ed25519。"
     },
     "watch": {
      "en": "When mainnet stopped (block 9,833,943), nine accounts had a post-quantum key on record: three ML-DSA-44, six ML-DSA-65. Five of the six share one key, attached on 30 December; another account is registered for the same key. The call used takes a proof made from the old seed instead of an account signature. Nothing we read shows the ML-DSA signature itself being broken. SLH-DSA-SHAKE-128s keys are accepted too. Falcon here is the original format, not FIPS 206.",
@@ -23981,8 +23981,8 @@
    },
    "latest_step": {
     "date": "2026-12-30",
-    "text": "Mainnet stopped at block 9,833,943 (06:22 UTC). Earlier, calls with no account signature attached one ML-DSA-65 key to six accounts. One of them had 108,063 TAO before and about 0 after. No official cause yet.",
-    "zh": "主网停在第 9,833,943 个区块（06:22 UTC）。此前六个账户被挂上同一把 ML-DSA-65 密钥，没用到账户签名；其中一个由 108,063 TAO 变成约 0。官方还没说原因。",
+    "text": "Mainnet stopped at block 9,833,943 (06:22 UTC). Earlier, calls with no account signature attached one ML-DSA-65 key to six accounts. One of them had 108,063 TAO before and about 0 after.",
+    "zh": "主网停在第 9,833,943 个区块（06:22 UTC）。此前六个账户被挂上同一把 ML-DSA-65 密钥，没用到账户签名；其中一个由 108,063 TAO 变成约 0。",
     "pq": "core",
     "news": {
      "en": "Bittensor stopped after one quantum-resistant key was attached to six accounts.",
@@ -24166,8 +24166,8 @@
      "date": "2026-12-30",
      "type": "mainnet",
      "grade": "primary",
-     "name": "Mainnet stopped at block 9,833,943 (06:22 UTC). Earlier, calls with no account signature attached one ML-DSA-65 key to six accounts. One of them had 108,063 TAO before and about 0 after. No official cause yet.",
-     "zh": "主网停在第 9,833,943 个区块（06:22 UTC）。此前六个账户被挂上同一把 ML-DSA-65 密钥，没用到账户签名；其中一个由 108,063 TAO 变成约 0。官方还没说原因。",
+     "name": "Mainnet stopped at block 9,833,943 (06:22 UTC). Earlier, calls with no account signature attached one ML-DSA-65 key to six accounts. One of them had 108,063 TAO before and about 0 after.",
+     "zh": "主网停在第 9,833,943 个区块（06:22 UTC）。此前六个账户被挂上同一把 ML-DSA-65 密钥，没用到账户签名；其中一个由 108,063 TAO 变成约 0。",
      "status": {
       "en": "Read from the chain",
       "zh": "从链上读到"
@@ -24188,6 +24188,28 @@
      "news": {
       "en": "Bittensor stopped after one quantum-resistant key was attached to six accounts.",
       "zh": "Bittensor 主网停了；此前六个账户被挂上同一把抗量子密钥。"
+     }
+    },
+    {
+     "date": "2026-12-30",
+     "type": "research",
+     "grade": "official",
+     "name": "The team says it halted block production to look into unusual transfers. It says it has found the problem and will upgrade the chain once a fix is reviewed. It gave no date.",
+     "zh": "团队称已暂停出块，调查异常转账。团队说问题已经找到，修复审完后升级，没给日期。",
+     "status": {
+      "en": "Paused; no restart date",
+      "zh": "暂停中；没有恢复日期"
+     },
+     "source_url": "https://discord.com/channels/799672011265015819/830075335084474390/1587718113036738571",
+     "extra_sources": [
+      "https://discord.com/channels/799672011265015819/830075335084474390/1587756142036131851"
+     ],
+     "verified": true,
+     "checked": false,
+     "pq": "usability",
+     "news": {
+      "en": "Bittensor's team says it halted block production to look into unusual transfers; until it resumes, no account can switch to a quantum-resistant key.",
+      "zh": "Bittensor 团队称已暂停出块，调查异常转账；恢复之前，账户换不了抗量子密钥。"
      }
     }
    ],
@@ -24294,7 +24316,9 @@
     "https://github.com/RaoFoundation/subtensor/pull/3397",
     "https://github.com/RaoFoundation/subtensor/releases",
     "https://www.bittensor.com/docs/guides/post-quantum",
-    "https://github.com/RaoFoundation/subtensor/blob/1291cbb03b1b970f7f95412190b6acfa5a2b7231/common/src/pq_signature.rs#L18"
+    "https://github.com/RaoFoundation/subtensor/blob/1291cbb03b1b970f7f95412190b6acfa5a2b7231/common/src/pq_signature.rs#L18",
+    "https://discord.com/channels/799672011265015819/830075335084474390/1587718113036738571",
+    "https://discord.com/channels/799672011265015819/830075335084474390/1587756142036131851"
    ],
    "network": {
     "probe": {
