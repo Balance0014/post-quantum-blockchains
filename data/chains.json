@@ -5243,8 +5243,8 @@
     "supports": "Weekly update of 29 December 2026 (07:38 UTC): SLH-DSA-SHA2-128s signatures are live on HyperCore testnet for user and builder feedback. Read on the testnet API on 30 December (userAuthState): 0x5050a4f4b3f9338c3472dcc01a87c76a144b3c9c, an example address of the documentation, has an SLH-DSA public key set. In the 300 most recent actions the testnet explorer returns, the earliest accepted key for it is of 26 December 2026 at 19:48:13 UTC (block 829314141) and its next action, a noop, at 19:49:01 UTC (block 829314768); the key it has now was set on 27 December at 03:36 UTC. While it had a key, 8 of its actions were accepted (4 noop, 1 change of key and 3 that cleared it); setAuthState actions with a wrong signature were rejected. The explorer does not show the signatures of an action. The mainnet API answers null for the same address."
    },
    "algo": {
-    "en": "On mainnet: ECDSA (secp256k1) only. On testnet: an optional SLH-DSA-SHA2-128s key (FIPS 205) beside the ECDSA key; both sign.",
-    "zh": "主网只有 ECDSA（secp256k1）。测试网可在 ECDSA 密钥之外再加一把 SLH-DSA-SHA2-128s 密钥（FIPS 205），两把都要签名。"
+    "en": "On mainnet: ECDSA (secp256k1) only. On testnet: an optional SLH-DSA-SHA2-128s key (FIPS 205) beside the ECDSA key; per its documentation, both sign.",
+    "zh": "主网只有 ECDSA（secp256k1）。测试网可在 ECDSA 密钥之外再加一把 SLH-DSA-SHA2-128s 密钥（FIPS 205）；按文档，两把都要签名。"
    },
    "algo_chips": [
     "fips205"
@@ -5258,8 +5258,8 @@
     "zh": "权益证明（PoS）· HyperBFT"
    },
    "holder_can_use_today": {
-    "en": "Nothing on mainnet: accounts and validators sign with ECDSA (secp256k1). On testnet only, the documentation lets an address add an SLH-DSA-SHA2-128s key beside its ECDSA key; from then on, every action it signs must carry both signatures. The documentation says HyperEVM does not support it.",
-    "zh": "主网没有：账户和验证者都用 ECDSA（secp256k1）签名。只在测试网，文档允许地址在 ECDSA 密钥之外再加一把 SLH-DSA-SHA2-128s 密钥；加了之后，这个地址签的每个操作都要带两个签名。文档写明 HyperEVM 不支持。"
+    "en": "Nothing on mainnet: accounts and validators sign with ECDSA (secp256k1). On testnet only, the documentation lets an address add an SLH-DSA-SHA2-128s key beside its ECDSA key; from then on, it says, every action must carry both signatures. The documentation says HyperEVM does not support it.",
+    "zh": "主网没有：账户和验证者都用 ECDSA（secp256k1）签名。只在测试网，文档允许地址在 ECDSA 密钥之外再加一把 SLH-DSA-SHA2-128s 密钥。按文档，加了之后，这个地址签的每个操作都要带两个签名。文档写明 HyperEVM 不支持。"
    },
    "agility": "fork",
    "agility_note": {
@@ -5267,8 +5267,8 @@
     "zh": "主网要靠核心团队升级网络；测试网上，地址自己就能加这把密钥。"
    },
    "note": {
-    "en": "Transfers are covered. Only what the address itself signs is covered: an API wallet acting for it signs with its own key. For HyperEVM only the official example signs with both keys, on testnet since 24 December; the documentation says CoreWriter is not supported either. Validators' signatures are not part of it. No public node repository was found.",
-    "zh": "转账在适用范围内。这把密钥只管地址自己签的操作；替它操作的 API 钱包用自己的密钥签名。HyperEVM 目前只有官方示例能在测试网签两把密钥（12 月 24 日起），文档写 CoreWriter 也不支持。验证者的签名不在其中。没有找到公开的节点代码库。"
+    "en": "Per its documentation, transfers are covered; we have not read such a transfer yet. Only what the address itself signs is covered: an API wallet acting for it signs with its own key. For HyperEVM only the official example signs with both keys, on testnet since 24 December; the documentation says CoreWriter is not supported either. Validators' signatures are not part of it. No public node repository was found.",
+    "zh": "按文档，转账也适用；我们还没读到这样的转账。这把密钥只管地址自己签的操作；替它操作的 API 钱包用自己的密钥签名。HyperEVM 目前只有官方示例能在测试网签两把密钥（12 月 24 日起），文档写 CoreWriter 也不支持。验证者的签名不在其中。没有找到公开的节点代码库。"
    },
    "latest_step": {
     "date": "2026-12-29",
@@ -5305,7 +5305,7 @@
      "date": "2026-12-20",
      "type": "code",
      "grade": "primary",
-     "name": "Hyperliquid publishes example code for SLH-DSA-SHA2-128s keys, in a repository created on 17 December. An address can add such a key beside its ECDSA key, on testnet only.",
+     "name": "Hyperliquid publishes example code for SLH-DSA-SHA2-128s keys, in a repository created on 17 December. Per its documentation, an address can add one beside its ECDSA key, on testnet only.",
      "zh": "Hyperliquid 公布 SLH-DSA-SHA2-128s 密钥的示例代码（代码仓 12 月 17 日建立）。它的文档写明：地址可在 ECDSA 密钥之外再加一把这种密钥，目前只限测试网。",
      "status": {
       "en": "Testnet only; node code not public",
@@ -5328,8 +5328,8 @@
      "date": "2026-12-24",
      "type": "code",
      "grade": "primary",
-     "name": "The official example code adds HyperEVM on testnet: once an address has an SLH-DSA key, each such transaction must carry both signatures. The documentation still says HyperEVM does not support SLH-DSA.",
-     "zh": "官方示例代码加入了 HyperEVM（只在测试网）：地址一旦加了 SLH-DSA 的公钥，每笔这样的交易都要带两个签名。文档仍写 HyperEVM 不支持 SLH-DSA。",
+     "name": "The official example code adds HyperEVM on testnet. By that code, once an address has an SLH-DSA key, each such transaction must carry both signatures. The documentation still says HyperEVM does not support SLH-DSA.",
+     "zh": "官方示例代码加入了 HyperEVM（只在测试网）。按示例，地址一旦加了 SLH-DSA 的公钥，每笔这样的交易都要带两个签名。文档仍写 HyperEVM 不支持 SLH-DSA。",
      "status": {
       "en": "Testnet only; node code not public",
       "zh": "只在测试网；节点代码没有公开"
@@ -5517,8 +5517,8 @@
      "since_date": "2026-12-26",
      "source": "https://t.me/hyperliquid_announcements/613",
      "note": {
-      "en": "An optional key beside the ECDSA key; both sign. Mainnet does not have it.",
-      "zh": "在 ECDSA 密钥之外可选的一把密钥，两把都要签名。主网没有。"
+      "en": "An optional key beside the ECDSA key; per the documentation, both sign. We have not read a transfer signed this way. Mainnet does not have it.",
+      "zh": "在 ECDSA 密钥之外可选的一把密钥；按文档，两把都要签名。我们还没读到这样签的转账。主网没有。"
      },
      "level": 3,
      "level_by": "standard",
@@ -25728,8 +25728,8 @@
    },
    "latest_step": {
     "date": "2026-12-29",
-    "text": "Injective opened Frontier, a public testnet where accounts can sign transfers with ML-DSA-65 and validators sign with it too. It holds test coins only and resets every day.",
-    "zh": "Injective 开放抗量子测试网 Frontier，账户可以用 ML-DSA-65 签转账，验证者也同时用它签名。它只放测试币，每天重置。",
+    "text": "Injective opened Frontier, a public testnet where accounts can sign transfers with ML-DSA-65. Injective says its validators support it too. It holds test coins only and resets every day.",
+    "zh": "Injective 开放抗量子测试网 Frontier，账户可以用 ML-DSA-65 签转账。官方说，验证者也支持它。它只放测试币，每天重置。",
     "is_check_date": false,
     "pq": "core",
     "news": {
@@ -25833,8 +25833,8 @@
      "date": "2026-12-29",
      "type": "testnet",
      "grade": "primary",
-     "name": "Injective opened Frontier, a public testnet where accounts can sign transfers with ML-DSA-65 and validators sign with it too. It holds test coins only and resets every day.",
-     "zh": "Injective 开放抗量子测试网 Frontier，账户可以用 ML-DSA-65 签转账，验证者也同时用它签名。它只放测试币，每天重置。",
+     "name": "Injective opened Frontier, a public testnet where accounts can sign transfers with ML-DSA-65. Injective says its validators support it too. It holds test coins only and resets every day.",
+     "zh": "Injective 开放抗量子测试网 Frontier，账户可以用 ML-DSA-65 签转账。官方说，验证者也支持它。它只放测试币，每天重置。",
      "status": {
       "en": "Live testnet; node code not public; not on mainnet",
       "zh": "测试网已开放；节点代码没有公开；主网没有"
