@@ -179,7 +179,7 @@ class Page(unittest.TestCase):
         self.assertRegex(en, r'10%\s+of its posts are about quantum')
         self.assertIn('All posts that name it, 15 Dec to 21 Dec: 140.', en)
         self.assertIn('1412-15至12-21的帖数·↓50%比上周', re.sub(r'\s+', '', zh))
-        self.assertIn('12-15 至 12-21，提到它的帖一共 140 条。', zh)
+        self.assertIn('12-15 至 12-21，提到它的帖一共 140 条。', zh.replace(' ，', '，'))  # the date stands in a tag of its own
         raw = (self.site / 'chains/raqcoin/index.html').read_text(encoding='utf-8')
         bars = re.findall(r'<rect class="xcbar[^"]*"[^>]* height="([\d.]+)"', raw)
         self.assertEqual(len(bars), 14)  # one a day, the week before at twice the height

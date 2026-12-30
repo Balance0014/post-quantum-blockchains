@@ -4108,7 +4108,7 @@ function stepsCard(c) {
 const limitLine = (c) => { const x = c.hold && c.hold.limit; return x ? `<p class="wy-lim">${cutP(esc(T(x)))}${lang === "zh" ? "" : " "}${x.src.map((s) => stepSrc(s.url, s.n || L("source"))).join(" ")}</p>` : ""; };
 /* 0.7.60: how many addresses hold or have switched to post-quantum signatures (data/usage.json, read every day by scripts/usage.py). Every word is a fixed one from that
    file; a chain without a total that can be checked says so. A balance or a registered key is not use, so the block never says "in use" */
-const usBits = (x, c) => [x.amount != null && x.kind === "optin" ? `${N0(Math.round(x.amount))} ${c.ticker}` : "", x.pct != null ? L("us_pct")(x.pct < 0.1 ? x.pct : Math.round(x.pct * 100) / 100, !!x.txs) : "", x.active ? L("us_act")(fmtDate(x.d), N0(x.active)) : "", x.newest ? L("us_new")(fmtDate(x.newest)) : ""].filter(Boolean);
+const usBits = (x, c) => [x.amount != null && x.kind === "optin" ? `${N0(Math.round(x.amount))} ${c.ticker}` : "", x.active ? L("us_act")(fmtDate(x.d), N0(x.active)) : "", x.pct != null ? L("us_pct")(x.pct < 0.1 ? x.pct : Math.round(x.pct * 100) / 100, !!x.txs) : "", x.newest ? L("us_new")(fmtDate(x.newest)) : ""].filter(Boolean);
 function usBox(c) {
   const x = c.use; if (!x) return "";
   const wrap = (b) => `<section class="hs" id="ha-use"><h2>${esc(L("us_h"))}${x.no ? "" : info(T(x.note), L("us_h"))}</h2>${b}</section>`;

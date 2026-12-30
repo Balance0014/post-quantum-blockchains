@@ -6,7 +6,7 @@ Each release opens with a short summary; the details follow.
 
 One search over everything that happened, chain pages with the answers in the open, and Bittensor's mainnet stop. No chain's stage changes.
 
-- Bittensor: until mainnet restarts nothing can be sent and no key switched. Earlier that day one ML-DSA-65 key was attached to six accounts without an account signature. No official cause yet.
+- Bittensor: until mainnet restarts nothing can be sent and no key switched. Earlier that day one ML-DSA-65 key was attached to six accounts without an account signature. The team says it halted the chain itself and gave no restart date.
 - Share texts, share pictures and comparisons of a chain whose mainnet has stopped say so.
 - "Show all" on the home page keeps its place.
 - Updates have a search box: a coin, a word or both, in either language. A letter wrong, pinyin and former names are understood. What has the words as typed comes first, similar wording after it, with the word it was found by. The words stand in the address.
