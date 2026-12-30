@@ -7,7 +7,7 @@ limit, so an ordinary gap between two blocks does not wake anyone. This script o
 halt_watch.yml then has patrol.py read those chains again, which writes data/network.json, and rebuilds the site.
 
     python3 scripts/halt_watch.py --out changed.json      exit 1 when over a third of the chains could not be read
-    python3 scripts/halt_watch.py --issues changed.json   one issue per halted chain: opened, and closed when blocks are back
+    python3 scripts/halt_watch.py --issues changed.json   one issue per halted chain: opened, and renamed when blocks are back
 """
 import argparse
 import json
@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MIN_MINUTES, TIMES = 60, 10
 UNREAD = 1 / 3
 TITLE = 'No new blocks: '
+BACK = 'Blocks again, page to check: '
 
 
 def limit(chain):
@@ -70,7 +71,8 @@ def gh(*a):
 
 
 def issues(doc, run, call=gh):
-    """The open issues are the memory: a halted chain without one gets it, an open one is closed once its chain adds blocks again."""
+    """The open issues are the memory: a halted chain without one gets it. Once its chain adds blocks again the issue gets a new title and stays
+    open: a person had written on the page that the chain stands still (Bittensor, 30 December 2026), and only a person can take that back."""
     rows = json.loads(call('issue', 'list', '--state', 'open', '--label', 'ops', '--limit', '100', '--json', 'number,title'))
     have = {i['title']: str(i['number']) for i in rows}
     for h in doc['halted']:
@@ -78,10 +80,11 @@ def issues(doc, run, call=gh):
             call('issue', 'create', '--title', TITLE + h['name'], '--label', 'ops', '--body',
                  f"The newest block at {h['source']} is #{h['height']} from {h['time_utc']}, {h['age_minutes']:.0f} minutes old when read ({h['queried_at_utc']}).\n\n"
                  'The chain page now says since when no new block was read. A person looks for the reason: the team\'s channels, a new release, another node. '
-                 f'This issue closes by itself when blocks are back.\n\nRun: {run}')
+                 f'When blocks are back this issue says so in its title; whoever has put the page right closes it.\n\nRun: {run}')
     for name in doc['running']:
         if TITLE + name in have:
-            call('issue', 'close', have[TITLE + name], '--comment', f'New blocks again. Run: {run}')
+            call('issue', 'edit', have[TITLE + name], '--title', BACK + name)
+            call('issue', 'comment', have[TITLE + name], '--body', f'New blocks again. Read the chain page: does any sentence still say it stands still? Put it right, then close this. Run: {run}')
 
 
 def main():

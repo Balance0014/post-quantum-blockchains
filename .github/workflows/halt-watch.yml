@@ -1,7 +1,7 @@
 name: Halt watch
 # Every hour: does each chain that takes post-quantum signatures on mainnet still add blocks (scripts/halt_watch.py)? Nothing changed: the run
 # ends after a minute or two. A chain that stopped, or started again: its reading goes to main, the site is rebuilt, and one issue
-# per halted chain is opened or closed. A run that fails is an alert (ops-alert.yml). GitHub starts scheduled runs late or not at all,
+# per halted chain is opened, or renamed for a person to put the page right. A run that fails is an alert (ops-alert.yml). GitHub starts scheduled runs late or not at all,
 # so the maintainer's hourly check of the machines starts this one when the last run is over two hours old.
 on:
   schedule:
@@ -53,7 +53,7 @@ jobs:
           done
           echo "::error::main moved three times; the page still has the old reading"
           exit 1
-      - name: One issue per halted chain (opened, or closed when blocks are back)
+      - name: One issue per halted chain (opened, or renamed when blocks are back)
         if: ${{ !cancelled() && steps.read.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

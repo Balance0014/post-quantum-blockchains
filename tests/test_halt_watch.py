@@ -42,7 +42,7 @@ class HaltWatch(unittest.TestCase):
         got = H.read_all([chain('a'), chain('b')], read)
         self.assertEqual((got['a']['ok'], got['b']['ok']), (False, True))
 
-    def test_issues_open_once_and_close(self):
+    def test_issues_open_once_and_stay_until_a_person_read_the_page(self):
         calls = []
 
         def call(*a):
@@ -50,7 +50,8 @@ class HaltWatch(unittest.TestCase):
             return json.dumps([{'number': 7, 'title': H.TITLE + 'Named'}, {'number': 8, 'title': H.TITLE + 'Back'}, {'number': 9, 'title': 'Scheduled run failing: x'}])
         H.issues({'halted': [{'name': n, **{k: block(200)[k] for k in ('source', 'height', 'time_utc', 'age_minutes', 'queried_at_utc')}} for n in ('Stopped', 'Named')],
                   'running': ['Back', 'Fine']}, 'run', call)
-        self.assertEqual([(c[1], c[3] if c[1] == 'create' else c[2]) for c in calls[1:]], [('create', H.TITLE + 'Stopped'), ('close', '8')])
+        self.assertEqual([(c[1], c[3] if c[1] == 'create' else c[2]) for c in calls[1:]], [('create', H.TITLE + 'Stopped'), ('edit', '8'), ('comment', '8')])
+        self.assertEqual(calls[2][4], H.BACK + 'Back')
 
 
 if __name__ == '__main__':
