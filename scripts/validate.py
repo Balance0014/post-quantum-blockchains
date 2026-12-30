@@ -21,6 +21,16 @@ from rank import TOP_N, PENDING_DAYS, overdue
 
 ROOT = Path(__file__).resolve().parents[1]
 
+def nist_level(params):
+    """The NIST security category the standards give the parameter set named in params (FIPS 204, FIPS 205, Falcon), or None when none or several are named.
+    Hyperliquid's row says only "SHA2-128s", without the scheme."""
+    p=params.upper()
+    out={{'44':2,'65':3,'87':5}[x] for x in re.findall(r'ML-DSA-(44|65|87)(?!\d)',p)}
+    out|={{'512':1,'1024':5}[x] for x in re.findall(r'(?:FALCON|FN-DSA)-(512|1024)(?!\d)',p)}
+    out|={{'128':1,'192':3,'256':5}[x] for x in re.findall(r'(?:SLH-DSA|SPHINCS\+?|SHA2|SHAKE|SHA-256|SHAKE256)[-_](128|192|256)[SF](?![A-Z0-9])',p)}
+    return out.pop() if len(out)==1 else None
+
+
 def require(condition, message):
     if not condition:
         raise ValueError(message)
@@ -669,6 +679,8 @@ def validate_chains():
                 # 0.7.45: the strength level of the set, and who states it; null = no one does
                 require(r.get('level') is None or (type(r['level']) is int and 1<=r['level']<=5),f'sig_sets level is a whole number from 1 to 5, or null: {w}')
                 require(r.get('level_by') in ((None,) if r.get('level') is None else ('standard','project')),f'sig_sets level_by is standard or project, and stands only beside a level: {w}')
+                std=nist_level(r['params'])  # 0.7.59: Zano's and Hyperliquid's 128s sets stood at category 3 on the live pages
+                require(r.get('level_by')!='standard' or std is None or std==r['level'],f"sig_sets level is the standard's own for {r['params']}: {std}, not {r['level']}: {w}")
                 # 0.7.27: conformance = why a set named ML-DSA is not shown to be FIPS 204 ML-DSA itself (its source never says so, or no conformance test); such a set never counts as ML-DSA on mainnet
                 require(r.get('conformance') is None or (isinstance(r['conformance'],dict) and str(r['conformance'].get('en') or '').strip() and str(r['conformance'].get('zh') or '').strip()),f'sig_sets conformance is {{en, zh}}: {w}')
                 require(r.get('track') in ('std','sel','hash','round3','dropped','var','custom','pre2','pre3'),f'sig_sets track is a status: {w}')

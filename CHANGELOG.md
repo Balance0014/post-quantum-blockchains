@@ -12,6 +12,8 @@ Topics read like articles, and a chart leaves the site as you see it. No chain's
 - The day and night switch answers at once while a page is still opening; other buttons show that they were pressed.
 - XRP Ledger: its test network AlphaNet refuses the old account signatures until its next reset. Mainnet is unchanged.
 - THORChain, IoTeX and Retium: a new latest step each. Zcash: the two proposals of 29 December are final, and the fees are written with their conditions.
+- Zano and Hyperliquid: their SLH-DSA sets are NIST category 1; the pages said 3. Every named set is now checked against its standard.
+- Injective and Zano: the research step starts on 4 and 6 December, at the first public work.
 - Submissions: a step a person set stays until the submitter adds something.
 - X posts by official accounts of 29 and 30 December.
 - Size of keys and signatures: the image and the link are of the group picked, mainnet or all, and the link opens at the chart in that group.
