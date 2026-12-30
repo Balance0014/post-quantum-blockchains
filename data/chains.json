@@ -28564,7 +28564,7 @@
    "projects_id": "splendor-quantum",
    "migration": {
     "value": "planned",
-    "en": "Native SPLD on Splendor Quantum is ML-DSA-65 from genesis, but SPLD still on the legacy EVM chain 2691 moves only through a planned 1:1 migration, which is not open yet. A bridge page is already online, but it gives testnet tokens with no value, and coins burned there are gone.",
+    "en": "Native SPLD on Splendor Quantum is ML-DSA-65 from genesis. SPLD still on the legacy EVM chain 2691 moves only through a planned 1:1 migration, not open yet. A bridge page is online, but gives testnet tokens with no value; coins burned there are gone.",
     "zh": "Splendor Quantum 上的原生 SPLD 从创世起就用 ML-DSA-65；但仍在旧 EVM 链 2691 上的 SPLD，只能通过计划中的 1:1 迁移转过来，迁移还没有开放。已经能打开的桥页面给的是没有价值的测试币，在那里销毁的币找不回来。",
     "source_url": "https://splendor.org/news/splendor-quantum-migration",
     "grade": "official",
@@ -44027,7 +44027,7 @@
    "last_reviewed": "2026-12-26",
    "migration": {
     "value": "available",
-    "en": "A ZETAPHY holder can move coins to an account with an ML-DSA-44 key, or quantum-lock an ECDSA account to an ML-DSA-44 key; secp256k1 accounts work today, but the chain has a rule to freeze accounts that have not moved, from a block set by governance; none is set yet.",
+    "en": "Holders can move coins to an account with an ML-DSA-44 key, or quantum-lock an ECDSA account to such a key. secp256k1 accounts work today, but a chain rule would freeze those that have not moved, from a block governance has not set yet.",
     "zh": "ZETAPHY 持币人可以把币转到用 ML-DSA-44 密钥的账户，或给 ECDSA 账户加量子锁交给 ML-DSA-44 密钥；secp256k1 账户现在照常可用；但链上写好了一条规则：从治理定下的某个区块起，冻结还没换的账户，目前没有定。",
     "source_url": "https://github.com/pospos191-alt/zetaphy/blob/372a5e6ab8d488d1496aee4b3c7c28457f5ba4a9/zetaphy-chain/setup-node.sh#L10119-L10320",
     "grade": "primary",
