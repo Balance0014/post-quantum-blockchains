@@ -54,7 +54,8 @@ def reply(body, **kw):
 
 class FakeApi:
     """Records every call. `data` maps a path prefix to what GET returns; `fail` makes a path return None."""
-    def __init__(self, issues=(), comments=None, alerts=(), fail=()):
+    def __init__(self, issues=(), comments=None, alerts=(), fail=(), events=None):
+        self.events = events or {}
         self.calls, self.issues, self.comments, self.alerts, self.fail = [], list(issues), comments or {}, list(alerts), set(fail)
         self.created = []
 
@@ -77,6 +78,9 @@ class FakeApi:
         m = re.match(r'/issues/(\d+)/comments', path)
         if m:
             return self.comments.get(int(m.group(1)), [])
+        m = re.match(r'/issues/(\d+)/events', path)
+        if m:
+            return self.events.get(int(m.group(1)), [])
         return []
 
 
@@ -439,6 +443,37 @@ class Alert(unittest.TestCase):
         self.assertEqual(api.created, [])
         self.run_daily(api)
         self.assertEqual(api.created, [])
+
+    def step_after_ours(self, *later, events=None, fail=(), labels=('project submission', 'status: waiting for material')):
+        """#236: a full form, our answer and our label "waiting for material" by hand; then what the daily run does to the label."""
+        i = self.sub(236, 14, labels=labels)
+        ours = {'user': {'login': 'Balance0014', 'type': 'User'}, 'author_association': 'OWNER', 'created_at': at(3), 'body': 'Please send ...'}
+        robot = {'login': I.BOT, 'type': 'Bot'}
+        ev = events or [{'event': 'labeled', 'actor': robot, 'label': {'name': 'status: received'}, 'created_at': at(14)},
+                        {'event': 'labeled', 'actor': {'login': 'Balance0014', 'type': 'User'}, 'label': {'name': 'status: waiting for material'}, 'created_at': at(3)},
+                        {'event': 'unlabeled', 'actor': {'login': 'Balance0014', 'type': 'User'}, 'label': {'name': 'status: received'}, 'created_at': at(3)}]
+        api = FakeApi(issues=[i], comments={236: [ours, *later]}, events={236: ev}, fail=fail)
+        self.run_daily(api)
+        texts = [c[2]['body'] for c in api.calls if c[0] == 'POST' and c[1] == '/issues/236/comments']
+        return [c for c in api.calls if '/issues/236/labels' in c[1]], texts
+
+    def test_a_step_we_set_by_hand_stays_until_the_submitter_adds_something(self):
+        moved, texts = self.step_after_ours()
+        self.assertEqual(moved, [], 'the daily run changed a label a person had set')
+        self.assertIn('**status: waiting for material**', texts[0], 'and its reply names the step that is on the issue')
+        mine = {'user': {'login': 'someone', 'type': 'User'}, 'author_association': 'NONE', 'created_at': at(1), 'body': 'Here it is: https://example.org/more'}
+        moved, texts = self.step_after_ours(mine)
+        self.assertEqual(moved[0][2], {'labels': ['status: received']}, 'the submitter answered: worked out again')
+        self.assertIn('**status: received**', texts[0])
+        moved, _ = self.step_after_ours({**mine, 'user': {'login': 'passer-by', 'type': 'User'}})
+        self.assertEqual(moved, [], "somebody else's words are not the submitter's")
+
+    def test_a_step_the_program_set_is_still_worked_out_every_day(self):
+        moved, _ = self.step_after_ours(events=[{'event': 'labeled', 'actor': {'login': I.BOT, 'type': 'Bot'}, 'label': {'name': 'status: waiting for material'}, 'created_at': at(3)}])
+        self.assertEqual(moved[0][2], {'labels': ['status: received']})
+
+    def test_an_unread_history_changes_nothing(self):
+        self.assertEqual(self.step_after_ours(fail=('/events',)), ([], []))
 
     def test_alert_closes_on_reply(self):
         old = {'number': 80, 'state': 'open', 'user': {'login': I.BOT}, 'title': 'Submission waiting for a reply: #5', 'body': 'x'}
