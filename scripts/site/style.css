@@ -2335,7 +2335,6 @@ table.cmp tbody th{width:10rem;font-size:var(--t-xs);letter-spacing:.06em;text-t
 }
 /* 0.7.5 news moment and project team (requirement §8) */
 .card.flash{margin:16px 0;padding:16px 18px}
-.card.flash h2{font-size:17px;margin:0 0 4px}
 .fl-t{width:100%;margin:10px 0 0;border-collapse:collapse}
 .fl-t tr{display:block;border-top:1px solid var(--line);padding:10px 0 0;margin-bottom:10px}
 .fl-t th{display:block;text-align:left;font-weight:500;margin:0 0 6px}
