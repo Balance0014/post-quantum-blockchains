@@ -3024,6 +3024,9 @@ def designer_uses(views, people):
             aids = [a for a in aids if a[0] != 'crystals-dilithium']
             apart.setdefault('crystals-dilithium', []).append(mini(v))
         aids += [(MAP_SUBMISSION.get(m['scheme']), m['var']) for m in v['nist']]
+        # 0.7.62: a standard's card names only what is that standard, or says so: QRL's XMSS is older than SP 800-208, Algorand's Falcon is its own
+        own = lambda aid: {row_status({'scheme_label': v['slab']}, r) for r in sets if r.get('track') and r['role'] != 'legacy' and KEY.get(aid, 'xmss') in scheme_best_roles(dict(v, sig_sets=[r]))} == {'var'}
+        aids = [(aid, var or bool(aid) and aid in ('falcon', 'sphincs-plus', *(o['id'] for o in people['more_std'])) and own(aid)) for aid, var in aids]
         for aid, var in aids:
             if aid and not any(u['id'] == v['id'] for u in uses.setdefault(aid, [])):
                 uses[aid].append(dict(mini(v), at=where(v, aid), **({'var': True} if var else {})))

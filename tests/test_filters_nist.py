@@ -159,6 +159,13 @@ class Classes(unittest.TestCase):
                 missing = {s['family'] for s in c.get('sig_sets') or [] if s['role'] != 'legacy'} - set(v['sfam'])
                 self.assertEqual(missing, set(), v['id'])
 
+    def test_a_standards_card_says_what_is_not_the_standard(self):
+        """0.7.62: the designers page listed QRL under "SP 800-208, final standard" beside the chains that run a standard; its XMSS is older."""
+        people = B.people_view(json.loads((ROOT / 'data/nist-signature-people.json').read_text(encoding='utf-8')), json.loads((ROOT / 'data/nist-signature-labels.json').read_text(encoding='utf-8')))
+        uses, _ = B.designer_uses(self.all, people)
+        marked = {u['id'] for aid in uses for u in uses[aid] if u.get('var')}
+        self.assertLessEqual({'qrl', 'algorand', 'raqcoin'}, marked)
+        self.assertFalse(marked & {'bittensor', 'aptos', 'nervos-ckb', 'tidecoin', 'nexus'}, 'a standard, or Falcon before its standard is out')
 
 if __name__ == '__main__':
     unittest.main()
