@@ -53325,8 +53325,8 @@
     "grade": "primary"
    },
    "algo_note": {
-    "en": "The owner of a coin is the Poseidon2b hash of a 256-bit secret, and a spend proves knowledge of that secret. 10% of each block reward goes to a network fund and the developers until block 369,600; there was no premine.",
-    "zh": "币的所有者是一个 256 位秘密值的 Poseidon2b 哈希，花费时证明知道这个秘密。在第 369,600 个区块之前，每个区块奖励的 10% 归网络基金和开发方；没有预挖。"
+    "en": "The owner of a coin is the Poseidon2b hash of a 256-bit secret, and a spend proves knowledge of that secret.",
+    "zh": "币的所有者是一个 256 位秘密值的 Poseidon2b 哈希，花费时证明知道这个秘密。"
    },
    "supply": {
     "en": "Up to block 369,600, block subsidies go 90% to miners, up to 5% to the Network Fund and up to 5% to the Lab Fund.",
