@@ -3260,8 +3260,8 @@
    },
    "latest_step": {
     "date": "2026-12-29",
-    "text": "AlphaNet, the XRPL Foundation's test network, now refuses old secp256k1 and Ed25519 account signatures until its next reset. In the drill, two old accounts were recovered with a proof that the holder knows the seed. Until the reset its faucet funds no account. Mainnet is unchanged.",
-    "zh": "XRPL 基金会的测试网 AlphaNet 开始拒收旧的 secp256k1、Ed25519 账户签名，到下次重置为止。演练里，两个旧账户靠「证明自己知道种子」找了回来。重置前，它的水龙头领不到币。主网没有变。",
+    "text": "The test network AlphaNet now refuses old secp256k1 and Ed25519 account signatures until its next reset. In a drill, two old accounts were recovered with a proof that the holder knows the seed.",
+    "zh": "测试网 AlphaNet 开始拒收旧的 secp256k1、Ed25519 账户签名，到下次重置为止。演练里，两个旧账户靠「证明自己知道种子」找了回来。",
     "pq": "core",
     "news": {
      "en": "XRP Ledger's AlphaNet test network now accepts only quantum-resistant account signatures, until its next reset; mainnet is unchanged.",
@@ -3480,8 +3480,8 @@
      "date": "2026-12-29",
      "type": "testnet",
      "grade": "official",
-     "name": "AlphaNet, the XRPL Foundation's test network, now refuses old secp256k1 and Ed25519 account signatures until its next reset. In the drill, two old accounts were recovered with a proof that the holder knows the seed. Until the reset its faucet funds no account. Mainnet is unchanged.",
-     "zh": "XRPL 基金会的测试网 AlphaNet 开始拒收旧的 secp256k1、Ed25519 账户签名，到下次重置为止。演练里，两个旧账户靠「证明自己知道种子」找了回来。重置前，它的水龙头领不到币。主网没有变。",
+     "name": "The test network AlphaNet now refuses old secp256k1 and Ed25519 account signatures until its next reset. In a drill, two old accounts were recovered with a proof that the holder knows the seed.",
+     "zh": "测试网 AlphaNet 开始拒收旧的 secp256k1、Ed25519 账户签名，到下次重置为止。演练里，两个旧账户靠「证明自己知道种子」找了回来。",
      "status": {
       "en": "AlphaNet only; research",
       "zh": "只在 AlphaNet；研究性质"
@@ -4284,6 +4284,22 @@
     }
    ],
    "x_talk": [
+    {
+     "date": "2026-12-29",
+     "who": "Solana",
+     "relation": {
+      "en": "Official Solana account",
+      "zh": "Solana 官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "Solana says post-quantum transactions already run on testnet and points to its roadmap for post-quantum security on mainnet by February 2027.",
+      "zh": "Solana 称抗量子交易已在测试网上跑，并介绍 2027 年 2 月前让主网抗量子的路线图。"
+     },
+     "url": "https://x.com/solana/status/2137977124237492612",
+     "checked": "2026-12-30"
+    },
     {
      "date": "2026-12-26",
      "who": "andrescorreia",
@@ -6065,6 +6081,22 @@
    ],
    "unverified": [],
    "x_talk": [
+    {
+     "date": "2026-12-29",
+     "who": "Zcash",
+     "relation": {
+      "en": "Official Zcash account",
+      "zh": "Zcash 官方账号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Zcash says its Ironwood pool will stay usable on the way to quantum readiness, with no new pool and no migration.",
+      "zh": "Zcash 称在为抗量子做准备的过程中，Ironwood 池可以一直用，不用新开池，也不用迁移。"
+     },
+     "url": "https://x.com/Zcash/status/2137927136493391874",
+     "checked": "2026-12-30"
+    },
     {
      "date": "2026-12-23",
      "who": "Zcash",
@@ -8004,6 +8036,22 @@
    ],
    "unverified": [],
    "x_talk": [
+    {
+     "date": "2026-12-29",
+     "who": "Starknet",
+     "relation": {
+      "en": "Official Starknet account",
+      "zh": "Starknet 官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "Starknet says it plans to move its settlement from Ethereum to Starknet L1, a new post-quantum base layer that relies only on hash-based cryptography.",
+      "zh": "Starknet 称计划把结算从以太坊移到新的抗量子底层链 Starknet L1，它只依赖基于哈希的密码。"
+     },
+     "url": "https://x.com/Starknet/status/2137898072655180110",
+     "checked": "2026-12-30"
+    },
     {
      "date": "2026-12-28",
      "who": "Eli Ben-Sasson",
@@ -32817,6 +32865,22 @@
    },
    "x_talk": [
     {
+     "date": "2026-12-30",
+     "who": "Aptos",
+     "relation": {
+      "en": "Official Aptos account",
+      "zh": "Aptos 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Aptos says AIP-137, live on mainnet, lets an account add a post-quantum signature in one transaction and keep its address and assets.",
+      "zh": "Aptos 称已在主网上线的 AIP-137 让账户用一笔交易加上抗量子签名，地址和资产都不变。"
+     },
+     "url": "https://x.com/Aptos/status/2138092721227346279",
+     "checked": "2026-12-30"
+    },
+    {
      "date": "2026-12-24",
      "who": "Aptos Labs",
      "relation": {
@@ -52242,8 +52306,8 @@
      "date": "2026-12-29",
      "type": "research",
      "grade": "official",
-     "name": "Secret3 sets out version 2.0: an upgrade vote on 5 January 2027 and the upgrade about eight days later. New accounts could then use ML-DSA-65 keys, and 7 of 10 project treasury accounts would move to them. Existing accounts cannot switch in place.",
-     "zh": "Secret3 公布 2.0 版安排：2027-01-05 提交升级投票，约八天后升级。之后新建的账户可用 ML-DSA-65 密钥，10 个项目金库账户里 7 个换过去；现有账户不能原地换。",
+     "name": "Version 2.0 goes to a vote on 5 January 2027, with the upgrade about eight days later. New accounts could then use ML-DSA-65; 7 of 10 project treasury accounts would move to it.",
+     "zh": "2.0 版定于 2027-01-05 提交投票，约八天后升级。之后新建的账户可用 ML-DSA-65，10 个项目金库账户里 7 个换过去。",
      "status": {
       "en": "Planned; the vote has not opened",
       "zh": "计划；投票还没开始"
@@ -52357,8 +52421,8 @@
    "latest_step": {
     "pq": "core",
     "date": "2026-12-29",
-    "text": "Secret3 sets out version 2.0: an upgrade vote on 5 January 2027 and the upgrade about eight days later. New accounts could then use ML-DSA-65 keys, and 7 of 10 project treasury accounts would move to them. Existing accounts cannot switch in place.",
-    "zh": "Secret3 公布 2.0 版安排：2027-01-05 提交升级投票，约八天后升级。之后新建的账户可用 ML-DSA-65 密钥，10 个项目金库账户里 7 个换过去；现有账户不能原地换。",
+    "text": "Version 2.0 goes to a vote on 5 January 2027, with the upgrade about eight days later. New accounts could then use ML-DSA-65; 7 of 10 project treasury accounts would move to it.",
+    "zh": "2.0 版定于 2027-01-05 提交投票，约八天后升级。之后新建的账户可用 ML-DSA-65，10 个项目金库账户里 7 个换过去。",
     "news": {
      "en": "Secret Network plans an upgrade about 13 January that lets new accounts use quantum-resistant keys; existing accounts cannot switch in place.",
      "zh": "Secret Network 计划约 1 月 13 日升级，新建账户可用抗量子密钥；现有账户不能原地换。"
