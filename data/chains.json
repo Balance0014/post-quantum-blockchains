@@ -1819,8 +1819,8 @@
      "name": "Core developers split Hegotá (call ACDE #252). Heze lets validators register post-quantum keys (EIP-8483); Izar then moves them to post-quantum signatures. Bogotá, with the frame transactions meant to let accounts use such signatures (EIP-8141), keeps its target: end of Q1 or early Q2 2027.",
      "zh": "核心开发者把 Hegotá 拆开（ACDE 第 252 次会议）：Heze 先让验证者登记抗量子密钥（EIP-8483），Izar 再让他们换用抗量子签名。账户要靠的帧交易（EIP-8141）留在 Bogotá，目标不变：2027 年 Q1 末到 Q2 初。",
      "status": {
-      "en": "Decided on the call; the Hegotá list (EIP-8081) still shows both EIPs; no activation date",
-      "zh": "会上已定；Hegotá 总表 EIP-8081 仍列着这两份 EIP；没有激活日期"
+      "en": "Decided on the call; EIP-8081 still lists both EIPs; no activation date",
+      "zh": "会上已定；EIP-8081 仍列着这两份 EIP；没有激活日期"
      },
      "source_url": "https://github.com/ethereum/forkcast/blob/main/public/artifacts/acde/2026-12-29_252/key_decisions.json",
      "extra_sources": [
@@ -29788,8 +29788,8 @@
      "date": "2026-10-30",
      "type": "mainnet",
      "grade": "official",
-     "name": "AIP-22 stage 5 at block 25,080,000 (validator layer): every block header carries the proposer's Falcon-512 seal and no longer an ECDSA signature. The header of block 25,079,999 has 7 ECDSA signatures; that of block 25,080,000 has none.",
-     "zh": "AIP-22 自己的第 5 步（第 25,080,000 个区块，验证者层）：区块头都带提议者的 Falcon-512 封印，不再带 ECDSA 签名。第 25,079,999 个区块的区块头有 7 个 ECDSA 签名，这一块是 0 个。",
+     "name": "AIP-22 stage 5 at block 25,080,000: every block header carries the proposer's Falcon-512 seal and no ECDSA signature. The header of block 25,079,999 has 7 ECDSA signatures; that of block 25,080,000 has none.",
+     "zh": "AIP-22 自己的第 5 步（第 25,080,000 个区块）：区块头都带提议者的 Falcon-512 封印，不再带 ECDSA 签名。第 25,079,999 个区块的区块头有 7 个 ECDSA 签名，这一块是 0 个。",
      "status": {
       "en": "Live (validator layer)",
       "zh": "已上线（验证者层）"

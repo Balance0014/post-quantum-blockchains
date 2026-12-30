@@ -76,7 +76,7 @@
      "date": "2027-Q1",
      "due": "mainnet",
      "zh": "Bogotá 升级上主网，账户可用抗量子签名（EIP-8141；12 月 29 日前叫 Hegotá；仍需核心开发者定日期及测试网演练）",
-     "en": "Bogotá upgrade on mainnet, with post-quantum signatures for accounts (EIP-8141; planned as Hegotá until 29 December; still needs a date from core developers and testnet rehearsals)",
+     "en": "Bogotá upgrade on mainnet, with post-quantum signatures for accounts (EIP-8141; planned as Hegotá until 29 December; no date set; testnet rehearsals still ahead)",
      "set_by": "foundation",
      "url": "https://blog.ethereum.org/en/2026/12/08/pqai-2",
      "checked": true,
