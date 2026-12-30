@@ -55,6 +55,8 @@ const isoDates = (s, f) => s.replace(ISO_DAY, (_, pre, d) => pre + f(d));
 /* a hyphenated name or date in Latin letters or digits (ML-DSA-65, 2026-12-15), not preceded by a word character, hyphen, dot or slash */
 const HYPHENATED = /(^|[^\w\-./])([A-Za-z0-9]+(?:[-\u2013][A-Za-z0-9]+)+)(?![\w\-/]|\.\w)/g;
 const hyphenated = (s, f) => s.replace(HYPHENATED, (_, pre, w) => pre + f(w));
+/* 0.7.63: a table's cell that is a day and nothing else stays on one line: "2026-12-" stood over "27" in thirteen rows */
+const dayCell = (t) => esc(t).replace(/^(?:\d{4}-\d\d-\d\d|\d{1,2} [A-Z][a-z]{2} \d{4})$/, '<span class="nb-w">$&</span>');
 /* a string cut after each mark (the mark stays at the end of its piece); no empty pieces */
 const splitAfter = (s, mark) => s.split(mark).map((x, i, a) => (i < a.length - 1 ? x + mark : x)).filter(Boolean);
 /* the verdict cut after each "；" and at a ". " before a digit (the full stop stays, the space goes) */
@@ -5134,7 +5136,7 @@ function howHTML() {
     ${D.left_out && D.left_out.length ? `<details class="dsc left"><summary>${esc(M.left_h(D.left_out.length))}${ICON_CHEV}</summary>${table(M.left_cols, D.left_out.map((x) => `<tr><td class="mono">#${x.rank}</td><td>${esc(T(x.name))} <span class="mono" style="color:var(--ink-3)">${esc(T(x.symbol))}</span></td><td>${esc(T(x.reason))}${x.note ? PAR(esc(T(x.note))) : ""}</td></tr>`).join(""))}</details>` : ""}
     ${H("updates", "cad_h")}${ul(M.cad)}
     ${H("limits", "open_h")}${ul(M.open)}
-    <h2 id="versions">${esc(L("mv_h"))}</h2><p>${esc(L("mv_cur")(D.method))}</p>${table(L("mv_cols"), (D.methods || []).slice().reverse().map((m) => `<tr><td class="mono">v${esc(m.version)}</td><td class="mono">${esc(fmtDate(m.date))}</td><td>${esc(T(m))}</td></tr>`).join(""), "mvt")}
+    <h2 id="versions">${esc(L("mv_h"))}</h2><p>${esc(L("mv_cur")(D.method))}</p>${table(L("mv_cols"), (D.methods || []).slice().reverse().map((m) => `<tr><td class="mono">v${esc(m.version)}</td><td class="mono">${dayCell(fmtDate(m.date))}</td><td>${esc(T(m))}</td></tr>`).join(""), "mvt")}
     <p><a href="${D.base}data/method-versions.csv">${esc(L("mv_dl"))}</a> · <a href="${D.base}data/stage-history.csv">${esc(L("hist_dl"))}</a></p>
     <h2 id="dates">${esc(L("dates_h"))}</h2>${ul(L("dates")(fmtDate(D.asof), fmtDate(D.checked)))}
     ${cite}
@@ -5237,7 +5239,7 @@ function renderProse() {
   const coinRow = (b) => `<div class="qa-coin">${coin(b.coin)}<ul>${b.list.map((x) => `<li>${li(x).replace(/^[^：:<]+[：:]/, "<b>$&</b>")}</li>`).join("")}</ul></div>`;
   /* 0.7.56: a table of facts; on a phone each row is a card, its cells named by their column */
   const named1 = (x) => { let h = esc(x.t); const rest = x.by.filter((a) => { const w = esc(a.text), i = h.replace(/<a\b.*?<\/a>/g, (m) => "\0".repeat(m.length)).indexOf(w); if (i < 0) return true; h = h.slice(0, i) + srcA(a) + h.slice(i + w.length); return false; }); return h + rest.map((a) => `${sp}<span class="nb-l">${bo}${srcA(a)}${bc}</span>`).join(""); };
-  const cellT = (x) => typeof x === "string" ? esc(x) : x.by ? named1(x) : x.t == null ? x.src.map(srcA).join(" · ") : `${x.chain ? (x.chain.own === false ? `<span class="li-c">${chainIcon(x.chain, 20)}<span>${esc(x.t)}</span></span>` : `<a class="li-c" href="${href(`chains/${x.chain.id}/`)}">${chainIcon(x.chain, 20)}<span>${esc(x.t)}</span></a>`) : x.href ? srcA({ href: x.href, text: x.t }) : esc(x.t)}${x.sub ? `<small>${esc(x.sub)}</small>` : ""}${(x.src || []).map((a) => `${sp}<span class="nb-l">${bo}${srcA(a)}${bc}</span>`).join("")}`;
+  const cellT = (x) => typeof x === "string" ? dayCell(x) : x.by ? named1(x) : x.t == null ? x.src.map(srcA).join(" · ") : `${x.chain ? (x.chain.own === false ? `<span class="li-c">${chainIcon(x.chain, 20)}<span>${esc(x.t)}</span></span>` : `<a class="li-c" href="${href(`chains/${x.chain.id}/`)}">${chainIcon(x.chain, 20)}<span>${esc(x.t)}</span></a>`) : x.href ? srcA({ href: x.href, text: x.t }) : esc(x.t)}${x.sub ? `<small>${esc(x.sub)}</small>` : ""}${(x.src || []).map((a) => `${sp}<span class="nb-l">${bo}${srcA(a)}${bc}</span>`).join("")}`;
   /* 0.7.63: two short lists under a row take its whole width; inside its first cell they were a strip twenty lines tall on a desk */
   const twoT = (r, n) => r.filter((x) => x.two).map((x) => `<tr role="row" class="tb-c tb-n"><td role="cell" colspan="${n - 1}"><div class="tb-two">${x.two.map(([h, w]) => `<div><b>${esc(h)}</b><p>${esc(w)}</p></div>`).join("")}</div></td></tr>`).join("");
   const plainT = (x) => typeof x === "string" ? x : x.t || "", cellK = (x) => { const w = cellT(x), k = esc(plainT(x)); return w.startsWith(k) ? `<span class="tb-a">${k}</span>${w.slice(k.length)}` : `<span class="tb-a">${w}</span>`; };
