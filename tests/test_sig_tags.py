@@ -32,7 +32,7 @@ class SigTags(Built):
                 names = [t['n']['en'] for t in g['t'] if t['n']]
                 self.assertEqual(len(names), len(set(names)))
                 if sets:
-                    rank = SIG.ROLE_ORDER.index
+                    rank = lambda r: SIG.ROLE_ORDER.index('proposed' if r == 'candidate' else r)
                     self.assertEqual(rank(g['t'][0]['r']), min(rank(r['role']) for r in sets), 'the furthest along comes first')
                 if c['stage'] >= 4:
                     self.assertIn(g['t'][0]['r'], ('default', 'selectable'))
@@ -49,6 +49,7 @@ class SigTags(Built):
                 sig = h[h.index('id="ha-sig"'):]
                 heads = [plain(x) for x in re.findall(r'<dt[^>]*>(.*?)</dt>', sig[:sig.index('id="ha-', 20)], re.S)]
                 self.assertTrue(heads, c['id'])
+                self.assertNotRegex(h, r'已提出，未启用|Proposed, not enabled', (pre, c['id']))
                 self.assertNotIn(word[pre], heads, (pre, c['id']))
         for c in self.listed:  # and from stage 2 on it keeps the name
             if c['stage'] == 2:

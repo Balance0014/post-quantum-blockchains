@@ -777,7 +777,7 @@ test.describe('Phone first', () => {
     await expect(sheet).toHaveAttribute('role', 'dialog');
     await expect(sheet.locator('.keybar')).toHaveCount(0); // the colour legend is on the method page, not in the filters
     const b = sheet.locator('.fbtn[data-k="stage"][data-v="4"]');
-    await expect(b).toContainText(lang === 'zh' ? '4 · ' : '4 · Mainnet');
+    await expect(b).toContainText(lang === 'zh' ? /4\s*主网可选/ : /4\s*Mainnet opt-in/); // 0.7.63: the table's numbered circle, then the name
     const n = Number(await b.locator('.n').textContent());
     await b.click();
     await expect(sheet.locator('.fs-done')).toContainText(String(n));
