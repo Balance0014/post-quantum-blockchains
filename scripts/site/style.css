@@ -2312,7 +2312,7 @@ table.cmp thead th:first-child{width:190px}table.cmp tr.eq td{color:var(--ink-3)
 table.cmp thead th{font-size:var(--t-md);white-space:nowrap}
 table.cmp thead th a{display:inline-flex;gap:8px;align-items:center;color:var(--ink);text-decoration:none}
 table.cmp tbody th{width:10rem;font-size:var(--t-xs);letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--ink-3)}
-.cmp-s{display:block;margin-top:4px;font-size:var(--t-xs);color:var(--ink-3)}.cmp-s+.cmp-s{margin-top:8px}
+.cmp-s{display:block;margin-top:4px;font-size:var(--t-xs);color:var(--ink-3)}.cmp-s+.cmp-s{margin-top:8px}.cmp-w{font-size:var(--t-sm);color:var(--ink-2)}
 /* 0.7.63: red means an attack or a stop, green a chain that makes blocks; whether it can be used today is said in words */.cmp-use.uy{color:var(--accent-ink,var(--accent))}.cmp-use.um{color:var(--ink)}.cmp-use.un{color:var(--ink-2)}
 .fx-two{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4);margin-top:var(--sp-5)}
 .fx-two .card{padding:var(--sp-5);display:flex;flex-direction:column;gap:var(--sp-3);align-items:flex-start}
