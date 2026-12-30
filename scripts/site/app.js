@@ -6841,9 +6841,10 @@ function initFeel() {
   const show = (a, how) => { if (!a || (toc.scrollWidth <= toc.clientWidth && toc.scrollHeight <= toc.clientHeight)) return;
     const r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
     toc.scrollTo({ left: toc.scrollLeft + r.left - t.left - (t.width - r.width) / 2, top: toc.scrollTop + r.top - t.top - (t.height - r.height) / 2, behavior: how }); };
-  const spy = () => { let i = 0; /* the last section whose heading has come up to where a tap on its entry would put it */
-    const y = secs.map((x) => (x ? x.getBoundingClientRect().top : Infinity)), line = parseFloat(getComputedStyle(one).scrollMarginTop) + 40;
+  const spy = () => { let i = 0; /* the last section whose heading has come up to the reading line */
+    const y = secs.map((x) => (x ? x.getBoundingClientRect().top : Infinity)), dock = parseFloat(getComputedStyle(one).scrollMarginTop), line = Math.max(dock + 40, innerHeight / 3); /* 0.7.62: or into the top third of the screen: at 188 px of 900 "What happened recently" was read and the entry before it was lit */
     y.forEach((t, k) => { if (t <= line) i = k; });
+    const put = y.findIndex((t) => t >= dock - 4 && t <= dock + 40); if (put >= 0) i = put; /* its heading is where a tap puts it: a short section keeps the mark though the next heading shows below it */
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) { const h = secs.findIndex((x) => x && x.id === decHash(location.hash.slice(1))); /* the end of the page: the short section asked for, else the last */
       i = h >= i && h >= 0 && y[h] < innerHeight ? h : secs.length - 1; }
     if (i === was) return;
