@@ -2882,8 +2882,8 @@
    },
    "undated": {
     "2": {
-     "en": "No separate proposal; the code went to the testnet.",
-     "zh": "没有单独的提案，代码直接上了测试网。"
+     "en": "We found no separate proposal; the code went to the testnet.",
+     "zh": "没找到单独的提案，代码直接上了测试网。"
     }
    }
   },
