@@ -6,7 +6,7 @@ Each release opens with a short summary; the details follow.
 
 Data only. Bittensor's mainnet runs again. No chain's stage changes.
 
-- Bittensor: it stopped on 30 December at block 9,833,943 (06:22 UTC); holders' transactions got into blocks again from 17:33 UTC that day. The key attached to six accounts without an account signature was removed from them, and switching keys with a proof is turned off. Four accounts have a post-quantum key on record, down from nine.
+- Bittensor: it stopped on 30 December at block 9,833,943 (06:22 UTC); holders' transactions got into blocks again from 17:32 UTC that day. The key attached to six accounts without an account signature was removed from them, and switching keys with a proof is turned off. Four accounts have a post-quantum key on record, down from nine.
 
 ## 0.7.60 — December 30, 2026
 
