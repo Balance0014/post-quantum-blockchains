@@ -118,6 +118,9 @@ def top_of(page):
             for x in kids(n):
                 if x['a'].get('id') == 'd-prog':
                     break
+                if 'was' in cls(x):  # 0.7.61: the old address of a block with nothing to say on this page: it holds nothing and takes no room
+                    assert x['tag'] == 'span' and not kids(x), x
+                    continue
                 out.append(name_of(x))
         elif 'crumb' in cls(n) or 'cnav' in cls(n):
             continue

@@ -5,6 +5,7 @@ import json
 import re
 import struct
 from datetime import date, datetime, timezone
+from html import unescape
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -1290,9 +1291,23 @@ def retired_hits(strings,terms,where):
     out=[]
     for s in strings:
         for t in terms:
+            if t['match']=='page':  # looked for in the built pages (page_hits)
+                continue
             if (s==t['term']) if t['match']=='exact' else (t['term'] in s):
                 out.append(f"{where}: retired wording \"{t['term']}\"; now \"{t['now']}\" (data/retired-terms.json)")
     return out
+
+def page_text(html):
+    """The words a reader sees on a page, one line a piece; what stands in an attribute (a tip, a label) is left out."""
+    t=re.sub(r'(?s)<(script|style|template|noscript)\b.*?</\1>',' ',html[html.find('<body'):] if '<body' in html else html)
+    t=re.sub(r'</(?:p|li|dd|dt|div|h\d|tr|td|th|section|summary|figcaption|blockquote)>|<br ?/?>','\n',t)
+    return re.sub(r'[ \t]+',' ',unescape(re.sub(r'<[^>]+>','',t)).replace('\u00a0',' '))
+
+def page_hits(html,terms,where):
+    """0.7.61: retired sentences on a built page: the terms marked "page", and the patterns of match "page"."""
+    text=page_text(html)
+    return [f"{where}: retired wording \"{t['term']}\"; now \"{t['now']}\" (data/retired-terms.json)" for t in terms
+            if (re.search(t['term'],text) if t['match']=='page' else t.get('page') and t['term'] in text)]
 
 def json_strings(x):
     if isinstance(x,str):
@@ -1322,7 +1337,8 @@ def wording_errors(root=ROOT):
             out+=retired_hits(strings,terms,rel)
     for p in sorted((root/'data').rglob('*.json')):
         if p.name!='retired-terms.json':
-            out+=retired_hits(json_strings(json.loads(p.read_text(encoding='utf-8'))),terms,p.relative_to(root).as_posix())
+            rel=p.relative_to(root).as_posix()  # the record of what a version changed names the old words; the built pages are read for them (page_hits)
+            out+=retired_hits(json_strings(json.loads(p.read_text(encoding='utf-8'))),[t for t in terms if not (t.get('page') and rel.startswith('data/changes/'))],rel)
     out+=zh_quote_errors(root)
     return sorted(set(out))
 

@@ -1053,7 +1053,7 @@ def limits_text(v, lang):
     return t if lang == 'zh' else re.sub(r'(?<![\w/.-])\d{4}-\d\d-\d\d(?![\w/]|-\w)', lambda m: S._day(m.group(), 'en'), t)
 
 
-LIMITS_H = {'en': 'Caveats we found', 'zh': '核对时发现的限制'}  # the heading over a chain's `note`, as on its page (nt_h in site/app.js)
+LIMITS_H = {'en': 'Good to know', 'zh': '要留意的'}  # the heading over a chain's `note`, as on its page (nt_h in site/app.js)
 
 
 _XC_DOC = {}
@@ -1137,6 +1137,11 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
     # a source listed twice (a row moved into the evidence that was already cited) is shown once, with the label it had first
     seen_u = set()
     srcs = [dict(s, arc=archived(s['url'])) for s in srcs if not (s['url'] in seen_u or seen_u.add(s['url']))]
+    proves = PV.rows(c, (holders or {}).get(c['id']), STEPS.load()['chains'].get(c['id'], {}), ((load(EXTRA['econ'], None) or {}).get('chains') or {}).get(c['id']), [s['url'] for s in srcs])
+    looked = [dict(x, arc=archived(x['url'])) for x in PV.searched(c, still_nothing(c))] if c['stage'] == 0 else []
+    gone = {u for r in proves if r['g'] == 'none' for u in r['urls']} | {x['url'] for x in looked}
+    srcs = [s for s in srcs if s['url'] not in gone]
+    at = {s['url']: i for i, s in enumerate(srcs)}
     bsrc = basis_source(c, projects, sources)
     bgrade = next((m.get('grade', 'primary') for m in c.get('milestones', []) if m.get('source_url') == bsrc), 'primary')
     since = c.get('pq_mainnet_since')
@@ -1148,9 +1153,9 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'icon': (ICONS / f"{c['id']}.png").exists(),
         # zh_aliases (双语审稿 12-10): Chinese names no longer shown (瑞波币, 艾达币) still find the chain in every search box
         'aliases': (c.get('aliases') or []) + [a for a in c.get('zh_aliases') or [] if a not in (c.get('aliases') or [])], 'pinyin': c.get('pinyin') or [], 'formerly': c.get('formerly'),
-        # J3: for stages 0 and 1, where we looked and found nothing (our dated, sourced checks marked nothing_found);
+        # 0.7.61: a chain at stage 0 lists the places we looked in, by name (scripts/proves.py searched); from stage 1 on they are in the data only.
         # 0.7.32: not a check that a later step on the same page has overtaken
-        'looked': [{'date': x.get('date'), 'en': x.get('name'), 'zh': x.get('zh'), 'url': x.get('source_url')} for x in still_nothing(c)] if c['stage'] <= 1 else [],
+        'looked': looked,
         'group': group_of(c, rank), 'category': category_of(c), 'rank': rank, 'stage': c['stage'], 'algo': c['algo'], 'chips': [k for k in c['algo_chips'] if k != 'broken'], 'oldk': 'broken' in c['algo_chips'], 'fam': families(c), 'sfam': SIG.families_of(c) or ['none'], 'sfro': SIG.family_roles(c), 'pfam': sig_families(c), 'srole': scheme_roles(c), 'ssf': ss_filter(c),
         'consensus': c.get('consensus'), 'holder': c['holder_can_use_today'], 'note': c.get('note'), 'four': c.get('four'),
         'latest': ours['latest'],
@@ -1191,7 +1196,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
        
         'unverified': c.get('unverified', []),
         'sources': [dict(s, who=PV.who(s['url'])) for s in srcs],
-        'proves': [{**{k: r[k] for k in ('g', 'en', 'zh')}, 'u': [[s['url'] for s in srcs].index(u) for u in r['urls']]} for r in PV.rows(c, (holders or {}).get(c['id']), STEPS.load()['chains'].get(c['id'], {}), ((load(EXTRA['econ'], None) or {}).get('chains') or {}).get(c['id']), [s['url'] for s in srcs])],
+        'proves': [{**{k: r[k] for k in ('g', 'en', 'zh')}, 'u': [at[u] for u in r['urls'] if u in at]} for r in proves if any(u in at for u in r['urls'])],
         'flags': evidence_flags(c, schemes(c), block, xchk, rank),
         'supply': c.get('supply'),
         'intro': c.get('intro'), 'intro_sources': c.get('intro_sources') or [],

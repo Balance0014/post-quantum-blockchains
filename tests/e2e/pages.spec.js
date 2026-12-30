@@ -112,10 +112,10 @@ test.describe('Chain pages', () => {
       await openEverything(page); // 0.7.29: the block time and the check day are in the chain's Basics, a closed fold
       const body = await page.locator('main').innerText();
       expect(body, 'no "minutes ago" for a block').not.toMatch(/\d+ min (old|ago)|\d+\s分钟前/);
-      expect(body).toContain(b.time_utc.slice(11, 16) + ' UTC');
-      const d = (b.queried_at_utc || net.checked_at_utc).slice(0, 10), [y, m, dd] = d.split('-');
+      const d = b.time_utc.slice(0, 10), [y, m, dd] = d.split('-');
       const en = `${+dd} ${'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[m - 1]} ${y}`; // rule H: English pages write "2 Dec 2026"
-      expect(body).toMatch(new RegExp(`checked on ${en}|查询于\\s${d}`));
+      expect(body, 'the block and its own day, once').toMatch(new RegExp(`#${b.height.toLocaleString('en-US')}\\s?[（(](?:${en}|${d})[)）]`));
+      await expect(page.locator(`#d-bg .kv-stack [data-tip*="${b.time_utc.slice(11, 16)} UTC"]`), 'its hour is behind the ⓘ (0.7.61)').toHaveCount(1);
     }
   });
 
@@ -779,10 +779,10 @@ test.describe('404 page', () => {
 
 test.describe('Lists of X posts say each thing once', () => {
   for (const path of ['chains/bitcoin/', 'chains/ethereum/', 'x/']) {
-    test(`/${path}: "X post checked" at most once per list, and a person's role once per run of their posts`, async ({ page, u, lang }) => {
+    test(`/${path}: no check date of ours beside the posts, and a person's role once per run of their posts`, async ({ page, u, lang }) => {
       await page.goto(u(path));
-      const word = lang === 'zh' ? 'X 帖核对' : 'X post checked'; // 12-03: each kind of date has its own name
-      // 0.7.31 (P216): /x/ lists the posts as cards under a heading per day; the check date stands once per month, a run is within a day
+      const word = lang === 'zh' ? '帖(?:多数在 \\S+ )?核对' : 'posts? (?:mostly )?checked'; // 0.7.61: the day we opened a post is in the data and in the ⓘ by the title, no longer in the list
+      // 0.7.31 (P216): /x/ lists the posts as cards under a heading per day; a run is within a day
       const r = await page.evaluate((word) => [...document.querySelectorAll('ol.xl, .xmon ol.upds')].map((ol) => {
         const box = ol.closest('.xmon') || ol.parentElement, n = (box.textContent.match(new RegExp(word, 'g')) || []).length;
         const li = [...ol.children].filter((x) => x.querySelector('.xh, .upd-w')).map((x) => ({ who: (x.querySelector('.xh b, .upd-w b') || {}).textContent, c: x.dataset.c,
@@ -792,7 +792,7 @@ test.describe('Lists of X posts say each thing once', () => {
         return { n, rep };
       }), word);
       expect(r.length).toBeGreaterThan(0);
-      expect(r.filter((x) => x.n > 1), 'lists with the check date more than once').toEqual([]);
+      expect(r.filter((x) => x.n), 'lists with a check date').toEqual([]);
       expect(r.filter((x) => x.rep), 'a role repeated on the next post by the same person').toEqual([]);
     });
   }
@@ -997,7 +997,7 @@ test.describe('Warning labels', () => {
     expect(top).not.toMatch(/broken|caveat|攻破|需要注意/i);
     await expect(page.locator('table.sigtab tr.sig-r', { hasText: /Rainbow(?: 彩虹)?\(16,32,32,32\)/ }).locator('xpath=self::tr | following-sibling::tr[1]').filter({ hasText: /2022/ })).not.toHaveCount(0);
     await openEverything(page);
-    await expect(page.locator('#d-bg .ln-independent')).toHaveText(/single source|只有一个来源/);
+    await expect(page.locator('#d-bg .ln-independent')).toHaveText(/Block data can be checked in only one place|Block data comes only from .+|区块数据只在一处能查到|区块数据只有.+能查到/);
     await page.goto(u('#chains?view=broken'));
     await expect(page.locator('#tbody tr.row')).toHaveCount(1);
     await expect(page.locator('#tbody tr.row')).toHaveAttribute('data-id', 'raqcoin');
@@ -1111,7 +1111,7 @@ test.describe('Chain timelines', () => {
       await page.goto(u(`chains/${id}/`));
       await expect(page.locator('#d-prog .section-h .note-small:not(.sp-hold)'), id).toHaveCount(0);
       await expect(page.locator('#d-prog'), id).not.toContainText(/in the last 90 days|近\s90\s天已录入/);
-      const order = await page.locator('#d-prog').evaluate((s) => { const t = s.querySelector('.tlbox, .tl-nothing'), x = s.querySelector('.xtalk');
+      const order = await page.locator('#d-prog').evaluate((s) => { const t = s.querySelector('.tlbox'), x = s.querySelector('.xtalk');
         return !t || !x || !!(t.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING); });
       expect(order, `${id}: X block after the timeline`).toBe(true);
     }
@@ -1121,7 +1121,7 @@ test.describe('Chain timelines', () => {
     for (const id of ['bitcoin', 'ethereum', 'raqcoin']) {
       await page.goto(u(`chains/${id}/`));
       const bad = await page.locator('#d-prog li.tl').evaluateAll((ls) => ls.filter((li) => { const d = li.querySelector('.tl-d'), t = d ? d.textContent : '';
-        return !li.querySelector('.txt').textContent.trim() || d && (d.open || /(Status: |状态：)(Merged|Released|Live|Running|Testnet|Published|Live on mainnet|Live on testnet|Public)\s*(·|$)/i.test(t)); }).map((li) => li.textContent.slice(0, 80)));
+        return !li.querySelector('.txt').textContent.trim() || d && (d.open || /(Status: |状态：)/.test(t) || /^\s*[^·]+ · (Merged|Released|Live|Running|Testnet|Published|Live on mainnet|Live on testnet|Public)\s*(·|$)/i.test(t)); }).map((li) => li.textContent.slice(0, 80)));
       expect(bad, id).toEqual([]);
     }
   });

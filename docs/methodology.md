@@ -20,7 +20,7 @@ Listing is free, is not for sale and is not a recommendation or a rating. The sa
 2. <!--r:test-code.en-->The node code is public, so anyone can run a node and check.<!--/r-->
 3. <!--r:test-days.en-->Mainnet has run for 90 days in a row. If mainnet starts again from a new genesis block, the count starts again too.<!--/r-->
 
-Listing doesn’t require independent evidence, disclosure of who’s responsible or of presale and team token allocations, or an audit. When one is missing, the chain's page shows a note: "Block data from a single source" (the block data has one source) or "Responsible party, presale or team coins not stated". Whoever submits on a project's behalf puts one line we give them (`pqb-verify-<issue number>`) on the project's website or in its official code repository; that decides only who may submit, never whether a project is listed.
+Listing doesn’t require independent evidence, disclosure of who’s responsible or of presale and team token allocations, or an audit. When one is missing, the chain's page shows a note: "Block data can be checked in only one place" (or, where that place is the project's own node or explorer, that it comes only from there) or "Responsible party, presale or team coins not stated". Whoever submits on a project's behalf puts one line we give them (`pqb-verify-<issue number>`) on the project's website or in its official code repository; that decides only who may submit, never whether a project is listed.
 
 **Declined at once**, any one of these:
 

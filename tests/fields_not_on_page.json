@@ -23,7 +23,7 @@
   },
   "chains.code.note": {
    "missing": 12,
-   "why": "Its facts are sentences of the `note` of the chain, in the fold \"Caveats we found\"; the field itself is our record."
+   "why": "Its facts are sentences of the `note` of the chain, in the list \"Good to know\"; the field itself is our record."
   },
   "chains.consensus": {
    "missing": 10,
@@ -67,7 +67,7 @@
   },
   "chains.listing.note": {
    "missing": 11,
-   "why": "Its facts are sentences of the `note` of the chain, in the fold \"Caveats we found\"; the field itself is our record."
+   "why": "Its facts are sentences of the `note` of the chain, in the list \"Good to know\"; the field itself is our record."
   },
   "chains.milestones[].group": {
    "missing": 15,
@@ -87,7 +87,7 @@
   },
   "chains.no_team_note": {
    "missing": 1,
-   "why": "Its facts are sentences of the `note` of the chain, in the fold \"Caveats we found\"; the field itself is our record."
+   "why": "Its facts are sentences of the `note` of the chain, in the list \"Good to know\"; the field itself is our record."
   },
   "chains.pq_mainnet_since.event": {
    "missing": 49,

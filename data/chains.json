@@ -25305,7 +25305,7 @@
    },
    "stage_basis": {
     "en": "No post-quantum research, roadmap or proposal appears in KCC's KIPs or node repository.",
-    "zh": "KCC 的提案仓库（KIPs）和节点代码库中，都没有抗量子研究、路线图或提案。"
+    "zh": "KCC 的提案仓库（KIPs）和节点代码库里都没有抗量子研究、路线图或提案。"
    },
    "latest_step": {
     "date": "2026-12-24",
@@ -25732,7 +25732,7 @@
    },
    "stage_basis": {
     "en": "Gate's repository for node releases and its public docs show no post-quantum research, roadmap or proposal; the node's source code is not published.",
-    "zh": "Gate 发布节点程序的仓库和公开文档里，没有抗量子研究、路线图或提案；节点源代码没有公开。"
+    "zh": "Gate 发布节点程序的仓库和公开文档里没有抗量子研究、路线图或提案；节点源代码没有公开。"
    },
    "latest_step": {
     "date": "2026-12-24",
@@ -26888,18 +26888,10 @@
     "zh": "主网上目前无法使用抗量子签名；持币人的账户用的是和以太坊一类的传统签名。"
    },
    "agility": "unknown",
-   "note": {
-    "en": "A stage 0 rating reflects only what is public. It is not a judgment of the team's internal plans.",
-    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
-   },
    "four": {
     "today": {
      "en": "No post-quantum signing is available on mainnet; holders use the classical signatures of the chain's EVM-style accounts.",
      "zh": "主网上目前无法使用抗量子签名；持币人的账户用的是和以太坊一类的传统签名。"
-    },
-    "watch": {
-     "en": "A stage 0 rating reflects only what is public. It is not a judgment of the team's internal plans.",
-     "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
     },
     "can": {
      "en": "There is nothing to switch to yet, so there is no post-quantum step to take now.",
@@ -26912,7 +26904,7 @@
    },
    "stage_basis": {
     "en": "No post-quantum research, roadmap or proposal appears in Whitechain's code or docs.",
-    "zh": "Whitechain 的代码库和官方文档中，都没有抗量子研究、路线图或提案。"
+    "zh": "Whitechain 的代码库和官方文档里都没有抗量子研究、路线图或提案。"
    },
    "latest_step": {
     "date": "2026-11-27",
@@ -27021,8 +27013,8 @@
    },
    "agility": "unknown",
    "note": {
-    "en": "A stage 0 rating reflects only what is public. It is not a judgment of the team's internal plans. Its documentation also calls Proof of Meme (PoM) a consensus mechanism; blocks are made with a Proof of Authority algorithm by validators chosen from delegated stake.",
-    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。文档也把 Proof of Meme（PoM）称作共识机制；实际出块用权威证明算法，验证者按委托的质押选出。"
+    "en": "The documentation calls Proof of Meme (PoM) a consensus mechanism; blocks are made with a Proof of Authority algorithm by validators chosen from delegated stake.",
+    "zh": "官方文档把 Proof of Meme（PoM）称作共识机制；实际出块用权威证明算法，验证者按委托的质押选出。"
    },
    "four": {
     "today": {
@@ -27030,8 +27022,8 @@
      "zh": "主网上目前无法使用抗量子签名；持币人的账户用的是和以太坊一类的传统签名。"
     },
     "watch": {
-     "en": "A stage 0 rating reflects only what is public. It is not a judgment of the team's internal plans. Its documentation also calls Proof of Meme (PoM) a consensus mechanism; blocks are made with a Proof of Authority algorithm by validators chosen from delegated stake.",
-     "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。文档也把 Proof of Meme（PoM）称作共识机制；实际出块用权威证明算法，验证者按委托的质押选出。"
+     "en": "The documentation calls Proof of Meme (PoM) a consensus mechanism; blocks are made with a Proof of Authority algorithm by validators chosen from delegated stake.",
+     "zh": "官方文档把 Proof of Meme（PoM）称作共识机制；实际出块用权威证明算法，验证者按委托的质押选出。"
     },
     "can": {
      "en": "There is nothing to switch to yet, so there is no post-quantum step to take now.",
@@ -27044,7 +27036,7 @@
    },
    "stage_basis": {
     "en": "No post-quantum research, roadmap or proposal appears in MemeCore's node code or docs.",
-    "zh": "MemeCore 的节点代码库和官方文档中，都没有抗量子研究、路线图或提案。"
+    "zh": "MemeCore 的节点代码库和官方文档里都没有抗量子研究、路线图或提案。"
    },
    "latest_step": {
     "date": "2026-11-27",
@@ -27621,8 +27613,8 @@
    },
    "agility": "unknown",
    "note": {
-    "en": "A stage 0 rating reflects only what is public. It is not a judgment of the team's internal plans. No official block explorer was found.",
-    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。没有找到官方区块浏览器。"
+    "en": "No official block explorer was found.",
+    "zh": "没有找到官方区块浏览器。"
    },
    "four": {
     "today": {
@@ -27630,8 +27622,8 @@
      "zh": "Bitway 文档列出的 BTW 是 BNB Chain 和以太坊上的代币，那两条链的账户用 ECDSA 签名；它自己的链用 Cosmos SDK 的传统账户密钥。没有公开的抗量子选项。"
     },
     "watch": {
-     "en": "A stage 0 rating reflects only what is public. It is not a judgment of the team's internal plans. No official block explorer was found.",
-     "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。没有找到官方区块浏览器。"
+     "en": "No official block explorer was found.",
+     "zh": "没有找到官方区块浏览器。"
     },
     "can": {
      "en": "There is nothing to switch to yet, so there is no post-quantum step to take now.",
@@ -27644,7 +27636,7 @@
    },
    "stage_basis": {
     "en": "No post-quantum research, roadmap or proposal appears in Bitway's GitHub repositories.",
-    "zh": "Bitway 的 GitHub 代码库中，没有抗量子研究、路线图或提案。"
+    "zh": "Bitway 的 GitHub 代码库里没有抗量子研究、路线图或提案。"
    },
    "latest_step": {
     "date": "2026-12-26",
@@ -32366,7 +32358,7 @@
    "stage_label": "No public work",
    "stage_basis": {
     "en": "No post-quantum research, roadmap or proposal appears in the VeChain proposal repository, the node code or the documentation.",
-    "zh": "唯链的提案库、节点代码和官方文档中，都没有抗量子研究、路线图或提案。"
+    "zh": "唯链的提案库、节点代码和官方文档里都没有抗量子研究、路线图或提案。"
    },
    "algo": {
     "en": "No post-quantum account signatures yet",
@@ -32384,10 +32376,6 @@
     "zh": "协议层没有：官方文档没有提到任何抗量子签名选项。"
    },
    "agility": "unknown",
-   "note": {
-    "en": "A stage 0 rating reflects only what is public. It is not a judgment of the team's internal plans.",
-    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
-   },
    "latest_step": {
     "date": null,
     "text": "As of 2026-12-26, no public post-quantum work found in proposals or code. On 4 December VeChain's official account said the team was listing every place it uses cryptography, so that it knows what to upgrade.",
@@ -34082,7 +34070,7 @@
    "stage_label": "No public work",
    "stage_basis": {
     "en": "No post-quantum research, roadmap or proposal appears in the BitTorrent Chain node code, the Delivery layer, the documentation or the GitHub organization.",
-    "zh": "BitTorrent Chain 的节点代码、Delivery 层、官方文档和 GitHub 组织中，都没有抗量子研究、路线图或提案。"
+    "zh": "BitTorrent Chain 的节点代码、Delivery 层、官方文档和 GitHub 组织里都没有抗量子研究、路线图或提案。"
    },
    "algo": {
     "en": "No post-quantum account signatures yet",
@@ -34100,10 +34088,6 @@
     "zh": "协议层没有：官方文档没有提到任何抗量子签名选项。"
    },
    "agility": "unknown",
-   "note": {
-    "en": "A stage 0 rating reflects only what is public. It is not a judgment of the team's internal plans.",
-    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
-   },
    "latest_step": {
     "date": null,
     "text": "As of 2026-12-02, no public post-quantum work found. The last commit to the main node repository is from 2024-04, and to the Delivery repository from 2026-07.",
@@ -36164,7 +36148,7 @@
    "stage_label": "No public work",
    "stage_basis": {
     "en": "No post-quantum research, roadmap or proposal appears in Plasma's public documentation or in its GitHub organization.",
-    "zh": "Plasma 的公开文档和 GitHub 组织中，都没有抗量子研究、路线图或提案。"
+    "zh": "Plasma 的公开文档和 GitHub 组织里都没有抗量子研究、路线图或提案。"
    },
    "algo": {
     "en": "No post-quantum account signatures yet",
@@ -36183,8 +36167,8 @@
    },
    "agility": "unknown",
    "note": {
-    "en": "Plasma's MiCA white paper (June 2025) lists quantum computing as a technology risk and gives no plan. A stage 0 rating reflects only what is public. No public node repository was found.",
-    "zh": "Plasma 的 MiCA 白皮书（2025 年 6 月）把量子计算列为技术风险，没有给出方案。阶段 0 只反映公开信息。没有找到公开的节点代码库。"
+    "en": "Plasma's MiCA white paper (June 2025) lists quantum computing as a technology risk and gives no plan. No public node repository was found.",
+    "zh": "Plasma 的 MiCA 白皮书（2025 年 6 月）把量子计算列为技术风险，没有给出方案。没有找到公开的节点代码库。"
    },
    "latest_step": {
     "date": null,
@@ -37207,7 +37191,7 @@
    "stage_label": "No public work",
    "stage_basis": {
     "en": "No post-quantum research, roadmap or proposal appears in Beam's documentation or its GitHub organization.",
-    "zh": "Beam 的官方文档和 GitHub 组织中，都没有抗量子研究、路线图或提案。"
+    "zh": "Beam 的官方文档和 GitHub 组织里都没有抗量子研究、路线图或提案。"
    },
    "algo": {
     "en": "No post-quantum account signatures yet",
@@ -37226,8 +37210,8 @@
    },
    "agility": "unknown",
    "note": {
-    "en": "A stage 0 rating reflects only what is public. It is not a judgment of the team's internal plans. No node repository of Beam's own was found; the network runs on Avalanche's L1 stack.",
-    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。没有找到 Beam 自己的节点代码库；网络运行在 Avalanche 的 L1 技术栈上。"
+    "en": "No node repository of Beam's own was found; the network runs on Avalanche's L1 stack.",
+    "zh": "没有找到 Beam 自己的节点代码库；网络运行在 Avalanche 的 L1 技术栈上。"
    },
    "latest_step": {
     "date": null,
@@ -38610,7 +38594,7 @@
    "stage_label": "No public work",
    "stage_basis": {
     "en": "No post-quantum research, roadmap or proposal appears in SOON's documentation or GitHub organization.",
-    "zh": "SOON 的官方文档和 GitHub 组织中，都没有抗量子研究、路线图或提案。"
+    "zh": "SOON 的官方文档和 GitHub 组织里都没有抗量子研究、路线图或提案。"
    },
    "algo": {
     "en": "No post-quantum account signatures yet",
@@ -38629,8 +38613,8 @@
    },
    "agility": "unknown",
    "note": {
-    "en": "A stage 0 rating reflects only what is public. It is not a judgment of the team's internal plans. No public node repository was found; the docs name Docker images only.",
-    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。没有找到公开的节点代码库；文档只写了 Docker 镜像。"
+    "en": "No public node repository was found; the docs name Docker images only.",
+    "zh": "没有找到公开的节点代码库；文档只写了 Docker 镜像。"
    },
    "latest_step": {
     "date": null,
@@ -39614,7 +39598,7 @@
    "stage_label": "No public work",
    "stage_basis": {
     "en": "No post-quantum plan for Theta itself in its docs, repositories or blog. Theta Labs pledged a roadmap; its CTO led a paper on attack costs, not a plan for Theta.",
-    "zh": "Theta 的官方文档、代码库和官方博客中，都没有针对 Theta 自身的抗量子计划。Theta Labs 承诺发布路线图；它的首席技术官牵头的论文只研究攻击成本，不是 Theta 的抗量子方案。"
+    "zh": "Theta 的官方文档、代码库和官方博客里都没有针对 Theta 自身的抗量子计划。Theta Labs 承诺发布路线图；它的首席技术官牵头的论文只研究攻击成本，不是 Theta 的抗量子方案。"
    },
    "algo": {
     "en": "No post-quantum account signatures yet",
@@ -39633,8 +39617,8 @@
    },
    "agility": "unknown",
    "note": {
-    "en": "Its CTO led a paper (September 2026) on what a quantum attack on Bitcoin and Ethereum would cost; it does not cover a defense for Theta. A stage 0 rating reflects only what is public.",
-    "zh": "首席技术官牵头的论文（2026 年 9 月）估算了攻击比特币和以太坊的成本，不涉及 Theta 的防护。阶段 0 只反映公开信息。"
+    "en": "Its CTO led a paper (September 2026) on what a quantum attack on Bitcoin and Ethereum would cost; it does not cover a defense for Theta.",
+    "zh": "首席技术官牵头的论文（2026 年 9 月）估算了攻击比特币和以太坊的成本，不涉及 Theta 的防护。"
    },
    "latest_step": {
     "date": "2026-12-09",
@@ -40434,7 +40418,7 @@
    "stage_label": "No public work",
    "stage_basis": {
     "en": "No post-quantum research, roadmap or proposal appears in the Stable documentation or its GitHub organization.",
-    "zh": "Stable 的官方文档和 GitHub 组织中，都没有抗量子研究、路线图或提案。"
+    "zh": "Stable 的官方文档和 GitHub 组织里都没有抗量子研究、路线图或提案。"
    },
    "algo": {
     "en": "No post-quantum account signatures yet",
@@ -40583,7 +40567,7 @@
    "stage_label": "No public work",
    "stage_basis": {
     "en": "No post-quantum plan or proposal for today's Fetch.ai network appears in its proposal repositories (FIPs), node code or documentation. The published plan is for ASI Chain, a separate future chain.",
-    "zh": "Fetch.ai 现有网络的提案库（FIPs）、节点代码和官方文档中，都没有抗量子计划或提案。已公布的计划针对的是 ASI Chain，那是另一条主网还没上线的链。"
+    "zh": "Fetch.ai 现有网络的提案库（FIPs）、节点代码和官方文档里都没有抗量子计划或提案。已公布的计划针对的是 ASI Chain，那是另一条主网还没上线的链。"
    },
    "algo": {
     "en": "No post-quantum account signatures yet",
@@ -40785,7 +40769,7 @@
    "stage_label": "No public work",
    "stage_basis": {
     "en": "No post-quantum research, roadmap or proposal appears in the Kite documentation or its GitHub organization.",
-    "zh": "Kite 的官方文档和 GitHub 组织中，都没有抗量子研究、路线图或提案。"
+    "zh": "Kite 的官方文档和 GitHub 组织里都没有抗量子研究、路线图或提案。"
    },
    "algo": {
     "en": "No post-quantum account signatures yet",
@@ -41473,8 +41457,8 @@
    "network": {
     "probe": null,
     "no_probe_reason": {
-     "en": "No machine-readable block endpoint found: the official explorer explorer.mercaturacore.com serves blocks only as HTML pages, and its one data endpoint reports hashrate and difficulty.",
-     "zh": "没有找到机器可读的出块接口：官方区块浏览器 explorer.mercaturacore.com 只以网页显示区块，唯一的数据接口只给出算力和难度。"
+     "en": "The official explorer shows the blocks on its pages only; its one data address gives hashrate and difficulty.",
+     "zh": "官方区块浏览器只在网页上显示区块，数据接口只给出算力和难度。"
     },
     "block_interval_s": 150,
     "block_interval_source": "https://github.com/Mercatura-Official/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/doc/mainnet-v1.0.0.md#L34",
@@ -42300,7 +42284,7 @@
    "stage_label": "No public work",
    "stage_basis": {
     "en": "No post-quantum research, roadmap or proposal appears in the Ritual documentation or its public GitHub repositories; accounts sign with secp256k1, and passkey transactions with P-256 or secp256k1.",
-    "zh": "Ritual 的官方文档和公开的 GitHub 代码库中，都没有抗量子研究、路线图或提案；账户用 secp256k1 签名，通行密钥交易用 P-256 或 secp256k1。"
+    "zh": "Ritual 的官方文档和公开的 GitHub 代码库里都没有抗量子研究、路线图或提案；账户用 secp256k1 签名，通行密钥交易用 P-256 或 secp256k1。"
    },
    "algo": {
     "en": "No post-quantum account signatures yet",
@@ -42318,10 +42302,6 @@
     "zh": "协议层没有：官方文档没有提到任何抗量子签名选项。"
    },
    "agility": "unknown",
-   "note": {
-    "en": "A stage 0 rating reflects only what is public. It is not a judgment of the team's internal plans.",
-    "zh": "阶段 0 只反映公开信息，不代表对团队内部计划的判断。"
-   },
    "latest_step": {
     "date": null,
     "text": "As of 2026-12-02, no public post-quantum work found. Ritual Chain (chain ID 784) pays gas in RITUAL and uses staked RITUAL for consensus.",
@@ -48662,8 +48642,8 @@
    "network": {
     "probe": null,
     "no_probe_reason": {
-     "en": "Every public node interface of Midnight mainnet needs a token, and the explorer shows blocks only in a browser. Read there on 24 December 2026: block 4,004,406.",
-     "zh": "Midnight 主网的公开节点接口都要令牌，区块浏览器只能用浏览器打开看。2026-12-24 在浏览器里读到第 4,004,406 个区块。"
+     "en": "Read there on 24 December 2026: block 4,004,406.",
+     "zh": "2026-12-24 在那里读到第 4,004,406 个区块。"
     },
     "block_interval_s": 6,
     "block_interval_source": "https://midnight.subscan.io/block",
@@ -51035,8 +51015,8 @@
    "network": {
     "probe": null,
     "no_probe_reason": {
-     "en": "No public JSON block API found; explorer.nexa.org shows blocks but returned HTTP 520 to some requests on 2026-12-24.",
-     "zh": "没有找到公开的出块数据接口；explorer.nexa.org 能看到区块，但 2026-12-24 部分请求返回 HTTP 520。"
+     "en": "It answered some requests with an error (HTTP 520) on 24 December 2026.",
+     "zh": "2026-12-24 它有时打不开（返回 HTTP 520）。"
     },
     "view_url": "https://explorer.nexa.org/"
    },
@@ -53504,8 +53484,8 @@
    "network": {
     "probe": null,
     "no_probe_reason": {
-     "en": "The project's own API returns the latest block (metachain block 46,695,404 read on 27 December 2026), but this site's checker has no reader for that format.",
-     "zh": "官方接口读得到最新区块（2026-12-27 读到元链第 46,695,404 个区块），但本站的检查程序还不会读这种格式。"
+     "en": "Read on 27 December 2026: metachain block 46,695,404.",
+     "zh": "2026-12-27 读到元链第 46,695,404 个区块。"
     },
     "block_interval_s": 0.6,
     "block_interval_source": "https://gateway.multiversx.com/network/config",
