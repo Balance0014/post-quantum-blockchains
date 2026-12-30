@@ -59,8 +59,8 @@
     "2": {
      "date": "2025-10-03",
      "url": "https://github.com/ethereum/EIPs/pull/8190",
-     "zh": "第一份验证 Falcon-512 签名的草案合并（EIP-7619）；排进 Hegotá 的 EIP-8141 在 2026 年 1 月跟上。",
-     "en": "The first draft for checking Falcon-512 signatures was merged (EIP-7619); EIP-8141, now scheduled for Hegotá, followed in January 2026."
+     "zh": "第一份验证 Falcon-512 签名的草案合并（EIP-7619）；排进 Bogotá 升级的 EIP-8141 在 2026 年 1 月跟上。",
+     "en": "The first draft for checking Falcon-512 signatures was merged (EIP-7619); EIP-8141, now scheduled for the Bogotá upgrade, followed in January 2026."
     }
    },
    "now": {
@@ -68,21 +68,21 @@
     "en": "Accounts can authorize transfers with leanSPHINCS signatures (draft EIP-8141), only on hegota-devnet-0, a test network for developers working on the Hegotá upgrade."
    },
    "need": {
-    "zh": "Hegotá 升级定下激活日期，先测试网、后主网",
-    "en": "An activation date for the Hegotá upgrade, first on the testnets, then on mainnet"
+    "zh": "Bogotá 升级定下激活日期，先测试网、后主网",
+    "en": "An activation date for the Bogotá upgrade, first on the testnets, then on mainnet"
    },
    "targets": [
     {
      "date": "2027-Q1",
      "due": "mainnet",
-     "zh": "Hegotá 升级上主网，账户可用抗量子签名（EIP-8141；基金会倾向目标，仍需核心开发者排期及测试网演练）",
-     "en": "Hegotá upgrade on mainnet, with post-quantum signatures for accounts (EIP-8141; Foundation preference, pending core-developer scheduling and testnet rehearsals)",
+     "zh": "Bogotá 升级上主网，账户可用抗量子签名（EIP-8141；12 月 29 日前叫 Hegotá；仍需核心开发者定日期及测试网演练）",
+     "en": "Bogotá upgrade on mainnet, with post-quantum signatures for accounts (EIP-8141; planned as Hegotá until 29 December; still needs a date from core developers and testnet rehearsals)",
      "set_by": "foundation",
      "url": "https://blog.ethereum.org/en/2026/12/08/pqai-2",
      "checked": true,
      "by": {
-      "zh": "以太坊基金会倾向，核心开发者还没定",
-      "en": "favoured by the Ethereum Foundation; core developers have not set it"
+      "zh": "以太坊基金会倾向；核心开发者的目标是 Q1 末到 Q2 初",
+      "en": "favoured by the Ethereum Foundation; core developers aim for the end of Q1 or early Q2"
      }
     },
     {

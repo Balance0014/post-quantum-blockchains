@@ -75,12 +75,12 @@
    "zh": "主网协议层暂无抗量子签名：普通外部账户（EOA）仍用 secp256k1 签名（智能合约账户可自行定义验签逻辑）。leanSPHINCS 签名目前只能在 hegota-devnet-0 上用，那是为 Hegotá 升级搭的开发网，不在 Sepolia 或 Hoodi 测试网上。"
   },
   "signal": {
-   "en": "Watch for an activation date for the Hegotá upgrade, first on Sepolia and Hoodi. The Ethereum Foundation favours mainnet in Q1 2027, Ethlabs set H1 2027 as its target for the base layer, and core developers have not set a date.",
-   "zh": "关注 Hegotá 升级确定激活日期，先是 Sepolia 和 Hoodi。以太坊基金会倾向于 2027 年 Q1 上主网，Ethlabs 把 2027 年 H1 定为基础层的目标，核心开发者还没有定日期。"
+   "en": "Watch for an activation date for the Bogotá upgrade, first on Sepolia and Hoodi. Core developers aim for the end of Q1 or early Q2 2027, Ethlabs set H1 2027 as its target for the base layer, and no date has been set.",
+   "zh": "关注 Bogotá 升级确定激活日期，先是 Sepolia 和 Hoodi。核心开发者的目标是 2027 年 Q1 末到 Q2 初，Ethlabs 把 2027 年 H1 定为基础层的目标，日期还没有定。"
   },
   "action": {
-   "en": "There is no post-quantum step to take now. ethereum.org says the aim is that you keep your account and switch how it is secured; the original key also has to be retired. Two changes that let an account retire that key are scheduled for Hegotá (EIP-7851, EIP-8151).",
-   "zh": "目前不用做什么。ethereum.org 说，目标是账户不变、只换保护账户的办法，原来的旧密钥也必须停用。已排进 Hegotá 的两项改动（EIP-7851、EIP-8151）能让账户停用旧密钥。"
+   "en": "There is no post-quantum step to take now. ethereum.org says the aim is that you keep your account and switch how it is secured; the original key also has to be retired. Two changes that let an account retire that key are scheduled for the Bogotá upgrade (EIP-7851, EIP-8151).",
+   "zh": "目前不用做什么。ethereum.org 说，目标是账户不变、只换保护账户的办法，原来的旧密钥也必须停用。已排进 Bogotá 升级的两项改动（EIP-7851、EIP-8151）能让账户停用旧密钥。"
   },
   "stage": 3,
   "answer": {
