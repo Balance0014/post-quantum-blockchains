@@ -253,7 +253,9 @@ test.describe('Tap targets on a phone (12-16)', () => {
     const hrefs = await page.evaluate(() => [...document.querySelectorAll('a.pt')].filter((e) => e.offsetParent).map((e) => e.getAttribute('href')));
     for (const h of hrefs.slice(0, 40).filter((_, i) => i % 3 === 0)) {
       await page.goto(u('milestones/'));
-      const c = await page.locator(`a.pt[href="${h}"]`).first().evaluate((e) => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+      // two chains that started days apart stand 7 px apart: the page picks the dot nearest to the pointer once its script runs; before that the browser takes the one drawn on top
+      await expect(page.locator('html')).toHaveAttribute('data-app', 'ready');
+      const c = await page.locator(`a.pt[href="${h}"]`).first().evaluate((e) => { e.scrollIntoView({ block: 'center', behavior: 'instant' }); const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
       await page.mouse.click(c[0], c[1]);
       await expect(page, `a click on the dot for ${h}`).toHaveURL(new RegExp(`${h.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`));
     }

@@ -1317,6 +1317,7 @@ footer.site{contain-intrinsic-size:auto 280px}
 .dz-hits ul{padding-left:var(--sp-4)}
 .dz-counts{font-size:var(--t-md);padding:var(--sp-3) 0;border-block:1px solid var(--line);width:100%;max-width:none;box-sizing:border-box} /* 12-03: the rules above and below run the full width */
 .dz-std{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3)} /* FIPS 204, 205, 206 in one row; SP 800-208 below at full width */
+@media (min-width:901px){.dz-std .dz-card:not(.dz-wide){display:flex;flex-direction:column}.dz-std .dz-card:not(.dz-wide)>.dz-who{margin-top:auto}} /* the three teams and their links stand on one line */
 .dz-std .dz-wide{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;grid-auto-flow:column;column-gap:var(--sp-5)}
 @media (max-width:900px){.dz-std{grid-template-columns:minmax(0,1fr)}.dz-std .dz-wide{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}}
 .dz-card{padding:var(--sp-4);display:grid;gap:var(--sp-2);align-content:start}
@@ -1697,7 +1698,7 @@ section.arch-i{margin-block:var(--sp-6)}
 .att-day,.att-back{color:var(--ink-3);font-size:var(--t-sm)}.att-day{white-space:nowrap}.att-what{font-weight:600;min-width:0;line-height:1.4}
 .att-mult{display:grid;white-space:nowrap;grid-template-columns:minmax(0,1fr) minmax(4.6ch,max-content);align-items:center;gap:8px;font-size:var(--t-sm);font-variant-numeric:tabular-nums}.att-mult>i{height:8px;border-radius:4px;background:var(--sunk)}.att-mult i i{display:block;height:100%;border-radius:4px;background:var(--accent)}
 .att-ev-b{display:grid;gap:4px;min-width:0;padding:0 0 16px 40px}.att-ev-b p{margin:0}
-@media (max-width:640px){.att-hdr{display:none}:lang(zh) .att-day>.mono{margin-left:4px}.att-evs+.att-none{margin-bottom:var(--sp-5)}.att-mult{grid-template-columns:auto minmax(0,1fr) minmax(4.6ch,max-content)}.att-ev summary{grid-template-columns:28px auto minmax(0,1fr) 16px;gap:4px 8px}.att-ev summary .chev{grid-area:1/4}.att-what{grid-area:2/2/auto/5}.att-back{grid-area:3/2/auto/5}.att-n.now{justify-self:start}.att-ev-b{padding-left:36px}.att-evd{display:inline-block}}@media (max-width:400px){.att-mult{grid-area:3/2/auto/5}.att-back{grid-area:4/2/auto/5}} /* on a narrow phone the date and how many times the average do not fit in one line */
+@media (max-width:640px){.att-hdr{display:none}:lang(zh) .att-day>.mono{margin-left:4px}.att-evs+.att-none{margin-bottom:var(--sp-5)}.att-mult{grid-template-columns:auto minmax(0,1fr) minmax(4.6ch,max-content)}.att-ev summary{grid-template-columns:28px auto minmax(0,1fr) 16px;gap:4px 8px}.att-ev summary .chev{grid-area:1/4}.att-what{grid-area:2/2/auto/5}.att-back{grid-area:3/2/auto/5}.att-n.now{justify-self:start}.att-ev-b{padding-left:36px}.att-evd{display:inline-block}}@media (max-width:374px){.att-mult{grid-area:3/2/auto/5}.att-back{grid-area:4/2/auto/5}} /* on a narrow phone the date and how many times the average do not fit in one line */
 .att-q{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;padding:var(--sp-3);background:var(--sunk);border-radius:var(--r-md)}
 .att-key .att-k-flag,.att-n .att-k-flag{background:repeating-linear-gradient(45deg,var(--ink-2) 0 1.5px,transparent 1.5px 4px);box-shadow:inset 0 0 0 1px var(--line-2)}
 .att-key .att-k-run{border:1.5px dashed var(--ink-2)}
