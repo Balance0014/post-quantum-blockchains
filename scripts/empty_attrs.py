@@ -11,7 +11,7 @@ EMPTY = re.compile(r"""<[a-zA-Z][^<>]*?\s(action|formaction|href|src|srcset|post
 
 
 def faults(html):
-    return [m[0][-90:] for m in EMPTY.finditer(re.sub(r'<script\b.*?</script>', '', html, flags=re.S))]
+    return [m[0][-90:] for m in EMPTY.finditer(re.sub(r'<script\b.*?</script[^>]*>', '', html, flags=re.S | re.I))]
 
 
 def main(argv):
