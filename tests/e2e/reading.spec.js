@@ -55,7 +55,7 @@ test.describe('Room to read on a computer', () => {
   });
 
   test('The contents list stays on the screen and shows where the reader is, section by section', async ({ page, u }) => {
-    for (const p of ['method/', 'edge-cases/', 'chains/ethereum/']) {
+    for (const p of ['method/', 'questions/', 'chains/ethereum/']) {
       await page.goto(u(p));
       const ids = await page.locator('nav.toc a').evaluateAll((as) => as.map((a) => a.getAttribute('href').slice(1)));
       expect(ids.length).toBeGreaterThan(5);
@@ -150,7 +150,7 @@ test('No sideways scroll on a page with contents, 320 to 1920 px', async ({ page
   test.setTimeout(240_000);
   for (const w of [320, 390, 640, 768, 1024, 1099, 1100, 1280, 1920]) {
     await page.setViewportSize({ width: w, height: 800 });
-    for (const p of ['method/', 'data/', 'edge-cases/', 'chains/ethereum/']) {
+    for (const p of ['method/', 'data/', 'questions/', 'chains/ethereum/']) {
       await page.goto(u(p));
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `/${p} at ${w} px`).toBeLessThanOrEqual(0);
       const row = await page.evaluate(() => document.querySelector('nav.toc').getBoundingClientRect().height);

@@ -4586,6 +4586,8 @@ def main():
                 if sec.get('marks'):
                     sec['marks'] = [{'id': v['id'], 'name': v['name'], 'icon': v['icon']} for i in sec['marks'] for v in views if v['id'] == i]
                 for blk in sec['body']:
+                    if blk.get('table'):  # a row about a chain that has left the table (taken out, or pending again) goes with it
+                        blk['table']['rows'] = [row for row in blk['table']['rows'] if all(x['chain'] in by_id for x in row if isinstance(x, dict) and isinstance(x.get('chain'), str))]
                     for x in (x for row in (blk.get('table') or {}).get('rows', []) for x in row if isinstance(x, dict) and isinstance(x.get('chain'), str)):  # a chain of ours named by its id: its mark, its name, its page
                         x['chain'] = {'id': x['chain'], 'name': local(by_id[x['chain']]), 'icon': by_id[x['chain']]['icon'], 'own': True}
                     if isinstance(blk.get('list'), list):

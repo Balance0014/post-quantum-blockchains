@@ -157,7 +157,7 @@ p{margin:0}
 .fig-h{display:grid;gap:var(--sp-1);padding:var(--sp-5) var(--sp-5) 0}
 .fig-h h2,.fig-h h3{font-size:var(--t-lg);line-height:1.3}
 .fig-h p{font-size:var(--t-sm);color:var(--ink-2)}.mo-from{display:block;margin-top:2px}
-.cum-t{justify-self:start;border-collapse:collapse;margin-top:var(--sp-2);font-size:var(--t-sm)}.cum-t :is(th,td){padding:6px 0;border-top:1px solid var(--line-2);text-align:left;font-weight:400}.cum-t thead th{padding-top:0;border-top:0;color:var(--ink-3)}.cum-t :is(th,td):last-child:not(:first-child){padding-left:var(--sp-5);text-align:right}.cum-t td{font-weight:600;font-variant-numeric:tabular-nums}
+.cum-t{justify-self:start;border-collapse:collapse;margin-top:var(--sp-2);font-size:var(--t-sm)}.cum-t :is(th,td){padding:6px 0;border-top:1px solid var(--line-2);text-align:left;font-weight:400}.cum-t :is(th,td):last-child:not(:first-child){padding-left:var(--sp-5);text-align:right}.cum-t td{font-weight:600;font-variant-numeric:tabular-nums}
 .fig-b{padding:var(--sp-5);min-width:0;position:relative;isolation:isolate}
 .ld-grid{isolation:isolate}
 .fig-f{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--sp-2) var(--sp-4);padding:var(--sp-3) var(--sp-5);border-top:1px solid var(--line);font-size:var(--t-xs);color:var(--ink-3)}

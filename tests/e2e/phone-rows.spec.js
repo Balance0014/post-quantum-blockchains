@@ -13,8 +13,9 @@ const FOLDED = ['quantum-address-check/', 'ml-dsa/', 'quantum-threat/', 'edge-ca
 test.describe('a phone has its own layout', () => {
   test.beforeEach(({ page }) => test.skip((page.viewportSize() || {}).width > 760, 'phones only'));
 
-  for (const [slug, most] of Object.entries(LONGEST)) {
-    test(`/${slug} is no longer than ${most} screens`, async ({ page, u }) => {
+  for (const [slug, max] of Object.entries(LONGEST)) {
+    test(`/${slug} is no longer than ${max} screens`, async ({ page, u, lang }) => {
+      const most = lang === 'en' ? max * 1.1 : max; // the same text is about a tenth longer in English
       await open(page, u(slug));
       const n = await page.evaluate(() => { document.querySelectorAll('main details[open]').forEach((d) => { d.open = false; }); return document.documentElement.scrollHeight / 664; });
       expect(n, `${slug || 'home'} is ${n.toFixed(1)} screens long`).toBeLessThanOrEqual(most);

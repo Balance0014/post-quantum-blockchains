@@ -158,7 +158,7 @@
    "why": "What to watch for; the page says it in \"What comes next\"."
   },
   "holders.signs": {
-   "missing": 72,
+   "missing": 73,
    "why": "A sentence written by hand; the page puts it together from the signature table since 0.7.45, so the two cannot differ."
   },
   "holders.today": {

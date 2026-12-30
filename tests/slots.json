@@ -41,7 +41,7 @@
  "row | ha-sig | Public audit": "Post-quantum code runs, so a reader asks whether anyone audited it.",
  "row | ha-sig | Scheduled, not active yet": "The upgrade has a date; the signature works from then on.",
  "row | ha-sig | Standard and attacks": "A scheme is named: is it a standard, and is there a published attack.",
- "row | ha-sig | Testnet": "The scheme can be tried on a public test network.",
+ "row | ha-sig | Testnet": "The scheme can already be tried, before it reaches the main network.",
  "row | ha-sig | The project says": "The project names a scheme that nobody outside can read in code.",
  "row | ha-sig | Validators": "Validators sign with another scheme than holders do.",
  "row | ha-sig | Where it works": "The signature works in some wallets or contracts only, not everywhere.",
