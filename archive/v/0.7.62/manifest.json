@@ -144,9 +144,9 @@
   "x-posts-daily.csv"
  ],
  "sha256": {
-  "SHA256SUMS": "15305355b3c2d9914da0e6d9ec40b68dccbd70265afb2f2c7a3015a5376623c1",
+  "SHA256SUMS": "7a10f840a7827f652e75dfd4bcfc0fa1ef6e569ae829ed028c60fc66ad819cd6",
   "data/chains.csv": "a76b24cc49fe6cef9f19db913c18d3b4313ef7626239e3901dafccb5a2c10a0d",
-  "data/chains.json": "e69b533bd59cad7b6a6003a7d8648b0ac2f0742573e8ba0b5645cc96d0a91e81",
+  "data/chains.json": "0a32d03b720340f7a91ef56b593d549b5f22f3152a8c85e793cae6e7bad147c6",
   "data/chart-algorithm-map.csv": "825ddb40cc88ff2677b8d89a20f0beeb3c7ba33aa233a9a8e56b179ec51a095c",
   "data/chart-mainnet-since.csv": "a8774e8a2305e0428d707302cc158da6c16ab02f17d9a66dbdd65605643723d0",
   "data/chart-milestones-month.csv": "09fa5403e3acf59be3c3014e33d809894927efda8be45686a3eebb2df3689ecf",
