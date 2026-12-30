@@ -169,8 +169,8 @@ def who(u):
         return both('On-chain data', '链上数据')
     if re.match(r'(?:forum|gov|governance|research|community|discuss)\.', host) or host == 'delvingbitcoin.org' or '/t/' in path or 'groups.google' in host or 'mail' in host or 'reddit' in host:
         return both('Forum post', '论坛帖')
-    if 'apple.com' in host or 'play.google' in host:
+    if re.search(r'(?:^|\.)(?:apple\.com|play\.google\.com)$', host):
         return both('App store', '应用商店')
-    if host == 't.me' or host.startswith('blog.') or re.search(r'/(?:blog|news|post|posts|article|articles|announcements?)(?:/|$)', path) or 'medium.com' in host or 'substack' in host or 'mirror.xyz' in host:
+    if host == 't.me' or host.startswith('blog.') or re.search(r'/(?:blog|news|post|posts|article|articles|announcements?)(?:/|$)', path) or re.search(r'(?:^|\.)medium\.com$', host) or 'substack' in host or 'mirror.xyz' in host:
         return both('Announcement', '公告')
     return both('Website', '官网')

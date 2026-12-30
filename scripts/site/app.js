@@ -2187,7 +2187,7 @@ const sigTable = (c) => {
     const of = (i) => sigComboWord(rows[i]) ? names[i][0] : sigName(rows[i]), all = (n) => rows.every((_, i) => of(i) !== n || ix.includes(i)) && ix.filter((i) => of(i) === n).length > 1; return [...new Set(ix.map((i) => (all(of(i)) ? of(i) : names[i][0])))].join(NSEP); };
   /* the lines under the table: the facts about the same rows in one paragraph */
   const groups = new Map(); foot.forEach((f) => { const g = f.k === "hit" && f.v === esc(L("sigs_none")) && f.ix.length < rows.length && f.ix.length === facts.filter((x) => x.hit === f.v).length ? "none" : f.ix.length === rows.length ? "" : who(f.ix); groups.set(g, [...(groups.get(g) || []), g === "none" ? esc(L("std_none_o")) : f.v]); });
-  const dot = zh ? "。" : ". ", join = (xs) => xs.map((x, i) => x + (i < xs.length - 1 ? (/[。.]$/.test(x.replace(/<[^>]*>/g, "")) ? (zh ? "" : " ") : /<\/a>$/.test(x) ? " " : dot) : "")).join("");
+  const dot = zh ? "。" : ". ", join = (xs) => xs.map((x, i) => x + (i < xs.length - 1 ? (/[。.]$/.test(bareText(x)) ? (zh ? "" : " ") : /<\/a>$/.test(x) ? " " : dot) : "")).join("");
   const under = [...groups].sort((a, b) => (a[0] === "" ? 0 : a[0] === "none" ? 2 : 1) - (b[0] === "" ? 0 : b[0] === "none" ? 2 : 1)).map(([g, xs]) => `<p>${g && g !== "none" ? `<b>${g.split(NSEP).map(sigNm).join(zh ? "、" : ", ")}</b>${CO()}` : ""}${cutP(join(xs))}</p>`).join("");
   const bytes = rows.map(sigBytes), size = bytes.some((b) => b[0] || b[1]), H = L("sig_heads"); let last = "";
   const body = rows.map((r, i) => {
@@ -4119,7 +4119,7 @@ function usBox(c) {
   return wrap(`<p class="us-n"><b>${esc(N0(x.n))}</b> ${esc(x.n === 1 && lang !== "zh" ? T(x.what).replace(/^(address|account)(?:es|s) have/, "$1 has") : T(x.what))}</p>${bits.length ? `<p class="us-b">${esc(bits.join(" · "))}</p>` : ""}${chart}<p class="us-w">${esc(fmtDate(x.d))} · ${esc(T(x.how))}${lang === "zh" ? "" : " "}${esc(T(x.check))}</p><p class="us-s">${stepSrc(x.src, L("source"))} <a href="${blob("scripts/usage.py")}" target="_blank" rel="noopener">${esc(L("us_how"))}\u00a0↗</a></p>`);
 }
 /* 0.7.60: a paragraph a reader has to stop in is set in shorter ones, cut where a sentence ends (70 Chinese characters or 45 English words, scripts/density.py) */
-const cutP = (h) => { const zh = lang === "zh", size = (x) => { const t = x.replace(/<[^>]*>/g, ""); return zh ? (t.match(/[\u4e00-\u9fff]|[A-Za-z0-9][\w.,%’'-]*/g) || []).length : t.split(/\s+/).filter(Boolean).length; }, max = zh ? 68 : 43; /* a little under: a source link after it counts too */
+const cutP = (h) => { const zh = lang === "zh", size = (x) => { const t = bareText(x); return zh ? (t.match(/[\u4e00-\u9fff]|[A-Za-z0-9][\w.,%’'-]*/g) || []).length : t.split(/\s+/).filter(Boolean).length; }, max = zh ? 68 : 43; /* a little under: a source link after it counts too */
   if (size(h) <= max) return h;
   const at = (t, re) => t.replace(re, "$1\u0002").split("\u0002").filter((x) => x.trim()), out = [];
   /* at the end of a sentence; inside one, at its semicolons, only where it is too long by itself */
@@ -4472,6 +4472,8 @@ const dayHead = (d) => { if (d.length === 7) return L("um_nd")(ymLab(d)); /* kno
 const dayShort = (d) => d.length === 10 && d.slice(0, 4) === D.checked.slice(0, 4) ? (lang === "zh" ? d.slice(5) : `${+d.slice(8)} ${MON[d.slice(5, 7) - 1]}`) : fmtDate(d);
 /* the entry before it on the same day is by the same person about the same chain: who they are is said once */
 const again = (a, i) => i > 0 && !!a[i].x && !!a[i - 1].x && a[i - 1].who === a[i].who && a[i - 1].id === a[i].id;
+/* the words of a piece of our own markup, to count or compare them; never put back into a page */
+const bareText = (h) => h.split("<").map((x, i) => (i ? x.slice(x.indexOf(">") + 1) : x)).join("");
 const noStop = (t) => t.replace(/[。.]\s*$/, "");
 /* 0.7.39: "Proposal" beside "works on testnet" (BNB Chain, X Layer) needs the half sentence that says why (steps.contract_checks) */
 const conNote = (c, cls = "upd-con") => c && c.cchk && c.stage === 2 ? `<span class="${cls}">${esc(L({ accounts: "upd_con_a", testnet: "upd_con_t" }[c.cchk] || "upd_con"))}</span>` : "";

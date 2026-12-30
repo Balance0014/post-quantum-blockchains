@@ -40,7 +40,7 @@ class Steps(Built):
             c = {**c, 'steps': views[c['id']]['steps']}
             for lang, pre in LANGS.items():
                 h = self.html(f"{pre}chains/{c['id']}/index.html")
-                m = re.findall(r'<section class="steps" id="ha-plan"[^>]*><span id="d-hist"></span><h2>(.*?)</h2><ol class="wys">(.*?)</ol>(?:<p class="note-small">(?:(?!</p>).)*</p>)*</section>', h, re.S)
+                m = re.findall(r'<section class="steps" id="ha-plan"[^>]*><span id="d-hist"></span><h2>(.*?)</h2><ol class="wys">(.*?)</ol>(?:<p class="note-small">[^<]*(?:<(?!/p>)[^<]*)*</p>)*</section>', h, re.S)
                 self.at = f"/{pre}chains/{c['id']}/"
                 self.assertEqual(len(m), 1, 'one card of steps')
                 # the steps still ahead stand in the third section, what comes next

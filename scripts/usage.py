@@ -122,7 +122,7 @@ def xcoin():
 
 
 def tidecoin():
-    t = re.sub(r'<!--.*?-->', '', http('https://tidecoin.org/explorer/holders'))
+    t = re.sub(r'<!--.*?--!?>', '', http('https://tidecoin.org/explorer/holders'), flags=re.S)
     n = int(re.search(r'([\d,]+)\s+holders</span>', t).group(1).replace(',', ''))
     return {'n': n, 'height': int(http('https://explorer.tidecoin.org/api/getblockcount'))}
 
