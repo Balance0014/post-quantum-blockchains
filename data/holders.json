@@ -295,8 +295,8 @@
    "zh": "ECDSA（secp256k1）"
   },
   "when": {
-   "en": "No mainnet date. Target: proposal in Q1 2027, then testnet and mainnet releases.",
-   "zh": "主网没有日期。目标：2027 年第一季度出提案，之后是测试网和主网版本。"
+   "en": "No mainnet date. Target: a technical proposal in Q1 2027, with the mainnet release after it.",
+   "zh": "主网没有日期。目标：2027 年第一季度出技术提案，主网版本在那之后。"
   },
   "asks": [
    {

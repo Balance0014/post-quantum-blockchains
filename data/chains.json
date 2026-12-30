@@ -5570,8 +5570,8 @@
    ],
    "migration": {
     "value": "testnet",
-    "en": "No way to move on mainnet yet. On testnet an address keeps its address and adds the key; the team expects a technical proposal in Q1 2027, followed by testnet and mainnet releases.",
-    "zh": "主网还没有迁移办法。测试网上，地址不变、直接加密钥；团队预计 2027 年第一季度公布技术提案，之后是测试网和主网版本。",
+    "en": "No way to move on mainnet yet. On testnet an address keeps its address and adds the key; the team expects a technical proposal in Q1 2027, and a mainnet release after it.",
+    "zh": "主网还没有迁移办法。测试网上，地址不变、直接加密钥；团队预计 2027 年第一季度公布技术提案，主网版本在那之后。",
     "source_url": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/core-endpoint",
     "grade": "primary",
     "date": "2026-12-26"
