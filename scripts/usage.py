@@ -10,7 +10,7 @@ A number that is 0, or moves by more than half in a day, is held back and report
 
   python3 scripts/usage.py [--out data/usage.json] [--only zcash,qrl] [--report report.md]
 """
-import argparse, calendar, concurrent.futures, csv, datetime, gzip, html, io, json, os, re, sys, time, urllib.error, urllib.request
+import argparse, calendar, concurrent.futures, csv, datetime, gzip, html, io, json, os, re, time, urllib.error, urllib.request
 
 UA = 'pq-tracker-check/1.0'
 NOW = lambda: datetime.datetime.now(datetime.timezone.utc)
