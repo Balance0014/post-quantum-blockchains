@@ -3201,7 +3201,7 @@ html.js:not([data-app="failed"]) .page[data-v="s"] [data-rel]{display:none}
 /* 0.7.56: at a large text size the columns of these rows, set in em, were wider than the phone: one under another */
 @media (max-width:760px){html.bt :is(.tb-ad,.tb-ml,.tb-as) tr,html.bt:lang(zh) .tb-ml tr{display:block}html.bt .tb-ml tr td:last-child{text-align:left!important}}
 
-/* ---------- topics (0.7.59): cards with a cover, and each topic as an article ---------- */
+/* ---------- topics (0.7.60): cards with a cover, and each topic as an article ---------- */
 .tp-cv{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;border:1px solid var(--line)}
 .page.tpp .prose{gap:48px}.page.tpp .prose>#all{margin-bottom:-48px}.page.tpp .prose>h1{font-size:44px;line-height:1.2;letter-spacing:-.02em;max-width:none}
 .prose .tpc{list-style:none;margin:0;padding:0;max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 32px}.prose .tpc>li{max-width:none;display:grid;font-size:inherit}
@@ -3228,5 +3228,5 @@ html.js:not([data-app="failed"]) .page[data-v="s"] [data-rel]{display:none}
 @media (max-width:360px){html:not(:lang(zh)) .art .tb-ml tr{grid-template-columns:minmax(0,1fr) minmax(min-content,3.7em) 7.5em}} /* the narrowest phone: "Dilithium3" stays whole */
 @media (min-width:761px){.art .tb-ml th:first-child{width:25%}.art .tb-ml thead th:nth-child(2){width:27%}.art .tb-ml thead th:nth-child(3){width:15%}.art .tb-ml thead th:nth-child(4){width:21%}.art .tb-ml thead th:nth-child(5){width:12%}.art .tb-4 td:last-child a{white-space:nowrap}}
 @media (max-width:640px){.art-by{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;font-size:15px}.art .art-by .pg-date{font-size:15px}.art-by .art-m{grid-column:1}.art-by .pg-share{grid-column:2;grid-row:1/span 2}}
-/* a button pressed before the page's script has come: seen as pressed until it answers (0.7.59) */
+/* a button pressed before the page's script has come: seen as pressed until it answers (0.7.60) */
 .pq-w{opacity:.55}

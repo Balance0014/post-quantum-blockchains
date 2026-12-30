@@ -1578,7 +1578,7 @@ function chrome(view) {
     /* 0.7.56: the disclaimer and the listing rules left the menu; the footer holds both */
     ["about", [["about/", "nav_about"]]],
   ].map(([g, items]) => [g, items.concat(tpages(g).filter((x) => x.slug !== "quantum-address-check").map((x) => [x.slug + "/", null, x.nav])).filter(Boolean)]);
-  const here = (p) => !p.startsWith("#") && (view === p.replace(/\/(\?.*)?$/, "") || (p === "topics/" && !!D.doc && !!D.doc.topic)); /* 0.7.59: an article lights the entry of the list it is in */
+  const here = (p) => !p.startsWith("#") && (view === p.replace(/\/(\?.*)?$/, "") || (p === "topics/" && !!D.doc && !!D.doc.topic)); /* 0.7.60: an article lights the entry of the list it is in */
   const navA = ([p, k, raw]) => p.startsWith("#")
     ? `<a href="${href("")}${p}" data-sec="${p.slice(1)}">${esc(L(k))}</a>`
     : `<a href="${href(p)}"${here(p) ? ` aria-current="${p === "topics/" && view !== "topics" ? "true" : "page"}"` : ""}>${esc(raw || L(k))}</a>`;
@@ -2346,7 +2346,7 @@ const OPEN_M = new Set(["fig-stages", "fig-since"]); /* the first chart of the h
 /* a heading as HTML: "post-quantum" is not broken after its hyphen */
 const hT = (t) => esc(t).replace(/post-quantum/gi, '<span class="nb-w">$&</span>');
 /* what a chart's Share panel holds. A4: a home chart shares its own address (charts/<slug>/, which opens the chart here), whose preview image tells the
-   chart's numbers. 0.7.59: made again each time the panel opens (shareOpen): the picture is the chart on the screen, by night or by day and in the
+   chart's numbers. 0.7.60: made again each time the panel opens (shareOpen): the picture is the chart on the screen, by night or by day and in the
    range picked, and so are the link and the data */
 const FIG_NOW = { "fig-months": () => ({ csv: { all: "chart-milestones-year.csv", y2: "chart-milestones-month.csv", m3: "chart-milestones-week.csv" }[mrange], ...(mrange === "y2" ? {} : { url: `${D.site_url}milestones/#v?rng=${mrange}`, fn: `post-quantum-milestones-${mrange}${lang === "zh" ? "-zh" : ""}` }) }) };
 const chartShare = (id, say, csv, src) => ({ id, now: seenURL(id), say, url: FIG_SHARE[id] ? `${D.site_url}charts/${FIG_SHARE[id]}/` : `${D.site_url}${FIG_PAGE[id] || ""}#${id}`, cite: `${D.site_url}${FIG_PAGE[id] || ""}#${id}`, date: D.asof, csv, src, ...(FIG_NOW[id] ? FIG_NOW[id]() : {}) });
@@ -2366,7 +2366,7 @@ const CHART_ID = { "fig-stages": "C01", "fig-since": "C02", "fig-months": "C03",
 const SH = D.shots || null; /* {v, date, files}: the archived images of the current data version, when they match the data */
 const hasShot = (n) => !!(SH && SH.files.includes(n));
 const ICON_QUOTE = `<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 9.5h3.5V13H3zM3 9.5C3 6 4.5 4 7 3.5M9.5 9.5H13V13H9.5zM9.5 9.5c0-3.5 1.5-5.5 4-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
-/* 0.7.59: the picture the Share panel of a chart gives: the chart as the reader sees it (night or day, the range picked), drawn from the site itself at each
+/* 0.7.60: the picture the Share panel of a chart gives: the chart as the reader sees it (night or day, the range picked), drawn from the site itself at each
    deploy (scripts/archive.py draw_seen). The archived original stays the light one: it is what an ID printed on an image and a citation lead to */
 const SEEN_RNG = { "fig-months": () => mrange };
 const seenName = (id, theme, rng) => `${CHART_ID[id]}${rng ? "-" + rng : ""}-${theme}`;
@@ -2545,7 +2545,7 @@ function shareFile(p, im) {
   p._file = null;
   if (navigator.canShare && navigator.share && matchMedia("(pointer: coarse)").matches) picGet(im.src, `${p.dataset.fn}.png`, () => blobAt(im.src)).p.then((f) => { p._file = f; }).catch(() => {});
 }
-/* a chart drawn here for the panel is drawn by day for a reader who has the page by day (0.7.59); the card a link shows elsewhere is always the dark one */
+/* a chart drawn here for the panel is drawn by day for a reader who has the page by day (0.7.60); the card a link shows elsewhere is always the dark one */
 const byDay = () => (PRE || isDark() ? {} : { theme: "light" });
 /* a panel that depends on the page's state is written again as it opens */
 function shareFill(p, o) {
@@ -2703,7 +2703,7 @@ function buildShots() {
   /* each chart is captured on the page it lives on: the home page gives its charts and the share cards, the milestones
      page the charts listed in FIG_PAGE (scripts/site/shots.js visits both; scripts/archive.py checks every chart ID) */
   const ms = D.page === "milestones";
-  /* ?shot=1&seen=1: the charts as a reader has them on the screen, each by night and by day and in every range of its own (0.7.59); without it, the archived originals */
+  /* ?shot=1&seen=1: the charts as a reader has them on the screen, each by night and by day and in every range of its own (0.7.60); without it, the archived originals */
   const seen = /[?&]seen=1\b/.test(location.search), RNG = { "fig-months": ["all", "y2", "m3"] };
   const charts = Object.entries(CHART_ID).filter(([fid]) => !!FIG_PAGE[fid] === ms).flatMap(([fid, n]) => seen ? (RNG[fid] || [""]).flatMap((r) => ["dark", "light"].map((t) => [fid, n, seenName(fid, t, r), t, r])) : [[fid, n, n, "light", ""]]).map(([fid, n, file, theme, rng]) => {
     const f = document.getElementById(fid);
@@ -3756,7 +3756,7 @@ function renderHome() {
     const yr = e.target.closest("[data-yr]");
     if (yr) { pickList(yr, "[data-yr]", document.getElementById("yr-list"), () => yrList(yr.dataset.yr)); return; }
     const a = e.target.closest(".anchor");
-    if (a) { const id = a.dataset.anchor, qs = id === "chains" ? stateQS() : ""; const hash = "#" + id + (qs ? "?" + qs : ""); if (id === "chains" || !/^#(chains|v)\?/.test(location.hash)) history.replaceState(history.state, "", hash); /* 0.7.59: the filters and the order in the address stay: only the link copied is the section's */ TIP.copy(a, location.origin + location.pathname + hash, L("link_copied")); return; }
+    if (a) { const id = a.dataset.anchor, qs = id === "chains" ? stateQS() : ""; const hash = "#" + id + (qs ? "?" + qs : ""); if (id === "chains" || !/^#(chains|v)\?/.test(location.hash)) history.replaceState(history.state, "", hash); /* 0.7.60: the filters and the order in the address stay: only the link copied is the section's */ TIP.copy(a, location.origin + location.pathname + hash, L("link_copied")); return; }
     /* "Show all" expands in place; "Show fewer" folds the list and returns the reader to where they opened it */
     if (e.target.closest("#showall button")) {
       if (!expanded) { expanded = true; openY = document.querySelector("#showall button").getBoundingClientRect().top; const nv = [...document.querySelectorAll(".ledger tr.row")].filter((r) => r.getClientRects().length).length; renderTable(true); const r = document.querySelectorAll(".ledger tr.row")[nv]; /* the first row the cut had hidden */ if (r) r.querySelector("a").focus({ preventScroll: true }); }
@@ -4696,7 +4696,7 @@ function renderData() {
   chrome("data");
   const pick = [...D.pick].sort((a, b) => (a.rank || 9999) - (b.rank || 9999) || a.name.localeCompare(b.name));
   const first = pick[0], o = D.origin + D.base;
-  const file = (n, sub) => `<a class="file" href="${n.endsWith(".txt") ? (lang === "zh" ? D.base + "zh/" : D.base) /* 0.7.59: the same file as the card above links */ : D.base + "data/"}${n}"><span class="fn mono">${n}</span><span class="fs">${esc(sub)}</span></a>`;
+  const file = (n, sub) => `<a class="file" href="${n.endsWith(".txt") ? (lang === "zh" ? D.base + "zh/" : D.base) /* 0.7.60: the same file as the card above links */ : D.base + "data/"}${n}"><span class="fn mono">${n}</span><span class="fs">${esc(sub)}</span></a>`;
   /* a URL as a copyable block: a break may fall only after a "/", each segment (hyphens and all) stays whole, and the copied text is the plain URL */
   const urlCell = (u, k) => `<span class="urlbox"><span class="verb mono" translate="no">GET</span><code class="mono url" id="u-${k}">${((m) => (m ? [m[1], ...m[2].split("/")] : u.split("/")))(u.match(/^(https?:\/\/[^/]+)\/(.*)$/)).map((seg, i, a) => `<span class="useg">${esc(seg)}</span>${i < a.length - 1 ? "/<wbr>" : ""}`).join("")}</code><button type="button" class="btn sm" data-copy="u-${k}">${esc(L("copy"))}</button></span>`;
   const rows = (cols, rs, urls) => `<div class="scalebox"><table class="scale"><thead><tr>${cols.map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${rs.map(([a, b], k) => `<tr><td data-l="${esc(cols[0])}">${urls ? urlCell(a, k) : `<code class="mono">${esc(a)}</code>`}</td><td data-l="${esc(cols[1])}">${esc(b).replace(/`([^`]+)`/g, "<code>$1</code>")}</td></tr>`).join("")}</tbody></table></div>`;
@@ -5114,7 +5114,7 @@ function renderProse() {
     const first = t.rows.map((r, i) => !i || of1(r) == null || of1(r) !== of1(t.rows[i - 1])), last = (i) => { let j = i + 1; while (j < t.rows.length && !first[j]) j++; return j - i; };
     return `<table class="tb-f tb-${t.cols.length}${t.cls ? ` tb-${t.cls}` : ""}" role="table"><thead role="rowgroup"><tr role="row">${t.cols.map((h) => `<th role="columnheader" scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody role="rowgroup">${t.rows.map((r, n) => `<tr role="row"${first[n] && String(r[1]).length < 140 ? "" : ` class="${[first[n] ? "" : "tb-c", String(r[1]).length < 140 ? "" : "tb-w"].filter(Boolean).join(" ")}"`}${r[0].id ? ` id="${r[0].id}"` : ""}>${r.map((x, i) => i ? `<td role="cell"${mute.has(i) ? "" : ` data-l="${esc(t.cols[i])}"`}><div>${cellT(x)}</div></td>` : first[n] ? `<th role="rowheader" scope="row"${last(n) > 1 ? ` rowspan="${last(n)}"` : ""}>${cellT(x)}</th>` : "").join("")}</tr>`).join("")}</tbody></table>`;
   };
-  /* 0.7.59: /topics/: a card for each question; the whole card is the link. The covers are drawings of our own (scripts/covers.py) */
+  /* 0.7.60: /topics/: a card for each question; the whole card is the link. The covers are drawings of our own (scripts/covers.py) */
   const cover = (s) => s.replaceAll("%BASE%", D.base);
   const topics = (xs) => `<ul class="tpc">${xs.map((x) => `<li><a class="tpc-a" href="${esc(siteLink(x.href))}">${cover(x.cover)}<span class="tpc-k">${esc(x.k)}</span><h2>${esc(x.q)}</h2><p>${esc(x.a)}</p><span class="tpc-d">${esc(x.d)}</span></a></li>`).join("")}</ul>`;
   const byCoin = (b) => !b.ordered && b.list.length > 1 && b.list.every((x) => x.chain);
@@ -5646,7 +5646,7 @@ function renderMilestones() {
   });
   VSTEP.bind("run", "0", (v) => { const rm = document.querySelector("#app [data-run]"), box = document.getElementById("goal-rows"); if (rm && box && box.classList.contains("all") !== (v === "1")) rm.click(); });
   VSTEP.bind("rng", "y2", (v) => { const b = document.querySelector(`#app [data-rng="${CSS.escape(v)}"]`); if (b && b.getAttribute("aria-pressed") !== "true") b.click(); });
-  /* 0.7.59: a link shared from the chart in another range opens at the chart, unfolded, not at the top of the page */
+  /* 0.7.60: a link shared from the chart in another range opens at the chart, unfolded, not at the top of the page */
   if (VSTEP.get("rng") && !PLACE.pending) { const f = document.getElementById("fig-months"), b = f.querySelector(".mf-b"); f.classList.add("open"); if (b) b.setAttribute("aria-expanded", "true");
     showAt(f); }
 }
@@ -5699,7 +5699,7 @@ function scatterCount(p, mode) {
   if (mode === "main") return p.n_main;
   return p.n_all;
 }
-/* the same in share.py scatter_facts: the picture and the link of the group picked (0.7.59) */
+/* the same in share.py scatter_facts: the picture and the link of the group picked (0.7.60) */
 const scatterFacts = (mode) => ({ t: "scatter", n: D.scatter.groups[mode].drawn, ...(mode === "main" ? { m: "main" } : {}), pts: scatterPoints(mode).map((p) => ({ id: p.id, name: p.name, fam: p.family, pk: p.pk, sig: p.sig, n: scatterCount(p, mode), ids: (mode === "main" ? ["mainnet"] : ["mainnet", "verify", "proposal", "testnet"]).flatMap((k) => p.chains[k]) })) });
 const scatterShare = (mode, card) => { const path = `designers/share/sizes${mode === "all" ? "-all" : ""}/`, f = scatterFacts(mode), url = D.site_url + path;
   return { id: "sig-sizes", ico: L("share") + CO() + L("sz_h"), say: PQSay.of(f).post, url, date: D.asof, ...(card ? { card: ogOf(url), imageError: true } : { job: { kind: "scatter", size: "og", path, ...byDay(), f } }), fn: `post-quantum-signature-sizes${mode === "all" ? "-all" : ""}${lang === "zh" ? "-zh" : ""}` }; };
@@ -6999,7 +6999,7 @@ function tableShareOpts() {
   return { ...o, make, job: { kind: "view", size: "og", path: "view/", f }, say: PQSay.of(f).post };
 }
 SHARE_LIVE["sh-tb"] = tableShareOpts;
-/* where a filtered table is shared from: its own view page when one filter is on, else /view/?… with the filters as a query. 0.7.59: a list the reader
+/* where a filtered table is shared from: its own view page when one filter is on, else /view/?… with the filters as a query. 0.7.60: a list the reader
    put in another order is shared as the list itself, filters and order (those pages have an order of their own, and the order was lost on the way) */
 const SORTED = () => state.sort !== "default";
 function tableShareURL() {
@@ -7155,7 +7155,7 @@ function cmpSummary(skip = []) {
     <tbody>${cs.map((c) => `<tr${skip.includes(c.id) ? " hidden" : ""}><th scope="row"><a href="${chainURL(c.id)}">${chainIcon(c, 24)}${esc(name(c))}</a></th><td data-l="${esc(L("c_stage"))}">${badgeTerm(c.stage)}</td><td data-l="${esc(L("c_use"))}"><b class="cmp-use u${c.stage >= 4 ? "y" : c.stage === 3 ? "m" : "n"}">${esc(FACT.lead(c))}</b></td><td data-l="${esc(L("c_goal"))}">${cmpGoal(c)}</td></tr>`).join("")}</tbody></table></div>
     <details class="dsc cmp-more"><summary>${esc(L("cmp_pairs"))}${ICON_CHEV}</summary><p class="cmp-pairs">${pairs.map(([a, b]) => `<a href="${href(`compare/${a.id}-vs-${b.id}/`)}">${chainLab(a)}${lang === "zh" ? "&nbsp;对比&nbsp;" : "&nbsp;vs&nbsp;"}${chainLab(b)}</a>`).join(" ")}</p></details></section>`;
 }
-/* the address printed on a comparison's picture: the pair's own page when it has one, else these chains (0.7.59: it was /compare/, which opens the example) */
+/* the address printed on a comparison's picture: the pair's own page when it has one, else these chains (0.7.60: it was /compare/, which opens the example) */
 const cmpPath = (ids) => { const t = top20().map((c) => c.id); /* 0.7.46: the page of a pair is named in the order of rank, whichever coin was picked first */ return ids.length === 2 && ids.every((id) => t.includes(id)) ? `compare/${t.filter((id) => ids.includes(id)).join("-vs-")}/` : `compare/?c=${ids.map(mkShort.of).join(",")}`; };
 function renderCompare() {
   chrome("compare");
@@ -7194,7 +7194,7 @@ function renderCompare() {
   put("app", () => `<div class="page cmpp">
     ${D.pick ? `<div class="crumb"><a href="${href("")}#chains">← ${esc(L("vw_back"))}</a></div>` : ""}
     <header class="dhead"><h1>${esc(title)}</h1><p class="vw-d" data-desc>${esc(D.pick && cs.length === 2 ? L("cmp_pair_d")(cs[0], cs[1]) : L("cmp_lede"))}</p>
-      <div class="pg-share">${!ex && cs.length < 2 ? "" /* 0.7.59: one chain is no comparison yet; its link opened the example of three */ : shareMenu({ id: "cmp", label: L("sh_page"), url, date: D.asof, make: cs.length >= 2 && !ex ? `k=compare&s=pick&c=${ids.join(",")}` : "", ...(D.pick || ex || cs.length < 2 ? { card: ogOf(D.pick ? url : D.site_url + "compare/") } : { job: { kind: "compare", size: "og", path: cmpPath(ids), f: { t: "cmp", cs: cs.map(mini) } }, fn: "post-quantum-compare" + (lang === "zh" ? "-zh" : "") }), say: D.pick || ex || cs.length < 2 ? undefined : PQSay.of({ t: "cmp", cs: cs.map(mini) }).post })}${chg}</div></header>
+      <div class="pg-share">${!ex && cs.length < 2 ? "" /* 0.7.60: one chain is no comparison yet; its link opened the example of three */ : shareMenu({ id: "cmp", label: L("sh_page"), url, date: D.asof, make: cs.length >= 2 && !ex ? `k=compare&s=pick&c=${ids.join(",")}` : "", ...(D.pick || ex || cs.length < 2 ? { card: ogOf(D.pick ? url : D.site_url + "compare/") } : { job: { kind: "compare", size: "og", path: cmpPath(ids), f: { t: "cmp", cs: cs.map(mini) } }, fn: "post-quantum-compare" + (lang === "zh" ? "-zh" : "") }), say: D.pick || ex || cs.length < 2 ? undefined : PQSay.of({ t: "cmp", cs: cs.map(mini) }).post })}${chg}</div></header>
     ${picker}${table}
     <p class="note-small">${esc(L("cmp_note"))}${SEP(L("cmp_note"))}<a href="${href("fix/")}">${esc(L("fx_title"))}${SEP(L("fx_title"))}→</a></p>
   </div>`);
@@ -7761,7 +7761,7 @@ if (!PRE) { document.querySelectorAll('input:not([type]), input[type="search"], 
   /* the last button pressed (or select changed) from the first line of the page on, kept by page.html: done now, once, unless it is over 8 s old
      or the reader has moved the page since. 0.7.45: the page's own jump to a section (#chains) is not the reader's, and a button drawn again is found
      by its words, so the first press counts there too; links are never held (they work without the script) */
-  document.querySelectorAll(".pq-w").forEach((b) => b.classList.remove("pq-w")); /* 0.7.59: a button pressed before this script came looks pressed until now; day and night switched at once (page.html) */
+  document.querySelectorAll(".pq-w").forEach((b) => b.classList.remove("pq-w")); /* 0.7.60: a button pressed before this script came looks pressed until now; day and night switched at once (page.html) */
   const c = EARLY; delete window.pqC; /* read at the first line of this file: a button this script itself pressed since (a list opened again on Back) is not the reader's */
   if (c && Date.now() - c[1] < 8000) { const el = c[0].isConnected ? c[0] : [...document.querySelectorAll(c[0].tagName)].find((x) => x.cloneNode(false).outerHTML === c[2]);
     if (el && c[3]) el.dispatchEvent(new Event("change", { bubbles: true })); else if (el) el.click(); }

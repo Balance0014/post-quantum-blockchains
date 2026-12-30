@@ -93,7 +93,7 @@ def reached(v, r):
 def own_correction(v, h):
     """No step of the chain stands behind the change; only the rating changed (Quantaureum, 2 to 5 on 2026-12-17, live since September). Said by
     `chain_step`: false on the change in data/stage-history.json (build_site.py stage_history makes `own` of it; validate.py asks for the
-    field on every change). 0.7.59: it was read out of the sentence ("our error"), so Q-BitX, whose sentence said it in other words, counted as a new step."""
+    field on every change). 0.7.60: it was read out of the sentence ("our error"), so Q-BitX, whose sentence said it in other words, counted as a new step."""
     return bool(h.get('own'))
 
 
@@ -758,7 +758,7 @@ def prog_rows(v, lang):
 
 def scatter_facts(scatter, mode):
     """The size chart as its share picture tells it, in one of the two groups the page offers (scatterShare in scripts/site/app.js): 'main', the chains
-    that sign with one on mainnet, as the page opens; or 'all'. (0.7.59: the picture always held every chain and the link always opened the first group.)"""
+    that sign with one on mainnet, as the page opens; or 'all'. (0.7.60: the picture always held every chain and the link always opened the first group.)"""
     bags = ('mainnet',) if mode == 'main' else ('mainnet', 'verify', 'proposal', 'testnet')
     count = 'n_main' if mode == 'main' else 'n_all'
     return {'t': 'scatter', 'n': scatter['groups'][mode]['drawn'], **({'m': 'main'} if mode == 'main' else {}),

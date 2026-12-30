@@ -1,4 +1,4 @@
-// 0.7.59: what the Share panel gives is what the reader has on the screen. Every chart's picture was the light archived original at its first range,
+// 0.7.60: what the Share panel gives is what the reader has on the screen. Every chart's picture was the light archived original at its first range,
 // so a reader at night, or one looking at the last three months, saved and sent another picture than the one in front of them. For each chart and both
 // themes: the picture in the panel and the one under Download are dark by night and light by day; for the milestones chart in each range: the picture,
 // the data and the link are that range's, and the link opens at it.
@@ -14,7 +14,7 @@ const open = async (page, id) => {
   const got = await p.evaluate((e) => ({ img: e.querySelector('.sp-img img').src, dl: [...e.querySelectorAll('.sp-dl a')].map((a) => a.href), url: e.querySelector('[data-shu]').dataset.shu }));
   await page.keyboard.press('Escape'); return got;
 };
-// 0.7.59: the charts are found, not listed: every page of the sitemap (one of each kind) is read, and every Share button on it is a chart's unless it
+// 0.7.60: the charts are found, not listed: every page of the sitemap (one of each kind) is read, and every Share button on it is a chart's unless it
 // stands in LINK. Those give the card of a link, which is dark for everybody, as the one the reader's friend will see. A chart that comes later is in.
 const LINK = ['page', 'tb', 'cmp', 'chain', 'view'];
 
@@ -75,7 +75,7 @@ test('Before the page\'s script has come: day and night switch at once, and any 
   await expect(h, 'and it is not switched back').toHaveAttribute('data-theme', 'light'); await expect(page.locator('.pq-w')).toHaveCount(0); await expect(b).toHaveAttribute('aria-expanded', 'true');
 });
 
-// 0.7.59: the same for everything else the reader can switch before sharing
+// 0.7.60: the same for everything else the reader can switch before sharing
 const panel = async (page, scope) => {
   await page.locator(`${scope} .share-b`).first().evaluate((b) => b.click());
   const p = page.locator('.share-pop:not([hidden])'); await expect(p.locator('.sp-img')).toHaveAttribute('data-ready', '1', { timeout: 20_000 });

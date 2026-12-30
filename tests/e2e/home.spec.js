@@ -929,7 +929,7 @@ test.describe('All pages', () => {
     await page.goto(u('topics/'));
     await expect(page.locator('[aria-controls="ng-research"]')).toHaveAttribute('data-cur', '');
     await expect(page.locator('#ng-research [aria-current="page"]')).toHaveCount(1);
-    await page.goto(u('ml-dsa/')); // 0.7.59: an article of Topics lights the same entry as the list does
+    await page.goto(u('ml-dsa/')); // 0.7.60: an article of Topics lights the same entry as the list does
     await expect(page.locator('[aria-controls="ng-research"]')).toHaveAttribute('data-cur', '');
     await expect(page.locator('#ng-research [aria-current="true"]')).toHaveAttribute('href', new RegExp(`/${u('topics/')}$`));
     await page.goto(u(''));

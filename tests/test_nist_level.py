@@ -1,4 +1,4 @@
-"""0.7.59: a signature set stands at the category its standard gives it (Zano's and Hyperliquid's 128s read "NIST category 3" on the live page)."""
+"""0.7.60: a signature set stands at the category its standard gives it (Zano's and Hyperliquid's 128s read "NIST category 3" on the live page)."""
 import json
 import sys
 import unittest

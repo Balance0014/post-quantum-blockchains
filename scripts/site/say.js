@@ -53,7 +53,7 @@ const PQSay = (() => {
      data date), said with its date: for a chain it is line 2; for a list, a comparison or the overview it is the latest among them. The
      sentence comes from the data and names who did what; never "just" or "today": the date is the claim. No sentence, no news line. */
   const NEWS_LOW = /^(?:A|An|The|One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|After|On|All|New|Developers|Researchers|Validators|Experimental|Shielded)(?= )/;
-  const freshOf = (nw) => (nw && nw.d && nw[isZh() ? "zh" : "en"] ? z(`${date(nw.d)}，${nw.zh}`, `On ${date(nw.d)}, ${nw.en.replace(NEWS_LOW, (w) => w.toLowerCase()).replace(/ now(?= )/, "") /* 0.7.59: "On 6 December, Q-BitX now encrypts" had two times in it */}`) : "");
+  const freshOf = (nw) => (nw && nw.d && nw[isZh() ? "zh" : "en"] ? z(`${date(nw.d)}，${nw.zh}`, `On ${date(nw.d)}, ${nw.en.replace(NEWS_LOW, (w) => w.toLowerCase()).replace(/ now(?= )/, "") /* 0.7.60: "On 6 December, Q-BitX now encrypts" had two times in it */}`) : "");
   /* common words a news line may begin with: after "On 24 December, " they are written small (scripts/validate.py reads this list). Core is not one of them: it is also the name of a chain */
   /* a chain's post, in the owner's words (2026-12-17): the hook says who it is for and where the chain stands; the value is the chain's
      own plain line (data/share-lines.json, c.v) or, where there is none, the home page's own pair (up: k of the n major chains that
@@ -426,7 +426,7 @@ const PQSay = (() => {
     home: big, eco,
     chain: (f) => chain(f.c, f.up), cmp: (f) => compare(f.cs), view, list, group, des: designer, news,
     scatter: (f) => ({ tone: "v", h: z(`你的币签一笔交易，[公钥和签名有多大]？`, `How large is [your coin's] public key and signature?`),
-      sub: f.m === "main" ? z(`主网在用、公开了尺寸的 ${f.n} 条链`, `${f.n} chains using one on mainnet, with published sizes`) : z(`${f.n} 条链有公开尺寸数据`, `${f.n} chains with published sizes`), /* 0.7.59: the group picked on the page */
+      sub: f.m === "main" ? z(`主网在用、公开了尺寸的 ${f.n} 条链`, `${f.n} chains using one on mainnet, with published sizes`) : z(`${f.n} 条链有公开尺寸数据`, `${f.n} chains with published sizes`), /* 0.7.60: the group picked on the page */
       fig: { k: "scatter", pts: f.pts || [] },
       t: f.m === "main" ? z(`你的币签一笔交易，公钥和签名有多大？主网在用抗量子签名、公开了尺寸的 ${f.n} 条链，放在一张图上。`, `How large is your coin's public key and signature? Compare published sizes from the ${f.n} chains that use a post-quantum signature on mainnet.`)
         : z(`你的币签一笔交易，公钥和签名有多大？${f.n} 条链有公开尺寸数据，放在一张图上。`, `How large is your coin's public key and signature? Compare published sizes from ${f.n} chains.`),

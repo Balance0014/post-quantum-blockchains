@@ -132,7 +132,7 @@ class Fresh(unittest.TestCase):
         for lang in ('en', 'zh'):
             lt = S.latest_of(self.views, '2026-12-17', lang)
             self.assertIsNotNone(lt)
-            says = lt[lang] if lang == 'zh' else re.sub(r' now(?= )', '', lt[lang], count=1)  # 0.7.59: after "On 17 December, " its own "now" is left out
+            says = lt[lang] if lang == 'zh' else re.sub(r' now(?= )', '', lt[lang], count=1)  # 0.7.60: after "On 17 December, " its own "now" is left out
             p = say(lang, [{'t': 'home', 'maj': 1, 'n': 70, 'can': [], 'lt': lt}])[0]
             self.assertIn(day(lt['d'], lang), p)
             self.assertIn(says, p)
@@ -207,7 +207,7 @@ class Fresh(unittest.TestCase):
             self.assertIn(got.get(key, d), (d,), key)
 
     def test_a_change_of_our_rating_alone_is_never_news(self):
-        """0.7.59: told by `chain_step` in data/stage-history.json, not by words in its sentence. Q-BitX's change has the address of a dated
+        """0.7.60: told by `chain_step` in data/stage-history.json, not by words in its sentence. Q-BitX's change has the address of a dated
         entry of February, and its sentence never said "our error": it was counted as a step of 29 December."""
         own = {(v['id'], h['date']): v for v, h in self.rows() if S.own_correction(v, h)}
         said = json.loads((ROOT / 'data/stage-history.json').read_text(encoding='utf-8'))['changes']

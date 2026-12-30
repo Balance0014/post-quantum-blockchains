@@ -119,7 +119,7 @@ class AnswerPages(unittest.TestCase):
                     self.assertIn(f'og/{lang}/{slug}.png', og)
                     self.assertIn(f'href="{B.PUBLIC_BASE}{pre}{slug}/"', home[lang], 'linked from the home page')
                     self.assertIn(f'{O}{pre}{slug}/', (self.site / pre / 'llms.txt').read_text(encoding='utf-8'))
-                    # a dated "checked" line under the title, before the first section (0.7.59: with the minutes and Share, above the cover)
+                    # a dated "checked" line under the title, before the first section (0.7.60: with the minutes and Share, above the cover)
                     rest = h[h.index('<h1'):]
                     rest = rest[:rest.index('<h2')]
                     pd = re.search(r'<p class="pg-date">(.*?)</p>', rest, re.S)

@@ -346,7 +346,7 @@ test(`Every page people can share has "Share" after its title and lede, in one b
 }
 
 // 0.7.6 (专页 12-10): every chart on the home and milestones pages offers itself as an image, PNG and SVG, in the page's
-// language, with our credit and its chart ID printed on it (0.7.59: as it is on the screen, as-seen.spec.js)
+// language, with our credit and its chart ID printed on it (0.7.60: as it is on the screen, as-seen.spec.js)
 for (const p of ['', 'milestones/']) {
   test(`Every chart on ${p || 'the home page'} downloads as PNG and SVG in the page's language, and its data as CSV`, async ({ page, u, request, lang }) => {
     await page.goto(u(p));

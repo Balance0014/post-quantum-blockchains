@@ -832,7 +832,7 @@ test.describe('Sharing and citing', () => {
       // no share card or "other formats" in any share menu (0.7.3); since 0.7.6 (专页 12-10) each chart's menu offers the chart
       // itself as PNG and SVG, one row, and nothing else as an image
       await expect(page.locator('.share-pop img:not(.sp-img img), .share-pop .sp-card, .share-pop .sp-more')).toHaveCount(0); // 0.7.13: the one picture is the panel's own, the image that goes out
-      // 0.7.59: drawn from the site at every deploy, so no chart waits for the next data version any more (C01 did when the daily ranks moved a coin)
+      // 0.7.60: drawn from the site at every deploy, so no chart waits for the next data version any more (C01 did when the daily ranks moved a coin)
       await expect(page.locator('figure.fig .share-pop .sp-dl a[href$=".png"]')).toHaveCount(n);
       await expect(page.locator('figure.fig .share-pop .sp-dl a[href$=".svg"]')).toHaveCount(n);
       await expect(page.locator('.share-pop :not(.sp-dl) > a[href$=".png"], .share-pop :not(.sp-dl) > a[href$=".svg"]')).toHaveCount(0);
