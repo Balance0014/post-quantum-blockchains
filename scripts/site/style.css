@@ -2306,7 +2306,7 @@ ul.src li:has(.arc-c){display:list-item} /* (flex took the bullet away from ever
 .cmp-pick{display:flex;flex-direction:column;gap:var(--sp-2);margin:var(--sp-5) 0 var(--sp-4);max-width:520px}
 table.cmp{width:100%;table-layout:fixed;border-collapse:collapse;font-size:var(--t-sm);line-height:1.5}
 table.cmp th,table.cmp td{text-align:left;vertical-align:top;padding:var(--sp-3);border-bottom:1px solid var(--line)}
-table.cmp td.df{background:color-mix(in srgb,var(--accent) 13%,transparent)}table.cmp thead th:first-child{width:190px}table.cmp tr.eq td{color:var(--ink-3)}
+table.cmp thead th:first-child{width:190px}table.cmp tr.eq td{color:var(--ink-3)}
 .lad{list-style:none;margin:8px 0 0;padding:0;font-size:var(--t-sm)}.lad .wy-s{max-width:260px;display:flex;flex-wrap:wrap;gap:0 8px;padding-bottom:4px;font-size:var(--t-sm);line-height:20px}.lad .wy-s:not(:last-child)::before{left:9px;top:20px}
 .lad .no{width:20px;height:20px;font-size:11px}.lad .wy-s.now .no{box-shadow:none}.lad-d{color:var(--ink-3);font-size:var(--t-xs);line-height:20px;margin-inline-start:auto;white-space:nowrap}@media (min-width:641px) and (max-width:1100px){.lad-d{flex-basis:100%;margin-inline-start:28px}}/* a tablet's columns: the date under its step, not at the far edge */.lad .now .lad-d{color:var(--ink)}table.cmp .df :is(.none,.later) .nm,table.cmp .df :not(.now)>.lad-d{color:var(--ink-2)}
 table.cmp thead th{font-size:var(--t-md);white-space:nowrap}
@@ -2428,7 +2428,7 @@ a.dz-pl:focus-visible{color:var(--accent-ink);text-decoration-color:currentColor
 .cum-t thead th,.tb-f thead th{border-top:0;padding-top:0;color:var(--ink-3)}
 @media (min-width:761px){.tb-5 td:nth-child(4),.tb-5 th:nth-child(4),.tb-3 tr>:last-child{min-width:7em}}.tb-f tbody th{font-weight:600;min-width:9em}.tb-3 tbody th{width:32%}.tb-f tr>:last-child{padding-right:0}.tb-f small{display:block;font-size:inherit;font-weight:400;color:var(--ink-3)}.tb-f tr:target{background:var(--accent-soft)}
 /* 0.7.56: tables of one coin or chain at a time (addresses, who receives them, ML-DSA) and the topics; their columns are set, so tables under each other line up */
-.tb-two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:0 24px}.tb-two b{font-weight:600}.prose .tb-two p{margin:2px 0 0;color:var(--ink-2)}
+.tb-two{display:grid;grid-template-columns:46.8% minmax(0,1fr);gap:0}.tb-two>div:first-child{padding-right:16px}.tb-two b{font-weight:600}.prose .tb-two p{margin:2px 0 0;font-size:inherit;line-height:inherit;color:var(--ink-2)} /* 0.7.63: the same letters as the rest of the table, and its second half starts where the third column starts */
 .tb-f tr.tb-c>td{border-top:0;padding-top:0}:is(.tb-ad,.tb-as) td a{display:inline-block;line-height:26px}
 @media (min-width:761px){.prose :is(.tb-ad,.tb-as,.tb-ml,.tb-q){table-layout:fixed}.tb-ad th:first-child{width:23%}.tb-ad th:nth-child(2){width:36%}.tb-ad th:nth-child(4){width:16%}.tb-as th:first-child{width:23%}.tb-ml th:first-child{width:27%}.tb-ml thead th:nth-child(2){width:27%}.tb-ml thead th:nth-child(5){width:13%}.tb-q th:first-child{width:32%}.tb-q thead th:last-child{width:15%}}
 @media (max-width:760px){
@@ -2462,7 +2462,7 @@ a.dz-pl:focus-visible{color:var(--accent-ink);text-decoration-color:currentColor
   html.js .tb-fold tr.on{padding-bottom:12px}html.js .tb-fold td[data-f]::before{content:attr(data-f);margin-right:8px}html.js .tb-f2 :is(.tb-g,.tb-c) td:nth-child(2)::before,html.js .tb-f2 .tb-c td:first-child::before{content:none}
   html.js .tb-fold td[data-f]>div{display:inline}html.js .tb-fold::before{content:attr(data-h);display:block;padding:0 24px 8px 0;text-align:right;font-size:var(--t-sm);color:var(--ink-3)}html.js .tb-fold tbody tr:first-child{border-top:1px solid var(--line-2)}
   html.js .tb-fold tr.on:is(.tb-g,.tb-c)+.tb-c.on{padding-top:12px;border-top:1px solid var(--line)}
-  .tb-two{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}html.js .tb-fold tbody tr.tb-n>td:first-child:last-child{grid-column:1/-1}html.js .tb-fold tr.on:is(.tb-g,.tb-c)+.tb-n.tb-c.on{padding-top:0;border-top:0}
+  .tb-two{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.tb-two>div:first-child{padding-right:0}html.js .tb-fold tbody tr.tb-n>td:first-child:last-child{grid-column:1/-1}html.js .tb-fold tr.on:is(.tb-g,.tb-c)+.tb-n.tb-c.on{padding-top:0;border-top:0}
   html.js .gl-t tr{padding:0;border-width:1px 0 0;border-radius:0;background:none}html.js .gl-t tr+tr{margin:0}html.js .gl-t th{display:flex;align-items:center;min-height:48px;padding:0 24px 0 0;border-bottom:0}html.js .gl-t tr.on td{padding:0 0 12px}
 }
 /* a coin and the two answers about it (the privacy coins); lines that are each about one chain, its mark in the place of the bullet */
