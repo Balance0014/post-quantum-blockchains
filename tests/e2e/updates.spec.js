@@ -95,6 +95,7 @@ test.describe('The stream', () => {
     await page.goto(u('changes/'));
     const rows = await page.locator('#stream .upd-x').evaluateAll((l) => l.map((x) => ({ id: x.querySelector('a.upd-c').getAttribute('href').match(/\/chains\/([^/]+)\/$/)[1], ck: (x.querySelector('.upd-ck') || { textContent: '' }).textContent.trim(),
       told: !x.querySelector('.upd-ck') && [...x.parentElement.children].some((y) => y !== x && y.querySelector('.upd-now') && (y.querySelector('a.upd-c') || {}).href === x.querySelector('a.upd-c').href),
+      step: [...x.parentElement.children].some((y) => y !== x && !y.classList.contains('upd-x') && (y.querySelector('a.upd-c') || {}).href === x.querySelector('a.upd-c').href),
       st: (x.querySelector('.upd-ck .badge') || { textContent: '' }).textContent.match(/\d/), src: (x.querySelector('.upd-src') || {}).href || '', k: x.querySelector('.upd-k').textContent })));
     expect(rows.length).toBeGreaterThan(0);
     const label = lang === 'zh' ? '这条链最近一步' : 'Latest step on this chain', none = lang === 'zh' ? '这条链还没有进展记录' : 'No step on record for this chain yet';
@@ -103,6 +104,7 @@ test.describe('The stream', () => {
       expect(r.st, `${r.id}: its stage is on none of its entries of that day`).toBeTruthy();
       expect(+r.st[0], r.id).toBe(stage[r.id]);
       expect(r.src).toMatch(/^https:\/\/(x|twitter)\.com\//);
+      if (!r.ck.startsWith(label) && r.step) continue; // 12-30: the step itself is an entry of the same day (updSt), so the post beside it says only where the chain stands
       if (!r.ck.startsWith(label)) expect(r.ck, 'nothing on record is said in words').toMatch(none);
     }
     // the progress entries carry the same stage, and no post is tagged as progress
