@@ -10205,7 +10205,7 @@
     "value": "native",
     "en": "No classical-key coins: addresses have signed with Rainbow since the 2018 genesis. Only coins at addresses from before 1 Feb 2023 have to be moved to a new address.",
     "zh": "没有传统密钥下的币：自 2018 年创世起，地址都用 Rainbow 签名。只有 2023-02-01 升级前的旧地址里的币要转到新地址。",
-    "source_url": "https://github.com/abcmint/abcmint/blob/50594f47b04b1f0119804eafda9fc9d58ad712cb/src/main.cpp#L2836",
+    "source_url": "https://github.com/abcmint/abcmint/blob/f7393c2121e3bd00775a5cc0e30c2071fa3d965e/src/key.cpp#L37-L88",
     "grade": "primary",
     "date": "2018-06-18"
    },
@@ -10460,7 +10460,7 @@
      "zh_name": "彩虹",
      "since_tag": "genesis",
      "param_tag": "r2",
-     "since_source": "https://github.com/RAQ-coin/Raqcoin/blob/160790d5bedd1332722159ce0e0035d6c81f88aa/src/main.cpp#L2840",
+     "since_source": "https://github.com/abcmint/abcmint/blob/f7393c2121e3bd00775a5cc0e30c2071fa3d965e/src/key.cpp#L37-L88",
      "level": null,
      "signed_by": {
       "kind": "one",
@@ -10717,9 +10717,9 @@
    "last_reviewed": "2026-12-26",
    "migration": {
     "value": "native",
-    "en": "The node's code accepts only WOTS+ one-time signatures, and its older address format is WOTS+ too, so there are no classical-key coins to move.",
-    "zh": "节点代码只接受 WOTS+ 一次性签名，旧的地址格式也是 WOTS+，没有传统密钥下的币需要迁移。",
-    "source_url": "https://github.com/mochimodev/mochimo/blob/bbbaceabe5c21b5d8a094cf34c050d28e4ae93f4/src/tx.c#L150-L157",
+    "en": "Mochimo has accepted only WOTS+ one-time signatures from the start: the mainnet source code committed on 26 June 2018, the day after genesis, has no other kind. So there are no classical-key coins to move.",
+    "zh": "Mochimo 从一开始就只收 WOTS+ 一次性签名：创世次日（2018-06-26）提交的主网源码里没有别的签名。没有传统密钥下的币需要迁移。",
+    "source_url": "https://github.com/mochimodev/mochimo/blob/33e3ce1d76097c55879b274aa320d5fe46b44aa9/main-net-v1.4.tgz",
     "grade": "primary",
     "date": "2018-06-25"
    },
@@ -10805,7 +10805,7 @@
       "en": "One-time: each spend moves the change to a fresh address. Derived from the XMSS reference code with a Mochimo-specific encoding; byte compatibility with RFC 8391 is not confirmed.",
       "zh": "一次性：每次花费都要把找零转到新地址。源自 XMSS 参考代码，编码为 Mochimo 专用格式；是否与 RFC 8391 字节兼容未确认。"
      },
-     "since_source": "https://github.com/mochimodev/mochimo/wiki",
+     "since_source": "https://github.com/mochimodev/mochimo/blob/33e3ce1d76097c55879b274aa320d5fe46b44aa9/main-net-v1.4.tgz",
      "level": null,
      "signed_by": {
       "kind": "one",
@@ -11858,12 +11858,12 @@
     "value": "native",
     "en": "Tidecoin has signed mainnet transfers with Falcon-512 since its 2020 genesis, so there are no classical-key coins to move.",
     "zh": "自 2020 年创世起，Tidecoin 主网转账用 Falcon-512 签名，没有传统密钥下的币需要迁移。",
-    "source_url": "https://github.com/tidecoin/tidecoin/blob/78aca4a6b656f43a1efe4b43cf884214219b6c09/README.md#L3",
+    "source_url": "https://github.com/tidecoin/tidecoin/blob/c5c677d3a9ce257bf81ef7a2587180df790728fc/src/key.cpp#L176",
     "grade": "primary",
     "date": "2020-12-27",
     "source_label": {
-     "en": "GitHub · tidecoin/tidecoin · README.md",
-     "zh": "GitHub · tidecoin/tidecoin · README.md"
+     "en": "GitHub · tidecoin/tidecoin · key.cpp",
+     "zh": "GitHub · tidecoin/tidecoin · key.cpp"
     }
    },
    "audit": {
@@ -12580,11 +12580,11 @@
    ],
    "migration": {
     "value": "native",
-    "en": "There are no classical-key native coins to move: the node's current code signs only with Dilithium, Falcon and SPHINCS+, and creates Dilithium wallets by default. Whether it was so from genesis could not be checked.",
-    "zh": "没有传统密钥下的原生币需要迁移：节点现行代码只能用 Dilithium、Falcon 和 SPHINCS+ 签名，默认建 Dilithium 钱包。创世起是否如此，没能核对。",
-    "source_url": "https://github.com/demlabs-cellframe/cellframe-sdk/blob/efec97eb18b84b4f2705ffe253f35ccb7ac9a015/modules/net/dap_chain_node_cli_cmd.c#L2396-L2401",
+    "en": "The Cellframe node has created Dilithium wallets by default since its mainnet launch: its code of 13 July 2023 already did. Its standard build offers no classical signing option, so there are no classical-key native coins to move.",
+    "zh": "Cellframe 节点从主网上线起就默认创建 Dilithium 钱包：2023-07-13 上线当天的代码已经这样写。标准版本不提供传统签名，没有传统密钥下的原生币需要迁移。",
+    "source_url": "https://github.com/demlabs-cellframe/cellframe-sdk/blob/f3d4d2646de258b268edb8509e9af05b5f41015c/modules/net/dap_chain_node_cli_cmd.c#L2031-L2032",
     "grade": "primary",
-    "date": "2026-11-26"
+    "date": "2023-07-13"
    },
    "pq_mainnet_since": {
     "date": "2023-07-13",
@@ -12672,8 +12672,8 @@
      "track": "pre2",
      "role": "default",
      "since": {
-      "en": "In the code since 2020-05; start on mainnet not found",
-      "zh": "2020-05 起在代码中；主网从哪天可用没有查到"
+      "en": "Wallet default at mainnet launch, 13 July 2023",
+      "zh": "主网上线当天（2023-07-13）就是钱包默认"
      },
      "break": null,
      "source": "https://github.com/demlabs-cellframe/dap-sdk/blob/8c889bd7904822df437c7a2c079df7f8998a94a4/crypto/src/sig_dilithium/dilithium_params.c#L29-L33",
@@ -12682,7 +12682,7 @@
       "zh": "节点生成密钥时固定用这组参数（公钥 1184 字节，签名 2044 字节）；主网上读到的 26 笔转账签名都是这个大小（2026-12-24）。它是 NIST 第二轮（2019）的旧参数，已被第三轮和 FIPS 204 取代。验签代码也接受第二轮的另外三组参数。"
      },
      "param_tag": "pre",
-     "since_source": "https://github.com/demlabs-cellframe/dap-sdk/commit/e21427404c90042ba61f2149ab6c1a69e2de802d",
+     "since_source": "https://github.com/demlabs-cellframe/cellframe-sdk/blob/f3d4d2646de258b268edb8509e9af05b5f41015c/modules/net/dap_chain_node_cli_cmd.c#L2031-L2032",
      "level": null,
      "signed_by": {
       "kind": "one",
@@ -13616,8 +13616,8 @@
      "track": "custom",
      "role": "default",
      "since": {
-      "en": "Since mainnet launch",
-      "zh": "自主网上线起"
+      "en": "Relaunched mainnet, 5 August 2025",
+      "zh": "重启后的主网，2025-08-05"
      },
      "break": null,
      "source": "https://github.com/Neptune-Crypto/neptune-core/blob/3fa9546b047f60a70ea6f515c147a21d7593bcdc/neptune-consensus/src/proof_abstractions/verifier.rs#L88-L93",
@@ -13632,7 +13632,8 @@
        "STARK proof"
       ],
       "source": "https://github.com/Neptune-Crypto/neptune-core/blob/3fa9546b047f60a70ea6f515c147a21d7593bcdc/neptune-consensus/src/proof_abstractions/verifier.rs#L88-L93"
-     }
+     },
+     "since_source": "https://github.com/Neptune-Crypto/neptune-core/blob/a1e9d1e6c0ec4bf7411e39294d3d6f61a5922faf/src/models/blockchain/transaction/lock_script.rs#L64-L86"
     }
    ],
    "intro": {
@@ -29206,7 +29207,7 @@
       "en": "Spend signatures and, separately, block signatures; pure mode, empty context.",
       "zh": "花费签名，另有区块签名；纯模式，空上下文。"
      },
-     "since_source": "https://discrete.cash/",
+     "since_source": "https://github.com/discretecoin/discrete/blob/25c63023473f9725f613ff8f21695b0c1ac17ecd/src/CryptoNoteCore/PqValidation.cpp#L372-L380",
      "level": 3,
      "level_by": "standard",
      "signed_by": {
@@ -31249,8 +31250,8 @@
      "track": "var",
      "role": "default",
      "since": {
-      "en": "Mainnet since launch",
-      "zh": "主网自上线起"
+      "en": "Block 1 of the running chain, 13 January 2023",
+      "zh": "现在这条链的第 1 个区块，2023-01-13"
      },
      "since_tag": "genesis",
      "source": "https://github.com/minima-global/Minima/blob/52542f25605a28a776e9b3b43b0808a05dceab01/src/org/minima/objects/keys/Winternitz.java#L48-L59",
@@ -31258,7 +31259,7 @@
       "en": "Plain Winternitz one-time signature from BouncyCastle GMSS, not WOTS+.",
       "zh": "BouncyCastle GMSS 的普通 Winternitz 一次性签名，不是 WOTS+。"
      },
-     "since_source": "https://minimaglobal.substack.com/p/the-quantum-reckoning-has-a-deadline",
+     "since_source": "https://github.com/minima-global/Minima/blob/cdc50c8b9704b65501c133b4b96d75db26a47a65/src/org/minima/database/wallet/Wallet.java#L398-L428",
      "level": null,
      "signed_by": {
       "kind": "one",
@@ -31276,8 +31277,8 @@
      "track": "custom",
      "role": "default",
      "since": {
-      "en": "Mainnet since launch",
-      "zh": "主网自上线起"
+      "en": "Block 1 of the running chain, 13 January 2023",
+      "zh": "现在这条链的第 1 个区块，2023-01-13"
      },
      "since_tag": "genesis",
      "source": "https://github.com/minima-global/Minima/blob/52542f25605a28a776e9b3b43b0808a05dceab01/src/org/minima/objects/keys/TreeKey.java#L185-L192",
@@ -31292,7 +31293,8 @@
        "TreeKey (Winternitz)"
       ],
       "source": "https://github.com/minima-global/Minima/blob/52542f25605a28a776e9b3b43b0808a05dceab01/src/org/minima/objects/keys/TreeKey.java#L185-L212"
-     }
+     },
+     "since_source": "https://github.com/minima-global/Minima/blob/cdc50c8b9704b65501c133b4b96d75db26a47a65/src/org/minima/database/wallet/Wallet.java#L398-L428"
     }
    ],
    "intro": {
@@ -31608,10 +31610,11 @@
    "last_reviewed": "2026-12-27",
    "migration": {
     "value": "native",
-    "en": "Native chain: the node's transaction type has only Dilithium3 key and signature fields, so there are no classical-key coins to move. Whether this held from genesis could not be checked, because the RPC does not return historical state.",
-    "zh": "原生链：节点的交易类型只有 Dilithium3 的公钥和签名字段，没有传统密钥下的币需要迁移。是否从创世起就是这样无法核对，因为 RPC 不返回历史状态。",
-    "source_url": "https://github.com/Quantaureum/qau/blob/b8734aaddda799edbef11955f4f5759ebb959b8f/encoding/transaction_authorization.go#L15-L30",
-    "grade": "primary"
+    "en": "Native chain: the node's transaction type has only Dilithium3 key and signature fields, so there are no classical-key coins to move. The first transaction, in block 33, six minutes after genesis, is signed with Dilithium3; blocks 1 to 32 are empty.",
+    "zh": "原生链：节点的交易类型只有 Dilithium3 的公钥和签名字段，没有传统密钥下的币需要迁移。第一笔交易在第 33 个区块，离创世 6 分钟，用 Dilithium3 签名；第 1 到 32 个区块是空的。",
+    "source_url": "https://quantaureum.com/explorer/tx/0x19551cbe4d79c52bfde144ebc720bcfaf2a21936ddf8fd4a7ef078636a59c4a8",
+    "grade": "primary",
+    "date": "2026-09-07"
    },
    "extra_sources": [
     {
@@ -31663,8 +31666,8 @@
      "track": "pre3",
      "role": "default",
      "since": {
-      "en": "Mainnet (genesis 7 Sep 2026); not checked from block 0",
-      "zh": "主网（2026-09-07 创世）；没有从第 0 个区块核起"
+      "en": "First mainnet transaction, block 33, 7 Sep 2026",
+      "zh": "主网第一笔交易，第 33 个区块，2026-09-07"
      },
      "break": null,
      "source": "https://github.com/Quantaureum/qau/blob/09ddf8eb9b1261df8c67e7c2799ea7734e3faad9/crypto/verify.go#L186",
@@ -31673,7 +31676,7 @@
       "zh": "第三轮版本，与 ML-DSA-65（签名 3,309 字节）字节上不兼容。"
      },
      "param_tag": "pre",
-     "since_source": "https://quantaureum.com/explorer/block/0/",
+     "since_source": "https://quantaureum.com/explorer/tx/0x19551cbe4d79c52bfde144ebc720bcfaf2a21936ddf8fd4a7ef078636a59c4a8",
      "level": null,
      "signed_by": {
       "kind": "one",
