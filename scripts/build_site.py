@@ -1192,7 +1192,8 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
                       # 0.7.30: never one whose own status says it is live (contract-level checks on Stellar and X Layer, a mainnet's launch)
                       'plan': m['type'] == 'mainnet' and c['stage'] < 4 and not LIVE_STATUS.match((m.get('status') or {}).get('en') or ''),
                       # 0.7.61: what opens under a row is what its sentence does not say; `who`: the languages whose sentence names who says it
-                      **AGAIN.rest(dict(m, en=m['name'].replace('`', ''), zh=(m.get('zh') or '').replace('`', ''))), **({'who': w} if m.get('grade') == 'official' and (w := AGAIN.said_by(m.get('news'))) else {})}
+                      **AGAIN.rest(dict(m, en=m['name'].replace('`', ''), zh=(m.get('zh') or '').replace('`', ''))), **({'who': w} if m.get('grade') == 'official' and (w := AGAIN.said_by(m.get('news'))) else {}),
+                      **({'by3': 1} if m.get('type') == 'thirdparty' else {})}  # the maker of a product on this chain said it, not the project: the tag says so
                      for m in c.get('milestones', []) if m.get('verified', True) and m.get('pq') != 'none'],
         'closed': [{'date': x.get('date'), 'en': x['name'], 'zh': x.get('zh'), 'url': x.get('url')} for x in c.get('closed_unmerged') or []],
         'nothing': ours['nothing'], 'tool': c.get('pq_tool'), 'ht': 1 if c['stage'] == 4 and ANS.has_tool(c.get('pq_tool')) else 0,  # a wallet or command a holder can switch with (the milestones' three groups)
