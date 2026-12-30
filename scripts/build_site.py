@@ -3757,7 +3757,7 @@ def layer2_page(views):
                        (aim_l, base_aim)]),
         'sections': [
             {'id': 'networks', 'h': {'en': 'What each layer 2 has said', 'zh': '各条 layer 2 自己说过什么'},
-             'tl': {'en': 'Plans, none decided. On Scroll we found no statement.', 'zh': '都还是打算，没有定下来；Scroll 没找到表态。'},
+             'tl': {'en': 'Plans, none decided.', 'zh': '都还是打算，没有定下来。'},
              'body': [{'table': {'cols': [{'en': 'Network', 'zh': '链'}, {'en': 'Target', 'zh': '目标日期'}, {'en': 'Notes', 'zh': '前提和备注'}, {'en': 'Source', 'zh': '出处'}], 'rows': [
                  net('Arbitrum', '2027: Offchain Labs finishes its own part', '2027 年：Offchain Labs 做完自己那部分', ('Needs Arbitrum DAO approval', '要等 Arbitrum DAO 批准'), a(ARB_PQ, '17 December 2026', '2026-12-17')),
                  net('Base', 'First quarter of 2027: post-quantum signatures and account migration; first half: the whole stack', '2027 年第一季度：抗量子签名和账户迁移；上半年：整个协议栈', ('Targets, not commitments', '是目标，不是承诺'), a(BASE_PQ, '4 December 2026', '2026-12-04')),
@@ -3978,7 +3978,7 @@ def answer_pages(views, head, asof, gov=None):
             {'id': 'default', 'h': {'en': f'Mainnet default · {len(d5)}', 'zh': f'主网默认 · {len(d5)} 条'},
              'body': [{'p': {'en': 'New wallets use post-quantum signatures.', 'zh': '新钱包默认就用抗量子签名。'}}, {'cards': [card(v) for v in d5]}]},
             *([{'id': 'opt-in', 'h': {'en': f'Mainnet opt-in: works, but holders must switch · {len(d4_use)}', 'zh': f'主网可选：能用，但要自己换 · {len(d4_use)} 条'},
-                'body': [{'p': {'en': 'Mainnet already supports post-quantum signatures, but coins stay on classical ones until their holder switches, with the wallet or command below.', 'zh': '主网已经支持抗量子签名，不换就还是传统签名。用下面的钱包或命令换。'}}, {'rows': rows(d4_use)}]}] if d4_use else []),
+                'body': [{'p': {'en': 'Coins stay on classical signatures until their holder switches, with the wallet or command below.', 'zh': '不换就还是传统签名。用下面的钱包或命令换。'}}, {'rows': rows(d4_use)}]}] if d4_use else []),
             *([{'id': 'no-wallet', 'h': {'en': f'Mainnet opt-in: no official wallet or command confirmed · {len(d4_no)}', 'zh': f'主网可选：还没核实到官方钱包或命令 · {len(d4_no)} 条'},
                 'body': [{'p': {'en': 'Mainnet accepts these signatures. The tools named here are not the project’s own, or are only for developers.', 'zh': '主网接受这类签名。表里写的工具，不是项目官方出的，或者只有给开发者用的。'}}, {'rows': rows(d4_no)}]}] if d4_no else []),
             {'id': 'how', 'h': {'en': 'What the list counts', 'zh': '名单怎么收'},

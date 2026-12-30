@@ -84,7 +84,7 @@ test.describe('The stream', () => {
       return [x.id, window.PQ.stage90.some((s) => s.id === id && s.from === t[0] && s.to === t[1] && (!s.event || s.event === day))]; }).filter(([, ok]) => !ok));
     expect(off).toEqual([]);
     expect(marks.length).toBeLessThanOrEqual(await page.evaluate(() => window.PQ.stage90.length));
-    await page.locator('[data-tos]').click();
+    await page.locator('.upd-tabs a[data-v="s"]').click();
     await expect(page).toHaveURL(/#stages$/);
     await expect(page.locator('.upd-tabs a[aria-current="page"]')).toHaveAttribute('data-v', 's');
   });
@@ -94,7 +94,7 @@ test.describe('The stream', () => {
     const stage = Object.fromEntries(data.chains.map((c) => [c.id, c.stage]));
     await page.goto(u('changes/'));
     const rows = await page.locator('#stream .upd-x').evaluateAll((l) => l.map((x) => ({ id: x.querySelector('a.upd-c').getAttribute('href').match(/\/chains\/([^/]+)\/$/)[1], ck: (x.querySelector('.upd-ck') || { textContent: '' }).textContent.trim(),
-      told: !x.querySelector('.upd-ck') && [...x.parentElement.children].some((y) => y !== x && y.querySelector('.upd-now') && (y.querySelector('a.upd-c') || {}).href === x.querySelector('a.upd-c').href),
+      told: !x.querySelector('.upd-ck') && [...x.parentElement.children].some((y) => y !== x && y.querySelector('.upd-now, .upd-mv') && (y.querySelector('a.upd-c') || {}).href === x.querySelector('a.upd-c').href),
       step: [...x.parentElement.children].some((y) => y !== x && !y.classList.contains('upd-x') && (y.querySelector('a.upd-c') || {}).href === x.querySelector('a.upd-c').href),
       st: (x.querySelector('.upd-ck .badge') || { textContent: '' }).textContent.match(/\d/), src: (x.querySelector('.upd-src') || {}).href || '', k: x.querySelector('.upd-k').textContent })));
     expect(rows.length).toBeGreaterThan(0);

@@ -23,13 +23,12 @@ test.describe('Compare: the steps, the marked differences and the moving columns
     for (const id of ['near', 'algorand']) await expect(page.locator(`table.cmp td[data-c="${id}"] svg`).first(), `${id}: how the coins already held move`).toBeVisible();
   });
 
-  test('A row that says the same for all is dimmed and says so; in the others the cells that differ are marked', async ({ page, u, phone, lang }) => {
+  test('A row that says the same for all is dimmed; in the others the cells that differ are marked', async ({ page, u, phone, lang }) => {
     await page.goto(u('compare/?c=bitcoin,near,algorand'));
     const rows = await page.locator('table.cmp').first().locator('tbody tr').evaluateAll((trs) => trs.map((tr) => ({ eq: tr.classList.contains('eq'), t: tr.querySelector('th').textContent, v: [...tr.querySelectorAll('td')].map((td) => [td.textContent.trim(), td.classList.contains('df')]) })));
     for (const r of rows.slice(1, -1)) {
       const vs = r.v.map((x) => x[0]), same = new Set(vs).size === 1;
       expect(r.eq, r.t).toBe(same);
-      if (same) expect(r.t).toMatch(lang === 'zh' ? /都一样/ : /Same for selected chains/);
       const cnt = (t) => vs.filter((x) => x === t).length, most = Math.max(...vs.map(cnt)), tie = new Set(vs.filter((t) => cnt(t) === most)).size > 1;
       r.v.forEach(([t, df]) => expect(df, `${r.t}: ${t}`).toBe(!same && (tie || cnt(t) < most)));
     }
