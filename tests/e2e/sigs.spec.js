@@ -16,6 +16,7 @@ test.describe('Signature algorithms', () => {
   test('one table: no overflow at 390 and 1024, no clipped cell, sizes with their heading, those in use first and the old keys last, in the same style as the others', async ({ page, u }) => {
     for (const w of [390, 1024]) {
       await page.setViewportSize({ width: w, height: 900 });
+      await expect.poll(() => page.evaluate(() => !(history.state || {}).pqo)).toBe(true); /* a sheet the last round opened closes on the wider screen with a step back in the history, which would stop the page being opened next */
       await page.goto(u('chains/raqcoin/'));
       /* 0.7.60: nothing is folded: every set is on show */
       const lastOld = await page.evaluate(() => /Rainbow(?: 彩虹)?\(16,32,32,32\)/.test([...document.querySelectorAll('table.sigtab tr.sig-r')].pop().textContent));
