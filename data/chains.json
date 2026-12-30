@@ -12340,8 +12340,8 @@
     "zh": "签名类型按钱包选择：Dilithium、Falcon 或 SPHINCS+。"
    },
    "note": {
-    "en": "Cellframe uses published versions of all three schemes from earlier revisions. Scope is native CF-20 assets, not ERC-20/BEP-20 tokens. Picnic is a historical/deprecated route, not a current wallet option in this release. Shipovnik: a verifier flaw that Fireblocks published for Shipovnik (its write-up does not name Cellframe) is still in the dap-sdk code, but the build files suggest current nodes do not compile Shipovnik in. The mainnet date rests on the project's own Telegram post. Releases are not published on GitHub.",
-    "zh": "这三种都是已发表方案的旧版本，不是项目自己的变体。范围限于原生 CF-20 资产，不含 ERC-20/BEP-20 代币。Picnic 是以前的方案，已弃用，现在的钱包不能选。Shipovnik：Fireblocks 公布的 Shipovnik 验签漏洞（文章没有点名 Cellframe）仍在 dap-sdk 代码中，但从构建文件看，当前节点没有编译 Shipovnik。主网日期只出自项目自己的 Telegram 帖子。版本没有在 GitHub 上发布。"
+    "en": "Cellframe uses published versions of all three schemes from earlier revisions. Scope is native CF-20 assets, not ERC-20/BEP-20 tokens. Picnic is a historical/deprecated route, not a current wallet option in this release. Shipovnik: a verifier flaw that Fireblocks published for Shipovnik (its write-up does not name Cellframe) is still in the dap-sdk code, but the build files suggest current nodes do not compile Shipovnik in. The mainnet date rests on the project's own Telegram post. Releases are not published on GitHub. We have not been able to read Cellframe's public node since 25 December 2026. The last block we read was 650,982, on 24 December. This does not mean the chain has stopped.",
+    "zh": "这三种都是已发表方案的旧版本，不是项目自己的变体。范围限于原生 CF-20 资产，不含 ERC-20/BEP-20 代币。Picnic 是以前的方案，已弃用，现在的钱包不能选。Shipovnik：Fireblocks 公布的 Shipovnik 验签漏洞（文章没有点名 Cellframe）仍在 dap-sdk 代码中，但从构建文件看，当前节点没有编译 Shipovnik。主网日期只出自项目自己的 Telegram 帖子。版本没有在 GitHub 上发布。2026 年 12 月 25 日起，我们读不到 Cellframe 的公开节点；最后读到的是 12 月 24 日的第 650,982 块。这不等于链停了。"
    },
    "latest_step": {
     "date": "2026-12-22",
