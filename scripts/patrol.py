@@ -547,7 +547,7 @@ def main():
                 failures += 1
                 entry['code'] = {'repo': repo, 'error': str(e)[:200]}
         elif repo and old and c['id'] in old.get('chains', {}):
-            entry['code'] = old['chains'][c['id']].get('code')
+            entry.update({k: old['chains'][c['id']][k] for k in ('code', 'code_also') if k in old['chains'][c['id']]})
         for w in c.get('watch', []):
             url = f"https://github.com/{w['repo']}/{'pull' if w['type'] == 'pr' else 'issues'}/{w['number']}" if w['type'] in ('pr', 'issue') \
                 else f"https://github.com/{w['repo']}/blob/HEAD/{w['path']}"
