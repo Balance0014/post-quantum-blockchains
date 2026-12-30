@@ -11,6 +11,8 @@ Topics read like articles, and a chart leaves the site as you see it. No chain's
 - Milestones: the image, the CSV file and the link keep the period on the screen.
 - The day and night switch answers at once while a page is still opening; other buttons show that they were pressed.
 - XRP Ledger: its test network AlphaNet refuses the old account signatures until its next reset. Mainnet is unchanged.
+- THORChain, IoTeX and Retium: a new latest step each. Zcash: the two proposals of 29 December are final, and the fees are written with their conditions.
+- Submissions: a step a person set stays until the submitter adds something.
 - X posts by official accounts of 29 and 30 December.
 - Size of keys and signatures: the image and the link are of the group picked, mainnet or all, and the link opens at the chart in that group.
 - Attention: the shared image follows day and night, and the logarithmic scale when it is on.
