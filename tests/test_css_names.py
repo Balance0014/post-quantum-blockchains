@@ -29,6 +29,7 @@ SHARED = {
     'mf': 'a card or figure that folds on phones; the same behaviour on every page',
     'mf-h': 'the always-visible head of an "mf" block',
     'mono': 'monospace type',
+    'sr': 'out of sight and still read aloud',
 }
 
 # Component classes of two characters or fewer in use on 12-10. Do not add to this list: give a new class a longer,

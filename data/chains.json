@@ -12365,7 +12365,7 @@
      "family": "lattice",
      "params": "PQRingCTX",
      "param_std": false,
-     "track": "var",
+     "track": "custom",
      "role": "default",
      "since": {
       "en": "Block 300,000 (2024-08-02)",

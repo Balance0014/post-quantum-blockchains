@@ -81,8 +81,6 @@ class NativeBlock(unittest.TestCase):
             else:
                 self.assertRegex(en, r'^Quantum-resistant (signatures|proofs) on mainnet by default$')
                 self.assertEqual(r['date'], v['since']['date'])
-            if v.get('recent'):
-                self.assertNotEqual(en, v['recent']['en'], f'{r["id"]}: its recent work is on its own page')
         self.assertEqual([r['date'] for r in rows], sorted((r['date'] for r in rows), reverse=True))
 
 

@@ -17,10 +17,10 @@ import built
 ROOT = Path(__file__).resolve().parent.parent
 RUN = r"""
 const S = require(process.argv[1]); globalThis.PQSearch = S; const N = require(process.argv[2]);
-const {n, chains, qs} = JSON.parse(require("fs").readFileSync(0, "utf8"));
+const {n, chains, qs, now} = JSON.parse(require("fs").readFileSync(0, "utf8"));
 n.forEach((e) => { e.c = [].concat(e.i); e.s = N.fold([e.en, e.zh, e.w, e.s].filter(Boolean).join(" | ")); });
 N.find(n, "warm", {lang: "en", chains});
-console.log(JSON.stringify(qs.map((q) => { const t = process.hrtime.bigint(), r = N.find(n, q, {lang: /[\u3400-\u9fff]/.test(q) ? "zh" : "en", chains});
+console.log(JSON.stringify(qs.map((q) => { const t = process.hrtime.bigint(), r = N.find(n, q, {lang: /[\u3400-\u9fff]/.test(q) ? "zh" : "en", chains, now: now || undefined});
   const k = (e) => [e.c, e.s, e.d]; return {q, ms: Number(process.hrtime.bigint() - t) / 1e6, lit: r.lit.map(k), near: r.near.map(k), also: (r.also || []).map(k), via: r.via, fix: r.fix, coins: r.coins.map((c) => c.id), none: r.none}; })));
 """
 AUDIT, TEST, FALCON, MLDSA, SLH = r'审计|审核|audit', r'测试网|testnet|devnet|test network', r'falcon|fn-?dsa|猎鹰', r'ml-?dsa|dilithium|fips.?204', r'slh-?dsa|sphincs|fips.?205'
@@ -44,6 +44,12 @@ SAME = [('索拉纳', 'solana'), ('姨太', 'ethereum'), ('哈希图', 'hedera')
 APART = [('ledger', '硬件钱包'), ('coinbase', '币安'), ('路线图', '计划')]  # not one thing: neither may bring the other's entries as a similar wording
 
 
+def ask(n, chains, qs, now=None):
+    out = subprocess.run(['node', '-e', RUN, str(ROOT / 'scripts/site/search.js'), str(ROOT / 'scripts/site/news.js')],
+                         input=json.dumps({'n': n, 'chains': chains, 'qs': qs, 'now': now}), capture_output=True, text=True, check=True)
+    return json.loads(out.stdout)
+
+
 @unittest.skipUnless(shutil.which('node'), 'node is not installed')
 class NewsSearch(unittest.TestCase):
     @classmethod
@@ -52,8 +58,7 @@ class NewsSearch(unittest.TestCase):
         chains = json.loads((site / 'assets/find.json').read_text(encoding='utf-8'))
         n = json.loads((site / 'assets/news.json').read_text(encoding='utf-8'))['n']
         cls.n, qs = n, sorted({c[0] for c in CASES} | {x for p in SAME + APART for x in p} | {'qwxzvkj', '停机', ''})
-        r = subprocess.run(['node', '-e', RUN, str(ROOT / 'scripts/site/search.js'), str(ROOT / 'scripts/site/news.js')], input=json.dumps({'n': n, 'chains': chains, 'qs': qs}), capture_output=True, text=True, check=True)
-        cls.r = {x['q']: x for x in json.loads(r.stdout)}
+        cls.chains, cls.r = chains, {x['q']: x for x in ask(n, chains, qs)}
 
     def test_the_first_three_are_about_what_was_typed(self):
         for q, coin, rx in CASES:
@@ -85,6 +90,28 @@ class NewsSearch(unittest.TestCase):
         for q, r in self.r.items():
             if not re.search(r'[㐀-鿿]', q):
                 self.assertEqual([x for x in r['via'] if re.search(r'[㐀-鿿]', x)], [], q)
+
+    def test_a_time_as_people_write_it_keeps_that_time_s_entries(self):
+        """0.7.62: "12-29" found nothing. Every way to write a day gives the entries of that day; with a word or a coin beside it, those of them that have it."""
+        days = [e['d'] for e in self.n if len(e['d']) == 10]
+        top = max(set(days), key=days.count)
+        y, m, d = top.split('-')
+        en = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][int(m) - 1]
+        same = [top, f'{int(m)}月{int(d)}日', f'{int(m)} 月 {int(d)} 日', f'{y}年{int(m)}月{int(d)}日', f'{m}-{d}', f'{int(m)}/{int(d)}', f'{en} {int(d)}', f'{int(d)} {en}', f'{en[:3]} {int(d)}, {y}']
+        month = [f'{y}-{m}', f'{y}年{int(m)}月', f'{en} {y}']
+        r = {x['q']: x for x in ask(self.n, self.chains, same + month + ['昨天', 'yesterday', '这周', f'{y}-{m} falcon', f'{int(m)}月 审计', 'bip-360', 'eip-8141', 'fips 204'], now=top + 'T12:00:00')}
+        for q in same:
+            self.assertEqual({x[2] for x in r[q]['lit']}, {e['d'] for e in self.n if e['d'][4:] == top[4:] and (y not in q or e['d'] == top)}, q)
+            self.assertFalse(r[q]['none'], q)
+        for q in month:
+            self.assertEqual(len(r[q]['lit']), sum(e['d'][:7] == f'{y}-{m}' for e in self.n), q)
+        self.assertEqual(len(r['yesterday']['lit']), len(r['昨天']['lit']))
+        self.assertGreaterEqual(len(r['这周']['lit']), len(r[top]['lit']))
+        for q in (f'{y}-{m} falcon', f'{int(m)}月 审计'):
+            self.assertTrue(r[q]['lit'], q)
+            self.assertTrue(all(x[2][5:7] == m for x in r[q]['lit']), q)
+        for q in ('bip-360', 'eip-8141', 'fips 204'):  # numbers that are no days
+            self.assertGreater(len({x[2] for x in r[q]['lit']}), 1, q)
 
     def test_a_word_nothing_has_says_so(self):
         self.assertTrue(self.r['qwxzvkj']['none'])

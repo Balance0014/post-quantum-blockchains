@@ -1,9 +1,17 @@
 {
  "about": "Fields of data/chains.json and data/holders.json with a text for readers that a chain page does not show, with the number of times (`missing`) or, for a field that moves by itself, the largest share of its entries (`share`), and the reason (tests/test_fields_on_page.py). Whoever takes a field off the page adds it here in the same change.",
  "fields": {
+  "chains.algo": {
+   "share": 1,
+   "why": "One sentence about the scheme. The page says it with the signature table and its rows; the sentence itself stands on lists and in search, and on the page of a chain without a table (0.7.62)."
+  },
   "chains.algo_label": {
    "missing": 11,
    "why": "A short form for charts and pictures; the page has the signature table and its line."
+  },
+  "chains.algo_note": {
+   "share": 1,
+   "why": "Our notes from reading the code. The page had them as \"Signing details\" on 33 chains, beside a table that says the same row by row (0.7.62)."
   },
   "chains.avail_note": {
    "missing": 3,
@@ -95,7 +103,7 @@
   },
   "chains.recent_work": {
    "share": 1,
-   "why": "What the team shipped lately. Moves: shown for 45 days, then not at all (recent_work in scripts/build_site.py)."
+   "why": "What the team shipped lately, most of it nothing to do with signatures. Our record; not on the page since 0.7.62."
   },
   "chains.scheme_label.falcon": {
    "missing": 1,

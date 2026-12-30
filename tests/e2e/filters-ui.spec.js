@@ -108,20 +108,20 @@ test.describe('Home filters: look, place and behaviour', () => {
     expect(c.text).toBe(c.want);
   });
 
-  test('0.7.25 filter choices: no availability row, no option that repeats another row, "Other / L2", old links still open the same chains', async ({ page, u, lang }) => {
+  test('filter choices: no availability row, every row the full set (0.7.62), "Other / L2", old links still open the same chains', async ({ page, u, lang }) => {
     await expect(page.locator('.fbtn[data-k="cov"]')).toHaveCount(0);
-    for (const [k, v] of [['mig', 'native'], ['mig', 'testnet'], ['audit', 'na'], ['ss', 'none']]) await expect(page.locator(`.fbtn[data-k="${k}"][data-v="${v}"]`), `${k}=${v}`).toHaveCount(0);
+    for (const [k, v] of [['mig', 'native'], ['mig', 'testnet'], ['audit', 'na'], ['ss', 'none']]) await expect(page.locator(`.fbtn[data-k="${k}"][data-v="${v}"]`), `${k}=${v}`).toHaveCount(1);
     const other = page.locator('#fsheet .fbtn[data-k="cons"][data-v="other"]');
     await expect(other).toContainText(lang === 'zh' ? '其他 / 二层' : 'Other / L2');
     const [tip, l2] = await Promise.all([page.locator('#fsheet .frow:has(.fbtn[data-k="cons"]) .lab .term[data-def]').getAttribute('data-def'), page.evaluate(() => evLab('consensus', 'Rollup'))]);
     expect(tip).toContain(l2);
     await expect(page.locator('#count')).not.toContainText(lang === 'zh' ? '待收录' : 'pending');
-    for (const [hash, k, v] of [['#chains?mig=native', 'cat', 'native'], ['#chains?mig=testnet', 'stage', 3], ['#chains?cov=testnet', 'stage', 3], ['#chains?cov=default', 'stage', 5], ['#chains?ss=none', 'fam', 'none']]) {
+    for (const [hash, k, v] of [['#chains?mig=native', 'mig', 'native'], ['#chains?mig=testnet', 'mig', 'testnet'], ['#chains?audit=na', 'audit', 'na'], ['#chains?ss=none', 'ss', 'none'], ['#chains?cov=testnet', 'stage', 3], ['#chains?cov=default', 'stage', 5]]) {
       await page.goto(u('') + hash);
       expect(await page.evaluate(([k]) => state[k], [k]), hash).toBe(v);
-      expect(await page.evaluate(() => [state.mig, state.ss, state.cov]), hash).toEqual([null, null, undefined]);
+      expect(await page.evaluate(() => state.cov), hash).toBe(undefined);
     }
-    for (const hash of ['#chains?audit=na', '#chains?cov=optin']) { // nothing says the same: read without it, no error
+    for (const hash of ['#chains?cov=optin']) { // nothing says the same: read without it, no error
       await page.goto(u('') + hash);
       await expect.poll(() => page.evaluate(() => isDefault()), hash).toBe(true);
     }

@@ -4,7 +4,7 @@ const { test, expect } = require('./helpers');
 const open = (page, url) => page.goto(url); // waits until the page says it is ready (helpers.js)
 
 const LONGEST = {
-  'quantum-address-check/': 7, 'ml-dsa/': 9, 'quantum-threat/': 8, 'edge-cases/': 9, 'official/': 5, 'designers/': 8, 'questions/': 9.5,
+  'quantum-address-check/': 7, 'ml-dsa/': 9, 'quantum-threat/': 8, 'edge-cases/': 4, 'official/': 5, 'designers/': 8, 'questions/': 9.5,
   '': 8.5, 'x/': 14, 'attention/': 7, 'milestones/': 6, 'data/': 5.5, 'make/': 4.5, 'topics/': 6, 'quantum-resistant-blockchains/': 13.5, 'quantum-resistant-privacy-coins/': 8.5,
   'ethereum-layer-2/': 9.5, 'did-ai-break-bitcoin/': 7.5, 'verify/': 4, 'method/': 9, 'listing/': 8, 'about/': 4, 'disclaimer/': 4, 'fix/': 3, 'chains/bitcoin/': 9, 'chains/zcash/': 11, 'chains/qrl/': 9.5, 'chains/abelian/': 8.5,
 };
@@ -28,7 +28,7 @@ test.describe('a phone has its own layout', () => {
       expect(rows.length).toBeGreaterThan(5);
       expect(rows.filter((r) => r.h > 76).map((r) => `${r.name}: ${Math.round(r.h)} px`)).toEqual([]);
       expect(rows.filter((r) => r.t === r.name.split('\n')[0]).map((r) => r.name), 'a line without its answer').toEqual([]);
-      const one = page.locator('.tb-fold tbody tr:not(.tb-c)').nth(2), b = one.locator('.tb-x'), link = one.locator('a[target="_blank"]').first();
+      const one = page.locator('.tb-fold tbody tr:not(.tb-c)').nth(2), b = one.locator('.tb-x'), link = slug === 'edge-cases/' ? one.locator('td').last() : one.locator('a[target="_blank"]').first(); // the edge cases have no source in the table: the chain's page has them
       await b.scrollIntoViewIfNeeded();
       await expect(link).toBeHidden();
       const y = (await b.boundingBox()).y;

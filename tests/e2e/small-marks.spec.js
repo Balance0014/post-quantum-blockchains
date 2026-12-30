@@ -1,0 +1,39 @@
+// The small marks of the menu (0.7.62): a dot behind "Updates" and a flame behind "Attention". Both stand at the shoulder of their word, so the
+// words keep one left edge; green belongs to a network that runs; what moves can be seen to move, stops by itself within five seconds
+// (WCAG 2.2.2), and never moves for a reader who has turned motion off.
+const { test, expect } = require('./helpers');
+
+const marks = (page, phone) => page.evaluate((phone) => {
+  const root = document.querySelector(phone ? '#mnav' : '#nav');
+  return [...root.querySelectorAll('.q-dot:not([hidden]), .flame')].map((m) => {
+    const a = m.closest('a'), t = [...a.childNodes].find((n) => n.nodeType === 3 && n.data.trim()), r = document.createRange(); r.selectNodeContents(t);
+    const w = r.getBoundingClientRect(), b = m.getBoundingClientRect(), k = m.classList.contains('flame') ? m.querySelector('g') : m;
+    const s = getComputedStyle(k, k === m ? '::after' : null);
+    return { what: m.classList.contains('flame') ? 'flame' : 'dot', after: b.left >= w.right - 4, high: b.top + b.height / 2 < w.top + w.height / 2, size: Math.round(b.width), color: getComputedStyle(m).backgroundColor,
+      name: s.animationName, secs: parseFloat(s.animationDelay) + parseFloat(s.animationDuration) * (s.animationIterationCount === 'infinite' ? Infinity : +s.animationIterationCount) };
+  });
+}, phone);
+
+test.describe('Small marks', () => {
+  test.beforeEach(async ({ page, u, phone }) => {
+    await page.goto(u('changes/'));
+    const d = await page.locator('#stream .upd-d time').first().getAttribute('datetime');
+    await page.clock.setFixedTime(new Date(Date.parse(d + 'T00:00:00Z') + 20 * 36e5));
+    await page.goto(u('about/'));
+    if (phone) await page.locator('details.menu summary').click();
+  });
+
+  test('behind the word, at its shoulder; the dot is not the green of a running network', async ({ page, phone }) => {
+    const m = await marks(page, phone), ok = await page.evaluate(() => { const e = document.createElement('i'); e.style.color = 'var(--ok)'; document.body.append(e); const c = getComputedStyle(e).color; e.remove(); return c; });
+    expect(m.length).toBeGreaterThan(0);
+    for (const x of m) { expect(x.after, `${x.what} stands behind its word`).toBe(true); expect(x.high, `${x.what} stands high`).toBe(true); expect(x.size).toBeLessThanOrEqual(14); }
+    expect(m.filter((x) => x.what === 'dot').map((x) => x.color)).not.toContain(ok);
+  });
+
+  test('moves for at most five seconds; not at all with reduced motion', async ({ page, phone }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    for (const x of await marks(page, phone)) { expect(x.name, `${x.what} moves`).not.toBe('none'); expect(x.secs, `${x.what} stops`).toBeLessThanOrEqual(5); }
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const x of await marks(page, phone)) expect(x.name === 'none' || x.secs < 0.1, `${x.what} rests`).toBe(true);
+  });
+});

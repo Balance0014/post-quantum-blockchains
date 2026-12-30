@@ -487,16 +487,31 @@ SS_FILTER = STATUSES
 SCHEME_FAM = {'mldsa': 'lattice', 'falcon': 'lattice', 'slhdsa': 'hash', 'xmss': 'hash', 'wots': 'hash', 'rainbow': 'multivariate', 'uov': 'multivariate', 'sqisign': 'isogeny'}
 
 
+def row_status(c, s):
+    """The standard status of one row of the signature table, in the filter's words. Falcon before FIPS 206 counts with FIPS 206, as its tag
+    always has, unless the chain runs a variant of it; Dilithium and SPHINCS+ before the standards, and a round 3 candidate with parameters
+    of its own, are "non-standard parameters"."""
+    t, name = s['track'], (s['scheme'] + ' ' + (s.get('params') or '')).lower()
+    if t in ('pre2', 'pre3'):
+        return 'sel' if ('falcon' in name or 'fn-dsa' in name) and 'falcon' not in (c.get('scheme_label') or {}) else 'var'
+    return 'var' if t == 'round3' and not s.get('param_std') else t
+
+
 def ss_filter(c):
-    live = live_families(c)  # a chain at stage 4 or 5 filters by the schemes it runs on mainnet, as sig_families does
-    sts = {st for k, st in schemes(c) if live is None or SCHEME_FAM.get(k) in live or k not in SCHEME_FAM}
+    """Every standard status of the chain, read from its signature table (0.7.62). It came from the tags, which are kept by hand: Bitcoin and
+    Ethereum Classic, each with a numbered proposal that names its scheme, stood under "No post-quantum signature scheme", and QRL's XMSS,
+    older than SP 800-208, under that standard. A chain at stage 4 or 5 counts by what it runs on mainnet, as sig_families does."""
+    live, rows = live_families(c), [s for s in c.get('sig_sets') or [] if s.get('track') and s['role'] != 'legacy']
+    if rows:
+        sts = {row_status(c, s) for s in rows if live is None or s['role'] in LIVE_ROLES}
+    else:
+        sts = {st for k, st in schemes(c) if live is None or SCHEME_FAM.get(k) in live or k not in SCHEME_FAM}
     return [k for k in SS_FILTER if k in sts]
 
 
 def standard_status(c):
     """The chain's best standard status, used where one value is needed (the security level, the sort order)."""
-    sts = {st for _, st in schemes(c)}
-    return next(st for st in STATUSES if st in sts)
+    return ss_filter(c)[0]
 
 
 # Parameter sets named in the algorithm text, with their NIST security category (FIPS 204 and 205, the Falcon
@@ -1037,17 +1052,6 @@ def holder_lines(c, holders):
     return out
 
 
-def recent_work(c, checked):
-    """What the chain's team shipped or is working on lately (data field recent_work: date, en, zh, url): shown for 45 days, then not at all."""
-    r = c.get('recent_work')
-    if not r or not r.get('date'):
-        return None
-    if (date.fromisoformat(checked) - date.fromisoformat(r['date'])).days > RECENT_WORK_DAYS:
-        return None
-    return {'date': r['date'], 'en': r['en'], 'zh': r['zh'], 'url': r['url']}
-
-
-RECENT_WORK_DAYS = 45
 def limits_text(v, lang):
     """A chain's `note` for a static page. English pages write "25 Dec 2026", as app.js does (ISO_DAY there), never 2026-12-25."""
     t = (v.get('note') or {}).get(lang) or ''
@@ -1204,7 +1208,6 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'flags': evidence_flags(c, schemes(c), block, xchk, rank),
         'supply': c.get('supply'),
         'intro': c.get('intro'), 'intro_sources': c.get('intro_sources') or [],
-        'recent': recent_work(c, checked),
         'algo_note': c.get('algo_note'),
         'history': stage_history(c, hist) if hist else [],
         # added after the first release: the date it was first listed (drives the NEW badge for 14 days); None for the first release's chains
@@ -1427,8 +1430,8 @@ META_TAILS = {  # page type -> (English, Chinese) sentences; {d} is the data dat
     'changes/*': ('Each row names the chain and the change.', '每行写明是哪条链、改了什么。'),
     'compare/': ('Pick chains to compare their stage, whether holders can use post-quantum signatures today, and the scheme.',
                  '选链对比阶段、持币人今天能不能用抗量子签名，以及用的什么方案。'),
-    'edge-cases/': ('Cases include which category a chain falls in and who counts as a core developer.',
-                    '例如一条链归哪一类，谁算核心开发者。'),
+    'edge-cases/': ('Kaspa, Solana, Starknet and others: the stage each is at and what is still missing.',
+                    'Kaspa、Solana、Starknet 等链：现在在第几阶段，还差什么。'),
     'fix/': ('Use it to correct a fact or report a missing one on any chain page.', '用这张表单更正某条链上的错误，或补上缺漏的事实。'),
     'listing/': ('The three tests, what is declined, and what happens after you submit.', '三项检验怎么算过、哪些直接拒绝、提交之后怎样，都写在这页。'),
     'method/': ('Stages run from 0, no public work, to 5, mainnet default, each tied to a source.',
@@ -4576,6 +4579,8 @@ def main():
                 if sec.get('marks'):
                     sec['marks'] = [{'id': v['id'], 'name': v['name'], 'icon': v['icon']} for i in sec['marks'] for v in views if v['id'] == i]
                 for blk in sec['body']:
+                    for x in (x for row in (blk.get('table') or {}).get('rows', []) for x in row if isinstance(x, dict) and isinstance(x.get('chain'), str)):  # a chain of ours named by its id: its mark, its name, its page
+                        x['chain'] = {'id': x['chain'], 'name': local(by_id[x['chain']]), 'icon': by_id[x['chain']]['icon'], 'own': True}
                     if isinstance(blk.get('list'), list):
                         blk['list'] = [{'text': x, 'src': [], 'chain': {k: lead_chain(x)[k] for k in ('id', 'name', 'icon')}} if lead_chain(x) else x for x in blk['list']]
                         # 0.7.43: a row's mark and name lead to the chain's page wherever it has one here (a layer 2 network without a page has none)
