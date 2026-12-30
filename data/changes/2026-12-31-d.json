@@ -16,12 +16,12 @@
    },
    "items": [
     {
-     "field": "supply",
+     "field": "data",
      "en": "Added: up to block 369,600, block subsidies go 90% to miners, up to 5% to the Network Fund and up to 5% to the Lab Fund.",
      "zh": "新增：到第 369,600 个区块为止，区块补贴 90% 给矿工，网络基金和开发方的 Lab 基金各得至多 5%。"
     },
     {
-     "field": "algo_note",
+     "field": "data",
      "en": "The sentence on block rewards has left the note on the algorithm.",
      "zh": "关于区块奖励的那句从算法说明里拿出。"
     }
@@ -35,7 +35,7 @@
    },
    "items": [
     {
-     "field": "migration",
+     "field": "data",
      "en": "Coins at addresses from before 1 February 2023 keep their old keys until they are moved to a new address. It said that these coins have to be moved.",
      "zh": "2023-02-01 升级前的旧地址，里面的币转到新地址后才换成新密钥。原来写的是要转到新地址。"
     }
@@ -49,7 +49,7 @@
    },
    "items": [
     {
-     "field": "sig_sets",
+     "field": "data",
      "en": "XMSS: marked as a parameter set of the project's own, not the one in the standard.",
      "zh": "XMSS：标为项目自己的参数，不是标准里的那一组。"
     }
@@ -63,7 +63,7 @@
    },
    "items": [
     {
-     "field": "sig_sets",
+     "field": "data",
      "en": "Marked as a scheme of the project's own, no longer as a variant of a standard.",
      "zh": "标为项目自己的方案，不再标为标准的变体。"
     }

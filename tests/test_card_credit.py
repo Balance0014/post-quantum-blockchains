@@ -4,7 +4,6 @@ citation panels, and the footer. 0.7.31 (P206): the one other place is the faint
 (tests/e2e/controls.spec.js); it is taken out before the cards are read."""
 import html
 import re
-import sys
 import unittest
 from pathlib import Path
 
