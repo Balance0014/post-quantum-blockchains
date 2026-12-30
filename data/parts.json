@@ -1,0 +1,1326 @@
+{
+ "about": "Which parts of a chain use post-quantum cryptography, one row per part. transfer and block are given for every chain listed; contract, p2p and privacy only where a source supports a row. state: default (mainnet, by default), optional (mainnet, a holder or operator can choose it), testnet (public test network), code (code is merged or released, not switched on), planned, none (still classical), pow (blocks are made with computing power, no signature), unknown (we did not find it).",
+ "checked": "2026-12-30",
+ "chains": {
+  "abelian": [
+   {
+    "part": "transfer",
+    "state": "default",
+    "en": "Transfers are signed with the project's own lattice-based scheme by default.",
+    "zh": "转账默认用项目自己的格密码签名。",
+    "url": "https://github.com/pqabelian/abec/blob/755698837cff63deced40072d6b96d71d663c98b/abecryptox/abecrypto.go#L274-L278"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://pqabelian.io"
+   },
+   {
+    "part": "privacy",
+    "state": "default",
+    "en": "Shielded accounts hide the owner and encrypt amounts with Kyber; transparent accounts show both.",
+    "zh": "屏蔽账户隐藏归属，金额用 Kyber 加密；透明账户两样都公开。",
+    "url": "https://github.com/pqabelian/pqringctx/blob/a5290eb8e5b8e6f9e58e53042d63df65874a080e/pqringctxkem/config.go"
+   }
+  ],
+  "aere-network": [
+   {
+    "part": "transfer",
+    "state": "optional",
+    "en": "You can choose ML-DSA; the default is still classical.",
+    "zh": "可以自选 ML-DSA；默认还是传统签名。",
+    "url": "https://git.aere.network/aere-network/aere-node/src/commit/17c109b6e74eae375b6a4de4576e4735d2953ec8/anchor/datatypes/src/main/java/org/hyperledger/besu/datatypes/AerePqAlgorithm.java#L31"
+   },
+   {
+    "part": "block",
+    "state": "default",
+    "en": "A validator's vote counts only with a post-quantum seal, the project says.",
+    "zh": "验证者的投票要带抗量子封印才算数，这是项目说的。",
+    "url": "https://aere.network/press-release-consensus-without-ecdsa.html"
+   },
+   {
+    "part": "contract",
+    "state": "optional",
+    "en": "Contracts can check Falcon, ML-DSA and SLH-DSA.",
+    "zh": "合约能查验 Falcon、ML-DSA 和 SLH-DSA。",
+    "url": "https://aere.network/post-quantum"
+   },
+   {
+    "part": "p2p",
+    "state": "testnet",
+    "en": "On the public testnet, the project says; mainnet links are classical.",
+    "zh": "公开测试网在用，这是项目说的；主网连接仍是传统的。",
+    "url": "https://aere.network/roadmap"
+   }
+  ],
+  "algorand": [
+   {
+    "part": "transfer",
+    "state": "optional",
+    "en": "You can choose Falcon-1024; the default is still classical.",
+    "zh": "可以自选 Falcon-1024；默认还是传统签名。",
+    "url": "https://github.com/algorand/go-algorand/blob/395260b9073211c64c0d45d33f4dc9e0c92c2a27/data/transactions/sig_scheme.go#L74-L77"
+   },
+   {
+    "part": "block",
+    "state": "planned",
+    "en": "Post-quantum consensus votes are planned for the second quarter of 2027.",
+    "zh": "共识投票计划 2027 年第二季度改用抗量子签名。",
+    "url": "https://algorand.co/blog/pq-matters-december-2026"
+   },
+   {
+    "part": "contract",
+    "state": "optional",
+    "en": "Contract accounts can check Falcon-1024 signatures.",
+    "zh": "合约账户能查验 Falcon-1024 签名。",
+    "url": "https://lora.algokit.io/mainnet/transaction/7LLFUXNQUPYVWLJK3AVFPUM3BBTF3IQ2URIHHXYM7KOZNSL2CDXQ"
+   }
+  ],
+  "aptos": [
+   {
+    "part": "transfer",
+    "state": "optional",
+    "en": "You can choose SLH-DSA; the default is still classical.",
+    "zh": "可以自选 SLH-DSA；默认还是传统签名。",
+    "url": "https://github.com/aptos-labs/aptos-core/blob/74dacabf79704b88a91c6f3da218bfa1f6a50fe8/types/src/transaction/authenticator.rs#L1636-L1639"
+   },
+   {
+    "part": "block",
+    "state": "planned",
+    "en": "Aptos Labs has set out three steps, starting with Falcon signatures.",
+    "zh": "Aptos Labs 列了三步，第一步是 Falcon 签名。",
+    "url": "https://t.me/aptos_official/1503"
+   },
+   {
+    "part": "contract",
+    "state": "testnet",
+    "en": "Contracts can check ML-DSA-44 on the developer network only.",
+    "zh": "只有开发网的合约能查验 ML-DSA-44。",
+    "url": "https://api.devnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features"
+   }
+  ],
+  "bitcoin": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "Nine developers intend to draft post-quantum signatures by the end of January 2027.",
+    "zh": "九位开发者打算在 2027 年 1 月底前起草抗量子签名的提案。",
+    "url": "https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://bitcoin.org/en/how-it-works"
+   }
+  ],
+  "bitcoin-cash": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "A draft would add SLH-DSA beside secp256k1, on mainnet in May 2028.",
+    "zh": "有草案要在传统签名之外加 SLH-DSA，目标 2028-05 上主网。",
+    "url": "https://gitlab.com/mainnet-pat/chip-2026-06-generic-sigs/-/blob/a1f52fd11ad1a080aa5758949596120e30d8bf1a/README.md"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://github.com/bitcoin-cash-node/bitcoin-cash-node/blob/master/src/chainparams.cpp#L97"
+   },
+   {
+    "part": "contract",
+    "state": "optional",
+    "en": "A third-party vault contract has checked SLH-DSA on mainnet, its author says.",
+    "zh": "第三方保险库合约已在主网查验过 SLH-DSA，这是作者说的。",
+    "url": "https://bitcoincashresearch.org/t/2745"
+   }
+  ],
+  "bittensor": [
+   {
+    "part": "transfer",
+    "state": "optional",
+    "en": "You can choose ML-DSA-65 or Falcon; the default is still classical.",
+    "zh": "可以自选 ML-DSA-65 或 Falcon；默认还是传统签名。",
+    "url": "https://github.com/RaoFoundation/subtensor/blob/0ad057e7/docs/guides/post-quantum.mdx"
+   },
+   {
+    "part": "block",
+    "state": "default",
+    "en": "Validators sign blocks and finality votes with ML-DSA-44.",
+    "zh": "验证者用 ML-DSA-44 签区块和终局投票。",
+    "url": "https://github.com/RaoFoundation/subtensor/blob/0ad057e7/docs/guides/post-quantum.mdx"
+   }
+  ],
+  "blazar-bot-chain": [
+   {
+    "part": "transfer",
+    "state": "default",
+    "en": "Transfers are signed with ML-DSA-65 by default.",
+    "zh": "转账默认用 ML-DSA-65 签名。",
+    "url": "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/ff794a2d80e2c28119a126bf8519588a7aa487ed/crates/bbc-crypto/src/sig.rs#L47-L50"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://raw.githubusercontent.com/cannergtfo-commits/blazar-bot-chain/main/README.md"
+   },
+   {
+    "part": "p2p",
+    "state": "default",
+    "en": "A hybrid key exchange with ML-KEM-768; identity is proved with ML-DSA-65.",
+    "zh": "混合密钥交换用 ML-KEM-768，节点身份用 ML-DSA-65。",
+    "url": "https://github.com/cannergtfo-commits/blazar-bot-chain/blob/7e67347ac95d44added6d02e1717a46b108e80c5/crates/bbc-p2p/src/transport.rs#L44-L48"
+   }
+  ],
+  "bnb-chain": [
+   {
+    "part": "transfer",
+    "state": "none",
+    "en": "Ordinary accounts still sign with ECDSA; the January 2027 upgrade is for contracts only.",
+    "zh": "普通账户仍用 ECDSA；2027 年 1 月的升级也只限合约。",
+    "url": "https://docs.bnbchain.org/announce/hooke-bsc/"
+   },
+   {
+    "part": "block",
+    "state": "planned",
+    "en": "A draft roadmap would replace the validators' classical signatures; that phase has not started.",
+    "zh": "路线图草案要换掉验证者的传统签名，这一步还没开始。",
+    "url": "https://github.com/bnb-chain/BEPs/pull/713"
+   },
+   {
+    "part": "contract",
+    "state": "testnet",
+    "en": "Contracts on the Chapel testnet can check ML-DSA-65 and SLH-DSA.",
+    "zh": "Chapel 测试网的合约能查验 ML-DSA-65 和 SLH-DSA。",
+    "url": "https://docs.bnbchain.org/announce/hooke-bsc/"
+   },
+   {
+    "part": "p2p",
+    "state": "planned",
+    "en": "A proposal for post-quantum links between nodes is open.",
+    "zh": "有一份提案，要让节点之间的连接抗量子。",
+    "url": "https://github.com/bnb-chain/BEPs/pull/707"
+   }
+  ],
+  "btx": [
+   {
+    "part": "transfer",
+    "state": "default",
+    "en": "Transfers are signed with ML-DSA-44 by default.",
+    "zh": "转账默认用 ML-DSA-44 签名。",
+    "url": "https://github.com/btxchain/btx/blob/main/doc/btx-protocol.md"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://raw.githubusercontent.com/btxchain/btx/main/README.md"
+   }
+  ],
+  "canton-network": [
+   {
+    "part": "transfer",
+    "state": "code",
+    "en": "Canton 3.7.7 includes ML-DSA-65; no public interface shows whether mainnet runs it.",
+    "zh": "3.7.7 版带 ML-DSA-65；主网是否已换上，没有公开接口能查。",
+    "url": "https://docs.canton.network/global-synchronizer/release-notes/canton-releases/3-7-7"
+   },
+   {
+    "part": "block",
+    "state": "code",
+    "en": "Canton 3.7.7 can sign with ML-DSA-65; it is not the default, and we could not see what mainnet uses.",
+    "zh": "3.7.7 版可以选 ML-DSA-65，不是默认；主网用哪种查不到。",
+    "url": "https://docs.canton.network/global-synchronizer/release-notes/canton-releases/3-7-7"
+   }
+  ],
+  "cardano": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "A proposal for post-quantum wallet signatures is open; nothing is decided.",
+    "zh": "有一份给钱包用的抗量子签名提案，还没有定案。",
+    "url": "https://github.com/cardano-foundation/CIPs/pull/1242"
+   },
+   {
+    "part": "block",
+    "state": "planned",
+    "en": "An outside team has proposed ML-DSA-44 keys for block producers; nothing is decided.",
+    "zh": "外部团队提议出块方改用 ML-DSA-44 密钥，还没有定案。",
+    "url": "https://github.com/cardano-foundation/CIPs/pull/1341"
+   },
+   {
+    "part": "contract",
+    "state": "testnet",
+    "en": "Community trial wallets use hash-based signatures as scripts; not audited.",
+    "zh": "社区的试用钱包用脚本查验哈希签名，没有审计。",
+    "url": "https://github.com/cardanobikes/cardano-slh-dsa-wallet"
+   }
+  ],
+  "cellframe": [
+   {
+    "part": "transfer",
+    "state": "default",
+    "en": "Transfers are signed with Dilithium by default.",
+    "zh": "转账默认用 Dilithium 签名。",
+    "url": "https://github.com/demlabs-cellframe/cellframe-sdk/blob/master/modules/net/dap_chain_node_cli_cmd.c#L2601"
+   },
+   {
+    "part": "block",
+    "state": "unknown",
+    "en": "Validators sign blocks; we could not find which signature mainnet uses.",
+    "zh": "验证者要签区块；主网用哪种签名没查到。",
+    "url": "https://wiki.cellframe.net/02.+Learn/Technology/Architecture/ESBOCS+Consensus"
+   }
+  ],
+  "dilithion": [
+   {
+    "part": "transfer",
+    "state": "default",
+    "en": "Transfers are signed with ML-DSA-65 by default.",
+    "zh": "转账默认用 ML-DSA-65 签名。",
+    "url": "https://github.com/dilithion/dilithion/blob/1a1615daa3d575bbe68dcee771aba074d040f596/src/script/interpreter.cpp#L105-L111"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Mined; the miner also signs each block with Dilithium3.",
+    "zh": "靠算力出块，矿工另用 Dilithium3 签区块。",
+    "url": "https://github.com/dilithion/dilithion/blob/1a1615daa3d575bbe68dcee771aba074d040f596/src/consensus/pow.cpp#L449"
+   }
+  ],
+  "discrete": [
+   {
+    "part": "transfer",
+    "state": "default",
+    "en": "Transfers are signed with ML-DSA-65 by default.",
+    "zh": "转账默认用 ML-DSA-65 签名。",
+    "url": "https://github.com/discretecoin/discrete/blob/104032ead03515def3283d313fa69880fb8d8349/src/crypto_pq/PqDsa.cpp#L72-L79"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Mined; each block also carries an ML-DSA-65 signature.",
+    "zh": "靠算力出块，区块另带 ML-DSA-65 签名。",
+    "url": "https://github.com/discretecoin/discrete/blob/104032ead03515def3283d313fa69880fb8d8349/README.md#L15"
+   },
+   {
+    "part": "p2p",
+    "state": "optional",
+    "en": "Nodes can turn on a hybrid encrypted link; it is off by default.",
+    "zh": "节点可以打开混合加密连接，默认关闭。",
+    "url": "https://github.com/discretecoin/discrete/releases/tag/v.0.9.11"
+   }
+  ],
+  "dogecoin": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "A draft would add ML-DSA and SLH-DSA; it is not merged.",
+    "zh": "有草案要加入 ML-DSA 和 SLH-DSA，还没合并。",
+    "url": "https://github.com/dogecoin/dips/pull/12"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://raw.githubusercontent.com/dogecoin/dogecoin/master/README.md"
+   }
+  ],
+  "ethereum": [
+   {
+    "part": "transfer",
+    "state": "testnet",
+    "en": "Accounts can use leanSPHINCS on a developer network, not on mainnet.",
+    "zh": "开发网络上的账户能用 leanSPHINCS 签名，主网还没有。",
+    "url": "https://notes.ethereum.org/@ethpandaops/hegota-devnet-0"
+   },
+   {
+    "part": "block",
+    "state": "testnet",
+    "en": "Validators sign with leanXMSS on a developer network, not on mainnet.",
+    "zh": "开发网络上的验证者用 leanXMSS 签名，主网还没有。",
+    "url": "https://notes.ethereum.org/@ethpandaops/orb-devnet-1"
+   },
+   {
+    "part": "contract",
+    "state": "optional",
+    "en": "Third-party contracts can check them today, such as Aragon's multisig.",
+    "zh": "第三方合约已经能查验，例如 Aragon 的多签。",
+    "url": "https://blog.aragon.org/post-quantum-multisig/"
+   }
+  ],
+  "frostbit": [
+   {
+    "part": "transfer",
+    "state": "optional",
+    "en": "You can choose ML-DSA-65; the default is still classical.",
+    "zh": "可以自选 ML-DSA-65；默认还是传统签名。",
+    "url": "https://github.com/commonstate-labs/frostbit/blob/68c7d65d080dc2527e077c908ee269fb854f9826/txverify/verify.go#L199-L215"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "Consensus votes still use classical signatures.",
+    "zh": "共识投票仍用传统签名。",
+    "url": "https://github.com/commonstate-labs/frostbit/blob/68c7d65d080dc2527e077c908ee269fb854f9826/consensus/signer.go#L177-L183"
+   },
+   {
+    "part": "contract",
+    "state": "none",
+    "en": "The vaults for coins from other chains still use classical signatures.",
+    "zh": "存放别的链资产的金库仍用传统签名。",
+    "url": "https://github.com/commonstate-labs/frostbit/blob/68c7d65d080dc2527e077c908ee269fb854f9826/frost/core/curve/secp256k1.go"
+   }
+  ],
+  "genoryn": [
+   {
+    "part": "transfer",
+    "state": "default",
+    "en": "Spending takes a hash-based proof, not a signature.",
+    "zh": "花币用基于哈希的证明，不用签名。",
+    "url": "https://github.com/genoryn/genoryn/blob/b0bfd44db341f1cb07ed0391f16101a9beb6cd4e/crates/krypton-zk/src/prover.rs#L495-L497"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://raw.githubusercontent.com/genoryn/genoryn/main/README.md"
+   },
+   {
+    "part": "privacy",
+    "state": "default",
+    "en": "Transfers are hidden with hash-based proofs.",
+    "zh": "转账用基于哈希的证明隐藏。",
+    "url": "https://github.com/genoryn/genoryn/blob/b0bfd44db341f1cb07ed0391f16101a9beb6cd4e/README.md"
+   }
+  ],
+  "hyperliquid": [
+   {
+    "part": "transfer",
+    "state": "testnet",
+    "en": "On the testnet an address can add an SLH-DSA key; both keys then sign.",
+    "zh": "测试网上可以加一把 SLH-DSA 密钥，之后两把都要签。",
+    "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/core-endpoint"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "The project's post-quantum documentation covers accounts, not validators.",
+    "zh": "官方的抗量子文档只讲账户，没讲验证者。",
+    "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/core-endpoint"
+   }
+  ],
+  "injective": [
+   {
+    "part": "transfer",
+    "state": "testnet",
+    "en": "Accounts can sign with ML-DSA-65 on the Frontier testnet.",
+    "zh": "测试网 Frontier 上能用 ML-DSA-65 签名。",
+    "url": "https://injective.com/blog/injective-launches-frontier-post-quantum-finance-goes-live-on-testnet"
+   },
+   {
+    "part": "block",
+    "state": "testnet",
+    "en": "Frontier validators sign with Ed25519 and ML-DSA-65; mainnet uses Ed25519.",
+    "zh": "测试网验证者用 Ed25519 加 ML-DSA-65；主网没有。",
+    "url": "https://injective.com/blog/injective-launches-frontier-post-quantum-finance-goes-live-on-testnet"
+   }
+  ],
+  "jetsam": [
+   {
+    "part": "transfer",
+    "state": "default",
+    "en": "Spending takes a hash-based proof, not a signature.",
+    "zh": "花币用基于哈希的证明，不用签名。",
+    "url": "https://github.com/jetsam-chain/jetsam/blob/936642365e5eb88f22bd27b662bc063f9acbf7b0/README.md#L307-L320"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://jetsamchain.com/"
+   },
+   {
+    "part": "contract",
+    "state": "none",
+    "en": "The bridge to Base still relies on classical signatures, the project says.",
+    "zh": "通往 Base 的跨链桥仍靠传统签名，项目自己写明。",
+    "url": "https://jetsamchain.com/blog/no-curve-to-break/"
+   },
+   {
+    "part": "p2p",
+    "state": "none",
+    "en": "Nodes identify each other with Ed25519.",
+    "zh": "节点之间用 Ed25519 认身份。",
+    "url": "https://github.com/jetsam-chain/jetsam/blob/936642365e5eb88f22bd27b662bc063f9acbf7b0/README.md?plain=1#L284"
+   }
+  ],
+  "kvanta5": [
+   {
+    "part": "transfer",
+    "state": "default",
+    "en": "Transfers are signed with ML-DSA-87 by default.",
+    "zh": "转账默认用 ML-DSA-87 签名。",
+    "url": "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/consensus/kvanta5p2qr.cpp#L192-L198"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://raw.githubusercontent.com/Kvanta-Organization/Kvanta5-Core/main/README.md"
+   }
+  ],
+  "lataris": [
+   {
+    "part": "transfer",
+    "state": "default",
+    "en": "Transfers are signed with ML-DSA-65 by default.",
+    "zh": "转账默认用 ML-DSA-65 签名。",
+    "url": "https://github.com/lataris-network/lataris/blob/3dc326036031d74efad3152d0451571161ec6247/crates/ltr-consensus/src/validation.rs#L446-L466"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://raw.githubusercontent.com/lataris-network/lataris/main/README.md"
+   }
+  ],
+  "litecoin": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "One developer's plan follows whatever Bitcoin chooses; no date.",
+    "zh": "一位开发者的计划是跟随比特币的方案，没有日期。",
+    "url": "https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://raw.githubusercontent.com/litecoin-project/litecoin/master/src/chainparams.cpp"
+   }
+  ],
+  "lmeow": [
+   {
+    "part": "transfer",
+    "state": "default",
+    "en": "Transfers are signed with ML-DSA-65 by default.",
+    "zh": "转账默认用 ML-DSA-65 签名。",
+    "url": "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/src/core/keys.ts#L126-L134"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Mined; for about the first 180 days the team also signs checkpoints with ML-DSA-65.",
+    "zh": "靠算力出块；头 180 天左右，团队另用 ML-DSA-65 签检查点。",
+    "url": "https://github.com/legendarymath/lmeow/blob/bd64f7a1be4183f4178edc777791ee37f958be40/src/core/keys.ts"
+   }
+  ],
+  "mercatura": [
+   {
+    "part": "transfer",
+    "state": "default",
+    "en": "Transfers are signed with ML-DSA-65 by default.",
+    "zh": "转账默认用 ML-DSA-65 签名。",
+    "url": "https://github.com/Mercatura-Official/Mercatura-Core/blob/b841ad792a4f200d446d655ba2e4547ee815d51a/src/script/interpreter.cpp#L1801-L1812"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://raw.githubusercontent.com/Mercatura-Official/Mercatura-Core/main/README.md"
+   },
+   {
+    "part": "p2p",
+    "state": "default",
+    "en": "Links must use ML-DSA-65 for identity and ML-KEM-768 for encryption.",
+    "zh": "连接必须用 ML-DSA-65 认身份、用 ML-KEM-768 加密。",
+    "url": "https://github.com/Mercatura-Official/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/doc/mainnet-v1.0.0.md?plain=1#L44"
+   }
+  ],
+  "midstate": [
+   {
+    "part": "transfer",
+    "state": "default",
+    "en": "Transfers are signed with hash-based WOTS or MSS by default.",
+    "zh": "转账默认用哈希签名 WOTS 或 MSS。",
+    "url": "https://github.com/ciphernom/midstate/blob/d7dab18d3b33ae3736208b5249b6435483a372a0/src/core/mss.rs#L43-L46"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://raw.githubusercontent.com/ciphernom/midstate/main/README.md"
+   },
+   {
+    "part": "privacy",
+    "state": "optional",
+    "en": "For private payments to a name, wallets use a channel encrypted with ML-KEM.",
+    "zh": "给名字私密付款时，钱包之间用 ML-KEM 加密。",
+    "url": "https://github.com/ciphernom/midstate/releases/tag/v6.7.0"
+   }
+  ],
+  "minima": [
+   {
+    "part": "transfer",
+    "state": "default",
+    "en": "Transfers are signed with hash-based Winternitz keys by default.",
+    "zh": "转账默认用哈希类的 Winternitz 签名。",
+    "url": "https://github.com/minima-global/Minima/blob/52542f25605a28a776e9b3b43b0808a05dceab01/src/org/minima/objects/keys/Winternitz.java#L48-L59"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://github.com/minima-global/Minima/blob/master/src/org/minima/system/commands/whitepaper.java"
+   }
+  ],
+  "mochimo": [
+   {
+    "part": "transfer",
+    "state": "default",
+    "en": "Transfers are signed with hash-based WOTS+ by default.",
+    "zh": "转账默认用哈希签名 WOTS+。",
+    "url": "https://github.com/mochimodev/mochimo/blob/9edad4d091d426ed142618a7880d7fce20ac0b6c/src/tx.c#L117"
+   },
+   {
+    "part": "block",
+    "state": "unknown",
+    "en": "The public code is the old proof-of-work version; the code of the running nodes is not public.",
+    "zh": "公开的是旧的工作量证明版代码；现在运行的节点代码没有公开。",
+    "url": "https://github.com/mochimodev/mochimo"
+   }
+  ],
+  "monero": [
+   {
+    "part": "transfer",
+    "state": "none",
+    "en": "Post-quantum signatures are still a research topic; no proposal has been adopted.",
+    "zh": "抗量子签名还在研究，没有被采纳的提案。",
+    "url": "https://github.com/monero-project/research-lab/issues/159"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://www.getmonero.org/resources/about/"
+   },
+   {
+    "part": "privacy",
+    "state": "testnet",
+    "en": "Carrot would hide new payments from quantum computers that do not know your address; on a test network.",
+    "zh": "Carrot 让不知道你地址的量子计算机看不到新付款；目前在测试网。",
+    "url": "https://github.com/seraphis-migration/monero/releases"
+   }
+  ],
+  "near": [
+   {
+    "part": "transfer",
+    "state": "optional",
+    "en": "You can choose ML-DSA-65; the default is still classical.",
+    "zh": "可以自选 ML-DSA-65；默认还是传统签名。",
+    "url": "https://github.com/near/nearcore/blob/05eea002db4001577d5784b1eda10c1a113ad72b/core/crypto/src/signature.rs#L1108-L1111"
+   },
+   {
+    "part": "block",
+    "state": "planned",
+    "en": "ML-DSA checkpoints are to join the present signatures in early February 2027.",
+    "zh": "计划 2027 年 2 月初，在现有签名之外加 ML-DSA 检查点。",
+    "url": "https://www.near.org/blog/near-2026-milestones"
+   },
+   {
+    "part": "contract",
+    "state": "optional",
+    "en": "Contracts can check ML-DSA-65 signatures.",
+    "zh": "合约能查验 ML-DSA-65 签名。",
+    "url": "https://github.com/near/nearcore/blob/2.15.2/CHANGELOG.md"
+   }
+  ],
+  "neptune-cash": [
+   {
+    "part": "transfer",
+    "state": "default",
+    "en": "Spending takes a hash-based proof, not a signature.",
+    "zh": "花币用基于哈希的证明，不用签名。",
+    "url": "https://github.com/Neptune-Crypto/neptune-core/blob/3fa9546b047f60a70ea6f515c147a21d7593bcdc/neptune-consensus/src/transaction/lock_script.rs#L115"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://github.com/Neptune-Crypto/neptune-core/blob/HEAD/neptune-consensus/src/block/block_header.rs"
+   },
+   {
+    "part": "privacy",
+    "state": "default",
+    "en": "Payment details are encrypted with a lattice-based key exchange.",
+    "zh": "付款内容用基于格的密钥交换加密。",
+    "url": "https://github.com/Neptune-Crypto/neptune-core/blob/3fa9546b047f60a70ea6f515c147a21d7593bcdc/neptune-wallet/src/address/generation_address.rs#L1-L8"
+   }
+  ],
+  "neptune-privacy": [
+   {
+    "part": "transfer",
+    "state": "default",
+    "en": "Spending takes a hash-based proof, not a signature.",
+    "zh": "花币用基于哈希的证明，不用签名。",
+    "url": "https://github.com/neptuneprivacy/xnt-core/blob/626a221196cd3bced1361041780d12cac3b04dc2/xnt-core/src/protocol/proof_abstractions/verifier.rs#L176-L192"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://github.com/neptuneprivacy/xnt-core/blob/master/xnt-core/src/protocol/consensus/block/mod.rs"
+   },
+   {
+    "part": "privacy",
+    "state": "default",
+    "en": "Payment details are encrypted with a lattice-based key exchange.",
+    "zh": "付款内容用基于格的密钥交换加密。",
+    "url": "https://github.com/neptuneprivacy/xnt-core/blob/626a221196cd3bced1361041780d12cac3b04dc2/xnt-core/src/state/wallet/address/generation_address.rs#L1-L8"
+   }
+  ],
+  "nervos-ckb": [
+   {
+    "part": "transfer",
+    "state": "optional",
+    "en": "You can choose SLH-DSA; the default is still classical.",
+    "zh": "可以自选 SLH-DSA；默认还是传统签名。",
+    "url": "https://github.com/nervosnetwork/quantum-resistant-lock-script/blob/a4c988a3ca2165581469b440f99aa4c8835abe35/crates/ckb-fips205-utils/src/verifying.rs#L77-L93"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://docs.nervos.org/docs/getting-started/how-ckb-works"
+   }
+  ],
+  "neural-engine-byte": [
+   {
+    "part": "transfer",
+    "state": "optional",
+    "en": "You can choose SLH-DSA, or ML-DSA-65 with Ed25519; the default is still classical.",
+    "zh": "可以自选 SLH-DSA，或 ML-DSA-65 加传统签名；默认还是传统签名。",
+    "url": "https://github.com/SilasEigen/neb/blob/main/spec/pq-locks.md"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://raw.githubusercontent.com/SilasEigen/neb/main/README.md"
+   }
+  ],
+  "nexus": [
+   {
+    "part": "transfer",
+    "state": "optional",
+    "en": "You can choose Falcon-512; the default is still classical.",
+    "zh": "可以自选 Falcon-512；默认还是传统签名。",
+    "url": "https://github.com/Nexusoft/LLL-TAO/blob/1185145534a20ed4d2288e4513c505f271be536d/src/TAO/API/extract.cpp#L424-L428"
+   },
+   {
+    "part": "block",
+    "state": "optional",
+    "en": "Mined or staked; the signature on each block can be Falcon-512 or classical.",
+    "zh": "靠算力或权益出块；区块上的签名可以是 Falcon-512，也可以是传统的。",
+    "url": "https://github.com/Nexusoft/LLL-TAO/blob/8af9c3387244b4d396c0e00ee81cea78bb9c0177/src/TAO/Ledger/tritium.cpp#L549-L577"
+   }
+  ],
+  "nostra": [
+   {
+    "part": "transfer",
+    "state": "default",
+    "en": "A payment needs ML-DSA-65 and SLH-DSA together.",
+    "zh": "一笔付款要 ML-DSA-65 和 SLH-DSA 一起签。",
+    "url": "https://github.com/NostraPQ/nostra-chain/blob/6c29084fdb286620e7c1985ad67643ca87d11f7d/chain/payment.js#L152-L159"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://raw.githubusercontent.com/NostraPQ/nostra-chain/main/README.md"
+   }
+  ],
+  "parano1d": [
+   {
+    "part": "transfer",
+    "state": "default",
+    "en": "Spending takes a hash-based proof, not a signature.",
+    "zh": "花币用基于哈希的证明，不用签名。",
+    "url": "https://github.com/ignotusnemo/parano1d/blob/6a483f5d9510a7cceec9dbc9df73793f5eda38d2/noid_gkr/src/zk_authorization.rs#L1314-L1318"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://raw.githubusercontent.com/ignotusnemo/parano1d/main/README.md"
+   },
+   {
+    "part": "p2p",
+    "state": "none",
+    "en": "Nodes identify each other with Ed25519.",
+    "zh": "节点之间用 Ed25519 认身份。",
+    "url": "https://github.com/ignotusnemo/parano1d/blob/bf9175a2aa8a95998e8b25c8ae9ce7ac03eed1f2/README.md?plain=1#L206"
+   }
+  ],
+  "pearl": [
+   {
+    "part": "transfer",
+    "state": "optional",
+    "en": "You can choose hash-based XMSS; the default is still classical.",
+    "zh": "可以自选哈希签名 XMSS；默认还是传统签名。",
+    "url": "https://github.com/pearl-research-labs/pearl/blob/master/node/txscript/opcode.go#L2024"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://raw.githubusercontent.com/pearl-research-labs/pearl/master/README.md"
+   }
+  ],
+  "pqch": [
+   {
+    "part": "transfer",
+    "state": "default",
+    "en": "A normal spend needs ML-DSA-44 and Schnorr together.",
+    "zh": "平时花费要 ML-DSA-44 和 Schnorr 一起签。",
+    "url": "https://pqch.org"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://pqch.org"
+   }
+  ],
+  "q-bitx": [
+   {
+    "part": "transfer",
+    "state": "default",
+    "en": "Transfers are signed with ML-DSA-65 by default.",
+    "zh": "转账默认用 ML-DSA-65 签名。",
+    "url": "https://github.com/q-bitx/Source-/blob/f8d7ecdb6c4ed425080f8570f625a7db5434d125/src/wallet/rpc/addresses.cpp#L33"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://raw.githubusercontent.com/q-bitx/Source-/main/README.md"
+   }
+  ],
+  "qbit": [
+   {
+    "part": "transfer",
+    "state": "default",
+    "en": "Transfers are signed with a variant of SLH-DSA by default.",
+    "zh": "转账默认用 SLH-DSA 的一种变体。",
+    "url": "https://qbit.org"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://qbit.org"
+   }
+  ],
+  "qorechain": [
+   {
+    "part": "transfer",
+    "state": "default",
+    "en": "Cosmos-lane transfers need both signatures; EVM ones need a limited window opened with both.",
+    "zh": "Cosmos 通道要两种签名；EVM 交易要先用两种签名开一个限量窗口。",
+    "url": "https://github.com/qorechain/qorechain-docs/blob/main/docs/architecture/post-quantum-security.md#L113"
+   },
+   {
+    "part": "block",
+    "state": "default",
+    "en": "Every validator vote needs ML-DSA-65 beside Ed25519.",
+    "zh": "验证者每次投票都要 Ed25519 加 ML-DSA-65。",
+    "url": "https://docs.qorechain.io/developer-guide/upgrade-v330"
+   },
+   {
+    "part": "p2p",
+    "state": "default",
+    "en": "Nodes on 3.3.0 connect with a post-quantum key exchange.",
+    "zh": "3.3.0 版节点之间用抗量子密钥交换。",
+    "url": "https://github.com/qorechain/qorechain-docs/blob/main/docs/developer-guide/upgrade-v330.md"
+   }
+  ],
+  "qrl": [
+   {
+    "part": "transfer",
+    "state": "default",
+    "en": "Transfers are signed with hash-based XMSS by default.",
+    "zh": "转账默认用哈希签名 XMSS。",
+    "url": "https://github.com/theQRL/QRL/blob/0c2b205d3798a72e84ec4ddd9f8d8fa9ea17df9b/src/qrl/core/txs/Transaction.py#L333-L336"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://raw.githubusercontent.com/theQRL/QRL/master/README.md"
+   },
+   {
+    "part": "contract",
+    "state": "code",
+    "en": "Contracts in QRL 2.0 can check ML-DSA-87; mainnet has not moved to it.",
+    "zh": "QRL 2.0 的合约能查验 ML-DSA-87；主网还没换到 2.0。",
+    "url": "https://www.theqrl.org/blog/qrl-20-release-candidate-rc1-imminent/"
+   },
+   {
+    "part": "p2p",
+    "state": "code",
+    "en": "Merged for QRL 2.0, which is not live yet.",
+    "zh": "代码已合并进 QRL 2.0，还没上线。",
+    "url": "https://github.com/theQRL/go-qrl/pull/155"
+   }
+  ],
+  "qtcchain": [
+   {
+    "part": "transfer",
+    "state": "default",
+    "en": "Transfers are signed with ML-DSA-44 by default.",
+    "zh": "转账默认用 ML-DSA-44 签名。",
+    "url": "https://github.com/qtcchain/qtc/blob/0fcae58a017b10d5c0a5793cef39373bca0898c1/README.md"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://raw.githubusercontent.com/qtcchain/qtc/main/README.md"
+   }
+  ],
+  "quantaureum": [
+   {
+    "part": "transfer",
+    "state": "default",
+    "en": "Transfers are signed with Dilithium3 by default.",
+    "zh": "转账默认用 Dilithium3 签名。",
+    "url": "https://github.com/Quantaureum/qau/blob/09ddf8eb9b1261df8c67e7c2799ea7734e3faad9/crypto/verify.go#L186"
+   },
+   {
+    "part": "block",
+    "state": "default",
+    "en": "Validators sign blocks and votes with Dilithium3, the project says.",
+    "zh": "验证者用 Dilithium3 签区块和投票，这是项目说的。",
+    "url": "https://github.com/Quantaureum/qau/blob/acccfdca85f68025bf5fe0cb660be7e7b97d901e/README.md?plain=1#L16"
+   }
+  ],
+  "quantumcoin": [
+   {
+    "part": "transfer",
+    "state": "default",
+    "en": "Each transfer needs Ed25519 and a post-quantum signature.",
+    "zh": "每笔转账要 Ed25519 和抗量子签名一起过。",
+    "url": "https://github.com/quantumcoinproject/circl/blob/57ce7ca0b2eda9c9277790eb76ecacf16a3c28c9/sign/hybridedmldsaslhdsa/hybridedmldsaslhdsa.go#L519-L521"
+   },
+   {
+    "part": "block",
+    "state": "default",
+    "en": "Validators sign with Ed25519 and ML-DSA-44 together, the project says.",
+    "zh": "验证者用 Ed25519 加 ML-DSA-44 一起签，这是项目说的。",
+    "url": "https://github.com/quantumcoinproject/quantum-coin-go/blob/main/README.md?plain=1#L112"
+   }
+  ],
+  "quantus": [
+   {
+    "part": "transfer",
+    "state": "default",
+    "en": "Transfers are signed with ML-DSA-87 by default.",
+    "zh": "转账默认用 ML-DSA-87 签名。",
+    "url": "https://www.quantus.com/"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://www.quantus.com/"
+   }
+  ],
+  "raqcoin": [
+   {
+    "part": "transfer",
+    "state": "default",
+    "en": "Transfers are signed with Rainbow by default.",
+    "zh": "转账默认用 Rainbow 签名。",
+    "url": "https://github.com/RAQ-coin/Raqcoin/blob/12abb0cf9a12c34a324e48a55b358e973d36a8f4/src/key.cpp#L33-L40"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://github.com/RAQ-coin/Raqcoin/blob/HEAD/src/main.cpp#L1106"
+   }
+  ],
+  "scruple": [
+   {
+    "part": "transfer",
+    "state": "default",
+    "en": "Transfers are signed with SQIsign by default.",
+    "zh": "转账默认用 SQIsign 签名。",
+    "url": "https://github.com/scruple-money/scruple/blob/e54a4699b98ab5d738e30fbc71b7ee8d8a492138/src/chain.rs#L2594-L2640"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://scruple.money/"
+   }
+  ],
+  "solana": [
+   {
+    "part": "transfer",
+    "state": "testnet",
+    "en": "Accounts can sign with ML-DSA-44 on Edgenet, a separate test cluster.",
+    "zh": "单独的测试集群 Edgenet 上能用 ML-DSA-44 签交易。",
+    "url": "https://edgenet.solana.com/"
+   },
+   {
+    "part": "block",
+    "state": "planned",
+    "en": "Post-quantum finality is targeted for February 2027.",
+    "zh": "抗量子的最终确认，目标是 2027 年 2 月。",
+    "url": "https://solana.com/news/solana-accelerates-post-quantum-roadmap-to-february-including-consensus"
+   },
+   {
+    "part": "contract",
+    "state": "optional",
+    "en": "A third party reports a multisig that signs with Falcon-512 on mainnet; we have not tried it.",
+    "zh": "第三方称主网上已有用 Falcon-512 签名的多签；我们没试过。",
+    "url": "https://solana.com/news/post-quantum-update-december-14"
+   },
+   {
+    "part": "p2p",
+    "state": "code",
+    "en": "Firedancer has merged a hybrid key exchange, so far only for HTTPS and failover.",
+    "zh": "Firedancer 已合并混合密钥交换，目前只用于 HTTPS 和主备切换。",
+    "url": "https://github.com/firedancer-io/firedancer/pull/13189"
+   }
+  ],
+  "soqucoin": [
+   {
+    "part": "transfer",
+    "state": "default",
+    "en": "Transfers are signed with ML-DSA-44 by default.",
+    "zh": "转账默认用 ML-DSA-44 签名。",
+    "url": "https://github.com/soqucoin/soqucoin/blob/c7944d8e14e9e50f9e98b61dd72e316408099c51/src/pubkey.cpp#L11-L33"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://raw.githubusercontent.com/soqucoin/soqucoin/main/README.md"
+   },
+   {
+    "part": "contract",
+    "state": "planned",
+    "en": "Script outputs get ML-DSA rules from about 13 January 2027.",
+    "zh": "脚本类地址约从 2027-01-13 起按 ML-DSA 查验。",
+    "url": "https://github.com/soqucoin/soqucoin/releases/tag/v2.7.0"
+   }
+  ],
+  "splendor-quantum": [
+   {
+    "part": "transfer",
+    "state": "default",
+    "en": "Transfers are signed with ML-DSA-65 by default.",
+    "zh": "转账默认用 ML-DSA-65 签名。",
+    "url": "https://github.com/Splendor-Protocol/splendor-quantum-blockchain/blob/9321102e9f19d480d94adb68a6cdc1eafc00ede9/core/types/transaction.go#L228-L231"
+   },
+   {
+    "part": "block",
+    "state": "default",
+    "en": "Blocks and validator votes are signed with ML-DSA-65; the network has one validator.",
+    "zh": "区块和投票都用 ML-DSA-65 签；全网只有 1 个验证者。",
+    "url": "https://quantum-rpc.splendor.org/status"
+   }
+  ],
+  "starknet": [
+   {
+    "part": "transfer",
+    "state": "optional",
+    "en": "You can choose an account contract with Falcon-512 or an SLH-DSA variant; none has a published audit.",
+    "zh": "可选用 Falcon-512 或 SLH-DSA 变体的账户合约；都没公开审计。",
+    "url": "https://github.com/OpenZeppelin/cairo-contracts/blob/37b0ce066755a68ee7af44bccb746d02cb0da8a9/packages/account/src/falcon_512/verifier_impls.cairo#L32-L36"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "The sequencer signs each block with a classical Stark-curve signature.",
+    "zh": "排序器给每个区块签名，用传统的 Stark 曲线签名。",
+    "url": "https://github.com/starkware-libs/sequencer/blob/main/crates/apollo_signature_manager/src/signature_manager.rs#L78"
+   }
+  ],
+  "stellar": [
+   {
+    "part": "transfer",
+    "state": "planned",
+    "en": "Ordinary accounts still use Ed25519; post-quantum signers for them are planned for 2027.",
+    "zh": "普通账户仍用 Ed25519；计划 2027 年能加抗量子签名者。",
+    "url": "https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan"
+   },
+   {
+    "part": "block",
+    "state": "planned",
+    "en": "Validators' signatures are to move in a separate upgrade; no date.",
+    "zh": "验证者的签名要另行升级，没有日期。",
+    "url": "https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan"
+   },
+   {
+    "part": "contract",
+    "state": "optional",
+    "en": "Mainnet contracts can check ML-DSA signatures.",
+    "zh": "主网合约能查验 ML-DSA 签名。",
+    "url": "https://github.com/stellar/stellar-protocol/blob/master/core/cap-0087.md"
+   }
+  ],
+  "sui": [
+   {
+    "part": "transfer",
+    "state": "optional",
+    "en": "You can choose ML-DSA-65; the default is still classical.",
+    "zh": "可以自选 ML-DSA-65；默认还是传统签名。",
+    "url": "https://github.com/MystenLabs/sui/blob/a303423c935923b65499483aaf0a6c53b376cf37/crates/sui-types/src/crypto.rs#L848-L849"
+   },
+   {
+    "part": "block",
+    "state": "planned",
+    "en": "Validators' signatures are planned for February 2027.",
+    "zh": "验证者的签名计划 2027 年 2 月换。",
+    "url": "https://www.sui.io/blog/post-quantum-signatures-mainnet"
+   },
+   {
+    "part": "contract",
+    "state": "testnet",
+    "en": "Contracts can check ML-DSA-65 on testnet and devnet, not on mainnet.",
+    "zh": "测试网和开发网的合约能查验 ML-DSA-65，主网还不行。",
+    "url": "https://github.com/MystenLabs/sui/pull/28900"
+   },
+   {
+    "part": "p2p",
+    "state": "code",
+    "en": "A hybrid key exchange is merged; the mainnet version does not have it.",
+    "zh": "混合密钥交换的代码已合并，主网版本还没有。",
+    "url": "https://github.com/MystenLabs/sui/pull/28792"
+   }
+  ],
+  "tidecoin": [
+   {
+    "part": "transfer",
+    "state": "default",
+    "en": "Transfers are signed with Falcon-512 by default.",
+    "zh": "转账默认用 Falcon-512 签名。",
+    "url": "https://github.com/tidecoin/tidecoin/blob/e4d42b37913c7cfc89e507130724e90dff466328/src/script/interpreter.cpp#L1497-L1499"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://raw.githubusercontent.com/tidecoin/tidecoin/master/README.md"
+   },
+   {
+    "part": "p2p",
+    "state": "default",
+    "en": "Encrypted with ML-KEM-512 when both nodes support it.",
+    "zh": "两边节点都支持时，用 ML-KEM-512 加密。",
+    "url": "https://github.com/tidecoin/tidecoin/blob/master/README.md"
+   }
+  ],
+  "tron": [
+   {
+    "part": "transfer",
+    "state": "testnet",
+    "en": "Accounts can sign with Falcon-512 on the Nile testnet.",
+    "zh": "Nile 测试网上能用 Falcon-512 签名。",
+    "url": "https://nile.trongrid.io/wallet/getchainparameters"
+   },
+   {
+    "part": "block",
+    "state": "testnet",
+    "en": "Some Nile testnet blocks are signed with Falcon-512; mainnet needs a governance vote.",
+    "zh": "Nile 测试网已有区块用 Falcon-512 签；主网要先经治理投票。",
+    "url": "https://nile.trongrid.io/wallet/getblockbylatestnum"
+   },
+   {
+    "part": "contract",
+    "state": "testnet",
+    "en": "Contracts on the Nile testnet can check Falcon-512; SLH-DSA is still a proposal.",
+    "zh": "Nile 测试网的合约能查验 Falcon-512；SLH-DSA 还是提案。",
+    "url": "https://github.com/tronprotocol/java-tron/issues/6793"
+   },
+   {
+    "part": "p2p",
+    "state": "testnet",
+    "en": "Nile code can sign the relay handshake with Falcon-512; the connection itself is not covered.",
+    "zh": "Nile 的代码能用 Falcon-512 签中继握手；通信加密不在内。",
+    "url": "https://github.com/tronprotocol/java-tron/issues/6793"
+   }
+  ],
+  "verona": [
+   {
+    "part": "transfer",
+    "state": "optional",
+    "en": "You can choose ML-DSA-65; the default is still classical.",
+    "zh": "可以自选 ML-DSA-65；默认还是传统签名。",
+    "url": "https://github.com/burnt-labs/cosmos-sdk/blob/857f96de442faaf57145c50f6d4b8d229d9998cb/x/auth/ante/sigverify.go#L597-L599"
+   },
+   {
+    "part": "block",
+    "state": "code",
+    "en": "Mainnet software supports ML-DSA-65 validator keys; the chain still allows only Ed25519.",
+    "zh": "主网软件已支持 ML-DSA-65 验证者密钥，链上参数还只许 Ed25519。",
+    "url": "https://github.com/burnt-labs/xion/pull/779"
+   },
+   {
+    "part": "contract",
+    "state": "code",
+    "en": "The contract checks are in a release candidate, not on mainnet.",
+    "zh": "合约查验在候选版里，主网还没有。",
+    "url": "https://github.com/burnt-labs/xion/pull/780"
+   }
+  ],
+  "whitechain": [
+   {
+    "part": "transfer",
+    "state": "none",
+    "en": "Its documentation mentions no post-quantum work.",
+    "zh": "官方文档没有提到抗量子。",
+    "url": "https://docs.whitechain.io/"
+   },
+   {
+    "part": "block",
+    "state": "none",
+    "en": "One sequencer makes the blocks, with Ethereum's classical signatures.",
+    "zh": "只有一个排序器出块，用以太坊那种传统签名。",
+    "url": "https://specs.optimism.io/protocol/rollup-node-p2p.html"
+   }
+  ],
+  "xcoin": [
+   {
+    "part": "transfer",
+    "state": "default",
+    "en": "Transfers are signed with ML-DSA-65 by default.",
+    "zh": "转账默认用 ML-DSA-65 签名。",
+    "url": "https://github.com/SystemThreat/xCoin/blob/4e81e950d73e273011594cb7a93babb601b3357b/src/script/interpreter.h#L221-L222"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://raw.githubusercontent.com/SystemThreat/xCoin/main/README.md"
+   },
+   {
+    "part": "p2p",
+    "state": "default",
+    "en": "Encrypted with a hybrid that adds ML-KEM-768 when both nodes support it.",
+    "zh": "两边节点都支持时，加密会加上 ML-KEM-768。",
+    "url": "https://github.com/SystemThreat/xCoin/blob/4e81e950d73e273011594cb7a93babb601b3357b/README.md?plain=1#L229"
+   }
+  ],
+  "xrp-ledger": [
+   {
+    "part": "transfer",
+    "state": "testnet",
+    "en": "Accounts can use post-quantum keys on AlphaNet, an experimental test network.",
+    "zh": "实验测试网 AlphaNet 上的账户能用抗量子密钥。",
+    "url": "https://pages.xrpl.foundation/quantum-migration/"
+   },
+   {
+    "part": "block",
+    "state": "testnet",
+    "en": "AlphaNet validators moved to post-quantum keys; they now use hash-based SHRINCS.",
+    "zh": "AlphaNet 上的验证者已换抗量子密钥，现在用哈希签名 SHRINCS。",
+    "url": "https://pages.xrpl.foundation/quantum-migration/"
+   },
+   {
+    "part": "p2p",
+    "state": "default",
+    "en": "Servers on 3.2.0 or later use a hybrid key exchange with each other, the Foundation says.",
+    "zh": "两边都是 3.2.0 以上版本时，用混合密钥交换，这是基金会说的。",
+    "url": "https://pages.xrpl.foundation/quantum-migration/"
+   }
+  ],
+  "zcash": [
+   {
+    "part": "transfer",
+    "state": "optional",
+    "en": "You can move ZEC to a new transparent address that uses Bonsai; the rest stays classical.",
+    "zh": "可以转到新的透明地址，用 Bonsai 签名；不转的还是传统签名。",
+    "url": "https://github.com/ZcashFoundation/zebra/blob/55fd7f7536649fa1dda1fb5dd61523ceb9c306cc/zebra-script/src/lib.rs#L584-L601"
+   },
+   {
+    "part": "block",
+    "state": "pow",
+    "en": "Blocks are made with computing power, not signatures.",
+    "zh": "靠算力，不用签名。",
+    "url": "https://raw.githubusercontent.com/zcash/zips/main/protocol/protocol.tex"
+   },
+   {
+    "part": "privacy",
+    "state": "planned",
+    "en": "Post-quantum shielded pools come later; Shielded Labs aims for an implementation by the end of 2027.",
+    "zh": "屏蔽池以后再换；Shielded Labs 争取 2027 年底前做出实现。",
+    "url": "https://shieldedlabs.net/epoch-future-proof-cryptography-for-zcash/"
+   }
+  ],
+  "zetaphy": [
+   {
+    "part": "transfer",
+    "state": "optional",
+    "en": "You can choose ML-DSA-44; the default is still classical.",
+    "zh": "可以自选 ML-DSA-44；默认还是传统签名。",
+    "url": "https://github.com/pospos191-alt/zetaphy/blob/29fa7d3b14296ceeabc739b5b57f8d3203d54a37/zetaphy-chain/setup-node.sh#L1554-L1562"
+   },
+   {
+    "part": "block",
+    "state": "optional",
+    "en": "Validators that register a vote key add ML-DSA-44; Ed25519 stays required.",
+    "zh": "登记了投票密钥的验证者会加签 ML-DSA-44；Ed25519 仍要有。",
+    "url": "https://github.com/pospos191-alt/zetaphy/blob/29fa7d3b14296ceeabc739b5b57f8d3203d54a37/zetaphy-chain/setup-node.sh#L10570-L10573"
+   },
+   {
+    "part": "contract",
+    "state": "optional",
+    "en": "Coins returning from other chains also need an ML-DSA-44 approval.",
+    "zh": "跨链转回的币还要 ML-DSA-44 批准。",
+    "url": "https://github.com/pospos191-alt/zetaphy/blob/main/docs/SAPHAN-PQ-INBOUND.md"
+   }
+  ]
+ }
+}
