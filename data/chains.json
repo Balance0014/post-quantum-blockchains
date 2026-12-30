@@ -23960,8 +23960,8 @@
    },
    "agility": "yes",
    "note": {
-    "en": "On 30 December one ML-DSA-65 key was attached to six accounts with a proof instead of an account signature. The project calls the six invalid; it removed the key from them and turned that route off. The proof software, RISC Zero, had a published flaw that let false proofs pass. Co-founder Jacob Steeves says the evidence strongly points to it (his Discord statement, quoted by Unchained). Nothing we read shows the ML-DSA signature itself being broken. At block 9,836,365 four accounts had a post-quantum key on record: three ML-DSA-44, one ML-DSA-65. SLH-DSA-SHAKE-128s keys are accepted too. Falcon here is the original format, not FIPS 206.",
-    "zh": "12 月 30 日，六个账户被挂上同一把 ML-DSA-65 密钥，凭的是一份证明，没有账户签名。项目方认定这六次无效，已把密钥从这些账户上清掉，并关掉这条路。生成证明的软件 RISC Zero 公布过一个漏洞，能让假证明通过。联合创始人 Jacob Steeves 说，证据强烈指向这个漏洞（他在 Discord 的说明，据 Unchained 引用）。我们没有看到 ML-DSA 签名本身被破解的证据。到第 9,836,365 个区块，有四个账户登记了抗量子密钥：三个是 ML-DSA-44，一个是 ML-DSA-65。代码也接受 SLH-DSA-SHAKE-128s。这里的 Falcon 是原始格式，不是 FIPS 206。"
+    "en": "On 30 December one ML-DSA-65 key was attached to six accounts with a proof instead of an account signature. The project calls the six invalid; it removed the key from them and turned that route off. The proof software, RISC Zero, had a published flaw that let false proofs pass. Co-founder Jacob Steeves says the evidence strongly points to it (his Discord statement, quoted by Unchained). Nothing we read shows the ML-DSA signature itself being broken. At block 9,836,365 four accounts had a post-quantum key on record: three ML-DSA-44, one ML-DSA-65. A fifth had recorded only the hash of an ML-DSA-65 key. SLH-DSA-SHAKE-128s keys are accepted too. Falcon here is the original format, not FIPS 206.",
+    "zh": "12 月 30 日，六个账户被挂上同一把 ML-DSA-65 密钥，凭的是一份证明，没有账户签名。项目方认定这六次无效，已把密钥从这些账户上清掉，并关掉这条路。生成证明的软件 RISC Zero 公布过一个漏洞，能让假证明通过。联合创始人 Jacob Steeves 说，证据强烈指向这个漏洞（他在 Discord 的说明，据 Unchained 引用）。我们没有看到 ML-DSA 签名本身被破解的证据。到第 9,836,365 个区块，有四个账户登记了抗量子密钥：三个是 ML-DSA-44，一个是 ML-DSA-65；第五个账户只登记了 ML-DSA-65 公钥的哈希。代码也接受 SLH-DSA-SHAKE-128s。这里的 Falcon 是原始格式，不是 FIPS 206。"
    },
    "four": {
     "today": {
@@ -23969,8 +23969,8 @@
      "zh": "主网已经恢复。12 月 30 日 06:22（UTC）停在第 9,833,943 个区块，当天 17:33 起，持币人的交易又能进区块。持币人可以选用 ML-DSA-44、ML-DSA-65 或 Falcon 密钥，默认仍是 Sr25519 和 Ed25519。凭助记词生成的证明来换密钥，这条路已经关掉。"
     },
     "watch": {
-     "en": "On 30 December one ML-DSA-65 key was attached to six accounts with a proof instead of an account signature. The project calls the six invalid; it removed the key from them and turned that route off. The proof software, RISC Zero, had a published flaw that let false proofs pass. Co-founder Jacob Steeves says the evidence strongly points to it (his Discord statement, quoted by Unchained). Nothing we read shows the ML-DSA signature itself being broken. At block 9,836,365 four accounts had a post-quantum key on record: three ML-DSA-44, one ML-DSA-65. SLH-DSA-SHAKE-128s keys are accepted too. Falcon here is the original format, not FIPS 206.",
-     "zh": "12 月 30 日，六个账户被挂上同一把 ML-DSA-65 密钥，凭的是一份证明，没有账户签名。项目方认定这六次无效，已把密钥从这些账户上清掉，并关掉这条路。生成证明的软件 RISC Zero 公布过一个漏洞，能让假证明通过。联合创始人 Jacob Steeves 说，证据强烈指向这个漏洞（他在 Discord 的说明，据 Unchained 引用）。我们没有看到 ML-DSA 签名本身被破解的证据。到第 9,836,365 个区块，有四个账户登记了抗量子密钥：三个是 ML-DSA-44，一个是 ML-DSA-65。代码也接受 SLH-DSA-SHAKE-128s。这里的 Falcon 是原始格式，不是 FIPS 206。"
+     "en": "On 30 December one ML-DSA-65 key was attached to six accounts with a proof instead of an account signature. The project calls the six invalid; it removed the key from them and turned that route off. The proof software, RISC Zero, had a published flaw that let false proofs pass. Co-founder Jacob Steeves says the evidence strongly points to it (his Discord statement, quoted by Unchained). Nothing we read shows the ML-DSA signature itself being broken. At block 9,836,365 four accounts had a post-quantum key on record: three ML-DSA-44, one ML-DSA-65. A fifth had recorded only the hash of an ML-DSA-65 key. SLH-DSA-SHAKE-128s keys are accepted too. Falcon here is the original format, not FIPS 206.",
+     "zh": "12 月 30 日，六个账户被挂上同一把 ML-DSA-65 密钥，凭的是一份证明，没有账户签名。项目方认定这六次无效，已把密钥从这些账户上清掉，并关掉这条路。生成证明的软件 RISC Zero 公布过一个漏洞，能让假证明通过。联合创始人 Jacob Steeves 说，证据强烈指向这个漏洞（他在 Discord 的说明，据 Unchained 引用）。我们没有看到 ML-DSA 签名本身被破解的证据。到第 9,836,365 个区块，有四个账户登记了抗量子密钥：三个是 ML-DSA-44，一个是 ML-DSA-65；第五个账户只登记了 ML-DSA-65 公钥的哈希。代码也接受 SLH-DSA-SHAKE-128s。这里的 Falcon 是原始格式，不是 FIPS 206。"
     },
     "can": {
      "en": "The project's guide says most holders should wait and, for now, keep their recovery phrase offline. A browser extension's JSON backup does not contain it. If you do switch: with the command-line tool btcli you can add an ML-DSA-44 key to an account and keep the address. First remove proxies and finish pending multisig operations, coldkey swaps and limit orders. Never attach a key to a multisig's own address: its members could no longer approve anything. Attaching cannot be undone. For now browser extensions and Ledger cannot sign for the account, and it cannot sign messages that some sites use to check ownership. Do not add --generate-pq: your recovery phrase cannot restore a key made that way. Or create an ML-DSA-65 or Falcon wallet, which extensions and Ledger cannot use until they add support, and move TAO into it. Record the signature type and mode. The same recovery phrase can open a different account if you restore it with a different type or mode. If on-chain governance ever freezes old signatures in an emergency, old keys could no longer move funds. The guide's way out is a proof made from your recovery phrase or btcli wallet file, which gives the account a new key at the same address. That way (btcli wallet migrate --zk) has been turned off since 30 December, and no date for turning it on is given. By default its new key is a rotating classical one, not post-quantum; you have to choose ML-DSA-65.",
@@ -23997,8 +23997,8 @@
    },
    "latest_step": {
     "date": "2026-12-30",
-    "text": "Blocks came again from 09:50 UTC, at first without holders' transactions; the first signed one is in block 9,836,163 (17:33 UTC). Runtime 606 turned off switching keys with a proof. Runtime 607 undid the six attachments, so the accounts' old keys sign again.",
-    "zh": "09:50（UTC）起又出块，起初区块里没有持币人的交易；第一笔有签名的交易在第 9,836,163 个区块（17:33）。运行时 606 关掉了凭证明换密钥的路；607 撤销了那六次登记，旧密钥又能签名。",
+    "text": "Blocks came again from 09:50 UTC, at first almost empty; holders' transactions got in again from block 9,836,163 (17:33 UTC). Runtime 606 turned off switching keys with a proof. Runtime 607 undid the six attachments, so the accounts' old keys sign again.",
+    "zh": "09:50（UTC）起又出块，起初区块几乎是空的；从第 9,836,163 个区块（17:33）起，持币人的交易又能进区块。运行时 606 关掉了凭证明换密钥的路；607 撤销了那六次登记，旧密钥又能签名。",
     "pq": "core",
     "news": {
      "en": "Bittensor mainnet resumed, and six quantum-resistant key attachments were undone.",
@@ -24182,8 +24182,8 @@
      "date": "2026-12-30",
      "type": "mainnet",
      "grade": "primary",
-     "name": "Blocks came again from 09:50 UTC, at first without holders' transactions; the first signed one is in block 9,836,163 (17:33 UTC). Runtime 606 turned off switching keys with a proof. Runtime 607 undid the six attachments, so the accounts' old keys sign again.",
-     "zh": "09:50（UTC）起又出块，起初区块里没有持币人的交易；第一笔有签名的交易在第 9,836,163 个区块（17:33）。运行时 606 关掉了凭证明换密钥的路；607 撤销了那六次登记，旧密钥又能签名。",
+     "name": "Blocks came again from 09:50 UTC, at first almost empty; holders' transactions got in again from block 9,836,163 (17:33 UTC). Runtime 606 turned off switching keys with a proof. Runtime 607 undid the six attachments, so the accounts' old keys sign again.",
+     "zh": "09:50（UTC）起又出块，起初区块几乎是空的；从第 9,836,163 个区块（17:33）起，持币人的交易又能进区块。运行时 606 关掉了凭证明换密钥的路；607 撤销了那六次登记，旧密钥又能签名。",
      "status": {
       "en": "Read from the chain: runtime 606 since block 9,834,082, runtime 607 since block 9,834,222",
       "zh": "从链上读到：运行时 606 从第 9,834,082 个区块起，607 从第 9,834,222 个区块起"
@@ -24347,7 +24347,7 @@
     "2026-12-22: chain_getBlock on the public node (entrypoint-finney.opentensor.ai), finalized block 9,780,475 (0xe7f17cba3d42fc50bad0526145cd0c22c6da1ff3c2ffb9eaa127d0c4beebb6f2): its aura seal carries scheme tag 2 (MlDsa44 in primitives/pq-consensus) and a 2,420-byte signature. The signature itself was not verified, and no finality justification was returned",
     "2026-12-25: chain_getBlock on two public nodes (entrypoint-finney.opentensor.ai and archive.chain.opentensor.ai), the finality justifications stored at multiples of 512 blocks: all 14 votes are Ed25519 at block 9,744,896 and all 14 are ML-DSA-44 (tag 2, 2,420-byte signatures, 1,312-byte keys) at blocks 9,745,408, 9,780,736 and 9,793,024. The signatures themselves were not verified by us. Where to read them was shown by two readers in subtensor discussion 3576",
     "2026-12-29: mainnet runtime read over the public RPC (entrypoint-finney.opentensor.ai): spec 603, transaction version 3. Tags v602 (2b776f21) and v603 (8f13c444) compared: runtime/src/hashed_extrinsic.rs, pallets/pq-keys and primitives are unchanged, so the signature rows, linked to v602, also hold for v603; AdminUtils.HashedAccountsEnabled is still 0x01",
-    "2026-12-31: chain_getBlock and storage on four public nodes: block 9,833,944 at 09:50:36 UTC; SCAN; first signed extrinsic at 9,836,163 (17:33:12 UTC); runtime 606 at 9,834,082, 607 at 9,834,222, code hash as in PR 3606; PqKeys.PqKeyOf has 4 entries and PqCommitmentOf 1 at block 9,836,365; AdminUtils.HashedAccountsEnabled is 0x01, EcFrozen unset; of the six accounts none holds more than 1 TAO"
+    "2026-12-31: chain_getBlock and storage on four public nodes: block 9,833,944 at 09:50:36 UTC; all 2,215 blocks from 9,833,944 read: only eight signed extrinsics before 9,836,158 (four about 2.6 MB each, four under 6 KB), then many from 9,836,163 (17:33:12 UTC); runtime 606 at 9,834,082, 607 at 9,834,222, code hash as in PR 3606; PqKeys.PqKeyOf has 4 entries and PqCommitmentOf 1 at block 9,836,365; AdminUtils.HashedAccountsEnabled is 0x01, EcFrozen unset; of the six accounts none holds more than 1 TAO"
    ],
    "sources": [
     "https://github.com/RaoFoundation/subtensor/pull/3220",
