@@ -1,0 +1,87 @@
+{
+ "date": "2026-12-30",
+ "kind": "corrections",
+ "version": "0.7.57",
+ "title": {
+  "en": "Ethereum splits Hegotá; how QuantumCoin transfers are signed today",
+  "zh": "以太坊拆开 Hegotá；QuantumCoin 的转账现在怎么签"
+ },
+ "about": "Ethereum's call was read in its own notes and transcript. The block headers of Aere Network and PQCH were read from nodes anyone can ask. QuantumCoin's signing defaults were read at fixed commits.",
+ "chains": [
+  {
+   "chain": "ethereum",
+   "short": {
+    "en": "upgrade for accounts is now Bogotá",
+    "zh": "给账户用的升级改叫 Bogotá"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "On 29 December core developers split Hegotá: post-quantum signatures for accounts now wait for the Bogotá upgrade, with the same target, the end of Q1 or early Q2 2027. No activation date is set.",
+     "zh": "12 月 29 日核心开发者把 Hegotá 拆开：账户用的抗量子签名改由 Bogotá 升级带来，目标不变，2027 年 Q1 末到 Q2 初；激活日期还没定。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 29 Dec 2026.",
+     "zh": "现为 2026-12-29。"
+    }
+   ]
+  },
+  {
+   "chain": "quantumcoin",
+   "short": {
+    "en": "both hybrid signatures are in use",
+    "zh": "两种混合签名都在用"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Since block 3,426,263 transfers can also be signed with Ed25519 and ML-DSA, the default for new keys in the official SDK. The earlier hybrid is still accepted, and most transactions in late December still used it.",
+     "zh": "从第 3,426,263 个区块起，转账也可以用 Ed25519 加 ML-DSA 签，官方工具包新建的密钥默认用它。早期的混合签名照收，12 月底的交易多数还在用。"
+    }
+   ]
+  },
+  {
+   "chain": "aere-network",
+   "short": {
+    "en": "the switch can be read in the block headers",
+    "zh": "区块头里读得到这次切换"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The end of ECDSA signatures by validators can be read in the block headers: block 25,079,999 has seven, block 25,080,000 has none.",
+     "zh": "验证者停用 ECDSA 签名，从区块头里读得到：第 25,079,999 个区块有 7 个，第 25,080,000 个区块是 0 个。"
+    }
+   ]
+  },
+  {
+   "chain": "pqch",
+   "short": {
+    "en": "block data also from two public nodes",
+    "zh": "区块数据也能从两个公开节点读"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "Block data can also be read from the two public nodes the project runs, back to the start of its mainnet.",
+     "zh": "区块数据也能从项目运行的两个公开节点读到，一直读到主网上线那天。"
+    }
+   ]
+  },
+  {
+   "chain": "kvanta5",
+   "short": {
+    "en": "mainnet date cites block 1",
+    "zh": "主网日期改引第 1 个区块"
+   },
+   "items": [
+    {
+     "field": "source",
+     "en": "The date its mainnet started now cites block 1 on the project's explorer.",
+     "zh": "主网上线日期的出处改成项目区块浏览器上的第 1 个区块。"
+    }
+   ]
+  }
+ ]
+}
