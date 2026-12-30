@@ -18,6 +18,7 @@ import sigline as SGL
 import signed_by as SB
 import said as SAID_PAIRS
 import steps as STEPS
+import parts as PARTS
 from rank import TOP_N, PENDING_DAYS, overdue
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1122,6 +1123,7 @@ def now_texts(c,holders,lines):
     ln=lines.get(cid) or {}
     add(f'share-lines.json {cid}',{'en':ln.get('en'),'zh':ln.get('zh')})
     st=STEPS.load()['chains'].get(cid) or {}
+    for r in PARTS.load()['chains'].get(cid) or []: add(f"parts.json {cid}.{r['part']}",{'en':r.get('en'),'zh':r.get('zh')})
     for x in (st.get('need'),st.get('now')): add(f'steps.json {cid}',{l:(x or {}).get(l) for l in ('en','zh')})
     return out
 
@@ -1411,6 +1413,8 @@ def validate():
     require(not bad,'/notes/ is withdrawn:\n'+'\n'.join('  '+x for x in bad))
     bad=holder_stage_errors(read('chains.json')['chains'],read('holders.json'))
     require(not bad,'For holders out of date:\n'+'\n'.join('  '+x for x in bad))
+    bad=PARTS.errors(PARTS.load(),read('chains.json')['chains'])
+    require(not bad,'data/parts.json:\n  '+'\n  '.join(bad))
     bad=STEPS.errors(read('steps.json'),read('chains.json')['chains'])
     require(not bad,'The steps of a chain page (data/steps.json, 0.7.31):\n'+'\n'.join('  '+x for x in bad))
     bad=SAID_PAIRS.errors(read('said.json'),read('chains.json')['chains'],read('steps.json'))

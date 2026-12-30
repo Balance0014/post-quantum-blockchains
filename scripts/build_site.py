@@ -45,6 +45,7 @@ import xcount as XC
 import proves as PV
 import said as SAID
 import covers as CV
+import parts as PARTS
 import steps as STEPS
 import again as AGAIN
 from pathlib import Path
@@ -216,11 +217,12 @@ def search_tokens(data, mrank):
 # C: the chains (as PQSearch reads them, h the algorithm text); X: texts by language; B: the base path.
 THEME_LAB = {'en': ['Switch to light mode', 'Switch to dark mode'], 'zh': ['切换到浅色模式', '切换到深色模式']}  # theme_to_light / theme_to_dark in app.js
 
+BAR = {'dark': '#0d0c13', 'light': '#f2f2f7'}  # the browser bar's colour on the page for a wrong address, first paint and switch
 NF_CHROME_JS = r"""(function(){var T=$T[document.documentElement.lang==="zh-Hans"?"zh":"en"],d=document.documentElement,
 cl=function(x){document.querySelectorAll(".ng-b[aria-expanded='true']").forEach(function(b){if(b!==x){b.setAttribute("aria-expanded","false");document.getElementById(b.getAttribute("aria-controls")).hidden=true}})};
 document.addEventListener("click",function(e){var b=e.target.closest(".ng-b");if(b){var o=b.getAttribute("aria-expanded")==="true";cl(b);b.setAttribute("aria-expanded",String(!o));document.getElementById(b.getAttribute("aria-controls")).hidden=o;return}
 if(!e.target.closest(".ng"))cl();var m=e.target.closest(".mf-b");if(m)m.setAttribute("aria-expanded",String(m.closest(".mf").classList.toggle("open")));
-var t=e.target.closest("#theme");if(t){var n=d.getAttribute("data-theme")==="light"?"dark":"light";d.setAttribute("data-theme",n);try{localStorage.setItem("pq-theme",n)}catch(x){}var c=document.querySelector('meta[name="color-scheme"]'),m=document.querySelector('meta[name="theme-color"]');if(c)c.content=n;if(m){var w=m.cloneNode();w.content=n==="dark"?"#0d0c13":"#f2f2f7";m.replaceWith(w)}sync()}});
+var t=e.target.closest("#theme");if(t){var n=d.getAttribute("data-theme")==="light"?"dark":"light";d.setAttribute("data-theme",n);try{localStorage.setItem("pq-theme",n)}catch(x){}var c=document.querySelector('meta[name="color-scheme"]'),m=document.querySelector('meta[name="theme-color"]');if(c)c.content=n;if(m){var w=m.cloneNode();w.content=$B[n];m.replaceWith(w)}sync()}});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){var b=document.querySelector(".ng-b[aria-expanded='true']");if(b){cl();b.focus()}}});
 function sync(){var b=document.getElementById("theme"),l=T[d.getAttribute("data-theme")==="light"?1:0];if(b){b.setAttribute("aria-label",l);b.title=l}}sync();
 var s=document.createElement("span");s.setAttribute("aria-hidden","true");s.style.cssText="position:absolute;visibility:hidden;font:10px/1 sans-serif;left:0;top:0";s.textContent="x";document.body.appendChild(s);
@@ -1165,7 +1167,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'reviewed': c['last_reviewed'], 'basis': c['stage_basis'],
         'x_talk': sorted(({**t, 'bare': AGAIN.bare(t, (c['name'], c.get('zh_name') or ''))} for t in c.get('x_talk') or []), key=lambda t: t['date'], reverse=True),  # `bare`: its sentence as it stands beside the author
         # no company or foundation and no named developer on X: the X block shows this note (and the 7-day community count, when there is one)
-        'use': usage_of(c), 'parts': parts_of(c),
+        'use': usage_of(c), 'parts': PARTS.rows_of(c['id']) or None,
         'xc': XC.of_chain(x_community_doc(), c['id']),  # 0.7.29: community talk on X, the same 7-day windows for every chain
         # 0.7.4 (12-09): a stage sentence may be cut into parts, each with the source that backs it (basis_parts)
         'basis_parts': [{'en': x['en'], 'zh': x['zh'], 'url': x['url'], 'label': x['label']} for x in c.get('basis_parts') or []],
@@ -2203,11 +2205,6 @@ def usage_of(c):
     h = x['history']
     return {'n': x['count'], 'd': x['as_of'], 'src': x['source'] if x.get('source_shows_count', True) else '', 'what': x['what'], 'how': x['how'], 'check': doc['checks'][x['check']], 'note': doc['note'], 'kind': x['kind'],
             **{k: x[k] for k in ('pct', 'amount', 'active', 'txs', 'newest', 'tip') if x.get(k)}, **({'hist': h} if len(h) >= 14 else {})}
-
-
-def parts_of(c):
-    """Which parts of the chain use post-quantum cryptography: data/parts.json, a row for transfers and one for blocks on every chain."""
-    return [{k: r[k] for k in ('part', 'state', 'en', 'zh', 'url')} for r in load('data/parts.json')['chains'].get(c['id'], [])] or None
 
 
 def usage_list(vs, nm):
@@ -5084,8 +5081,8 @@ def main():
                + ':' + json.dumps([TEXT['en']['fail_t'], TEXT['en']['fail_a'], TEXT['en']['fail_old']], ensure_ascii=False))
     (out / '404.html').write_text(
         '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
-        '<meta name="color-scheme" content="dark"><meta name="robots" content="noindex"><meta name="theme-color" content="#0d0c13">'  # the theme's script first, as on page.html
-        '<script>var t=null;try{t=localStorage.getItem("pq-theme")}catch(e){}t=t==="light"?"light":"dark";document.documentElement.setAttribute("data-theme",t);document.querySelector(\'meta[name="color-scheme"]\').content=t;if(t==="light")document.querySelector(\'meta[name="theme-color"]\').content="#f2f2f7"</script>'
+        '<meta name="color-scheme" content="dark"><meta name="robots" content="noindex"><meta name="theme-color" content="' + BAR['dark'] + '">'  # the theme's script first, as on page.html
+        '<script>var t=null;try{t=localStorage.getItem("pq-theme")}catch(e){}t=t==="light"?"light":"dark";document.documentElement.setAttribute("data-theme",t);document.querySelector(\'meta[name="color-scheme"]\').content=t;if(t==="light")document.querySelector(\'meta[name="theme-color"]\').content="' + BAR['light'] + '"</script>'
         + STRAY_JS + fail_script(nf_fail, base, '/404/') +
         f'<title>{esc(t["nf_title"])}</title><link rel="icon" href="{base}assets/logo.svg" type="image/svg+xml">'
         + font_css(base) +
@@ -5098,7 +5095,7 @@ def main():
         f'var z=document.getElementById("nf-zh").content;document.querySelector("header.top").replaceWith(z.querySelector("header"));document.querySelector("footer.site").replaceWith(z.querySelector("footer"));document.querySelector(".skip").textContent={json.dumps(TEXT["zh"]["skip"], ensure_ascii=False)};'
         f'}})()</script>'
         # the header and footer without app.js: menu groups, the theme switch and the phone's footer columns
-        + '<script>' + NF_CHROME_JS.replace('$T', json.dumps({'en': THEME_LAB['en'], 'zh': THEME_LAB['zh']}, ensure_ascii=False)) + '</script>'
+        + '<script>' + NF_CHROME_JS.replace('$B', json.dumps(BAR)).replace('$T', json.dumps({'en': THEME_LAB['en'], 'zh': THEME_LAB['zh']}, ensure_ascii=False)) + '</script>'
         # The table reads its filters from the address hash; prefill the search with the missing path's last word. The search
         # matches as the table does (names, tickers, aliases, near misses, algorithms and labels): an exact name opens the
         # chain, any match opens the table filtered by it, and no match says so here with the closest names, as the home page does
