@@ -51422,15 +51422,15 @@
    "layer": "L1",
    "coingecko_id": "waves",
    "mcap_rank": null,
-   "stage": 1,
-   "stage_label": "Research",
+   "stage": 3,
+   "stage_label": "Testnet",
    "stage_basis": {
-    "en": "Merged code lets an account require ML-DSA signatures. It is on only in Stagenet, an experimental network whose page for free test coins does not open.",
-    "zh": "已合并的代码让账户可以要求 ML-DSA 签名，但只在实验网 Stagenet 启用，那里领测试币的页面打不开。"
+    "en": "On Waves Testnet, the project's public testnet, an account script can require an ML-DSA signature for transfers; mainnet has none.",
+    "zh": "在项目的公开测试网 Waves Testnet 上，账户脚本可以要求转账带 ML-DSA 签名；主网还没有。"
    },
    "algo": {
-    "en": "No post-quantum account signatures yet (merged code: account scripts can require ML-DSA-44, ML-DSA-65 or ML-DSA-87, FIPS 204)",
-    "zh": "尚无抗量子账户签名（已合并的代码：账户脚本可以要求 ML-DSA-44、ML-DSA-65 或 ML-DSA-87 签名，FIPS 204）"
+    "en": "On Testnet, account scripts can require ML-DSA-44, ML-DSA-65 or ML-DSA-87 (FIPS 204); none on mainnet",
+    "zh": "测试网的账户脚本可以要求 ML-DSA-44、ML-DSA-65 或 ML-DSA-87 签名（FIPS 204）；主网还没有"
    },
    "algo_chips": [
     "fips204"
@@ -51440,8 +51440,8 @@
     "zh": "权益证明（PoS）· 可租赁（LPoS）"
    },
    "holder_can_use_today": {
-    "en": "Nothing post-quantum on mainnet: accounts sign with Curve25519, and Ethereum-style transactions with secp256k1.",
-    "zh": "主网还没有抗量子签名：账户用 Curve25519 签名，以太坊式交易用 secp256k1。"
+    "en": "Not on mainnet: accounts sign with Curve25519, and Ethereum-style transactions with secp256k1. On Testnet, with test coins, an account script can require an ML-DSA signature.",
+    "zh": "主网还不能：账户用 Curve25519 签名，以太坊式交易用 secp256k1。在测试网上，可以用测试币和账户脚本试 ML-DSA 签名。"
    },
    "agility": "fork",
    "agility_note": {
@@ -51449,36 +51449,36 @@
     "zh": "主网要先有带第 27 号功能的版本，再由出块节点投票启用。"
    },
    "note": {
-    "en": "The option is an account script that checks an ML-DSA signature, not a new account type. Blocks are still signed with Curve25519. Stagenet is an experimental network.",
-    "zh": "做法是给账户装一段脚本来验 ML-DSA 签名，不是新的账户类型。区块仍用 Curve25519 签名。Stagenet 是实验网。"
+    "en": "The option is an account script, not a new account type; an ordinary account installs it with one classical signature. We have not read a transfer signed this way yet. Blocks are still signed with Curve25519.",
+    "zh": "做法是给账户装一段脚本，不是新的账户类型；普通账户装脚本时，要先用一次传统签名。我们还没读到这样签的转账。区块仍用 Curve25519 签名。"
    },
    "four": {
     "today": {
-     "en": "Nothing post-quantum on mainnet: accounts sign with Curve25519, and Ethereum-style transactions with secp256k1.",
-     "zh": "主网还没有抗量子签名：账户用 Curve25519 签名，以太坊式交易用 secp256k1。"
+     "en": "Not on mainnet: accounts sign with Curve25519, and Ethereum-style transactions with secp256k1. On Testnet, with test coins, an account script can require an ML-DSA signature.",
+     "zh": "主网还不能：账户用 Curve25519 签名，以太坊式交易用 secp256k1。在测试网上，可以用测试币和账户脚本试 ML-DSA 签名。"
     },
     "watch": {
-     "en": "The option is an account script that checks an ML-DSA signature, not a new account type. Blocks are still signed with Curve25519. Stagenet is an experimental network.",
-     "zh": "做法是给账户装一段脚本来验 ML-DSA 签名，不是新的账户类型。区块仍用 Curve25519 签名。Stagenet 是实验网。"
+     "en": "The option is an account script, not a new account type; an ordinary account installs it with one classical signature. We have not read a transfer signed this way yet. Blocks are still signed with Curve25519.",
+     "zh": "做法是给账户装一段脚本，不是新的账户类型；普通账户装脚本时，要先用一次传统签名。我们还没读到这样签的转账。区块仍用 Curve25519 签名。"
     },
     "can": {
      "en": "Nothing to do now. Mainnet has no post-quantum option.",
      "zh": "现在什么都不用做，主网还没有抗量子选项。"
     },
     "next": {
-     "en": "Feature 27 taking effect on Testnet at block 4,398,000, about 30 December, where anyone can try it; then a mainnet release that carries it and a vote by block producers.",
-     "zh": "第 27 号功能在 Testnet 第 4,398,000 个区块启用（约 12 月 30 日），谁都能试；之后发布带这项功能的主网版本，再由出块节点投票通过。"
+     "en": "A mainnet release that carries feature 27, then a vote by block producers.",
+     "zh": "先发布带第 27 号功能的主网版本，再由出块节点投票通过。"
     }
    },
    "latest_step": {
-    "date": "2026-12-28",
-    "text": "Block producers on Testnet approved feature 27. From block 4,398,000, about 30 December, an account script there can require an ML-DSA signature. It is already active on the experimental Stagenet.",
-    "zh": "Testnet 的出块节点投票通过第 27 号功能。从第 4,398,000 个区块起（约 12 月 30 日），那里的账户脚本可以要求 ML-DSA 签名。实验网 Stagenet 已经启用。",
+    "date": "2026-12-30",
+    "text": "Feature 27 takes effect on Waves Testnet at block 4,398,000 (05:41 UTC): an account script there can require an ML-DSA-44, 65 or 87 signature. We have not read a transfer signed this way yet.",
+    "zh": "第 27 号功能在 Waves 测试网第 4,398,000 个区块启用（05:41 UTC）：那里的账户脚本可以要求 ML-DSA-44、65 或 87 签名。我们还没读到这样签的转账。",
     "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "Waves approved quantum-resistant ML-DSA checks for account scripts on its public Testnet, due about 30 December.",
-     "zh": "Waves 公开测试网 Testnet 投票通过账户脚本的抗量子 ML-DSA 验签，约 12 月 30 日启用。"
+     "en": "On Waves's testnet, account scripts can require quantum-resistant ML-DSA signatures; mainnet does not have this yet.",
+     "zh": "Waves 测试网启用了账户脚本的抗量子 ML-DSA 验签；主网还没有。"
     }
    },
    "milestones": [
@@ -51505,15 +51505,16 @@
      "date": "2026-12-10",
      "type": "code",
      "grade": "primary",
-     "name": "Pull request #58 merged into ts-lib-crypto, Waves' JavaScript library for keys and signatures: it can check ML-DSA signatures; making them takes a separate library. A test build, 1.6.0-snapshot.1, came out the same day.",
-     "zh": "PR #58 合并进 Waves 的 JavaScript 密钥和签名库 ts-lib-crypto：能验证 ML-DSA 签名；要生成签名，得另装一个库。同一天出了试用版 1.6.0-snapshot.1。",
+     "name": "Pull request #58 merged into ts-lib-crypto, Waves' JavaScript library for keys and signatures: it can check ML-DSA signatures. Version 1.6.0, released on 28 December, can make them too.",
+     "zh": "PR #58 合并进 Waves 的 JavaScript 密钥和签名库 ts-lib-crypto：能验证 ML-DSA 签名。12 月 28 日发布的 1.6.0 版还能生成签名。",
      "status": {
-      "en": "Merged; the current stable version does not have it",
-      "zh": "已合并；现在的正式版还没有"
+      "en": "Merged; released in version 1.6.0",
+      "zh": "已合并；1.6.0 版起正式发布"
      },
      "source_url": "https://github.com/wavesplatform/ts-lib-crypto/pull/58",
      "extra_sources": [
-      "https://registry.npmjs.org/@waves/ts-lib-crypto"
+      "https://registry.npmjs.org/@waves/ts-lib-crypto",
+      "https://github.com/wavesplatform/ts-lib-crypto/releases/tag/v1.6.0"
      ],
      "verified": true,
      "progress": false,
@@ -51584,19 +51585,45 @@
      "date": "2026-12-28",
      "type": "testnet",
      "grade": "primary",
-     "name": "Block producers on Testnet approve feature 27 at block 4,395,000 (03:27 UTC). It takes effect at block 4,398,000, about 30 December.",
-     "zh": "Testnet 的出块节点在第 4,395,000 个区块（03:27 UTC）投票通过第 27 号功能，到第 4,398,000 个区块启用，约 12 月 30 日。",
+     "name": "Block producers on Testnet approve feature 27 at block 4,395,000 (03:27 UTC). It took effect at block 4,398,000 on 30 December.",
+     "zh": "Testnet 的出块节点在第 4,395,000 个区块（03:27 UTC）投票通过第 27 号功能，12 月 30 日到第 4,398,000 个区块时启用。",
      "status": {
-      "en": "Approved; not active yet",
-      "zh": "已通过，还没启用"
+      "en": "Approved; active since 30 December",
+      "zh": "已通过，12 月 30 日启用"
      },
-     "source_url": "https://nodes-testnet.wavesnodes.com/activation/status",
+     "source_url": "https://nodes-testnet.wavesnodes.com/blocks/headers/at/4395000",
      "verified": true,
      "progress": true,
      "pq": "core",
      "news": {
-      "en": "Waves approved quantum-resistant ML-DSA checks for account scripts on its public Testnet, due about 30 December.",
-      "zh": "Waves 公开测试网 Testnet 投票通过账户脚本的抗量子 ML-DSA 验签，约 12 月 30 日启用。"
+      "en": "Waves approved quantum-resistant ML-DSA checks for account scripts on its public Testnet.",
+      "zh": "Waves 公开测试网 Testnet 投票通过账户脚本的抗量子 ML-DSA 验签。"
+     },
+     "extra_sources": [
+      "https://nodes-testnet.wavesnodes.com/activation/status"
+     ]
+    },
+    {
+     "date": "2026-12-30",
+     "type": "testnet",
+     "grade": "primary",
+     "name": "Feature 27 takes effect on Waves Testnet at block 4,398,000 (05:41 UTC): an account script there can require an ML-DSA-44, 65 or 87 signature. We have not read a transfer signed this way yet.",
+     "zh": "第 27 号功能在 Waves 测试网第 4,398,000 个区块启用（05:41 UTC）：那里的账户脚本可以要求 ML-DSA-44、65 或 87 签名。我们还没读到这样签的转账。",
+     "status": {
+      "en": "Active on Testnet; not on mainnet",
+      "zh": "测试网已启用；主网没有"
+     },
+     "source_url": "https://nodes-testnet.wavesnodes.com/activation/status",
+     "extra_sources": [
+      "https://github.com/wavesplatform/Waves/releases/tag/v1.7.0"
+     ],
+     "verified": true,
+     "checked": false,
+     "progress": true,
+     "pq": "core",
+     "news": {
+      "en": "On Waves's testnet, account scripts can require quantum-resistant ML-DSA signatures; mainnet does not have this yet.",
+      "zh": "Waves 测试网启用了账户脚本的抗量子 ML-DSA 验签；主网还没有。"
      }
     }
    ],
@@ -51609,17 +51636,17 @@
      "params": "ML-DSA-44 (1312 B, 2420 B)",
      "param_std": true,
      "track": "std",
-     "role": "dedicated_testnet",
+     "role": "testnet",
      "since": {
-      "en": "Active on Stagenet 2026-12-25 (block 3,440,800)",
-      "zh": "2026-12-25 在 Stagenet 启用（第 3,440,800 个区块）"
+      "en": "Testnet block 4,398,000, 2026-12-30",
+      "zh": "测试网第 4,398,000 块，2026-12-30"
      },
-     "since_date": "2026-12-25",
-     "since_source": "https://nodes-stagenet.wavesnodes.com/activation/status",
+     "since_date": "2026-12-30",
+     "since_source": "https://nodes-testnet.wavesnodes.com/activation/status",
      "source": "https://github.com/wavesplatform/Waves/blob/132437ddd1719ec2f80dde6e07a9ca46763b5e33/lang/shared/src/main/scala/com/wavesplatform/lang/v1/evaluator/ctx/impl/crypto/MlDsa.scala",
      "note": {
-      "en": "Checked by an account script; off on Testnet and mainnet.",
-      "zh": "由账户脚本验证；Testnet 和主网都没有启用。"
+      "en": "Checked by an account script. Active on the experimental Stagenet since 25 December; not on mainnet. We have not read such a transfer yet.",
+      "zh": "由账户脚本验证。实验网 Stagenet 12 月 25 日起启用，主网没有。我们还没读到这样的转账。"
      },
      "level": 2,
      "level_by": "standard",
@@ -51637,17 +51664,17 @@
      "params": "ML-DSA-65 (1952 B, 3309 B)",
      "param_std": true,
      "track": "std",
-     "role": "dedicated_testnet",
+     "role": "testnet",
      "since": {
-      "en": "Active on Stagenet 2026-12-25 (block 3,440,800)",
-      "zh": "2026-12-25 在 Stagenet 启用（第 3,440,800 个区块）"
+      "en": "Testnet block 4,398,000, 2026-12-30",
+      "zh": "测试网第 4,398,000 块，2026-12-30"
      },
-     "since_date": "2026-12-25",
-     "since_source": "https://nodes-stagenet.wavesnodes.com/activation/status",
+     "since_date": "2026-12-30",
+     "since_source": "https://nodes-testnet.wavesnodes.com/activation/status",
      "source": "https://github.com/wavesplatform/Waves/blob/132437ddd1719ec2f80dde6e07a9ca46763b5e33/lang/shared/src/main/scala/com/wavesplatform/lang/v1/evaluator/ctx/impl/crypto/MlDsa.scala",
      "note": {
-      "en": "Checked by an account script; off on Testnet and mainnet.",
-      "zh": "由账户脚本验证；Testnet 和主网都没有启用。"
+      "en": "Checked by an account script. Active on the experimental Stagenet since 25 December; not on mainnet. We have not read such a transfer yet.",
+      "zh": "由账户脚本验证。实验网 Stagenet 12 月 25 日起启用，主网没有。我们还没读到这样的转账。"
      },
      "level": 3,
      "level_by": "standard",
@@ -51665,17 +51692,17 @@
      "params": "ML-DSA-87 (2592 B, 4627 B)",
      "param_std": true,
      "track": "std",
-     "role": "dedicated_testnet",
+     "role": "testnet",
      "since": {
-      "en": "Active on Stagenet 2026-12-25 (block 3,440,800)",
-      "zh": "2026-12-25 在 Stagenet 启用（第 3,440,800 个区块）"
+      "en": "Testnet block 4,398,000, 2026-12-30",
+      "zh": "测试网第 4,398,000 块，2026-12-30"
      },
-     "since_date": "2026-12-25",
-     "since_source": "https://nodes-stagenet.wavesnodes.com/activation/status",
+     "since_date": "2026-12-30",
+     "since_source": "https://nodes-testnet.wavesnodes.com/activation/status",
      "source": "https://github.com/wavesplatform/Waves/blob/132437ddd1719ec2f80dde6e07a9ca46763b5e33/lang/shared/src/main/scala/com/wavesplatform/lang/v1/evaluator/ctx/impl/crypto/MlDsa.scala",
      "note": {
-      "en": "Checked by an account script; off on Testnet and mainnet.",
-      "zh": "由账户脚本验证；Testnet 和主网都没有启用。"
+      "en": "Checked by an account script. Active on the experimental Stagenet since 25 December; not on mainnet. We have not read such a transfer yet.",
+      "zh": "由账户脚本验证。实验网 Stagenet 12 月 25 日起启用，主网没有。我们还没读到这样的转账。"
      },
      "level": 5,
      "level_by": "standard",
@@ -51689,12 +51716,12 @@
     }
    ],
    "basis_cite": {
-    "url": "https://github.com/wavesplatform/Waves/pull/4169",
+    "url": "https://nodes-testnet.wavesnodes.com/activation/status",
     "label": {
-     "en": "Waves pull request #4169",
-     "zh": "Waves 的 PR #4169"
+     "en": "Waves Testnet node: feature status",
+     "zh": "Waves 测试网节点：功能状态"
     },
-    "supports": "Merged on 2026-12-08: account scripts can verify ML-DSA-44, 65 and 87 signatures. Read on 2026-12-26 from nodes-stagenet.wavesnodes.com: feature 27 is active since block 3,440,800, and the 1,058 blocks up to 3,441,857 hold no transaction. The faucet address in Waves' documentation returns HTTP 404. Under rule 6 of docs/stages.md a public testnet is one that anyone can use without asking."
+    "supports": "Read on 2026-12-30: feature 27 (RIDE V10, Proven Inference and Finality Improvements) is ACTIVATED, activationHeight 4398000; that block is dated 05:41:43 UTC. Node release 1.7.0 says smart accounts can require post-quantum signatures once feature 27 is active. In Verifier.scala of the same code, an account with a script is authorized by the script result alone. Proofs.scala of the same code raises the size limit of one transaction proof from 64 to 4,627 bytes with RIDE V10, enough for an ML-DSA-87 signature; the release notes say the same (https://github.com/wavesplatform/Waves/blob/132437ddd1719ec2f80dde6e07a9ca46763b5e33/node/src/main/scala/com/wavesplatform/transaction/Proofs.scala). No V10 account script and no ML-DSA-sized proof in blocks 4,398,000 to 4,398,011 (111 transactions)."
    },
    "intro": {
     "en": "Waves is a public blockchain run on Leased Proof of Stake: holders can lease WAVES to the nodes that make blocks. Its mainnet's first block is dated April 2016.",
@@ -51724,7 +51751,8 @@
     "Stagenet blocks 3,440,800 to 3,441,857 (nodes-stagenet /blocks/headers/seq): 0 transactions",
     "t.me/s/wavesnews search for quantum and ML-DSA: posts 4614 (2026-12-11) and 4622 (2026-12-25)",
     "GitHub code search for mldsa in org Keeper-Wallet and repo wavesplatform/signer: no result",
-    "wavesexplorer.com/faucet?network=stagenet, the faucet address in docs.waves.tech: HTTP 404 (26 December 2026)"
+    "wavesexplorer.com/faucet?network=stagenet, the faucet address in docs.waves.tech: HTTP 404 (26 December 2026)",
+    "2026-12-30: Waves Testnet blocks 4,398,000 to 4,398,011: feature 27 active, 111 transactions, no V10 account script, no proof over 2,000 bytes; documented faucet address last paid on 25 December"
    ],
    "code": {
     "repo": "wavesplatform/Waves"
@@ -51749,8 +51777,44 @@
     "probe_source": "Public node run by the Waves team.",
     "view_url": "https://wavesexplorer.com/"
    },
-   "last_reviewed": "2026-12-26",
-   "pq_code": "merged"
+   "last_reviewed": "2026-12-30",
+   "test_network": {
+    "name": "Waves Testnet",
+    "kind": {
+     "en": "its public testnet",
+     "zh": "公开测试网"
+    }
+   },
+   "migration": {
+    "value": "testnet",
+    "en": "On Testnet, an existing account can install a script that requires ML-DSA and keep its address. Mainnet has no such option.",
+    "zh": "在测试网上，已有的账户可以装一段要求 ML-DSA 的脚本，地址不变。主网没有这个选项。",
+    "source_url": "https://github.com/wavesplatform/Waves/releases/tag/v1.7.0",
+    "grade": "primary",
+    "date": "2026-12-30"
+   },
+   "audit": {
+    "value": "none_found",
+    "en": "No audit of the ML-DSA code was found; the notes of node release 1.7.0 name none.",
+    "zh": "没有找到对 ML-DSA 代码的审计；节点 1.7.0 的发布说明里没提。",
+    "source_url": "https://github.com/wavesplatform/Waves/releases/tag/v1.7.0",
+    "grade": "primary"
+   },
+   "checks": [
+    {
+     "date": "2026-12-30",
+     "type": "testnet",
+     "grade": "primary",
+     "nothing_found": false,
+     "name": "We read Testnet at block 4,398,011: feature 27 is active since block 4,398,000. None of the 111 transactions in these 12 blocks sets such a script or carries an ML-DSA signature.",
+     "zh": "我们读到测试网第 4,398,011 块：第 27 号功能从第 4,398,000 块起启用。这 12 个区块共 111 笔交易，没有一笔装这种脚本，也没有一笔带 ML-DSA 签名。",
+     "status": {
+      "en": "On Testnet, not on mainnet",
+      "zh": "测试网有，主网还没有"
+     },
+     "source_url": "https://nodes-testnet.wavesnodes.com/activation/status"
+    }
+   ]
   },
   {
    "id": "digibyte",
