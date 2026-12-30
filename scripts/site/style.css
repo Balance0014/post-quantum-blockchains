@@ -98,7 +98,6 @@ p{margin:0}
 .chf:empty{display:none}.chf{margin:0 0 var(--sp-3)}
 .fine-note{font-size:var(--t-xs);color:var(--ink-3)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-kbd{font:500 11px/1 var(--f-mono);border:1px solid var(--line-2);border-bottom-width:2px;border-radius:var(--r-xs);padding:2px 5px;color:var(--ink-3);background:var(--surface)}
 .s0{--sc:var(--s0);--si:var(--s0-ink)}.s1{--sc:var(--s1);--si:var(--s1-ink)}.s2{--sc:var(--s2);--si:var(--s2-ink)}
 .s3{--sc:var(--s3);--si:var(--s3-ink)}.s4{--sc:var(--s4);--si:var(--s4-ink)}.s5{--sc:var(--s5);--si:var(--s5-ink)}
 .s0{--se:var(--s0-edge)}.s1{--se:var(--s1-edge)}.s2{--se:var(--s2-edge)}.s3,.s4,.s5{--se:transparent}
@@ -488,10 +487,8 @@ main{padding-block:var(--sp-8) var(--sp-16)}
 .toolbar{display:flex;gap:var(--sp-2) 10px;flex-wrap:wrap;align-items:center}
 .search{flex:1 1 280px;min-width:0;position:relative}
 .search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--ink-3);pointer-events:none}
-.search kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);pointer-events:none}
 .search input{width:100%;font:inherit;font-size:var(--t-md);min-height:38px;padding:var(--sp-2) 36px var(--sp-2) 34px;border:1px solid var(--line-3);border-radius:var(--r-md);background:var(--surface);color:var(--ink);transition:border-color var(--ease),box-shadow var(--ease)}
 .search input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
-.search input:focus + kbd,.search input:not(:placeholder-shown) + kbd{display:none}
 select{font:inherit;font-size:var(--t-sm);min-height:38px;padding:var(--sp-2) 10px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);color:var(--ink);cursor:pointer}
 .seg{display:flex;gap:var(--sp-1);padding:3px;border-radius:10px;background:var(--sunk);border:1px solid var(--line)}
 .seg button{font:inherit;font-size:var(--t-sm);border:0;background:none;color:var(--ink-2);padding:6px var(--sp-3);border-radius:7px;cursor:pointer;white-space:nowrap;display:inline-flex;gap:6px;align-items:center;transition:background var(--ease),color var(--ease)}@media (hover:hover){.seg button:hover{color:var(--ink)}}
@@ -838,7 +835,6 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
   .frow{display:grid;gap:6px}
   .fopts{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin-inline:calc(-1 * var(--sp-4));padding-inline:var(--sp-4)}
   .fopts::-webkit-scrollbar{display:none}
-  .search kbd{display:none}
   .keybar{padding:10px var(--sp-3)}
   .stages6,.contacts{grid-template-columns:minmax(0,1fr)}
   .scale6 .lv .nm{display:none}
@@ -1732,7 +1728,7 @@ section.arch-i{margin-block:var(--sp-6)}
 .ld-mk.k-complete{border-radius:3px}.ld-mk.k-deprecated{--c:var(--warn)}.ld-mk.k-disallow{--c:var(--bad);border-radius:2px;transform:rotate(45deg) scale(.85)}
 .ld-f{flex:none;display:inline-block;padding:0 6px;border:1px solid var(--ink-3);border-radius:var(--r-sm);font:500 12px/1.5 var(--f-body);color:var(--ink-2);white-space:nowrap}.ld-f.f-rule{border-color:var(--accent);background:var(--accent);color:var(--surface);font-weight:600}
 .ld-row .ld-fs{grid-column:1/-1;margin:0;padding:0 0 8px;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:var(--t-sm);line-height:1.6;color:var(--ink-2)}.ld-fs>span{position:relative;z-index:1;background:var(--surface)}.ld-it-w small{display:block;font-size:inherit;color:var(--ink-3)}
-.ld-lt i,.ld-tk i{display:inline-block;width:0;height:14px;border-left:2px dashed var(--accent)}.ld-tk i{border-left:1px solid var(--ink-3)}
+.ld-lt i{display:inline-block;width:0;height:14px;border-left:2px dashed var(--accent)}
 .ld-now{display:flex;align-items:center;gap:var(--sp-2);margin:var(--sp-1) 0;font-size:var(--t-xs);font-weight:600;color:var(--accent-ink)}.ld-now::after{content:"";flex:1;border-top:2px dashed var(--accent)}
 .ld-filter{display:none;flex-wrap:wrap;gap:var(--sp-2)}
 .ld-grid{--nw:8.5rem;--pr:30px;position:relative;display:grid;padding-bottom:20px}
@@ -1780,7 +1776,7 @@ details.of-all > summary > span{display:flex;flex-direction:column;gap:2px}
   .of-hero{padding:var(--sp-4)}
   .of-big{font-size:var(--t-lg)}
   .of-cd{font-size:var(--t-2xl)}
-  .ld-grid,.ld-panel,.ld-legend .ld-lt,.ld-legend .ld-tk{display:none}
+  .ld-grid,.ld-panel,.ld-legend .ld-lt{display:none}
   .ld-filter{display:flex}
   .ld-list{display:grid}
 }
@@ -2023,6 +2019,7 @@ main:focus{outline:none}
   .frow .fbtn{padding:5px 7px;gap:6px}
   .frow .fopts{gap:5px}
   .frow .fbtn .n{padding:0 5px} /* 12-09: the six stage chips fit one line on a desktop in English */
+  .fbtn:is([data-k="stage"],[data-k="view"]) .n{display:none} /* the bar above names the same six numbers; in the phone's sheet, where the bar is out of sight, they stay */
   .frow .fsel{min-height:32px;padding:4px 10px;border-radius:var(--r-full)}
 }
 /* F2: the native card's years use the stage pill's shape, so both cards read alike; phones keep the year */
@@ -2303,7 +2300,7 @@ ul.src li:has(.arc-c){display:list-item} /* (flex took the bullet away from ever
 .cmp-pick{display:flex;flex-direction:column;gap:var(--sp-2);margin:var(--sp-5) 0 var(--sp-4);max-width:520px}
 table.cmp{width:100%;table-layout:fixed;border-collapse:collapse;font-size:var(--t-sm);line-height:1.5}
 table.cmp th,table.cmp td{text-align:left;vertical-align:top;padding:var(--sp-3);border-bottom:1px solid var(--line)}
-table.cmp td.df{background:color-mix(in srgb,var(--accent) 13%,transparent)}table.cmp thead th:first-child{width:190px}table.cmp tr.eq td{color:var(--ink-3)}table.cmp th small{display:block;font-weight:400;text-transform:none;letter-spacing:0}
+table.cmp td.df{background:color-mix(in srgb,var(--accent) 13%,transparent)}table.cmp thead th:first-child{width:190px}table.cmp tr.eq td{color:var(--ink-3)}
 .lad{list-style:none;margin:8px 0 0;padding:0;font-size:var(--t-sm)}.lad .wy-s{max-width:260px;display:flex;flex-wrap:wrap;gap:0 8px;padding-bottom:4px;font-size:var(--t-sm);line-height:20px}.lad .wy-s:not(:last-child)::before{left:9px;top:20px}
 .lad .no{width:20px;height:20px;font-size:11px}.lad .wy-s.now .no{box-shadow:none}.lad-d{color:var(--ink-3);font-size:var(--t-xs);line-height:20px;margin-inline-start:auto;white-space:nowrap}@media (min-width:641px) and (max-width:1100px){.lad-d{flex-basis:100%;margin-inline-start:28px}}/* a tablet's columns: the date under its step, not at the far edge */.lad .now .lad-d{color:var(--ink)}table.cmp .df :is(.none,.later) .nm,table.cmp .df :not(.now)>.lad-d{color:var(--ink-2)}
 table.cmp thead th{font-size:var(--t-md);white-space:nowrap}
@@ -2332,7 +2329,7 @@ table.cmp tbody th{width:10rem;font-size:var(--t-xs);letter-spacing:.06em;text-t
   /* the comparison as one card per row: each value names its chain. The names at the top stay: they are the way to each chain's page */
   table.cmp thead{display:block}table.cmp thead th:first-child{display:none}table.cmp thead th{display:block;padding:0 6px;border:0;min-width:0;white-space:normal}table.cmp thead th a{min-height:44px}table.cmp thead th a::after{content:"→";display:inline;color:var(--ink-3)}.cmp-sum table.cmp thead{display:none} /* in the summary each value names its row: the heads piled up above the first chain */
   table.cmp tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:4px;border-bottom:1px solid var(--line);padding:8px}table.cmp tr[hidden]{display:none}
-  table.cmp tbody th{display:block;width:auto;padding:4px 8px;border:0;grid-column:1/-1}table.cmp th small{display:inline}.lad .wy-s{font-size:12px;gap:0 4px}
+  table.cmp tbody th{display:block;width:auto;padding:4px 8px;border:0;grid-column:1/-1}.lad .wy-s{font-size:12px;gap:0 4px}
   table.cmp td{display:block;padding:4px 6px;border:0;border-radius:var(--r-md);min-width:0;overflow-wrap:anywhere}
   table.cmp td::before{content:attr(data-l);display:block;font-weight:600;color:var(--ink);font-size:var(--t-xs)}
 }
@@ -2768,7 +2765,7 @@ html.bt .row-btns .btn{white-space:normal;max-width:100%}
 html.bt .frow{flex-wrap:wrap}html.bt .frow .lab{min-width:0}html.bt .fopts{row-gap:8px}
 html.bt .section-h > *{min-width:0}
 html.bt h1,html.bt h2,html.bt h3{overflow-wrap:break-word}
-html.bt .xrole{white-space:normal}html.bt .xc-k{grid-template-columns:minmax(0,1fr)}html.bt h1 .nw,html.bt h2 .nw,html.bt h3 .nw,html.bt .hero h1 .nw,html.bt .en-n .nw,html.bt .nb-w{display:inline-block;max-width:100%;white-space:normal} /* a term kept whole when it fits a line, wrapped when it is wider than one */
+html.bt :is(.l1 .txt,.nt-b li){min-width:0;overflow-wrap:anywhere}html.bt .sigtab :is(th,td):nth-child(n+2){width:auto;white-space:normal}html.bt .sigs{overflow-x:auto}html.bt .xrole{white-space:normal}html.bt .xc-k{grid-template-columns:minmax(0,1fr)}html.bt h1 .nw,html.bt h2 .nw,html.bt h3 .nw,html.bt .hero h1 .nw,html.bt .en-n .nw,html.bt .nb-w{display:inline-block;max-width:100%;white-space:normal} /* a term kept whole when it fits a line, wrapped when it is wider than one */
 html.bt .entries .entry > .en-n{min-width:0}
 .sigs-h{font-size:var(--t-md)}
 .sigs{margin-top:var(--sp-2)}
@@ -3178,7 +3175,6 @@ html:not([data-app="ready"]) .dens{visibility:hidden}
 .wk-s{display:inline-flex;align-items:center;gap:8px}.wk-s i{font-style:normal;color:var(--ink-3)}
 /* fit: the day beside a row */.wk-d{font-size:var(--t-xs);color:var(--ink-3);text-align:right;white-space:nowrap}/* end fit */
 .week-c li{position:relative}.week-c li a::after{content:"";position:absolute;inset:-10px 0;left:0;right:0}html.bt .week-c li{grid-template-columns:minmax(0,1fr)}html.bt :is(.wk-s,.wk-c .cl){flex-wrap:wrap;white-space:normal}html.bt .wk-d{white-space:normal}
-.wk-a{margin:0}.wk-a a{display:inline-flex;align-items:center;min-height:44px}
 .week-c p{margin:0}
 @media (max-width:359px){#chains .h2row .anchor{display:none}#chains .h2row h2{flex:none}} /* the narrowest phones: the heading keeps its word whole beside Filter and Share */
 /* 0.7.39: every chain the heading counts is listed, on a phone too (it said six and showed five) */
@@ -3251,7 +3247,7 @@ html.js:not([data-app="failed"]) .page[data-v="s"] [data-rel]{display:none}
 .art .prose .qls-cards li{font-size:var(--t-base);line-height:1.6}.art .qls-t{font-size:15px}.art .qls-t :is(a,.qls-ol,.nb-w){font-size:15px;line-height:1.5}.art .qls-o .nb-w{white-space:normal}.art .prose .qa-coin li{font-size:16px;line-height:1.65}
 @media (max-width:360px){html:not(:lang(zh)) .art .tb-ml tr{grid-template-columns:minmax(0,1fr) minmax(min-content,3.7em) 7.5em}} /* the narrowest phone: "Dilithium3" stays whole */
 @media (min-width:761px){.art .tb-ml th:first-child{width:25%}.art .tb-ml thead th:nth-child(2){width:27%}.art .tb-ml thead th:nth-child(3){width:15%}.art .tb-ml thead th:nth-child(4){width:21%}.art .tb-ml thead th:nth-child(5){width:12%}.art .tb-4 td:last-child a{white-space:nowrap}}
-@media (max-width:640px){.art-by{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;font-size:15px}.art .art-by .pg-date{font-size:15px}.art-by .art-m{grid-column:1}.art-by .pg-share{grid-column:2;grid-row:1/span 2}}
+@media (max-width:640px){.art-by{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;font-size:15px}.art .art-by .pg-date{font-size:15px}.art-by .pg-share{grid-column:2;grid-row:1/span 2}}
 /* a button pressed before the page's script has come: seen as pressed until it answers (0.7.60) */
 .pq-w{opacity:.55}
 .was{position:absolute} /* the old address of a block that has nothing to say on this page (0.7.61) */
