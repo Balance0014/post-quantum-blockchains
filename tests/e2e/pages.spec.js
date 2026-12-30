@@ -108,7 +108,7 @@ test.describe('Chain pages', () => {
       await page.goto(u('chains/bitcoin/'));
       // the prerendered page is drawn again in the browser, with the visitor's clock
       if (old) await expect(fact, `${hours} h after the check`).toHaveText(/^\s*(Not checked in the last 36 hours|超过\s36\s小时未查询)\s*$/);
-      else await expect(fact, `${hours} h after the check`).toHaveText(/^\s*(Running|运行中|No recent blocks|近期无新区块|Check unavailable|暂时无法检查)/);
+      else await expect(fact, `${hours} h after the check`).toHaveText(/^\s*(Running|运行中|No recent blocks|近期无新区块|Check unavailable|暂时无法检查|No new block read|没有读到新区块)/);
       await openEverything(page); // 0.7.29: the block time and the check day are in the chain's Basics, a closed fold
       const body = await page.locator('main').innerText();
       expect(body, 'no "minutes ago" for a block').not.toMatch(/\d+ min (old|ago)|\d+\s分钟前/);

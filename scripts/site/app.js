@@ -217,7 +217,7 @@ const UI = {
     no_block: "Endpoint did not respond", no_probe: "No public block endpoint", commits: (n) => `${n.toLocaleString("en-US")} commit${n === 1 ? "" : "s"} in 90 days`, no_repo: "No public node repo found",
     threshold: (m) => `Counted as running when, at the check, the newest block was under ${m} min old. With no check in the last 36 hours, the page says so instead.`,
     queried: "queried",
-    st_ok: "Running", st_quiet: "Running · default branch quiet for 90 days", st_ok_t: "Testnet running", st_quiet_t: "Testnet running · default branch quiet for 90 days", st_stalled: "No recent blocks", st_unknown: "Check unavailable", st_old: "Not checked in the last 36 hours",
+    st_ok: "Running", st_quiet: "Running · default branch quiet for 90 days", st_ok_t: "Testnet running", st_quiet_t: "Testnet running · default branch quiet for 90 days", st_stalled: "No recent blocks", st_unknown: "Check unavailable", st_late: "No new block read", st_old: "Not checked in the last 36 hours",
     checked_tag: "Site check", tl_earlier: (n) => `Show ${n} earlier`, tl_nd_h: "No date found", tl_closed: "Closed without merge", k_supply: "Supply", k_algo_note: "Signing details",
     /* the chain page's opening line and its three short answers (scripts/answer.py; 0.7.30) */
     an_chk: (d) => `Checked ${d}`,
@@ -231,7 +231,7 @@ const UI = {
     st_native_n: "Never needed", st_same: "(same source as the step above)", st_open_n: "No earlier steps on record", st_native: "Post-quantum signatures since launch day, so there was nothing to upgrade.", st_nosig: "Classical signatures were never used, so there was nothing to upgrade.", st_src: { code: "Code", proposal: "Proposal" }, st_date: "Source of the date",
     st_sig: "Signatures", st_nexth: "What comes next, with dates", call_on: (d) => `, ${d}`, st_rule: "The stage shows the furthest step the chain has reached. We mark any intermediate steps that are still incomplete.", st_how: "How stages are set",
     today_lead: (s, tool, wal) => s === 5 ? "Yes, by default." : s === 4 ? (tool ? "Yes, if you opt in." : wal ? "Possible on mainnet." : "Possible on mainnet; no wallet support confirmed yet.") : s === 3 ? "Only on a testnet." : "No.",
-    net_view: "Check it on a block explorer", net_src: "Read from", xchk_ok: (h, t) => `Independent explorer: block #${h}, block time ${t}.`, xchk_no: "The independent explorer did not answer.", xchk_none: (age, max) => `When we read it, this block was ${age} old, over the limit of ${max} minutes, and there is no other place to compare it with, so whether the chain is running is not stated.`,
+    net_view: "Check it on a block explorer", net_src: "Read from", xchk_ok: (h, t) => `Independent explorer: block #${h}, block time ${t}.`, xchk_no: "The independent explorer did not answer.", xchk_none: (t, q) => `No new block since ${t} (read ${q}).`,
     blk_see: "The latest block is on its explorer", own_src: { project: "Block data is read from the project's own node or explorer.", project1: "Block data comes only from the project's own node or explorer.", community: "Read from a community-run explorer.", community1: "Block data comes only from a community-run explorer." },
     e_src: "Sources", e_consensus: "Consensus", e_release: "Latest release", e_code: "Code activity", e_reviewed: "Checked", checked_each: (r, n, m, x, e) => `Each part of this page has its own check date.\nSources and claims, last checked: ${r}\nNetwork and code data: ${n}\nMarket-cap rank: ${m}${x ? `\nPosts on X, originals opened: ${x}` : ""}${e ? `\nSupply and fees: ${e}` : ""}`,
     archived: (k) => `${k} (archived copy)`, pre: " (pre-release)", tag_only: " (tag only)", also: "Also", also_n: (r, n) => ` (${r}: ${n.toLocaleString("en-US")})`,
@@ -638,7 +638,7 @@ const UI = {
     no_block: "接口没有响应", no_probe: "没有公开的出块接口", commits: (n) => `90 天内 ${n.toLocaleString("en-US")} 次提交`, no_repo: "未找到公开的节点代码库",
     threshold: (m) => `查询时最新区块在 ${m} 分钟以内，算正常出块。超过 36 小时没有查询，就只写「超过 36 小时未查询」。`,
     queried: "查询时间",
-    st_ok: "运行中", st_quiet: "运行中 · 默认分支 90 天无提交", st_ok_t: "测试网运行中", st_quiet_t: "测试网运行中 · 默认分支 90 天无提交", st_stalled: "近期无新区块", st_unknown: "暂时无法检查", st_old: "超过 36 小时未查询",
+    st_ok: "运行中", st_quiet: "运行中 · 默认分支 90 天无提交", st_ok_t: "测试网运行中", st_quiet_t: "测试网运行中 · 默认分支 90 天无提交", st_stalled: "近期无新区块", st_unknown: "暂时无法检查", st_late: "没有读到新区块", st_old: "超过 36 小时未查询",
     checked_tag: "本站核查", tl_earlier: (n) => `显示更早的 ${n} 条`, tl_nd_h: "未找到日期", tl_closed: "未合并即关闭", k_supply: "供应说明", k_algo_note: "签名细节",
     an_chk: (d) => `${d} 核对`,
     ha_nodate: "出处没写日期", ask: { exposed: "我的公钥已经公开了吗？", later: "以后要做什么？", enough: "只加一把新密钥够吗？", private: "抗量子地址隐私吗？", past: "过去的隐私转账会被看到吗？" },
@@ -650,7 +650,7 @@ const UI = {
     st_native_n: "没有这几步", st_same: "（出处同上一步）", st_open_n: "前面几步没有记录", st_native: "从上线第一天就是抗量子签名，不用升级。", st_nosig: "从没用过传统签名，不用升级。", st_src: { code: "代码", proposal: "提案" }, st_date: "日期出处",
     st_sig: "用什么签名", st_nexth: "接下来的计划和日期", call_on: (d) => `，${d} 提出`, st_rule: "阶段按走到的最远一步算，中间没走完的照实写。", st_how: "怎么定的",
     today_lead: (s, tool, wal) => s === 5 ? "能。默认即启用。" : s === 4 ? (tool ? "能，需自己启用。" : wal ? "主网上可行。" : "主网上可行，还没核实到钱包支持。") : s === 3 ? "只在测试网上。" : "不能。",
-    net_view: "去区块浏览器核对", net_src: "读取自", xchk_ok: (h, t) => `独立区块浏览器：第 ${h} 号区块，区块时间 ${t}。`, xchk_no: "独立区块浏览器没有响应。", xchk_none: (age, max) => `读取时这个区块已出了 ${age}，超过 ${max} 分钟，又没有别处能对照，所以不写它在不在出块。`,
+    net_view: "去区块浏览器核对", net_src: "读取自", xchk_ok: (h, t) => `独立区块浏览器：第 ${h} 号区块，区块时间 ${t}。`, xchk_no: "独立区块浏览器没有响应。", xchk_none: (t, q) => `从 ${t} 起没有读到新区块（${q} 查的）。`,
     blk_see: "区块浏览器上能看到最新区块", own_src: { project: "区块数据取自项目自己的节点或浏览器。", project1: "区块数据只有项目自己的节点或浏览器能查到。", community: "数据来自社区运营的区块浏览器。", community1: "区块数据只有社区运营的区块浏览器能查到。" },
     e_src: "出处", e_consensus: "共识机制", e_release: "最新版本", e_code: "代码活跃度", e_reviewed: "数据核对", checked_each: (r, n, m, x, e) => `本页各部分各有核对日期。\n出处和说法：${r}\n网络和代码数据：${n}\n市值排名：${m}${x ? `\nX 帖子（打开原帖）：${x}` : ""}${e ? `\n供应和手续费：${e}` : ""}`,
     archived: (k) => `${k}（存档）`, pre: "（预发布）", tag_only: "（仅有标签，未发正式版本）", also: "另看", also_n: (r, n) => `（${r}：${n.toLocaleString("en-US")} 次）`,
@@ -1548,7 +1548,8 @@ function chips(ids, slab, ch) { /* ch: the chain, so a scheme it does not use sa
 function kindKey(c) { return c.category === "pre_mainnet" ? "k_early" : (c.kind === "native" ? "k_native" : "k_upgrading"); }
 const kindTerm = (c) => termRef(esc(L(kindKey(c))), kindKey(c), L(kindKey(c)));
 /* C3 (0.7.4): a chain with no mainnet yet says which network is running */
-const stLab = (c) => L("st_" + c.net.status + (c.netw === "testnet" && /^(ok|quiet)$/.test(c.net.status) ? "_t" : ""));
+/* its own source answers and shows no new block: that is a reading, not a failed check (0.7.61, Bittensor on 30 December) */
+const stLab = (c) => c.net.status === "unknown" && c.net.block.ok ? L("st_late") : L("st_" + c.net.status + (c.netw === "testnet" && /^(ok|quiet)$/.test(c.net.status) ? "_t" : ""));
 const statusTerm = (st, c) => termRef(esc(c ? stLab(c) : L("st_" + st)), "st_" + st, c ? stLab(c) : L("st_" + st));
 const ICON_SEARCH = `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 const ICON_GO = `<svg class="go" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -3939,7 +3940,7 @@ const netLink = (r) => r.view ? `<a href="${esc(r.view)}" target="_blank" rel="n
 function xchkHTML(c) {
   const x = c.net.check;
   if (x) return `<br><span class="note-small">${((t) => esc(t) + SEP(t))(x.ok ? L("xchk_ok")(x.h.toLocaleString("en-US"), blkT(x.t)) : L("xchk_no"))}${netLink(x)}</span>`;
-  return c.net.status === "unknown" && c.net.block.ok ? `<br><span class="note-small">${esc(L("xchk_none")(((m) => lang === "zh" ? (m >= 1440 ? `${Math.floor(m / 1440)} 天` : `${Math.round(m)} 分钟`) : m >= 1440 ? `${Math.floor(m / 1440)} days` : `${Math.round(m)} minutes`)(c.net.block.age), c.net.threshold))}</span>` : "";
+  return c.net.status === "unknown" && c.net.block.ok ? `<br><span class="note-small">${esc(L("xchk_none")(blkT(c.net.block.t), blkT(c.net.block.q || c.net.q)))}</span>` : "";
 }
 /* 0.7.61: where the block data comes from, in one line: the project's own node, and whether that is the only place (the note "independent", scripts/listing.py) */
 const ownSrc = (c) => { const one = ((c.listing || {}).notes || []).find((x) => x.k === "independent"), own = c.net.block.ok && c.net.own;
