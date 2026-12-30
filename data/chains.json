@@ -10761,7 +10761,7 @@
      "role": "official",
      "type": "statement",
      "summary": {
-      "zh": "称自 2018 年主网起使用基于哈希的 WOTS+ 签名，不依赖格假设，无需迁移。",
+      "zh": "称自 2018 年主网起就用基于哈希的 WOTS+，不依赖格假设，无需迁移。",
       "en": "Says it has used hash-based WOTS+ signatures since its June 2018 mainnet, with no lattice assumptions and nothing to migrate."
      },
      "url": "https://x.com/mochimocrypto/status/2127563366608896006",
@@ -31250,7 +31250,7 @@
      "role": "default",
      "since": {
       "en": "Block 1 of the running chain, 13 January 2023",
-      "zh": "现在这条链的第 1 个区块，2023-01-13"
+      "zh": "现在这条链的首个区块，2023-01-13"
      },
      "since_tag": "genesis",
      "source": "https://github.com/minima-global/Minima/blob/52542f25605a28a776e9b3b43b0808a05dceab01/src/org/minima/objects/keys/Winternitz.java#L48-L59",
@@ -31277,7 +31277,7 @@
      "role": "default",
      "since": {
       "en": "Block 1 of the running chain, 13 January 2023",
-      "zh": "现在这条链的第 1 个区块，2023-01-13"
+      "zh": "现在这条链的首个区块，2023-01-13"
      },
      "since_tag": "genesis",
      "source": "https://github.com/minima-global/Minima/blob/52542f25605a28a776e9b3b43b0808a05dceab01/src/org/minima/objects/keys/TreeKey.java#L185-L192",

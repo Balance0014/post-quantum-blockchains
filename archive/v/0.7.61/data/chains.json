@@ -10764,7 +10764,7 @@
    "last_reviewed": "2026-12-26",
    "migration": {
     "value": "native",
-    "en": "Mochimo has accepted only WOTS+ one-time signatures from the start: the mainnet source code committed on 26 June 2018, the day after genesis, has no other kind. So there are no classical-key coins to move.",
+    "en": "Mochimo has accepted only WOTS+ one-time signatures from the start: the mainnet source code of 26 June 2018, the day after genesis, has no other kind. So there are no classical-key coins to move.",
     "zh": "Mochimo 从一开始就只收 WOTS+ 一次性签名：创世次日（2018-06-26）提交的主网源码里没有别的签名。没有传统密钥下的币需要迁移。",
     "source_url": "https://github.com/mochimodev/mochimo/blob/33e3ce1d76097c55879b274aa320d5fe46b44aa9/main-net-v1.4.tgz",
     "grade": "primary",
