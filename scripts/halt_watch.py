@@ -42,7 +42,10 @@ def says_old(entry):
 def read_all(chains, read=patrol.read_probe):
     def one(c):
         try:
-            return read(patrol.identified_probe(c['id'], c['network']['probe']))
+            p = patrol.identified_probe(c['id'], c['network']['probe'])
+            if p.get('height_only'):  # no block times there: wait ten block times for the count to rise. Two minutes missed one block in eight reads (Midstate)
+                p = {**p, 'wait_s': max(p.get('wait_s') or 0, min(600, TIMES * (c['network'].get('block_interval_s') or 60)))}
+            return read(p)
         except Exception as e:  # one dead endpoint is named, the others are still read
             return {'ok': False, 'error': str(e)[:160]}
     with ThreadPoolExecutor(8) as ex:
