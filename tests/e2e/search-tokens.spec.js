@@ -53,6 +53,12 @@ test.describe('Search: tokens and near misses', () => {
     await q.click(); await page.keyboard.type(name); await expect(q).toHaveValue(name);
     await q.press('Enter'); await expect(page).toHaveURL(/chains\/bitcoin\/$/);
   });
+  /* 12-30: on a busy machine the box selected its words after the first letter, and the second replaced it ("itcoin") */
+  test('the 404 box: what is typed straight after the press is kept whole, also when the page is slow', async ({ page, u }) => {
+    await page.addInitScript(() => { const later = window.setTimeout.bind(window); window.setTimeout = (f, n, ...a) => later(f, (+n || 0) + 250, ...a); });
+    await page.goto(u('chains/bitcion/')); const q = page.locator('.nf-l:not([hidden]) .nf-q input'); await expect(q).toHaveValue('bitcion');
+    await q.click(); await page.keyboard.type('bitcoin', { delay: 90 }); await expect(q).toHaveValue('bitcoin');
+  });
 
   test('a long run of one letter is not taken for an address', async ({ page, u, lang }) => {
     await page.goto(u('')); await page.locator('#check-q').fill('a'.repeat(300));

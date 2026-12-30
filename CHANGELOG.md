@@ -2,6 +2,17 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.58 — December 30, 2026
+
+Data only. Injective, Zano and Hyperliquid move to stage 3: post-quantum signatures can be tried on their public testnets. Mainnet has none of them yet.
+
+- Injective: from stage 1 to 3. Its public testnet Frontier opened on 29 December; one ordinary transfer signed with ML-DSA-65 was read there and its signature checked.
+- Zano: from stage 1 to 3. On its public testnet, a Gateway address spent coins with only an SLH-DSA-SHAKE-128s signature. Ordinary private addresses do not have this option.
+- Hyperliquid: from stage 2 to 3. Its testnet accepted an SLH-DSA key for an address on 26 December, then that address's next action; the team announced the feature on 29 December. No transfer signed with such a key was read.
+- Zcash: the proposal to pause withdrawals from the Sapling pool has three non-binding polls, all running to 5 January.
+- Secret Network: version 2.0, with optional ML-DSA-65 for new accounts, goes to a vote on 5 January 2027.
+- X post counts for 29 December.
+
 ## 0.7.57 — December 30, 2026
 
 Ethereum's upgrade for accounts has a new name and the same target. No chain's stage changes.
@@ -11,6 +22,9 @@ Ethereum's upgrade for accounts has a new name and the same target. No chain's s
 - Aere Network: the switch of its validators from ECDSA to Falcon-512 can be read in the block headers.
 - PQCH: block data can also be read from the two public nodes the project runs.
 - KVANTA5: the date its mainnet started cites block 1 on the project's explorer.
+- Phones: no page is wider than the screen while it opens.
+- Filters on a phone: a choice tapped just as the panel grows is kept. The search box of a page that does not exist keeps the first letters typed.
+- The two-signature lists: Chinese sentences break between words.
 
 ## 0.7.56 — December 30, 2026
 

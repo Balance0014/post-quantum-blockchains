@@ -59,6 +59,16 @@ class AnswerPages(unittest.TestCase):
     def page(self, pre, rel):
         return (self.site / pre / rel / 'index.html').read_text(encoding='utf-8')
 
+    def checked(self, slug, h):
+        """The days the line under the answer may say. 0.7.56: the newest review among what the page lists, not the day of the site's data; the two were
+        the same until 30 December, when the data moved on and none of the listed chains was read again."""
+        if slug == 'quantum-resistant-privacy-coins':
+            return {PC['reviewed']}
+        if slug == 'quantum-resistant-blockchains':
+            return {max(c['last_reviewed'] for c in self.chains if c['stage'] >= 4)}
+        ids = set(re.findall(r'href="[^"]*/chains/([a-z0-9-]+)/"', h[h.index('<main'):h.index('</main>')]))
+        return {max(c['last_reviewed'] for c in self.chains if c['id'] in ids)}
+
     def day(self, slug):
         return PC['reviewed'] if slug == 'quantum-resistant-privacy-coins' else self.asof
 
@@ -114,7 +124,8 @@ class AnswerPages(unittest.TestCase):
                     rest = rest[:rest.index('<h2')]
                     pd = re.search(r'<p class="pg-date">(.*?)</p>', rest, re.S)
                     self.assertIsNotNone(pd, 'a dated checked line under the answer')
-                    self.assertTrue(text_of(pd.group(1)).startswith('Last checked ' + say(self.day(slug), 'en') if lang == 'en' else '最近核对 ' + self.day(slug)), pd.group(1))
+                    says = tuple('Last checked ' + say(d, 'en') if lang == 'en' else '最近核对 ' + d for d in self.checked(slug, h))
+                    self.assertTrue(text_of(pd.group(1)).startswith(says), f'{says}: {pd.group(1)}')
                     self.assertNotRegex(self.lede(h), r'(?i)\b(safe|secure)\b|安全', 'the answer states facts, never a safety verdict')
 
     def test_structured_data(self):

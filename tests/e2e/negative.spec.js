@@ -144,10 +144,10 @@ test.describe('When data or scripts are missing', () => {
     await page.locator('#check-q').fill('ethereum');
     await page.locator('#check-q').press('Enter');
     expect(new URL(page.url()).search, 'Enter before the script does not reload the page').toBe('');
-    await expect(page.locator('html')).toHaveAttribute('data-app', 'ready', { timeout: 10000 });
+    // (home is ready for a moment only, then the next page waits for its own late script: the address is what tells, 12-30)
     // 0.7.16 early-clicks: the Enter pressed before the script came is done once it is ready, and "ethereum" is one chain's exact name, so
     // the reader lands on its page (before, the suggestions opened); a name with several matches still opens the list, tested below
-    await expect(page).toHaveURL(/chains\/ethereum\//);
+    await expect(page).toHaveURL(/chains\/ethereum\//, { timeout: 15000 });
   });
 
   test('text typed before the script has arrived is kept, and a name with several matches opens the suggestions', async ({ page, u }) => {
