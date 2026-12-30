@@ -5,7 +5,7 @@ name: Scheduled run alert
 # `workflow_run` is silent: they start this one themselves, with their result (0.7.42).
 on:
   workflow_run:
-    workflows: ['Daily patrol', 'Release', 'Triage submissions']
+    workflows: ['Daily patrol', 'Release', 'Triage submissions', 'Halt watch']
     types: [completed]
   workflow_dispatch:
     inputs:
