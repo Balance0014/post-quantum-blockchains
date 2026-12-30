@@ -721,8 +721,8 @@
     "from": 2,
     "to": 5,
     "chain_step": false,
-    "en": "Stage 5: mainnet has run since 2026-09-07 (chain ID 1668), and every transaction it accepts is signed with Dilithium3, the round-3 version, not the FIPS 204 standard. The evidence comes only from the project's own node and explorer.",
-    "zh": "阶段 5：主网 2026-09-07 起运行（链 ID 1668），节点只接受 Dilithium3（第三轮版本，不是 FIPS 204 定稿）签名的交易。证据只来自项目自己的节点和浏览器。",
+    "en": "Stage 5: mainnet has run since 2026-09-07 (chain ID 1668), and the project's whitepaper says every transaction is signed with Dilithium3, the round-3 version, not the FIPS 204 standard. The evidence comes only from the project's own node and explorer.",
+    "zh": "阶段 5：主网 2026-09-07 起运行（链 ID 1668）；项目白皮书写明，交易都用 Dilithium3（第三轮版本，不是 FIPS 204 定稿）签名。证据只来自项目自己的节点和浏览器。",
     "source_url": "https://github.com/Quantaureum/qau"
    }
   ],
