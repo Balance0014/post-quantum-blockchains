@@ -23982,8 +23982,8 @@
     }
    },
    "stage_basis": {
-    "en": "Mainnet offers opt-in ML-DSA-65 or Falcon accounts; classical keys stay the default. Validators sign blocks and finality votes with ML-DSA-44. These accounts started at block 9,484,619.",
-    "zh": "持币人可以在主网上选用 ML-DSA-65 或 Falcon 账户，默认仍是传统密钥；验证者用 ML-DSA-44 签区块和终局投票。这类账户在第 9,484,619 个区块启用。"
+    "en": "Mainnet offers opt-in ML-DSA-65 or Falcon accounts; classical keys stay the default. Validators sign blocks with ML-DSA-44. Mainnet stopped on 30 December for about 11 hours; it runs again.",
+    "zh": "持币人可以在主网上选用 ML-DSA-65 或 Falcon 账户，默认仍是传统密钥；验证者用 ML-DSA-44 签区块和终局投票。主网 12 月 30 日停了约 11 个小时，已经恢复。"
    },
    "pq_mainnet_since": {
     "date": "2026-11-11",
@@ -23997,12 +23997,12 @@
    },
    "latest_step": {
     "date": "2026-12-30",
-    "text": "Blocks came again from 09:50 UTC, at first without holders' transactions; the first signed one is in block 9,836,163 (17:33 UTC). Runtime 606 turned off switching keys with a proof. Runtime 607 removed the key from the six accounts, so their old keys sign again.",
-    "zh": "09:50（UTC）起又出块，起初区块里没有持币人的交易；第一笔有签名的交易在第 9,836,163 个区块（17:33）。运行时 606 关掉了凭证明换密钥的路；运行时 607 把那把密钥从六个账户上清掉，旧密钥又能签名。",
+    "text": "Blocks came again from 09:50 UTC, at first without holders' transactions; the first signed one is in block 9,836,163 (17:33 UTC). Runtime 606 turned off switching keys with a proof. Runtime 607 undid the six attachments, so the accounts' old keys sign again.",
+    "zh": "09:50（UTC）起又出块，起初区块里没有持币人的交易；第一笔有签名的交易在第 9,836,163 个区块（17:33）。运行时 606 关掉了凭证明换密钥的路；607 撤销了那六次登记，旧密钥又能签名。",
     "pq": "core",
     "news": {
-     "en": "Bittensor mainnet is running again; the quantum-resistant key put on six accounts was removed.",
-     "zh": "Bittensor 主网恢复；六个账户上那把抗量子密钥已被清掉。"
+     "en": "Bittensor mainnet is running again; the project undid the quantum-resistant key changes on six accounts.",
+     "zh": "Bittensor 主网恢复；项目方撤销了六个账户上的抗量子密钥登记。"
     },
     "is_check_date": false
    },
@@ -24182,28 +24182,26 @@
      "date": "2026-12-30",
      "type": "mainnet",
      "grade": "primary",
-     "name": "Mainnet stopped at block 9,833,943 (06:22 UTC). Earlier, calls with no account signature attached one ML-DSA-65 key to six accounts. One of them had 108,063 TAO before and about 0 after.",
-     "zh": "主网停在第 9,833,943 个区块（06:22 UTC）。此前六个账户被挂上同一把 ML-DSA-65 密钥，没用到账户签名；其中一个由 108,063 TAO 变成约 0。",
+     "name": "Blocks came again from 09:50 UTC, at first without holders' transactions; the first signed one is in block 9,836,163 (17:33 UTC). Runtime 606 turned off switching keys with a proof. Runtime 607 undid the six attachments, so the accounts' old keys sign again.",
+     "zh": "09:50（UTC）起又出块，起初区块里没有持币人的交易；第一笔有签名的交易在第 9,836,163 个区块（17:33）。运行时 606 关掉了凭证明换密钥的路；607 撤销了那六次登记，旧密钥又能签名。",
      "status": {
-      "en": "Read from the chain; mainnet resumed later that day, and the key was removed from the six accounts",
-      "zh": "从链上读到；主网当天恢复，这把密钥已从六个账户上清掉"
+      "en": "Read from the chain: runtime 606 since block 9,834,082, runtime 607 since block 9,834,222",
+      "zh": "从链上读到：运行时 606 从第 9,834,082 个区块起，607 从第 9,834,222 个区块起"
      },
-     "source_url": "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9833874",
+     "source_url": "https://github.com/RaoFoundation/subtensor/pull/3606",
      "extra_sources": [
-      "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9833875",
-      "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9832964",
-      "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9833544",
-      "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9833666",
-      "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9833678",
-      "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9833777",
-      "https://github.com/RaoFoundation/subtensor/blob/c8bd005c7df37d4144a8d11881c51f6cfd2392d1/pallets/pq-keys/src/lib.rs#L725-L763"
+      "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9836163",
+      "https://github.com/RaoFoundation/subtensor/releases/tag/v606",
+      "https://github.com/RaoFoundation/subtensor/blob/f28fe2cc5b6354987f56e90626a4657fb78a03fa/runtime/src/lib.rs#L1708",
+      "https://github.com/RaoFoundation/subtensor/pull/3607",
+      "https://unchainedcrypto.com/suspected-exploit-prompts-bittensor-to-halt-its-blockchain/"
      ],
      "verified": true,
      "checked": false,
      "pq": "core",
      "news": {
-      "en": "Bittensor stopped after one quantum-resistant key was attached to six accounts.",
-      "zh": "Bittensor 主网停了；此前六个账户被挂上同一把抗量子密钥。"
+      "en": "Bittensor mainnet is running again; the project undid the quantum-resistant key changes on six accounts.",
+      "zh": "Bittensor 主网恢复；项目方撤销了六个账户上的抗量子密钥登记。"
      }
     },
     {
@@ -24232,26 +24230,28 @@
      "date": "2026-12-30",
      "type": "mainnet",
      "grade": "primary",
-     "name": "Blocks came again from 09:50 UTC, at first without holders' transactions; the first signed one is in block 9,836,163 (17:33 UTC). Runtime 606 turned off switching keys with a proof. Runtime 607 removed the key from the six accounts, so their old keys sign again.",
-     "zh": "09:50（UTC）起又出块，起初区块里没有持币人的交易；第一笔有签名的交易在第 9,836,163 个区块（17:33）。运行时 606 关掉了凭证明换密钥的路；运行时 607 把那把密钥从六个账户上清掉，旧密钥又能签名。",
+     "name": "Mainnet stopped at block 9,833,943 (06:22 UTC). Earlier, calls with no account signature attached one ML-DSA-65 key to six accounts. One of them had 108,063 TAO before and about 0 after.",
+     "zh": "主网停在第 9,833,943 个区块（06:22 UTC）。此前六个账户被挂上同一把 ML-DSA-65 密钥，没用到账户签名；其中一个由 108,063 TAO 变成约 0。",
      "status": {
-      "en": "Read from the chain: runtime 606 since block 9,834,082, runtime 607 since block 9,834,222",
-      "zh": "从链上读到：运行时 606 从第 9,834,082 个区块起，607 从第 9,834,222 个区块起"
+      "en": "Read from the chain; over since later that day",
+      "zh": "从链上读到；当天已恢复"
      },
-     "source_url": "https://github.com/RaoFoundation/subtensor/pull/3606",
+     "source_url": "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9833874",
      "extra_sources": [
-      "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9836163",
-      "https://github.com/RaoFoundation/subtensor/releases/tag/v606",
-      "https://github.com/RaoFoundation/subtensor/blob/f28fe2cc5b6354987f56e90626a4657fb78a03fa/runtime/src/lib.rs#L1708",
-      "https://github.com/RaoFoundation/subtensor/pull/3607",
-      "https://unchainedcrypto.com/suspected-exploit-prompts-bittensor-to-halt-its-blockchain/"
+      "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9833875",
+      "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9832964",
+      "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9833544",
+      "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9833666",
+      "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9833678",
+      "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9833777",
+      "https://github.com/RaoFoundation/subtensor/blob/c8bd005c7df37d4144a8d11881c51f6cfd2392d1/pallets/pq-keys/src/lib.rs#L725-L763"
      ],
      "verified": true,
      "checked": false,
      "pq": "core",
      "news": {
-      "en": "Bittensor mainnet is running again; the quantum-resistant key put on six accounts was removed.",
-      "zh": "Bittensor 主网恢复；六个账户上那把抗量子密钥已被清掉。"
+      "en": "Bittensor's mainnet stood still for about 11 hours after one quantum-resistant key was attached to six accounts.",
+      "zh": "Bittensor 主网停了约 11 个小时；此前六个账户被挂上同一把抗量子密钥。"
      }
     }
    ],
@@ -24611,7 +24611,7 @@
    ],
    "basis_parts": [
     {
-     "en": "Mainnet offers opt-in ML-DSA-65 or Falcon accounts; classical keys stay the default. Validators sign blocks and finality votes with ML-DSA-44.",
+     "en": "Mainnet offers opt-in ML-DSA-65 or Falcon accounts; classical keys stay the default. Validators sign blocks with ML-DSA-44.",
      "zh": "持币人可以在主网上选用 ML-DSA-65 或 Falcon 账户，默认仍是传统密钥；验证者用 ML-DSA-44 签区块和终局投票。",
      "url": "https://github.com/RaoFoundation/subtensor/blob/0ad057e7/docs/guides/post-quantum.mdx",
      "label": {
@@ -24621,14 +24621,14 @@
      "supports": "Guide: new wallets can use ML-DSA-65 or Falcon keys, classical by default; blocks and finality votes signed with ML-DSA-44 since 17 December 2026."
     },
     {
-     "en": "These accounts started at block 9,484,619.",
-     "zh": "这类账户在第 9,484,619 个区块启用。",
-     "url": "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9484619",
+     "en": "Mainnet stopped on 30 December for about 11 hours; it runs again.",
+     "zh": "主网 12 月 30 日停了约 11 个小时，已经恢复。",
+     "url": "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9836163",
      "label": {
-      "en": "Mainnet block 9,484,619 (archive node)",
-      "zh": "主网第 9,484,619 个区块（归档节点）"
+      "en": "Mainnet block 9,836,163 (archive node)",
+      "zh": "主网第 9,836,163 个区块（归档节点）"
      },
-     "supports": "Archive node: the block of 2026-11-11 17:46 UTC in which mainnet turned on hashed accounts, which allow ML-DSA-65 and Falcon keys."
+     "supports": "Archive node: the first block after the stop with a signed transaction, 2026-12-30 17:33 UTC."
     }
    ],
    "extra_sources": [
