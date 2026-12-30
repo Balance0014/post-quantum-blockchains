@@ -143,13 +143,13 @@ test.describe('Share', () => {
     expect(bad).toEqual([]);
   });
 
-  test('The milestones chart shares the same number its own scope line states, in both languages (12-16)', async ({ page, u, lang }) => {
+  test('The milestones chart shares the same number its own table states, in both languages (12-16)', async ({ page, u, lang }) => {
     await page.goto(u('milestones/'));
     const f = page.locator('figure#fig-since');
     const t = await f.locator('.share-pop [data-shu]').first().evaluate((x) => x.dataset.t);
-    const scope = (await f.locator('.goal-sum').textContent()).match(lang === 'zh' ? /(\d+)\s*条主网支持抗量子签名/ : /(\d+) offer post-quantum signatures on mainnet/);
-    expect(scope, 'the scope line').not.toBeNull();
-    expect(t.match(/\d+/)[0], t).toBe(scope[1]);
+    const row = f.locator('.cum-t tbody tr').first();
+    await expect(row.locator('th')).toHaveText(lang === 'zh' ? '主网已支持' : 'On mainnet now');
+    expect(t.match(/\d+/)[0], t).toBe((await row.locator('td').textContent()).trim());
   });
 
   test('A chart menu: platforms first, then the page URL with the chart anchor; citation and data below', async ({ page, u }) => {

@@ -15,6 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / 'scripts'), str(ROOT / 'tests')]
+import again as AGAIN  # noqa: E402
 import build_site as B  # noqa: E402
 import listing as LST  # noqa: E402
 import steps as S  # noqa: E402
@@ -49,8 +50,9 @@ class Steps(Built):
                 yield c, lang, h, plain(m[0][0]), rows
 
     def test_a_step_only_the_project_vouches_for_says_so(self):
-        """0.7.45: the dagger left the list; the words that tell a project's claim from what we checked stay on the page of every chain that had it."""
-        seen = 0
+        """0.7.45: the dagger left the list; the words that tell a project's claim from what we checked stay on the page of every chain that had it.
+        0.7.61: a sentence that names who says it ("QRL says ...") is such words already, and has no second note at its end."""
+        seen = named = 0
         for c in CH:
             ms = [m for m in c.get('milestones') or [] if m.get('date')]
             last = max(ms, key=lambda m: m['date']) if ms else {}
@@ -60,8 +62,14 @@ class Steps(Built):
                     continue
                 seen += 1
                 h = f.read_text(encoding='utf-8')
-                self.assertIn('项目自己说的' if lang == 'zh' else "Project statement", plain(h[:h.find('window.PQ=')]), f'{c["id"]} {lang}')
+                page, note = plain(h[:h.find('window.PQ=')]), '（项目自己说的）' if lang == 'zh' else '(Project statement)'
+                if lang in AGAIN.said_by(last.get('news')):
+                    named += 1
+                    self.assertNotIn(f"{last['news'][lang]}{note}".replace(' ', ''), page.replace(' ', ''), f'{c["id"]} {lang}')
+                else:
+                    self.assertIn(note, page, f'{c["id"]} {lang}')
         self.assertGreater(seen, 40)
+        self.assertGreater(named, 20)
 
     def test_the_same_grid_on_every_page(self):
         for c, lang, h, head, rows in self.pages():

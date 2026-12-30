@@ -11,12 +11,12 @@ const rowsOf = (page) => page.locator('#watchlist .watch-i').evaluateAll((trs) =
   t: [...tr.querySelectorAll('td')].map((td) => td.innerText.replace(/\s+/g, ' ').trim()), bar: (tr.querySelector('.w-bar i') || { style: {} }).style.width || null })));
 
 test.describe('pending list', () => {
-  test('says what it is and that nothing joins the table by itself; its numbers are the data\'s', async ({ page, u, lang }) => {
+  test('says in one line what these chains still lack; its numbers are the data\'s', async ({ page, u, lang }) => {
     await page.goto(u(''));
     const box = page.locator('#watchlist'), n = CHAINS.length - WAIT.length;
     await expect(box.locator('.watch-h .count')).toHaveText(String(WAIT.length));
-    await expect(box.locator('p.note-small')).toContainText(lang === 'zh' ? `这 ${WAIT.length} 条不算在主表的 ${n} 条里` : `These ${WAIT.length} are not among the ${n} chains`);
-    await expect(box.locator('p.note-small')).toContainText(lang === 'zh' ? '不会自动进' : 'Nothing moves up by itself');
+    await expect(box.locator('p.note-small')).toHaveText(lang === 'zh' ? `这 ${WAIT.length} 条还差下面某一项，或在等我们核实，没算进主表的 ${n} 条。`
+      : `These ${WAIT.length} still miss one of the tests below, or wait for our check. They are not among the ${n} chains in the table.`);
     await expect(box.locator('a[href$="listing/"]')).toHaveCount(1);
   });
 
