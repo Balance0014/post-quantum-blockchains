@@ -397,6 +397,12 @@
   "https://faucet.frontier.injective.dev": "Frontier testnet: faucet",
   "https://testnet.explorer.zano.org/transaction/1fd4674088123606d1360478b63baf5eb1aed4ff96ec4fe11116f359c0becd4e": "Zano testnet: transaction signed with SLH-DSA",
   "https://t.me/hyperliquid_announcements/613": "Hyperliquid announcements, 29 December 2026",
-  "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint": "Hyperliquid docs: info endpoint"
+  "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint": "Hyperliquid docs: info endpoint",
+  "https://secret.zone/blog/secret-network-v2-0/": "Secret Network v2.0 (Secret3)",
+  "https://secret.zone/docs/v2-upgrade/user-unwrap-checklist": "Secret Network v2.0: unwrap checklist",
+  "https://secret.zone/docs/v2-upgrade/validator-pqc-key-rotation": "Secret Network v2.0: validator key rotation",
+  "https://testnet.explorer.zano.org/transaction/4627c5fe82ca0a9b68b334a04b0c637806f84ec55dffe219f20be6032377d154": "Zano testnet: the transaction that set hard fork 8 to block 4,250",
+  "https://app.hyperliquid-testnet.xyz/explorer/address/0x5050a4f4b3f9338c3472dcc01a87c76a144b3c9c": "Hyperliquid testnet explorer: address 0x5050…3c9c",
+  "https://x.com/injective/status/2137935895299047566": "Injective on X, 29 December 2026"
  }
 }

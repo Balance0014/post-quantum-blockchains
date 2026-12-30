@@ -613,9 +613,9 @@
     "from": 2,
     "to": 3,
     "chain_step": true,
-    "en": "Raised from 2 to 3: the team announced SLH-DSA signatures on its testnet on 29 December, and we read a testnet address with such a key set.",
-    "zh": "由 2 升为 3：团队 12 月 29 日公告 SLH-DSA 签名已在测试网上线，我们读到测试网上一个设了这种密钥的地址。",
-    "source_url": "https://t.me/hyperliquid_announcements/613"
+    "en": "Raised from 2 to 3: on 26 December the testnet accepted an SLH-DSA key for an address and then its next action. The node code is not public.",
+    "zh": "由 2 升为 3：测试网 12 月 26 日收下一个地址设的 SLH-DSA 密钥，又收下它的下一次操作。节点代码没有公开。",
+    "source_url": "https://app.hyperliquid-testnet.xyz/explorer/address/0x5050a4f4b3f9338c3472dcc01a87c76a144b3c9c"
    }
   ],
   "conflux": [
@@ -817,9 +817,9 @@
     "from": 1,
     "to": 3,
     "chain_step": true,
-    "en": "Raised from 1 to 3: on the restarted testnet, a Gateway address spent coins with only an SLH-DSA signature.",
-    "zh": "由 1 升为 3：重启后的测试网上，一个 Gateway 地址只用 SLH-DSA 签名花出了测试币。",
-    "source_url": "https://testnet.explorer.zano.org/transaction/1fd4674088123606d1360478b63baf5eb1aed4ff96ec4fe11116f359c0becd4e"
+    "en": "Raised from 1 to 3: the testnet switched on SLH-DSA keys for Gateway addresses on 29 December, and one of them has paid with only an SLH-DSA signature.",
+    "zh": "由 1 升为 3：测试网 12 月 29 日打开了 Gateway 地址用的 SLH-DSA 密钥，已有一个地址只用 SLH-DSA 签名付款。",
+    "source_url": "https://testnet.explorer.zano.org/transaction/4627c5fe82ca0a9b68b334a04b0c637806f84ec55dffe219f20be6032377d154"
    }
   ]
  }

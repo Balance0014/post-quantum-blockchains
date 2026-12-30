@@ -297,8 +297,10 @@
     "covers": "accounts"
    },
    "now": {
-    "date": "2026-12-29",
-    "url": "https://t.me/hyperliquid_announcements/613"
+    "date": "2026-12-26",
+    "url": "https://app.hyperliquid-testnet.xyz/explorer/address/0x5050a4f4b3f9338c3472dcc01a87c76a144b3c9c",
+    "en": "The testnet accepts an optional SLH-DSA key beside the ECDSA key. Mainnet has none.",
+    "zh": "测试网能收下 ECDSA 之外可选的 SLH-DSA 密钥。主网还没有。"
    }
   },
   "zcash": {
@@ -2282,10 +2284,10 @@
     "url": "https://github.com/hyle-team/zano/commit/de8ad4c54814b41702c0f960ad61b912a9acac85"
    },
    "now": {
-    "date": "2026-12-30",
-    "url": "https://testnet.explorer.zano.org/transaction/1fd4674088123606d1360478b63baf5eb1aed4ff96ec4fe11116f359c0becd4e",
-    "en": "A Gateway address on the testnet spent coins with only an SLH-DSA signature. Mainnet has none.",
-    "zh": "测试网上一个 Gateway 地址只用 SLH-DSA 签名就花出了测试币。主网还没有。"
+    "date": "2026-12-29",
+    "url": "https://testnet.explorer.zano.org/transaction/4627c5fe82ca0a9b68b334a04b0c637806f84ec55dffe219f20be6032377d154",
+    "en": "The testnet switched on SLH-DSA keys for Gateway addresses. Mainnet has none.",
+    "zh": "测试网打开了 Gateway 地址用的 SLH-DSA 密钥。主网还没有。"
    },
    "path": {
     "1": {
@@ -2936,9 +2938,21 @@
     "state": "not_public",
     "covers": "accounts"
    },
-   "plan": {
-    "url": "https://secret.zone/blog/trinity-c-mainnet-state-rehearsal/"
-   }
+   "targets": [
+    {
+     "date": "2027-01-13",
+     "due": "mainnet",
+     "en": "Version 2.0 upgrade; new accounts can use ML-DSA-65 keys (if the vote passes)",
+     "zh": "2.0 版升级，新建账户可用 ML-DSA-65 密钥（投票通过才升）",
+     "set_by": "team",
+     "url": "https://secret.zone/blog/secret-network-v2-0/",
+     "checked": true,
+     "say": {
+      "en": "About 13 January 2027",
+      "zh": "约 2027-01-13"
+     }
+    }
+   ]
   },
   "mantra": {
    "need": {

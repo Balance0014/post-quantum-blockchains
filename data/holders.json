@@ -295,8 +295,8 @@
    "zh": "ECDSA（secp256k1）"
   },
   "when": {
-   "en": "No mainnet date. Target: proposal in Q1 2027, then testnet and mainnet releases.",
-   "zh": "主网没有日期。目标：2027 年第一季度出提案，之后是测试网和主网版本。"
+   "en": "No mainnet date. Target: a technical proposal in Q1 2027, with the mainnet release after it.",
+   "zh": "主网没有日期。目标：2027 年第一季度出技术提案，主网版本在那之后。"
   },
   "asks": [
    {
@@ -4118,8 +4118,8 @@
  },
  "zano": {
   "today": {
-   "en": "Not on mainnet. On the testnet, coins held at a Gateway address can be sent with an SLH-DSA signature; ordinary addresses cannot.",
-   "zh": "主网还不能。在测试网上，放在 Gateway 地址里的测试币可以用 SLH-DSA 签名转出；普通地址不行。"
+   "en": "Not on mainnet, where Gateway addresses have been off since 27 September. On the testnet, a Gateway address can pay with an SLH-DSA key; one we read also lets a classical key pay alone. Ordinary addresses cannot.",
+   "zh": "主网还不能，Gateway 地址 9 月 27 日起就停用了。在测试网上，Gateway 地址可以用 SLH-DSA 密钥付款；我们读到的那个地址，传统密钥照样能单独花。普通地址不行。"
   },
   "signal": {
    "en": "A release with the code, and the independent audit that Gateway addresses need before they return on mainnet.",
@@ -4782,25 +4782,25 @@
    "zh": "Secret Network 主网上还不能使用抗量子签名。账户用 secp256k1 签名，验证者用 Ed25519。"
   },
   "signal": {
-   "en": "A version 2.0 upgrade proposal on mainnet, published version 2.0 code, or a test network anyone can join.",
-   "zh": "关注主网的 2.0 版升级提案、2.0 版代码公开，或任何人都能加入的测试网。"
+   "en": "The version 2.0 upgrade vote, which Secret3 plans to open on 5 January 2027. If it passes, the upgrade is targeted for about 13 January.",
+   "zh": "2.0 版升级投票，Secret3 计划 2027-01-05 提交；通过的话，约 1 月 13 日升级。"
   },
   "action": {
-   "en": "There is no post-quantum step to take on mainnet now.",
-   "zh": "主网上目前没有可做的抗量子操作。"
+   "en": "No post-quantum step on mainnet now. After version 2.0, a new ML-DSA-65 account can be made with the command-line tool; Secret3 says Cosmos consumer and hardware wallets do not natively support it yet.",
+   "zh": "主网上目前没有可做的抗量子操作。2.0 版上线后，可以用命令行新建 ML-DSA-65 账户；Secret3 说，Cosmos 的常用钱包和硬件钱包还不原生支持。"
   },
   "stage": 1,
   "answer": {
-   "en": "A change is planned for 10 project treasury accounts; mainnet has nothing post-quantum yet.",
-   "zh": "计划先给 10 个项目金库账户换抗量子密钥；主网现在还没有。"
+   "en": "Mainnet has no quantum-resistant accounts; the team's target for new accounts is about 13 January 2027.",
+   "zh": "主网现在没有抗量子账户；项目给新建账户定的目标约 2027-01-13。"
   },
   "signs": {
    "zh": "ECDSA（secp256k1）；也接受 ECDSA（P-256）",
    "en": "ECDSA (secp256k1); ECDSA (P-256) also accepted"
   },
   "when": {
-   "en": "No mainnet date.",
-   "zh": "主网日期未定。"
+   "en": "Team target for new accounts: about 13 January 2027, if the vote passes.",
+   "zh": "新建账户：项目目标约 2027-01-13，投票通过才升级。"
   },
   "classic": {
    "default": {
