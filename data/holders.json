@@ -1900,8 +1900,8 @@
  },
  "bittensor": {
   "today": {
-   "en": "Mainnet is running again. It stopped on 30 December at block 9,833,943 (06:22 UTC), and holders' transactions got into blocks again from 17:33 UTC that day. A holder can opt in to an ML-DSA-44, ML-DSA-65 or Falcon key; Sr25519 and Ed25519 stay the default. Switching with a proof made from the recovery phrase is turned off.",
-   "zh": "主网已经恢复。12 月 30 日 06:22（UTC）停在第 9,833,943 个区块，当天 17:33 起，持币人的交易又能进区块。持币人可以选用 ML-DSA-44、ML-DSA-65 或 Falcon 密钥，默认仍是 Sr25519 和 Ed25519。凭助记词生成的证明来换密钥，这条路已经关掉。"
+   "en": "Mainnet is running again. It stopped on 30 December at block 9,833,943 (06:22 UTC), and holders' transactions got into blocks again from 17:32 UTC that day. A holder can opt in to an ML-DSA-44, ML-DSA-65 or Falcon key; Sr25519 and Ed25519 stay the default. Switching with a proof made from the recovery phrase is turned off.",
+   "zh": "主网已经恢复。12 月 30 日 06:22（UTC）停在第 9,833,943 个区块，当天 17:32 起，持币人的交易又能进区块。持币人可以选用 ML-DSA-44、ML-DSA-65 或 Falcon 密钥，默认仍是 Sr25519 和 Ed25519。凭助记词生成的证明来换密钥，这条路已经关掉。"
   },
   "signal": {
    "en": "Whether the post-quantum account types become the default in btcli and the SDK, which would mean stage 5.",
