@@ -24,6 +24,14 @@ Topics read like articles, and a chart leaves the site as you see it. No chain's
 - Share has a button "Make an image", the name of the page it opens; it said "Progress board". In Chinese the attention picture counts in 万, as the page does.
 - The data page in Chinese links the same llms.txt in both places.
 
+## 0.7.59 — December 30, 2026
+
+Data only. Waves moves from stage 1 to 3: its public testnet switched on ML-DSA checks for account scripts on 30 December.
+
+- Waves: on Testnet, an account can install a script that requires an ML-DSA-44, 65 or 87 signature for transfers. No transfer signed this way has been read yet. Mainnet has none.
+- Zano and Hyperliquid: their SLH-DSA sets are NIST category 1; the pages said 3.
+- Injective and Zano: the research step starts on 4 and 6 December, at the first public work.
+
 ## 0.7.58 — December 30, 2026
 
 Data only. Injective, Zano and Hyperliquid move to stage 3: post-quantum signatures can be tried on their public testnets. Mainnet has none of them yet.
@@ -1303,14 +1311,12 @@ Every one of the 121 chain pages has now been read sentence by sentence against 
 - Renamed the title to Post-Quantum Blockchains, matching the repository name. Old links to the repository redirect.
 - No data or research changes.
 
-
 ## 0.2.1 — November 3, 2026
 
 - Replaced the newly adapted Bitcoin diagrams with unchanged copies of the original English and Chinese four-panel editions.
 - Recorded original filenames, hashes, dimensions and publication links; identified the editions' different scope.
 - Removed the adaptation source and diagram builder. The homepage still displays all four panels after the two original maps.
 - Preserved all original project and algorithm data.
-
 
 ## 0.2.0 — November 3, 2026
 

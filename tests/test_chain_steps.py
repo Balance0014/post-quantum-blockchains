@@ -115,7 +115,7 @@ class Steps(Built):
             for (cl, no, nm, body), r in zip(rows, c['steps']):
                 if cl[0] != 'none' or r.get('native'):
                     continue
-                self.assertNotRegex(plain(body), r'没有记录|没有单独的记录|[Nn]o (?:separate )?record|没查到|没找到')
+                self.assertNotRegex(plain(body), r'没有记录|没有单独的记录|[Nn]o (?:separate )?record' + ('' if r.get('say') else '|没查到|没找到'))  # 0.7.59: a sentence of its own may say "we found no separate proposal"
                 for lv in r['lv']:
                     after = next((days[x] for x in sorted(days) if x > lv), None)
                     mine = [m for m in by[c['id']]['milestones'] if m['type'] == S.OF_STEP[lv] and m.get('date')]

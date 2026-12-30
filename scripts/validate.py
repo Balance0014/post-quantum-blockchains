@@ -38,6 +38,14 @@ def require(condition, message):
 def read(name):
     return json.loads((ROOT/'data'/name).read_text(encoding='utf-8'))
 
+def one_key(file):
+    """0.7.60: two branches each added "waves" to share-lines.json; the merge kept both without a word, and the older sentence would have won."""
+    def pairs(ps):
+        keys=[k for k,_ in ps]
+        require(len(keys)==len(set(keys)),f'{file}: the same key twice in one object: {[k for k in keys if keys.count(k)>1][:2]}')
+        return dict(ps)
+    return pairs
+
 def unique(rows, name):
     ids = [r['id'] for r in rows]
     require(len(ids)==len(set(ids)),f'Duplicate {name} ID')
@@ -343,6 +351,8 @@ def x_date_errors(chains):
     return out
 
 def validate_chains():
+    for f in sorted((ROOT/'data').rglob('*.json')):
+        json.loads(f.read_text(encoding='utf-8'),object_pairs_hook=one_key(f.name))
     """data/chains.json feeds the website; data/projects.json stays the list of projects that already use post-quantum signatures."""
     data=read('chains.json')
     chains=data['chains']
