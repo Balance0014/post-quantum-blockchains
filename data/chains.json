@@ -1082,8 +1082,8 @@
     "zh": "账户抽象（ERC-4337）允许智能合约账户替换验证逻辑；基础协议里普通账户的密钥不变。"
    },
    "note": {
-    "en": "Bogotá is the upgrade meant to let accounts sign with post-quantum signatures; it was part of Hegotá until 29 December. Core developers aim for the end of Q1 or early Q2 2027, and Ethlabs set H1 2027 as its target for a post-quantum base layer. Neither is an activation date. Two upgrades planned before it, Heze and Izar, cover validator signatures, not your account.",
-    "zh": "让账户能用抗量子签名的升级现在叫 Bogotá，12 月 29 日前是 Hegotá 的一部分。核心开发者的目标是 2027 年 Q1 末到 Q2 初，Ethlabs 把 2027 年 H1 定为基础层抗量子的目标，两个都不是激活日期。排在它前面的 Heze 和 Izar 两次升级针对验证者签名，与你的账户无关。"
+    "en": "Bogotá, part of Hegotá until 29 December, is meant to let accounts use post-quantum signatures. Core developers target late Q1 or early Q2 2027; Ethlabs targets H1 2027 for the base layer. Neither is an activation date. Heze and Izar, planned earlier, cover only validators.",
+    "zh": "让账户能用抗量子签名的升级叫 Bogotá，12 月 29 日前属于 Hegotá。核心开发者的目标是 2027 年 Q1 末到 Q2 初，Ethlabs 的基础层目标是 2027 年 H1，都不是激活日期。更早的 Heze 和 Izar 只涉及验证者。"
    },
    "four": {
     "today": {
@@ -1091,8 +1091,8 @@
      "zh": "主网协议层暂无抗量子签名：普通外部账户（EOA）仍用 secp256k1 签名（智能合约账户可自行定义验签逻辑）。leanSPHINCS 签名目前只能在 hegota-devnet-0 上用，那是为 Hegotá 升级搭的开发网，不在 Sepolia 或 Hoodi 测试网上。"
     },
     "watch": {
-     "en": "Bogotá is the upgrade meant to let accounts sign with post-quantum signatures; it was part of Hegotá until 29 December. Core developers aim for the end of Q1 or early Q2 2027, and Ethlabs set H1 2027 as its target for a post-quantum base layer. Neither is an activation date. Two upgrades planned before it, Heze and Izar, cover validator signatures, not your account.",
-     "zh": "让账户能用抗量子签名的升级现在叫 Bogotá，12 月 29 日前是 Hegotá 的一部分。核心开发者的目标是 2027 年 Q1 末到 Q2 初，Ethlabs 把 2027 年 H1 定为基础层抗量子的目标，两个都不是激活日期。排在它前面的 Heze 和 Izar 两次升级针对验证者签名，与你的账户无关。"
+     "en": "Bogotá, part of Hegotá until 29 December, is meant to let accounts use post-quantum signatures. Core developers target late Q1 or early Q2 2027; Ethlabs targets H1 2027 for the base layer. Neither is an activation date. Heze and Izar, planned earlier, cover only validators.",
+     "zh": "让账户能用抗量子签名的升级叫 Bogotá，12 月 29 日前属于 Hegotá。核心开发者的目标是 2027 年 Q1 末到 Q2 初，Ethlabs 的基础层目标是 2027 年 H1，都不是激活日期。更早的 Heze 和 Izar 只涉及验证者。"
     },
     "can": {
      "en": "There is no post-quantum step to take now. ethereum.org says the aim is that you keep your account and switch how it is secured; the original key also has to be retired. Two changes that let an account retire that key are scheduled for the Bogotá upgrade (EIP-7851, EIP-8151).",
@@ -1105,8 +1105,8 @@
    },
    "latest_step": {
     "date": "2026-12-29",
-    "text": "Core developers split Hegotá into separate upgrades (call ACDE #252). Heze lets validators register post-quantum keys (EIP-8483), and Izar then moves validators to post-quantum signatures. Bogotá, with the frame transactions meant to let accounts use such signatures (EIP-8141), keeps its target: end of Q1 or early Q2 2027.",
-    "zh": "核心开发者在 ACDE 第 252 次会议上把 Hegotá 拆开：Heze 先让验证者登记抗量子密钥（EIP-8483），Izar 再让验证者换用抗量子签名。账户用抗量子签名要靠的帧交易（EIP-8141）留在 Bogotá，目标不变：2027 年 Q1 末到 Q2 初。",
+    "text": "Core developers split Hegotá (call ACDE #252). Heze lets validators register post-quantum keys (EIP-8483); Izar then moves them to post-quantum signatures. Bogotá, with the frame transactions meant to let accounts use such signatures (EIP-8141), keeps its target: end of Q1 or early Q2 2027.",
+    "zh": "核心开发者把 Hegotá 拆开（ACDE 第 252 次会议）：Heze 先让验证者登记抗量子密钥（EIP-8483），Izar 再让他们换用抗量子签名。账户要靠的帧交易（EIP-8141）留在 Bogotá，目标不变：2027 年 Q1 末到 Q2 初。",
     "is_check_date": false,
     "pq": "core",
     "news": {
@@ -1816,8 +1816,8 @@
      "date": "2026-12-29",
      "type": "proposal",
      "grade": "primary",
-     "name": "Core developers split Hegotá into separate upgrades (call ACDE #252). Heze lets validators register post-quantum keys (EIP-8483), and Izar then moves validators to post-quantum signatures. Bogotá, with the frame transactions meant to let accounts use such signatures (EIP-8141), keeps its target: end of Q1 or early Q2 2027.",
-     "zh": "核心开发者在 ACDE 第 252 次会议上把 Hegotá 拆开：Heze 先让验证者登记抗量子密钥（EIP-8483），Izar 再让验证者换用抗量子签名。账户用抗量子签名要靠的帧交易（EIP-8141）留在 Bogotá，目标不变：2027 年 Q1 末到 Q2 初。",
+     "name": "Core developers split Hegotá (call ACDE #252). Heze lets validators register post-quantum keys (EIP-8483); Izar then moves them to post-quantum signatures. Bogotá, with the frame transactions meant to let accounts use such signatures (EIP-8141), keeps its target: end of Q1 or early Q2 2027.",
+     "zh": "核心开发者把 Hegotá 拆开（ACDE 第 252 次会议）：Heze 先让验证者登记抗量子密钥（EIP-8483），Izar 再让他们换用抗量子签名。账户要靠的帧交易（EIP-8141）留在 Bogotá，目标不变：2027 年 Q1 末到 Q2 初。",
      "status": {
       "en": "Decided on the call; the Hegotá list (EIP-8081) still shows both EIPs; no activation date",
       "zh": "会上已定；Hegotá 总表 EIP-8081 仍列着这两份 EIP；没有激活日期"
@@ -12765,8 +12765,8 @@
      "date": "2026-02-03",
      "type": "code",
      "grade": "primary",
-     "name": "From block 3,426,263 (produced 2026-02-03), mainnet also accepts transfers signed with Ed25519 + ML-DSA, with an SLH-DSA public key embedded; transfers with the earlier hybrid are still accepted. Validators’ consensus messages (proposals and votes) must use the new signature from that block (switch block set in defaults/config.go).",
-     "zh": "从第 3,426,263 个区块（2026-02-03 产出）起，主网也接受用 Ed25519 加 ML-DSA 签名、并嵌入 SLH-DSA 公钥的转账；用早期混合签名的转账照收。验证者的共识消息（提案和投票）从这个区块起必须用新签名（切换区块写在 defaults/config.go）。",
+     "name": "From block 3,426,263 (produced 2026-02-03), mainnet also accepts transfers signed with Ed25519 + ML-DSA, with an SLH-DSA public key embedded. The earlier hybrid is still accepted for transfers. Validators’ proposals and votes must use the new signature from that block (defaults/config.go).",
+     "zh": "从第 3,426,263 个区块（2026-02-03）起，主网也接受 Ed25519 加 ML-DSA 签名、嵌入 SLH-DSA 公钥的转账，早期混合签名的转账照收。验证者的提案和投票从这一块起必须用新签名（defaults/config.go）。",
      "source_url": "https://quantumscan.com/block/3426263",
      "verified": true,
      "pq": "core",
@@ -29788,8 +29788,8 @@
      "date": "2026-10-30",
      "type": "mainnet",
      "grade": "official",
-     "name": "AIP-22 stage 5 at block 25,080,000: every block header carries the proposer's Falcon-512 seal and no longer an ECDSA signature (validator layer). Anyone can count them: the header of block 25,079,999 has 7 ECDSA signatures, that of block 25,080,000 has none.",
-     "zh": "AIP-22 自己的第 5 步（第 25,080,000 个区块）：每个区块头都带提议者的 Falcon-512 封印，不再带 ECDSA 签名（验证者层）。区块头里读得到：第 25,079,999 个区块有 7 个 ECDSA 签名，第 25,080,000 个区块是 0 个。",
+     "name": "AIP-22 stage 5 at block 25,080,000 (validator layer): every block header carries the proposer's Falcon-512 seal and no longer an ECDSA signature. The header of block 25,079,999 has 7 ECDSA signatures; that of block 25,080,000 has none.",
+     "zh": "AIP-22 自己的第 5 步（第 25,080,000 个区块，验证者层）：区块头都带提议者的 Falcon-512 封印，不再带 ECDSA 签名。第 25,079,999 个区块的区块头有 7 个 ECDSA 签名，这一块是 0 个。",
      "status": {
       "en": "Live (validator layer)",
       "zh": "已上线（验证者层）"
