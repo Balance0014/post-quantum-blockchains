@@ -5,7 +5,9 @@
   "bitcoin": {
    "now": {
     "date": "2026-02-11",
-    "url": "https://github.com/bitcoin/bips/commit/eae7d9fc57a5f3a2b0c4853c127cb4d27377dbf3"
+    "url": "https://github.com/bitcoin/bips/commit/eae7d9fc57a5f3a2b0c4853c127cb4d27377dbf3",
+    "en": "BIP-360, a new address type that hides the public key, and BIP-361, on retiring old signatures, are merged as Draft; neither adds a post-quantum signature. Nine developers intend to draft proposals that do by the end of January 2027.",
+    "zh": "BIP-360 是把公钥藏起来的新地址类型，BIP-361 讲停用旧签名；两份都以草案状态合并，都不含抗量子签名。九位开发者打算在 2027 年 1 月底前起草含抗量子签名的提案。"
    },
    "need": {
     "zh": "还需把新签名提案 BIP 363 合并为草案，并有代码和测试网",
@@ -125,8 +127,8 @@
    "now": {
     "date": "2026-12-03",
     "url": "https://github.com/bnb-chain/BEPs/pull/736",
-    "en": "BEP-736 (Draft) is merged. It named ML-DSA-44 at first and ML-DSA-65 since 17 December 2026. On the Chapel testnet, contracts can check ML-DSA-65 and SLH-DSA-SHA2-128s signatures since 21 December 2026.",
-    "zh": "BEP-736（草案）已合并，当时写的是 ML-DSA-44，2026-12-17 起改为 ML-DSA-65。2026-12-21 起，Chapel 测试网上的合约可以验证 ML-DSA-65 和 SLH-DSA-SHA2-128s 签名。"
+    "en": "BEP-736 was merged as a Draft. Since 21 December 2026, contracts on the Chapel testnet can check ML-DSA-65 and SLH-DSA-SHA2-128s signatures. Mainnet aims for mid to late January 2027, also for contracts only; ordinary accounts keep ECDSA.",
+    "zh": "BEP-736 以草案状态合并。2026-12-21 起，Chapel 测试网的合约可以验证 ML-DSA-65 和 SLH-DSA-SHA2-128s 签名。主网目标是 2027 年 1 月中下旬，也只限合约；普通账户仍用 ECDSA 签名。"
    },
    "targets": [
     {
@@ -305,8 +307,8 @@
     "2": {
      "date": "2025-10-28",
      "url": "https://github.com/zcash/zips/commit/9bcb1acb176563878843c77b9cdeed2b6321cb8f",
-     "zh": "一份「量子攻击后找回资金」的草案合并进提案库；透明支付的抗量子协议草案（ZIP 273）2026-12-09 跟上。",
-     "en": "A draft on recovering funds after a quantum attack was merged into the proposal repository; a draft protocol for post-quantum transparent payments (ZIP 273) followed on 9 December 2026."
+     "zh": "一份「量子攻击后找回资金」的草案合并进提案库。",
+     "en": "A draft on recovering funds after a quantum attack was merged into the proposal repository."
     },
     "3": {
      "date": "2026-12-11",
@@ -328,6 +330,10 @@
    "old_coins": {
     "value": "new_address",
     "url": "https://github.com/zodl-inc/zodl-android/releases/tag/3.23.0-4446"
+   },
+   "now": {
+    "en": "Since NU8 (2026-12-17), holders can move ZEC to a new post-quantum transparent address, where amounts are public. ZEC that is not moved still uses classical signatures. A proposal, not decided, would stop ZEC leaving the old Sapling pool for a time from 12 January 2027.",
+    "zh": "自 NU8（2026-12-17）起，可以把 ZEC 转到新的抗量子透明地址，转过去后金额公开；不转的还是传统签名。有提案要在 2027-01-12 暂停从旧 Sapling 池转出，还没有定案。"
    }
   },
   "dogecoin": {
@@ -681,8 +687,8 @@
    "now": {
     "date": "2026-12-25",
     "url": "https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.3.0-tn14.1",
-    "en": "A public testnet opened with hash-based signatures switched on. Current mainnet releases leave it switched off; the roadmap’s hard fork at the end of January 2027 is not decided.",
-    "zh": "公开测试网开放，哈希签名从一开始就打开。现在的主网版本没有启用；路线图里 2027 年 1 月底的硬分叉还没有定。"
+    "en": "A public testnet opened with hash-based signatures switched on; current mainnet releases leave it off. A core developer's roadmap targets a hard fork for the end of January 2027, not decided; existing addresses would keep working.",
+    "zh": "公开测试网开放，已打开基于哈希的签名；现在的主网版本没有启用。核心开发者的路线图目标是 2027 年 1 月底硬分叉，还没有定案；原有地址照常能用。"
    },
    "path": {
     "1": {
