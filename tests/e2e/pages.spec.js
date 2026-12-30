@@ -64,7 +64,7 @@ const repeated = (main) => {
   const BLOCK = 'p, dd, blockquote, li, .txt, .basis';
   for (const e of main.querySelectorAll(BLOCK)) {
     if (e.closest(SKIP) || e.querySelector(BLOCK)) continue; // the innermost block only, so no text is read twice
-    const c = e.cloneNode(true); c.querySelectorAll(SKIP).forEach((x) => x.remove());
+    const c = e.cloneNode(true); c.querySelectorAll(`${SKIP}, a[target="_blank"]`).forEach((x) => x.remove()); // 0.7.62: the names of source links ("Source of the date", "Code") stand after many sentences
     for (let s of c.textContent.split(zh ? /(?<=[。！？；])/ : /(?<=[.!?;])\s+/)) {
       s = s.replace(/\s+/g, ' ').trim();
       const n = zh ? (s.match(/[一-鿿]/g) || []).length / 2 : s.split(' ').length;
@@ -115,7 +115,7 @@ test.describe('Chain pages', () => {
       const d = b.time_utc.slice(0, 10), [y, m, dd] = d.split('-');
       const en = `${+dd} ${'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[m - 1]} ${y}`; // rule H: English pages write "2 Dec 2026"
       expect(body, 'the block and its own day, once').toMatch(new RegExp(`#${b.height.toLocaleString('en-US')}\\s?[（(](?:${en}|${d})[)）]`));
-      await expect(page.locator(`#d-bg .kv-stack [data-tip*="${b.time_utc.slice(11, 16)} UTC"]`), 'its hour is behind the ⓘ (0.7.61)').toHaveCount(1);
+      await expect(page.locator(`#d-bg .kv-stack [data-def*="${b.time_utc.slice(11, 16)}"][data-def*="UTC"]`), 'its hour is behind the ⓘ (0.7.61)').toHaveCount(1);
     }
   });
 
@@ -608,7 +608,7 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
       await expect(card(id).locator('.dz-st')).toContainText(/August 13, 2024|2024 年 8 月 13 日|2024-08-13/); // the date in NIST's note
     }
     await expect(card('falcon').locator('.dz-h')).toContainText(/In development|制定中/);
-    await expect(card('falcon').locator('.reach')).toContainText(/no draft yet|尚无草案/);
+    await expect(card('falcon').locator('.reach')).toContainText(/no draft yet|尚无草案/i);
     await expect(card('sp800-208').locator('.dz-h')).toContainText(/Final standard|正式标准/);
     await expect(card('sp800-208').locator('.reach')).toContainText(/2020-10-29|29 Oct 2020|2020 年 10 月 29 日/);
     const data = await (await request.get('data/chains.json')).json();
@@ -1201,10 +1201,9 @@ test.describe('Each thing said once', () => {
   // 12-03: a Chinese date followed by a time kept its space ("2025-11-28 00:00 UTC", never "2025-11-2800:00")
   test('A date followed by a time keeps the space between them', async ({ page, u, lang }) => {
     await page.goto(u('chains/bitcoin/')); // the time of its last block, in Basics
-    const t = await page.locator('#app').evaluate((e) => e.textContent); // a phone folds some sections; their text is still the page's
+    const t = await page.locator('#app').evaluate((e) => e.textContent + [...e.querySelectorAll('[data-def]')].map((x) => x.dataset.def).join('\n')); // a phone folds some sections; their text is still the page's; the block's hour stands behind the ⓘ (0.7.62)
     expect(t).not.toMatch(/\d{4}-\d{2}-\d{2}\d{2}:\d{2}/);
-    // a block of the day of the check is written with its time alone
-    expect(t).toMatch(lang === 'zh' ? /(\d{4}-\d{2}-\d{2} |[^\d\s-]\s*)\d{2}:\d{2} UTC/ : /\d{1,2} [A-Z][a-z]{2} \d{4}/);
+    expect(t).toMatch(lang === 'zh' ? /\d{4}-\d{2}-\d{2}\s\d{2}:\d{2}\sUTC/ : /\d{1,2} [A-Z][a-z]{2} \d{4}/);
   });
   // 12-03: the rules above and below the designers' count line run the full width of the column
   test('The designers count line spans its column', { tag: '@fit' }, async ({ page, u }) => {

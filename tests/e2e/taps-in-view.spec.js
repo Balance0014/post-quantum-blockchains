@@ -11,7 +11,7 @@ const MAIN = ['', 'topics/', 'milestones/', 'changes/', 'designers/', 'attention
 const SETS = [...MAIN.map((p) => [p]), ...Array.from({ length: Math.ceil(CHAINS.length / 6) }, (_, i) => CHAINS.slice(i * 6, i * 6 + 6).map((c) => `chains/${c}/`))];
 
 // every word shown on the page, and whether it is on the screen, below the header; a word in a panel is another word than the same one on the page ("Telegram" is in the footer too)
-const words = () => {
+const words = (early) => {
   const hd = document.querySelector('header.top'), top = hd ? hd.getBoundingClientRect().bottom : 0, w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), r = document.createRange(), out = [];
   for (let n = w.nextNode(); n; n = w.nextNode()) {
     const t = n.data.trim(); if (t.length < 2 || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(n.parentElement.tagName)) continue;
@@ -21,7 +21,7 @@ const words = () => {
   }
   /* a picture is an answer too: the Share panel of /about/ showed its image and the platforms' marks, with every word of it just below the edge (30 December 2026) */
   for (const e of document.querySelectorAll('img')) {
-    const b = e.getBoundingClientRect(); if (b.width < 120 || b.height < 60 || !e.complete || !e.naturalWidth) continue;
+    const b = e.getBoundingClientRect(); if (b.width < 120 || b.height < 60 || (!early && (!e.complete || !e.naturalWidth))) continue; // early: taken before the press, a lazy picture that has its place and is still loading was there already (0.7.62)
     out.push([`picture: ${e.getAttribute('src')}`, b.bottom > top && b.top < innerHeight - 60 && b.right > 0 && b.left < innerWidth ? 1 : 0]);
   }
   return out;
@@ -55,7 +55,7 @@ for (const set of SETS) {
         const el = page.locator(`[data-e2e-t="${x.i}"]`);
         if (!(await el.count()) || !(await el.isVisible())) continue;
         await el.evaluate((e) => { if (!e.closest('header.top')) window.scrollBy({ top: e.getBoundingClientRect().top - innerHeight * 0.55, behavior: 'instant' }); });
-        const url = page.url().split('#')[0], before = new Set((await page.evaluate(words)).map((w) => w[0]));
+        const url = page.url().split('#')[0], before = new Set((await page.evaluate(words, true)).map((w) => w[0]));
         try { await (phone ? el.tap({ timeout: 2000 }) : el.click({ timeout: 2000 })); } catch (e) { await page.keyboard.press('Escape'); continue; } // under an open panel: buttons-answer.spec.js presses each on a fresh page
         n++;
         const fresh = async () => (await page.evaluate(words)).filter((w) => !before.has(w[0]));
