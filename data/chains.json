@@ -11,7 +11,7 @@
  "market_cap": {
   "source": "CoinGecko /coins/markets, top 200 by market cap (rank, id, symbol and name only)",
   "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=200&page=1&sparkline=false",
-  "queried_at_utc": "2026-12-29T12:03:50Z"
+  "queried_at_utc": "2026-12-30T03:38:46Z"
  },
  "chains": [
   {
@@ -5278,8 +5278,8 @@
     "supports": "Weekly update of 29 December 2026 (07:38 UTC): SLH-DSA-SHA2-128s signatures are live on HyperCore testnet for user and builder feedback. Read on the testnet API on 30 December (userAuthState): 0x5050a4f4b3f9338c3472dcc01a87c76a144b3c9c, an example address of the documentation, has an SLH-DSA public key set. In the 300 most recent actions the testnet explorer returns, the earliest accepted key for it is of 26 December 2026 at 19:48:13 UTC (block 829314141) and its next action, a noop, at 19:49:01 UTC (block 829314768); the key it has now was set on 27 December at 03:36 UTC. While it had a key, 8 of its actions were accepted (4 noop, 1 change of key and 3 that cleared it); setAuthState actions with a wrong signature were rejected. The explorer does not show the signatures of an action. The mainnet API answers null for the same address."
    },
    "algo": {
-    "en": "On mainnet: ECDSA (secp256k1) only. On testnet: an optional SLH-DSA-SHA2-128s key (FIPS 205) beside the ECDSA key; both sign.",
-    "zh": "主网只有 ECDSA（secp256k1）。测试网可在 ECDSA 密钥之外再加一把 SLH-DSA-SHA2-128s 密钥（FIPS 205），两把都要签名。"
+    "en": "On mainnet: ECDSA (secp256k1) only. On testnet: an optional SLH-DSA-SHA2-128s key (FIPS 205) beside the ECDSA key; per its documentation, both sign.",
+    "zh": "主网只有 ECDSA（secp256k1）。测试网可在 ECDSA 密钥之外再加一把 SLH-DSA-SHA2-128s 密钥（FIPS 205）；按文档，两把都要签名。"
    },
    "algo_chips": [
     "fips205"
@@ -5293,8 +5293,8 @@
     "zh": "权益证明（PoS）· HyperBFT"
    },
    "holder_can_use_today": {
-    "en": "Nothing on mainnet: accounts and validators sign with ECDSA (secp256k1). On testnet only, the documentation lets an address add an SLH-DSA-SHA2-128s key beside its ECDSA key; from then on, every action it signs must carry both signatures. The documentation says HyperEVM does not support it.",
-    "zh": "主网没有：账户和验证者都用 ECDSA（secp256k1）签名。只在测试网，文档允许地址在 ECDSA 密钥之外再加一把 SLH-DSA-SHA2-128s 密钥；加了之后，这个地址签的每个操作都要带两个签名。文档写明 HyperEVM 不支持。"
+    "en": "Nothing on mainnet: accounts and validators sign with ECDSA (secp256k1). On testnet only, the documentation lets an address add an SLH-DSA-SHA2-128s key beside its ECDSA key; from then on, it says, every action must carry both signatures. The documentation says HyperEVM does not support it.",
+    "zh": "主网没有：账户和验证者都用 ECDSA（secp256k1）签名。只在测试网，文档允许地址在 ECDSA 密钥之外再加一把 SLH-DSA-SHA2-128s 密钥。按文档，加了之后，这个地址签的每个操作都要带两个签名。文档写明 HyperEVM 不支持。"
    },
    "agility": "fork",
    "agility_note": {
@@ -5302,8 +5302,8 @@
     "zh": "主网要靠核心团队升级网络；测试网上，地址自己就能加这把密钥。"
    },
    "note": {
-    "en": "Transfers are covered. Only what the address itself signs is covered: an API wallet acting for it signs with its own key. For HyperEVM only the official example signs with both keys, on testnet since 24 December; the documentation says CoreWriter is not supported either. Validators' signatures are not part of it. No public node repository was found.",
-    "zh": "转账在适用范围内。这把密钥只管地址自己签的操作；替它操作的 API 钱包用自己的密钥签名。HyperEVM 目前只有官方示例能在测试网签两把密钥（12 月 24 日起），文档写 CoreWriter 也不支持。验证者的签名不在其中。没有找到公开的节点代码库。"
+    "en": "Per its documentation, transfers are covered; we have not read such a transfer yet. Only what the address itself signs is covered: an API wallet acting for it signs with its own key. For HyperEVM only the official example signs with both keys, on testnet since 24 December; the documentation says CoreWriter is not supported either. Validators' signatures are not part of it. No public node repository was found.",
+    "zh": "按文档，转账也适用；我们还没读到这样的转账。这把密钥只管地址自己签的操作；替它操作的 API 钱包用自己的密钥签名。HyperEVM 目前只有官方示例能在测试网签两把密钥（12 月 24 日起），文档写 CoreWriter 也不支持。验证者的签名不在其中。没有找到公开的节点代码库。"
    },
    "latest_step": {
     "date": "2026-12-29",
@@ -5340,7 +5340,7 @@
      "date": "2026-12-20",
      "type": "code",
      "grade": "primary",
-     "name": "Hyperliquid publishes example code for SLH-DSA-SHA2-128s keys, in a repository created on 17 December. An address can add such a key beside its ECDSA key, on testnet only.",
+     "name": "Hyperliquid publishes example code for SLH-DSA-SHA2-128s keys, in a repository created on 17 December. Per its documentation, an address can add one beside its ECDSA key, on testnet only.",
      "zh": "Hyperliquid 公布 SLH-DSA-SHA2-128s 密钥的示例代码（代码仓 12 月 17 日建立）。它的文档写明：地址可在 ECDSA 密钥之外再加一把这种密钥，目前只限测试网。",
      "status": {
       "en": "Testnet only; node code not public",
@@ -5363,8 +5363,8 @@
      "date": "2026-12-24",
      "type": "code",
      "grade": "primary",
-     "name": "The official example code adds HyperEVM on testnet: once an address has an SLH-DSA key, each such transaction must carry both signatures. The documentation still says HyperEVM does not support SLH-DSA.",
-     "zh": "官方示例代码加入了 HyperEVM（只在测试网）：地址一旦加了 SLH-DSA 的公钥，每笔这样的交易都要带两个签名。文档仍写 HyperEVM 不支持 SLH-DSA。",
+     "name": "The official example code adds HyperEVM on testnet. By that code, once an address has an SLH-DSA key, each such transaction must carry both signatures. The documentation still says HyperEVM does not support SLH-DSA.",
+     "zh": "官方示例代码加入了 HyperEVM（只在测试网）。按示例，地址一旦加了 SLH-DSA 的公钥，每笔这样的交易都要带两个签名。文档仍写 HyperEVM 不支持 SLH-DSA。",
      "status": {
       "en": "Testnet only; node code not public",
       "zh": "只在测试网；节点代码没有公开"
@@ -5552,8 +5552,8 @@
      "since_date": "2026-12-26",
      "source": "https://t.me/hyperliquid_announcements/613",
      "note": {
-      "en": "An optional key beside the ECDSA key; both sign. Mainnet does not have it.",
-      "zh": "在 ECDSA 密钥之外可选的一把密钥，两把都要签名。主网没有。"
+      "en": "An optional key beside the ECDSA key; per the documentation, both sign. We have not read a transfer signed this way. Mainnet does not have it.",
+      "zh": "在 ECDSA 密钥之外可选的一把密钥；按文档，两把都要签名。我们还没读到这样签的转账。主网没有。"
      },
      "level": 3,
      "level_by": "standard",
@@ -7716,7 +7716,7 @@
    "network_status": "mainnet",
    "layer": "L2",
    "coingecko_id": "starknet",
-   "mcap_rank": 99,
+   "mcap_rank": 94,
    "projects_id": "starknet",
    "stage": 4,
    "stage_label": "Mainnet opt-in",
@@ -8565,7 +8565,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "algorand",
-   "mcap_rank": 65,
+   "mcap_rank": 63,
    "projects_id": "algorand",
    "stage": 4,
    "stage_label": "Mainnet opt-in",
@@ -16071,7 +16071,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "ethereum-classic",
-   "mcap_rank": 71,
+   "mcap_rank": 72,
    "stage": 2,
    "stage_label": "Proposal",
    "stage_basis": {
@@ -17122,7 +17122,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "kaspa",
-   "mcap_rank": 82,
+   "mcap_rank": 84,
    "stage": 3,
    "stage_label": "Testnet",
    "stage_basis": {
@@ -17609,7 +17609,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "beldex",
-   "mcap_rank": 92,
+   "mcap_rank": 93,
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
@@ -20060,7 +20060,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "cosmos",
-   "mcap_rank": 94,
+   "mcap_rank": 95,
    "stage": 1,
    "stage_label": "Research",
    "algo": {
@@ -20490,7 +20490,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "internet-computer",
-   "mcap_rank": 69,
+   "mcap_rank": 70,
    "stage": 1,
    "stage_label": "Research",
    "algo": {
@@ -21583,7 +21583,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "the-open-network",
-   "mcap_rank": 37,
+   "mcap_rank": 38,
    "stage": 2,
    "stage_label": "Proposal",
    "algo": {
@@ -23082,7 +23082,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "xdce-crowd-sale",
-   "mcap_rank": 89,
+   "mcap_rank": 91,
    "stage": 1,
    "stage_label": "Research",
    "algo": {
@@ -23894,7 +23894,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "bittensor",
-   "mcap_rank": 38,
+   "mcap_rank": 37,
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "algo": {
@@ -24538,7 +24538,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "crypto-com-chain",
-   "mcap_rank": 46,
+   "mcap_rank": 45,
    "stage": 3,
    "stage_label": "Testnet",
    "algo": {
@@ -25177,7 +25177,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "kucoin-shares",
-   "mcap_rank": 100,
+   "mcap_rank": 101,
    "stage": 0,
    "stage_label": "No public work",
    "algo": {
@@ -25319,7 +25319,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "polygon-ecosystem-token",
-   "mcap_rank": 85,
+   "mcap_rank": 87,
    "stage": 1,
    "stage_label": "Research",
    "algo": {
@@ -25604,7 +25604,7 @@
    "network_status": "mainnet",
    "layer": "L2",
    "coingecko_id": "gatechain-token",
-   "mcap_rank": 73,
+   "mcap_rank": 74,
    "stage": 0,
    "stage_label": "No public work",
    "algo": {
@@ -25748,7 +25748,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "injective-protocol",
-   "mcap_rank": 95,
+   "mcap_rank": 97,
    "stage": 3,
    "stage_label": "Testnet",
    "algo": {
@@ -25795,8 +25795,8 @@
    },
    "latest_step": {
     "date": "2026-12-29",
-    "text": "Injective opened Frontier, a public testnet where accounts can sign transfers with ML-DSA-65 and validators sign with it too. It holds test coins only and resets every day.",
-    "zh": "Injective 开放抗量子测试网 Frontier，账户可以用 ML-DSA-65 签转账，验证者也同时用它签名。它只放测试币，每天重置。",
+    "text": "Injective opened Frontier, a public testnet where accounts can sign transfers with ML-DSA-65. Injective says its validators support it too. It holds test coins only and resets every day.",
+    "zh": "Injective 开放抗量子测试网 Frontier，账户可以用 ML-DSA-65 签转账。官方说，验证者也支持它。它只放测试币，每天重置。",
     "is_check_date": false,
     "pq": "core",
     "news": {
@@ -25900,8 +25900,8 @@
      "date": "2026-12-29",
      "type": "testnet",
      "grade": "primary",
-     "name": "Injective opened Frontier, a public testnet where accounts can sign transfers with ML-DSA-65 and validators sign with it too. It holds test coins only and resets every day.",
-     "zh": "Injective 开放抗量子测试网 Frontier，账户可以用 ML-DSA-65 签转账，验证者也同时用它签名。它只放测试币，每天重置。",
+     "name": "Injective opened Frontier, a public testnet where accounts can sign transfers with ML-DSA-65. Injective says its validators support it too. It holds test coins only and resets every day.",
+     "zh": "Injective 开放抗量子测试网 Frontier，账户可以用 ML-DSA-65 签转账。官方说，验证者也支持它。它只放测试币，每天重置。",
      "status": {
       "en": "Live testnet; node code not public; not on mainnet",
       "zh": "测试网已开放；节点代码没有公开；主网没有"
@@ -26188,7 +26188,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "pi-network",
-   "mcap_rank": 81,
+   "mcap_rank": 82,
    "stage": 0,
    "stage_label": "No public work",
    "algo": {
@@ -26334,7 +26334,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "blockstack",
-   "mcap_rank": 111,
+   "mcap_rank": 110,
    "stage": 1,
    "stage_label": "Research",
    "algo": {
@@ -26784,7 +26784,7 @@
    "network_status": "mainnet",
    "layer": "L2",
    "coingecko_id": "whitebit",
-   "mcap_rank": 17,
+   "mcap_rank": 16,
    "stage": 0,
    "stage_label": "No public work",
    "algo": {
@@ -27047,7 +27047,7 @@
    "network_status": "mainnet",
    "layer": "L2",
    "coingecko_id": "okb",
-   "mcap_rank": 43,
+   "mcap_rank": 42,
    "stage": 2,
    "stage_label": "Proposal",
    "algo": {
@@ -27516,7 +27516,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "bitway",
-   "mcap_rank": 104,
+   "mcap_rank": 112,
    "stage": 0,
    "stage_label": "No public work",
    "algo": {
@@ -27700,7 +27700,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "pearl-2",
-   "mcap_rank": 87,
+   "mcap_rank": 86,
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "algo": {
@@ -31676,7 +31676,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "filecoin",
-   "mcap_rank": 102,
+   "mcap_rank": 104,
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
@@ -31980,7 +31980,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "flare-networks",
-   "mcap_rank": 110,
+   "mcap_rank": 109,
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
@@ -32453,7 +32453,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "aptos",
-   "mcap_rank": 119,
+   "mcap_rank": 118,
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "stage_basis": {
@@ -33553,7 +33553,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "celestia",
-   "mcap_rank": 132,
+   "mcap_rank": 133,
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
@@ -33991,7 +33991,7 @@
    "network_status": "mainnet",
    "layer": "L2",
    "coingecko_id": "bittorrent",
-   "mcap_rank": 101,
+   "mcap_rank": 102,
    "stage": 0,
    "stage_label": "No public work",
    "stage_basis": {
@@ -34486,7 +34486,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "terra-luna",
-   "mcap_rank": 149,
+   "mcap_rank": 144,
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
@@ -34674,7 +34674,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "tezos",
-   "mcap_rank": 145,
+   "mcap_rank": 148,
    "stage": 3,
    "stage_label": "Testnet",
    "stage_basis": {
@@ -35393,7 +35393,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "sei-network",
-   "mcap_rank": 144,
+   "mcap_rank": 147,
    "stage": 2,
    "stage_label": "Proposal",
    "stage_basis": {
@@ -36071,7 +36071,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "plasma",
-   "mcap_rank": 186,
+   "mcap_rank": 190,
    "stage": 0,
    "stage_label": "No public work",
    "stage_basis": {
@@ -36412,7 +36412,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "monad",
-   "mcap_rank": 131,
+   "mcap_rank": 132,
    "stage": 2,
    "stage_label": "Proposal",
    "stage_basis": {
@@ -36920,7 +36920,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "ozone-chain",
-   "mcap_rank": 141,
+   "mcap_rank": 140,
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
@@ -37114,7 +37114,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "beam-2",
-   "mcap_rank": 148,
+   "mcap_rank": 149,
    "stage": 0,
    "stage_label": "No public work",
    "stage_basis": {
@@ -37248,7 +37248,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "thorchain",
-   "mcap_rank": 161,
+   "mcap_rank": 162,
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
@@ -37860,7 +37860,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "kaia",
-   "mcap_rank": 168,
+   "mcap_rank": 167,
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
@@ -38497,7 +38497,7 @@
    "network_status": "mainnet",
    "layer": "L2",
    "coingecko_id": "soon-2",
-   "mcap_rank": 191,
+   "mcap_rank": null,
    "stage": 0,
    "stage_label": "No public work",
    "stage_basis": {
@@ -38613,7 +38613,7 @@
    "network_status": "mainnet",
    "layer": "L2",
    "coingecko_id": "adi-token",
-   "mcap_rank": 116,
+   "mcap_rank": 117,
    "stage": 0,
    "stage_label": "No public work",
    "stage_basis": {
@@ -40469,7 +40469,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "fetch-ai",
-   "mcap_rank": 156,
+   "mcap_rank": 155,
    "stage": 0,
    "stage_label": "No public work",
    "stage_basis": {
@@ -48303,7 +48303,7 @@
    "pinyin": [],
    "network_status": "mainnet",
    "layer": "L1",
-   "mcap_rank": 78,
+   "mcap_rank": 77,
    "unverified": [],
    "last_reviewed": "2026-12-26",
    "name": "Midnight",
