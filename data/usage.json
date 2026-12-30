@@ -1,0 +1,871 @@
+{
+ "license": {
+  "name": "CC BY 4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014)"
+ },
+ "note": {
+  "en": "An address is not a person: one person can have many.",
+  "zh": "一个地址不等于一个人，一个人可以有很多个。"
+ },
+ "chains": {
+  "raqcoin": {
+   "kind": "native",
+   "count": 136995,
+   "history": [
+    [
+     "2026-12-30",
+     136995
+    ]
+   ],
+   "as_of": "2026-12-30",
+   "height": 514562,
+   "source": "https://explorer.raqscan.top/holders",
+   "what": {
+    "en": "addresses with a balance",
+    "zh": "个地址有余额"
+   },
+   "how": {
+    "en": "As stated by a block explorer.",
+    "zh": "照抄区块浏览器上写的数。"
+   },
+   "check": "two",
+   "second": {
+    "source": "https://abcscan.io/",
+    "count": 137043
+   }
+  },
+  "mochimo": {
+   "kind": "native",
+   "count": 23430,
+   "history": [
+    [
+     "2026-12-30",
+     23430
+    ]
+   ],
+   "as_of": "2026-12-30",
+   "height": 1221105,
+   "source": "https://mochiscan.org/richlist",
+   "what": {
+    "en": "addresses with a balance",
+    "zh": "个地址有余额"
+   },
+   "how": {
+    "en": "The accounts on the rich list, less the empty ones.",
+    "zh": "富豪榜上的全部账户，减去余额为 0 的。"
+   },
+   "check": "one"
+  },
+  "dilithion": {
+   "kind": "native",
+   "count": 8328,
+   "history": [
+    [
+     "2026-12-30",
+     8328
+    ]
+   ],
+   "as_of": "2026-12-30",
+   "height": 135442,
+   "source": "https://explorer.dilithion.org/#/holders",
+   "what": {
+    "en": "addresses with a balance",
+    "zh": "个地址有余额"
+   },
+   "how": {
+    "en": "As stated by the project's explorer.",
+    "zh": "照抄官方浏览器上写的数。"
+   },
+   "check": "one"
+  },
+  "quantus": {
+   "kind": "native",
+   "count": 12883,
+   "history": [
+    [
+     "2026-12-30",
+     12883
+    ]
+   ],
+   "as_of": "2026-12-30",
+   "height": 679522,
+   "source": "https://qtcscan.com/accounts/",
+   "what": {
+    "en": "addresses with a balance",
+    "zh": "个地址有余额"
+   },
+   "how": {
+    "en": "As stated by a block explorer; the project's own index agrees.",
+    "zh": "照抄区块浏览器上写的数，和项目方自己的索引对得上。"
+   },
+   "check": "two",
+   "second": {
+    "source": "https://sqm.quantus.com/v1/graphql",
+    "count": 12882
+   }
+  },
+  "midstate": {
+   "kind": "native",
+   "count": 149700,
+   "history": [
+    [
+     "2026-12-30",
+     149700
+    ]
+   ],
+   "as_of": "2026-12-30",
+   "height": 444117,
+   "source": "https://rpc.cypherpunk.gold/supply",
+   "what": {
+    "en": "addresses with a balance",
+    "zh": "个地址有余额"
+   },
+   "how": {
+    "en": "As stated by a public node (\"holders\"). An address is used once, so one person has many.",
+    "zh": "照抄公开节点写的数（holders）。这条链的地址用一次就换，一个人会有很多个。"
+   },
+   "check": "one"
+  },
+  "parano1d": {
+   "kind": "native",
+   "count": 3660,
+   "history": [
+    [
+     "2026-12-30",
+     3660
+    ]
+   ],
+   "as_of": "2026-12-30",
+   "height": 441496,
+   "source": "https://noidexplorer.org/api/v1/richlist?limit=10000",
+   "what": {
+    "en": "addresses with a balance",
+    "zh": "个地址有余额"
+   },
+   "how": {
+    "en": "Counted in the explorer's full list of balances.",
+    "zh": "按浏览器的完整余额名单数出来。"
+   },
+   "check": "two",
+   "second": {
+    "source": "https://api.noidium.com/v1/holders?limit=1",
+    "count": 3661
+   }
+  },
+  "qrl": {
+   "kind": "native",
+   "count": 20469,
+   "history": [
+    [
+     "2026-12-30",
+     20469
+    ]
+   ],
+   "as_of": "2026-12-30",
+   "height": 4489888,
+   "source": "https://explorer.theqrl.org/richlist",
+   "what": {
+    "en": "addresses with a balance",
+    "zh": "个地址有余额"
+   },
+   "how": {
+    "en": "Counted in the official explorer's full list of balances.",
+    "zh": "按官方浏览器的完整余额名单数出来。"
+   },
+   "check": "sum"
+  },
+  "xcoin": {
+   "kind": "native",
+   "count": 215,
+   "history": [
+    [
+     "2026-12-30",
+     215
+    ]
+   ],
+   "as_of": "2026-12-30",
+   "height": 27942,
+   "source": "https://superknet.com/richlist",
+   "what": {
+    "en": "addresses with a balance",
+    "zh": "个地址有余额"
+   },
+   "how": {
+    "en": "As stated by the project's explorer.",
+    "zh": "照抄区块浏览器上写的数。"
+   },
+   "check": "sum"
+  },
+  "zcash": {
+   "kind": "optin",
+   "count": 191,
+   "history": [
+    [
+     "2026-12-30",
+     191
+    ]
+   ],
+   "as_of": "2026-12-30",
+   "height": 3731039,
+   "source": "https://api.zecblock.com/v1/network/supply/transparent-breakdown",
+   "what": {
+    "en": "post-quantum addresses with a balance",
+    "zh": "个抗量子地址有余额"
+   },
+   "how": {
+    "en": "As stated by ZecBlock; the share is of all ZEC on transparent addresses. Another node gives the same amount of ZEC.",
+    "zh": "照抄 ZecBlock 写的数；占比是占全部透明地址里的 ZEC。ZEC 的总额和另一个节点对得上。"
+   },
+   "check": "one",
+   "pct": 0.06,
+   "amount": 7288.87
+  },
+  "algorand": {
+   "kind": "optin",
+   "count": 6261,
+   "history": [
+    [
+     "2026-08-22",
+     7
+    ],
+    [
+     "2026-08-23",
+     20
+    ],
+    [
+     "2026-08-24",
+     60
+    ],
+    [
+     "2026-08-25",
+     105
+    ],
+    [
+     "2026-08-26",
+     206
+    ],
+    [
+     "2026-08-27",
+     385
+    ],
+    [
+     "2026-08-28",
+     579
+    ],
+    [
+     "2026-08-29",
+     693
+    ],
+    [
+     "2026-08-30",
+     802
+    ],
+    [
+     "2026-08-31",
+     908
+    ],
+    [
+     "2026-09-01",
+     1120
+    ],
+    [
+     "2026-09-02",
+     1386
+    ],
+    [
+     "2026-09-03",
+     1670
+    ],
+    [
+     "2026-09-04",
+     1834
+    ],
+    [
+     "2026-09-05",
+     1859
+    ],
+    [
+     "2026-09-06",
+     1896
+    ],
+    [
+     "2026-09-07",
+     1926
+    ],
+    [
+     "2026-09-08",
+     1965
+    ],
+    [
+     "2026-09-09",
+     1988
+    ],
+    [
+     "2026-09-10",
+     2000
+    ],
+    [
+     "2026-09-11",
+     2016
+    ],
+    [
+     "2026-09-12",
+     2028
+    ],
+    [
+     "2026-09-13",
+     2044
+    ],
+    [
+     "2026-09-14",
+     2070
+    ],
+    [
+     "2026-09-15",
+     2081
+    ],
+    [
+     "2026-09-16",
+     2086
+    ],
+    [
+     "2026-09-17",
+     2089
+    ],
+    [
+     "2026-09-18",
+     2097
+    ],
+    [
+     "2026-09-19",
+     2111
+    ],
+    [
+     "2026-09-20",
+     2127
+    ],
+    [
+     "2026-09-21",
+     2145
+    ],
+    [
+     "2026-09-22",
+     2154
+    ],
+    [
+     "2026-09-23",
+     2168
+    ],
+    [
+     "2026-09-24",
+     2178
+    ],
+    [
+     "2026-09-25",
+     2195
+    ],
+    [
+     "2026-09-26",
+     2213
+    ],
+    [
+     "2026-09-27",
+     2220
+    ],
+    [
+     "2026-09-28",
+     2231
+    ],
+    [
+     "2026-09-29",
+     2257
+    ],
+    [
+     "2026-09-30",
+     2264
+    ],
+    [
+     "2026-10-01",
+     2270
+    ],
+    [
+     "2026-10-02",
+     2283
+    ],
+    [
+     "2026-10-03",
+     2290
+    ],
+    [
+     "2026-10-04",
+     2299
+    ],
+    [
+     "2026-10-05",
+     2309
+    ],
+    [
+     "2026-10-06",
+     2315
+    ],
+    [
+     "2026-10-07",
+     2316
+    ],
+    [
+     "2026-10-08",
+     2322
+    ],
+    [
+     "2026-10-09",
+     2334
+    ],
+    [
+     "2026-10-10",
+     2345
+    ],
+    [
+     "2026-10-11",
+     2355
+    ],
+    [
+     "2026-10-12",
+     2364
+    ],
+    [
+     "2026-10-13",
+     2379
+    ],
+    [
+     "2026-10-14",
+     2387
+    ],
+    [
+     "2026-10-15",
+     2406
+    ],
+    [
+     "2026-10-16",
+     2444
+    ],
+    [
+     "2026-10-17",
+     2453
+    ],
+    [
+     "2026-10-18",
+     2480
+    ],
+    [
+     "2026-10-19",
+     2506
+    ],
+    [
+     "2026-10-20",
+     2526
+    ],
+    [
+     "2026-10-21",
+     2629
+    ],
+    [
+     "2026-10-22",
+     2655
+    ],
+    [
+     "2026-10-23",
+     2677
+    ],
+    [
+     "2026-10-24",
+     2685
+    ],
+    [
+     "2026-10-25",
+     2695
+    ],
+    [
+     "2026-10-26",
+     2711
+    ],
+    [
+     "2026-10-27",
+     2721
+    ],
+    [
+     "2026-10-28",
+     2732
+    ],
+    [
+     "2026-10-29",
+     2743
+    ],
+    [
+     "2026-10-30",
+     2747
+    ],
+    [
+     "2026-10-31",
+     2815
+    ],
+    [
+     "2026-11-01",
+     2835
+    ],
+    [
+     "2026-11-02",
+     2847
+    ],
+    [
+     "2026-11-03",
+     2859
+    ],
+    [
+     "2026-11-04",
+     2951
+    ],
+    [
+     "2026-11-05",
+     3084
+    ],
+    [
+     "2026-11-06",
+     3113
+    ],
+    [
+     "2026-11-07",
+     3256
+    ],
+    [
+     "2026-11-08",
+     3319
+    ],
+    [
+     "2026-11-09",
+     3556
+    ],
+    [
+     "2026-11-10",
+     4239
+    ],
+    [
+     "2026-11-11",
+     4487
+    ],
+    [
+     "2026-11-12",
+     4683
+    ],
+    [
+     "2026-11-13",
+     4735
+    ],
+    [
+     "2026-11-14",
+     4791
+    ],
+    [
+     "2026-11-15",
+     4803
+    ],
+    [
+     "2026-11-16",
+     4806
+    ],
+    [
+     "2026-11-17",
+     4811
+    ],
+    [
+     "2026-11-18",
+     4821
+    ],
+    [
+     "2026-11-19",
+     4831
+    ],
+    [
+     "2026-11-20",
+     4837
+    ],
+    [
+     "2026-11-21",
+     4845
+    ],
+    [
+     "2026-11-22",
+     4853
+    ],
+    [
+     "2026-11-23",
+     4883
+    ],
+    [
+     "2026-11-24",
+     4897
+    ],
+    [
+     "2026-11-25",
+     4905
+    ],
+    [
+     "2026-11-26",
+     4921
+    ],
+    [
+     "2026-11-27",
+     4933
+    ],
+    [
+     "2026-11-28",
+     4943
+    ],
+    [
+     "2026-11-29",
+     4951
+    ],
+    [
+     "2026-11-30",
+     5249
+    ],
+    [
+     "2026-12-01",
+     5258
+    ],
+    [
+     "2026-12-02",
+     5271
+    ],
+    [
+     "2026-12-03",
+     5372
+    ],
+    [
+     "2026-12-04",
+     5424
+    ],
+    [
+     "2026-12-05",
+     5515
+    ],
+    [
+     "2026-12-06",
+     5621
+    ],
+    [
+     "2026-12-07",
+     5661
+    ],
+    [
+     "2026-12-08",
+     5710
+    ],
+    [
+     "2026-12-09",
+     5751
+    ],
+    [
+     "2026-12-10",
+     5767
+    ],
+    [
+     "2026-12-11",
+     5791
+    ],
+    [
+     "2026-12-12",
+     5815
+    ],
+    [
+     "2026-12-13",
+     5829
+    ],
+    [
+     "2026-12-14",
+     5846
+    ],
+    [
+     "2026-12-15",
+     5871
+    ],
+    [
+     "2026-12-16",
+     5889
+    ],
+    [
+     "2026-12-17",
+     5918
+    ],
+    [
+     "2026-12-18",
+     5979
+    ],
+    [
+     "2026-12-19",
+     6020
+    ],
+    [
+     "2026-12-20",
+     6052
+    ],
+    [
+     "2026-12-21",
+     6081
+    ],
+    [
+     "2026-12-22",
+     6121
+    ],
+    [
+     "2026-12-23",
+     6154
+    ],
+    [
+     "2026-12-24",
+     6183
+    ],
+    [
+     "2026-12-25",
+     6198
+    ],
+    [
+     "2026-12-26",
+     6210
+    ],
+    [
+     "2026-12-27",
+     6226
+    ],
+    [
+     "2026-12-28",
+     6235
+    ],
+    [
+     "2026-12-29",
+     6261
+    ]
+   ],
+   "as_of": "2026-12-29",
+   "height": 68350483,
+   "source": "https://algotables.github.io/quantum/",
+   "what": {
+    "en": "accounts have signed with Falcon",
+    "zh": "个账户用 Falcon 签过名"
+   },
+   "how": {
+    "en": "Counted by ALGO Tables since 2026-08-22; its number for each day is checked against the chain.",
+    "zh": "ALGO Tables 从 2026-08-22 起累计的数；每天的数我们回链上核一遍。"
+   },
+   "pct": 0.755,
+   "txs": 8516,
+   "active": 155,
+   "check": "two"
+  },
+  "nervos-ckb": {
+   "kind": "optin",
+   "count": 52,
+   "history": [
+    [
+     "2026-12-30",
+     52
+    ]
+   ],
+   "as_of": "2026-12-30",
+   "height": 21392494,
+   "source": "https://explorer.ckbccc.com/mainnet/scripts",
+   "what": {
+    "en": "addresses hold CKB behind the quantum-resistant lock",
+    "zh": "个地址把 CKB 放在抗量子锁下面"
+   },
+   "how": {
+    "en": "Every live cell behind the official quantum-resistant lock.",
+    "zh": "数官方抗量子锁下面全部还没花掉的币。"
+   },
+   "check": "chain",
+   "amount": 273479954
+  },
+  "nexus": {
+   "kind": "optin",
+   "count": 103,
+   "history": [
+    [
+     "2026-12-30",
+     103
+    ]
+   ],
+   "as_of": "2026-12-30",
+   "height": 6996683,
+   "source": "https://explorer.nexus.io/api/v1/mainnet/register/list/crypto?limit=1000&where=results.auth%3D01%2A",
+   "what": {
+    "en": "accounts have registered a Falcon key",
+    "zh": "个账户登记了 Falcon 密钥"
+   },
+   "how": {
+    "en": "Counted in the official explorer's API; the share is of all accounts.",
+    "zh": "用官方浏览器的接口数；占比是占全部账户。"
+   },
+   "check": "chain",
+   "pct": 0.308,
+   "of": 33440,
+   "newest": "2023-03-03"
+  },
+  "bittensor": {
+   "kind": "optin",
+   "count": 9,
+   "history": [
+    [
+     "2026-12-30",
+     9
+    ]
+   ],
+   "as_of": "2026-12-30",
+   "height": 9833941,
+   "source": "https://archive.chain.opentensor.ai",
+   "what": {
+    "en": "addresses have switched",
+    "zh": "个地址已换成抗量子签名"
+   },
+   "how": {
+    "en": "Read from the on-chain registry at the newest final block.",
+    "zh": "读最新确认区块里的链上登记表。"
+   },
+   "check": "chain"
+  }
+ },
+ "checked_at_utc": "2026-12-30T11:08:04Z",
+ "checks": {
+  "two": {
+   "en": "Two sources agree.",
+   "zh": "两个来源对得上。"
+  },
+  "sum": {
+   "en": "The balances listed add up to the supply.",
+   "zh": "名单里的余额加起来等于发行量。"
+  },
+  "chain": {
+   "en": "Read from the chain itself.",
+   "zh": "直接从链上读的。"
+  },
+  "one": {
+   "en": "Only one source so far.",
+   "zh": "目前只有这一个来源。"
+  }
+ },
+ "none": {
+  "private": {
+   "en": "Private by design: addresses are not public.",
+   "zh": "隐私链，地址不公开。"
+  },
+  "none": {
+   "en": "No total that can be checked yet.",
+   "zh": "还没有可以核对的总数。"
+  }
+ },
+ "private": [
+  "abelian",
+  "neptune-cash",
+  "neptune-privacy",
+  "discrete"
+ ]
+}

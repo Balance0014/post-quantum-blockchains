@@ -175,12 +175,13 @@ class OneStory(Built):
             for m in done:
                 self.assertRegex(text, re.escape(f'{m[k]} · ') + (r'done by [^·]{0,14}' if not p else '') + str(m['year']), m['url'])
 
-    def test_both_days_of_a_step_stand_in_the_stage_history(self):
+    def test_the_day_of_a_step_is_the_day_it_happened(self):
         """THORChain: "16 December" alone read as the day of the event, which was the 3rd."""
-        for p, a, b in (('', 'Happened 3 Dec 2026', 'Rated by us 16 Dec 2026'), ('zh/', '事情发生 2026-12-03', '本站评定 2026-12-16')):
-            text = re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', ' ', self.page(p + 'chains/thorchain'))))
+        for p, a, b in (('', '3 Dec 2026', '16 Dec 2026'), ('zh/', '2026-12-03', '2026-12-16')):  # 0.7.62: the stage history went; the step itself carries the day
+            h = self.page(p + 'chains/thorchain')
+            text = re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', ' ', h[h.index('id="ha-plan"'):h.index('id="ha-sig"')])))
             self.assertIn(a, text)
-            self.assertIn(b, text)
+            self.assertNotIn(b, text)
 
     def test_a_card_of_a_chain_whose_contracts_check_signatures_says_who_cannot(self):
         """X Layer: "mainnet can verify ML-DSA" beside "Now: Proposal". The half sentence was written in 0.7.39 and never drawn: these two pages did not carry the field."""

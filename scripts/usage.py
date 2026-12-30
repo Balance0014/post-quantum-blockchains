@@ -1,0 +1,320 @@
+#!/usr/bin/env python3
+"""How many addresses use post-quantum signatures on each mainnet where holders can use them (P419).
+
+Reads one public source per chain and writes data/usage.json. Two kinds of number, never mixed in one list:
+  native  the chain has used post-quantum signatures since genesis: addresses that hold a balance
+  optin   holders switch by themselves: addresses that have switched (Algorand: accounts that have signed with it)
+A number the project's explorer already states is copied, with its address; otherwise it is counted from chain data.
+A source that fails keeps the chain's last number and its day: never empty, never 0. History is one number per UTC day.
+A number that is 0, or moves by more than half in a day, is held back and reported: a person looks first.
+
+  python3 scripts/usage.py [--out data/usage.json] [--only zcash,qrl] [--report report.md]
+"""
+import argparse, calendar, concurrent.futures, csv, datetime, gzip, html, io, json, os, re, sys, time, urllib.error, urllib.request
+
+UA = 'pq-tracker-check/1.0'
+NOW = lambda: datetime.datetime.now(datetime.timezone.utc)
+
+
+def http(url, body=None, tries=4, timeout=45):
+    h = {'User-Agent': UA, 'Accept-Encoding': 'gzip'}
+    if body is not None:
+        h['Content-Type'] = 'application/json'
+        body = json.dumps(body).encode()
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, body, h), timeout=timeout) as r:
+                b = r.read()
+                return (gzip.decompress(b) if r.headers.get('Content-Encoding') == 'gzip' else b).decode()
+        except urllib.error.HTTPError as e:
+            if e.code in (401, 403, 404) or i == tries - 1:
+                raise
+        except Exception:
+            if i == tries - 1:
+                raise
+        time.sleep(3 * 2 ** i)
+
+
+def js(url, body=None, **k):
+    return json.loads(http(url, body, **k))
+
+
+def rpc(url, method, params):
+    d = js(url, {'jsonrpc': '2.0', 'id': 1, 'method': method, 'params': params})
+    if 'result' not in d:
+        raise RuntimeError(str(d.get('error'))[:120])
+    return d['result']
+
+
+# ---- native chains: addresses with a balance
+def raqcoin():
+    d = js('https://explorer.raqscan.top/api/v1/stats/network')
+    return {'n': d['holdersCount'], 'height': d['height'],
+            'second': ('https://abcscan.io/', js('https://api.abcscan.io/api/abc/v1/web/abcbase')['data']['allHoders'])}
+
+
+def mochimo():
+    net = {'blockchain': 'mochimo', 'network': 'mainnet'}
+    # with ascending=false the API lists the empty accounts first; find where they end
+    page = lambda off: js('https://api.mochimo.org/stats/richlist', {'network_identifier': net, 'limit': 1, 'offset': off, 'ascending': False})
+    d = page(0)
+    total, a = d['total_accounts'], 0
+    b = total
+    while a < b:
+        m = (a + b) // 2
+        r = page(m)['accounts']
+        a, b = (m + 1, b) if r and int(r[0]['balance']['value']) == 0 else (a, m)
+    if a == total or (a and int(page(a - 1)['accounts'][0]['balance']['value'])):
+        raise RuntimeError('the list is not in the order expected')
+    return {'n': total - a, 'height': d['block_identifier']['index']}
+
+
+def dilithion():
+    d = js('https://explorer.dilithion.org/api/holders.php?count=1')
+    return {'n': d['holders'], 'height': js('https://explorer.dilithion.org/api/blocks.php?limit=1&chain=dil')['blocks'][0]['height']}
+
+
+def quantus():
+    q = '{a:account_aggregate(where:{_or:[{free:{_gt:"0"}},{reserved:{_gt:"0"}}]}){aggregate{count}} block(limit:1,order_by:{height:desc}){height}}'
+    d = js('https://sqm.quantus.com/v1/graphql', {'query': q})['data']
+    return {'n': js('https://qtcscan.com/accounts-data.json')['funded_count'], 'height': d['block'][0]['height'],
+            'second': ('https://sqm.quantus.com/v1/graphql', d['a']['aggregate']['count'])}
+
+
+def midstate():
+    d = js('https://rpc.cypherpunk.gold/supply')
+    i = d['index']
+    if i['status'] != 'ready' or i['indexed_blocks'] < i['chain_blocks'] - 5 or not d['verified']:
+        raise RuntimeError('the node is still indexing')
+    return {'n': d['holders'], 'height': d['height']}
+
+
+def parano1d():
+    api = 'https://noidexplorer.org/api/v1'
+    st, rows = js(api + '/stats'), js(api + '/richlist?limit=10000')
+    held = [r for r in rows if int(r['live_balance_micronoid']) > 0 and not r.get('native')]
+    if len(held) == len(rows):
+        raise RuntimeError('the rich list is cut off')
+    cover = sum(int(r['live_balance_micronoid']) for r in held) / int(st['network']['free_supply_micronoid'])
+    if not .99 <= cover <= 1.01:
+        raise RuntimeError(f'the list holds {cover:.1%} of the supply')
+    return {'n': len({r['address'] for r in held}), 'height': st['last_processed_height'],
+            'second': ('https://api.noidium.com/v1/holders?limit=1', js('https://api.noidium.com/v1/holders?limit=1')['summary']['total_holders'])}
+
+
+def qrl():
+    api = 'https://richlist-api.theqrl.org/richlist'
+    rows = list(csv.DictReader(io.StringIO(http(api + '?csv=1', timeout=60))))
+    live = {r['address'] for r in rows if int(r['balance']) > 0}
+    out = int(js('https://explorer.theqrl.org/api/status')['coins_emitted'])
+    if abs(sum(int(r['balance']) for r in rows) - out) / out > .001:
+        raise RuntimeError('the rich list does not add up to the supply')
+    return {'n': len(live), 'height': js(api + '/latest-block')['number']}
+
+
+def xcoin():
+    st = js('https://superknet.com/api/stats')
+    t = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', http('https://superknet.com/richlist'))))
+    held = float(re.search(r'([\d,]+(?:\.\d+)?) XID in the UTXO set', t).group(1).replace(',', ''))
+    if abs(held - st['supply']) > .01 * st['supply']:
+        raise RuntimeError('the rich list does not add up to the supply')
+    return {'n': int(re.search(r'([\d,]+) addresses hold coins', t).group(1).replace(',', '')), 'height': st['height']}
+
+
+# ---- chains where a holder switches by themselves
+def zcash():
+    d = js('https://api.zecblock.com/v1/network/supply/transparent-breakdown')
+    q = [t for t in d['data']['addressTypes'] if t['type'] == 'PQ'][0]
+    node = int(js('https://status-mainnet.valargroup.dev/bonsai-status.json')['pq_pool_zat']) / 1e8  # another node: the amount, not the addresses
+    if abs(node - q['totalBalance']) > .03 * node:
+        raise RuntimeError(f"ZecBlock says {q['totalBalance']:,.0f} ZEC, another node {node:,.0f}")
+    return {'n': q['addressCount'], 'pct': q['percentage'], 'amount': round(q['totalBalance'], 2), 'height': d['meta']['indexedHeight']}
+
+
+def nervos():
+    u = 'https://mainnet.ckb.dev/rpc'
+    key = {'script': {'code_hash': '0x302d35982f865ebcbedb9a9360e40530ed32adb8e10b42fbbe70d8312ff7cedf', 'hash_type': 'type', 'args': '0x'},
+           'script_type': 'lock', 'script_search_mode': 'prefix'}
+    tip, cur, who, cap = int(rpc(u, 'get_tip_block_number', []), 16), None, set(), 0
+    while True:
+        r = rpc(u, 'get_cells', [key, 'asc', '0x3e8'] + ([cur] if cur else []))
+        if not r['objects']:
+            return {'n': len(who), 'amount': round(cap / 1e8), 'height': tip}
+        for o in r['objects']:
+            who.add(o['output']['lock']['args'])
+            cap += int(o['output']['capacity'], 16)
+        cur = r['last_cursor']
+
+
+def nexus():
+    api = 'https://explorer.nexus.io/api/v1/mainnet/'
+    who, new, p = set(), 0, 0
+    while True:  # key type 0x01 is Falcon in the node code (TAO/Ledger/include/enum.h)
+        r = js(api + f'register/list/crypto?limit=1000&page={p}&where=results.auth%3D01%2A')['result']
+        who |= {x['owner'] for x in r}
+        new = max([new] + [x['created'] for x in r])
+        p += 1
+        if len(r) < 1000:
+            break
+    of = js(api + 'system/get/metrics')['result']['sigchains']
+    return {'n': len(who), 'newest': time.strftime('%Y-%m-%d', time.gmtime(new)), 'pct': len(who) / of * 100, 'of': of, 'height': js(api + 'system/get/info')['result']['blocks']}
+
+
+def bittensor():
+    u = 'https://archive.chain.opentensor.ai'
+    pre = '0x8bffaf71bb005c925b131caf0d156cb6a89582a28b507fe59308b01b4b9a9b61'  # PqKeys.PqKeyOf
+    h = rpc(u, 'chain_getFinalizedHead', [])
+    time.sleep(.6)
+    k = rpc(u, 'state_getKeysPaged', [pre, 1000, pre, h])
+    time.sleep(.6)
+    return {'n': len(k), 'height': int(rpc(u, 'chain_getHeader', [h])['number'], 16)}
+
+
+def algorand():
+    """There is no on-chain list of accounts that switched: Falcon is a field of each transaction. ALGO Tables keeps the running count
+    of accounts that have signed with it; its number for the last whole UTC day is checked here against the chain, transaction by transaction."""
+    idx = 'https://mainnet-idx.algonode.cloud/v2/'
+    head = lambda r: js(idx + f'blocks/{r}?header-only=true')
+    end = calendar.timegm(NOW().date().timetuple())
+    tip = js('https://mainnet-idx.algonode.cloud/health')['round']
+
+    def first(ts, a, b):  # the first round at or after ts
+        while a < b:
+            m = (a + b) // 2
+            a, b = (m + 1, b) if head(m)['timestamp'] < ts else (a, m)
+        return a
+    hi = first(end, tip - 36000, tip) - 1
+    lo = first(end - 86400, hi - 36000, hi)
+
+    def part(a):  # a page of 1,000 takes the public indexer half a minute, so the day is read in parts, three at a time
+        got, nxt = [], None
+        while True:
+            d = js(idx + f'transactions?sig-type=pqsig&limit=1000&min-round={a}&max-round={min(a + step - 1, hi)}' + (f'&next={nxt}' if nxt else ''), timeout=90)
+            got += [t['sender'] for t in d['transactions']]
+            nxt = d.get('next-token')
+            if not nxt or not d['transactions']:
+                return got
+    step = (hi - lo) // 12 + 1
+    with concurrent.futures.ThreadPoolExecutor(3) as ex:
+        signed = [w for g in ex.map(part, range(lo, hi + 1, step)) for w in g]
+    who, n = set(signed), len(signed)
+    of = head(hi)['txn-counter'] - head(lo - 1)['txn-counter']
+    day = time.strftime('%Y-%m-%d', time.gmtime(end - 1))
+    t = js('https://algotables.github.io/data/quantum.json')
+    dd = [x for x in t['daily'] if x['day'] == day][0]
+    if (dd['accounts'], dd['n']) != (len(who), n):
+        raise RuntimeError(f"ALGO Tables {day}: {dd['accounts']} accounts, {dd['n']} transactions; the chain: {len(who)}, {n}")
+    return {'n': [x['accounts'] for x in t['adoption'] if x['day'] == day][0], 'active': len(who), 'txs': n, 'pct': n / of * 100, 'height': hi, 'day': day,
+            'past': [[x['day'], x['accounts']] for x in t['adoption'] if x['day'] <= day]}
+
+
+HOLD = {'en': 'addresses with a balance', 'zh': '个地址有余额'}
+SW = {'en': 'addresses have switched', 'zh': '个地址已换成抗量子签名'}
+# How far a number was checked. Fixed words, one per chain, shown with the number.
+CHECK = {
+    'two': {'en': 'Two sources agree.', 'zh': '两个来源对得上。'},
+    'sum': {'en': 'The balances listed add up to the supply.', 'zh': '名单里的余额加起来等于发行量。'},
+    'chain': {'en': 'Read from the chain itself.', 'zh': '直接从链上读的。'},
+    'one': {'en': 'Only one source so far.', 'zh': '目前只有这一个来源。'},
+}
+# A chain with no number says why, in fixed words.
+NONE = {
+    'private': {'en': 'Private by design: addresses are not public.', 'zh': '隐私链，地址不公开。'},
+    'none': {'en': 'No total that can be checked yet.', 'zh': '还没有可以核对的总数。'},
+}
+PRIVATE = ('abelian', 'neptune-cash', 'neptune-privacy', 'discrete')
+C = {  # id: (kind, reader, a page where a reader finds the same number, what is counted, how, how far checked)
+    'raqcoin': ('native', raqcoin, 'https://explorer.raqscan.top/holders', HOLD, {'en': 'As stated by a block explorer.', 'zh': '照抄区块浏览器上写的数。'}, 'two'),
+    'mochimo': ('native', mochimo, 'https://mochiscan.org/richlist', HOLD, {'en': 'The accounts on the rich list, less the empty ones.', 'zh': '富豪榜上的全部账户，减去余额为 0 的。'}, 'one'),
+    'dilithion': ('native', dilithion, 'https://explorer.dilithion.org/#/holders', HOLD, {'en': "As stated by the project's explorer.", 'zh': '照抄官方浏览器上写的数。'}, 'one'),
+    'quantus': ('native', quantus, 'https://qtcscan.com/accounts/', HOLD, {'en': "As stated by a block explorer; the project's own index agrees.", 'zh': '照抄区块浏览器上写的数，和项目方自己的索引对得上。'}, 'two'),
+    'midstate': ('native', midstate, 'https://rpc.cypherpunk.gold/supply', HOLD, {'en': 'As stated by a public node ("holders"). An address is used once, so one person has many.', 'zh': '照抄公开节点写的数（holders）。这条链的地址用一次就换，一个人会有很多个。'}, 'one'),
+    'parano1d': ('native', parano1d, 'https://noidexplorer.org/api/v1/richlist?limit=10000', HOLD, {'en': "Counted in the explorer's full list of balances.", 'zh': '按浏览器的完整余额名单数出来。'}, 'two'),
+    'qrl': ('native', qrl, 'https://explorer.theqrl.org/richlist', HOLD, {'en': "Counted in the official explorer's full list of balances.", 'zh': '按官方浏览器的完整余额名单数出来。'}, 'sum'),
+    'xcoin': ('native', xcoin, 'https://superknet.com/richlist', HOLD, {'en': "As stated by the project's explorer.", 'zh': '照抄区块浏览器上写的数。'}, 'sum'),
+    'zcash': ('optin', zcash, 'https://api.zecblock.com/v1/network/supply/transparent-breakdown', {'en': 'post-quantum addresses with a balance', 'zh': '个抗量子地址有余额'}, {'en': 'As stated by ZecBlock; the share is of all ZEC on transparent addresses. Another node gives the same amount of ZEC.', 'zh': '照抄 ZecBlock 写的数；占比是占全部透明地址里的 ZEC。ZEC 的总额和另一个节点对得上。'}, 'one'),
+    'algorand': ('optin', algorand, 'https://algotables.github.io/quantum/', {'en': 'accounts have signed with Falcon', 'zh': '个账户用 Falcon 签过名'}, {'en': 'Counted by ALGO Tables since 2026-08-22; its number for each day is checked against the chain.', 'zh': 'ALGO Tables 从 2026-08-22 起累计的数；每天的数我们回链上核一遍。'}, 'two'),
+    'nervos-ckb': ('optin', nervos, 'https://explorer.ckbccc.com/mainnet/scripts', {'en': 'addresses hold CKB behind the quantum-resistant lock', 'zh': '个地址把 CKB 放在抗量子锁下面'}, {'en': 'Every live cell behind the official quantum-resistant lock.', 'zh': '数官方抗量子锁下面全部还没花掉的币。'}, 'chain'),
+    'nexus': ('optin', nexus, 'https://explorer.nexus.io/api/v1/mainnet/register/list/crypto?limit=1000&where=results.auth%3D01%2A', {'en': 'accounts have registered a Falcon key', 'zh': '个账户登记了 Falcon 密钥'}, {'en': "Counted in the official explorer's API; the share is of all accounts.", 'zh': '用官方浏览器的接口数；占比是占全部账户。'}, 'chain'),
+    'bittensor': ('optin', bittensor, 'https://archive.chain.opentensor.ai', SW, {'en': 'Read from the on-chain registry at the newest final block.', 'zh': '读最新确认区块里的链上登记表。'}, 'chain'),
+}
+
+
+def held_back(n, old):
+    """Why a new number is not published by itself, or None."""
+    if not isinstance(n, int) or n <= 0:
+        return f'read {n!r}'
+    if old and old > 20 and not old / 2 <= n <= old * 1.5:
+        return f'{old:,} → {n:,} in one step'
+    return None
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--out', default='data/usage.json')
+    ap.add_argument('--only', default='')
+    ap.add_argument('--report', default='')
+    a = ap.parse_args()
+    try:
+        with open(a.out, encoding='utf-8') as f:
+            data = json.load(f)
+    except FileNotFoundError:
+        data = {'license': {'name': 'CC BY 4.0', 'url': 'https://creativecommons.org/licenses/by/4.0/',
+                            'attribution': 'Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014)'},
+                'note': {'en': 'An address is not a person: one person can have many.', 'zh': '一个地址不等于一个人，一个人可以有很多个。'}, 'chains': {}}
+
+    def save():  # after every chain, so a run that is cut off keeps what it read
+        data['checked_at_utc'] = NOW().strftime('%Y-%m-%dT%H:%M:%SZ')
+        data['chains'] = {i: data['chains'][i] for i in C if i in data['chains']}
+        data.update(checks=CHECK, none=NONE, private=list(PRIVATE))
+        with open(a.out + '.tmp', 'w', encoding='utf-8') as f:
+            json.dump(data, f, ensure_ascii=False, indent=1)
+            f.write('\n')
+        os.replace(a.out + '.tmp', a.out)
+
+    ids = [i for i in C if not a.only or i in a.only.split(',')]
+    bad, ask = [], []
+
+    def one(i):
+        t = time.time()
+        try:
+            return i, C[i][1](), None, time.time() - t
+        except Exception as e:
+            return i, None, f'{type(e).__name__}: {e}'[:160], time.time() - t
+    with concurrent.futures.ThreadPoolExecutor(6) as ex:
+        for f in concurrent.futures.as_completed([ex.submit(one, i) for i in ids]):
+            i, r, err, sec = f.result()
+            kind, _, src, what, how, chk = C[i]
+            c = data['chains'].setdefault(i, {'kind': kind, 'count': None, 'history': []})
+            why = err or held_back(r['n'], c['count'])
+            if not why and r.get('second') and abs(r['second'][1] - r['n']) > .03 * r['n']:
+                why = f"{r['n']:,}, but {r['second'][0]} says {r['second'][1]:,}"
+            print(f'{i:12} {"HELD " + why if why else format(r["n"], ",")}  {sec:.0f}s', flush=True)
+            if why:
+                bad.append(i)
+                last = c.get('as_of')
+                # one missed day repairs itself; a number that jumped, or a source silent for two days, needs a person
+                if not err or not last or (NOW().date() - datetime.date.fromisoformat(last)).days >= 2:
+                    ask.append(f'- {i}: {why}; the page keeps {c["count"]} of {last or "—"}')
+                continue
+            day = r.get('day') or NOW().strftime('%Y-%m-%d')
+            c.update(kind=kind, count=r['n'], as_of=day, height=r['height'], source=src, what=what, how=how, check=chk)
+            if r.get('second'):
+                c['second'] = {'source': r['second'][0], 'count': r['second'][1]}
+            for k in ('pct', 'amount', 'txs', 'active', 'of', 'newest'):
+                if k in r:
+                    c[k] = round(r[k], 3) if k == 'pct' else r[k]
+            had = {h[0] for h in c['history']}
+            c['history'] += [h for h in r.get('past', []) if h[0] not in had and h[0] != day]
+            c['history'] = [h for h in c['history'] if h[0] != day] + [[day, r['n']]]
+            c['history'].sort()
+            save()
+    save()
+    if a.report and ask:
+        with open(a.report, 'a', encoding='utf-8') as f:
+            f.write('\n## Addresses in use: look at these\n' + '\n'.join(ask) + '\n')
+    print(f'{len(ids) - len(bad)} of {len(ids)} chains updated')
+
+
+if __name__ == '__main__':
+    main()

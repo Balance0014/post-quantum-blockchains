@@ -241,16 +241,12 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
   });
 
   test('The news moment and the project team: ready images on /changes/ and the chain page, the badge code on every chain page', async ({ page, u, request }) => {
-    await page.goto(u('chains/bitcoin/'));
-    const team = page.locator('#d-team');
-    await expect(team).toBeVisible();
-    // 0.7.29: on a phone the section is a closed fold with its heading and count; a tap opens it
-    if (!(await team.locator('details').evaluate((d) => d.open))) await team.locator('summary').click();
-    await expect(team.locator('img[src*="/badges/"]')).toBeVisible();
-    await expect(team.locator('a[href*="make/?k="]')).toHaveCount(1);
-    expect(await team.innerText(), 'stage names only').not.toMatch(/certif|secure|rat(ed|ing)|认证|安全|评级/i);
-    // the badge code has one home, the Share menu's embed section: the team's button opens it with the HTML and Markdown
-    await team.locator('a.tm-code').click();
+    // 0.7.62: the project team's block left the chain page; it has one home, on this page, and leads to the badge code of the coin typed in
+    await page.goto(u('make/')); const team = page.locator('#team'); await expect(team).toBeVisible();
+    await page.goto(u('chains/bitcoin/')); await expect(page.locator('#d-team')).toHaveCount(0);
+    await page.goto(u('make/')); expect(await team.innerText(), 'stage names only').not.toMatch(/certif|secure|rat(ed|ing)|认证|安全|评级/i);
+    await page.locator('#team-q').fill('Bitcoin'); await page.locator('#team-q').press('Enter');
+    await expect(page).toHaveURL(/chains\/bitcoin\/#d-embed$/);
     await expect(page.locator('#d-embed')).toHaveAttribute('open', '');
     await expect(page.locator('#d-embed pre').first()).toBeVisible();
     const code = (await page.locator('#d-embed pre').allTextContents()).join('\n');

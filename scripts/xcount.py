@@ -6,11 +6,13 @@ A window counts only when all 7 of its days are on file; otherwise nothing is sh
 import datetime as dt
 import json
 import os
+import statistics
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MOST = 0.8  # share of the chains on file that must have a count for a date before a window may end there
 MIN_DAYS = 5  # a run shorter than this is not shown
+BARS = 28  # the bars a chain page shows: four weeks at most
 MIN_BASE = 5  # last week needs at least this many posts before a percentage is shown
 
 
@@ -86,4 +88,31 @@ def of_chain(doc, cid, end=None):
     s = series(c.get('days', []), end)
     if s is None:
         return None
-    return dict(s, end=end, q=series(c.get('quantum_days', []), end))
+    q = series(c.get('quantum_days', []), end)
+    if q:
+        m = {x['date']: x['count'] for x in c['quantum_days']}
+        back = [(dt.date.fromisoformat(end) - dt.timedelta(days=i)).isoformat() for i in range(BARS)]
+        run = next((i for i, d in enumerate(back) if d not in m), BARS)  # the days on file without a gap, up to four weeks
+        q['bars'] = [m[d] for d in reversed(back[:run])]
+        q['first'] = back[run - 1]
+        q.update(standing(doc, end).get(cid) or {})
+    return dict(s, end=end, q=q)
+
+
+_ST = {}
+
+
+def standing(doc, end):
+    """{chain: {rank, of, share, mid}} among the chains with a full week of both counts (0.7.62): the place by posts about the coin and quantum (the same number,
+    the same place), the share of the coin's posts that are about quantum, and the median share of these chains. A coin with fewer than MIN_BASE posts has no share."""
+    k = (id(doc), end)
+    if k not in _ST:
+        got = {}
+        for cid, c in doc.get('chains', {}).items():
+            n, q = window_sum(c.get('days', []), end), window_sum(c.get('quantum_days', []), end)
+            if n is not None and q is not None:
+                got[cid] = (n, q)
+        sh = {c: min(100, 100 * q / n) for c, (n, q) in got.items() if n >= MIN_BASE}
+        mid = round(statistics.median(sh.values()), 1) if len(sh) >= 10 else None
+        _ST[k] = {c: {'rank': 1 + sum(b > q for _, b in got.values()), 'of': len(got), 'share': round(sh[c], 1) if c in sh else None, 'mid': mid} for c, (n, q) in got.items()}
+    return _ST[k]

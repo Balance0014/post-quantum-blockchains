@@ -10,7 +10,7 @@
    "why": "Where the network is a developer or test network only; the step a chain has reached names that network."
   },
   "chains.basis_cite.label": {
-   "missing": 99,
+   "missing": 101,
    "why": "The title of a source; the page shows the source by its site and file name."
   },
   "chains.basis_parts[]": {
@@ -28,6 +28,10 @@
   "chains.consensus": {
    "missing": 10,
    "why": "A layer 2 has no consensus of its own; its page names the layer instead."
+  },
+  "chains.extra_sources[].label": {
+   "missing": 7,
+   "why": "The title of a source; in the list of sources a row says what the source proves, and the title is the tooltip of its link."
   },
   "chains.flag_label.broken": {
    "missing": 1,
@@ -86,16 +90,28 @@
    "why": "Its facts are sentences of the `note` of the chain, in the fold \"Caveats we found\"; the field itself is our record."
   },
   "chains.pq_mainnet_since.event": {
-   "missing": 48,
+   "missing": 49,
    "why": "The page has the day in the step reached, and the event in the progress list."
   },
   "chains.recent_work": {
    "share": 1,
    "why": "What the team shipped lately. Moves: shown for 45 days, then not at all (recent_work in scripts/build_site.py)."
   },
+  "chains.scheme_label.falcon": {
+   "missing": 1,
+   "why": "Algorand's variant: the row of the signature table names it (f1) and its note says how it differs."
+  },
+  "chains.scheme_label.rainbow": {
+   "missing": 1,
+   "why": "The signature table says both halves: non-standard parameters, and where the scheme stands at NIST."
+  },
   "chains.scheme_label.slhdsa": {
    "missing": 1,
    "why": "A label of the old chips; the table names the scheme."
+  },
+  "chains.scheme_label.uov": {
+   "missing": 1,
+   "why": "The signature table says both halves: non-standard parameters, and where the scheme stands at NIST."
   },
   "chains.sig_sets[].conformance": {
    "missing": 2,

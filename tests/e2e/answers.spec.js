@@ -39,10 +39,6 @@ test.describe('Search answers', () => {
     if (lang === 'zh') ids.push('bnb-chain');
     for (const id of ids) {
       await page.goto(u(`chains/${id}/`));
-      if (id === 'bnb-chain') {
-        const fold = page.locator('#d-note details');
-        if (!(await fold.evaluate((d) => d.open))) await fold.locator('summary').click();
-      }
       const links = page.locator('.answer a.wy-a[href="#d-prog"], .nt-b a.wy-a[href="#d-prog"]');
       const heading = page.locator('#d-prog h2');
       await expect(heading, id).toHaveCount(1);

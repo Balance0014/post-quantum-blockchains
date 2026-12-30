@@ -252,8 +252,7 @@ test.describe('Chain pages', () => {
     test.skip(!busy, 'no chain has more than three posts yet');
     const n = busy.x_talk.length;
     await page.goto(u(`chains/${busy.id}/`));
-    await expect(page.locator('.xtalk')).toBeHidden();
-    await page.locator('.prog-x > summary').click();
+    await expect(page.locator('.xtalk')).toBeVisible();
     const items = page.locator('.xtalk ol.xl > li:not(.more-n)');
     await expect(items).toHaveCount(n);
     await expect(page.locator('.xtalk ol.xl > li:not(.more-n):visible')).toHaveCount(3);

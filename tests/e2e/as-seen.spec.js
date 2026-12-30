@@ -92,12 +92,10 @@ test('Before the page\'s script has come: day and night switch at once, and any 
   await page.route(/assets\/app\.js/, async (r) => { await held; await r.continue(); });
   page.noReadyWait = true; await page.goto(u(''), { waitUntil: 'domcontentloaded' }); const h = page.locator('html');
   await expect(page.locator('#theme')).toBeAttached(); await expect(h).toHaveAttribute('data-theme', 'dark');
-  const t = phone ? '#theme-m' : '#theme';
-  if (phone) await page.locator('details.menu > summary').click();
+  const t = '#theme';
   await page.locator(t).click(); expect(await h.getAttribute('data-theme')).toBe('light');
   expect(await page.evaluate(() => [localStorage.getItem('pq-theme'), document.querySelector('meta[name="color-scheme"]').content])).toEqual(['light', 'light']);
   await page.locator(t).click(); expect(await h.getAttribute('data-theme')).toBe('dark'); await page.locator(t).click();
-  if (phone) await page.locator('details.menu > summary').click();
   const b = page.locator('.toolbar .share-b').first(); await b.evaluate((x) => x.click()); await expect(b).toHaveClass(/pq-w/);
   go(); await expect(h).toHaveAttribute('data-app', 'ready', { timeout: 20_000 });
   await expect(h, 'and it is not switched back').toHaveAttribute('data-theme', 'light'); await expect(page.locator('.pq-w')).toHaveCount(0); await expect(b).toHaveAttribute('aria-expanded', 'true');

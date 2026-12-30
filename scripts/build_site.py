@@ -42,6 +42,7 @@ import sys
 import tempfile
 from datetime import date, datetime, timedelta
 import xcount as XC
+import proves as PV
 import said as SAID
 import covers as CV
 import steps as STEPS
@@ -176,6 +177,7 @@ def fail_script(texts, base, page):
 # window, ahead of every listener on the page or in it; this one rule stands in every page's head, the 404 page's too
 STRAY_JS = '<script>addEventListener("click",function(e){if(e.target===document.documentElement&&e.clientX<0&&e.clientY<0)e.stopImmediatePropagation()},true)</script>'
 # The words of every share image and share text (scripts/site/say.js, PQSay): in front of app.js too.
+NEWS_JS = (Path(__file__).resolve().parent / 'site' / 'news.js').read_text(encoding='utf-8')
 SAY_JS = (Path(__file__).resolve().parent / 'site' / 'say.js').read_text(encoding='utf-8')
 
 def search_hay(v):
@@ -213,17 +215,13 @@ def search_tokens(data, mrank):
 # C: the chains (as PQSearch reads them, h the algorithm text); X: texts by language; B: the base path.
 THEME_LAB = {'en': ['Switch to light mode', 'Switch to dark mode'], 'zh': ['切换到浅色模式', '切换到深色模式']}  # theme_to_light / theme_to_dark in app.js
 
-# the same switch as the last line of the menu: a phone shows it in place of the header's (0.7.44)
-THEME_M = ('<button type="button" class="mn-th" id="theme-m"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.6"/>'
-           '<path d="M8 2.4a5.6 5.6 0 010 11.2z" fill="currentColor"/></svg><span>{}</span></button>')
-
 NF_CHROME_JS = r"""(function(){var T=$T[document.documentElement.lang==="zh-Hans"?"zh":"en"],d=document.documentElement,
 cl=function(x){document.querySelectorAll(".ng-b[aria-expanded='true']").forEach(function(b){if(b!==x){b.setAttribute("aria-expanded","false");document.getElementById(b.getAttribute("aria-controls")).hidden=true}})};
 document.addEventListener("click",function(e){var b=e.target.closest(".ng-b");if(b){var o=b.getAttribute("aria-expanded")==="true";cl(b);b.setAttribute("aria-expanded",String(!o));document.getElementById(b.getAttribute("aria-controls")).hidden=o;return}
 if(!e.target.closest(".ng"))cl();var m=e.target.closest(".mf-b");if(m)m.setAttribute("aria-expanded",String(m.closest(".mf").classList.toggle("open")));
-var t=e.target.closest("#theme,#theme-m");if(t){var n=d.getAttribute("data-theme")==="light"?"dark":"light";d.setAttribute("data-theme",n);try{localStorage.setItem("pq-theme",n)}catch(x){}sync()}});
+var t=e.target.closest("#theme");if(t){var n=d.getAttribute("data-theme")==="light"?"dark":"light";d.setAttribute("data-theme",n);try{localStorage.setItem("pq-theme",n)}catch(x){}sync()}});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){var b=document.querySelector(".ng-b[aria-expanded='true']");if(b){cl();b.focus()}}});
-function sync(){var b=document.getElementById("theme"),l=T[d.getAttribute("data-theme")==="light"?1:0];if(b){b.setAttribute("aria-label",l);b.title=l;document.getElementById("theme-m").lastElementChild.textContent=l}}sync();
+function sync(){var b=document.getElementById("theme"),l=T[d.getAttribute("data-theme")==="light"?1:0];if(b){b.setAttribute("aria-label",l);b.title=l}}sync();
 var s=document.createElement("span");s.setAttribute("aria-hidden","true");s.style.cssText="position:absolute;visibility:hidden;font:10px/1 sans-serif;left:0;top:0";s.textContent="x";document.body.appendChild(s);
 function big(){var h=s.getBoundingClientRect().height;d.classList.toggle("bt",h>14||parseFloat(getComputedStyle(d).fontSize)>=24);d.classList.toggle("bx",h>12)}big();addEventListener("resize",big)})()"""
 NF_JS = r"""
@@ -1160,6 +1158,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'reviewed': c['last_reviewed'], 'basis': c['stage_basis'],
         'x_talk': sorted(c.get('x_talk') or [], key=lambda t: t['date'], reverse=True),
         # no company or foundation and no named developer on X: the X block shows this note (and the 7-day community count, when there is one)
+        'use': usage_of(c),
         'xc': XC.of_chain(x_community_doc(), c['id']),  # 0.7.29: community talk on X, the same 7-day windows for every chain
         # 0.7.4 (12-09): a stage sentence may be cut into parts, each with the source that backs it (basis_parts)
         'basis_parts': [{'en': x['en'], 'zh': x['zh'], 'url': x['url'], 'label': x['label']} for x in c.get('basis_parts') or []],
@@ -1191,7 +1190,8 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'nothing': ours['nothing'], 'tool': c.get('pq_tool'), 'ht': 1 if c['stage'] == 4 and ANS.has_tool(c.get('pq_tool')) else 0,  # a wallet or command a holder can switch with (the milestones' three groups)
        
         'unverified': c.get('unverified', []),
-        'sources': srcs,
+        'sources': [dict(s, who=PV.who(s['url'])) for s in srcs],
+        'proves': [{**{k: r[k] for k in ('g', 'en', 'zh')}, 'u': [[s['url'] for s in srcs].index(u) for u in r['urls']]} for r in PV.rows(c, (holders or {}).get(c['id']), STEPS.load()['chains'].get(c['id'], {}), ((load(EXTRA['econ'], None) or {}).get('chains') or {}).get(c['id']), [s['url'] for s in srcs])],
         'flags': evidence_flags(c, schemes(c), block, xchk, rank),
         'supply': c.get('supply'),
         'intro': c.get('intro'), 'intro_sources': c.get('intro_sources') or [],
@@ -2175,6 +2175,44 @@ STREAM_INLINE = 60
 FEED_N = 50  # rows of the feed
 
 
+def usage_of(c):
+    """How many addresses hold or have switched to post-quantum signatures: data/usage.json, for the chains where holders can use them. No total: the fixed words that say why."""
+    doc = load('data/usage.json')
+    if c['stage'] < 4:
+        return None
+    x = doc['chains'].get(c['id'])
+    if not x or not x['count']:
+        return {'no': doc['none']['private' if c['id'] in doc['private'] else 'none']}
+    h = x['history']
+    return {'n': x['count'], 'd': x['as_of'], 'src': x['source'], 'what': x['what'], 'how': x['how'], 'check': doc['checks'][x['check']], 'note': doc['note'], 'kind': x['kind'],
+            **{k: x[k] for k in ('pct', 'amount', 'active', 'txs', 'newest') if x.get(k)}, **({'hist': h} if len(h) >= 14 else {})}
+
+
+def usage_list(vs, nm):
+    """The same numbers for the list page: two groups that count different things, each by its number; then the chains without one, by the reason."""
+    say = lambda v: {'id': v['id'], 'icon': v['icon'], 'name': nm(v), 'ticker': v['ticker'], **{k: x for k, x in v['use'].items() if k in ('n', 'd', 'pct', 'amount', 'txs', 'newest', 'kind')}}
+    no = {}
+    for v in vs:
+        if v['use'].get('no'):
+            no.setdefault(v['use']['no']['en'], []).append(v)
+    return {'usage': [[say(v) for v in sorted((v for v in vs if v['use'].get('kind') == k), key=lambda v: -v['use']['n'])] for k in ('native', 'optin')],
+            'no': [{'t': g[0]['use']['no'], 'of': [{'id': v['id'], 'name': nm(v)} for v in g]} for g in no.values()]}
+
+
+def news_index(views, upto):
+    """assets/news.json: what the search over the updates reads (scripts/site/news.js): every entry of the month pages with its words in both languages, and each chain's week of posts for
+    the search on /attention/. n: [{i: chain id or ids, d, en, zh, u: source, k: its address on its month's page, x: a post, w: who wrote it, s: numbers of proposals named only in
+    the full record of the event (BIP-360)}]."""
+    ref = {(v['id'], t.get('url')): sorted(set(re.findall(r'\b[A-Z]{2,6}-\d+\b', t['en']))) for v in views for t in v['timeline']}
+    a, b = (stream(views, upto, lg, since=MONTHS_FROM + '-01') for lg in ('en', 'zh'))  # what the month pages hold: every result has its place on the site
+    n = []
+    for e, z in zip(a, b):
+        s = [x for x in ref.get((e.get('id'), e['url']), []) if x not in e['t']]
+        n.append({'i': e.get('ids') or e['id'], 'd': e['d'], 'en': e['t'], 'zh': z['t'], 'u': e['url'], 'k': e['k'],
+                  **({'x': 1, 'w': e['who']} if e.get('x') else {}), **({'s': ' '.join(s)} if s else {})})
+    return {'n': n, 'x': {v['id']: v['xc'] for v in views if (v.get('xc') or {}).get('q')}}
+
+
 def stream_inline(rows):
     out, progress = [], 0
     for _, day in itertools.groupby(rows, key=lambda e: e['d']):
@@ -2456,7 +2494,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
     asof = asof or checked
     d = out / 'data'
     d.mkdir()
-    for name in ('network.json', 'projects.json', 'sources.json', 'release.json'):  # 12-22: release.json too, so scripts read the live version, not main
+    for name in ('network.json', 'projects.json', 'sources.json', 'release.json', 'usage.json'):  # 12-22: release.json too, so scripts read the live version, not main
         shutil.copyfile(ROOT / 'data' / name, d / name)
     if (ROOT / 'data' / 'source-archive.json').exists():  # §6.6: the web-archive copies of the sources, published as found
         shutil.copyfile(ROOT / 'data' / 'source-archive.json', d / 'source-archive.json')
@@ -3902,6 +3940,7 @@ def answer_pages(views, head, asof, gov=None):
             {'id': 'largest', 'h': {'en': f'Where the {len(top)} largest coins stand on quantum resistance', 'zh': f'市值最大的 {len(top)} 条链走到哪一步'},
              'body': [{'p': can_of(top)},
                       {'cards': [{'chain': mark(v), 'name': nm(v), 'href': chain_u(v), 'sig': says(v)} for v in top]}]},
+            {'id': 'addresses', 'h': {'en': 'How many addresses', 'zh': '有多少地址'}, 'body': [{'p': load('data/usage.json')['note']}, usage_list(d5 + d4, nm)]},
             {'id': 'default', 'h': {'en': f'Mainnet default · {len(d5)}', 'zh': f'主网默认 · {len(d5)} 条'},
              'body': [{'p': {'en': 'New wallets use post-quantum signatures.', 'zh': '新钱包默认就用抗量子签名。'}}, {'cards': [card(v) for v in d5]}]},
             *([{'id': 'opt-in', 'h': {'en': f'Mainnet opt-in: works, but holders must switch · {len(d4_use)}', 'zh': f'主网可选：能用，但要自己换 · {len(d4_use)} 条'},
@@ -4384,7 +4423,7 @@ def main():
     # the one chain search (search.js, PQSearch) goes in front of app.js, which calls it; the 404 page inlines it
     left_js = 'const PQ_LEFT=' + json.dumps([tokens, tok_reasons], ensure_ascii=False, separators=(',', ':')) + ';'
     asset_src['app.js'] = rules.fill_js(asset_src['app.js'].decode('utf-8')).encode('utf-8')  # {{id.en}}: data/rules.json
-    asset_src['app.js'] = SEARCH_JS.encode('utf-8') + b'\n' + SAY_JS.encode('utf-8') + b'\n' + left_js.encode('utf-8') + b'\n' + asset_src['app.js']
+    asset_src['app.js'] = SEARCH_JS.encode('utf-8') + b'\n' + NEWS_JS.encode('utf-8') + b'\n' + SAY_JS.encode('utf-8') + b'\n' + left_js.encode('utf-8') + b'\n' + asset_src['app.js']
     asset_src['style.css'] = min_css(asset_src['style.css'].decode('utf-8')).encode('utf-8')
     css_text = asset_src['style.css'].decode('utf-8')
     css_by = {lg: css_in(css_text, lg) for lg in ('en', 'zh')}
@@ -4833,7 +4872,7 @@ def main():
             'brand': esc(t['brand']), 'brand_h': esc(t['brand']).replace('Post-Quantum', '<span class="nw">Post-Quantum</span>').replace('抗量子区块链进度表', '<span class="nw">抗量子区块链</span><span class="nw">进度表</span>'), 'bn_w': ' bn-w' if lang == 'en' else '', 'words': WORDS if lang == 'zh' else '', 'og_locale': t['og_locale'], 'base': base, 'v': version, 'home': path_for(lang, ''),
             'alt': d['alt'], 'alt_lang': 'zh-Hans' if other == 'zh' else 'en', 'other_lang': t['other_lang'], 'other_s': f'<span class="lg-s" aria-hidden="true">{t["other_s"]}</span>' if t.get('other_s') else '',
             'other_lang_label': t['other_lang_label'], 'skip': esc(t['skip']), 'repo': REPO, 'gh': esc(t['gh']), 'star': esc(t['star']), 'star_t': esc(t['star_t']), 'check': esc(t['check']), 'menu': esc(t['menu']),
-            'logo': LOGO_SVG, 'theme_label': esc(t['theme']), 'theme_m': THEME_M.format(esc(t['theme'])),
+            'logo': LOGO_SVG, 'theme_label': esc(t['theme']), 
             'feed': ORIGIN + path_for(lang, 'changes/') + 'feed.xml', 'llms': ORIGIN + base + ('zh/' if lang == 'zh' else '') + 'llms.txt', 'feed_title': esc(t['feed_title']),
             'nav': r['nav'], 'mnav': r['mnav'], 'app': r['app'], 'foot': r['foot'], 'data': script_json({k: x for k, x in d.items() if k not in ('stream', 'steps') and not (k in ('changes', 'flash') and (d.get('month') or (d.get('page') == 'changes' and d.get('index'))))}),  # the stream is in the HTML; nothing in the browser draws it again, nor the rest of /changes/ (its corrections and images are markup)
             'jsonld': ''.join(f'<script type="application/ld+json">{script_json(x)}</script>' for x in lds),
@@ -4984,6 +5023,7 @@ def main():
                            'h': search_hay(v)} for v in views + watch], ensure_ascii=False).replace('</', '<\\/')
     # the same chains for the search dialog on every page (Cmd+K; fdChains in scripts/site/app.js): the 404 page's records
     (out / 'assets' / 'find.json').write_text(json.dumps([{**r, 'rv': v.get('reviewed'), 'lt': ({'date': x['date'], **{k: (x.get('news') or {}).get(k) or x[k] for k in ('en', 'zh')}} if (x := (v.get('prog') or {}).get('last')) else None), **({'watch': True} if ((v.get('listing') or {}).get('status') == 'watch') else {})} for r, v in zip(json.loads(nf_data), views + watch)], ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    (out / 'assets' / 'news.json').write_text(json.dumps(news_index(views + watch, stream_upto(views, checked, release['date'])), ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     nf_text = json.dumps({l: {k: TEXT[l][k] for k in ('nf_none', 'nf_no', 'nf_why', 'nf_rules', 'nf_dym', 'nf_native', 'nf_hint', 'nf_tok', 'nf_token', 'nf_closed', 'nf_addr', 'ac_go')} for l in ('en', 'zh')}, ensure_ascii=False)
     t = TEXT['en']
     # The first paint never waits for an outside file (12-16: Google Fonts and style.css, both render-blocking, left a white

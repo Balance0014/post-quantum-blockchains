@@ -76,7 +76,7 @@ class Maths(unittest.TestCase):
         self.assertGreaterEqual(len(due), .8 * len(have))
         self.assertEqual({c for c in doc['chains'] if X.of_chain(doc, c)}, due)
         pages = {c: (built.site() / f'chains/{c}/index.html') for c in have}
-        self.assertEqual({c for c, p in pages.items() if p.exists() and 'How many posts mention it on X' in p.read_text(encoding='utf-8')}, {c for c in due if pages[c].exists()})
+        self.assertEqual({c for c, p in pages.items() if p.exists() and 'id="d-x"' in p.read_text(encoding='utf-8')}, {c for c in due if pages[c].exists()})
         with open(built.site() / 'data/chains.csv', encoding='utf-8') as f:
             cells = {r['id']: r['x_posts_7d'] for r in csv.DictReader(f)}
         self.assertEqual({c for c in have if cells.get(c)}, {c for c in by(7) if c in cells}, 'the column of 7 days holds full weeks only')
@@ -173,14 +173,18 @@ class Page(unittest.TestCase):
         def text(rel):
             return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', (self.site / rel).read_text(encoding='utf-8'))).replace('\xa0', ' ')).replace(' 2026-12-21 。', ' 2026-12-21。')
         en, zh = text('chains/raqcoin/index.html'), text('zh/chains/raqcoin/index.html')
-        self.assertIn('How many posts mention it on X', en)
-        self.assertRegex(en, r'Last 7 days \(15 Dec to 21 Dec\): 140 posts\s+↑ 100% vs last week')
-        self.assertIn('70 posts in the same week last month', en)
-        self.assertRegex(en, r'Of those, 14 posts mentioned quantum topics\.\s+↓ 50% vs last week')
-        self.assertIn('近7天（12-15至12-21）140帖↑100%比上周', re.sub(r'\s+', '', zh))
-        self.assertIn('上月同期70帖', re.sub(r'\s+', '', zh))
-        self.assertRegex(zh, r'截至 2026-12-21\s*。')
-        self.assertNotIn('How many posts mention it on X', text('chains/bitcoin/index.html'))
+        # 0.7.62: the block counts the posts about the chain and quantum, one bar a day; all posts that name it are one sentence under it
+        self.assertIn('Posts on X about it and quantum', en)
+        self.assertRegex(en, r'14\s+posts in the last 7 days · ↓ 50% vs last week')
+        self.assertRegex(en, r'10%\s+of its posts are about quantum')
+        self.assertIn('All posts that name it, last 7 days: 140.', en)
+        self.assertIn('14近7天的帖数·↓50%比上周', re.sub(r'\s+', '', zh))
+        self.assertIn('近 7 天提到它的帖一共 140 条。', zh)
+        raw = (self.site / 'chains/raqcoin/index.html').read_text(encoding='utf-8')
+        bars = re.findall(r'<rect class="xcbar[^"]*"[^>]* height="([\d.]+)"', raw)
+        self.assertEqual(len(bars), 14)  # one a day, the week before at twice the height
+        self.assertAlmostEqual(float(bars[0]), 2 * float(bars[-1]), delta=.2)
+        self.assertNotIn('id="d-x"', (self.site / 'chains/bitcoin/index.html').read_text(encoding='utf-8'))
         with open(self.site / 'data/chains.csv', encoding='utf-8') as f:
             row = next(r for r in csv.DictReader(f) if r['id'] == 'raqcoin')  # by name: a new column goes to the end (0.7.52)
         self.assertEqual([row[k] for k in ('x_posts_7d', 'x_posts_prev_7d', 'x_quantum_7d', 'x_quantum_prev_7d', 'x_window_end')], ['140', '70', '14', '28', '2026-12-21'])
