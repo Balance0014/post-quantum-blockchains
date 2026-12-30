@@ -2186,7 +2186,7 @@ def usage_of(c):
         return None
     x = doc['chains'].get(c['id'])
     if not x or x['count'] is None:  # 0 is a result where every transaction was read (Verona)
-        return {'no': doc['none']['private' if c['id'] in doc['private'] else 'none']}
+        return {'no': doc['none'][next((k for k in ('private', 'counting') if c['id'] in doc[k]), 'none')]}
     h = x['history']
     return {'n': x['count'], 'd': x['as_of'], 'src': x['source'] if x.get('source_shows_count', True) else '', 'what': x['what'], 'how': x['how'], 'check': doc['checks'][x['check']], 'note': doc['note'], 'kind': x['kind'],
             **{k: x[k] for k in ('pct', 'amount', 'active', 'txs', 'newest', 'tip') if x.get(k)}, **({'hist': h} if len(h) >= 14 else {})}

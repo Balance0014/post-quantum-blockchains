@@ -375,6 +375,75 @@
    "check": "sum",
    "source_shows_count": true
   },
+  "btx": {
+   "kind": "native",
+   "count": 34932,
+   "history": [
+    [
+     "2026-12-30",
+     34932
+    ]
+   ],
+   "as_of": "2026-12-30",
+   "height": 321808,
+   "source": "https://btxscan.io/",
+   "what": {
+    "en": "addresses with a balance",
+    "zh": "个地址有余额"
+   },
+   "how": {
+    "en": "From the project's list of unspent coins at block 228,000, every later transaction read. Counted once a week.",
+    "zh": "从官方公布的第 228,000 块未花费清单起，把之后每一笔都读过。每周数一次。"
+   },
+   "check": "chain",
+   "source_shows_count": false
+  },
+  "quantumcoin": {
+   "kind": "native",
+   "count": 899,
+   "history": [
+    [
+     "2026-12-30",
+     899
+    ]
+   ],
+   "as_of": "2026-12-30",
+   "height": 5337675,
+   "source": "https://quantumscan.com/",
+   "what": {
+    "en": "addresses with a balance",
+    "zh": "个地址有余额"
+   },
+   "how": {
+    "en": "Every address in any transaction, in genesis or producing blocks, asked for its balance; contracts left out. Counted once a week.",
+    "zh": "把交易、创世分配和出块人里出现过的地址逐个查余额，不含合约。每周数一次。"
+   },
+   "check": "sum",
+   "source_shows_count": false
+  },
+  "minima": {
+   "kind": "native",
+   "count": 96898,
+   "history": [
+    [
+     "2026-12-30",
+     96898
+    ]
+   ],
+   "as_of": "2026-12-30",
+   "height": 2497031,
+   "source": "https://explorer.minima.global/",
+   "what": {
+    "en": "addresses with a balance",
+    "zh": "个地址有余额"
+   },
+   "how": {
+    "en": "From the project's published backup of every unspent coin. Counted once a week.",
+    "zh": "读项目方公布的备份，把全部没花掉的币按地址数出来。每周数一次。"
+   },
+   "check": "sum",
+   "source_shows_count": false
+  },
   "quantaureum": {
    "kind": "native",
    "count": 33,
@@ -1106,52 +1175,6 @@
    },
    "check": "chain",
    "source_shows_count": false
-  },
-  "btx": {
-   "kind": "native",
-   "count": 34932,
-   "history": [
-    [
-     "2026-12-30",
-     34932
-    ]
-   ],
-   "as_of": "2026-12-30",
-   "height": 321808,
-   "source": "https://btxscan.io/",
-   "what": {
-    "en": "addresses with a balance",
-    "zh": "个地址有余额"
-   },
-   "how": {
-    "en": "From the project's list of unspent coins at block 228,000, every later transaction read. Counted once a week.",
-    "zh": "从官方公布的第 228,000 块未花费清单起，把之后每一笔都读过。每周数一次。"
-   },
-   "check": "chain",
-   "source_shows_count": false
-  },
-  "quantumcoin": {
-   "kind": "native",
-   "count": 899,
-   "history": [
-    [
-     "2026-12-30",
-     899
-    ]
-   ],
-   "as_of": "2026-12-30",
-   "height": 5337675,
-   "source": "https://quantumscan.com/",
-   "what": {
-    "en": "addresses with a balance",
-    "zh": "个地址有余额"
-   },
-   "how": {
-    "en": "Every address in any transaction, in genesis or producing blocks, asked for its balance; contracts left out. Counted once a week.",
-    "zh": "把交易、创世分配和出块人里出现过的地址逐个查余额，不含合约。每周数一次。"
-   },
-   "check": "sum",
-   "source_shows_count": false
   }
  },
  "checked_at_utc": "2026-12-30T11:59:08Z",
@@ -1175,12 +1198,28 @@
  },
  "none": {
   "private": {
-   "en": "Private by design: addresses are not public.",
-   "zh": "隐私链，地址不公开。"
+   "word": {
+    "en": "Not public",
+    "zh": "不公开"
+   },
+   "en": "A privacy chain: nobody outside can see how many addresses it has.",
+   "zh": "隐私链，看不到一共有多少地址。"
+  },
+  "counting": {
+   "word": {
+    "en": "Being counted",
+    "zh": "还在数"
+   },
+   "en": "Every transaction has to be read first. The number goes here when that is done.",
+   "zh": "每一笔都要读过才准，读完就放上来。"
   },
   "none": {
-   "en": "No total that can be checked yet.",
-   "zh": "还没有可以核对的总数。"
+   "word": {
+    "en": "Not available",
+    "zh": "暂时没有"
+   },
+   "en": "No public total can be found, and we have not been able to count one yet.",
+   "zh": "没有查得到的公开总数，我们也还没数出来。"
   }
  },
  "private": [
@@ -1188,5 +1227,11 @@
   "neptune-cash",
   "neptune-privacy",
   "discrete"
+ ],
+ "counting": [
+  "q-bitx",
+  "sui",
+  "aptos",
+  "pearl"
  ]
 }

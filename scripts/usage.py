@@ -373,7 +373,7 @@ def starknet():
 HOLD = {'en': 'addresses with a balance', 'zh': '个地址有余额'}
 REG = {'en': 'accounts have registered a post-quantum key', 'zh': '个账户登记了抗量子密钥'}
 # These sources answer a program, but no page of theirs shows a reader this number, so the page says how we count and links no source.
-UNSEEN = ('btx', 'quantumcoin', 'quantaureum', 'verona', 'bittensor')
+UNSEEN = ('btx', 'minima', 'quantumcoin', 'quantaureum', 'verona', 'bittensor')
 # How far a number was checked. Fixed words, one per chain, shown with the number.
 TIP = {'midstate': {'en': 'each address is used once', 'zh': '地址用一次就换'}}  # shown under the name in the list, where `how` is not
 CHECK = {
@@ -382,11 +382,13 @@ CHECK = {
     'chain': {'en': 'Read from the chain itself.', 'zh': '直接从链上读的。'},
     'one': {'en': 'Only one source for the number of addresses so far.', 'zh': '地址数目前只有这一个来源。'},
 }
-# A chain with no number says why, in fixed words.
+# A chain with no number: one word where the number stands on the others, then the reason. Three cases, fixed words.
 NONE = {
-    'private': {'en': 'Private by design: addresses are not public.', 'zh': '隐私链，地址不公开。'},
-    'none': {'en': 'No total that can be checked yet.', 'zh': '还没有可以核对的总数。'},
+    'private': {'word': {'en': 'Not public', 'zh': '不公开'}, 'en': 'A privacy chain: nobody outside can see how many addresses it has.', 'zh': '隐私链，看不到一共有多少地址。'},
+    'counting': {'word': {'en': 'Being counted', 'zh': '还在数'}, 'en': 'Every transaction has to be read first. The number goes here when that is done.', 'zh': '每一笔都要读过才准，读完就放上来。'},
+    'none': {'word': {'en': 'Not available', 'zh': '暂时没有'}, 'en': 'No public total can be found, and we have not been able to count one yet.', 'zh': '没有查得到的公开总数，我们也还没数出来。'},
 }
+COUNTING = ('q-bitx', 'sui', 'aptos', 'pearl')  # leaves this list the day its number is in
 PRIVATE = ('abelian', 'neptune-cash', 'neptune-privacy', 'discrete')
 C = {  # id: (kind, reader, a page where a reader finds the same number, what is counted, how, how far checked)
     'raqcoin': ('native', raqcoin, 'https://explorer.raqscan.top/holders', HOLD, {'en': 'As stated by a block explorer.', 'zh': '区块链浏览器上写的数。'}, 'two'),
@@ -402,6 +404,7 @@ C = {  # id: (kind, reader, a page where a reader finds the same number, what is
     # no reader: 80 MB of coins have to be kept to count this one, so it is counted on our own machine once a week and written into the file
     'btx': ('native', None, 'https://btxscan.io/', HOLD, {'en': "From the project's list of unspent coins at block 228,000, every later transaction read. Counted once a week.", 'zh': '从官方公布的第 228,000 块未花费清单起，把之后每一笔都读过。每周数一次。'}, 'chain'),
     'quantumcoin': ('native', None, 'https://quantumscan.com/', HOLD, {'en': 'Every address in any transaction, in genesis or producing blocks, asked for its balance; contracts left out. Counted once a week.', 'zh': '把交易、创世分配和出块人里出现过的地址逐个查余额，不含合约。每周数一次。'}, 'sum'),
+    'minima': ('native', None, 'https://explorer.minima.global/', HOLD, {'en': "From the project's published backup of every unspent coin. Counted once a week.", 'zh': '读项目方公布的备份，把全部没花掉的币按地址数出来。每周数一次。'}, 'sum'),
     'quantaureum': ('native', quantaureum, 'https://quantaureum.com/explorer/', HOLD, {'en': 'Every address in any transaction, in genesis or producing blocks, asked for its balance; contracts left out.', 'zh': '把交易、创世分配和出块人里出现过的地址逐个查余额，不含合约。'}, 'sum'),
     'zcash': ('optin', zcash, 'https://api.zecblock.com/v1/network/supply/transparent-breakdown', {'en': 'post-quantum addresses with a balance', 'zh': '个抗量子地址有余额'}, {'en': 'As stated by ZecBlock; the share is of all ZEC on transparent addresses. Another node gives the same amount of ZEC.', 'zh': '区块链浏览器 ZecBlock 上写的数；占比是占全部透明地址里的 ZEC。ZEC 的总额和另一个节点对得上。'}, 'one'),
     'algorand': ('optin', algorand, 'https://algotables.github.io/quantum/', {'en': 'accounts have signed with Falcon', 'zh': '个账户用 Falcon 签过名'}, {'en': 'Counted by ALGO Tables since 2026-08-22; its number for each day is checked against the chain.', 'zh': 'ALGO Tables 从 2026-08-22 起累计的数；每天的数我们回链上核一遍。'}, 'two'),
@@ -442,7 +445,7 @@ def main():
         data['chains'] = {i: data['chains'][i] for i in C if i in data['chains']}
         for i, c in data['chains'].items():
             c['source_shows_count'] = i not in UNSEEN
-        data.update(checks=CHECK, none=NONE, private=list(PRIVATE))
+        data.update(checks=CHECK, none=NONE, private=list(PRIVATE), counting=[i for i in COUNTING if i not in data['chains']])
         with open(a.out + '.tmp', 'w', encoding='utf-8') as f:
             json.dump(data, f, ensure_ascii=False, indent=1)
             f.write('\n')
