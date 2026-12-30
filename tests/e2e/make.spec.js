@@ -536,7 +536,7 @@ test.describe('/make/: News, Back and the other language (0.7.8 item 13)', () =>
       expect(said.sub, `${f.slug}: the picture`).toContain(day);
       if (f.nd) expect(said.sub, `${f.slug}: a day we only found it on says so`).toMatch(/查到|Found on/);
       else expect(said.text, `${f.slug}: the text`).toContain(day);
-      if (f.news && f.to < 4) expect(said.text.toLowerCase(), `${f.slug}: what happened`).toContain(f.news[lang].slice(1).toLowerCase());
+      if (f.news && f.to < 4) expect(said.text.toLowerCase(), `${f.slug}: what happened`).toContain((zh ? f.news.zh : f.news.en.replace(/ now(?= )/, '')).slice(1).toLowerCase()); // 0.7.60: the date stands before it, so its own "now" is left out
     }
     for (const f of news) {
       expect(ago(f.date), f.slug).toBeLessThan(7);
