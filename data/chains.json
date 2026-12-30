@@ -23960,8 +23960,8 @@
    },
    "agility": "yes",
    "note": {
-    "en": "On 30 December one ML-DSA-65 key was attached to six accounts with a proof instead of an account signature. The project calls the six invalid; it removed the key from them and turned that route off. It is now replacing the proof software (RISC Zero), because a published flaw let false proofs pass; it does not say that this flaw was used. Nothing we read shows the ML-DSA signature itself being broken. At block 9,836,365 four accounts had a post-quantum key on record: three ML-DSA-44, one ML-DSA-65. SLH-DSA-SHAKE-128s keys are accepted too. Falcon here is the original format, not FIPS 206.",
-    "zh": "12 月 30 日，六个账户被挂上同一把 ML-DSA-65 密钥，凭的是一份证明，没有账户签名。项目方认定这六次无效，已把密钥从这些账户上清掉，并关掉这条路。项目方正在更换生成证明的软件 RISC Zero，因为它公布过一个能让假证明通过的漏洞；但没有说这次用的就是它。我们没有看到 ML-DSA 签名本身被破解的证据。到第 9,836,365 个区块，有四个账户登记了抗量子密钥：三个是 ML-DSA-44，一个是 ML-DSA-65。代码也接受 SLH-DSA-SHAKE-128s。这里的 Falcon 是原始格式，不是 FIPS 206。"
+    "en": "On 30 December one ML-DSA-65 key was attached to six accounts with a proof instead of an account signature. The project calls the six invalid; it removed the key from them and turned that route off. The proof software, RISC Zero, had a published flaw that let false proofs pass. Co-founder Jacob Steeves says the evidence strongly points to it (his Discord statement, quoted by Unchained). Nothing we read shows the ML-DSA signature itself being broken. At block 9,836,365 four accounts had a post-quantum key on record: three ML-DSA-44, one ML-DSA-65. SLH-DSA-SHAKE-128s keys are accepted too. Falcon here is the original format, not FIPS 206.",
+    "zh": "12 月 30 日，六个账户被挂上同一把 ML-DSA-65 密钥，凭的是一份证明，没有账户签名。项目方认定这六次无效，已把密钥从这些账户上清掉，并关掉这条路。生成证明的软件 RISC Zero 公布过一个漏洞，能让假证明通过。联合创始人 Jacob Steeves 说，证据强烈指向这个漏洞（他在 Discord 的说明，据 Unchained 引用）。我们没有看到 ML-DSA 签名本身被破解的证据。到第 9,836,365 个区块，有四个账户登记了抗量子密钥：三个是 ML-DSA-44，一个是 ML-DSA-65。代码也接受 SLH-DSA-SHAKE-128s。这里的 Falcon 是原始格式，不是 FIPS 206。"
    },
    "four": {
     "today": {
@@ -23969,8 +23969,8 @@
      "zh": "主网已经恢复。12 月 30 日 06:22（UTC）停在第 9,833,943 个区块，当天 17:33 起，持币人的交易又能进区块。持币人可以选用 ML-DSA-44、ML-DSA-65 或 Falcon 密钥，默认仍是 Sr25519 和 Ed25519。凭助记词生成的证明来换密钥，这条路已经关掉。"
     },
     "watch": {
-     "en": "On 30 December one ML-DSA-65 key was attached to six accounts with a proof instead of an account signature. The project calls the six invalid; it removed the key from them and turned that route off. It is now replacing the proof software (RISC Zero), because a published flaw let false proofs pass; it does not say that this flaw was used. Nothing we read shows the ML-DSA signature itself being broken. At block 9,836,365 four accounts had a post-quantum key on record: three ML-DSA-44, one ML-DSA-65. SLH-DSA-SHAKE-128s keys are accepted too. Falcon here is the original format, not FIPS 206.",
-     "zh": "12 月 30 日，六个账户被挂上同一把 ML-DSA-65 密钥，凭的是一份证明，没有账户签名。项目方认定这六次无效，已把密钥从这些账户上清掉，并关掉这条路。项目方正在更换生成证明的软件 RISC Zero，因为它公布过一个能让假证明通过的漏洞；但没有说这次用的就是它。我们没有看到 ML-DSA 签名本身被破解的证据。到第 9,836,365 个区块，有四个账户登记了抗量子密钥：三个是 ML-DSA-44，一个是 ML-DSA-65。代码也接受 SLH-DSA-SHAKE-128s。这里的 Falcon 是原始格式，不是 FIPS 206。"
+     "en": "On 30 December one ML-DSA-65 key was attached to six accounts with a proof instead of an account signature. The project calls the six invalid; it removed the key from them and turned that route off. The proof software, RISC Zero, had a published flaw that let false proofs pass. Co-founder Jacob Steeves says the evidence strongly points to it (his Discord statement, quoted by Unchained). Nothing we read shows the ML-DSA signature itself being broken. At block 9,836,365 four accounts had a post-quantum key on record: three ML-DSA-44, one ML-DSA-65. SLH-DSA-SHAKE-128s keys are accepted too. Falcon here is the original format, not FIPS 206.",
+     "zh": "12 月 30 日，六个账户被挂上同一把 ML-DSA-65 密钥，凭的是一份证明，没有账户签名。项目方认定这六次无效，已把密钥从这些账户上清掉，并关掉这条路。生成证明的软件 RISC Zero 公布过一个漏洞，能让假证明通过。联合创始人 Jacob Steeves 说，证据强烈指向这个漏洞（他在 Discord 的说明，据 Unchained 引用）。我们没有看到 ML-DSA 签名本身被破解的证据。到第 9,836,365 个区块，有四个账户登记了抗量子密钥：三个是 ML-DSA-44，一个是 ML-DSA-65。代码也接受 SLH-DSA-SHAKE-128s。这里的 Falcon 是原始格式，不是 FIPS 206。"
     },
     "can": {
      "en": "The project's guide says most holders should wait and, for now, keep their recovery phrase offline. A browser extension's JSON backup does not contain it. If you do switch: with the command-line tool btcli you can add an ML-DSA-44 key to an account and keep the address. First remove proxies and finish pending multisig operations, coldkey swaps and limit orders. Never attach a key to a multisig's own address: its members could no longer approve anything. Attaching cannot be undone. For now browser extensions and Ledger cannot sign for the account, and it cannot sign messages that some sites use to check ownership. Do not add --generate-pq: your recovery phrase cannot restore a key made that way. Or create an ML-DSA-65 or Falcon wallet, which extensions and Ledger cannot use until they add support, and move TAO into it. Record the signature type and mode. The same recovery phrase can open a different account if you restore it with a different type or mode. If on-chain governance ever freezes old signatures in an emergency, old keys could no longer move funds. The guide's way out is a proof made from your recovery phrase or btcli wallet file, which gives the account a new key at the same address. That way (btcli wallet migrate --zk) has been turned off since 30 December, and no date for turning it on is given. By default its new key is a rotating classical one, not post-quantum; you have to choose ML-DSA-65.",
@@ -24243,7 +24243,8 @@
       "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9836163",
       "https://github.com/RaoFoundation/subtensor/releases/tag/v606",
       "https://github.com/RaoFoundation/subtensor/blob/f28fe2cc5b6354987f56e90626a4657fb78a03fa/runtime/src/lib.rs#L1708",
-      "https://github.com/RaoFoundation/subtensor/pull/3607"
+      "https://github.com/RaoFoundation/subtensor/pull/3607",
+      "https://unchainedcrypto.com/suspected-exploit-prompts-bittensor-to-halt-its-blockchain/"
      ],
      "verified": true,
      "checked": false,
@@ -24361,7 +24362,8 @@
     "https://github.com/RaoFoundation/subtensor/blob/1291cbb03b1b970f7f95412190b6acfa5a2b7231/common/src/pq_signature.rs#L18",
     "https://discord.com/channels/799672011265015819/830075335084474390/1587718113036738571",
     "https://discord.com/channels/799672011265015819/830075335084474390/1587756142036131851",
-    "https://github.com/RaoFoundation/subtensor/pull/3606"
+    "https://github.com/RaoFoundation/subtensor/pull/3606",
+    "https://unchainedcrypto.com/suspected-exploit-prompts-bittensor-to-halt-its-blockchain/"
    ],
    "network": {
     "probe": {
