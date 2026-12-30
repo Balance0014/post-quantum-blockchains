@@ -998,6 +998,7 @@
   },
   {
    "c": "eth",
+   "many": {"en": "Any 0x… address", "zh": "0x… 开头的都看这里"},
    "pre": {
     "en": "0x…, an ordinary account",
     "zh": "0x…，普通账户"

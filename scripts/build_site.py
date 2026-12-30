@@ -1807,7 +1807,7 @@ def check_table(t, where):
     lead), chain (the mark before them), src (sources after them), sub ({en, zh}, a second line), two ([[heading, words], [heading, words]]: two short lists beside
     each other under them) and id (an anchor for the row; in its first cell)."""
     two = lambda x: isinstance(x, dict) and set(x) == {'en', 'zh'} and x['en'] and x['zh']
-    if not {'cols', 'rows'} <= set(t) <= {'cols', 'rows', 'group', 'mute', 'cls'} or not t['rows'] or not all(map(two, t['cols'])):
+    if not {'cols', 'rows'} <= set(t) <= {'cols', 'rows', 'group', 'mute', 'cls', 'fold'} or not t['rows'] or not all(map(two, t['cols'])):
         sys.exit(f'{where}: a table needs cols and rows, each heading in en and zh')
     # 0.7.56: a column that says the same in every row belongs in the sentence above; one that is nearly all "—" is not a column
     for i, h in enumerate(t['cols']):
@@ -3606,7 +3606,7 @@ def address_page(d, views, lang):
     ranked = lambda rs: sorted((r for r in rs if r['c'] in d['chains']), key=lambda r: pos[d['chains'][r['c']]['id']])
     mk = lambda r: (lambda v: {'t': name(v), 'chain': {'id': v['id'], 'name': name(v), 'icon': v['icon']}})(by[d['chains'][r['c']]['id']])
     tables = {
-        'cov': {'cols': cov['cols'], 'group': True, 'mute': [1, 2, 3], 'cls': 'ad', 'rows': [[dict(mk(r), sub=cov['how'][d['chains'][r['c']]['how']], **({'id': r['id']} if r.get('id') else {})), r['pre'], {'t': r.get('w') or cov['when'][r['when']], **({'sub': r['note']} if r.get('note') else {})},
+        'cov': {'cols': cov['cols'], 'group': True, 'mute': [1, 2, 3], 'cls': 'ad', 'fold': 2, 'rows': [[dict(mk(r), sub=cov['how'][d['chains'][r['c']]['how']], **{k: r[k] for k in ('id', 'many') if r.get(k)}), r['pre'], {'t': r.get('w') or cov['when'][r['when']], **({'sub': r['note']} if r.get('note') else {})},
                                                {'src': r['src']}] for r in ranked(d['rows'])]},
         'asks': {'cols': ['Coin' if lang == 'en' else '币', 'Sent to (each name opens its own page)' if lang == 'en' else '发给谁（点名字看它自己的说明）'], 'group': True, 'mute': [1], 'cls': 'as',
                  'rows': [[mk(r), {'t': (r['t'] + ('：' if lang == 'zh' else ': ') if r.get('t') else '') + r['to'], 'by': r['src']}] for r in ranked(d['asks'])]}}
@@ -4104,15 +4104,15 @@ def answer_pages(views, head, asof, gov=None):
                        'ML-DSA 是 NIST 的 FIPS 204 标准，前身是 CRYSTALS-Dilithium。'},
         'sections': [
             {'id': 'mainnet', 'h': {'en': f'ML-DSA signatures live on mainnet: {len(ml_live)} chains', 'zh': f'主网上已能用 ML-DSA 签名：{len(ml_live)} 条'},
-             'body': [{'table': {'cols': ML_COLS, 'group': True, 'mute': [1, 2, 3, 4], 'cls': 'ml', 'rows': [r for v in ml_live for r in ml_rows(v)]}}]},
+             'body': [{'table': {'cols': ML_COLS, 'group': True, 'mute': [1, 2, 3, 4], 'cls': 'ml', 'fold': 1, 'rows': [r for v in ml_live for r in ml_rows(v)]}}]},
             *([{'id': 'testnet', 'h': {'en': f'ML-DSA on a test network only: {len(ml_test)} chains', 'zh': f'ML-DSA 只在测试网上：{len(ml_test)} 条'},
-                'body': [{'table': {'cols': ML_NOT, 'group': True, 'mute': [1, 2, 3, 4], 'cls': 'ml', 'rows': [r for v in ml_test for r in ml_rows(v)]}}]}] if ml_test else []),
+                'body': [{'table': {'cols': ML_NOT, 'group': True, 'mute': [1, 2, 3, 4], 'cls': 'ml', 'fold': 1, 'rows': [r for v in ml_test for r in ml_rows(v)]}}]}] if ml_test else []),
             {'id': 'proposals', 'h': {'en': f'ML-DSA proposed, in research or verification only: {len(ml_plan)} chains', 'zh': f'ML-DSA 在提案、研究中或只做验证：{len(ml_plan)} 条'},
-             'body': [{'table': {'cols': ML_NOT, 'group': True, 'mute': [1, 2, 3, 4], 'cls': 'ml', 'rows': [r for v in ml_plan for r in ml_rows(v)]}},
+             'body': [{'table': {'cols': ML_NOT, 'group': True, 'mute': [1, 2, 3, 4], 'cls': 'ml', 'fold': 1, 'rows': [r for v in ml_plan for r in ml_rows(v)]}},
                       *([{'p': {'en': '“Verification only”: mainnet checks ML-DSA signatures, in contracts or from other chains; accounts do not sign with it.',
                                 'zh': '「只做验证」指主网能验证 ML-DSA 签名（合约里的或其他链的），账户本身不用它签名。'}}] if any(is_ml(r) and r['role'] == 'verify' for v in ml_plan for r in v['sig_sets']) else [])]},
             *([{'id': 'dilithium-family', 'h': {'en': f'Dilithium-family signatures on mainnet, not shown to be FIPS 204 ML-DSA: {len(ml_pre)} chains', 'zh': f'主网用 Dilithium 系签名，但没有证据表明是 FIPS 204 ML-DSA：{len(ml_pre)} 条'},
-                'body': [{'table': {'cols': ML_COLS, 'group': True, 'mute': [1, 2, 3, 4], 'cls': 'ml', 'rows': [r for v in ml_pre for r in ml_rows(v)]}}]}] if ml_pre else []),
+                'body': [{'table': {'cols': ML_COLS, 'group': True, 'mute': [1, 2, 3, 4], 'cls': 'ml', 'fold': 1, 'rows': [r for v in ml_pre for r in ml_rows(v)]}}]}] if ml_pre else []),
             {'id': 'about-ml-dsa', 'h': {'en': 'What ML-DSA is', 'zh': 'ML-DSA 是什么'},
              'body': [{'p': {'en': 'ML-DSA is a lattice-based signature that NIST published as FIPS 204 in August 2024, in three parameter sets: ML-DSA-44, ML-DSA-65 and ML-DSA-87.',
                              'zh': 'ML-DSA 是基于格的签名，NIST 于 2024 年 8 月发布为 FIPS 204，有三组参数：ML-DSA-44、ML-DSA-65 和 ML-DSA-87。'}},
@@ -4168,7 +4168,7 @@ def answer_pages(views, head, asof, gov=None):
             {'id': 'exposed', 'h': {'en': 'Coins with a public key already on chain', 'zh': '公钥已经公开在链上的币'},
              'tl': {'en': 'Some addresses show their public key only once coins are sent from them; others show it from the start.',
                     'zh': '有些地址转出时才公开公钥，有些从一开始就公开。'},
-             'body': [{'table': {'cols': [{'en': 'Chain', 'zh': '链'}, {'en': 'Coins with a public key on chain', 'zh': '公钥已公开的币'}, {'en': 'Who counted', 'zh': '谁统计的'}, {'en': 'Date', 'zh': '日期'}], 'rows': [exp_row(v) for v in expo]}},
+             'body': [{'table': {'fold': 1, 'cols': [{'en': 'Chain', 'zh': '链'}, {'en': 'Coins with a public key on chain', 'zh': '公钥已公开的币'}, {'en': 'Who counted', 'zh': '谁统计的'}, {'en': 'Date', 'zh': '日期'}], 'rows': [exp_row(v) for v in expo]}},
                       {'p': {'en': 'In the week to 6 December 2026, 341,000 BTC moved off exposed addresses, the largest weekly drop since 2011, mostly exchanges moving cold wallets.', 'zh': '截至 2026-12-06 的一周，34.1 万枚 BTC 从已暴露的地址转走，是 2011 年以来最大的单周降幅，多数是交易所转移冷钱包。'}},
                       {'links': [{'href': 'https://research.glassnode.com/the-week-onchain-week-49-2026/', 'text': {'en': 'Glassnode, week 49', 'zh': 'Glassnode 第 49 周'}}]}]},
             {'id': 'when', 'h': {'en': 'When', 'zh': '什么时候'},

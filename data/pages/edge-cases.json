@@ -28,6 +28,7 @@
    "body": [
     {
      "table": {
+      "fold": 1,
       "cols": [
        {
         "en": "Case",

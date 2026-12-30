@@ -2436,6 +2436,26 @@ a.dz-pl:focus-visible{color:var(--accent-ink);text-decoration-color:currentColor
   .tb-as tr{grid-template-columns:minmax(0,3fr) minmax(0,4fr)}.tb-as td{grid-column:2;align-self:center}
   .tb-ml tr{grid-template-columns:minmax(0,1fr) minmax(min-content,5.6em) 9.2em;column-gap:8px}:lang(zh) .tb-ml tr{grid-template-columns:minmax(0,1fr) 5.1em 8.5em}.tb-q tbody th a{display:inline-block;padding:5px 0}.tb-f tbody :is(th,td)>a{margin-inline:0;padding-inline:0}.tb-ml td{overflow-wrap:break-word}.tb-ml tr:not(.tb-c) td:last-child{grid-column:2/-1;grid-row:1;line-height:32px;text-align:right}.tb-ml tbody th{grid-column:1}.tb-ml th:has(small){grid-column:1/-1;grid-row:1}.tb-ml .tb-c td:first-child{grid-row:1/span 2}.tb-ml .tb-c td:last-child{grid-column:2/-1;grid-row:2;text-align:right}
 }
+.tb-x{display:none}.tb-as .nb-l a{display:inline} /* the bracket stood on a line of its own beside a long link */
+/* 0.7.62: a phone's long table, one line a chain: name and answer; the line is the button, what it opens stands under it */
+@media (max-width:760px){
+  html.js .tb-fold tbody tr{display:grid;grid-template-columns:minmax(6.5em,1fr) fit-content(58%) 16px;gap:0 8px;padding:0;position:relative;align-items:center}
+  html.js .tb-fold tbody tr.tb-c:not(.on),html.js .tb-fold tr:not(.on) td:not(.tb-k),html.js .tb-fold tr:not(.on) small,html.js .tb-fold tr.tb-g:not(.on) td{display:none}
+  html.js .tb-fold tbody th{grid-column:1/-1;grid-row:1;min-height:48px;display:flex;align-items:center;flex-wrap:wrap;gap:0 8px;margin:0;max-width:calc(100% - 24px)}
+  html.js .tb-fold tr:not(.tb-g):not(.tb-c) th{grid-column:1}html.js .tb-fold tbody th>a::after{content:none}html.js .tb-fold tbody th>a{min-height:32px;margin:0;padding:0}
+  html.js .tb-x{display:flex;align-items:center;justify-content:flex-end;gap:8px;position:absolute;inset:0 0 auto;height:100%;min-height:48px;width:100%;padding:0;border:0;background:none;color:var(--ink-2);font:inherit;cursor:pointer;z-index:1}
+  html.js tr.on .tb-x{height:48px}html.js .tb-x>span{margin-left:auto}html.js .tb-x .chev{flex:none;width:16px;margin:0;color:var(--ink-3);transition:transform var(--d-2,.18s)}html.js tr.on .tb-x .chev{transform:rotate(180deg)}
+  html.js .tb-fold td.tb-k,html.js .tb-fold td.tb-k>div{display:contents}html.js .tb-fold td.tb-k::before{content:none}
+  html.js .tb-fold tr:not(.tb-g):not(.tb-c) .tb-a{grid-column:2;grid-row:1;text-align:right;color:var(--ink-2)}html.js .tb-fold :is(.tb-g,.tb-c) .tb-a{grid-column:2/-1;color:var(--ink)}
+  html.js .tb-fold tr.on :is(td:not(.tb-k),small){grid-column:1/-1}html.js .tb-f2 tr.on:is(.tb-g,.tb-c) td:nth-child(2):not(.tb-k),html.js .tb-f2 tr.on.tb-c td:first-of-type:not(.tb-k){grid-column:1}
+  html.js .tb-fold tbody tr>td:is(:first-child,:last-child):not(.tb-k){grid-row:auto;text-align:left;line-height:inherit}html.js .tb-fold tbody tr>td:last-child:not(.tb-k){grid-column:1/-1}html.js .tb-f1 :is(.tb-g,.tb-c) .tb-a{grid-column:1/-1}
+  html.js .gl-t tr{position:relative}html.js .gl-t tr:not(.on) td{display:none}html.js .dz-fo{position:relative}html.js .dz-fo>.k{min-height:44px;display:flex;align-items:center}html.js .dz-fo:not(.on)>:not(.k,.tb-x){display:none}html.js :is(.gl-t tr,.dz-fo).on>.tb-x,html.js .gl-t tr.on .tb-x{height:48px}
+  html.js .ld-it:not([open]) .ld-it-w{display:none}
+  html.js .tb-fold tr.on{padding-bottom:12px}html.js .tb-fold td[data-f]::before{content:attr(data-f);margin-right:8px}html.js .tb-f2 :is(.tb-g,.tb-c) td:nth-child(2)::before,html.js .tb-f2 .tb-c td:first-child::before{content:none}
+  html.js .tb-fold td[data-f]>div{display:inline}html.js .tb-fold::before{content:attr(data-h);display:block;padding:0 24px 8px 0;text-align:right;font-size:var(--t-sm);color:var(--ink-3)}html.js .tb-fold tbody tr:first-child{border-top:1px solid var(--line-2)}
+  html.js .tb-fold tr.on:is(.tb-g,.tb-c)+.tb-c.on{padding-top:12px;border-top:1px solid var(--line)}
+  html.js .gl-t tr{padding:0 14px;border-width:1px 0 0;border-radius:0;background:none}html.js .gl-t tr+tr{margin:0}html.js .gl-t th{display:flex;align-items:center;min-height:48px;padding:0 24px 0 0}html.js .gl-t tr.on td{padding:0 0 12px}
+}
 /* a coin and the two answers about it (the privacy coins); lines that are each about one chain, its mark in the place of the bullet */
 .qa-coin{display:grid;grid-template-columns:minmax(0,24fr) minmax(0,76fr);gap:12px 16px;padding:16px 24px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface)}
 /* 0.7.32: with the larger type the phone home page keeps to eight screens: four native chains there, all of them one tap away ("See all"); figures and set names in the scheme table stay whole */
