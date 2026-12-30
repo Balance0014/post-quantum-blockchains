@@ -2364,7 +2364,8 @@ function activeHTML() {
   for (const k of [...KEYS, "q"]) {
     const v = k === "q" ? state.q.trim() : state[k];
     if (v == null || v === "") continue;
-    const text = `${L(LAB[k])}${CO()}${fLabel(k, v)}`;
+    const max = k !== "q" ? 99 : isAddr(v) ? 4 : 24; /* a pasted address is not repeated, and a long text does not widen the page */
+    const text = `${L(LAB[k])}${CO()}${fLabel(k, k === "q" && [...v].length > max ? [...v].slice(0, max).join("") + "…" : v)}`;
     chips.push(`<button type="button" class="fchip" data-unset="${k}" aria-label="${esc(L("remove")(text))}">${esc(text)}<span class="x" aria-hidden="true">×</span></button>`);
   }
   return chips.length ? chips.join("") + `<button type="button" class="link-btn" data-clear>${esc(L("clear_all"))}</button>` : "";
@@ -4190,7 +4191,7 @@ function renderChain() {
     const m = s.url.match(/\/web\/(\d{4})(\d{2})(\d{2})/); /* two copies of the same kind: told apart by the date they were archived */
     return m ? `${n} · ${fmtDate(`${m[1]}-${m[2]}-${m[3]}`)}` : n; };
   /* 0.7.60: a row says what it proves; at its end who wrote it, never "web page" (scripts/proves.py). Sources with no words yet stand together, by who wrote them */
-  const srcA = (s, t) => `<a href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(arch(s) ? archName(s) : (s.label && typeof s.label === "object" ? T(s.label) : s.label) || srcShort(s.url))}">${esc(T(s.who))}\u00a0↗${t ? `<span class="sr"> ${esc(t)}</span>` : ""}</a>${s.arc ? ` <span class="arc-c">${arcLink(s.arc)}</span>` : ""}`;
+  const srcA = (s, t) => `<a href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(arch(s) ? archName(s) : (s.label && typeof s.label === "object" ? T(s.label) : s.label) || srcShort(s.url)).replace(/^\w+$/, (w) => (lang === "zh" ? `「${w}」` : w))}">${esc(T(s.who))}\u00a0↗${t ? `<span class="sr"> ${esc(t.replace(/[。.；;，,]\s*$/, ""))}</span>` : ""}</a>${s.arc ? ` <span class="arc-c">${arcLink(s.arc)}</span>` : ""}`;
   const pv = c.proves || [], srcRows = (g) => pv.filter((r) => r.g === g && r.en).map((r) => `<li><span class="pv-t">${esc(T(r))}</span><span class="pv-w">${r.u.map((k) => srcA(srcs[k], T(r))).join(" ")}</span></li>`).join("");
   const bare = pv.filter((r) => !r.en).flatMap((r) => r.u), kinds2 = new Map(); bare.forEach((k) => { const w = T(srcs[k].who); kinds2.set(w, [...(kinds2.get(w) || []), k]); });
   const bareList = kinds2.size ? `${[...kinds2].map(([w, ks]) => `<li class="pv-b"><span class="pv-t">${esc(w)}</span><span class="pv-w">${ks.map((k) => { const s = srcs[k], n = arch(s) ? archName(s) : (s.label && typeof s.label === "object" ? T(s.label) : s.label) || srcShort(s.url); return `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(n)}\u00a0↗</a>${s.arc ? ` <span class="arc-c">${arcLink(s.arc)}</span>` : ""}`; }).join(" ")}</span></li>`).join("")}` : "";
@@ -4381,7 +4382,7 @@ function communityBlock(c) {
   const zh = lang === "zh", md = (d) => (zh ? d.slice(5) : fmtDate(d).replace(/ \d{4}$/, "")), how = info(L("xc_note")(fmtDate(x.end)), L("xc_how")), all = L("xc_all")(N0(x.n), x.days);
   const head = `<h2 id="d-x-h">${esc(L("xt_h_comm"))}${how}</h2>`, wrap = (b) => `<section class="dsec xcb" id="d-x" aria-labelledby="d-x-h">${head}${b}</section>`;
   if (!q) return wrap(`<p class="xc-few">${esc(all)}</p>`); /* its own name is a quantum word (QuantumCoin): no second count */
-  if (q.n < XC_FEW) return wrap(`<p class="xc-few">${esc(q.n ? L("xc_few")(N0(q.n), q.days) : L("xc_zero")(q.days))} ${esc(all)}</p>`);
+  if (q.n < XC_FEW) return wrap(`<p class="xc-few">${esc(q.n ? L("xc_few")(N0(q.n), q.days) : L("xc_zero")(q.days))}${lang === "zh" ? "" : " "}${esc(all)}</p>`);
   const ch = q.pct != null ? `${q.dir === "up" ? "↑" : "↓"} ${q.pct}% ${L("xc_vs")}` : q.prev != null ? L("xc_prev")(N0(q.prev)) : "";
   const k = (n, t) => `<div><b>${esc(n)}</b><span>${esc(t)}</span></div>`;
   const nums = k(N0(q.n), L("xc_k_n")(q.days) + (ch ? ` · ${ch}` : "")) + (q.rank ? k(L("xc_rank")(q.rank), L("xc_k_r")(q.of)) : "") + (q.share != null ? k(`${q.share < 10 ? q.share : Math.round(q.share)}%`, L("xc_k_s")(q.mid)) : "");

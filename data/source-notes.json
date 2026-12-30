@@ -1078,7 +1078,7 @@
   "https://github.com/neptuneprivacy/xnt-core/blob/main/xnt-core/src/state/wallet/address/viewing_address.rs": {
    "g": "sig",
    "en": "Code that derives viewing addresses",
-   "zh": "Viewing 地址怎么算的代码"
+   "zh": "查看地址怎么算的代码"
   },
   "https://leviathandev.neptune.io/docs/build/clients/rust-client/cli/": {
    "g": "use",
@@ -1549,7 +1549,7 @@
   "https://docs.waves.tech/en/blockchain/transaction/transaction-proof": {
    "g": "use",
    "en": "Signatures in proofs authorize transactions",
-   "zh": "交易靠 proofs 里的签名授权"
+   "zh": "交易靠证明字段（proofs）里的签名授权"
   },
   "https://docs.waves.tech/en/blockchain/blockchain-network/": {
    "g": "base",
@@ -1639,13 +1639,13 @@
   },
   "https://lcd.secret.mainnet.secret3.dev/cosmos/auth/v1beta1/params": {
    "g": "sig",
-   "en": "Mainnet lists ed25519, secp256k1 costs",
-   "zh": "主网账户参数只列 ed25519 和 secp256k1"
+   "en": "Mainnet lists Ed25519, secp256k1 costs",
+   "zh": "主网账户参数只列 Ed25519 和 secp256k1"
   },
   "https://lcd.secret.mainnet.secret3.dev/cosmos/consensus/v1/params": {
    "g": "sig",
-   "en": "Mainnet validators use ed25519 keys",
-   "zh": "主网验证者只用 ed25519 密钥"
+   "en": "Mainnet validators use Ed25519 keys",
+   "zh": "主网验证者只用 Ed25519 密钥"
   },
   "https://github.com/SecretFoundation/docs/blob/6ed4f467c782078370466610487c4b6ee58e1eb8/introduction/secret-network-techstack/privacy-technology/encryption-key-management/key-derivation-and-encryption-techniques.md#elliptic-curve-diffie-hellman": {
    "g": "sig",
@@ -1676,8 +1676,8 @@
   },
   "https://api.dukong.mantrachain.io/cosmos/auth/v1beta1/params": {
    "g": "sig",
-   "en": "Testnet lists ed25519, secp256k1 costs",
-   "zh": "测试网账户参数只列 ed25519 和 secp256k1"
+   "en": "Testnet lists Ed25519, secp256k1 costs",
+   "zh": "测试网账户参数只列 Ed25519 和 secp256k1"
   }
  },
  "lmeow": {

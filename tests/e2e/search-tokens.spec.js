@@ -87,6 +87,18 @@ test.describe('Search: tokens and near misses', () => {
     await expect(nf.locator('.nf-r a')).toHaveAttribute('href', /quantum-address-check\/$/);
   });
 
+  /* 12-30: an address pasted into the list's box stood whole in the chip above it and made a phone's page 1,400 px wider; a long word did the same in the Updates search */
+  test('a very long text in any search box leaves the page as wide as the screen, and an address is not repeated', async ({ page, u }) => {
+    for (const [at, box] of [['', '#q'], ['changes/', '#nw-q'], ['attention/', '#nw-q'], ['no-such-page/', '.nf-l:not([hidden]) .nf-q input']]) {
+      await page.goto(u(at)); const q = page.locator(box);
+      for (const text of ['0x' + 'ab12'.repeat(10), 'a'.repeat(300)]) {
+        await q.fill(text); await page.waitForTimeout(500);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), at + text.slice(0, 6)).toBeLessThanOrEqual(0);
+      }
+      if (!at) { await q.fill('0x' + 'ab12'.repeat(10)); await expect(page.locator('#active .fchip')).toHaveCount(1); await expect(page.locator('#active')).not.toContainText('ab12ab12'); }
+    }
+  });
+
   test('a name that is only near another coin\'s is said to have no page before the guess', async ({ page, u, lang }) => {
     const no = lang === 'zh' ? '本站没有「QOM」的页面' : 'We have no page for “QOM”';
     await page.goto(u(''));
