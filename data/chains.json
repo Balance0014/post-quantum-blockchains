@@ -17417,8 +17417,8 @@
    ],
    "migration": {
     "value": "testnet",
-    "en": "On testnet 14, test coins can be sent to a script address that asks for a hash-based signature. On mainnet there is no such address yet.",
-    "zh": "在测试网 14 上，可以把测试币转到要求哈希签名的脚本地址。主网还没有这种地址。",
+    "en": "On testnet 14, test coins can be sent to a script address that asks for a hash-based signature. Mainnet has no built-in support for this; developers have only unaudited prototypes.",
+    "zh": "在测试网 14 上，可以把测试币转到要求哈希签名的脚本地址。主网没有内建支持，开发者只有未审计的原型。",
     "source_url": "https://github.com/kaspanet/rusty-kaspa/blob/tn14/docs/testnet14.md",
     "grade": "primary",
     "date": "2026-12-25"
@@ -24411,7 +24411,7 @@
      "zh": "CRO 在两条链上使用。Cronos POS 链计划在主网第 33,820,000 个区块加入 ML-DSA-65 账户。Cronos（EVM）的代码里只有验证者密钥，没有打开；账户要等以太坊的 EIP-8141，没有日期。"
     },
     "can": {
-     "en": "Nothing to do now. Existing Cronos POS Chain accounts keep their current signature; the new key needs a new account.",
+     "en": "Nothing to do now. Existing Cronos POS Chain accounts keep classical signatures; using the new keys takes a new account.",
      "zh": "现在什么都不用做。Cronos POS 链的现有账户照旧用传统签名；要用新密钥，得开新账户。"
     },
     "next": {
@@ -48677,7 +48677,7 @@
    "stage": 2,
    "stage_basis": {
     "en": "TIP-1190 (SLH-DSA-SHAKE-128s) and TIP-1193 (ML-DSA-65) are merged but on no network yet. Tempo targets testnet on 7 January, mainnet on 12 January 2027; existing accounts keep their address.",
-    "zh": "TIP-1190（SLH-DSA-SHAKE-128s）和 TIP-1193（ML-DSA-65）已合并，目前没有任何网络启用。Tempo 的目标：测试网 2027-01-07，主网 2027-01-12；现有账户地址不变。"
+    "zh": "TIP-1190（SLH-DSA-SHAKE-128s）和 TIP-1193（ML-DSA-65）已合并，目前没有任何网络启用。Tempo 的目标是 2027-01-07 先上测试网、2027-01-12 再上主网；现有账户地址不变。"
    },
    "algo": {
     "en": "Merged, not yet switched on: ML-DSA-65 (FIPS 204) and SLH-DSA-SHAKE-128s (FIPS 205) account keys",

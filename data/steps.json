@@ -1173,7 +1173,7 @@
    "now": {
     "date": "2026-12-21",
     "url": "https://testnet-croeseid-4.crypto.org:1317/cosmos/auth/v1beta1/params",
-    "en": "Accounts can use ML-DSA-65 keys, only on the public testnet of Cronos POS Chain; its mainnet targets 12 January 2027. Existing accounts keep their current signature; the new key needs a new account. Cronos (EVM) has no date.",
+    "en": "Accounts can use ML-DSA-65 keys, only on the public testnet of Cronos POS Chain; its mainnet targets 12 January 2027. Existing accounts keep classical signatures; using the new keys takes a new account. Cronos (EVM) has no date.",
     "zh": "账户能用 ML-DSA-65 密钥，只限 Cronos POS 链的公开测试网；这条链的主网目标是 2027-01-12。现有账户照旧用传统签名，要用新密钥得开新账户。Cronos（EVM）没有日期。"
    },
    "targets": [
