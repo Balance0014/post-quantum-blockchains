@@ -25,7 +25,7 @@ for (let part = 0; part < PARTS; part++) {
     for (const p of list) {
       if (!p.includes('?') && !fs.existsSync(`${SITE}/${u(p)}index.html`)) continue; // a page made in one language
       await page.goto(u(p));
-      await page.waitForTimeout(400);
+      await page.waitForTimeout(400); await expect.poll(() => page.evaluate(() => window.__wide.n), `/${u(p)}: frames drawn`).toBeGreaterThan(3);
       const w = await page.evaluate(() => window.__wide);
       expect(w.n, `/${u(p)}: frames looked at`).toBeGreaterThan(3);
       if (w.max > 1) bad.push(`/${u(p)}: ${w.max}px too wide, ${w.at} ms after it was opened ${w.who}`);

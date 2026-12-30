@@ -185,7 +185,7 @@ test.describe('Search from anywhere', () => {
     const vw = await page.evaluate(() => innerWidth), r = await page.locator('#fd .fd-box').boundingBox();
     expect(r.x).toBe(0);
     expect(Math.round(r.width)).toBe(vw);
-    expect(r.y).toBe(0);
+    await expect.poll(async () => (await page.locator('#fd .fd-box').boundingBox()).y, 'it has come down').toBe(0);
     await expect(page.locator('#fd-q')).toBeFocused(); // focus is what raises the keyboard
     for (const sel of ['#fd .fd-x', '#fd-q', '#fd-l [role=option]']) {
       const b = await page.locator(sel).first().boundingBox();

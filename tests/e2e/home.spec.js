@@ -1,5 +1,5 @@
 // The home page: every control, in each language, on desktop and phone.
-const { test, expect, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks, SORTS, pickSort, flipTheme, onPageClock } = require('./helpers');
+const { test, expect, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks, SORTS, pickSort, flipTheme } = require('./helpers');
 
 const rows = (page) => page.locator('#tbody tr.row');
 const hash = (page) => decodeURIComponent(new URL(page.url()).hash);
@@ -550,7 +550,7 @@ test.describe('Home', () => {
        (WebKit lets a running smooth scroll win over a scroll made from a script) */
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.locator('.hero .sst-k').nth(3).click();
-    await page.waitForTimeout(150);
+    await expect.poll(() => page.evaluate(() => window.scrollY), 'the page went to the table').toBeGreaterThan(100); await page.waitForTimeout(150);
     /* the reader takes over (a wheel turn or a touch) and goes back to the top of the page */
     await page.evaluate((k) => { window.dispatchEvent(new Event(k)); window.scrollTo(0, 0); }, phone ? 'touchstart' : 'wheel');
     await page.waitForTimeout(1300);
@@ -698,7 +698,7 @@ test.describe('Back to top', () => {
       await expect(b).toBeHidden();
       await page.evaluate(() => scrollTo(0, innerHeight * 1.5));
       if (phone) {
-        await onPageClock(page, 150); // the page has drawn this scroll: with no frame between the two it sees only one, downwards (12-30)
+        await page.waitForTimeout(150); // (the page has drawn this scroll by then: with no frame between the two it sees only one, downwards. 12-30)
         await expect(b, 'hidden while reading down').toBeHidden();
         await page.evaluate(() => scrollTo(0, innerHeight * 1.2));
       }
