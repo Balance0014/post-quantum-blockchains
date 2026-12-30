@@ -175,11 +175,11 @@ class Page(unittest.TestCase):
         en, zh = text('chains/raqcoin/index.html'), text('zh/chains/raqcoin/index.html')
         # 0.7.60: the block counts the posts about the chain and quantum, one bar a day; all posts that name it are one sentence under it
         self.assertIn('Posts on X about it and quantum', en)
-        self.assertRegex(en, r'14\s+posts in the last 7 days · ↓ 50% vs last week')
+        self.assertRegex(en, r'14\s+posts, 15 Dec to 21 Dec · ↓ 50% vs last week')
         self.assertRegex(en, r'10%\s+of its posts are about quantum')
-        self.assertIn('All posts that name it, last 7 days: 140.', en)
-        self.assertIn('14近7天的帖数·↓50%比上周', re.sub(r'\s+', '', zh))
-        self.assertIn('近 7 天提到它的帖一共 140 条。', zh)
+        self.assertIn('All posts that name it, 15 Dec to 21 Dec: 140.', en)
+        self.assertIn('1412-15至12-21的帖数·↓50%比上周', re.sub(r'\s+', '', zh))
+        self.assertIn('12-15 至 12-21，提到它的帖一共 140 条。', zh)
         raw = (self.site / 'chains/raqcoin/index.html').read_text(encoding='utf-8')
         bars = re.findall(r'<rect class="xcbar[^"]*"[^>]* height="([\d.]+)"', raw)
         self.assertEqual(len(bars), 14)  # one a day, the week before at twice the height

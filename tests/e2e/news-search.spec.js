@@ -85,7 +85,7 @@ test('How many addresses: the number of the file, its day, a source and how far 
   const doc = await (await request.get('data/usage.json')).json(), no = (n) => n.toLocaleString('en-US');
   for (const id of ['raqcoin', 'zcash', 'nexus', 'algorand', 'bittensor']) { const x = doc.chains[id]; await page.goto(u(`chains/${id}/`)); const b = page.locator('#ha-use');
     await expect(b.locator('.us-n b'), id).toHaveText(no(x.count)); await expect(b.locator('.us-n')).toContainText(x.what[lang].split(' ')[0]);
-    expect((await b.innerText()).replace(/[\s\u2060]+/g, ''), id).toContain(doc.checks[x.check][lang].replace(/\s+/g, '')); await expect(b.locator(`a[href="${x.source}"]`)).toBeVisible();
+    expect((await b.innerText()).replace(/[\s\u2060]+/g, ''), id).toContain(doc.checks[x.check][lang].replace(/\s+/g, '')); await expect(b.locator(`a[href="${x.source}"]`)).toHaveCount(x.source_shows_count ? 1 : 0); /* a source is linked only where a reader finds the same number on it */
     await expect(b.locator('svg[role=img]')).toHaveCount(x.history.length >= 14 ? 1 : 0); expect(await noSideScroll(page), id).toBe(true); }
   if (doc.chains.midstate.tip) { await page.goto(u('quantum-resistant-blockchains/')); await expect(page.locator('.us-l li', { hasText: 'Midstate' })).toContainText(doc.chains.midstate.tip[lang]); }
   await page.goto(u('chains/abelian/')); await expect(page.locator('#ha-use')).toContainText(lang === 'zh' ? '隐私链，地址不公开' : 'Private by design');

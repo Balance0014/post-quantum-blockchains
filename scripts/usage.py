@@ -371,7 +371,9 @@ def starknet():
 
 
 HOLD = {'en': 'addresses with a balance', 'zh': '个地址有余额'}
-SW = {'en': 'addresses have switched', 'zh': '个地址已换成抗量子签名'}
+REG = {'en': 'accounts have registered a post-quantum key', 'zh': '个账户登记了抗量子密钥'}
+# These sources answer a program, but no page of theirs shows a reader this number, so the page says how we count and links no source.
+UNSEEN = ('btx', 'quantumcoin', 'quantaureum', 'verona', 'bittensor')
 # How far a number was checked. Fixed words, one per chain, shown with the number.
 TIP = {'midstate': {'en': 'each address is used once', 'zh': '地址用一次就换'}}  # shown under the name in the list, where `how` is not
 CHECK = {
@@ -408,7 +410,7 @@ C = {  # id: (kind, reader, a page where a reader finds the same number, what is
     'aere-network': ('optin', aere, 'https://explorer.aere.network/block/19900028', {'en': 'addresses have signed with ML-DSA', 'zh': '个地址用 ML-DSA 签过交易'}, {'en': 'Every transaction since it became possible on 2026-09-23.', 'zh': '从 2026-09-23 开通起，每一笔交易都读过。'}, 'chain'),
     'verona': ('optin', verona, 'https://api.xion-mainnet-1.burnt.com/cosmos/base/tendermint/v1beta1/blocks/latest', {'en': 'accounts have signed with ML-DSA-65', 'zh': '个账户用 ML-DSA-65 签过交易'}, {'en': 'Every transaction since it became possible on 2026-10-28.', 'zh': '从 2026-10-28 开通起，每一笔交易都读过。'}, 'chain'),
     'starknet': ('optin', starknet, 'https://voyager.online/class/0xa60c75061c9650d7f15e11e1bb687917da5bddf23a36eeddee24b2611d6754', {'en': 'accounts run a post-quantum account contract', 'zh': '个账户用的是抗量子账户合约'}, {'en': 'New and upgraded accounts are found by their events, then each is asked which contract it runs. Not checked: how many hold coins or are developer tests.', 'zh': '从链上事件找出新开和换过合约的账户，再逐个问它现在用哪份合约。没核有多少里面有币、多少是开发者测试用的。'}, 'chain'),
-    'bittensor': ('optin', bittensor, 'https://archive.chain.opentensor.ai', SW, {'en': 'The on-chain registry, at the newest final block.', 'zh': '最新确认区块里的链上登记表。'}, 'chain'),
+    'bittensor': ('optin', bittensor, 'https://archive.chain.opentensor.ai', REG, {'en': 'The on-chain registry, at the newest final block.', 'zh': '最新确认区块里的链上登记表。'}, 'chain'),
 }
 
 
@@ -438,6 +440,8 @@ def main():
     def save():  # after every chain, so a run that is cut off keeps what it read
         data['checked_at_utc'] = NOW().strftime('%Y-%m-%dT%H:%M:%SZ')
         data['chains'] = {i: data['chains'][i] for i in C if i in data['chains']}
+        for i, c in data['chains'].items():
+            c['source_shows_count'] = i not in UNSEEN
         data.update(checks=CHECK, none=NONE, private=list(PRIVATE))
         with open(a.out + '.tmp', 'w', encoding='utf-8') as f:
             json.dump(data, f, ensure_ascii=False, indent=1)

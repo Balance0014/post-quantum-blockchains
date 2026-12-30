@@ -1652,6 +1652,7 @@
    ".chains.*.second.count",
    ".chains.*.second.source",
    ".chains.*.source",
+   ".chains.*.source_shows_count",
    ".chains.*.tip",
    ".chains.*.tip.en",
    ".chains.*.tip.zh",
