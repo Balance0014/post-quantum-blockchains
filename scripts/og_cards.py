@@ -7,7 +7,8 @@ Then (12-10) it adds ?v=<hash of the drawn card> to each page's og:image and twi
 when the card's own pixels do, and serves every card address published before (data/og-published.json, scripts/og_published.py).
 The same run draws the news moment's ready images (flash/<lang>/<chain>-<date>-x.png and -tg.png, requirement §8) and the
 post-quantum progress board (board/en.png and board/zh.png, 0.7.32), and the charts the share menus offer (charts/C01.png, ...)
-when the current data version keeps no pictures in the repository (docs/archive.md).
+when the current data version keeps no pictures in the repository (docs/archive.md), and every chart as readers have it on the screen, by night and
+by day and in each range (shots/C03-m3-dark.png, ...), which the Share panels give.
 
 Usage: python3 -B scripts/og_cards.py <built site folder>
 Needs Node 22 or newer and Chrome (CHROME=path, else the usual install). The cards are never committed."""
@@ -52,6 +53,9 @@ def main():
     if doc.get('charts'):
         import archive
         archive.draw_charts(site, doc['charts']['version'], doc['charts']['files'])
+    if doc.get('seen'):
+        import archive
+        archive.draw_seen(site, doc['seen'])
     files = [site / j['file'] for j in jobs]
     raw = sum(f.stat().st_size for f in files)
     if shutil.which('pngquant'):  # 256-colour PNG: the cards are flat colour and text, so they look the same at a third of the size

@@ -832,12 +832,9 @@ test.describe('Sharing and citing', () => {
       // no share card or "other formats" in any share menu (0.7.3); since 0.7.6 (专页 12-10) each chart's menu offers the chart
       // itself as PNG and SVG, one row, and nothing else as an image
       await expect(page.locator('.share-pop img:not(.sp-img img), .share-pop .sp-card, .share-pop .sp-more')).toHaveCount(0); // 0.7.13: the one picture is the panel's own, the image that goes out
-      // fig-stages (C01) draws which chains are in the top: after the daily ranks move a coin in or out, the build leaves its
-      // PNG and SVG out until the next data version (scripts/archive.py), so that one chart may offer the CSV only
-      const c01wait = p === '' && (await page.locator('#fig-stages .share-pop .sp-dl a[href$=".png"]').count()) === 0;
-      const ni = n - (c01wait ? 1 : 0);
-      await expect(page.locator('figure.fig .share-pop .sp-dl a[href$=".png"]')).toHaveCount(ni);
-      await expect(page.locator('figure.fig .share-pop .sp-dl a[href$=".svg"]')).toHaveCount(ni);
+      // 0.7.58: drawn from the site at every deploy, so no chart waits for the next data version any more (C01 did when the daily ranks moved a coin)
+      await expect(page.locator('figure.fig .share-pop .sp-dl a[href$=".png"]')).toHaveCount(n);
+      await expect(page.locator('figure.fig .share-pop .sp-dl a[href$=".svg"]')).toHaveCount(n);
       await expect(page.locator('.share-pop :not(.sp-dl) > a[href$=".png"], .share-pop :not(.sp-dl) > a[href$=".svg"]')).toHaveCount(0);
       // one menu, one order on every chart (专页 12-10; 0.7.13): share targets, a divider, the ready-made text and link (a small row), one Download group
       // (PNG, SVG, CSV), then Cite
@@ -846,7 +843,6 @@ test.describe('Sharing and citing', () => {
           : e.matches('.sp-dlg') ? `download:${[...e.querySelectorAll('.sp-dl a')].map((a) => a.textContent.trim()).join(',')}` : e.matches('.sp-cite') ? 'cite' : 'other')
         .filter((k) => k !== 'other').join(' > ')));
       const want = Array(n).fill('targets > divider > link > download:PNG,SVG,CSV > cite');
-      if (c01wait) want[0] = 'targets > divider > link > download:CSV > cite';
       expect(orders).toEqual(want);
     }
     // the attention chart offers its image in the same order

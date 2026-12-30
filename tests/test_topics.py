@@ -1,7 +1,8 @@
-"""/topics/ (0.7.56): the pages that answer one question stand in one table, not in the menu.
+"""/topics/ (0.7.56): the pages that answer one question stand on one page, as cards with a cover (0.7.58), not in the menu.
 
-The menu keeps the same number of entries whatever pages are added; a page with `topic` has a row on /topics/ and a link back to it, and is
+The menu keeps the same number of entries whatever pages are added; a page with `topic` has a card on /topics/ and a link back to it, and is
 never an entry of its own. The words of every menu entry and footer link share a word with the heading of the page they open."""
+import json
 import re
 import sys
 import unittest
@@ -13,6 +14,7 @@ import built  # tests/built.py: the one built site
 from test_menu_titles import ROOT_PATH, menu, text
 
 import build_site as B
+import covers
 
 ENTRIES = 13  # of the menu, on every page and in both languages; one more needs a reason, and usually a row on /topics/ instead
 # a link whose words share none with its heading on purpose
@@ -38,13 +40,41 @@ class Topics(unittest.TestCase):
         self.assertEqual(self.pages, set(B.ANSWER_SLUGS))
         for pre in ('', 'zh/'):
             entries, h = {p.strip('/') for p, _ in menu(self.read(pre))}, self.read(pre + 'topics')
-            rows = re.findall(r'<th role="rowheader" scope="row"><a href="' + ROOT_PATH + re.escape(pre) + r'([a-z0-9-]+)/"', h)
-            self.assertEqual(sorted(rows), sorted(self.pages), pre)
+            rows = re.findall(r'<a class="tpc-a" href="' + ROOT_PATH + re.escape(pre) + r'([a-z0-9-]+)/">', h)
+            self.assertEqual(rows, list(covers.COVERS), pre)
+            self.assertEqual(set(rows), self.pages, pre)
             self.assertFalse(self.pages & entries)
             foot = h[h.index('id="foot"'):]
             for slug in self.pages:
                 self.assertIn(f'{pre}{slug}/"', foot, f'the footer keeps /{slug}/')
                 self.assertIn(f'<div class="crumb"><a href="{ROOT_PATH}{pre}topics/">', self.read(pre + slug))
+
+    def test_every_topic_has_a_cover(self):
+        """The same drawing on its card and at the head of its page; in the site's own colours, so it follows day and night; a topic without one stops the build."""
+        cv = lambda h: re.findall(r'<svg class="tp-cv".*?</svg>', h, re.S)
+        for pre in ('', 'zh/'):
+            cards = cv(self.read(pre + 'topics'))
+            self.assertEqual(len(cards), len(self.pages))
+            for slug, card in zip(covers.COVERS, cards):
+                self.assertEqual(cv(self.read(pre + slug)), [card], f'{pre}{slug}')
+                self.assertFalse(re.findall(r'(?:fill|stroke|stop-color)="#(?!fff")[0-9a-f]+"', card), f'{pre}{slug}: a colour that stays the same at night')
+                self.assertNotIn('%BASE%', card)
+        with self.assertRaises(SystemExit):
+            covers.cover({'slug': 'a-new-topic'}, [])
+
+    def test_the_numbers_on_the_covers_are_the_data_s(self):
+        load = lambda f: json.loads((B.ROOT / 'data' / f).read_text(encoding='utf-8'))
+        h = self.read('topics')
+        cards = dict(zip(covers.COVERS, re.findall(r'<svg class="tp-cv".*?</svg>', h, re.S)))
+        chains = load('chains.json')
+        chains = chains['chains'] if isinstance(chains, dict) else chains
+        self.assertEqual(cards['quantum-resistant-blockchains'].count('fill="#fff" stroke'), sum(1 for c in chains if c['stage'] >= 4))
+        share = re.search(r'\(([\d.]+)%', next(c for c in chains if c['id'] == 'bitcoin')['exposure']['figure'])[1]
+        self.assertIn(f'>{share}%<', cards['quantum-threat'])
+        self.assertEqual(re.search(r'<g fill="var\(--accent\)">(.*?)</g>', cards['quantum-threat'])[1].count('<circle'), round(float(share) * 2))
+        size = {p['name']: p['public_key_bytes'] + p['signature_bytes'] for p in load('signature-sizes.json')['parameters']}
+        for n in ('Ed25519', 'ML-DSA-44'):
+            self.assertRegex(cards['ml-dsa'], re.escape(n) + r'</text><text[^>]*>' + f'{size[n]:,} bytes<')
 
     def test_a_link_and_its_page_share_a_word(self):
         """What the footer calls a page is what the page calls itself: at least one content word (two Chinese characters) in common."""

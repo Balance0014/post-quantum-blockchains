@@ -12,6 +12,8 @@ const TEXT = ['about/', 'disclaimer/', 'method/', 'data/', 'edge-cases/', 'listi
 const noList = async (page, p) => { if (await page.locator('nav.toc').count()) return false; expect(await page.locator('#app article h2[id]').count(), `/${p}: a page with more chapters has the list`).toBeLessThan(4); return true; };
 const CHAINS = ['chains/bitcoin/', 'chains/ethereum/', 'chains/solana/', 'chains/whitechain/'];
 const READ = 680;
+const ART = ['quantum-threat/', 'did-ai-break-bitcoin/', 'ml-dsa/', 'ethereum-layer-2/', 'quantum-resistant-privacy-coins/']; // 0.7.58: a topic is an article, one column of 720 px, as the layout chosen for it has it
+const readOf = (p) => (ART.includes(p) ? 720 : READ);
 
 // The widest line of every running text on the page: a block whose own text takes two lines or more, outside tables and code
 const lines = () => {
@@ -37,9 +39,9 @@ test.describe('Room to read on a computer', () => {
     for (const p of [...TEXT, ...CHAINS]) {
       await page.goto(u(p));
       const got = await page.evaluate(lines);
-      if (p === 'topics/') { expect(await page.locator('#app article a').count(), 'the list of topics').toBeGreaterThanOrEqual(8); if (!got.length) continue; } // one line for each question: no running text on a wide screen
+      if (p === 'topics/') { expect(await page.locator('#app article a').count(), 'the list of topics').toBeGreaterThanOrEqual(6); continue; } // cards, no running text
       expect(got.length, `/${p}: running text found`).toBeGreaterThan(0);
-      expect(got.filter((x) => x[0] > READ + 1), `/${p}: text wider than ${READ} px`).toEqual([]);
+      expect(got.filter((x) => x[0] > readOf(p) + 1), `/${p}: text wider than ${readOf(p)} px`).toEqual([]);
       if (TEXT.includes(p) && p !== 'data/') expect(got[0][0], `/${p}: the text uses its column`).toBeGreaterThan(READ * 0.8);
       if (await noList(page, p)) continue;
       const r = await page.evaluate(() => { const t = document.querySelector('nav.toc').getBoundingClientRect();

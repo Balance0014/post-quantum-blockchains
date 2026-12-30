@@ -345,19 +345,16 @@ test(`Every page people can share has "Share" after its title and lede, in one b
 });
 }
 
-// 0.7.6 (专页 12-10): every chart on the home and milestones pages offers itself as an image, PNG and SVG: the archived
-// original of the current data version, in the page's language, with our credit and its chart ID printed on it
+// 0.7.6 (专页 12-10): every chart on the home and milestones pages offers itself as an image, PNG and SVG, in the page's
+// language, with our credit and its chart ID printed on it (0.7.58: as it is on the screen, as-seen.spec.js)
 for (const p of ['', 'milestones/']) {
   test(`Every chart on ${p || 'the home page'} downloads as PNG and SVG in the page's language, and its data as CSV`, async ({ page, u, request, lang }) => {
     await page.goto(u(p));
     const figs = await page.locator('figure.fig').evaluateAll((fs) => fs.map((f) => ({ id: f.id, links: [...f.querySelectorAll('.sp-dl a[download]')].map((a) => a.href) })));
     expect(figs.length).toBeGreaterThanOrEqual(2);
     for (const f of figs) {
-      // fig-stages (C01) draws which chains are in the top: after the daily ranks move a coin in or out, its archived
-      // image no longer matches and the build leaves its PNG and SVG out until the next data version (scripts/archive.py).
       const exts = f.links.map((h) => h.split('.').pop());
-      if (f.id === 'fig-stages' && exts.length === 1) expect(exts, `${f.id}: CSV while its image waits for the next version`).toEqual(['csv']);
-      else expect(exts, `${f.id}: PNG, SVG, then CSV`).toEqual(['png', 'svg', 'csv']);
+      expect(exts, `${f.id}: PNG, SVG, then CSV`).toEqual(['png', 'svg', 'csv']);
       for (const h of f.links) {
         const r = await request.get(h); expect(r.ok(), h).toBe(true);
         const body = await r.body();

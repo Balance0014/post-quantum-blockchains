@@ -259,7 +259,7 @@ const UI = {
     sub_h: "Chain missing?", cl_h: "Report an error or a missing chain", cl_p: "Both go through a GitHub issue with a primary source.",
     f_by: "By ", f_onx: "@balance0014 on X", foot_btn_fix: "Report an error", foot_btn_submit: "Submit a chain", foot_btn_repo: "Open the repository",
     foot_cite: (v, d) => `Version ${v}, ${d}. Data CC BY 4.0, code PolyForm Shield 1.0.0.`, foot_cite_link: "How to cite", foot_log: "Code changelog",
-    how_h: "How stages are assigned", toc: "On this page", gl_h: "Glossary", gl_p: "", gl_cols: ["Term", "In one line"], gl_moved: "Every term the site uses, in one line each, is on the questions page", ec_more: "how we rate the hard ones", tp_updated: (d) => `Last updated ${d}`,
+    how_h: "How stages are assigned", toc: "On this page", gl_h: "Glossary", gl_p: "", gl_cols: ["Term", "In one line"], gl_moved: "Every term the site uses, in one line each, is on the questions page", ec_more: "how we rate the hard ones", tp_updated: (d) => `Last updated ${d}`, tp_min: (n) => `${n} min read`,
     nav_att: "Quantum attention", flame_t: (x) => `Posts on X about quantum: the last 7 days are ${x.toFixed(1)} times the 52-week average`, nav_att_s: "Attention", at_week: (a) => `the week of ${a}`, at_span: (a, b) => `${a} to ${b}`,
     at_h: (d) => `Quantum attention on X, 7 days to ${d}`, at_sc_h: "How many are on topic",
     at_risk: "This measures attention, not risk.", at_cmp: (a, b) => `${a} to ${b}`,
@@ -679,7 +679,7 @@ const UI = {
     sub_h: "漏了哪条链？", cl_h: "提交纠错或缺失的链", cl_p: "都通过 GitHub issue 提交，附原始出处。",
     f_by: "作者 ", f_onx: "X 上的 @balance0014", foot_btn_fix: "提交纠错", foot_btn_submit: "申请收录", foot_btn_repo: "打开代码库",
     foot_cite: (v, d) => `版本 ${v}，${d}。数据采用 CC BY 4.0 许可，程序采用 PolyForm Shield 1.0.0 许可。`, foot_cite_link: "如何引用", foot_log: "代码更新记录",
-    how_h: "阶段判定方法", toc: "本页目录", gl_h: "术语表", gl_p: "", gl_cols: ["术语", "一句话解释"], gl_moved: "全站用到的术语，每个一句话解释，在常见问题页", ec_more: "难判的几条，我们怎么判", tp_updated: (d) => `更新于 ${d}`,
+    how_h: "阶段判定方法", toc: "本页目录", gl_h: "术语表", gl_p: "", gl_cols: ["术语", "一句话解释"], gl_moved: "全站用到的术语，每个一句话解释，在常见问题页", ec_more: "难判的几条，我们怎么判", tp_updated: (d) => `更新于 ${d}`, tp_min: (n) => `约 ${n} 分钟读完`,
     nav_att: "量子关注度", flame_t: (x) => `X 上的量子帖子：近 7 天是过去 52 周平均的 ${x.toFixed(1)} 倍`, nav_att_s: "量子关注度", at_week: (a) => `${a} 起的一周`, at_span: (a, b) => `${a} 至 ${b}`,
     at_h: (d) => `X 上的量子讨论，截至\u00a0${d} 的 7 天`, at_sc_h: "有多少切题",
     at_risk: "它衡量的是关注度，不是风险。", at_cmp: (a, b) => `${a} 至 ${a.slice(0, 5) === b.slice(0, 5) ? b.slice(5) : b}`,
@@ -2341,12 +2341,14 @@ const FOLD_M = new Set(["fig-stages", "fig-since", "fig-months", "fig-years", "f
 const OPEN_M = new Set(["fig-stages", "fig-since"]); /* the first chart of the home and milestones pages starts open on a phone (12-03) */
 /* a heading as HTML: "post-quantum" is not broken after its hyphen */
 const hT = (t) => esc(t).replace(/post-quantum/gi, '<span class="nb-w">$&</span>');
+/* what a chart's Share panel holds. A4: a home chart shares its own address (charts/<slug>/, which opens the chart here), whose preview image tells the
+   chart's numbers. 0.7.58: made again each time the panel opens (shareOpen): the picture is the chart on the screen, by night or by day and in the
+   range picked, and so are the link and the data */
+const FIG_NOW = { "fig-months": () => ({ csv: { all: "chart-milestones-year.csv", y2: "chart-milestones-month.csv", m3: "chart-milestones-week.csv" }[mrange], ...(mrange === "y2" ? {} : { url: `${D.site_url}milestones/#v?rng=${mrange}`, fn: `post-quantum-milestones-${mrange}${lang === "zh" ? "-zh" : ""}` }) }) };
+const chartShare = (id, say, csv, src) => ({ id, now: seenURL(id), say, url: FIG_SHARE[id] ? `${D.site_url}charts/${FIG_SHARE[id]}/` : `${D.site_url}${FIG_PAGE[id] || ""}#${id}`, cite: `${D.site_url}${FIG_PAGE[id] || ""}#${id}`, date: D.asof, csv, src, ...(FIG_NOW[id] ? FIG_NOW[id]() : {}) });
 function fig(o) {
   const f = FOLD_M.has(o.id), op = f && OPEN_M.has(o.id);
-  /* A4: a home chart shares its own address (charts/<slug>/, which opens the chart here), whose preview image tells the chart's numbers */
-  const own = FIG_SHARE[o.id], url = own ? `${D.site_url}charts/${own}/` : `${D.site_url}${FIG_PAGE[o.id] || ""}#${o.id}`;
-  const share = shareMenu({ id: o.id, ico: L("share") + CO() + o.title, img: CHART_ID[o.id], say: PQSay.chart(o.id, o.say), url, cite: `${D.site_url}${FIG_PAGE[o.id] || ""}#${o.id}`, card: own ? ogOf(url) : "", date: D.asof, csv: o.csv,
-    src: `${esc(L("fig_src"))}${CO()}${o.src} · ${esc(L("fig_asof")(fmtDate(D.asof)))}` });
+  const share = shareMenu({ ico: L("share") + CO() + o.title, ...chartShare(o.id, PQSay.chart(o.id, o.say), o.csv, `${esc(L("fig_src"))}${CO()}${o.src} · ${esc(L("fig_asof")(fmtDate(D.asof)))}`) });
   return `<figure class="fig${f ? " mf" : ""}${op ? " open" : ""}" id="${o.id}" aria-labelledby="${o.id}-h"><figcaption class="fig-h${f ? " mf-h" : ""}"><div class="fig-t"><${o.h} id="${o.id}-h">${hT(o.title)}</${o.h}>${o.scope ? scopeL(o.scope, "span") : ""}${o.tools || ""}<div class="fig-sh">${share}</div>${f ? (op ? mfB(o.title, op).replace('aria-expanded="false"', 'aria-expanded="true"') : mfB(o.title, op)) : ""}</div>${o.sub ? `<p>${o.sub}</p>` : ""}</figcaption><div class="fig-b">${o.hint ? `<div class="fig-top"><p class="fig-hint">${esc(o.hint)}</p></div>` : ""}${o.body}</div></figure>`;
 }
 /* under every chart of first usable dates: the chains on mainnet it cannot draw, by name, and why */
@@ -2360,6 +2362,11 @@ const CHART_ID = { "fig-stages": "C01", "fig-since": "C02", "fig-months": "C03",
 const SH = D.shots || null; /* {v, date, files}: the archived images of the current data version, when they match the data */
 const hasShot = (n) => !!(SH && SH.files.includes(n));
 const ICON_QUOTE = `<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 9.5h3.5V13H3zM3 9.5C3 6 4.5 4 7 3.5M9.5 9.5H13V13H9.5zM9.5 9.5c0-3.5 1.5-5.5 4-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+/* 0.7.58: the picture the Share panel of a chart gives: the chart as the reader sees it (night or day, the range picked), drawn from the site itself at each
+   deploy (scripts/archive.py draw_seen). The archived original stays the light one: it is what an ID printed on an image and a citation lead to */
+const SEEN_RNG = { "fig-months": () => mrange };
+const seenName = (id, theme, rng) => `${CHART_ID[id]}${rng ? "-" + rng : ""}-${theme}`;
+const seenURL = (id) => (ext) => `${D.base}shots/${seenName(id, PRE || isDark() ? "dark" : "light", SEEN_RNG[id] && SEEN_RNG[id]())}${lang === "zh" ? "-zh" : ""}.${ext}`;
 const shotURL = (n, ext) => `${D.base}${SH.at}${n}${lang === "zh" ? "-zh" : ""}.${ext}`; /* v/{version}/, or charts/ for a version read in the repository (docs/archive.md) */
 
 /* the watermark, one rule for every large chart with a plot area (0.7.31, P206): the X handle, faint, in the middle of the plot, two fifths
@@ -2421,8 +2428,8 @@ const ogOf = (u) => `${D.base}og/${lang}/${u.slice(D.site_url.length).split(/[?#
    ready-made text, the downloads, the citation and the embed code. A panel whose content depends on the page's state (the
    filtered list, the chart's range) is made again each time it opens (SHARE_LIVE): o.live gives the options then.
    o: id, url, say (the text), card (the image's address), job (an image drawn when the panel opens, for a view that has no
-   page of its own), make (the maker's query), fn (the saved file's name), ms (what the analytics count it as), img (a chart's
-   archived original), csv, src, embed, foot, date */
+   page of its own), make (the maker's query), fn (the saved file's name), ms (what the analytics count it as), now (a chart's
+   picture as it is on the screen, by file type), csv, src, embed, foot, date */
 const SHARE_LIVE = {};
 const shData = (o, say) => ({ u: o.url, t: say, fn: o.fn || `post-quantum-${o.url.slice(D.site_url.length).split(/[?#]/)[0].replace(/\/$/, "").replace(/\//g, "-") || "home"}${lang === "zh" ? "-zh" : ""}`, ms: o.ms || "page" });
 const shAttrs = (d) => Object.entries(d).map(([k, v]) => `data-${k}="${esc(v)}"`).join(" ");
@@ -2439,18 +2446,17 @@ function shareRows(o, say0) {
   const pop = `sh-${o.id}`, say = say0 || o.say || pageSay();
   /* the box shows exactly what Copy text puts on the clipboard: the text, then the link (12-16: it showed the link alone) */
   const full = sayLink(say, o.url), shown = esc(full.slice(0, full.length - o.url.length)) + citeFmt(o.url);
-  const shot = o.img && hasShot(o.img) ? shotURL(o.img, "png") : "", src = o.job ? "" : o.card || shot || ogOf(o.url);
+  const src = o.job ? "" : o.now ? o.now("png") : o.card || ogOf(o.url);
   const rows = [
     src || o.job ? `<figure class="sp-img" style="aspect-ratio:1200/630"><img alt="${esc(L("sh_img_alt"))}" width="1200" height="630" ${src ? `data-src="${esc(src)}"` : ""}>${o.job ? `<span class="sp-wait" role="status">${esc(L("sh_wait"))}</span>` : ""}${o.imageError ? `<span class="sp-wait sp-error" role="status" hidden></span>` : ""}</figure>` : "",
     `<div class="sp-r sp-net"><div class="sp-n"><button type="button" class="shm sp-sys" data-shs hidden ${rnd(L("sh_more"), ICON_SYS)}</button>${PRE ? "" : shareNets(o.url, say)}</div></div>`,
     `<div class="sp-r sp-act"><button type="button" class="shm" data-cpl ${rnd(L("sh_copy_l"), ICON_COPYLINK)}</button>${src || o.job ? `<button type="button" class="shm" data-sv ${rnd(L("sh_save"), ICON_SAVE)}</button>` : ""}${o.make ? `<a class="shm" data-style href="${esc(makeURL(o.make))}" ${rnd(L("sh_style"), ICON_STYLE)}</a>` : ""}</div>`,
     `<p class="sp-hold note-small" role="status" hidden>${esc(L("sh_hold"))}</p>`,
     /* 0.7.6 (专页 12-10): one menu on every chart, in one order. Below the share targets, small: the ready-made text, one Download
-       group (the chart as PNG and SVG, then its data as CSV), then Cite. The chart images are the archived originals of this data
-       version, with our credit and the chart ID printed on them; none while the archive does not match the data (hasShot). */
+       group (the chart as PNG and SVG, then its data as CSV), then Cite. */
     `<hr class="sp-div">`,
     `<details class="dsc sp-r sp-txt"><summary><b>${esc(L("sh_text"))}</b>${ICON_CHEV}</summary><div class="sp-l"><pre class="mono">${shown}</pre><button type="button" class="btn sm" data-shu="${esc(o.url)}" data-t="${esc(say)}">${esc(L("copy"))}</button></div></details>`,
-    (o.img && hasShot(o.img)) || o.csv ? `<div class="sp-r sp-dlg"><b>${esc(L("sh_dl"))}</b><span class="sp-dl">${o.img && hasShot(o.img) ? ["png", "svg"].map((x) => `<a href="${shotURL(o.img, x)}" download="post-quantum-blockchains-${o.id.replace(/^fig-/, "")}-${D.asof}${lang === "zh" ? "-zh" : ""}.${x}">${ICON_DL}<span>${x.toUpperCase()}</span></a>`).join("") : ""}${o.csv ? `<a href="${D.base}data/${o.csv}" download>${ICON_DL}<span>CSV</span></a>` : ""}</span></div>` : "",
+    o.now || o.csv ? `<div class="sp-r sp-dlg"><b>${esc(L("sh_dl"))}</b><span class="sp-dl">${o.now ? ["png", "svg"].map((x) => `<a href="${o.now(x)}" download="post-quantum-blockchains-${o.id.replace(/^fig-/, "")}-${D.asof}${lang === "zh" ? "-zh" : ""}.${x}">${ICON_DL}<span>${x.toUpperCase()}</span></a>`).join("") : ""}${o.csv ? `<a href="${D.base}data/${o.csv}" download>${ICON_DL}<span>CSV</span></a>` : ""}</span></div>` : "",
     `<details class="dsc sp-r sp-cite"><summary>${ICON_QUOTE}<b>${esc(L("cite_b"))}</b>${ICON_CHEV}</summary>${citeSet(o.cite || o.url, o.date).map(([h], i) => `<div class="cp-r"><div class="cp-h"><b>${esc(h)}</b><button type="button" class="btn sm" data-shc>${esc(L("copy"))}</button></div>${citeCode(i, o.cite || o.url, o.date, `${pop}-c${i}`, "pre")}</div>`).join("")}</details>`,
     o.embed ? `<details class="dsc sp-r embx" id="d-embed"><summary>${esc(L("emb_btn"))}${ICON_CHEV}</summary><div class="embx-b">${o.embed}</div></details>` : "",
     o.foot || "",
@@ -2586,8 +2592,9 @@ if (typeof document !== "undefined" && document.addEventListener) ["pointerover"
 const shSheet = () => matchMedia("(max-width:640px),(max-height:520px)").matches; /* where style.css makes the panel a sheet */
 function shareOpen(b, viaLink) {
   shareClose();
-  const p = document.getElementById(b.getAttribute("aria-controls")), live = SHARE_LIVE[p.id];
+  const p = document.getElementById(b.getAttribute("aria-controls")), live = SHARE_LIVE[p.id], ch = p.id.slice(3);
   if (live) shareFill(p, live());
+  else if (CHART_ID[ch]) shareFill(p, chartShare(ch, p.dataset.t, p.querySelector('.sp-dl a[href$=".csv"]').getAttribute("href").split("/").pop(), p.querySelector(".sp-src").innerHTML));
   /* the phone sheet's title row and its close button are added as it opens: no page carries a copy of them in each panel */
   if (!p.querySelector(".sp-top")) { const t = document.createElement("div"); setHTML(t, `<div class="sp-top"><b>${esc(L("share"))}</b><button type="button" class="btn icon sm sp-x" data-shx aria-label="${esc(L("sh_close"))}">×</button></div>`); p.prepend(t.firstElementChild);
     /* 0.7.43: like every sheet, it opens at half the screen and grows once it is scrolled; its title row is dragged down to close it */
@@ -2690,10 +2697,13 @@ function buildShots() {
   /* each chart is captured on the page it lives on: the home page gives its charts and the share cards, the milestones
      page the charts listed in FIG_PAGE (scripts/site/shots.js visits both; scripts/archive.py checks every chart ID) */
   const ms = D.page === "milestones";
-  const charts = Object.entries(CHART_ID).filter(([fid]) => !!FIG_PAGE[fid] === ms).map(([fid, n]) => {
+  /* ?shot=1&seen=1: the charts as a reader has them on the screen, each by night and by day and in every range of its own (0.7.58); without it, the archived originals */
+  const seen = /[?&]seen=1\b/.test(location.search), RNG = { "fig-months": ["all", "y2", "m3"] };
+  const charts = Object.entries(CHART_ID).filter(([fid]) => !!FIG_PAGE[fid] === ms).flatMap(([fid, n]) => seen ? (RNG[fid] || [""]).flatMap((r) => ["dark", "light"].map((t) => [fid, n, seenName(fid, t, r), t, r])) : [[fid, n, n, "light", ""]]).map(([fid, n, file, theme, rng]) => {
     const f = document.getElementById(fid);
     if (!f) throw new Error(`chart ${n} (${fid}) is not on the ${D.page} page`);
     const c = f.cloneNode(true);
+    if (rng) { setHTML(c.querySelector("#mbody"), monthsBody(rng)); c.querySelector("#mo-sub").textContent = L("mo_note2")(D.chain_count, rng); }
     c.classList.remove("mf", "open"); c.classList.add("in");
     /* a line that asks the reader to click means nothing on an image */
     c.querySelectorAll(".fig-t > :not(h2):not(h3), .qcta, .anchor, .mf-b, .term.i").forEach((e) => e.remove()); /* the ⓘ buttons too, before the text below is rewritten (or their "?" stays as text) */
@@ -2706,9 +2716,9 @@ function buildShots() {
     c.querySelectorAll("[id]").forEach((e) => e.removeAttribute("id"));
     c.removeAttribute("id");
     /* the credit also sits inside the chart area, so cropping off the bottom strip still leaves it */
-    return `<div class="shot" data-shot="${n}" data-theme-shot="light"><div class="shot-wm">${logo}<span>github.com/Balance0014/post-quantum-blockchains · @balance0014</span></div>${c.outerHTML}<div class="shot-f"><div><b>${esc(L("shot_l1"))}</b><span>${esc(L("shot_l2")(fmtDate(D.asof), dv, `${dv}-${n}`))}</span></div>${logo}</div></div>`;
+    return `<div class="shot" data-shot="${file}" data-theme-shot="${theme}"><div class="shot-wm">${logo}<span>github.com/Balance0014/post-quantum-blockchains · @balance0014</span></div>${c.outerHTML}<div class="shot-f"><div><b>${esc(L("shot_l1"))}</b><span>${esc(L("shot_l2")(fmtDate(D.asof), dv, `${dv}-${n}`))}</span></div>${logo}</div></div>`;
   }).join("");
-  const cards = ms ? "" : D.chains.map((c) => {
+  const cards = ms || seen ? "" : D.chains.map((c) => {
     const [nm, rest] = L("card_l1")(name(c), c.stage, stageName(c.stage));
     return `<div class="shot-card" data-shot="cards/${c.id}" data-theme-shot="dark"><div class="sc-u">balance0014.github.io/post-quantum-blockchains${lang === "zh" ? "/zh" : ""} · @balance0014</div>
       <div class="sc-m">${chainIcon(c, 96).replace(' loading="lazy"', "")}<h1><b>${esc(nm)}</b>${esc(rest)}</h1></div>${scale6(c.stage)}
@@ -5098,15 +5108,23 @@ function renderProse() {
     const first = t.rows.map((r, i) => !i || of1(r) == null || of1(r) !== of1(t.rows[i - 1])), last = (i) => { let j = i + 1; while (j < t.rows.length && !first[j]) j++; return j - i; };
     return `<table class="tb-f tb-${t.cols.length}${t.cls ? ` tb-${t.cls}` : ""}" role="table"><thead role="rowgroup"><tr role="row">${t.cols.map((h) => `<th role="columnheader" scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody role="rowgroup">${t.rows.map((r, n) => `<tr role="row"${first[n] && String(r[1]).length < 140 ? "" : ` class="${[first[n] ? "" : "tb-c", String(r[1]).length < 140 ? "" : "tb-w"].filter(Boolean).join(" ")}"`}${r[0].id ? ` id="${r[0].id}"` : ""}>${r.map((x, i) => i ? `<td role="cell"${mute.has(i) ? "" : ` data-l="${esc(t.cols[i])}"`}><div>${cellT(x)}</div></td>` : first[n] ? `<th role="rowheader" scope="row"${last(n) > 1 ? ` rowspan="${last(n)}"` : ""}>${cellT(x)}</th>` : "").join("")}</tr>`).join("")}</tbody></table>`;
   };
+  /* 0.7.58: /topics/: a card for each question; the whole card is the link. The covers are drawings of our own (scripts/covers.py) */
+  const cover = (s) => s.replaceAll("%BASE%", D.base);
+  const topics = (xs) => `<ul class="tpc">${xs.map((x) => `<li><a class="tpc-a" href="${esc(siteLink(x.href))}">${cover(x.cover)}<span class="tpc-k">${esc(x.k)}</span><h2>${esc(x.q)}</h2><p>${esc(x.a)}</p><span class="tpc-d">${esc(x.d)}</span></a></li>`).join("")}</ul>`;
   const byCoin = (b) => !b.ordered && b.list.length > 1 && b.list.every((x) => x.chain);
   /* 0.7.41: a folded list says its rule and names its chains; the rows, with their marks (65 KB), come when it is opened */
-  const block = (b) => b.fold ? `<details class="dsc fold-l"><summary><span><b>${esc(b.label)}</b>${CO()}${b.list.map((x) => esc(x.chain.name)).join(lang === "zh" ? "、" : ", ")}</span>${ICON_CHEV}</summary>${block({ list: b.list })}</details>` : b.cards ? `<ul class="qls-cards">${b.cards.map((x) => `<li>${coin(x)}</li>`).join("")}</ul>` : b.rows ? rows(b) : b.table ? table(b.table) : b.coin ? coinRow(b) : b.p ? `<p>${b.label ? `<b>${esc(b.label)}</b>${SEP(b.label)}` : ""}${esc(b.p)}</p>` : b.list ? `${b.label ? `<p class="ul-l"><b>${esc(b.label)}</b></p>` : ""}${b.ordered ? `<ol class="ol-n">` : byCoin(b) ? `<ul class="by-coin">` : "<ul>"}${b.list.map((x) => `<li>${li(x)}</li>`).join("")}${b.ordered ? "</ol>" : "</ul>"}`
+  const block = (b) => b.fold ? `<details class="dsc fold-l"><summary><span><b>${esc(b.label)}</b>${CO()}${b.list.map((x) => esc(x.chain.name)).join(lang === "zh" ? "、" : ", ")}</span>${ICON_CHEV}</summary>${block({ list: b.list })}</details>` : b.topics ? topics(b.topics) : b.cards ? `<ul class="qls-cards">${b.cards.map((x) => `<li>${coin(x)}</li>`).join("")}</ul>` : b.rows ? rows(b) : b.table ? table(b.table) : b.coin ? coinRow(b) : b.p ? `<p>${b.label ? `<b>${esc(b.label)}</b>${SEP(b.label)}` : ""}${esc(b.p)}</p>` : b.list ? `${b.label ? `<p class="ul-l"><b>${esc(b.label)}</b></p>` : ""}${b.ordered ? `<ol class="ol-n">` : byCoin(b) ? `<ul class="by-coin">` : "<ul>"}${b.list.map((x) => `<li>${li(x)}</li>`).join("")}${b.ordered ? "</ol>" : "</ul>"}`
     : b.links ? `<p class="row-btns">${b.label ? `<b class="rb-l">${esc(b.label)}</b>` : ""}${b.links.map((a) => { const own = siteLink(a.href); return own ? `<a class="btn" href="${esc(own)}">${a.mark ? chainIcon(a.mark, 20) : ""}<span>${esc(a.text)}${SEP(a.text)}→</span></a>` : `<a class="btn" href="${esc(tplZh(a.href))}" target="_blank" rel="noopener">${esc(a.text)}\u00a0↗</a>`; }).join("")}</p>` : `<p class="note-small">${esc(b.note)}</p>`;
   const heads = d.sections.filter((x) => x.h && x.toc !== false);
   const toc = heads.length > 2 && !d.bar ? /* the bar's three parts lead to their lists */ tocNav([...heads.map((x) => [x.id, x.h]), ...(d.slug === "questions" ? [["terms", L("gl_h")]] : [])], d.slug === "questions" ? " toc-w" : "") : ""; /* 0.7.14: on a phone the questions are scanned as headings, with no list of them above; 0.7.32: a computer has them at the right, where the page stood empty */
-  put("app", () => `<div class="page">${d.topic ? `<div class="crumb"><a href="${href("topics/")}">← ${esc(L("nav_topics"))}</a></div>` : ""}<section class="how"><article class="prose${d.bar ? " qlist" : ""}">
-    <h1>${esc(d.title).replace(/（[^）]*）$|\([^)]*\)$/, '<span class="nb-w">$&</span>').replace(/^[^？]+？(?=.)/, '<span class="nb-q">$&</span>') /* the question on its own line(s), the month in brackets whole */}</h1>${d.bar ? `${bar(d.bar)}<div class="qls-r"><details class="dsc qls-txt"><summary>${esc(d.bar.text)}${ICON_CHEV}</summary><p class="lede" data-desc>${esc(d.lede)}</p></details><!--pg-share--></div>` : d.lede ? `<p class="lede" data-desc>${esc(d.lede)}</p>` : ""}${d.nums ? `<ul class="nums">${d.nums.map((x) => { const own = siteLink(x.href); return `<li><a href="${esc(own || x.href)}"${own ? "" : ' target="_blank" rel="noopener"'}><b>${esc(x.n)}</b><span>${esc(x.t)}<small>${esc(x.s)}</small></span></a></li>`; }).join("")}</ul>` : ""}${d.tool ? toolHTML(d.ui) : ""}
-    ${d.updated ? `<p class="pg-date">${esc(L("tp_updated")(fmtDate(d.updated)))}</p>` : d.checked ? `<p class="pg-date">${esc(d.checked)}${d.checked_def ? info(d.checked_def, d.checked) : ""}</p>` : ""}${toc}
+  /* a topic reads as an article: its kind, the question, the answer, a line with the day, the time it takes and Share, its cover, the text */
+  const mins = () => { const t = JSON.stringify([d.lede, d.sections]).replace(/"(?:href|id|cls|url|kind)":"[^"]*"/g, ""), zh = (t.match(/[\u4e00-\u9fff]/g) || []).length; return Math.max(1, Math.round(lang === "zh" ? zh / 400 : (t.match(/[A-Za-z][A-Za-z’'-]+/g) || []).length / 230)); };
+  const day = d.updated ? `<p class="pg-date">${esc(L("tp_updated")(fmtDate(d.updated)))}</p>` : d.checked ? `<p class="pg-date">${esc(d.checked)}${d.checked_def ? info(d.checked_def, d.checked) : ""}</p>` : "";
+  const lead = d.lede ? `<p class="lede" data-desc>${esc(d.lede)}</p>` : "", folded = d.bar ? `<details class="dsc qls-txt"><summary>${esc(d.bar.text)}${ICON_CHEV}</summary>${lead}</details>` : "";
+  const head = d.topic ? `${d.bar ? bar(d.bar) : lead}<div class="art-by">${day}<span class="art-m">${esc(L("tp_min")(mins()))}</span><!--pg-share--></div>${cover(d.cover)}${folded}` : d.bar ? `${bar(d.bar)}<div class="qls-r">${folded}<!--pg-share--></div>` : lead;
+  put("app", () => `<div class="page${d.topic ? " art" : d.slug === "topics" ? " tpp" : ""}">${d.topic ? `<div class="crumb"><a href="${href("topics/")}">← ${esc(L("nav_topics"))}</a></div>` : ""}<section class="how"><article class="prose${d.bar ? " qlist" : ""}">
+    ${d.topic ? `<p class="art-k">${esc(d.kind)}</p>` : ""}<h1>${esc(d.title).replace(/（[^）]*）$|\([^)]*\)$/, '<span class="nb-w">$&</span>').replace(/^[^？]+？(?=.)/, '<span class="nb-q">$&</span>') /* the question on its own line(s), the month in brackets whole */}</h1>${head}${d.nums ? `<ul class="nums">${d.nums.map((x) => { const own = siteLink(x.href); return `<li><a href="${esc(own || x.href)}"${own ? "" : ' target="_blank" rel="noopener"'}><b>${esc(x.n)}</b><span>${esc(x.t)}<small>${esc(x.s)}</small></span></a></li>`; }).join("")}</ul>` : ""}${d.tool ? toolHTML(d.ui) : ""}
+    ${d.topic ? "" : day}${toc}
     ${d.sections.map((x, i) => `${x.h ? `<h2 id="${x.id}"${x.marks ? ' class="h-mk"' : ""}>${(x.marks || []).map((m) => chainIcon(m, 24)).join("")}${hT(x.h)}</h2>` : `<div id="${x.id}"></div>`}${x.tl ? `<p class="m-tl">${esc(x.tl)}</p>` : ""}${x.body.map(block).join("")}${i === d.sections.length - 1 && !d.lede ? "<!--pg-share-->" : ""}`).join("")}
     ${d.slug === "questions" ? glossHTML() : ""}
     <p class="note-small"><a href="${href("about/")}">${esc(L("nav_about"))} →</a> · <a href="${href("method/")}">${esc(L("nav_method"))} →</a></p>
@@ -5621,6 +5639,11 @@ function renderMilestones() {
   });
   VSTEP.bind("run", "0", (v) => { const rm = document.querySelector("#app [data-run]"), box = document.getElementById("goal-rows"); if (rm && box && box.classList.contains("all") !== (v === "1")) rm.click(); });
   VSTEP.bind("rng", "y2", (v) => { const b = document.querySelector(`#app [data-rng="${CSS.escape(v)}"]`); if (b && b.getAttribute("aria-pressed") !== "true") b.click(); });
+  /* 0.7.58: a link shared from the chart in another range opens at the chart, unfolded, not at the top of the page */
+  if (VSTEP.get("rng") && !PLACE.pending) { const f = document.getElementById("fig-months"), b = f.querySelector(".mf-b"); f.classList.add("open"); if (b) b.setAttribute("aria-expanded", "true");
+    let quit = false; const stop = () => { quit = true; }, go = () => { if (!quit) f.scrollIntoView({ block: "start", behavior: "instant" }); };
+    ["wheel", "touchstart", "keydown", "pointerdown"].forEach((k) => addEventListener(k, stop, { capture: true, passive: true, once: true }));
+    requestAnimationFrame(go); if (document.fonts) document.fonts.ready.then(() => requestAnimationFrame(go)); setTimeout(stop, 1700); }
 }
 /* ---------- signature size scatter (P108): public-key bytes vs signature bytes ---------- */
 const SZ_COL = { "lattice-based": "#2866b2", "hash-based": "#b84d21", multivariate: "#157952", classical: "#69647b" };
@@ -7722,6 +7745,7 @@ if (!PRE) { document.querySelectorAll('input:not([type]), input[type="search"], 
   /* the last button pressed (or select changed) from the first line of the page on, kept by page.html: done now, once, unless it is over 8 s old
      or the reader has moved the page since. 0.7.45: the page's own jump to a section (#chains) is not the reader's, and a button drawn again is found
      by its words, so the first press counts there too; links are never held (they work without the script) */
+  document.querySelectorAll(".pq-w").forEach((b) => b.classList.remove("pq-w")); /* 0.7.58: a button pressed before this script came looks pressed until now; day and night switched at once (page.html) */
   const c = EARLY; delete window.pqC; /* read at the first line of this file: a button this script itself pressed since (a list opened again on Back) is not the reader's */
   if (c && Date.now() - c[1] < 8000) { const el = c[0].isConnected ? c[0] : [...document.querySelectorAll(c[0].tagName)].find((x) => x.cloneNode(false).outerHTML === c[2]);
     if (el && c[3]) el.dispatchEvent(new Event("change", { bubbles: true })); else if (el) el.click(); }

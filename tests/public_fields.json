@@ -874,6 +874,18 @@
    "column proposal",
    "column testnet"
   ],
+  "chart-milestones-week.csv": [
+   "column mainnet",
+   "column proposal",
+   "column testnet",
+   "column week_from"
+  ],
+  "chart-milestones-year.csv": [
+   "column mainnet",
+   "column proposal",
+   "column testnet",
+   "column year"
+  ],
   "chart-top-stages.csv": [
    "column chain_ids",
    "column chains",
