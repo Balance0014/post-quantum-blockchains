@@ -490,8 +490,8 @@
      "method": "GET",
      "path": "public_repos",
      "op": "gte",
-     "value": 2,
-     "label": "Retium-Org GitHub organisation publishes a new repository (1 today: retium-sdk)",
+     "value": 3,
+     "label": "Retium-Org GitHub organisation publishes a new repository (2 today: retium-sdk, external_validators)",
      "next": "possible public node code: with a checked ML-DSA-44 testnet transaction this would lift the cap to stage 3"
     }
    ]
@@ -1314,14 +1314,6 @@
      "since": "2026-12-24",
      "label": "an iotex-core release whose notes name the post-quantum code",
      "next": "read whether the testnet has a height for it: stage 3 candidate"
-    },
-    {
-     "type": "github_pr",
-     "repo": "iotexproject/iips",
-     "number": 98,
-     "fires_when": "merged",
-     "label": "IIP-64 revision 14 (aligned with Ethereum Hegotá) merged",
-     "next": "still stage 2; the account design changed: read it and correct the page"
     }
    ]
   },
