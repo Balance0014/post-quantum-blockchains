@@ -299,8 +299,10 @@
     "covers": "accounts"
    },
    "now": {
-    "date": "2026-12-29",
-    "url": "https://t.me/hyperliquid_announcements/613"
+    "date": "2026-12-26",
+    "url": "https://app.hyperliquid-testnet.xyz/explorer/address/0x5050a4f4b3f9338c3472dcc01a87c76a144b3c9c",
+    "en": "The testnet accepts an optional SLH-DSA key beside the ECDSA key. Mainnet has none.",
+    "zh": "测试网能收下 ECDSA 之外可选的 SLH-DSA 密钥。主网还没有。"
    }
   },
   "zcash": {
@@ -2288,10 +2290,10 @@
     "url": "https://github.com/hyle-team/zano/commit/de8ad4c54814b41702c0f960ad61b912a9acac85"
    },
    "now": {
-    "date": "2026-12-30",
-    "url": "https://testnet.explorer.zano.org/transaction/1fd4674088123606d1360478b63baf5eb1aed4ff96ec4fe11116f359c0becd4e",
-    "en": "A Gateway address on the testnet spent coins with only an SLH-DSA signature. Mainnet has none.",
-    "zh": "测试网上一个 Gateway 地址只用 SLH-DSA 签名就花出了测试币。主网还没有。"
+    "date": "2026-12-29",
+    "url": "https://testnet.explorer.zano.org/transaction/4627c5fe82ca0a9b68b334a04b0c637806f84ec55dffe219f20be6032377d154",
+    "en": "The testnet switched on SLH-DSA keys for Gateway addresses. Mainnet has none.",
+    "zh": "测试网打开了 Gateway 地址用的 SLH-DSA 密钥。主网还没有。"
    },
    "path": {
     "1": {

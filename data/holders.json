@@ -4118,8 +4118,8 @@
  },
  "zano": {
   "today": {
-   "en": "Not on mainnet. On the testnet, coins held at a Gateway address can be sent with an SLH-DSA signature; ordinary addresses cannot.",
-   "zh": "主网还不能。在测试网上，放在 Gateway 地址里的测试币可以用 SLH-DSA 签名转出；普通地址不行。"
+   "en": "Not on mainnet, where Gateway addresses have been off since 27 September. On the testnet, a Gateway address can pay with an SLH-DSA key; one we read also lets a classical key pay alone. Ordinary addresses cannot.",
+   "zh": "主网还不能，Gateway 地址 9 月 27 日起就停用了。在测试网上，Gateway 地址可以用 SLH-DSA 密钥付款；我们读到的那个地址，传统密钥照样能单独花。普通地址不行。"
   },
   "signal": {
    "en": "A release with the code, and the independent audit that Gateway addresses need before they return on mainnet.",
