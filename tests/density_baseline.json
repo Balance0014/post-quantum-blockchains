@@ -2647,7 +2647,7 @@
  },
  "en /chains/hyperliquid/": {
   "chips_card": 0,
-  "ext_links": 30,
+  "ext_links": 32,
   "long": 5,
   "over": 2,
   "phrases": 5,
@@ -2704,7 +2704,7 @@
   "ext_links": 25,
   "long": 5,
   "over": 2,
-  "phrases": 2,
+  "phrases": 3,
   "repeated": 1,
   "src_alone": 3
  },
@@ -4879,7 +4879,7 @@
  },
  "en /chains/zano/": {
   "chips_card": 0,
-  "ext_links": 21,
+  "ext_links": 23,
   "long": 6,
   "over": 0,
   "phrases": 2,
@@ -10957,7 +10957,7 @@
   "ext_links": 9,
   "long": 34,
   "over": 0,
-  "phrases": 1,
+  "phrases": 2,
   "repeated": 1,
   "src_alone": 0
  },
@@ -13042,10 +13042,10 @@
  },
  "zh /chains/hyperliquid/": {
   "chips_card": 0,
-  "ext_links": 30,
-  "long": 7,
+  "ext_links": 32,
+  "long": 8,
   "over": 1,
-  "phrases": 9,
+  "phrases": 10,
   "repeated": 0,
   "src_alone": 3
  },
@@ -15250,7 +15250,7 @@
   "ext_links": 38,
   "long": 9,
   "over": 3,
-  "phrases": 12,
+  "phrases": 14,
   "repeated": 0,
   "src_alone": 3
  },
@@ -15274,7 +15274,7 @@
  },
  "zh /chains/zano/": {
   "chips_card": 0,
-  "ext_links": 21,
+  "ext_links": 23,
   "long": 9,
   "over": 0,
   "phrases": 10,
@@ -15358,7 +15358,7 @@
   "ext_links": 2,
   "long": 4,
   "over": 1,
-  "phrases": 9,
+  "phrases": 10,
   "repeated": 0,
   "src_alone": 0
  },
@@ -21352,7 +21352,7 @@
   "ext_links": 9,
   "long": 26,
   "over": 0,
-  "phrases": 0,
+  "phrases": 1,
   "repeated": 0,
   "src_alone": 0
  },
