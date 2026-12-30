@@ -80,9 +80,9 @@ const zhKeep = (h) => window.PQ.lang !== "zh" ? h : h.split(ZH_KEEP_SKIP).map((x
        even right before the 「；」 after it */
     .replace(/\b(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/[^\s<（）；，。、]+)+/gi, (u) => u.replace(/\/(?=.)/g, "/<wbr>"))
     /* a hyphenated name or date written in Latin letters or digits (ML-DSA-65, 2026-12-15) is not broken at its hyphens: a line ended
-       "ML-" and began "DSA-65" on a phone (12-16); a longer one, a repository or file name, may still break; a name or date that is the whole text of its own element is left (it is
-       already set apart there) */
-    .replace(HYPHENATED, (_, pre, w) => pre + (w.length > 24 || w === t.trim() ? w : `<span class="nb-w">${w}</span>`))
+       "ML-" and began "DSA-65" on a phone (12-16); a longer one, a repository or file name, may still break; a name that is the whole text of its own element is left (it is
+       already set apart there), a date is not: at 320 px sixty of them stood on two lines (0.7.63) */
+    .replace(HYPHENATED, (_, pre, w) => pre + (w.length > 24 || w === t.trim() && !/^\d{4}-\d\d-\d\d$/.test(w) ? w : `<span class="nb-w">${w}</span>`))
     /* a source title's closing 」 (srcShort() puts a word joiner before it) stays on the line of the title's last word: Chrome broke
        between them where the line was a few pixels short (0.7.26) */
     .replace(/([^\s\u2060<>"&;]{1,2})\u2060([」』）])/g, '<span class="nb-w">$1$2</span>') /* only its last two letters: a whole long word held in one piece ran past a phone at large text */
@@ -2317,7 +2317,7 @@ const nwText = (k, v) => { const w = watchWith(k, v); return w ? "+" + w : ""; }
 const fOn = (k, v) => state[k] === v && !(k === "stage" && v == null && state.view === "use");
 function fbtn(k, v, inner) { /* 0.7.63: the words are one piece; the button sets its parts apart, and "SP 800-208" had a gap before its bracket */
   const n = countWith(k, v), on = fOn(k, v), off = !on && !n;
-  return `<button type="button" class="fbtn" data-k="${k}" data-v="${v == null ? "" : v}" aria-pressed="${on}"${off ? ' aria-disabled="true"' : ""}${!on && ratedNone(k, v) ? " hidden" : ""}>${inner.replace(/^((?:<i\b[^>]*>\d?<\/i>)*)([\s\S]*)$/, "$1<span>$2</span>")}<span class="n"${k === "net" ? " data-live" : ""}>${n}</span></button>`;
+  return `<button type="button" class="fbtn" data-k="${k}" data-v="${v == null ? "" : v}" aria-pressed="${on}"${off ? ' aria-disabled="true"' : ""}${!on && ratedNone(k, v) ? " hidden" : ""}>${inner.replace(/^((?:<(i|span)\b[^>]*>\d?<\/\2>)*)([\s\S]*)$/, "$1<span>$3</span>")}<span class="n"${k === "net" ? " data-live" : ""}>${n}</span></button>`;
 }
 /* 欠账总表 §6.8: the table's "Chains that need upgrading" counts more chains than the home cards (73 vs 78, and 6 vs 11 at
    stage 4): the cards count the CoinGecko top 200 only. The option's note says how the two numbers split, from the data */

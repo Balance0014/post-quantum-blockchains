@@ -682,10 +682,10 @@ code.cite{display:block;padding:10px var(--sp-3);border-radius:var(--r-md);backg
 .legend i{width:10px;height:10px;border-radius:50%;background:var(--sc)}
 .legend .s0 i{box-shadow:inset 0 0 0 1px var(--ink-3)}
 .timeline{list-style:none;margin:0;padding:0;display:grid}
-.tl{display:grid;grid-template-columns:96px 28px minmax(0,1fr);position:relative}
+.tl{display:grid;grid-template-columns:104px 28px minmax(0,1fr);position:relative}
 .tl::before{content:"";position:absolute;left:109px;top:0;bottom:0;width:2px;background:var(--line)}
 .tl:first-child::before{top:12px}.tl:last-child::before{bottom:calc(100% - 12px)}
-.tl .when{font:var(--t-xs) var(--f-mono);color:var(--ink-3);padding-top:3px;text-align:right;padding-right:14px}
+.tl .when{font:var(--t-xs) var(--f-mono);white-space:nowrap;color:var(--ink-3);padding-top:3px;text-align:right;padding-right:12px} /* "29 Dec 2026" on one line */
 .tl .when small{display:block;font:inherit;color:var(--ink-3);letter-spacing:.02em}
 .tl .pin{position:relative}
 .tl .pin::before{content:"";position:absolute;left:7px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--ink-3);box-shadow:0 0 0 3px var(--bg)}
@@ -1555,7 +1555,7 @@ details.dz-g summary .n{font:500 12px/1.5 var(--f-mono);color:var(--ink-3);backg
   .fs-h b{font-family:var(--f-display);font-size:var(--t-lg)}
   .fs-x{min-width:44px;min-height:44px;font-size:22px;line-height:1}
   .fs-b{overflow-y:auto;overscroll-behavior:contain;padding:var(--sp-3) var(--sp-4) var(--sp-4)}
-  .fs-b .fopts{flex-wrap:wrap;overflow:visible;margin-inline:0;padding-inline:0}
+  .fs-b .fopts{flex-wrap:wrap;overflow:visible;margin-inline:0;padding-inline:0}.fs-b .fbtn{max-width:100%;white-space:normal;text-align:left}
   .fs-b .keybar{border:0;padding:var(--sp-3) 0 0;border-top:1px dashed var(--line-2);border-radius:0;background:none}
   .fs-f{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--sp-2);padding:var(--sp-3) var(--sp-4) max(var(--sp-3),env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
   .fs-bg{position:fixed;inset:0;z-index:59;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:rgba(10,10,20,.45)}
@@ -1992,7 +1992,7 @@ footer.site .fcredit > span{display:block;overflow-wrap:anywhere}
 .tl-key i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--sc)}
 .tl-key i.off{background:none;box-shadow:inset 0 0 0 2px var(--sc)}
 .tl-key i.np{border-radius:2px;background:none;box-shadow:inset 0 0 0 2px var(--ink-3)}
-.tl-more{list-style:none;padding:var(--sp-2) 0 0 124px} /* after the newest rows, before nothing: the older rows open above it */
+.tl-more{list-style:none;padding:var(--sp-2) 0 0 132px} /* after the newest rows, before nothing: the older rows open above it */
 .tl-closed{margin:var(--sp-2) 0 0}
 .tl-nd{margin-top:var(--sp-5)}.cl-list{list-style:none;margin:0;padding:0}.cl-list li+li{margin-top:var(--sp-2)}
 .tl-nd h3{font-family:var(--f-body);font-size:var(--t-xs);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);margin:0 0 var(--sp-3)}
