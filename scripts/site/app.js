@@ -4180,7 +4180,7 @@ function signsBox(c, more = [], coins = "") {
   if (std) rows.push([L("k_std"), esc(std)]);
   const an = c.stage >= 3 && a && T(a) ? `<br>${cutP(esc(T(a)))}` : ""; /* 0.7.63: whether it was audited, and what the search found, in one row; they were two of the same name */
   /* 0.7.63: where none was found, the sentence says so and where we looked; "No audit found" before it was the same words twice (38 chains) */
-  if (an && a.value === "none_found") rows.push([L("k_audit_short"), `${an.slice(4)}${a.source_url ? ` ${srcRow(a.source_url)}` : ""}`]);
+  if (an && a.value === "none_found") rows.push([L("k_audit_short"), `${an.slice(4)}${a.source_url ? (lang === "zh" ? "" : " ") + srcRow(a.source_url) : ""}`]);
   else if (a && a.value !== "na" && c.stage >= 3) rows.push([L("k_audit_short"), `${esc(L("audit")[a.value])}${a.auditor ? esc(PAR((lang === "zh" ? a.auditor.replace(/; /g, "、") : a.auditor) + (a.date ? " · " + fmtDate(a.date) : ""))) : ""}${a.source_url ? ` ${srcRow(a.source_url)}` : ""}${an}`]);
   else if (c.stage >= 3 && !a) rows.push([L("k_audit_short"), esc(L("audit").unknown)]);
   const dl = (xs) => `<dl class="hs-f">${xs.map(([k, v, def]) => `<div><dt>${def ? term(esc(k), def, k) : esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>`;

@@ -3,7 +3,7 @@
   "chips_card": 0,
   "ext_links": 3,
   "long": 5,
-  "over": 1,
+  "over": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 0
@@ -27,6 +27,24 @@
   "src_alone": 0
  },
  "en /_/from/chat/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /_/from/discord/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /_/from/dm/": {
   "chips_card": 0,
   "ext_links": 0,
   "long": 0,
@@ -1442,7 +1460,7 @@
  "en /attention/": {
   "chips_card": 0,
   "ext_links": 13,
-  "long": 27,
+  "long": 26,
   "over": 5,
   "phrases": 4,
   "repeated": 1,
@@ -1461,10 +1479,10 @@
   "chips_card": 0,
   "ext_links": 31,
   "long": 7,
-  "over": 1,
-  "phrases": 3,
+  "over": 0,
+  "phrases": 2,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/abelian/share/progress/": {
   "chips_card": 0,
@@ -1506,10 +1524,10 @@
   "chips_card": 0,
   "ext_links": 31,
   "long": 10,
-  "over": 2,
+  "over": 0,
   "phrases": 3,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/aere-network/share/progress/": {
   "chips_card": 0,
@@ -1531,8 +1549,8 @@
  },
  "en /chains/akash/": {
   "chips_card": 0,
-  "ext_links": 19,
-  "long": 4,
+  "ext_links": 18,
+  "long": 5,
   "over": 0,
   "phrases": 1,
   "repeated": 0,
@@ -1559,11 +1577,11 @@
  "en /chains/algorand/": {
   "chips_card": 0,
   "ext_links": 35,
-  "long": 7,
-  "over": 3,
-  "phrases": 2,
+  "long": 8,
+  "over": 2,
+  "phrases": 1,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/algorand/share/progress/": {
   "chips_card": 0,
@@ -1586,11 +1604,11 @@
  "en /chains/aptos/": {
   "chips_card": 0,
   "ext_links": 44,
-  "long": 7,
-  "over": 2,
-  "phrases": 6,
+  "long": 8,
+  "over": 1,
+  "phrases": 1,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/aptos/share/progress/": {
   "chips_card": 0,
@@ -1613,11 +1631,11 @@
  "en /chains/arc/": {
   "chips_card": 0,
   "ext_links": 25,
-  "long": 7,
-  "over": 1,
+  "long": 8,
+  "over": 0,
   "phrases": 0,
-  "repeated": 2,
-  "src_alone": 3
+  "repeated": 0,
+  "src_alone": 2
  },
  "en /chains/arc/share/progress/": {
   "chips_card": 0,
@@ -1639,7 +1657,7 @@
  },
  "en /chains/arweave/": {
   "chips_card": 0,
-  "ext_links": 14,
+  "ext_links": 12,
   "long": 3,
   "over": 0,
   "phrases": 0,
@@ -1658,7 +1676,7 @@
  "en /chains/asentum/": {
   "chips_card": 0,
   "ext_links": 23,
-  "long": 4,
+  "long": 5,
   "over": 0,
   "phrases": 1,
   "repeated": 0,
@@ -1686,8 +1704,8 @@
   "chips_card": 0,
   "ext_links": 28,
   "long": 7,
-  "over": 3,
-  "phrases": 2,
+  "over": 1,
+  "phrases": 1,
   "repeated": 0,
   "src_alone": 1
  },
@@ -1712,9 +1730,9 @@
  "en /chains/aztec/": {
   "chips_card": 0,
   "ext_links": 28,
-  "long": 6,
+  "long": 8,
   "over": 1,
-  "phrases": 4,
+  "phrases": 2,
   "repeated": 0,
   "src_alone": 2
  },
@@ -1729,7 +1747,7 @@
  },
  "en /chains/beam/": {
   "chips_card": 0,
-  "ext_links": 13,
+  "ext_links": 12,
   "long": 1,
   "over": 0,
   "phrases": 0,
@@ -1738,10 +1756,10 @@
  },
  "en /chains/beldex/": {
   "chips_card": 0,
-  "ext_links": 16,
+  "ext_links": 15,
   "long": 4,
-  "over": 1,
-  "phrases": 1,
+  "over": 0,
+  "phrases": 0,
   "repeated": 0,
   "src_alone": 1
  },
@@ -1758,9 +1776,9 @@
   "chips_card": 0,
   "ext_links": 33,
   "long": 8,
-  "over": 3,
-  "phrases": 6,
-  "repeated": 1,
+  "over": 0,
+  "phrases": 1,
+  "repeated": 0,
   "src_alone": 1
  },
  "en /chains/bitcoin-cash/share/progress/": {
@@ -1783,10 +1801,10 @@
  },
  "en /chains/bitcoin-sv/": {
   "chips_card": 0,
-  "ext_links": 31,
-  "long": 8,
-  "over": 4,
-  "phrases": 3,
+  "ext_links": 29,
+  "long": 7,
+  "over": 0,
+  "phrases": 1,
   "repeated": 0,
   "src_alone": 1
  },
@@ -1812,8 +1830,8 @@
   "chips_card": 0,
   "ext_links": 34,
   "long": 8,
-  "over": 5,
-  "phrases": 3,
+  "over": 3,
+  "phrases": 0,
   "repeated": 0,
   "src_alone": 2
  },
@@ -1839,10 +1857,10 @@
   "chips_card": 0,
   "ext_links": 45,
   "long": 10,
-  "over": 3,
-  "phrases": 4,
-  "repeated": 1,
-  "src_alone": 3
+  "over": 1,
+  "phrases": 2,
+  "repeated": 0,
+  "src_alone": 2
  },
  "en /chains/bittensor/share/progress/": {
   "chips_card": 0,
@@ -1864,8 +1882,8 @@
  },
  "en /chains/bittorrent-chain/": {
   "chips_card": 0,
-  "ext_links": 16,
-  "long": 2,
+  "ext_links": 15,
+  "long": 1,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -1873,7 +1891,7 @@
  },
  "en /chains/bitway/": {
   "chips_card": 0,
-  "ext_links": 14,
+  "ext_links": 13,
   "long": 1,
   "over": 0,
   "phrases": 0,
@@ -1883,11 +1901,11 @@
  "en /chains/blazar-bot-chain/": {
   "chips_card": 0,
   "ext_links": 28,
-  "long": 5,
+  "long": 6,
   "over": 0,
-  "phrases": 3,
+  "phrases": 1,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/blazar-bot-chain/share/progress/": {
   "chips_card": 0,
@@ -1911,8 +1929,8 @@
   "chips_card": 0,
   "ext_links": 33,
   "long": 7,
-  "over": 4,
-  "phrases": 4,
+  "over": 1,
+  "phrases": 1,
   "repeated": 0,
   "src_alone": 2
  },
@@ -1941,7 +1959,7 @@
   "over": 0,
   "phrases": 0,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/btx/share/progress/": {
   "chips_card": 0,
@@ -1964,9 +1982,9 @@
  "en /chains/canton-network/": {
   "chips_card": 0,
   "ext_links": 21,
-  "long": 7,
-  "over": 2,
-  "phrases": 2,
+  "long": 6,
+  "over": 0,
+  "phrases": 1,
   "repeated": 0,
   "src_alone": 1
  },
@@ -1991,9 +2009,9 @@
  "en /chains/cardano/": {
   "chips_card": 0,
   "ext_links": 32,
-  "long": 9,
-  "over": 2,
-  "phrases": 1,
+  "long": 10,
+  "over": 1,
+  "phrases": 0,
   "repeated": 0,
   "src_alone": 2
  },
@@ -2021,7 +2039,7 @@
   "long": 4,
   "over": 0,
   "phrases": 1,
-  "repeated": 1,
+  "repeated": 0,
   "src_alone": 1
  },
  "en /chains/casper/share/progress/": {
@@ -2046,8 +2064,8 @@
   "chips_card": 0,
   "ext_links": 24,
   "long": 7,
-  "over": 3,
-  "phrases": 4,
+  "over": 1,
+  "phrases": 1,
   "repeated": 0,
   "src_alone": 1
  },
@@ -2071,12 +2089,12 @@
  },
  "en /chains/cellframe/": {
   "chips_card": 0,
-  "ext_links": 41,
+  "ext_links": 36,
   "long": 8,
   "over": 0,
-  "phrases": 4,
+  "phrases": 2,
   "repeated": 1,
-  "src_alone": 4
+  "src_alone": 3
  },
  "en /chains/cellframe/share/progress/": {
   "chips_card": 0,
@@ -2098,12 +2116,12 @@
  },
  "en /chains/conflux/": {
   "chips_card": 0,
-  "ext_links": 35,
+  "ext_links": 34,
   "long": 9,
-  "over": 2,
-  "phrases": 2,
+  "over": 0,
+  "phrases": 0,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/conflux/share/progress/": {
   "chips_card": 0,
@@ -2126,7 +2144,7 @@
  "en /chains/core-dao/": {
   "chips_card": 0,
   "ext_links": 19,
-  "long": 3,
+  "long": 2,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -2145,8 +2163,8 @@
   "chips_card": 0,
   "ext_links": 28,
   "long": 7,
-  "over": 3,
-  "phrases": 4,
+  "over": 0,
+  "phrases": 1,
   "repeated": 0,
   "src_alone": 1
  },
@@ -2170,12 +2188,12 @@
  },
  "en /chains/cronos/": {
   "chips_card": 0,
-  "ext_links": 30,
-  "long": 7,
-  "over": 3,
-  "phrases": 5,
+  "ext_links": 29,
+  "long": 8,
+  "over": 2,
+  "phrases": 3,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/cronos/share/progress/": {
   "chips_card": 0,
@@ -2199,8 +2217,8 @@
   "chips_card": 0,
   "ext_links": 33,
   "long": 9,
-  "over": 2,
-  "phrases": 3,
+  "over": 0,
+  "phrases": 1,
   "repeated": 0,
   "src_alone": 1
  },
@@ -2226,8 +2244,8 @@
   "chips_card": 0,
   "ext_links": 16,
   "long": 6,
-  "over": 2,
-  "phrases": 3,
+  "over": 1,
+  "phrases": 2,
   "repeated": 0,
   "src_alone": 1
  },
@@ -2242,7 +2260,7 @@
  },
  "en /chains/digibyte/": {
   "chips_card": 0,
-  "ext_links": 32,
+  "ext_links": 28,
   "long": 10,
   "over": 0,
   "phrases": 2,
@@ -2269,12 +2287,12 @@
  },
  "en /chains/dilithion/": {
   "chips_card": 0,
-  "ext_links": 28,
-  "long": 6,
+  "ext_links": 27,
+  "long": 5,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/dilithion/share/progress/": {
   "chips_card": 0,
@@ -2296,12 +2314,12 @@
  },
  "en /chains/discrete/": {
   "chips_card": 0,
-  "ext_links": 23,
-  "long": 4,
+  "ext_links": 22,
+  "long": 5,
   "over": 0,
-  "phrases": 1,
+  "phrases": 0,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/discrete/share/progress/": {
   "chips_card": 0,
@@ -2323,10 +2341,10 @@
  },
  "en /chains/dogecoin/": {
   "chips_card": 0,
-  "ext_links": 33,
+  "ext_links": 32,
   "long": 9,
-  "over": 2,
-  "phrases": 3,
+  "over": 1,
+  "phrases": 2,
   "repeated": 0,
   "src_alone": 1
  },
@@ -2352,9 +2370,9 @@
   "chips_card": 0,
   "ext_links": 25,
   "long": 8,
-  "over": 2,
-  "phrases": 4,
-  "repeated": 1,
+  "over": 1,
+  "phrases": 2,
+  "repeated": 0,
   "src_alone": 1
  },
  "en /chains/ergo/share/progress/": {
@@ -2378,9 +2396,9 @@
  "en /chains/ethereum-classic/": {
   "chips_card": 0,
   "ext_links": 28,
-  "long": 7,
-  "over": 3,
-  "phrases": 3,
+  "long": 8,
+  "over": 1,
+  "phrases": 1,
   "repeated": 0,
   "src_alone": 2
  },
@@ -2405,11 +2423,11 @@
  "en /chains/ethereum/": {
   "chips_card": 0,
   "ext_links": 50,
-  "long": 11,
-  "over": 4,
-  "phrases": 4,
+  "long": 12,
+  "over": 2,
+  "phrases": 1,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/ethereum/share/progress/": {
   "chips_card": 0,
@@ -2432,11 +2450,11 @@
  "en /chains/falcon-pl/": {
   "chips_card": 0,
   "ext_links": 22,
-  "long": 4,
+  "long": 5,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/falcon-pl/share/progress/": {
   "chips_card": 0,
@@ -2459,7 +2477,7 @@
  "en /chains/fetch-ai/": {
   "chips_card": 0,
   "ext_links": 17,
-  "long": 3,
+  "long": 2,
   "over": 1,
   "phrases": 0,
   "repeated": 0,
@@ -2479,7 +2497,7 @@
   "ext_links": 22,
   "long": 6,
   "over": 1,
-  "phrases": 3,
+  "phrases": 1,
   "repeated": 0,
   "src_alone": 1
  },
@@ -2495,10 +2513,10 @@
  "en /chains/firo/": {
   "chips_card": 0,
   "ext_links": 16,
-  "long": 10,
-  "over": 1,
-  "phrases": 2,
-  "repeated": 1,
+  "long": 8,
+  "over": 0,
+  "phrases": 1,
+  "repeated": 0,
   "src_alone": 1
  },
  "en /chains/firo/share/progress/": {
@@ -2512,10 +2530,10 @@
  },
  "en /chains/flare/": {
   "chips_card": 0,
-  "ext_links": 20,
+  "ext_links": 17,
   "long": 6,
-  "over": 1,
-  "phrases": 1,
+  "over": 0,
+  "phrases": 0,
   "repeated": 0,
   "src_alone": 1
  },
@@ -2540,11 +2558,11 @@
  "en /chains/frostbit/": {
   "chips_card": 0,
   "ext_links": 27,
-  "long": 4,
+  "long": 5,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/frostbit/share/progress/": {
   "chips_card": 0,
@@ -2567,7 +2585,7 @@
  "en /chains/gate-layer/": {
   "chips_card": 0,
   "ext_links": 13,
-  "long": 2,
+  "long": 1,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -2575,12 +2593,12 @@
  },
  "en /chains/genoryn/": {
   "chips_card": 0,
-  "ext_links": 29,
+  "ext_links": 28,
   "long": 4,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/genoryn/share/progress/": {
   "chips_card": 0,
@@ -2604,8 +2622,8 @@
   "chips_card": 0,
   "ext_links": 19,
   "long": 3,
-  "over": 1,
-  "phrases": 3,
+  "over": 0,
+  "phrases": 2,
   "repeated": 0,
   "src_alone": 1
  },
@@ -2621,9 +2639,9 @@
  "en /chains/hedera/": {
   "chips_card": 0,
   "ext_links": 26,
-  "long": 6,
-  "over": 3,
-  "phrases": 3,
+  "long": 5,
+  "over": 0,
+  "phrases": 2,
   "repeated": 0,
   "src_alone": 1
  },
@@ -2647,12 +2665,12 @@
  },
  "en /chains/hyperliquid/": {
   "chips_card": 0,
-  "ext_links": 32,
-  "long": 8,
-  "over": 2,
-  "phrases": 6,
+  "ext_links": 29,
+  "long": 9,
+  "over": 0,
+  "phrases": 5,
   "repeated": 1,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/hyperliquid/share/progress/": {
   "chips_card": 0,
@@ -2675,11 +2693,11 @@
  "en /chains/iceroot/": {
   "chips_card": 0,
   "ext_links": 21,
-  "long": 5,
+  "long": 6,
   "over": 0,
-  "phrases": 1,
-  "repeated": 1,
-  "src_alone": 3
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 2
  },
  "en /chains/iceroot/share/progress/": {
   "chips_card": 0,
@@ -2701,12 +2719,12 @@
  },
  "en /chains/injective/": {
   "chips_card": 0,
-  "ext_links": 25,
-  "long": 7,
-  "over": 2,
-  "phrases": 3,
-  "repeated": 1,
-  "src_alone": 3
+  "ext_links": 23,
+  "long": 8,
+  "over": 0,
+  "phrases": 2,
+  "repeated": 0,
+  "src_alone": 2
  },
  "en /chains/injective/share/progress/": {
   "chips_card": 0,
@@ -2730,8 +2748,8 @@
   "chips_card": 0,
   "ext_links": 21,
   "long": 6,
-  "over": 4,
-  "phrases": 4,
+  "over": 1,
+  "phrases": 1,
   "repeated": 0,
   "src_alone": 1
  },
@@ -2757,9 +2775,9 @@
   "chips_card": 0,
   "ext_links": 22,
   "long": 6,
-  "over": 2,
-  "phrases": 6,
-  "repeated": 1,
+  "over": 0,
+  "phrases": 4,
+  "repeated": 0,
   "src_alone": 1
  },
  "en /chains/iota/share/progress/": {
@@ -2800,12 +2818,12 @@
  },
  "en /chains/jetsam/": {
   "chips_card": 0,
-  "ext_links": 29,
-  "long": 5,
+  "ext_links": 30,
+  "long": 3,
   "over": 0,
   "phrases": 0,
-  "repeated": 1,
-  "src_alone": 3
+  "repeated": 0,
+  "src_alone": 2
  },
  "en /chains/jetsam/share/progress/": {
   "chips_card": 0,
@@ -2827,10 +2845,10 @@
  },
  "en /chains/kaia/": {
   "chips_card": 0,
-  "ext_links": 22,
+  "ext_links": 18,
   "long": 5,
   "over": 0,
-  "phrases": 3,
+  "phrases": 2,
   "repeated": 0,
   "src_alone": 1
  },
@@ -2854,12 +2872,12 @@
  },
  "en /chains/kaspa/": {
   "chips_card": 0,
-  "ext_links": 33,
-  "long": 8,
-  "over": 2,
-  "phrases": 4,
+  "ext_links": 31,
+  "long": 9,
+  "over": 1,
+  "phrases": 1,
   "repeated": 1,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/kaspa/share/progress/": {
   "chips_card": 0,
@@ -2882,7 +2900,7 @@
  "en /chains/kcc/": {
   "chips_card": 0,
   "ext_links": 12,
-  "long": 2,
+  "long": 1,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -2900,7 +2918,7 @@
  "en /chains/kusama/": {
   "chips_card": 0,
   "ext_links": 16,
-  "long": 6,
+  "long": 5,
   "over": 0,
   "phrases": 2,
   "repeated": 0,
@@ -2929,9 +2947,9 @@
   "ext_links": 25,
   "long": 4,
   "over": 0,
-  "phrases": 3,
+  "phrases": 2,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/kvanta5/share/progress/": {
   "chips_card": 0,
@@ -2954,11 +2972,11 @@
  "en /chains/lataris/": {
   "chips_card": 0,
   "ext_links": 23,
-  "long": 2,
+  "long": 3,
   "over": 0,
   "phrases": 0,
-  "repeated": 1,
-  "src_alone": 3
+  "repeated": 0,
+  "src_alone": 2
  },
  "en /chains/lataris/share/progress/": {
   "chips_card": 0,
@@ -2980,10 +2998,10 @@
  },
  "en /chains/litecoin/": {
   "chips_card": 0,
-  "ext_links": 24,
+  "ext_links": 23,
   "long": 7,
-  "over": 4,
-  "phrases": 5,
+  "over": 1,
+  "phrases": 1,
   "repeated": 0,
   "src_alone": 1
  },
@@ -3003,7 +3021,7 @@
   "over": 0,
   "phrases": 0,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/lmeow/share/progress/": {
   "chips_card": 0,
@@ -3025,10 +3043,10 @@
  },
  "en /chains/mantle/": {
   "chips_card": 0,
-  "ext_links": 18,
+  "ext_links": 14,
   "long": 5,
-  "over": 1,
-  "phrases": 4,
+  "over": 0,
+  "phrases": 1,
   "repeated": 0,
   "src_alone": 1
  },
@@ -3053,7 +3071,7 @@
  "en /chains/mantra/": {
   "chips_card": 0,
   "ext_links": 21,
-  "long": 5,
+  "long": 4,
   "over": 0,
   "phrases": 1,
   "repeated": 0,
@@ -3080,7 +3098,7 @@
  "en /chains/memecore/": {
   "chips_card": 0,
   "ext_links": 12,
-  "long": 2,
+  "long": 1,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -3093,7 +3111,7 @@
   "over": 0,
   "phrases": 0,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/mercatura/share/progress/": {
   "chips_card": 0,
@@ -3116,7 +3134,7 @@
  "en /chains/midnight/": {
   "chips_card": 0,
   "ext_links": 22,
-  "long": 5,
+  "long": 6,
   "over": 0,
   "phrases": 4,
   "repeated": 0,
@@ -3136,9 +3154,9 @@
   "ext_links": 25,
   "long": 8,
   "over": 0,
-  "phrases": 1,
+  "phrases": 0,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/midstate/share/progress/": {
   "chips_card": 0,
@@ -3181,9 +3199,9 @@
   "ext_links": 27,
   "long": 4,
   "over": 0,
-  "phrases": 2,
-  "repeated": 1,
-  "src_alone": 3
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 2
  },
  "en /chains/minima/share/progress/": {
   "chips_card": 0,
@@ -3206,11 +3224,11 @@
  "en /chains/mochimo/": {
   "chips_card": 0,
   "ext_links": 27,
-  "long": 6,
+  "long": 7,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/mochimo/share/progress/": {
   "chips_card": 0,
@@ -3232,10 +3250,10 @@
  },
  "en /chains/monad/": {
   "chips_card": 0,
-  "ext_links": 38,
+  "ext_links": 36,
   "long": 9,
-  "over": 1,
-  "phrases": 3,
+  "over": 0,
+  "phrases": 1,
   "repeated": 0,
   "src_alone": 2
  },
@@ -3261,8 +3279,8 @@
   "chips_card": 0,
   "ext_links": 18,
   "long": 6,
-  "over": 4,
-  "phrases": 2,
+  "over": 3,
+  "phrases": 0,
   "repeated": 0,
   "src_alone": 1
  },
@@ -3277,9 +3295,9 @@
  },
  "en /chains/multiversx/": {
   "chips_card": 0,
-  "ext_links": 19,
+  "ext_links": 18,
   "long": 6,
-  "over": 1,
+  "over": 0,
   "phrases": 0,
   "repeated": 0,
   "src_alone": 1
@@ -3306,10 +3324,10 @@
   "chips_card": 0,
   "ext_links": 16,
   "long": 7,
-  "over": 2,
+  "over": 1,
   "phrases": 2,
   "repeated": 0,
-  "src_alone": 2
+  "src_alone": 1
  },
  "en /chains/naoris/share/progress/": {
   "chips_card": 0,
@@ -3323,11 +3341,11 @@
  "en /chains/near/": {
   "chips_card": 0,
   "ext_links": 33,
-  "long": 6,
-  "over": 3,
-  "phrases": 2,
+  "long": 7,
+  "over": 0,
+  "phrases": 0,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/near/share/progress/": {
   "chips_card": 0,
@@ -3350,9 +3368,9 @@
  "en /chains/neo/": {
   "chips_card": 0,
   "ext_links": 18,
-  "long": 11,
-  "over": 2,
-  "phrases": 3,
+  "long": 7,
+  "over": 0,
+  "phrases": 2,
   "repeated": 0,
   "src_alone": 1
  },
@@ -3376,12 +3394,12 @@
  },
  "en /chains/neptune-cash/": {
   "chips_card": 0,
-  "ext_links": 33,
-  "long": 8,
-  "over": 1,
-  "phrases": 1,
-  "repeated": 1,
-  "src_alone": 3
+  "ext_links": 32,
+  "long": 7,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 2
  },
  "en /chains/neptune-cash/share/progress/": {
   "chips_card": 0,
@@ -3403,12 +3421,12 @@
  },
  "en /chains/neptune-privacy/": {
   "chips_card": 0,
-  "ext_links": 30,
-  "long": 5,
+  "ext_links": 29,
+  "long": 4,
   "over": 1,
   "phrases": 0,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/neptune-privacy/share/progress/": {
   "chips_card": 0,
@@ -3430,12 +3448,12 @@
  },
  "en /chains/nervos-ckb/": {
   "chips_card": 0,
-  "ext_links": 52,
-  "long": 10,
+  "ext_links": 43,
+  "long": 11,
   "over": 0,
-  "phrases": 6,
+  "phrases": 4,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/nervos-ckb/share/progress/": {
   "chips_card": 0,
@@ -3458,11 +3476,11 @@
  "en /chains/neural-engine-byte/": {
   "chips_card": 0,
   "ext_links": 33,
-  "long": 6,
-  "over": 1,
-  "phrases": 2,
-  "repeated": 1,
-  "src_alone": 3
+  "long": 7,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 2
  },
  "en /chains/neural-engine-byte/share/progress/": {
   "chips_card": 0,
@@ -3485,10 +3503,10 @@
  "en /chains/nexa/": {
   "chips_card": 0,
   "ext_links": 21,
-  "long": 6,
+  "long": 4,
   "over": 0,
   "phrases": 1,
-  "repeated": 1,
+  "repeated": 0,
   "src_alone": 1
  },
  "en /chains/nexa/share/progress/": {
@@ -3512,11 +3530,11 @@
  "en /chains/nexus/": {
   "chips_card": 0,
   "ext_links": 34,
-  "long": 5,
+  "long": 4,
   "over": 0,
   "phrases": 1,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/nexus/share/progress/": {
   "chips_card": 0,
@@ -3539,9 +3557,9 @@
  "en /chains/nimiq/": {
   "chips_card": 0,
   "ext_links": 24,
-  "long": 7,
+  "long": 6,
   "over": 0,
-  "phrases": 4,
+  "phrases": 3,
   "repeated": 0,
   "src_alone": 1
  },
@@ -3560,8 +3578,8 @@
   "long": 3,
   "over": 0,
   "phrases": 0,
-  "repeated": 2,
-  "src_alone": 3
+  "repeated": 0,
+  "src_alone": 2
  },
  "en /chains/nostra/share/progress/": {
   "chips_card": 0,
@@ -3583,10 +3601,10 @@
  },
  "en /chains/ozone-chain/": {
   "chips_card": 0,
-  "ext_links": 18,
-  "long": 4,
-  "over": 1,
-  "phrases": 3,
+  "ext_links": 17,
+  "long": 3,
+  "over": 0,
+  "phrases": 2,
   "repeated": 0,
   "src_alone": 1
  },
@@ -3601,12 +3619,12 @@
  },
  "en /chains/parano1d/": {
   "chips_card": 0,
-  "ext_links": 33,
+  "ext_links": 32,
   "long": 7,
-  "over": 1,
-  "phrases": 1,
+  "over": 0,
+  "phrases": 0,
   "repeated": 0,
-  "src_alone": 4
+  "src_alone": 2
  },
  "en /chains/parano1d/share/progress/": {
   "chips_card": 0,
@@ -3628,12 +3646,12 @@
  },
  "en /chains/pearl/": {
   "chips_card": 0,
-  "ext_links": 33,
-  "long": 7,
+  "ext_links": 32,
+  "long": 6,
   "over": 0,
-  "phrases": 1,
+  "phrases": 0,
   "repeated": 0,
-  "src_alone": 5
+  "src_alone": 4
  },
  "en /chains/pearl/share/progress/": {
   "chips_card": 0,
@@ -3664,7 +3682,7 @@
  },
  "en /chains/plasma/": {
   "chips_card": 0,
-  "ext_links": 14,
+  "ext_links": 13,
   "long": 1,
   "over": 0,
   "phrases": 0,
@@ -3674,9 +3692,9 @@
  "en /chains/polkadot/": {
   "chips_card": 0,
   "ext_links": 22,
-  "long": 8,
-  "over": 3,
-  "phrases": 3,
+  "long": 6,
+  "over": 2,
+  "phrases": 0,
   "repeated": 0,
   "src_alone": 1
  },
@@ -3702,8 +3720,8 @@
   "chips_card": 0,
   "ext_links": 19,
   "long": 5,
-  "over": 2,
-  "phrases": 1,
+  "over": 0,
+  "phrases": 0,
   "repeated": 0,
   "src_alone": 1
  },
@@ -3727,12 +3745,12 @@
  },
  "en /chains/pqch/": {
   "chips_card": 0,
-  "ext_links": 27,
+  "ext_links": 26,
   "long": 5,
   "over": 0,
-  "phrases": 2,
+  "phrases": 0,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/pqch/share/progress/": {
   "chips_card": 0,
@@ -3754,9 +3772,9 @@
  },
  "en /chains/provenance/": {
   "chips_card": 0,
-  "ext_links": 19,
-  "long": 3,
-  "over": 1,
+  "ext_links": 15,
+  "long": 2,
+  "over": 0,
   "phrases": 1,
   "repeated": 0,
   "src_alone": 1
@@ -3786,7 +3804,7 @@
   "over": 0,
   "phrases": 0,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/q-bitx/share/progress/": {
   "chips_card": 0,
@@ -3809,11 +3827,11 @@
  "en /chains/qanplatform/": {
   "chips_card": 0,
   "ext_links": 26,
-  "long": 7,
+  "long": 8,
   "over": 0,
-  "phrases": 3,
+  "phrases": 1,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/qanplatform/share/progress/": {
   "chips_card": 0,
@@ -3837,10 +3855,10 @@
   "chips_card": 0,
   "ext_links": 30,
   "long": 7,
-  "over": 1,
+  "over": 0,
   "phrases": 0,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/qbit/share/progress/": {
   "chips_card": 0,
@@ -3862,12 +3880,12 @@
  },
  "en /chains/qorechain/": {
   "chips_card": 0,
-  "ext_links": 40,
+  "ext_links": 39,
   "long": 8,
-  "over": 4,
+  "over": 2,
   "phrases": 0,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/qorechain/share/progress/": {
   "chips_card": 0,
@@ -3889,12 +3907,12 @@
  },
  "en /chains/qrl/": {
   "chips_card": 0,
-  "ext_links": 39,
-  "long": 10,
-  "over": 2,
-  "phrases": 6,
+  "ext_links": 38,
+  "long": 11,
+  "over": 0,
+  "phrases": 1,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/qrl/share/progress/": {
   "chips_card": 0,
@@ -3921,7 +3939,7 @@
   "over": 0,
   "phrases": 1,
   "repeated": 0,
-  "src_alone": 4
+  "src_alone": 2
  },
  "en /chains/qtcchain/share/progress/": {
   "chips_card": 0,
@@ -3943,12 +3961,12 @@
  },
  "en /chains/quantaureum/": {
   "chips_card": 0,
-  "ext_links": 25,
+  "ext_links": 24,
   "long": 8,
-  "over": 3,
-  "phrases": 3,
+  "over": 1,
+  "phrases": 2,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/quantaureum/share/progress/": {
   "chips_card": 0,
@@ -3970,12 +3988,12 @@
  },
  "en /chains/quantum-bitcoin/": {
   "chips_card": 0,
-  "ext_links": 21,
+  "ext_links": 20,
   "long": 5,
   "over": 0,
-  "phrases": 5,
+  "phrases": 3,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/quantum-bitcoin/share/progress/": {
   "chips_card": 0,
@@ -3997,12 +4015,12 @@
  },
  "en /chains/quantumcoin/": {
   "chips_card": 0,
-  "ext_links": 38,
+  "ext_links": 37,
   "long": 5,
   "over": 0,
   "phrases": 2,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/quantumcoin/share/progress/": {
   "chips_card": 0,
@@ -4024,12 +4042,12 @@
  },
  "en /chains/quantus/": {
   "chips_card": 0,
-  "ext_links": 34,
-  "long": 9,
+  "ext_links": 33,
+  "long": 10,
   "over": 0,
-  "phrases": 5,
+  "phrases": 2,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/quantus/share/progress/": {
   "chips_card": 0,
@@ -4069,12 +4087,12 @@
  },
  "en /chains/raqcoin/": {
   "chips_card": 0,
-  "ext_links": 46,
-  "long": 9,
+  "ext_links": 41,
+  "long": 8,
   "over": 1,
-  "phrases": 3,
+  "phrases": 0,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/raqcoin/share/progress/": {
   "chips_card": 0,
@@ -4097,9 +4115,9 @@
  "en /chains/retium/": {
   "chips_card": 0,
   "ext_links": 17,
-  "long": 7,
-  "over": 1,
-  "phrases": 6,
+  "long": 8,
+  "over": 0,
+  "phrases": 4,
   "repeated": 1,
   "src_alone": 2
  },
@@ -4123,12 +4141,12 @@
  },
  "en /chains/rime-network/": {
   "chips_card": 0,
-  "ext_links": 29,
-  "long": 8,
+  "ext_links": 25,
+  "long": 9,
   "over": 0,
-  "phrases": 2,
+  "phrases": 1,
   "repeated": 1,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/rime-network/share/progress/": {
   "chips_card": 0,
@@ -4151,20 +4169,20 @@
  "en /chains/ritual/": {
   "chips_card": 0,
   "ext_links": 12,
-  "long": 2,
+  "long": 1,
   "over": 0,
-  "phrases": 1,
+  "phrases": 0,
   "repeated": 0,
   "src_alone": 1
  },
  "en /chains/scruple/": {
   "chips_card": 0,
   "ext_links": 23,
-  "long": 3,
+  "long": 4,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/scruple/share/progress/": {
   "chips_card": 0,
@@ -4187,10 +4205,10 @@
  "en /chains/secret-network/": {
   "chips_card": 0,
   "ext_links": 26,
-  "long": 6,
+  "long": 5,
   "over": 0,
-  "phrases": 3,
-  "repeated": 2,
+  "phrases": 1,
+  "repeated": 0,
   "src_alone": 1
  },
  "en /chains/secret-network/share/progress/": {
@@ -4213,10 +4231,10 @@
  },
  "en /chains/sei/": {
   "chips_card": 0,
-  "ext_links": 39,
-  "long": 8,
-  "over": 1,
-  "phrases": 5,
+  "ext_links": 37,
+  "long": 9,
+  "over": 0,
+  "phrases": 3,
   "repeated": 0,
   "src_alone": 2
  },
@@ -4241,11 +4259,11 @@
  "en /chains/solana/": {
   "chips_card": 0,
   "ext_links": 35,
-  "long": 8,
-  "over": 2,
-  "phrases": 2,
+  "long": 9,
+  "over": 0,
+  "phrases": 1,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/solana/share/progress/": {
   "chips_card": 0,
@@ -4267,10 +4285,10 @@
  },
  "en /chains/sonic/": {
   "chips_card": 0,
-  "ext_links": 19,
+  "ext_links": 18,
   "long": 6,
   "over": 2,
-  "phrases": 4,
+  "phrases": 0,
   "repeated": 0,
   "src_alone": 1
  },
@@ -4295,7 +4313,7 @@
  "en /chains/soon/": {
   "chips_card": 0,
   "ext_links": 13,
-  "long": 2,
+  "long": 1,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -4303,12 +4321,12 @@
  },
  "en /chains/soqucoin/": {
   "chips_card": 0,
-  "ext_links": 31,
+  "ext_links": 30,
   "long": 7,
-  "over": 2,
-  "phrases": 3,
+  "over": 1,
+  "phrases": 2,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/soqucoin/share/progress/": {
   "chips_card": 0,
@@ -4332,10 +4350,10 @@
   "chips_card": 0,
   "ext_links": 31,
   "long": 7,
-  "over": 1,
-  "phrases": 3,
+  "over": 2,
+  "phrases": 2,
   "repeated": 0,
-  "src_alone": 4
+  "src_alone": 2
  },
  "en /chains/splendor-quantum/share/progress/": {
   "chips_card": 0,
@@ -4368,8 +4386,8 @@
   "chips_card": 0,
   "ext_links": 24,
   "long": 8,
-  "over": 3,
-  "phrases": 3,
+  "over": 0,
+  "phrases": 0,
   "repeated": 0,
   "src_alone": 1
  },
@@ -4395,10 +4413,10 @@
   "chips_card": 0,
   "ext_links": 47,
   "long": 12,
-  "over": 4,
-  "phrases": 7,
-  "repeated": 1,
-  "src_alone": 3
+  "over": 2,
+  "phrases": 2,
+  "repeated": 0,
+  "src_alone": 2
  },
  "en /chains/starknet/share/progress/": {
   "chips_card": 0,
@@ -4420,12 +4438,12 @@
  },
  "en /chains/stellar/": {
   "chips_card": 0,
-  "ext_links": 37,
-  "long": 9,
-  "over": 4,
-  "phrases": 4,
+  "ext_links": 35,
+  "long": 10,
+  "over": 1,
+  "phrases": 2,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/stellar/share/progress/": {
   "chips_card": 0,
@@ -4448,11 +4466,11 @@
  "en /chains/sui/": {
   "chips_card": 0,
   "ext_links": 42,
-  "long": 8,
-  "over": 3,
-  "phrases": 2,
+  "long": 9,
+  "over": 1,
+  "phrases": 1,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/sui/share/progress/": {
   "chips_card": 0,
@@ -4475,10 +4493,10 @@
  "en /chains/syscoin/": {
   "chips_card": 0,
   "ext_links": 19,
-  "long": 6,
-  "over": 1,
-  "phrases": 2,
-  "repeated": 1,
+  "long": 5,
+  "over": 0,
+  "phrases": 1,
+  "repeated": 0,
   "src_alone": 1
  },
  "en /chains/syscoin/share/progress/": {
@@ -4502,7 +4520,7 @@
  "en /chains/tempo/": {
   "chips_card": 0,
   "ext_links": 27,
-  "long": 6,
+  "long": 7,
   "over": 0,
   "phrases": 4,
   "repeated": 1,
@@ -4528,10 +4546,10 @@
  },
  "en /chains/terra-classic/": {
   "chips_card": 0,
-  "ext_links": 17,
-  "long": 4,
-  "over": 1,
-  "phrases": 4,
+  "ext_links": 16,
+  "long": 3,
+  "over": 0,
+  "phrases": 1,
   "repeated": 0,
   "src_alone": 1
  },
@@ -4548,10 +4566,10 @@
   "chips_card": 0,
   "ext_links": 39,
   "long": 11,
-  "over": 3,
-  "phrases": 7,
+  "over": 1,
+  "phrases": 2,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/tezos/share/progress/": {
   "chips_card": 0,
@@ -4574,9 +4592,9 @@
  "en /chains/theta/": {
   "chips_card": 0,
   "ext_links": 13,
-  "long": 4,
-  "over": 2,
-  "phrases": 1,
+  "long": 3,
+  "over": 0,
+  "phrases": 0,
   "repeated": 0,
   "src_alone": 1
  },
@@ -4592,8 +4610,8 @@
  "en /chains/thorchain/": {
   "chips_card": 0,
   "ext_links": 26,
-  "long": 6,
-  "over": 1,
+  "long": 5,
+  "over": 0,
   "phrases": 2,
   "repeated": 1,
   "src_alone": 4
@@ -4618,12 +4636,12 @@
  },
  "en /chains/tidecoin/": {
   "chips_card": 0,
-  "ext_links": 29,
+  "ext_links": 28,
   "long": 9,
-  "over": 1,
-  "phrases": 3,
+  "over": 0,
+  "phrases": 1,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/tidecoin/share/progress/": {
   "chips_card": 0,
@@ -4645,10 +4663,10 @@
  },
  "en /chains/ton/": {
   "chips_card": 0,
-  "ext_links": 30,
-  "long": 8,
+  "ext_links": 26,
+  "long": 9,
   "over": 0,
-  "phrases": 2,
+  "phrases": 1,
   "repeated": 0,
   "src_alone": 2
  },
@@ -4673,11 +4691,11 @@
  "en /chains/tron/": {
   "chips_card": 0,
   "ext_links": 33,
-  "long": 11,
+  "long": 12,
   "over": 1,
   "phrases": 2,
-  "repeated": 1,
-  "src_alone": 3
+  "repeated": 0,
+  "src_alone": 2
  },
  "en /chains/tron/share/progress/": {
   "chips_card": 0,
@@ -4709,11 +4727,11 @@
  "en /chains/verona/": {
   "chips_card": 0,
   "ext_links": 40,
-  "long": 12,
-  "over": 4,
-  "phrases": 4,
-  "repeated": 1,
-  "src_alone": 3
+  "long": 10,
+  "over": 1,
+  "phrases": 3,
+  "repeated": 0,
+  "src_alone": 2
  },
  "en /chains/verona/share/progress/": {
   "chips_card": 0,
@@ -4735,12 +4753,12 @@
  },
  "en /chains/waves/": {
   "chips_card": 0,
-  "ext_links": 35,
-  "long": 7,
+  "ext_links": 31,
+  "long": 8,
   "over": 0,
   "phrases": 4,
-  "repeated": 2,
-  "src_alone": 3
+  "repeated": 0,
+  "src_alone": 2
  },
  "en /chains/waves/share/progress/": {
   "chips_card": 0,
@@ -4763,7 +4781,7 @@
  "en /chains/whitechain/": {
   "chips_card": 0,
   "ext_links": 12,
-  "long": 2,
+  "long": 1,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -4771,9 +4789,9 @@
  },
  "en /chains/x-layer/": {
   "chips_card": 0,
-  "ext_links": 29,
+  "ext_links": 28,
   "long": 10,
-  "over": 2,
+  "over": 0,
   "phrases": 4,
   "repeated": 0,
   "src_alone": 2
@@ -4799,11 +4817,11 @@
  "en /chains/xcoin/": {
   "chips_card": 0,
   "ext_links": 24,
-  "long": 7,
+  "long": 6,
   "over": 0,
-  "phrases": 1,
+  "phrases": 0,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/xcoin/share/progress/": {
   "chips_card": 0,
@@ -4827,8 +4845,8 @@
   "chips_card": 0,
   "ext_links": 17,
   "long": 6,
-  "over": 3,
-  "phrases": 2,
+  "over": 0,
+  "phrases": 1,
   "repeated": 0,
   "src_alone": 1
  },
@@ -4853,11 +4871,11 @@
  "en /chains/xrp-ledger/": {
   "chips_card": 0,
   "ext_links": 38,
-  "long": 10,
-  "over": 2,
-  "phrases": 1,
+  "long": 11,
+  "over": 1,
+  "phrases": 0,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/xrp-ledger/share/progress/": {
   "chips_card": 0,
@@ -4880,11 +4898,11 @@
  "en /chains/zano/": {
   "chips_card": 0,
   "ext_links": 23,
-  "long": 6,
+  "long": 7,
   "over": 0,
-  "phrases": 2,
+  "phrases": 1,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/zano/share/progress/": {
   "chips_card": 0,
@@ -4907,11 +4925,11 @@
  "en /chains/zcash/": {
   "chips_card": 0,
   "ext_links": 52,
-  "long": 10,
-  "over": 3,
-  "phrases": 3,
+  "long": 11,
+  "over": 1,
+  "phrases": 2,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/zcash/share/progress/": {
   "chips_card": 0,
@@ -4935,10 +4953,10 @@
   "chips_card": 0,
   "ext_links": 28,
   "long": 5,
-  "over": 0,
-  "phrases": 3,
+  "over": 1,
+  "phrases": 2,
   "repeated": 1,
-  "src_alone": 3
+  "src_alone": 2
  },
  "en /chains/zetaphy/share/progress/": {
   "chips_card": 0,
@@ -5471,7 +5489,97 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /changes/2026-12-29-g/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /changes/2026-12-29/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /changes/2026-12-30-b/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /changes/2026-12-30-c/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /changes/2026-12-30-d/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /changes/2026-12-30-e/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /changes/2026-12-30/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /changes/2026-12-31-b/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /changes/2026-12-31-c/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /changes/2026-12-31-d/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /changes/2026-12-31/": {
   "chips_card": 0,
   "ext_links": 0,
   "long": 0,
@@ -5554,8 +5662,8 @@
  },
  "en /compare/avalanche-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -5590,8 +5698,8 @@
  },
  "en /compare/bitcoin-cash-vs-canton-network/": {
   "chips_card": 0,
-  "ext_links": 6,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -5626,8 +5734,8 @@
  },
  "en /compare/bitcoin-cash-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -5698,7 +5806,7 @@
  },
  "en /compare/bitcoin-vs-dogecoin/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -5716,7 +5824,7 @@
  },
  "en /compare/bitcoin-vs-hyperliquid/": {
   "chips_card": 0,
-  "ext_links": 7,
+  "ext_links": 8,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -5779,8 +5887,8 @@
  },
  "en /compare/bitcoin-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 6,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -5788,7 +5896,7 @@
  },
  "en /compare/bitcoin-vs-tron/": {
   "chips_card": 0,
-  "ext_links": 7,
+  "ext_links": 8,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -5806,7 +5914,7 @@
  },
  "en /compare/bitcoin-vs-xrp-ledger/": {
   "chips_card": 0,
-  "ext_links": 7,
+  "ext_links": 8,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -5815,7 +5923,7 @@
  },
  "en /compare/bitcoin-vs-zcash/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -5914,7 +6022,7 @@
  },
  "en /compare/bnb-chain-vs-dogecoin/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -5923,7 +6031,7 @@
  },
  "en /compare/bnb-chain-vs-hyperliquid/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -5986,8 +6094,8 @@
  },
  "en /compare/bnb-chain-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -5995,7 +6103,7 @@
  },
  "en /compare/bnb-chain-vs-tron/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -6013,7 +6121,7 @@
  },
  "en /compare/bnb-chain-vs-xrp-ledger/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -6022,7 +6130,7 @@
  },
  "en /compare/bnb-chain-vs-zcash/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -6030,6 +6138,15 @@
   "src_alone": 0
  },
  "en /compare/canton-network-vs-avalanche/": {
+  "chips_card": 0,
+  "ext_links": 6,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /compare/canton-network-vs-bitcoin-cash/": {
   "chips_card": 0,
   "ext_links": 6,
   "long": 2,
@@ -6085,8 +6202,8 @@
  },
  "en /compare/canton-network-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -6175,8 +6292,8 @@
  },
  "en /compare/cardano-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -6184,7 +6301,7 @@
  },
  "en /compare/dogecoin-vs-avalanche/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -6193,7 +6310,7 @@
  },
  "en /compare/dogecoin-vs-bitcoin-cash/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -6202,7 +6319,7 @@
  },
  "en /compare/dogecoin-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 4,
+  "ext_links": 5,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -6220,7 +6337,7 @@
  },
  "en /compare/dogecoin-vs-canton-network/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -6229,7 +6346,7 @@
  },
  "en /compare/dogecoin-vs-cardano/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -6238,7 +6355,7 @@
  },
  "en /compare/dogecoin-vs-litecoin/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -6247,8 +6364,8 @@
  },
  "en /compare/dogecoin-vs-monero/": {
   "chips_card": 0,
-  "ext_links": 4,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -6256,7 +6373,7 @@
  },
  "en /compare/dogecoin-vs-near/": {
   "chips_card": 0,
-  "ext_links": 4,
+  "ext_links": 5,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -6265,7 +6382,7 @@
  },
  "en /compare/dogecoin-vs-stellar/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -6274,7 +6391,7 @@
  },
  "en /compare/dogecoin-vs-sui/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -6283,8 +6400,8 @@
  },
  "en /compare/dogecoin-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 4,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -6292,7 +6409,7 @@
  },
  "en /compare/dogecoin-vs-whitechain/": {
   "chips_card": 0,
-  "ext_links": 4,
+  "ext_links": 5,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -6364,7 +6481,7 @@
  },
  "en /compare/ethereum-vs-dogecoin/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -6373,7 +6490,7 @@
  },
  "en /compare/ethereum-vs-hyperliquid/": {
   "chips_card": 0,
-  "ext_links": 7,
+  "ext_links": 8,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -6436,8 +6553,8 @@
  },
  "en /compare/ethereum-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 6,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -6445,7 +6562,7 @@
  },
  "en /compare/ethereum-vs-tron/": {
   "chips_card": 0,
-  "ext_links": 7,
+  "ext_links": 8,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -6463,7 +6580,7 @@
  },
  "en /compare/ethereum-vs-xrp-ledger/": {
   "chips_card": 0,
-  "ext_links": 7,
+  "ext_links": 8,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -6472,7 +6589,7 @@
  },
  "en /compare/ethereum-vs-zcash/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -6481,7 +6598,7 @@
  },
  "en /compare/hyperliquid-vs-avalanche/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -6490,7 +6607,7 @@
  },
  "en /compare/hyperliquid-vs-bitcoin-cash/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -6499,7 +6616,7 @@
  },
  "en /compare/hyperliquid-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -6517,7 +6634,7 @@
  },
  "en /compare/hyperliquid-vs-canton-network/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -6526,7 +6643,7 @@
  },
  "en /compare/hyperliquid-vs-cardano/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -6535,7 +6652,7 @@
  },
  "en /compare/hyperliquid-vs-dogecoin/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -6544,7 +6661,7 @@
  },
  "en /compare/hyperliquid-vs-litecoin/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -6553,7 +6670,7 @@
  },
  "en /compare/hyperliquid-vs-monero/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -6562,7 +6679,7 @@
  },
  "en /compare/hyperliquid-vs-near/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -6571,7 +6688,7 @@
  },
  "en /compare/hyperliquid-vs-stellar/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -6580,7 +6697,7 @@
  },
  "en /compare/hyperliquid-vs-sui/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -6589,8 +6706,8 @@
  },
  "en /compare/hyperliquid-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -6598,7 +6715,7 @@
  },
  "en /compare/hyperliquid-vs-whitechain/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -6607,7 +6724,7 @@
  },
  "en /compare/hyperliquid-vs-zcash/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -6670,8 +6787,8 @@
  },
  "en /compare/litecoin-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -6731,6 +6848,15 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /compare/monero-vs-dogecoin/": {
+  "chips_card": 0,
+  "ext_links": 5,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /compare/monero-vs-litecoin/": {
   "chips_card": 0,
   "ext_links": 5,
@@ -6769,8 +6895,8 @@
  },
  "en /compare/monero-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 4,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -6841,8 +6967,8 @@
  },
  "en /compare/near-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 4,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -6904,7 +7030,7 @@
  },
  "en /compare/solana-vs-dogecoin/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -6913,7 +7039,7 @@
  },
  "en /compare/solana-vs-hyperliquid/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -6967,8 +7093,8 @@
  },
  "en /compare/solana-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -6976,7 +7102,7 @@
  },
  "en /compare/solana-vs-tron/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -6994,7 +7120,7 @@
  },
  "en /compare/solana-vs-zcash/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7075,8 +7201,8 @@
  },
  "en /compare/stellar-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -7102,8 +7228,8 @@
  },
  "en /compare/sui-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -7111,7 +7237,7 @@
  },
  "en /compare/tron-vs-avalanche/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7120,7 +7246,7 @@
  },
  "en /compare/tron-vs-bitcoin-cash/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7129,7 +7255,7 @@
  },
  "en /compare/tron-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7147,7 +7273,7 @@
  },
  "en /compare/tron-vs-canton-network/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7156,7 +7282,7 @@
  },
  "en /compare/tron-vs-cardano/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7165,7 +7291,7 @@
  },
  "en /compare/tron-vs-dogecoin/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7174,7 +7300,7 @@
  },
  "en /compare/tron-vs-hyperliquid/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 8,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7183,7 +7309,7 @@
  },
  "en /compare/tron-vs-litecoin/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7192,7 +7318,7 @@
  },
  "en /compare/tron-vs-monero/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7201,7 +7327,7 @@
  },
  "en /compare/tron-vs-near/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7210,7 +7336,7 @@
  },
  "en /compare/tron-vs-stellar/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7219,7 +7345,7 @@
  },
  "en /compare/tron-vs-sui/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7228,8 +7354,8 @@
  },
  "en /compare/tron-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -7237,7 +7363,7 @@
  },
  "en /compare/tron-vs-whitechain/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7246,7 +7372,7 @@
  },
  "en /compare/tron-vs-zcash/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7345,8 +7471,8 @@
  },
  "en /compare/whitechain-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 4,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -7354,7 +7480,7 @@
  },
  "en /compare/xrp-ledger-vs-avalanche/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7363,7 +7489,7 @@
  },
  "en /compare/xrp-ledger-vs-bitcoin-cash/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7372,7 +7498,7 @@
  },
  "en /compare/xrp-ledger-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7390,7 +7516,7 @@
  },
  "en /compare/xrp-ledger-vs-canton-network/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7399,7 +7525,7 @@
  },
  "en /compare/xrp-ledger-vs-cardano/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7408,7 +7534,7 @@
  },
  "en /compare/xrp-ledger-vs-dogecoin/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7417,7 +7543,7 @@
  },
  "en /compare/xrp-ledger-vs-hyperliquid/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 8,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7426,7 +7552,7 @@
  },
  "en /compare/xrp-ledger-vs-litecoin/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7435,7 +7561,7 @@
  },
  "en /compare/xrp-ledger-vs-monero/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7444,7 +7570,7 @@
  },
  "en /compare/xrp-ledger-vs-near/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7453,7 +7579,7 @@
  },
  "en /compare/xrp-ledger-vs-solana/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7462,7 +7588,7 @@
  },
  "en /compare/xrp-ledger-vs-stellar/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7471,7 +7597,7 @@
  },
  "en /compare/xrp-ledger-vs-sui/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7480,8 +7606,8 @@
  },
  "en /compare/xrp-ledger-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -7489,7 +7615,7 @@
  },
  "en /compare/xrp-ledger-vs-tron/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 8,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7498,7 +7624,7 @@
  },
  "en /compare/xrp-ledger-vs-whitechain/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7507,7 +7633,7 @@
  },
  "en /compare/xrp-ledger-vs-zcash/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7516,7 +7642,7 @@
  },
  "en /compare/zcash-vs-avalanche/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7525,7 +7651,7 @@
  },
  "en /compare/zcash-vs-bitcoin-cash/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7534,7 +7660,7 @@
  },
  "en /compare/zcash-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 4,
+  "ext_links": 5,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7552,7 +7678,7 @@
  },
  "en /compare/zcash-vs-canton-network/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7561,7 +7687,7 @@
  },
  "en /compare/zcash-vs-cardano/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7570,7 +7696,7 @@
  },
  "en /compare/zcash-vs-dogecoin/": {
   "chips_card": 0,
-  "ext_links": 4,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7579,7 +7705,7 @@
  },
  "en /compare/zcash-vs-litecoin/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7588,7 +7714,7 @@
  },
  "en /compare/zcash-vs-monero/": {
   "chips_card": 0,
-  "ext_links": 4,
+  "ext_links": 5,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7597,7 +7723,7 @@
  },
  "en /compare/zcash-vs-near/": {
   "chips_card": 0,
-  "ext_links": 4,
+  "ext_links": 5,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7606,7 +7732,7 @@
  },
  "en /compare/zcash-vs-stellar/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7615,7 +7741,7 @@
  },
  "en /compare/zcash-vs-sui/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7624,8 +7750,8 @@
  },
  "en /compare/zcash-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 4,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -7633,7 +7759,7 @@
  },
  "en /compare/zcash-vs-whitechain/": {
   "chips_card": 0,
-  "ext_links": 4,
+  "ext_links": 5,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -7654,7 +7780,7 @@
   "ext_links": 76,
   "long": 58,
   "over": 5,
-  "phrases": 25,
+  "phrases": 26,
   "repeated": 10,
   "src_alone": 0
  },
@@ -10241,6 +10367,15 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /designers/share/sizes-all/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 1,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /designers/share/sizes/": {
   "chips_card": 0,
   "ext_links": 0,
@@ -10936,8 +11071,8 @@
  },
  "en /did-ai-break-bitcoin/": {
   "chips_card": 0,
-  "ext_links": 20,
-  "long": 10,
+  "ext_links": 19,
+  "long": 9,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -10955,18 +11090,18 @@
  "en /edge-cases/": {
   "chips_card": 0,
   "ext_links": 9,
-  "long": 34,
+  "long": 10,
   "over": 0,
-  "phrases": 2,
+  "phrases": 0,
   "repeated": 1,
   "src_alone": 0
  },
  "en /ethereum-layer-2/": {
   "chips_card": 0,
   "ext_links": 28,
-  "long": 18,
+  "long": 8,
   "over": 0,
-  "phrases": 3,
+  "phrases": 0,
   "repeated": 0,
   "src_alone": 0
  },
@@ -11002,14 +11137,14 @@
   "ext_links": 16,
   "long": 57,
   "over": 24,
-  "phrases": 6,
+  "phrases": 7,
   "repeated": 0,
   "src_alone": 0
  },
  "en /milestones/": {
   "chips_card": 0,
-  "ext_links": 73,
-  "long": 3,
+  "ext_links": 72,
+  "long": 2,
   "over": 0,
   "phrases": 0,
   "repeated": 1,
@@ -11045,9 +11180,9 @@
  "en /official/": {
   "chips_card": 0,
   "ext_links": 76,
-  "long": 99,
-  "over": 3,
-  "phrases": 63,
+  "long": 97,
+  "over": 2,
+  "phrases": 61,
   "repeated": 5,
   "src_alone": 0
  },
@@ -11065,7 +11200,7 @@
   "ext_links": 14,
   "long": 7,
   "over": 1,
-  "phrases": 4,
+  "phrases": 3,
   "repeated": 3,
   "src_alone": 0
  },
@@ -11074,7 +11209,7 @@
   "ext_links": 32,
   "long": 15,
   "over": 0,
-  "phrases": 1,
+  "phrases": 0,
   "repeated": 2,
   "src_alone": 0
  },
@@ -11090,9 +11225,9 @@
  "en /questions/": {
   "chips_card": 0,
   "ext_links": 13,
-  "long": 15,
+  "long": 16,
   "over": 0,
-  "phrases": 2,
+  "phrases": 0,
   "repeated": 0,
   "src_alone": 0
  },
@@ -11117,7 +11252,7 @@
  "en /verify/": {
   "chips_card": 0,
   "ext_links": 2,
-  "long": 5,
+  "long": 4,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -11125,7 +11260,7 @@
  },
  "en /view/": {
   "chips_card": 0,
-  "ext_links": 133,
+  "ext_links": 127,
   "long": 2,
   "over": 0,
   "phrases": 1,
@@ -11540,7 +11675,7 @@
  "en /view/net-unknown/": {
   "chips_card": 0,
   "ext_links": 2,
-  "long": 2,
+  "long": 1,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -11594,7 +11729,7 @@
  "en /view/sgn-pqs/": {
   "chips_card": 0,
   "ext_links": 2,
-  "long": 2,
+  "long": 1,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -11692,7 +11827,7 @@
  },
  "en /view/stage-1/": {
   "chips_card": 0,
-  "ext_links": 93,
+  "ext_links": 88,
   "long": 2,
   "over": 1,
   "phrases": 0,
@@ -11701,7 +11836,7 @@
  },
  "en /view/stage-2/": {
   "chips_card": 0,
-  "ext_links": 42,
+  "ext_links": 41,
   "long": 2,
   "over": 1,
   "phrases": 0,
@@ -11813,13 +11948,13 @@
   "long": 3,
   "over": 2,
   "phrases": 1,
-  "repeated": 2,
+  "repeated": 0,
   "src_alone": 0
  },
  "zh /": {
   "chips_card": 0,
   "ext_links": 3,
-  "long": 4,
+  "long": 3,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -11837,7 +11972,7 @@
  "zh /attention/": {
   "chips_card": 0,
   "ext_links": 13,
-  "long": 26,
+  "long": 25,
   "over": 4,
   "phrases": 10,
   "repeated": 0,
@@ -11855,11 +11990,11 @@
  "zh /chains/abelian/": {
   "chips_card": 0,
   "ext_links": 31,
-  "long": 8,
+  "long": 7,
   "over": 0,
-  "phrases": 13,
+  "phrases": 8,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/abelian/share/progress/": {
   "chips_card": 0,
@@ -11882,7 +12017,7 @@
  "zh /chains/adi/": {
   "chips_card": 0,
   "ext_links": 15,
-  "long": 3,
+  "long": 2,
   "over": 0,
   "phrases": 3,
   "repeated": 0,
@@ -11901,10 +12036,10 @@
   "chips_card": 0,
   "ext_links": 31,
   "long": 11,
-  "over": 2,
-  "phrases": 10,
+  "over": 0,
+  "phrases": 8,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/aere-network/share/progress/": {
   "chips_card": 0,
@@ -11926,8 +12061,8 @@
  },
  "zh /chains/akash/": {
   "chips_card": 0,
-  "ext_links": 19,
-  "long": 6,
+  "ext_links": 18,
+  "long": 7,
   "over": 0,
   "phrases": 5,
   "repeated": 0,
@@ -11954,11 +12089,11 @@
  "zh /chains/algorand/": {
   "chips_card": 0,
   "ext_links": 35,
-  "long": 8,
-  "over": 3,
-  "phrases": 13,
+  "long": 9,
+  "over": 2,
+  "phrases": 10,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/algorand/share/progress/": {
   "chips_card": 0,
@@ -11983,9 +12118,9 @@
   "ext_links": 44,
   "long": 9,
   "over": 1,
-  "phrases": 7,
+  "phrases": 6,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/aptos/share/progress/": {
   "chips_card": 0,
@@ -12009,10 +12144,10 @@
   "chips_card": 0,
   "ext_links": 25,
   "long": 5,
-  "over": 1,
+  "over": 0,
   "phrases": 5,
-  "repeated": 2,
-  "src_alone": 3
+  "repeated": 0,
+  "src_alone": 2
  },
  "zh /chains/arc/share/progress/": {
   "chips_card": 0,
@@ -12034,9 +12169,9 @@
  },
  "zh /chains/arweave/": {
   "chips_card": 0,
-  "ext_links": 14,
+  "ext_links": 12,
   "long": 2,
-  "over": 1,
+  "over": 0,
   "phrases": 1,
   "repeated": 0,
   "src_alone": 1
@@ -12055,7 +12190,7 @@
   "ext_links": 23,
   "long": 4,
   "over": 0,
-  "phrases": 6,
+  "phrases": 2,
   "repeated": 0,
   "src_alone": 2
  },
@@ -12080,8 +12215,8 @@
  "zh /chains/avalanche/": {
   "chips_card": 0,
   "ext_links": 28,
-  "long": 10,
-  "over": 1,
+  "long": 8,
+  "over": 0,
   "phrases": 6,
   "repeated": 0,
   "src_alone": 1
@@ -12107,9 +12242,9 @@
  "zh /chains/aztec/": {
   "chips_card": 0,
   "ext_links": 28,
-  "long": 12,
+  "long": 8,
   "over": 1,
-  "phrases": 9,
+  "phrases": 8,
   "repeated": 0,
   "src_alone": 2
  },
@@ -12124,8 +12259,8 @@
  },
  "zh /chains/beam/": {
   "chips_card": 0,
-  "ext_links": 13,
-  "long": 2,
+  "ext_links": 12,
+  "long": 1,
   "over": 0,
   "phrases": 1,
   "repeated": 0,
@@ -12133,10 +12268,10 @@
  },
  "zh /chains/beldex/": {
   "chips_card": 0,
-  "ext_links": 16,
-  "long": 4,
-  "over": 1,
-  "phrases": 4,
+  "ext_links": 15,
+  "long": 3,
+  "over": 0,
+  "phrases": 3,
   "repeated": 0,
   "src_alone": 1
  },
@@ -12152,10 +12287,10 @@
  "zh /chains/bitcoin-cash/": {
   "chips_card": 0,
   "ext_links": 33,
-  "long": 15,
-  "over": 2,
-  "phrases": 8,
-  "repeated": 1,
+  "long": 8,
+  "over": 0,
+  "phrases": 3,
+  "repeated": 0,
   "src_alone": 1
  },
  "zh /chains/bitcoin-cash/share/progress/": {
@@ -12178,10 +12313,10 @@
  },
  "zh /chains/bitcoin-sv/": {
   "chips_card": 0,
-  "ext_links": 31,
+  "ext_links": 29,
   "long": 7,
-  "over": 4,
-  "phrases": 9,
+  "over": 0,
+  "phrases": 3,
   "repeated": 0,
   "src_alone": 1
  },
@@ -12206,9 +12341,9 @@
  "zh /chains/bitcoin/": {
   "chips_card": 0,
   "ext_links": 34,
-  "long": 10,
-  "over": 3,
-  "phrases": 8,
+  "long": 9,
+  "over": 2,
+  "phrases": 6,
   "repeated": 0,
   "src_alone": 2
  },
@@ -12233,11 +12368,11 @@
  "zh /chains/bittensor/": {
   "chips_card": 0,
   "ext_links": 45,
-  "long": 10,
-  "over": 3,
-  "phrases": 14,
-  "repeated": 1,
-  "src_alone": 3
+  "long": 11,
+  "over": 2,
+  "phrases": 9,
+  "repeated": 0,
+  "src_alone": 2
  },
  "zh /chains/bittensor/share/progress/": {
   "chips_card": 0,
@@ -12259,8 +12394,8 @@
  },
  "zh /chains/bittorrent-chain/": {
   "chips_card": 0,
-  "ext_links": 16,
-  "long": 2,
+  "ext_links": 15,
+  "long": 1,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -12268,7 +12403,7 @@
  },
  "zh /chains/bitway/": {
   "chips_card": 0,
-  "ext_links": 14,
+  "ext_links": 13,
   "long": 1,
   "over": 0,
   "phrases": 1,
@@ -12278,11 +12413,11 @@
  "zh /chains/blazar-bot-chain/": {
   "chips_card": 0,
   "ext_links": 28,
-  "long": 5,
+  "long": 3,
   "over": 0,
-  "phrases": 8,
+  "phrases": 3,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/blazar-bot-chain/share/progress/": {
   "chips_card": 0,
@@ -12305,9 +12440,9 @@
  "zh /chains/bnb-chain/": {
   "chips_card": 0,
   "ext_links": 33,
-  "long": 8,
-  "over": 3,
-  "phrases": 10,
+  "long": 9,
+  "over": 0,
+  "phrases": 6,
   "repeated": 0,
   "src_alone": 2
  },
@@ -12334,9 +12469,9 @@
   "ext_links": 24,
   "long": 4,
   "over": 0,
-  "phrases": 3,
+  "phrases": 1,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/btx/share/progress/": {
   "chips_card": 0,
@@ -12359,9 +12494,9 @@
  "zh /chains/canton-network/": {
   "chips_card": 0,
   "ext_links": 21,
-  "long": 12,
+  "long": 6,
   "over": 0,
-  "phrases": 7,
+  "phrases": 6,
   "repeated": 0,
   "src_alone": 1
  },
@@ -12386,9 +12521,9 @@
  "zh /chains/cardano/": {
   "chips_card": 0,
   "ext_links": 32,
-  "long": 11,
+  "long": 13,
   "over": 0,
-  "phrases": 10,
+  "phrases": 7,
   "repeated": 0,
   "src_alone": 2
  },
@@ -12416,7 +12551,7 @@
   "long": 5,
   "over": 0,
   "phrases": 3,
-  "repeated": 1,
+  "repeated": 0,
   "src_alone": 1
  },
  "zh /chains/casper/share/progress/": {
@@ -12441,8 +12576,8 @@
   "chips_card": 0,
   "ext_links": 24,
   "long": 8,
-  "over": 2,
-  "phrases": 10,
+  "over": 0,
+  "phrases": 6,
   "repeated": 0,
   "src_alone": 1
  },
@@ -12466,12 +12601,12 @@
  },
  "zh /chains/cellframe/": {
   "chips_card": 0,
-  "ext_links": 41,
-  "long": 11,
+  "ext_links": 36,
+  "long": 9,
   "over": 0,
-  "phrases": 7,
+  "phrases": 5,
   "repeated": 1,
-  "src_alone": 4
+  "src_alone": 3
  },
  "zh /chains/cellframe/share/progress/": {
   "chips_card": 0,
@@ -12493,12 +12628,12 @@
  },
  "zh /chains/conflux/": {
   "chips_card": 0,
-  "ext_links": 35,
-  "long": 8,
-  "over": 1,
-  "phrases": 5,
+  "ext_links": 34,
+  "long": 9,
+  "over": 0,
+  "phrases": 3,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/conflux/share/progress/": {
   "chips_card": 0,
@@ -12539,9 +12674,9 @@
  "zh /chains/cosmos/": {
   "chips_card": 0,
   "ext_links": 28,
-  "long": 7,
-  "over": 3,
-  "phrases": 8,
+  "long": 8,
+  "over": 0,
+  "phrases": 5,
   "repeated": 0,
   "src_alone": 1
  },
@@ -12565,12 +12700,12 @@
  },
  "zh /chains/cronos/": {
   "chips_card": 0,
-  "ext_links": 30,
+  "ext_links": 29,
   "long": 8,
-  "over": 3,
-  "phrases": 10,
+  "over": 0,
+  "phrases": 6,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/cronos/share/progress/": {
   "chips_card": 0,
@@ -12594,8 +12729,8 @@
   "chips_card": 0,
   "ext_links": 33,
   "long": 9,
-  "over": 2,
-  "phrases": 8,
+  "over": 0,
+  "phrases": 6,
   "repeated": 0,
   "src_alone": 1
  },
@@ -12621,8 +12756,8 @@
   "chips_card": 0,
   "ext_links": 16,
   "long": 6,
-  "over": 1,
-  "phrases": 6,
+  "over": 0,
+  "phrases": 5,
   "repeated": 0,
   "src_alone": 1
  },
@@ -12637,7 +12772,7 @@
  },
  "zh /chains/digibyte/": {
   "chips_card": 0,
-  "ext_links": 32,
+  "ext_links": 28,
   "long": 11,
   "over": 0,
   "phrases": 8,
@@ -12664,12 +12799,12 @@
  },
  "zh /chains/dilithion/": {
   "chips_card": 0,
-  "ext_links": 28,
-  "long": 5,
+  "ext_links": 27,
+  "long": 4,
   "over": 0,
-  "phrases": 4,
+  "phrases": 2,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/dilithion/share/progress/": {
   "chips_card": 0,
@@ -12691,12 +12826,12 @@
  },
  "zh /chains/discrete/": {
   "chips_card": 0,
-  "ext_links": 23,
-  "long": 4,
+  "ext_links": 22,
+  "long": 5,
   "over": 0,
-  "phrases": 3,
+  "phrases": 1,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/discrete/share/progress/": {
   "chips_card": 0,
@@ -12718,10 +12853,10 @@
  },
  "zh /chains/dogecoin/": {
   "chips_card": 0,
-  "ext_links": 33,
-  "long": 9,
-  "over": 2,
-  "phrases": 6,
+  "ext_links": 32,
+  "long": 10,
+  "over": 1,
+  "phrases": 3,
   "repeated": 0,
   "src_alone": 1
  },
@@ -12747,9 +12882,9 @@
   "chips_card": 0,
   "ext_links": 25,
   "long": 8,
-  "over": 2,
-  "phrases": 5,
-  "repeated": 1,
+  "over": 1,
+  "phrases": 3,
+  "repeated": 0,
   "src_alone": 1
  },
  "zh /chains/ergo/share/progress/": {
@@ -12773,9 +12908,9 @@
  "zh /chains/ethereum-classic/": {
   "chips_card": 0,
   "ext_links": 28,
-  "long": 6,
-  "over": 2,
-  "phrases": 11,
+  "long": 8,
+  "over": 0,
+  "phrases": 9,
   "repeated": 0,
   "src_alone": 2
  },
@@ -12800,11 +12935,11 @@
  "zh /chains/ethereum/": {
   "chips_card": 0,
   "ext_links": 50,
-  "long": 13,
-  "over": 4,
-  "phrases": 8,
+  "long": 15,
+  "over": 1,
+  "phrases": 7,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/ethereum/share/progress/": {
   "chips_card": 0,
@@ -12829,9 +12964,9 @@
   "ext_links": 22,
   "long": 3,
   "over": 0,
-  "phrases": 4,
+  "phrases": 2,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/falcon-pl/share/progress/": {
   "chips_card": 0,
@@ -12854,9 +12989,9 @@
  "zh /chains/fetch-ai/": {
   "chips_card": 0,
   "ext_links": 17,
-  "long": 3,
+  "long": 2,
   "over": 1,
-  "phrases": 2,
+  "phrases": 1,
   "repeated": 0,
   "src_alone": 1
  },
@@ -12872,9 +13007,9 @@
  "zh /chains/filecoin/": {
   "chips_card": 0,
   "ext_links": 22,
-  "long": 6,
-  "over": 1,
-  "phrases": 6,
+  "long": 7,
+  "over": 0,
+  "phrases": 5,
   "repeated": 0,
   "src_alone": 1
  },
@@ -12890,10 +13025,10 @@
  "zh /chains/firo/": {
   "chips_card": 0,
   "ext_links": 16,
-  "long": 9,
-  "over": 1,
-  "phrases": 8,
-  "repeated": 1,
+  "long": 6,
+  "over": 0,
+  "phrases": 4,
+  "repeated": 0,
   "src_alone": 1
  },
  "zh /chains/firo/share/progress/": {
@@ -12907,10 +13042,10 @@
  },
  "zh /chains/flare/": {
   "chips_card": 0,
-  "ext_links": 20,
+  "ext_links": 17,
   "long": 5,
-  "over": 1,
-  "phrases": 6,
+  "over": 0,
+  "phrases": 5,
   "repeated": 0,
   "src_alone": 1
  },
@@ -12935,11 +13070,11 @@
  "zh /chains/frostbit/": {
   "chips_card": 0,
   "ext_links": 27,
-  "long": 4,
+  "long": 5,
   "over": 0,
-  "phrases": 6,
+  "phrases": 4,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/frostbit/share/progress/": {
   "chips_card": 0,
@@ -12962,7 +13097,7 @@
  "zh /chains/gate-layer/": {
   "chips_card": 0,
   "ext_links": 13,
-  "long": 2,
+  "long": 1,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -12970,12 +13105,12 @@
  },
  "zh /chains/genoryn/": {
   "chips_card": 0,
-  "ext_links": 29,
-  "long": 4,
+  "ext_links": 28,
+  "long": 3,
   "over": 0,
-  "phrases": 3,
+  "phrases": 1,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/genoryn/share/progress/": {
   "chips_card": 0,
@@ -12999,8 +13134,8 @@
   "chips_card": 0,
   "ext_links": 19,
   "long": 3,
-  "over": 1,
-  "phrases": 8,
+  "over": 0,
+  "phrases": 6,
   "repeated": 0,
   "src_alone": 1
  },
@@ -13016,9 +13151,9 @@
  "zh /chains/hedera/": {
   "chips_card": 0,
   "ext_links": 26,
-  "long": 9,
-  "over": 2,
-  "phrases": 8,
+  "long": 7,
+  "over": 1,
+  "phrases": 6,
   "repeated": 0,
   "src_alone": 1
  },
@@ -13042,12 +13177,12 @@
  },
  "zh /chains/hyperliquid/": {
   "chips_card": 0,
-  "ext_links": 32,
+  "ext_links": 29,
   "long": 8,
-  "over": 1,
-  "phrases": 11,
+  "over": 0,
+  "phrases": 7,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/hyperliquid/share/progress/": {
   "chips_card": 0,
@@ -13072,9 +13207,9 @@
   "ext_links": 21,
   "long": 3,
   "over": 0,
-  "phrases": 5,
-  "repeated": 1,
-  "src_alone": 3
+  "phrases": 3,
+  "repeated": 0,
+  "src_alone": 2
  },
  "zh /chains/iceroot/share/progress/": {
   "chips_card": 0,
@@ -13096,12 +13231,12 @@
  },
  "zh /chains/injective/": {
   "chips_card": 0,
-  "ext_links": 25,
+  "ext_links": 23,
   "long": 7,
-  "over": 2,
-  "phrases": 12,
-  "repeated": 1,
-  "src_alone": 3
+  "over": 0,
+  "phrases": 7,
+  "repeated": 0,
+  "src_alone": 2
  },
  "zh /chains/injective/share/progress/": {
   "chips_card": 0,
@@ -13124,9 +13259,9 @@
  "zh /chains/internet-computer/": {
   "chips_card": 0,
   "ext_links": 21,
-  "long": 6,
-  "over": 4,
-  "phrases": 7,
+  "long": 5,
+  "over": 1,
+  "phrases": 4,
   "repeated": 0,
   "src_alone": 1
  },
@@ -13152,9 +13287,9 @@
   "chips_card": 0,
   "ext_links": 22,
   "long": 7,
-  "over": 2,
-  "phrases": 7,
-  "repeated": 1,
+  "over": 0,
+  "phrases": 5,
+  "repeated": 0,
   "src_alone": 1
  },
  "zh /chains/iota/share/progress/": {
@@ -13169,9 +13304,9 @@
  "zh /chains/iotex/": {
   "chips_card": 0,
   "ext_links": 31,
-  "long": 9,
+  "long": 8,
   "over": 0,
-  "phrases": 7,
+  "phrases": 6,
   "repeated": 0,
   "src_alone": 2
  },
@@ -13195,12 +13330,12 @@
  },
  "zh /chains/jetsam/": {
   "chips_card": 0,
-  "ext_links": 29,
-  "long": 4,
+  "ext_links": 30,
+  "long": 3,
   "over": 0,
-  "phrases": 3,
-  "repeated": 1,
-  "src_alone": 3
+  "phrases": 1,
+  "repeated": 0,
+  "src_alone": 2
  },
  "zh /chains/jetsam/share/progress/": {
   "chips_card": 0,
@@ -13222,10 +13357,10 @@
  },
  "zh /chains/kaia/": {
   "chips_card": 0,
-  "ext_links": 22,
+  "ext_links": 18,
   "long": 4,
   "over": 0,
-  "phrases": 4,
+  "phrases": 3,
   "repeated": 0,
   "src_alone": 1
  },
@@ -13249,12 +13384,12 @@
  },
  "zh /chains/kaspa/": {
   "chips_card": 0,
-  "ext_links": 33,
+  "ext_links": 31,
   "long": 8,
-  "over": 2,
-  "phrases": 9,
+  "over": 1,
+  "phrases": 4,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/kaspa/share/progress/": {
   "chips_card": 0,
@@ -13277,7 +13412,7 @@
  "zh /chains/kcc/": {
   "chips_card": 0,
   "ext_links": 12,
-  "long": 2,
+  "long": 1,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -13286,7 +13421,7 @@
  "zh /chains/kite-2/": {
   "chips_card": 0,
   "ext_links": 16,
-  "long": 4,
+  "long": 1,
   "over": 0,
   "phrases": 1,
   "repeated": 0,
@@ -13295,9 +13430,9 @@
  "zh /chains/kusama/": {
   "chips_card": 0,
   "ext_links": 16,
-  "long": 7,
+  "long": 4,
   "over": 0,
-  "phrases": 8,
+  "phrases": 7,
   "repeated": 0,
   "src_alone": 1
  },
@@ -13324,9 +13459,9 @@
   "ext_links": 25,
   "long": 4,
   "over": 0,
-  "phrases": 7,
+  "phrases": 3,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/kvanta5/share/progress/": {
   "chips_card": 0,
@@ -13349,11 +13484,11 @@
  "zh /chains/lataris/": {
   "chips_card": 0,
   "ext_links": 23,
-  "long": 2,
+  "long": 3,
   "over": 0,
-  "phrases": 3,
-  "repeated": 1,
-  "src_alone": 3
+  "phrases": 1,
+  "repeated": 0,
+  "src_alone": 2
  },
  "zh /chains/lataris/share/progress/": {
   "chips_card": 0,
@@ -13375,10 +13510,10 @@
  },
  "zh /chains/litecoin/": {
   "chips_card": 0,
-  "ext_links": 24,
-  "long": 6,
-  "over": 4,
-  "phrases": 6,
+  "ext_links": 23,
+  "long": 5,
+  "over": 0,
+  "phrases": 2,
   "repeated": 0,
   "src_alone": 1
  },
@@ -13396,9 +13531,9 @@
   "ext_links": 29,
   "long": 3,
   "over": 0,
-  "phrases": 6,
+  "phrases": 2,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/lmeow/share/progress/": {
   "chips_card": 0,
@@ -13420,9 +13555,9 @@
  },
  "zh /chains/mantle/": {
   "chips_card": 0,
-  "ext_links": 18,
+  "ext_links": 14,
   "long": 4,
-  "over": 1,
+  "over": 0,
   "phrases": 3,
   "repeated": 0,
   "src_alone": 1
@@ -13448,9 +13583,9 @@
  "zh /chains/mantra/": {
   "chips_card": 0,
   "ext_links": 21,
-  "long": 3,
+  "long": 2,
   "over": 0,
-  "phrases": 2,
+  "phrases": 1,
   "repeated": 0,
   "src_alone": 1
  },
@@ -13475,20 +13610,20 @@
  "zh /chains/memecore/": {
   "chips_card": 0,
   "ext_links": 12,
-  "long": 2,
+  "long": 1,
   "over": 0,
-  "phrases": 1,
+  "phrases": 0,
   "repeated": 0,
   "src_alone": 1
  },
  "zh /chains/mercatura/": {
   "chips_card": 0,
   "ext_links": 26,
-  "long": 7,
+  "long": 5,
   "over": 0,
-  "phrases": 7,
+  "phrases": 6,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/mercatura/share/progress/": {
   "chips_card": 0,
@@ -13511,7 +13646,7 @@
  "zh /chains/midnight/": {
   "chips_card": 0,
   "ext_links": 22,
-  "long": 5,
+  "long": 7,
   "over": 0,
   "phrases": 7,
   "repeated": 0,
@@ -13529,11 +13664,11 @@
  "zh /chains/midstate/": {
   "chips_card": 0,
   "ext_links": 25,
-  "long": 8,
+  "long": 7,
   "over": 0,
-  "phrases": 4,
+  "phrases": 3,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/midstate/share/progress/": {
   "chips_card": 0,
@@ -13556,8 +13691,8 @@
  "zh /chains/mina/": {
   "chips_card": 0,
   "ext_links": 19,
-  "long": 5,
-  "over": 1,
+  "long": 3,
+  "over": 0,
   "phrases": 1,
   "repeated": 0,
   "src_alone": 1
@@ -13576,9 +13711,9 @@
   "ext_links": 27,
   "long": 4,
   "over": 0,
-  "phrases": 5,
-  "repeated": 1,
-  "src_alone": 3
+  "phrases": 3,
+  "repeated": 0,
+  "src_alone": 2
  },
  "zh /chains/minima/share/progress/": {
   "chips_card": 0,
@@ -13601,11 +13736,11 @@
  "zh /chains/mochimo/": {
   "chips_card": 0,
   "ext_links": 27,
-  "long": 5,
+  "long": 6,
   "over": 0,
-  "phrases": 5,
+  "phrases": 4,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/mochimo/share/progress/": {
   "chips_card": 0,
@@ -13627,10 +13762,10 @@
  },
  "zh /chains/monad/": {
   "chips_card": 0,
-  "ext_links": 38,
-  "long": 9,
-  "over": 1,
-  "phrases": 10,
+  "ext_links": 36,
+  "long": 8,
+  "over": 0,
+  "phrases": 8,
   "repeated": 0,
   "src_alone": 2
  },
@@ -13656,8 +13791,8 @@
   "chips_card": 0,
   "ext_links": 18,
   "long": 5,
-  "over": 4,
-  "phrases": 3,
+  "over": 2,
+  "phrases": 2,
   "repeated": 0,
   "src_alone": 1
  },
@@ -13672,10 +13807,10 @@
  },
  "zh /chains/multiversx/": {
   "chips_card": 0,
-  "ext_links": 19,
+  "ext_links": 18,
   "long": 4,
-  "over": 1,
-  "phrases": 3,
+  "over": 0,
+  "phrases": 1,
   "repeated": 0,
   "src_alone": 1
  },
@@ -13701,10 +13836,10 @@
   "chips_card": 0,
   "ext_links": 16,
   "long": 7,
-  "over": 2,
-  "phrases": 9,
+  "over": 0,
+  "phrases": 7,
   "repeated": 1,
-  "src_alone": 2
+  "src_alone": 1
  },
  "zh /chains/naoris/share/progress/": {
   "chips_card": 0,
@@ -13719,10 +13854,10 @@
   "chips_card": 0,
   "ext_links": 33,
   "long": 6,
-  "over": 3,
-  "phrases": 11,
+  "over": 0,
+  "phrases": 7,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/near/share/progress/": {
   "chips_card": 0,
@@ -13745,9 +13880,9 @@
  "zh /chains/neo/": {
   "chips_card": 0,
   "ext_links": 18,
-  "long": 11,
-  "over": 1,
-  "phrases": 5,
+  "long": 10,
+  "over": 0,
+  "phrases": 4,
   "repeated": 0,
   "src_alone": 1
  },
@@ -13771,12 +13906,12 @@
  },
  "zh /chains/neptune-cash/": {
   "chips_card": 0,
-  "ext_links": 33,
-  "long": 9,
+  "ext_links": 32,
+  "long": 7,
   "over": 0,
-  "phrases": 3,
-  "repeated": 1,
-  "src_alone": 3
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 2
  },
  "zh /chains/neptune-cash/share/progress/": {
   "chips_card": 0,
@@ -13798,12 +13933,12 @@
  },
  "zh /chains/neptune-privacy/": {
   "chips_card": 0,
-  "ext_links": 30,
-  "long": 5,
+  "ext_links": 29,
+  "long": 4,
   "over": 0,
-  "phrases": 6,
+  "phrases": 3,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/neptune-privacy/share/progress/": {
   "chips_card": 0,
@@ -13825,12 +13960,12 @@
  },
  "zh /chains/nervos-ckb/": {
   "chips_card": 0,
-  "ext_links": 52,
-  "long": 8,
+  "ext_links": 43,
+  "long": 9,
   "over": 0,
-  "phrases": 8,
+  "phrases": 4,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/nervos-ckb/share/progress/": {
   "chips_card": 0,
@@ -13853,11 +13988,11 @@
  "zh /chains/neural-engine-byte/": {
   "chips_card": 0,
   "ext_links": 33,
-  "long": 7,
-  "over": 1,
-  "phrases": 7,
-  "repeated": 1,
-  "src_alone": 3
+  "long": 8,
+  "over": 0,
+  "phrases": 4,
+  "repeated": 0,
+  "src_alone": 2
  },
  "zh /chains/neural-engine-byte/share/progress/": {
   "chips_card": 0,
@@ -13880,10 +14015,10 @@
  "zh /chains/nexa/": {
   "chips_card": 0,
   "ext_links": 21,
-  "long": 6,
+  "long": 4,
   "over": 0,
-  "phrases": 8,
-  "repeated": 1,
+  "phrases": 7,
+  "repeated": 0,
   "src_alone": 1
  },
  "zh /chains/nexa/share/progress/": {
@@ -13909,9 +14044,9 @@
   "ext_links": 34,
   "long": 5,
   "over": 0,
-  "phrases": 8,
+  "phrases": 5,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/nexus/share/progress/": {
   "chips_card": 0,
@@ -13934,9 +14069,9 @@
  "zh /chains/nimiq/": {
   "chips_card": 0,
   "ext_links": 24,
-  "long": 10,
-  "over": 1,
-  "phrases": 4,
+  "long": 5,
+  "over": 0,
+  "phrases": 3,
   "repeated": 0,
   "src_alone": 1
  },
@@ -13952,11 +14087,11 @@
  "zh /chains/nostra/": {
   "chips_card": 0,
   "ext_links": 20,
-  "long": 3,
+  "long": 4,
   "over": 0,
-  "phrases": 4,
-  "repeated": 2,
-  "src_alone": 3
+  "phrases": 1,
+  "repeated": 0,
+  "src_alone": 2
  },
  "zh /chains/nostra/share/progress/": {
   "chips_card": 0,
@@ -13978,9 +14113,9 @@
  },
  "zh /chains/ozone-chain/": {
   "chips_card": 0,
-  "ext_links": 18,
-  "long": 5,
-  "over": 1,
+  "ext_links": 17,
+  "long": 3,
+  "over": 0,
   "phrases": 4,
   "repeated": 0,
   "src_alone": 1
@@ -13996,12 +14131,12 @@
  },
  "zh /chains/parano1d/": {
   "chips_card": 0,
-  "ext_links": 33,
+  "ext_links": 32,
   "long": 6,
-  "over": 1,
-  "phrases": 3,
+  "over": 0,
+  "phrases": 2,
   "repeated": 0,
-  "src_alone": 4
+  "src_alone": 2
  },
  "zh /chains/parano1d/share/progress/": {
   "chips_card": 0,
@@ -14023,12 +14158,12 @@
  },
  "zh /chains/pearl/": {
   "chips_card": 0,
-  "ext_links": 33,
+  "ext_links": 32,
   "long": 7,
   "over": 0,
-  "phrases": 3,
+  "phrases": 2,
   "repeated": 0,
-  "src_alone": 5
+  "src_alone": 4
  },
  "zh /chains/pearl/share/progress/": {
   "chips_card": 0,
@@ -14059,7 +14194,7 @@
  },
  "zh /chains/plasma/": {
   "chips_card": 0,
-  "ext_links": 14,
+  "ext_links": 13,
   "long": 1,
   "over": 0,
   "phrases": 1,
@@ -14069,9 +14204,9 @@
  "zh /chains/polkadot/": {
   "chips_card": 0,
   "ext_links": 22,
-  "long": 10,
-  "over": 3,
-  "phrases": 10,
+  "long": 6,
+  "over": 1,
+  "phrases": 7,
   "repeated": 0,
   "src_alone": 1
  },
@@ -14096,9 +14231,9 @@
  "zh /chains/polygon/": {
   "chips_card": 0,
   "ext_links": 19,
-  "long": 7,
-  "over": 2,
-  "phrases": 6,
+  "long": 6,
+  "over": 0,
+  "phrases": 3,
   "repeated": 0,
   "src_alone": 1
  },
@@ -14122,12 +14257,12 @@
  },
  "zh /chains/pqch/": {
   "chips_card": 0,
-  "ext_links": 27,
+  "ext_links": 26,
   "long": 4,
   "over": 0,
-  "phrases": 7,
+  "phrases": 1,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/pqch/share/progress/": {
   "chips_card": 0,
@@ -14149,8 +14284,8 @@
  },
  "zh /chains/provenance/": {
   "chips_card": 0,
-  "ext_links": 19,
-  "long": 3,
+  "ext_links": 15,
+  "long": 2,
   "over": 1,
   "phrases": 3,
   "repeated": 0,
@@ -14177,11 +14312,11 @@
  "zh /chains/q-bitx/": {
   "chips_card": 0,
   "ext_links": 32,
-  "long": 7,
+  "long": 6,
   "over": 0,
-  "phrases": 4,
+  "phrases": 1,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/q-bitx/share/progress/": {
   "chips_card": 0,
@@ -14206,9 +14341,9 @@
   "ext_links": 26,
   "long": 7,
   "over": 0,
-  "phrases": 9,
+  "phrases": 6,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/qanplatform/share/progress/": {
   "chips_card": 0,
@@ -14232,10 +14367,10 @@
   "chips_card": 0,
   "ext_links": 30,
   "long": 7,
-  "over": 1,
+  "over": 0,
   "phrases": 4,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/qbit/share/progress/": {
   "chips_card": 0,
@@ -14257,12 +14392,12 @@
  },
  "zh /chains/qorechain/": {
   "chips_card": 0,
-  "ext_links": 40,
+  "ext_links": 39,
   "long": 8,
-  "over": 4,
-  "phrases": 4,
+  "over": 1,
+  "phrases": 1,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/qorechain/share/progress/": {
   "chips_card": 0,
@@ -14284,12 +14419,12 @@
  },
  "zh /chains/qrl/": {
   "chips_card": 0,
-  "ext_links": 40,
+  "ext_links": 39,
   "long": 11,
-  "over": 1,
-  "phrases": 8,
+  "over": 0,
+  "phrases": 6,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/qrl/share/progress/": {
   "chips_card": 0,
@@ -14312,11 +14447,11 @@
  "zh /chains/qtcchain/": {
   "chips_card": 0,
   "ext_links": 26,
-  "long": 5,
+  "long": 6,
   "over": 0,
-  "phrases": 3,
+  "phrases": 2,
   "repeated": 0,
-  "src_alone": 4
+  "src_alone": 2
  },
  "zh /chains/qtcchain/share/progress/": {
   "chips_card": 0,
@@ -14338,12 +14473,12 @@
  },
  "zh /chains/quantaureum/": {
   "chips_card": 0,
-  "ext_links": 25,
+  "ext_links": 24,
   "long": 8,
-  "over": 2,
-  "phrases": 6,
+  "over": 1,
+  "phrases": 5,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/quantaureum/share/progress/": {
   "chips_card": 0,
@@ -14365,12 +14500,12 @@
  },
  "zh /chains/quantum-bitcoin/": {
   "chips_card": 0,
-  "ext_links": 21,
+  "ext_links": 20,
   "long": 5,
   "over": 0,
-  "phrases": 9,
+  "phrases": 4,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/quantum-bitcoin/share/progress/": {
   "chips_card": 0,
@@ -14392,12 +14527,12 @@
  },
  "zh /chains/quantumcoin/": {
   "chips_card": 0,
-  "ext_links": 38,
+  "ext_links": 37,
   "long": 7,
   "over": 0,
-  "phrases": 10,
+  "phrases": 4,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/quantumcoin/share/progress/": {
   "chips_card": 0,
@@ -14419,12 +14554,12 @@
  },
  "zh /chains/quantus/": {
   "chips_card": 0,
-  "ext_links": 35,
+  "ext_links": 34,
   "long": 11,
   "over": 0,
-  "phrases": 8,
+  "phrases": 6,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/quantus/share/progress/": {
   "chips_card": 0,
@@ -14464,12 +14599,12 @@
  },
  "zh /chains/raqcoin/": {
   "chips_card": 0,
-  "ext_links": 46,
-  "long": 12,
+  "ext_links": 41,
+  "long": 11,
   "over": 1,
-  "phrases": 12,
+  "phrases": 9,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/raqcoin/share/progress/": {
   "chips_card": 0,
@@ -14494,7 +14629,7 @@
   "ext_links": 17,
   "long": 8,
   "over": 0,
-  "phrases": 6,
+  "phrases": 5,
   "repeated": 0,
   "src_alone": 2
  },
@@ -14518,12 +14653,12 @@
  },
  "zh /chains/rime-network/": {
   "chips_card": 0,
-  "ext_links": 29,
+  "ext_links": 25,
   "long": 7,
   "over": 0,
   "phrases": 6,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/rime-network/share/progress/": {
   "chips_card": 0,
@@ -14546,20 +14681,20 @@
  "zh /chains/ritual/": {
   "chips_card": 0,
   "ext_links": 12,
-  "long": 2,
+  "long": 1,
   "over": 0,
-  "phrases": 1,
+  "phrases": 0,
   "repeated": 0,
   "src_alone": 1
  },
  "zh /chains/scruple/": {
   "chips_card": 0,
   "ext_links": 23,
-  "long": 2,
+  "long": 3,
   "over": 0,
-  "phrases": 2,
+  "phrases": 1,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/scruple/share/progress/": {
   "chips_card": 0,
@@ -14582,10 +14717,10 @@
  "zh /chains/secret-network/": {
   "chips_card": 0,
   "ext_links": 26,
-  "long": 8,
+  "long": 4,
   "over": 0,
-  "phrases": 4,
-  "repeated": 2,
+  "phrases": 2,
+  "repeated": 0,
   "src_alone": 1
  },
  "zh /chains/secret-network/share/progress/": {
@@ -14608,10 +14743,10 @@
  },
  "zh /chains/sei/": {
   "chips_card": 0,
-  "ext_links": 39,
-  "long": 10,
-  "over": 1,
-  "phrases": 10,
+  "ext_links": 37,
+  "long": 11,
+  "over": 0,
+  "phrases": 9,
   "repeated": 0,
   "src_alone": 2
  },
@@ -14637,10 +14772,10 @@
   "chips_card": 0,
   "ext_links": 35,
   "long": 10,
-  "over": 3,
-  "phrases": 14,
+  "over": 1,
+  "phrases": 10,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/solana/share/progress/": {
   "chips_card": 0,
@@ -14662,10 +14797,10 @@
  },
  "zh /chains/sonic/": {
   "chips_card": 0,
-  "ext_links": 19,
-  "long": 8,
+  "ext_links": 18,
+  "long": 7,
   "over": 2,
-  "phrases": 7,
+  "phrases": 5,
   "repeated": 0,
   "src_alone": 1
  },
@@ -14690,20 +14825,20 @@
  "zh /chains/soon/": {
   "chips_card": 0,
   "ext_links": 13,
-  "long": 2,
+  "long": 1,
   "over": 0,
-  "phrases": 1,
+  "phrases": 0,
   "repeated": 0,
   "src_alone": 1
  },
  "zh /chains/soqucoin/": {
   "chips_card": 0,
-  "ext_links": 31,
+  "ext_links": 30,
   "long": 6,
-  "over": 1,
-  "phrases": 10,
+  "over": 0,
+  "phrases": 3,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/soqucoin/share/progress/": {
   "chips_card": 0,
@@ -14726,11 +14861,11 @@
  "zh /chains/splendor-quantum/": {
   "chips_card": 0,
   "ext_links": 31,
-  "long": 9,
-  "over": 1,
-  "phrases": 10,
+  "long": 6,
+  "over": 2,
+  "phrases": 7,
   "repeated": 0,
-  "src_alone": 4
+  "src_alone": 2
  },
  "zh /chains/splendor-quantum/share/progress/": {
   "chips_card": 0,
@@ -14762,9 +14897,9 @@
  "zh /chains/stacks/": {
   "chips_card": 0,
   "ext_links": 24,
-  "long": 10,
-  "over": 2,
-  "phrases": 7,
+  "long": 7,
+  "over": 0,
+  "phrases": 4,
   "repeated": 0,
   "src_alone": 1
  },
@@ -14789,11 +14924,11 @@
  "zh /chains/starknet/": {
   "chips_card": 0,
   "ext_links": 47,
-  "long": 17,
-  "over": 4,
-  "phrases": 13,
-  "repeated": 1,
-  "src_alone": 3
+  "long": 11,
+  "over": 1,
+  "phrases": 5,
+  "repeated": 0,
+  "src_alone": 2
  },
  "zh /chains/starknet/share/progress/": {
   "chips_card": 0,
@@ -14815,12 +14950,12 @@
  },
  "zh /chains/stellar/": {
   "chips_card": 0,
-  "ext_links": 37,
+  "ext_links": 35,
   "long": 11,
-  "over": 3,
-  "phrases": 13,
+  "over": 0,
+  "phrases": 10,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/stellar/share/progress/": {
   "chips_card": 0,
@@ -14843,11 +14978,11 @@
  "zh /chains/sui/": {
   "chips_card": 0,
   "ext_links": 42,
-  "long": 10,
-  "over": 2,
-  "phrases": 9,
+  "long": 11,
+  "over": 0,
+  "phrases": 6,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/sui/share/progress/": {
   "chips_card": 0,
@@ -14870,10 +15005,10 @@
  "zh /chains/syscoin/": {
   "chips_card": 0,
   "ext_links": 19,
-  "long": 6,
+  "long": 4,
   "over": 0,
-  "phrases": 7,
-  "repeated": 1,
+  "phrases": 5,
+  "repeated": 0,
   "src_alone": 1
  },
  "zh /chains/syscoin/share/progress/": {
@@ -14899,8 +15034,8 @@
   "ext_links": 27,
   "long": 7,
   "over": 0,
-  "phrases": 8,
-  "repeated": 1,
+  "phrases": 6,
+  "repeated": 0,
   "src_alone": 2
  },
  "zh /chains/tempo/share/progress/": {
@@ -14923,10 +15058,10 @@
  },
  "zh /chains/terra-classic/": {
   "chips_card": 0,
-  "ext_links": 17,
-  "long": 5,
-  "over": 1,
-  "phrases": 3,
+  "ext_links": 16,
+  "long": 3,
+  "over": 0,
+  "phrases": 2,
   "repeated": 0,
   "src_alone": 1
  },
@@ -14942,11 +15077,11 @@
  "zh /chains/tezos/": {
   "chips_card": 0,
   "ext_links": 39,
-  "long": 19,
-  "over": 1,
-  "phrases": 16,
+  "long": 13,
+  "over": 0,
+  "phrases": 13,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/tezos/share/progress/": {
   "chips_card": 0,
@@ -14969,9 +15104,9 @@
  "zh /chains/theta/": {
   "chips_card": 0,
   "ext_links": 13,
-  "long": 4,
-  "over": 2,
-  "phrases": 7,
+  "long": 3,
+  "over": 0,
+  "phrases": 4,
   "repeated": 0,
   "src_alone": 1
  },
@@ -14987,9 +15122,9 @@
  "zh /chains/thorchain/": {
   "chips_card": 0,
   "ext_links": 26,
-  "long": 7,
-  "over": 1,
-  "phrases": 8,
+  "long": 6,
+  "over": 0,
+  "phrases": 5,
   "repeated": 0,
   "src_alone": 4
  },
@@ -15013,12 +15148,12 @@
  },
  "zh /chains/tidecoin/": {
   "chips_card": 0,
-  "ext_links": 29,
-  "long": 10,
-  "over": 1,
-  "phrases": 16,
+  "ext_links": 28,
+  "long": 11,
+  "over": 0,
+  "phrases": 9,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/tidecoin/share/progress/": {
   "chips_card": 0,
@@ -15040,10 +15175,10 @@
  },
  "zh /chains/ton/": {
   "chips_card": 0,
-  "ext_links": 30,
-  "long": 9,
+  "ext_links": 26,
+  "long": 11,
   "over": 0,
-  "phrases": 9,
+  "phrases": 6,
   "repeated": 0,
   "src_alone": 2
  },
@@ -15068,11 +15203,11 @@
  "zh /chains/tron/": {
   "chips_card": 0,
   "ext_links": 33,
-  "long": 9,
+  "long": 11,
   "over": 1,
-  "phrases": 9,
-  "repeated": 1,
-  "src_alone": 3
+  "phrases": 7,
+  "repeated": 0,
+  "src_alone": 2
  },
  "zh /chains/tron/share/progress/": {
   "chips_card": 0,
@@ -15106,9 +15241,9 @@
   "ext_links": 40,
   "long": 11,
   "over": 1,
-  "phrases": 15,
-  "repeated": 1,
-  "src_alone": 3
+  "phrases": 10,
+  "repeated": 0,
+  "src_alone": 2
  },
  "zh /chains/verona/share/progress/": {
   "chips_card": 0,
@@ -15130,12 +15265,12 @@
  },
  "zh /chains/waves/": {
   "chips_card": 0,
-  "ext_links": 35,
-  "long": 7,
+  "ext_links": 31,
+  "long": 9,
   "over": 0,
-  "phrases": 12,
-  "repeated": 2,
-  "src_alone": 3
+  "phrases": 8,
+  "repeated": 0,
+  "src_alone": 2
  },
  "zh /chains/waves/share/progress/": {
   "chips_card": 0,
@@ -15158,18 +15293,18 @@
  "zh /chains/whitechain/": {
   "chips_card": 0,
   "ext_links": 12,
-  "long": 2,
+  "long": 1,
   "over": 0,
-  "phrases": 1,
+  "phrases": 0,
   "repeated": 0,
   "src_alone": 1
  },
  "zh /chains/x-layer/": {
   "chips_card": 0,
-  "ext_links": 29,
+  "ext_links": 28,
   "long": 11,
-  "over": 2,
-  "phrases": 14,
+  "over": 0,
+  "phrases": 9,
   "repeated": 0,
   "src_alone": 2
  },
@@ -15194,11 +15329,11 @@
  "zh /chains/xcoin/": {
   "chips_card": 0,
   "ext_links": 24,
-  "long": 6,
+  "long": 5,
   "over": 0,
-  "phrases": 4,
+  "phrases": 2,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/xcoin/share/progress/": {
   "chips_card": 0,
@@ -15221,9 +15356,9 @@
  "zh /chains/xdc-network/": {
   "chips_card": 0,
   "ext_links": 17,
-  "long": 6,
-  "over": 2,
-  "phrases": 4,
+  "long": 5,
+  "over": 1,
+  "phrases": 2,
   "repeated": 0,
   "src_alone": 1
  },
@@ -15248,11 +15383,11 @@
  "zh /chains/xrp-ledger/": {
   "chips_card": 0,
   "ext_links": 38,
-  "long": 10,
-  "over": 3,
-  "phrases": 15,
+  "long": 12,
+  "over": 1,
+  "phrases": 11,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/xrp-ledger/share/progress/": {
   "chips_card": 0,
@@ -15275,11 +15410,11 @@
  "zh /chains/zano/": {
   "chips_card": 0,
   "ext_links": 23,
-  "long": 9,
+  "long": 6,
   "over": 0,
-  "phrases": 10,
+  "phrases": 6,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/zano/share/progress/": {
   "chips_card": 0,
@@ -15302,11 +15437,11 @@
  "zh /chains/zcash/": {
   "chips_card": 0,
   "ext_links": 52,
-  "long": 8,
-  "over": 3,
-  "phrases": 6,
+  "long": 9,
+  "over": 1,
+  "phrases": 5,
   "repeated": 0,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/zcash/share/progress/": {
   "chips_card": 0,
@@ -15330,10 +15465,10 @@
   "chips_card": 0,
   "ext_links": 28,
   "long": 6,
-  "over": 0,
-  "phrases": 12,
+  "over": 1,
+  "phrases": 10,
   "repeated": 1,
-  "src_alone": 3
+  "src_alone": 2
  },
  "zh /chains/zetaphy/share/progress/": {
   "chips_card": 0,
@@ -15866,7 +16001,97 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /changes/2026-12-29-g/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /changes/2026-12-29/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /changes/2026-12-30-b/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /changes/2026-12-30-c/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /changes/2026-12-30-d/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /changes/2026-12-30-e/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /changes/2026-12-30/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /changes/2026-12-31-b/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /changes/2026-12-31-c/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /changes/2026-12-31-d/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 0,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /changes/2026-12-31/": {
   "chips_card": 0,
   "ext_links": 0,
   "long": 0,
@@ -15949,8 +16174,8 @@
  },
  "zh /compare/avalanche-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -15985,8 +16210,8 @@
  },
  "zh /compare/bitcoin-cash-vs-canton-network/": {
   "chips_card": 0,
-  "ext_links": 6,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -16021,8 +16246,8 @@
  },
  "zh /compare/bitcoin-cash-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -16093,7 +16318,7 @@
  },
  "zh /compare/bitcoin-vs-dogecoin/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -16111,7 +16336,7 @@
  },
  "zh /compare/bitcoin-vs-hyperliquid/": {
   "chips_card": 0,
-  "ext_links": 7,
+  "ext_links": 8,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -16174,8 +16399,8 @@
  },
  "zh /compare/bitcoin-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 6,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -16183,7 +16408,7 @@
  },
  "zh /compare/bitcoin-vs-tron/": {
   "chips_card": 0,
-  "ext_links": 7,
+  "ext_links": 8,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -16201,7 +16426,7 @@
  },
  "zh /compare/bitcoin-vs-xrp-ledger/": {
   "chips_card": 0,
-  "ext_links": 7,
+  "ext_links": 8,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -16210,7 +16435,7 @@
  },
  "zh /compare/bitcoin-vs-zcash/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -16309,7 +16534,7 @@
  },
  "zh /compare/bnb-chain-vs-dogecoin/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -16318,7 +16543,7 @@
  },
  "zh /compare/bnb-chain-vs-hyperliquid/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -16381,8 +16606,8 @@
  },
  "zh /compare/bnb-chain-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -16390,7 +16615,7 @@
  },
  "zh /compare/bnb-chain-vs-tron/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -16408,7 +16633,7 @@
  },
  "zh /compare/bnb-chain-vs-xrp-ledger/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -16417,7 +16642,7 @@
  },
  "zh /compare/bnb-chain-vs-zcash/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -16425,6 +16650,15 @@
   "src_alone": 0
  },
  "zh /compare/canton-network-vs-avalanche/": {
+  "chips_card": 0,
+  "ext_links": 6,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /compare/canton-network-vs-bitcoin-cash/": {
   "chips_card": 0,
   "ext_links": 6,
   "long": 2,
@@ -16480,8 +16714,8 @@
  },
  "zh /compare/canton-network-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -16570,8 +16804,8 @@
  },
  "zh /compare/cardano-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -16579,7 +16813,7 @@
  },
  "zh /compare/dogecoin-vs-avalanche/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -16588,7 +16822,7 @@
  },
  "zh /compare/dogecoin-vs-bitcoin-cash/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -16597,7 +16831,7 @@
  },
  "zh /compare/dogecoin-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 4,
+  "ext_links": 5,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -16615,7 +16849,7 @@
  },
  "zh /compare/dogecoin-vs-canton-network/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -16624,7 +16858,7 @@
  },
  "zh /compare/dogecoin-vs-cardano/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -16633,7 +16867,7 @@
  },
  "zh /compare/dogecoin-vs-litecoin/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -16642,8 +16876,8 @@
  },
  "zh /compare/dogecoin-vs-monero/": {
   "chips_card": 0,
-  "ext_links": 4,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -16651,7 +16885,7 @@
  },
  "zh /compare/dogecoin-vs-near/": {
   "chips_card": 0,
-  "ext_links": 4,
+  "ext_links": 5,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -16660,7 +16894,7 @@
  },
  "zh /compare/dogecoin-vs-stellar/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -16669,7 +16903,7 @@
  },
  "zh /compare/dogecoin-vs-sui/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -16678,8 +16912,8 @@
  },
  "zh /compare/dogecoin-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 4,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -16687,7 +16921,7 @@
  },
  "zh /compare/dogecoin-vs-whitechain/": {
   "chips_card": 0,
-  "ext_links": 4,
+  "ext_links": 5,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -16759,7 +16993,7 @@
  },
  "zh /compare/ethereum-vs-dogecoin/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -16768,7 +17002,7 @@
  },
  "zh /compare/ethereum-vs-hyperliquid/": {
   "chips_card": 0,
-  "ext_links": 7,
+  "ext_links": 8,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -16831,8 +17065,8 @@
  },
  "zh /compare/ethereum-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 6,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -16840,7 +17074,7 @@
  },
  "zh /compare/ethereum-vs-tron/": {
   "chips_card": 0,
-  "ext_links": 7,
+  "ext_links": 8,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -16858,7 +17092,7 @@
  },
  "zh /compare/ethereum-vs-xrp-ledger/": {
   "chips_card": 0,
-  "ext_links": 7,
+  "ext_links": 8,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -16867,7 +17101,7 @@
  },
  "zh /compare/ethereum-vs-zcash/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -16876,7 +17110,7 @@
  },
  "zh /compare/hyperliquid-vs-avalanche/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -16885,7 +17119,7 @@
  },
  "zh /compare/hyperliquid-vs-bitcoin-cash/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -16894,7 +17128,7 @@
  },
  "zh /compare/hyperliquid-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -16912,7 +17146,7 @@
  },
  "zh /compare/hyperliquid-vs-canton-network/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -16921,7 +17155,7 @@
  },
  "zh /compare/hyperliquid-vs-cardano/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -16930,7 +17164,7 @@
  },
  "zh /compare/hyperliquid-vs-dogecoin/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -16939,7 +17173,7 @@
  },
  "zh /compare/hyperliquid-vs-litecoin/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -16948,7 +17182,7 @@
  },
  "zh /compare/hyperliquid-vs-monero/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -16957,7 +17191,7 @@
  },
  "zh /compare/hyperliquid-vs-near/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -16966,7 +17200,7 @@
  },
  "zh /compare/hyperliquid-vs-stellar/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -16975,7 +17209,7 @@
  },
  "zh /compare/hyperliquid-vs-sui/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -16984,8 +17218,8 @@
  },
  "zh /compare/hyperliquid-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -16993,7 +17227,7 @@
  },
  "zh /compare/hyperliquid-vs-whitechain/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17002,7 +17236,7 @@
  },
  "zh /compare/hyperliquid-vs-zcash/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17065,8 +17299,8 @@
  },
  "zh /compare/litecoin-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -17126,6 +17360,15 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /compare/monero-vs-dogecoin/": {
+  "chips_card": 0,
+  "ext_links": 5,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /compare/monero-vs-litecoin/": {
   "chips_card": 0,
   "ext_links": 5,
@@ -17164,8 +17407,8 @@
  },
  "zh /compare/monero-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 4,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -17236,8 +17479,8 @@
  },
  "zh /compare/near-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 4,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -17299,7 +17542,7 @@
  },
  "zh /compare/solana-vs-dogecoin/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17308,7 +17551,7 @@
  },
  "zh /compare/solana-vs-hyperliquid/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17362,8 +17605,8 @@
  },
  "zh /compare/solana-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -17371,7 +17614,7 @@
  },
  "zh /compare/solana-vs-tron/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17389,7 +17632,7 @@
  },
  "zh /compare/solana-vs-zcash/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17470,8 +17713,8 @@
  },
  "zh /compare/stellar-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -17497,8 +17740,8 @@
  },
  "zh /compare/sui-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -17506,7 +17749,7 @@
  },
  "zh /compare/tron-vs-avalanche/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17515,7 +17758,7 @@
  },
  "zh /compare/tron-vs-bitcoin-cash/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17524,7 +17767,7 @@
  },
  "zh /compare/tron-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17542,7 +17785,7 @@
  },
  "zh /compare/tron-vs-canton-network/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17551,7 +17794,7 @@
  },
  "zh /compare/tron-vs-cardano/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17560,7 +17803,7 @@
  },
  "zh /compare/tron-vs-dogecoin/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17569,7 +17812,7 @@
  },
  "zh /compare/tron-vs-hyperliquid/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 8,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17578,7 +17821,7 @@
  },
  "zh /compare/tron-vs-litecoin/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17587,7 +17830,7 @@
  },
  "zh /compare/tron-vs-monero/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17596,7 +17839,7 @@
  },
  "zh /compare/tron-vs-near/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17605,7 +17848,7 @@
  },
  "zh /compare/tron-vs-stellar/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17614,7 +17857,7 @@
  },
  "zh /compare/tron-vs-sui/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17623,8 +17866,8 @@
  },
  "zh /compare/tron-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -17632,7 +17875,7 @@
  },
  "zh /compare/tron-vs-whitechain/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17641,7 +17884,7 @@
  },
  "zh /compare/tron-vs-zcash/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17740,8 +17983,8 @@
  },
  "zh /compare/whitechain-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 4,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -17749,7 +17992,7 @@
  },
  "zh /compare/xrp-ledger-vs-avalanche/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17758,7 +18001,7 @@
  },
  "zh /compare/xrp-ledger-vs-bitcoin-cash/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17767,7 +18010,7 @@
  },
  "zh /compare/xrp-ledger-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17785,7 +18028,7 @@
  },
  "zh /compare/xrp-ledger-vs-canton-network/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17794,7 +18037,7 @@
  },
  "zh /compare/xrp-ledger-vs-cardano/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17803,7 +18046,7 @@
  },
  "zh /compare/xrp-ledger-vs-dogecoin/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17812,7 +18055,7 @@
  },
  "zh /compare/xrp-ledger-vs-hyperliquid/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 8,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17821,7 +18064,7 @@
  },
  "zh /compare/xrp-ledger-vs-litecoin/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17830,7 +18073,7 @@
  },
  "zh /compare/xrp-ledger-vs-monero/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17839,7 +18082,7 @@
  },
  "zh /compare/xrp-ledger-vs-near/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17848,7 +18091,7 @@
  },
  "zh /compare/xrp-ledger-vs-solana/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17857,7 +18100,7 @@
  },
  "zh /compare/xrp-ledger-vs-stellar/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17866,7 +18109,7 @@
  },
  "zh /compare/xrp-ledger-vs-sui/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17875,8 +18118,8 @@
  },
  "zh /compare/xrp-ledger-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -17884,7 +18127,7 @@
  },
  "zh /compare/xrp-ledger-vs-tron/": {
   "chips_card": 0,
-  "ext_links": 6,
+  "ext_links": 8,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17893,7 +18136,7 @@
  },
  "zh /compare/xrp-ledger-vs-whitechain/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17902,7 +18145,7 @@
  },
  "zh /compare/xrp-ledger-vs-zcash/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 7,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17911,7 +18154,7 @@
  },
  "zh /compare/zcash-vs-avalanche/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17920,7 +18163,7 @@
  },
  "zh /compare/zcash-vs-bitcoin-cash/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17929,7 +18172,7 @@
  },
  "zh /compare/zcash-vs-bittensor/": {
   "chips_card": 0,
-  "ext_links": 4,
+  "ext_links": 5,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17947,7 +18190,7 @@
  },
  "zh /compare/zcash-vs-canton-network/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17956,7 +18199,7 @@
  },
  "zh /compare/zcash-vs-cardano/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17965,7 +18208,7 @@
  },
  "zh /compare/zcash-vs-dogecoin/": {
   "chips_card": 0,
-  "ext_links": 4,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17974,7 +18217,7 @@
  },
  "zh /compare/zcash-vs-litecoin/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17983,7 +18226,7 @@
  },
  "zh /compare/zcash-vs-monero/": {
   "chips_card": 0,
-  "ext_links": 4,
+  "ext_links": 5,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -17992,7 +18235,7 @@
  },
  "zh /compare/zcash-vs-near/": {
   "chips_card": 0,
-  "ext_links": 4,
+  "ext_links": 5,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -18001,7 +18244,7 @@
  },
  "zh /compare/zcash-vs-stellar/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -18010,7 +18253,7 @@
  },
  "zh /compare/zcash-vs-sui/": {
   "chips_card": 0,
-  "ext_links": 5,
+  "ext_links": 6,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -18019,8 +18262,8 @@
  },
  "zh /compare/zcash-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 4,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -18028,7 +18271,7 @@
  },
  "zh /compare/zcash-vs-whitechain/": {
   "chips_card": 0,
-  "ext_links": 4,
+  "ext_links": 5,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -18047,9 +18290,9 @@
  "zh /designers/": {
   "chips_card": 7,
   "ext_links": 76,
-  "long": 78,
+  "long": 77,
   "over": 6,
-  "phrases": 33,
+  "phrases": 32,
   "repeated": 9,
   "src_alone": 0
  },
@@ -18220,7 +18463,7 @@
   "ext_links": 5,
   "long": 6,
   "over": 0,
-  "phrases": 9,
+  "phrases": 8,
   "repeated": 2,
   "src_alone": 0
  },
@@ -18301,7 +18544,7 @@
   "ext_links": 3,
   "long": 4,
   "over": 0,
-  "phrases": 8,
+  "phrases": 7,
   "repeated": 0,
   "src_alone": 0
  },
@@ -18517,7 +18760,7 @@
   "ext_links": 5,
   "long": 5,
   "over": 0,
-  "phrases": 10,
+  "phrases": 9,
   "repeated": 3,
   "src_alone": 0
  },
@@ -18526,7 +18769,7 @@
   "ext_links": 3,
   "long": 4,
   "over": 0,
-  "phrases": 8,
+  "phrases": 7,
   "repeated": 0,
   "src_alone": 0
  },
@@ -18589,7 +18832,7 @@
   "ext_links": 4,
   "long": 4,
   "over": 0,
-  "phrases": 12,
+  "phrases": 11,
   "repeated": 0,
   "src_alone": 0
  },
@@ -18607,7 +18850,7 @@
   "ext_links": 4,
   "long": 5,
   "over": 0,
-  "phrases": 9,
+  "phrases": 8,
   "repeated": 0,
   "src_alone": 0
  },
@@ -18823,7 +19066,7 @@
   "ext_links": 3,
   "long": 4,
   "over": 0,
-  "phrases": 11,
+  "phrases": 10,
   "repeated": 0,
   "src_alone": 0
  },
@@ -18904,7 +19147,7 @@
   "ext_links": 3,
   "long": 4,
   "over": 0,
-  "phrases": 8,
+  "phrases": 7,
   "repeated": 0,
   "src_alone": 0
  },
@@ -19066,7 +19309,7 @@
   "ext_links": 4,
   "long": 5,
   "over": 0,
-  "phrases": 17,
+  "phrases": 16,
   "repeated": 2,
   "src_alone": 0
  },
@@ -19318,7 +19561,7 @@
   "ext_links": 4,
   "long": 4,
   "over": 0,
-  "phrases": 9,
+  "phrases": 8,
   "repeated": 0,
   "src_alone": 0
  },
@@ -19489,7 +19732,7 @@
   "ext_links": 4,
   "long": 5,
   "over": 0,
-  "phrases": 9,
+  "phrases": 8,
   "repeated": 2,
   "src_alone": 0
  },
@@ -19741,7 +19984,7 @@
   "ext_links": 4,
   "long": 6,
   "over": 0,
-  "phrases": 12,
+  "phrases": 11,
   "repeated": 0,
   "src_alone": 0
  },
@@ -19912,7 +20155,7 @@
   "ext_links": 3,
   "long": 4,
   "over": 0,
-  "phrases": 8,
+  "phrases": 7,
   "repeated": 0,
   "src_alone": 0
  },
@@ -19975,7 +20218,7 @@
   "ext_links": 3,
   "long": 4,
   "over": 0,
-  "phrases": 8,
+  "phrases": 7,
   "repeated": 0,
   "src_alone": 0
  },
@@ -20290,7 +20533,7 @@
   "ext_links": 3,
   "long": 4,
   "over": 0,
-  "phrases": 8,
+  "phrases": 7,
   "repeated": 0,
   "src_alone": 0
  },
@@ -20389,7 +20632,7 @@
   "ext_links": 5,
   "long": 6,
   "over": 0,
-  "phrases": 18,
+  "phrases": 17,
   "repeated": 3,
   "src_alone": 0
  },
@@ -20542,7 +20785,7 @@
   "ext_links": 5,
   "long": 4,
   "over": 0,
-  "phrases": 10,
+  "phrases": 9,
   "repeated": 1,
   "src_alone": 0
  },
@@ -20587,7 +20830,7 @@
   "ext_links": 3,
   "long": 4,
   "over": 0,
-  "phrases": 8,
+  "phrases": 7,
   "repeated": 0,
   "src_alone": 0
  },
@@ -20636,6 +20879,15 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /designers/share/sizes-all/": {
+  "chips_card": 0,
+  "ext_links": 0,
+  "long": 1,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /designers/share/sizes/": {
   "chips_card": 0,
   "ext_links": 0,
@@ -20668,7 +20920,7 @@
   "ext_links": 3,
   "long": 4,
   "over": 0,
-  "phrases": 11,
+  "phrases": 10,
   "repeated": 0,
   "src_alone": 0
  },
@@ -20785,7 +21037,7 @@
   "ext_links": 3,
   "long": 4,
   "over": 0,
-  "phrases": 8,
+  "phrases": 7,
   "repeated": 0,
   "src_alone": 0
  },
@@ -20794,7 +21046,7 @@
   "ext_links": 3,
   "long": 4,
   "over": 0,
-  "phrases": 8,
+  "phrases": 7,
   "repeated": 0,
   "src_alone": 0
  },
@@ -20848,7 +21100,7 @@
   "ext_links": 3,
   "long": 4,
   "over": 0,
-  "phrases": 11,
+  "phrases": 10,
   "repeated": 0,
   "src_alone": 0
  },
@@ -20857,7 +21109,7 @@
   "ext_links": 3,
   "long": 4,
   "over": 0,
-  "phrases": 8,
+  "phrases": 7,
   "repeated": 0,
   "src_alone": 0
  },
@@ -21010,7 +21262,7 @@
   "ext_links": 4,
   "long": 5,
   "over": 0,
-  "phrases": 17,
+  "phrases": 16,
   "repeated": 2,
   "src_alone": 0
  },
@@ -21064,7 +21316,7 @@
   "ext_links": 7,
   "long": 7,
   "over": 1,
-  "phrases": 11,
+  "phrases": 10,
   "repeated": 3,
   "src_alone": 0
  },
@@ -21331,10 +21583,10 @@
  },
  "zh /did-ai-break-bitcoin/": {
   "chips_card": 0,
-  "ext_links": 20,
-  "long": 6,
+  "ext_links": 19,
+  "long": 5,
   "over": 0,
-  "phrases": 1,
+  "phrases": 0,
   "repeated": 0,
   "src_alone": 0
  },
@@ -21350,18 +21602,18 @@
  "zh /edge-cases/": {
   "chips_card": 0,
   "ext_links": 9,
-  "long": 26,
+  "long": 7,
   "over": 0,
-  "phrases": 1,
+  "phrases": 0,
   "repeated": 0,
   "src_alone": 0
  },
  "zh /ethereum-layer-2/": {
   "chips_card": 0,
   "ext_links": 28,
-  "long": 16,
+  "long": 6,
   "over": 0,
-  "phrases": 3,
+  "phrases": 0,
   "repeated": 0,
   "src_alone": 0
  },
@@ -21395,16 +21647,16 @@
  "zh /method/": {
   "chips_card": 0,
   "ext_links": 16,
-  "long": 45,
+  "long": 46,
   "over": 22,
-  "phrases": 9,
+  "phrases": 10,
   "repeated": 0,
   "src_alone": 0
  },
  "zh /milestones/": {
   "chips_card": 0,
-  "ext_links": 73,
-  "long": 3,
+  "ext_links": 72,
+  "long": 2,
   "over": 0,
   "phrases": 1,
   "repeated": 1,
@@ -21440,9 +21692,9 @@
  "zh /official/": {
   "chips_card": 0,
   "ext_links": 76,
-  "long": 124,
-  "over": 4,
-  "phrases": 53,
+  "long": 122,
+  "over": 3,
+  "phrases": 50,
   "repeated": 7,
   "src_alone": 0
  },
@@ -21458,7 +21710,7 @@
  "zh /quantum-resistant-blockchains/": {
   "chips_card": 0,
   "ext_links": 14,
-  "long": 5,
+  "long": 4,
   "over": 1,
   "phrases": 6,
   "repeated": 2,
@@ -21467,10 +21719,10 @@
  "zh /quantum-resistant-privacy-coins/": {
   "chips_card": 0,
   "ext_links": 32,
-  "long": 15,
+  "long": 14,
   "over": 0,
-  "phrases": 4,
-  "repeated": 1,
+  "phrases": 3,
+  "repeated": 0,
   "src_alone": 0
  },
  "zh /quantum-threat/": {
@@ -21487,7 +21739,7 @@
   "ext_links": 13,
   "long": 14,
   "over": 0,
-  "phrases": 1,
+  "phrases": 0,
   "repeated": 0,
   "src_alone": 0
  },
@@ -21512,7 +21764,7 @@
  "zh /verify/": {
   "chips_card": 0,
   "ext_links": 2,
-  "long": 5,
+  "long": 4,
   "over": 0,
   "phrases": 1,
   "repeated": 0,
@@ -21520,7 +21772,7 @@
  },
  "zh /view/": {
   "chips_card": 0,
-  "ext_links": 133,
+  "ext_links": 127,
   "long": 2,
   "over": 0,
   "phrases": 0,
@@ -21935,7 +22187,7 @@
  "zh /view/net-unknown/": {
   "chips_card": 0,
   "ext_links": 2,
-  "long": 2,
+  "long": 1,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -21962,7 +22214,7 @@
  "zh /view/sgn-both/": {
   "chips_card": 0,
   "ext_links": 2,
-  "long": 2,
+  "long": 1,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -21989,7 +22241,7 @@
  "zh /view/sgn-pqs/": {
   "chips_card": 0,
   "ext_links": 2,
-  "long": 2,
+  "long": 1,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -22087,7 +22339,7 @@
  },
  "zh /view/stage-1/": {
   "chips_card": 0,
-  "ext_links": 93,
+  "ext_links": 88,
   "long": 2,
   "over": 1,
   "phrases": 0,
@@ -22096,7 +22348,7 @@
  },
  "zh /view/stage-2/": {
   "chips_card": 0,
-  "ext_links": 42,
+  "ext_links": 41,
   "long": 2,
   "over": 1,
   "phrases": 0,
@@ -22207,8 +22459,8 @@
   "ext_links": 2,
   "long": 3,
   "over": 2,
-  "phrases": 6,
-  "repeated": 2,
+  "phrases": 2,
+  "repeated": 0,
   "src_alone": 0
  }
 }
