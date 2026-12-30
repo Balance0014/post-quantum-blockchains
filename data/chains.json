@@ -24001,8 +24001,8 @@
     "zh": "09:50（UTC）起又出块，起初区块里没有持币人的交易；第一笔有签名的交易在第 9,836,163 个区块（17:33）。运行时 606 关掉了凭证明换密钥的路；607 撤销了那六次登记，旧密钥又能签名。",
     "pq": "core",
     "news": {
-     "en": "Bittensor mainnet is running again; the project undid the quantum-resistant key changes on six accounts.",
-     "zh": "Bittensor 主网恢复；项目方撤销了六个账户上的抗量子密钥登记。"
+     "en": "Bittensor mainnet resumed, and six quantum-resistant key attachments were undone.",
+     "zh": "Bittensor 主网恢复；六次抗量子密钥登记已撤销。"
     },
     "is_check_date": false
    },
@@ -24200,8 +24200,8 @@
      "checked": false,
      "pq": "core",
      "news": {
-      "en": "Bittensor mainnet is running again; the project undid the quantum-resistant key changes on six accounts.",
-      "zh": "Bittensor 主网恢复；项目方撤销了六个账户上的抗量子密钥登记。"
+      "en": "Bittensor mainnet resumed, and six quantum-resistant key attachments were undone.",
+      "zh": "Bittensor 主网恢复；六次抗量子密钥登记已撤销。"
      }
     },
     {
