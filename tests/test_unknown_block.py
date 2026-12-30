@@ -14,7 +14,7 @@ class UnknownBlock(unittest.TestCase):
             self.assertEqual(len(re.findall(rf'\b{key}:', APP)), 2, key)
 
     def test_page_and_dot_use_them(self):
-        self.assertIn('oldDays(c) ? L("blk_old") : L("blk_l")', APP)
+        self.assertIn('oldDays(c) ? L("blk_old") : T(c.net.hname) || L("blk_l")', APP)
         self.assertIn('L("blocks_old")(blkT(b.t), oldDays(c))', APP)
 
     def test_only_the_unknown_status_with_a_day_old_block(self):
