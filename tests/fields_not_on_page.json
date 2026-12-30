@@ -102,12 +102,16 @@
    "why": "The page says it in one form for all chains: \"same sizes as the standard, no evidence that it is\"."
   },
   "chains.stage_basis": {
-   "missing": 97,
+   "missing": 98,
    "why": "The page says the same in the steps of \"Where it stands\", each with its own date and source."
   },
   "chains.stage_basis_more.label": {
    "missing": 1,
    "why": "The text of a link to the method page."
+  },
+  "chains.test_network.kind": {
+   "missing": 2,
+   "why": "The page names the chain where the data says \"its\": \"Hyperliquid's public testnet\", \"the project's public testnet\"."
   },
   "chains.x_talk[].relation": {
    "share": 0.9,
