@@ -156,9 +156,9 @@
   },
   "xrp-ledger": {
    "stage": 3,
-   "newest": "2026-12-23",
-   "steps": 10,
-   "checked": "2026-12-26",
+   "newest": "2026-12-29",
+   "steps": 11,
+   "checked": "2026-12-30",
    "rows": [
     {
      "said": {
@@ -192,10 +192,10 @@
    ]
   },
   "hyperliquid": {
-   "stage": 2,
-   "newest": "2026-12-24",
-   "steps": 3,
-   "checked": "2026-12-25",
+   "stage": 3,
+   "newest": "2026-12-29",
+   "steps": 4,
+   "checked": "2026-12-30",
    "rows": [
     {
      "said": {
@@ -221,9 +221,9 @@
      },
      "found": {
       "k": "part",
-      "zh": "测试网接受这个操作，但我们没找到已经加了的地址。",
-      "en": "The testnet accepts requests to add the key, but we found no address with one.",
-      "url": "https://github.com/hyperliquid-dex/slh-auth-example"
+      "zh": "读到一个加了密钥的测试网地址，还没读到用它签的转账。",
+      "en": "One testnet address has such a key; we have not read a transfer signed with it.",
+      "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint"
      }
     }
    ]
