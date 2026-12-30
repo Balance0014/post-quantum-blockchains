@@ -72,16 +72,16 @@ Use "Included" above, and add: "It was checked against the three tests of the li
 
 ### Declined
 
-> Thanks for the submission. We can't list {name}: {the one rule that applies, quoted from the rules page}. Nothing about it will appear on the site. You can appeal once with a new public source within 3 days; we answer within 3 days of that. We don't review it again without something new.
+> Thanks for the submission. We can't list {name}: {the one rule that applies, quoted from the rules page}. Nothing about it will appear on the site. <!--r:appeal.en-->After a decline you can appeal once with a new source, and we answer within 3 days.<!--/r--> We don't review it again without something new.
 
 中文:
 
-> 谢谢提交。{名称} 暂时不能收录：{适用的那一条规则，照规则页原文}。站上不会出现它的任何内容。可以在 3 天内带新的公开出处申诉一次，我们 3 天内答复；没有新材料不会再审。
+> 谢谢提交。{名称} 暂时不能收录：{适用的那一条规则，照规则页原文}。站上不会出现它的任何内容。<!--r:appeal.zh-->被拒后可以申诉一次，要带新出处，3 天内答复。<!--/r-->没有新材料不会再审。
 
 ### Status changed (moved up to listed, or removed)
 
-> Update: {name} {is now listed: {page link} | was removed on {date}: {the rule}. The Changes page records the fact and its source, and the old address shows a short note}.
+> Update: {name} {is now listed: {page link} | was removed on {date}: {the rule}. The Changes page records the fact and its source, and its old page shows a short note}.
 
 中文:
 
-> 更新：{名称} {已正式收录：{页面链接} | 已于 {日期} 移出：{规则}。「动态」页记录事实和出处，旧地址会显示一页说明}。
+> 更新：{名称} {已正式收录：{页面链接} | 已于 {日期} 移出：{规则}。「动态」页记录事实和出处，原来的网页会显示一段说明}。

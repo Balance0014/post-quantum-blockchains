@@ -39,7 +39,7 @@ test.describe('The post-quantum progress board', () => {
 
   test('The header menu has it: on a computer, a tablet and a phone, by pointer and by keyboard, and the menu still fits', async ({ page, u, lang, phone, browserName }) => {
     const tab = browserName === 'webkit' ? 'Alt+Tab' : 'Tab'; // Safari steps through links with Option
-    const name = lang === 'zh' ? '进度榜' : 'Progress board';
+    const name = lang === 'zh' ? '做一张图' : 'Make an image'; // 0.7.56: the menu says what its page is called
     for (const [w, h] of phone ? [[390, 844], [375, 560]] : [[1280, 800], [961, 700], [900, 600], [768, 1024], [844, 390]]) {
       await page.setViewportSize({ width: w, height: h });
       await page.goto(u('method/'));

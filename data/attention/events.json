@@ -71,7 +71,7 @@
    "date": "2024-10-14",
    "what": {
     "en": "Vitalik Buterin began his \"Possible futures\" series, citing the Metaculus forecast (with wide error bars) that quantum computers will likely start breaking cryptography in the 2030s, and arguing Ethereum must move to quantum-resistant signatures.",
-    "zh": "Vitalik Buterin 发表「Possible futures」系列，引用 Metaculus 的预测（误差范围很大）：量子计算机很可能在 2030 年代开始破解密码；以太坊要换抗量子签名。"
+    "zh": "Vitalik Buterin 发表「Possible futures」系列，引用 Metaculus 的预测（误差范围很大）：量子计算机很可能在 2030 年代开始破解密码学算法；以太坊要换抗量子签名。"
    },
    "short": {
     "en": "Vitalik’s “Possible futures”",
@@ -155,7 +155,7 @@
    "date": "2026-12-02",
    "what": {
     "en": "The Office of the National Cyber Director (ONCD), NSA and CISA joint statement: US AI companies disclosed discoveries affecting some cryptography in use, judged not an immediate, widespread threat.",
-    "zh": "美国国家网络总监办公室（ONCD）、NSA 和 CISA 联合声明：美国 AI 公司披露了影响部分现用密码的发现，判断不构成即时、广泛的威胁。"
+    "zh": "美国国家网络总监办公室（ONCD）、NSA 和 CISA 联合声明：美国 AI 公司披露了影响部分现用密码学算法的发现，判断不构成即时、广泛的威胁。"
    },
    "short": {
     "en": "US joint statement on cryptography",

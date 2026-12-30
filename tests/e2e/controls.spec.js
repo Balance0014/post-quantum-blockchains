@@ -188,7 +188,8 @@ test.describe('Tap targets on a phone: every page type', () => {
         const q = e.getBoundingClientRect(); if (!q.width) return null;
         // 0.7.50: the logos of the milestones charts, packed by date. The first tap only shows whose it is and the day (home-interactions.spec.js), so a slip opens no page; each stays 24px
         if (e.matches('#fig-since a.sl[data-card]') || (e.matches('#fig-since .goal-s a[data-card]') && q.width >= 24 && q.height >= 24)) return null;
-        let par = e.parentElement; while (par.classList.contains('zh-keep') || par.classList.contains('nb-w') || par.classList.contains('nb-l')) par = par.parentElement; // (a line-break wrapper is not text of its own: the Chinese one, and 0.7.28 the one that keeps "〔source〕" on one line)
+        let par = e.parentElement; while (par.classList.contains('zh-keep') || par.classList.contains('nb-w') || par.classList.contains('nb-l') || (par.tagName === 'SPAN' && /^\[.*\]$/.test(par.textContent.trim()) && par.textContent.trim().length === e.textContent.trim().length + 2)) par = par.parentElement; // 0.7.56: a long "[source]" at the end of a sentence has the wrapper without the class
+        // (a line-break wrapper is not text of its own: the Chinese one, and 0.7.28 the one that keeps "〔source〕" on one line)
         if (e.tagName === 'A' && getComputedStyle(e).display === 'inline' && par.textContent.trim().length > e.textContent.trim().length + 2) return null;
         const a = getComputedStyle(e, '::after'); let h = q.height;
         if (a.content !== 'none' && a.position === 'absolute') { const t = parseFloat(a.top) || 0, b = parseFloat(a.bottom) || 0; h = Math.max(h, q.height - t - b, parseFloat(a.height) || 0); } // (its own height: 0.7.44, the box it fills can be a line around the number)

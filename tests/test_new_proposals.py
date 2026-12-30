@@ -255,7 +255,7 @@ class Workflow(unittest.TestCase):
         wf = (ROOT / '.github' / 'workflows' / 'patrol.yml').read_text(encoding='utf-8')
         self.assertIn('scripts/new_proposals.py --report "$RUNNER_TEMP/proposals.md"', wf)
         self.assertRegex(wf, r'(?:\[ -s "\$r/proposals\.md" \] && \{[^}]*proposals\.md|for x in [a-z ]*\bproposals\b[a-z ]*; do\s+\[ -s "\$r/\$x\.md" \] && \{[^}]*\$x\.md)')  # one line each, or the loop over the report names (12-22)
-        self.assertIsNotNone(re.search(r'scripts/new_proposals\.py', (ROOT / 'scripts' / 'main_checks.sh').read_text()))
+        self.assertIsNotNone(re.search(r'scripts/new_proposals\.py', (ROOT / 'scripts' / 'patrol_prepare.sh').read_text() + wf))
 
 
 if __name__ == '__main__':

@@ -20,12 +20,11 @@ from pathlib import Path
 import rules
 
 ROOT = Path(__file__).resolve().parents[1]
-TOP_N = 200  # the market-cap cut, the same constant as scripts/rank.py (checked by tests/test_listing.py)
+TOP_N = rules.RULES['numbers']['top_n']  # the market-cap cut (data/rules.json)
 
-# Which chains outside the top TOP_N we add ourselves (12-23). One wording: llms.txt prints it, and docs/stages.md, docs/methodology.md and
-# data/pages/listing.json carry the same sentences (tests/test_listing_rule.py).
-RULE = {'en': ('Outside the top {n}, we add only three kinds of projects on our own initiative: (1) post-quantum native projects; (2) chains that launched with classical signatures and have taken a documented post-quantum step of their own, with a primary source (a proposal, a testnet, code or an official roadmap); (3) chains that many people are searching for or talking about now. Other projects need to be submitted for consideration. Every project outside the top {n} must pass the same three listing tests.').format(n=TOP_N),
-        'zh': ('前 {n} 名以外，我们自己只主动加三类：（1）原生抗量子项目；（2）以传统签名上线、自己已经迈出抗量子一步的链，要有一手出处（提案、测试网、代码或官方路线图）；（3）现在很多人在搜、在谈的链。其余的等有人提交。前 {n} 名以外的项目，都要过同样的三项收录检验。').format(n=TOP_N)}
+# Which chains outside the top TOP_N we add ourselves (12-23). One wording, in data/rules.json: llms.txt prints it, and
+# docs/stages.md, docs/methodology.md and the listing page take it from there (tests/test_listing_rule.py).
+RULE = {k: rules.words('own-initiative', k) for k in ('en', 'zh')}
 # why a chain at stage 0 outside the top TOP_N is listed all the same (data/chains.json "found_by"): rule (3), or its team or someone else sent it in
 FOUND_BY = ('talked_about', 'submitted')
 

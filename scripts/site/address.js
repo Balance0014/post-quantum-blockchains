@@ -508,7 +508,7 @@ const PQAddr = (() => {
     if (r.k === "hash") return c === "algo" ? "hashalgo" : c === "tao" ? "hashtao" : "hash"; if (r.k === "pq") return c === "algo" ? "pqacct" : c === "xtz" ? "tz5" : "pq"; if (r.k === "contract" && !eth) return "code"; return r.k;
   }
   /* which words a finding takes: v, the head (the page's "v") and k, the reason (its "k") */
-  const words = (r) => ({ v: r.early ? "early" : reason(r) === "selfsub" ? "selfsub" : HEAD[r.k] || (r.vis === true ? "yes" : r.vis === false ? "no" : r.k), k: reason(r) });
+  const words = (r) => ({ v: r.early ? "early" : /^(?:selfsub|tz5)$/.test(reason(r)) ? reason(r) : HEAD[r.k] || (r.vis === true ? "yes" : r.vis === false ? "no" : r.k), k: reason(r) });
   return { words, FORM, NAME, OWN, point, parse, run, spend, secret, local, HOSTS, BTC, ETH, NETS, ask, stats, tip, fresh, rpc, forms, hex, sha256, ripemd160, keccak256, eip55, inputKeys, p2pk, hash160 };
 })();
 if (typeof module !== "undefined") module.exports = PQAddr;

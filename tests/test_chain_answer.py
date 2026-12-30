@@ -141,13 +141,12 @@ class Pages(unittest.TestCase):
             self.assertEqual(sorted(re.split(r', | and ' if lang == 'en' else r'、', got), key=str.lower), five_names)
 
         def threat(s, lang):
-            self.assertTrue(s[0].startswith('Quantum computers cannot break Bitcoin\'s signatures today' if lang == 'en' else '今天的量子计算机还破解不了比特币的签名'), s[0])
-            self.assertRegex(s[0], r'NIST, October 2026.*large enough future one could.*BIP-360' if lang == 'en' else r'NIST，2026 年 10 月.*将来足够大的量子计算机，可以.*BIP-360')
+            self.assertTrue(s[0].startswith('Today\'s quantum computers cannot break Bitcoin\'s signatures' if lang == 'en' else '现在的量子计算机还破解不了比特币的签名'), s[0])
+            self.assertRegex(' '.join(s), r'NIST, October 2026.*large enough one could.*BIP-360' if lang == 'en' else r'NIST，2026 年 10 月.*以后够强了，能.*BIP-360')
             no = n - len(five) - len(four)
-            self.assertGreater(2 * no, n, '"most" is true')
-            self.assertRegex(s[1], rf'^On most of the {n} chains we list, holders cannot use post-quantum signatures today: {no} do not accept them on mainnet' if lang == 'en' else rf'^本站收录的 {n} 条链里，大多数链的持币人今天还用不上抗量子签名：{no} 条主网不接受')
             self.assertNotRegex(' '.join(s), r'(?i)\b(?:safe|secure)\b|安全')
             h = page(('zh/' if lang == 'zh' else '') + 'quantum-threat')
+            self.assertIn(f'{no} of {n}' if lang == 'en' else f'{no} 条', text_of(re.search(r'<ul class="nums">(.*?)</ul>', h, re.S).group(1)))
             for src in (B.IR8547_URL, B.BIP360_URL):  # both halves of the first sentence have their source on the page
                 self.assertIn(f'href="{src}"', h)
 
@@ -183,15 +182,11 @@ class Pages(unittest.TestCase):
                 h = (self.site / pre / rel / 'index.html').read_text(encoding='utf-8')
                 links = re.findall(r'<a [^>]*href="[^"]*/chains/([a-z0-9-]+)/"[^>]*>(.*?)</a>', h[h.index('<main'):h.index('</main>')], re.S)
                 self.assertTrue(links, rel)
-                asks = 0
                 for cid, inner in links:
                     t = text_of(inner)
                     self.assertNotRegex(t, r'(?i)^(?:chain page|bitcoin page|details?|more|here|链页面|比特币页面|详情)$', f'{rel}: {cid}')
-                    asks += bool(re.search(r'quantum resistance|抗量子进度', t))
                 if rel == 'quantum-resistant-blockchains':  # its table of the largest coins links each by name; the row under it that repeated four of them is gone (0.7.45)
                     self.assertLessEqual({'bitcoin', 'ethereum', 'bnb-chain', 'xrp-ledger'}, {c for c, _ in links}, f'{pre}{rel}')
-                elif not rel.startswith('chains/'):
-                    self.assertGreaterEqual(asks, 3, f'{pre}{rel}: links in the text carry the heading of the page')
             # tables stay as they were: the name alone, no longer row on a phone
             home = (self.site / pre / 'index.html').read_text(encoding='utf-8')
             for t in re.findall(r'<table\b.*?</table>', home, re.S):

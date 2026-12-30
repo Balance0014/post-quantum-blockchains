@@ -57,8 +57,12 @@ class SignedBy(unittest.TestCase):
     def test_three_signatures_count_under_both_kinds(self):
         self.assertEqual(SB.options([['default', ['classical_pq_pq']]]), ['both', 'pqs'])
 
-    def test_two_post_quantum_signatures_are_a_choice(self):
-        # the list's title says "can opt for" (sgn_t in app.js); the day a chain asks for two by default, the title has to change
+    def test_a_title_calls_two_signatures_a_choice_only_where_they_are(self):
+        # 0.7.54: Nostra asks for two in every payment; the list's title (sgn_t in app.js) said "can opt for" them
+        titles = [t for t in re.findall(r'sgn_t: \{.*?pqs: "([^"]*)"', (ROOT / 'scripts/site/app.js').read_text(encoding='utf-8'))]
+        self.assertEqual(len(titles), 2)
+        if not any(re.search(r'opt|可选|自选', t) for t in titles):
+            return
         for c in json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains']:
             for r in c.get('sig_sets') or []:
                 if (r.get('signed_by') or {}).get('kind') in ('pq_pq', 'classical_pq_pq'):
@@ -72,6 +76,26 @@ class SignedBy(unittest.TestCase):
                 self.assertIn(f'({en})', SB.say(gs, 'en'))
                 self.assertEqual((SB.csv_of(gs), SB.maths(gs)), (f'default: {kind}', ['same' if same else 'different']))
         self.assertEqual({c['id']: SB.maths(groups(c)) for c in CHAINS if SB.maths(groups(c))}.keys(), {c['id'] for c in CHAINS if 'pqs' in SB.options(groups(c))}, 'every chain under this option says it')
+
+    def test_every_chain_on_the_two_lists_says_how_binding_it_is(self):
+        by = {c['id']: SB.needs(c) for c in CHAINS}
+        for c in CHAINS:
+            self.assertEqual(SB.rule_errors(c, bool((HOLD.get(c['id']) or {}).get('classic'))), [], c['id'])
+        # the word goes with the combination: one chain, two words; a lane of its own is named; a choice is never called required
+        self.assertEqual({k: v['h'] for k, v in by['quantumcoin'].items()}, {'both': 'every', 'pqs': 'choice'})
+        self.assertEqual(by['quantumcoin']['pqs']['c'], 1, 'its full mode asks for a classical signature as well')
+        self.assertEqual((by['raqcoin']['pqs']['h'], by['nostra']['pqs']['h']), ('choice', 'every'))
+        self.assertIn('Cosmos', by['qorechain']['both']['on']['en'])
+        self.assertEqual(by['iceroot'], {}, 'its second key is of the same kind: no pair of a classical and a post-quantum one')
+        bad = dict(next(c for c in CHAINS if c['id'] == 'nostra'), pair_rule=[])
+        self.assertTrue(SB.rule_errors(bad, False))
+        site = built.site()
+        for v in ('both', 'pqs'):
+            for i, d in enumerate(('zh/', '')):
+                h = (site / d / f'view/sgn-{v}/index.html').read_text(encoding='utf-8')
+                rows = dict(re.findall(r'<tr class="row[^"]*" data-id="([^"]+)">(.*?)</tr>', h, re.S))
+                for cid, row in rows.items():
+                    self.assertIn(SB.NEEDS[by[cid][v]['h']][i], unescape(row), f'{d}{v} {cid}')
 
     def test_one_answer_everywhere(self):
         site = built.site()

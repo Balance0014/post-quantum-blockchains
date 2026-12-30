@@ -20,64 +20,47 @@ jobs:
       matrix:
         python-version: ['3.9', '3.12']
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: ${{ matrix.python-version }}
-      - run: python3 -B scripts/validate.py
-      - name: Ten hand-checked facts are still stated in the data (data/golden.json)
-        run: python3 -B scripts/golden.py
-      - run: python3 -B -m py_compile scripts/triage.py scripts/patrol.py scripts/rank.py scripts/check_links.py scripts/og_image.py scripts/indexnow.py scripts/golden.py scripts/pr_drift.py scripts/release_dates.py scripts/source_change.py scripts/new_proposals.py
-      - name: Every coin in the market-cap top TOP_N (scripts/rank.py) is tracked or left out with a reason
-        run: python3 -B scripts/rank.py --check
+      # the list itself is scripts/checks.py: a pull request, the patrol and a check on one's own computer run the same one (0.7.56)
+      - name: The data, the archive and the generated files (scripts/checks.py data)
+        run: python3 -B scripts/checks.py data
       - name: The website builds; Chinese pages use full-width punctuation; no banned words; every internal link resolves
+        if: ${{ !cancelled() }}
         run: python3 -B scripts/build_site.py --out _site
-      - name: '/notes/ stays withdrawn, and page descriptions carry no chart text (scripts/validate.py --site; the unit tests below hold the rest)'
-        run: python3 -B scripts/validate.py --site _site
-      - name: Text density per page (long explanation blocks, repeated sentences, phrases repeated across blocks) is no higher than the recorded baseline (scripts/density.py, tests/density_baseline.json)
-        run: python3 -B scripts/density.py --site _site --all --baseline tests/density_baseline.json
+      - name: The built website (scripts/checks.py site)
+        if: ${{ !cancelled() }}
+        run: python3 -B scripts/checks.py site --site _site
       - name: Pillow, for the tests that shrink pictures (they are skipped where it is missing)
-        if: matrix.python-version == '3.12'
+        if: ${{ !cancelled() && matrix.python-version == '3.12' }}
         run: pip install --quiet Pillow==12.3.0
-      # once, on 3.12: on 3.9 (the Python of older Macs) every script above and below still runs, the whole build among them (0.7.31)
+      # once, on 3.12: on 3.9 (the Python of older Macs) every script above still runs, the whole build among them (0.7.31)
       - name: Every unit test in tests/, the first half (a new test file runs without being listed here; the other half runs beside this job)
-        if: matrix.python-version == '3.12'
-        run: python3 -B scripts/run_tests.py --part 1/2
-      - name: English pages have no Chinese; Chinese pages use Latin script only for names; every share card (og/twitter image, alt, locale) is in the page language (scripts/lang_purity.py says which)
-        run: python3 -B scripts/lang_purity.py --site _site
-      - name: Every outlet (license, READMEs, citation, llms.txt, each chains.csv row, each API file, badges, cards, page footers, this version's archived images) names the repository and @balance0014 (scripts/credit_check.py says which)
-        run: python3 -B scripts/credit_check.py --site _site
-      - name: The weekly attention table matches the daily X counts (scripts/attention.py)
-        run: python3 -B scripts/attention.py --check
-      - name: The share image shows the current chain count and review date
-        run: python3 -B scripts/og_image.py --check
-      - name: The archived chart images match the data version (archive/v/, never changed once published)
-        run: python3 -B scripts/archive.py --check
-      - name: 'At release time (branch release-<version>), the archived data files are the data being released: the freeze comes after the last data change (scripts/archive.py --release-check; tests/test_archive_release.py)'
-        run: python3 -B scripts/archive.py --release-check _site
+        if: ${{ !cancelled() && matrix.python-version == '3.12' }}
+        run: python3 -B scripts/checks.py tests --part 1/2
       - name: Keep the built website for review (download "website-preview" from the run page)
         if: matrix.python-version == '3.12'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: website-preview
           path: _site
           retention-days: 14
-      - name: Generated charts, tables and README summaries match the data
+      - name: Nothing above left a changed or a new file behind
         run: |
-          python3 -B scripts/export.py
           git status --short
-          git diff --exit-code
           test -z "$(git status --porcelain)"
   tests:
     # the other half of the unit tests, on a machine of its own (0.7.44: all of them on one took 21 of the data checks' 26 minutes)
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.12'
       - run: pip install --quiet Pillow==12.3.0
-      - run: python3 -B scripts/run_tests.py --part 2/2
+      - run: python3 -B scripts/checks.py tests --part 2/2
   links:
     # Every source link must open (200-399), on a pull request those it adds or changes; links to X are never requested (see scripts/check_links.py).
     # Hosts that block automated requests are in data/link-allowlist.json
@@ -86,13 +69,13 @@ jobs:
     # a 404, a 410 or a host that does not exist still fails. The daily patrol lists such a page in its issue only after a second day in a row.
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.12'
       # On a pull request only the links it adds or changes are asked for, and they must open; one that opened on an earlier run of the same
       # pull request and was taken down since only warns (12-27). Main asks for every link and only warns; the daily patrol opens the issue.
-      - uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         if: github.event_name == 'pull_request'
         with:
           path: ${{ runner.temp }}/links-seen.json
@@ -109,7 +92,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || '' }}
-      - uses: actions/cache/save@v4
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         if: always() && github.event_name == 'pull_request'
         with:
           path: ${{ runner.temp }}/links-seen.json

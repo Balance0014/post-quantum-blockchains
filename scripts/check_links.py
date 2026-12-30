@@ -25,13 +25,19 @@ each. When the base commit cannot be read every link is asked for, as without it
 after it had opened on the same pull request). So the pull request keeps the links that opened on an earlier run (--seen FILE, kept 14 days):
 one of those that no longer opens is a warning and is mended the same day; a new link that has never opened still fails.
 
+12-29 (P376): a site that did not answer says nothing about the link. A timeout, a refused or reset connection, 401, 403, 429 and 5xx are "not
+judged": a warning in the run, listed in the report apart from the broken links, on a pull request, on main and for sources too (one site alone
+had turned 17 runs red in a week). Broken is what is sure: a 404, a 410, another definite refusal such as 400, a certificate that is wrong, and a
+host name that does not exist, unless links to that host are in the data already (then it is the network's trouble, not a slip of the pen). It is
+not forgotten: the daily patrol lists a link that was not judged on two days in a row.
+
 Block explorer pages for readers (network.view_url and network.check.view_url in chains.json) are not evidence, and they are other
 people's sites that refuse or time out CI machines now and then (12-16: two pull requests held for an explorer that answered 403 to the
 runners and 200 to everyone else). A link that is only used as a view_url and answers with a timeout, a connection error, 401, 403,
 429 or 5xx is a warning, listed in the report, and never fails a run, on a pull request or on main. A 404, a 410, or a host name that does
-not exist still fails, and a link that is also a source or evidence link keeps the rules above. The daily patrol (--state) remembers
+not exist still fails. The daily patrol (--state) remembers
 the soft failures in data/source-state.json (key view_soft: link -> the day it first failed in a row): a link enters the day's issue
-only when it also failed on a run of an earlier day; a run that finds it open again forgets it.
+only when it also failed on a run of an earlier day (since 12-29 for every link, not only these); a run that finds it open again forgets it.
 
 Usage:
   python3 scripts/check_links.py               # exit 1 on any broken link
@@ -144,6 +150,24 @@ def is_soft(status, note):
     if status == 0:
         return not any(t in note.lower() for t in DNS_GONE)
     return status in (401, 403, 429) or 500 <= status <= 599
+
+
+def not_judged(url, status, note, hosts):
+    """A source link whose answer says nothing sure about it (P376). hosts: the hosts the data already linked to, whose names are known to exist.
+    429 has a list of its own (classify: rate limited)."""
+    n = note.lower()
+    if status == 0:
+        return 'certificate' not in n and (urlparse(url).netloc in hosts or not any(t in n for t in DNS_GONE))
+    return status in (401, 403) or 500 <= status <= 599
+
+
+def take_not_judged(results, hosts, allowed):
+    """Remove from results the source links that could not be judged; returns them as [(url, status, note)]. An allowlisted host keeps its reason."""
+    out = [(u, *results[u]) for u in sorted(results) if not (200 <= results[u][0] < 400) and not excuse(urlparse(u).netloc, results[u][0], allowed, results[u][1])
+           and not_judged(u, *results[u], hosts)]
+    for u, _, _ in out:
+        del results[u]
+    return out
 
 
 def take_soft(results, views):
@@ -370,7 +394,7 @@ RECHECK_WAIT = 45
 RECHECK_ROUNDS = 2  # a one-off timeout is asked up to twice more before it is judged (12-22: a red main for one pqch.org timeout)
 
 
-TRANSIENT = ('timed out', 'connection refused', 'connection reset', 'connectionrefusederror', 'connectionreseterror')
+TRANSIENT = ('timed out', 'connection refused', 'connection reset', 'connectionrefusederror', 'connectionreseterror', 'network is unreachable', 'temporary failure in name resolution')
 
 
 def is_transient(status, note):
@@ -431,14 +455,18 @@ def main():
     again = recheck_timeouts(results)
     if again:
         print(f'{len(again)} links timed out or were refused, asked again (up to {RECHECK_ROUNDS} more times, {RECHECK_WAIT} s apart)')
-    soft = take_soft(results, view_only())
+    views = view_only()
+    soft = take_soft(results, views)
+    # with a base commit the hosts known to exist are its own; on main and in the patrol every link has been through a pull request
+    soft += take_not_judged(results, {urlparse(u).netloc for u in (links if on_base is None else on_base)}, allowed)
     entering = []
     if args.state:
         entering, remembered = judge_soft(soft, json.loads(Path(args.state).read_text(encoding='utf-8')) if Path(args.state).exists() else {}, time.strftime('%Y-%m-%d', time.gmtime()))
         write_state(args.state, remembered)
     for u, status, note in soft:
-        print(f'::warning::block explorer page did not answer, not judged: {u} ({status or note})')
-        print(f'  EXPLORER PAGE NOT JUDGED (warning, never fails the run) {status or note}: {u} (in {links[u]})')
+        kind = 'explorer page' if u in views else 'source'
+        print(f'::warning::{kind} did not answer, not judged: {u} ({status or note})')
+        print(f'  NOT JUDGED, {kind} (warning, never fails the run) {status or note}: {u} (in {links[u]})')
     broken, excused, limited = classify(results, links, allowed)
     broken += [(u, s, n, links[u]) for u, s, n in entering]  # failed on two days in a row: the patrol's issue lists it
     gone = []
@@ -448,10 +476,10 @@ def main():
         f.write_text(json.dumps(seen, indent=1, sort_keys=True) + '\n', encoding='utf-8')
     for u, status, note, w in gone:
         print(f'::warning::went away since an earlier run, mend it today: {u} ({status or note}, in {w})')
-    print(f'{len(links)} links: {len(links) - len(broken) - len(gone) - len(excused) - len(limited)} open, '
+    print(f'{len(links)} links: {len(links) - len(broken) - len(gone) - len(excused) - len(limited) - len([x for x in soft if x not in entering])} open, '
           f'{len(excused)} on allowlisted hosts did not answer, {len(limited)} rate limited and not judged '
           f'({100 * len(limited) / max(len(links), 1):.1f}%), {len(broken)} broken, {len(gone)} gone since an earlier run; '
-          f'{len(x_links)} links to X not requested, {len(soft)} explorer pages not judged')
+          f'{len(x_links)} links to X not requested, {len(soft)} did not answer and are not judged')
     for url, where in limited:
         print(f'  RATE LIMITED, not judged: {url} (in {where})')
     for line in excused_lines(excused, allowed):
@@ -465,7 +493,7 @@ def main():
                  f'{len(broken)} broken, {len(limited)} rate limited (not judged). {len(x_links)} links to X are not '
                  'requested by scripts; their posts are checked through X\'s API when the X data is updated.', '']
         if soft:
-            lines += ['Block explorer pages that did not answer today (warning; they enter the issue table below only after a second day in a row):', ''] + [f'- {u} ({s or n}, `{links[u]}`)' for u, s, n in soft] + ['']
+            lines += ['Pages that did not answer today, so nothing is known of the link (warning; they enter the issue table below only after a second day in a row):', ''] + [f'- {u} ({s or n}, `{links[u]}`)' for u, s, n in soft] + ['']
         if limited:
             lines += ['Rate limited (429 after retries, or GitHub\'s API quota used up), not judged:', ''] + [f'- {u} (`{w}`)' for u, w in limited] + ['']
         if broken:

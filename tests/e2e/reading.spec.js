@@ -7,7 +7,9 @@
 const { test, expect } = require('./helpers');
 const { scale, problems } = require('./bigtext');
 
-const TEXT = ['about/', 'disclaimer/', 'method/', 'data/', 'edge-cases/', 'listing/', 'questions/', 'quantum-threat/', 'did-ai-break-bitcoin/', 'ml-dsa/', 'ethereum-layer-2/', 'quantum-resistant-privacy-coins/', 'quantum-address-check/'];
+const TEXT = ['about/', 'disclaimer/', 'method/', 'data/', 'edge-cases/', 'listing/', 'questions/', 'quantum-threat/', 'topics/', 'did-ai-break-bitcoin/', 'ml-dsa/', 'ethereum-layer-2/', 'quantum-resistant-privacy-coins/', 'quantum-address-check/'];
+// two chapters need no list of them (app.js tocNav): topics/
+const noList = async (page, p) => { if (await page.locator('nav.toc').count()) return false; expect(await page.locator('#app article h2[id]').count(), `/${p}: a page with more chapters has the list`).toBeLessThan(4); return true; };
 const CHAINS = ['chains/bitcoin/', 'chains/ethereum/', 'chains/solana/', 'chains/whitechain/'];
 const READ = 680;
 
@@ -35,9 +37,11 @@ test.describe('Room to read on a computer', () => {
     for (const p of [...TEXT, ...CHAINS]) {
       await page.goto(u(p));
       const got = await page.evaluate(lines);
+      if (p === 'topics/') { expect(await page.locator('#app article a').count(), 'the list of topics').toBeGreaterThanOrEqual(8); if (!got.length) continue; } // one line for each question: no running text on a wide screen
       expect(got.length, `/${p}: running text found`).toBeGreaterThan(0);
       expect(got.filter((x) => x[0] > READ + 1), `/${p}: text wider than ${READ} px`).toEqual([]);
       if (TEXT.includes(p) && p !== 'data/') expect(got[0][0], `/${p}: the text uses its column`).toBeGreaterThan(READ * 0.8);
+      if (await noList(page, p)) continue;
       const r = await page.evaluate(() => { const t = document.querySelector('nav.toc').getBoundingClientRect();
         return { left: t.left, right: t.right, top: t.top, W: document.documentElement.clientWidth, wide: Math.max(...[...document.querySelectorAll('nav.toc')].map((n) => [...n.parentElement.children].filter((e) => e !== n && e.offsetParent).map((e) => e.getBoundingClientRect().right)).flat()),
           clipped: [...document.querySelectorAll('.tscroll, .scalebox')].filter((b) => b.offsetParent && b.scrollWidth > b.clientWidth + 1).map((b) => `${b.className}: ${b.scrollWidth} px of table in ${b.clientWidth}`) }; });
@@ -77,6 +81,7 @@ test.describe('Chapters on a phone', () => {
     // the questions page opens with its list of questions on a phone, so it has no such row there (it has the rail on a computer)
     for (const p of [...TEXT.filter((x) => x !== 'questions/'), ...CHAINS]) {
       await page.goto(u(p));
+      if (await noList(page, p)) continue;
       const place = await page.evaluate(() => { const n = document.querySelector('nav.toc'); return n.getBoundingClientRect().top + scrollY; });
       const end = await page.evaluate(() => document.querySelector('nav.toc').parentElement.getBoundingClientRect().bottom + scrollY - 200);
       const go = async (y) => { await page.evaluate((v) => scrollTo({ top: v, behavior: 'instant' }), y); await page.waitForTimeout(60); };

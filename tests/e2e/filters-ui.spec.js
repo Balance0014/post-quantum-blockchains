@@ -27,9 +27,8 @@ test.describe('Home filters: look, place and behaviour', () => {
     await chip.click();
     await expect(chip).toHaveAttribute('aria-pressed', 'false');
     await away(page);
-    await page.waitForTimeout(400); /* the chip's colours ease for 200 ms */
     const look = (l) => l.evaluate((b) => { const s = getComputedStyle(b); return [s.backgroundColor, s.borderTopColor, s.color, s.outlineStyle === 'none' ? 'none' : s.outlineColor + ' ' + s.outlineWidth]; });
-    expect(await look(chip)).toEqual(await look(other));
+    await expect.poll(async () => JSON.stringify(await look(chip)) === JSON.stringify(await look(other)), 'the chip looks like the others once its colours have eased').toBe(true);
     // the ring is the keyboard's alone (:focus-visible): a mouse press leaves none
     expect(await chip.evaluate((b) => b.matches(':focus-visible'))).toBe(false);
     await page.locator('#chains .moref summary').click();
@@ -102,7 +101,7 @@ test.describe('Home filters: look, place and behaviour', () => {
   test('Back right after a filter: the count is the list\'s, never a number left half-way', async ({ page }) => {
     await page.evaluate(() => { document.querySelector('.fbtn[data-k="cat"][data-v="native"]').click(); history.back(); });
     await expect.poll(() => page.evaluate(() => location.hash)).not.toContain('cat=');
-    await page.waitForTimeout(400);
+    await expect.poll(() => page.evaluate(() => { const e = document.getElementById('count'); return !e.classList.contains('rolling') && !e.dataset.roll; })).toBe(true);
     const c = await page.evaluate(() => { const e = document.getElementById('count'); return { rolling: e.classList.contains('rolling'), roll: e.dataset.roll || '', text: e.textContent, want: L('shown')(D.chains.length, D.chains.length) }; });
     expect(c.rolling).toBe(false);
     expect(c.roll).toBe('');

@@ -1,6 +1,6 @@
 # 抗量子区块链（Post-Quantum Blockchains）
 
-每条链的抗量子签名走到哪一步了？这个网站给市值靠前的链和原生抗量子链评定阶段 0 到 5。每条说法都附出处，网络本身每天自动读一遍。
+每条链的抗量子签名走到哪一步了？这个网站给市值靠前的链和原生抗量子链评定阶段 0 到 5。每条说法都附出处。每天自动去读一遍各条网络，读不到的写明。
 
 <a href="https://balance0014.github.io/post-quantum-blockchains/zh/"><img src="https://balance0014.github.io/post-quantum-blockchains/og/zh/home.png" width="840" alt="有多少条链的主网已支持抗量子签名，分别是哪些。点开进入网站。"></a>
 

@@ -365,7 +365,7 @@ const PQSay = (() => {
     const tops = dzTop(f.gs), [s0, step, pub] = tops[0], pl = tops.length > 1, one = f.g === 1, at = /^standard/.test(step) ? 3 : /3/.test(step) ? 2 : /2/.test(step) ? 1 : 0, r = at + 1;
     const names = pl ? (tops.length <= 3 ? tops.map((g) => g[0]) : null) : [s0];
     const nm = () => pl ? (names ? z(names.join("、"), names.length === 2 ? names.join(" and ") : names.slice(0, -1).join(", ") + ", and " + names[names.length - 1]) : "") : s0;
-    const how = step === "standard" ? (pub ? z("已经是美国标准", pl ? "are now US standards" : "is now a US standard") : z("已被选为标准，正式文件还没发布", pl ? "were chosen as standards, their final texts are still to come" : "was chosen as a standard, its final text is still to come"))
+    const how = step === "standard" ? (pub ? z("已经是美国标准", pl ? "are now US standards" : "is now a US standard") : z("已被 NIST 选中，标准还在制定", pl ? "were selected by NIST; the standards are still being written" : "was selected by NIST; the standard is still being written"))
       : step === "on3" ? z("走到第 3 轮，还在评选", "reached round 3 and " + (pl ? "are" : "is") + " still in the running")
       : step === "wd" ? z("后来撤回了", pl ? "were later withdrawn" : "was later withdrawn") : z(`走到第 ${r} 轮，没有继续`, `got as far as round ${r}`);
     const verb = f.solo ? z("设计", "Designed") : z("参与设计", "Helped design");
@@ -531,8 +531,10 @@ const PQSay = (() => {
       sub: z(`本站跟踪 ${f.n} 条：${f.d} 条默认，${f.o} 条自选`, `Of the ${f.n} we track: ${f.d} by default, ${f.o} as an option`), fig: f.ids && f.ids.length ? { k: "grid", ids: f.ids, all: f.u } : logo(),
       t: z(`本站跟踪的 ${f.n} 条区块链里，${f.u} 条的主网能用抗量子签名：${f.d} 条默认，${f.o} 条自选。`, `Which cryptocurrencies are quantum-resistant? ${f.u} of the ${f.n} blockchains we track offer post-quantum signatures on mainnet: ${f.d} by default, ${f.o} as an option.`),
       q: z("是哪几条、出处在哪：", "Which ones, with sources:") }),
-    "ml-dsa": (f) => ({ tone: "v", h: z(`[${f.n} 条]区块链\n用或提议 ML-DSA 签名`, `[${f.n} blockchains] use or propose ML-DSA signatures`),
-      sub: z(`其中 ${f.m} 条的主网今天能用 ML-DSA 签名`, `On ${f.m} of them, ML-DSA signatures are live on mainnet`), fig: f.ids && f.ids.length ? { k: "grid", ids: f.ids, all: f.n } : logo(),
+    topics: (f) => ({ tone: "v", h: z("量子计算机和加密货币\n[你想问的]", "Quantum computers and crypto: [your questions]"), sub: z(`${f.n} 个问题，每个一句话答案`, `${f.n} questions, one sentence each`), fig: logo("?"),
+      t: z(`现在的量子计算机还破解不了币的签名；${f.u} 条链的主网已经能用抗量子签名。${f.n} 个常见疑问，每个先给一句话答案，再给出处。`, `Today's quantum computers cannot break a coin's signatures, and ${f.u} blockchains already offer post-quantum signatures on mainnet. ${f.n} common questions, one sentence each, then the sources.`), q: z("先看哪一个：", "Pick one:") }),
+    "ml-dsa": (f) => ({ tone: "v", h: z(`[${f.m} 条]区块链的主网\n能用 ML-DSA 签名`, `[${f.m} blockchains] have ML-DSA signatures on mainnet`),
+      sub: z(`连测试网和提案一共 ${f.n} 条`, `${f.n} in all, with testnets and proposals`), fig: f.ids && f.ids.length ? { k: "grid", ids: f.ids, all: f.n } : logo(),
       t: z(`${f.a} 条区块链里，${f.n} 条在用或提议用 ML-DSA（FIPS 204）签名，其中 ${f.m} 条的主网今天能用 ML-DSA 签名。`, `${f.n} of ${f.a} blockchains use or propose ML-DSA (FIPS 204) signatures; on ${f.m} of them, ML-DSA signatures are live on mainnet.`),
       q: z("是哪几条、用哪组参数：", "Which ones, and with which parameter sets:") }),
     "quantum-threat": (f) => ({ tone: "no", h: z("量子计算机\n[威胁的是什么]", "What a quantum computer [threatens] for crypto holders"),
@@ -541,7 +543,7 @@ const PQSay = (() => {
       q: z("哪些币的公钥已经公开、出处在哪：", "Which coins have exposed public keys, with sources:") }),
     "did-ai-break-bitcoin": () => ({ tone: "no", h: z("AI 攻破比特币的\n[签名了吗？]", "Did AI break\n[Bitcoin's signatures?]"),
       sub: z("没有人公开证明过：方法没有公开", "Not that anyone has shown: no method is published"), fig: logo("?"),
-      t: z("AI 攻破比特币的签名了吗？没有人公开证明过。两家 AI 公司在部分现用密码里找到弱点，但没有公开方法，也没有点名是哪些曲线。", "Did AI break Bitcoin's signatures? Not that anyone has shown. Two AI labs found weaknesses in some cryptography in use, but published no method and named no curve."),
+      t: z("AI 攻破比特币的签名了吗？没有人公开证明过。两家 AI 公司在部分现用的密码学算法里找到弱点，但没有公开方法，也没有点名是哪些曲线。", "Did AI break Bitcoin's signatures? Not that anyone has shown. Two AI labs found weaknesses in some cryptography in use, but published no method and named no curve."),
       q: z("谁说了什么，逐条附出处：", "Who said what, with sources:") }),
     "ethereum-layer-2": () => ({ tone: "no", h: z("以太坊 layer 2\n[抗量子走到哪一步]", "Ethereum layer 2s:\n[how far on quantum resistance]"),
       sub: z("普通账户仍用 ECDSA 签名", "Ordinary accounts still sign with ECDSA"), fig: logo("?"),
@@ -636,6 +638,7 @@ const PQSay = (() => {
     des: ["哪些方案走得最远？看看各自走到哪一步。", "Which designs got furthest? See how far each one got."], ms: ["谁最早、谁最新？看看时间线。", "Who got there first, and who is newest? See the timeline."],
     ch: ["是哪几条、各做了什么？看看名单。", "Which chains, and what did they do? See the list."], chm: ["是哪几条、各做了什么？看看名单。", "Which chains, and what did they do? See the list."],
     dzs: ["是谁设计的？看看每个人和他们的方案。", "Who designed them? See each person and their schemes."], x: ["你的币的团队说过什么？看看他们的原话。", "What has your coin's team said? See their own posts."],
+    topics: ["你想先看哪个问题？点进去有出处。", "Which question is yours? Each one leads to its sources."],
     questions: ["你也有这个疑问吗？先看第一个问题。", "Got the same question? Start with the first."], "edge-cases": ["换成你，会怎么判？看看这些案例。", "How would you call these? See the cases."],
     use: ["想用我们的数据？看看怎么引用、怎么接入。", "Want to use our data? See how to cite it or plug it in."], method: ["每一步要什么证据？看看判定方法。", "What does each step need? See the evidence required."],
     about: ["谁在做、守什么规矩？往下看。", "Who runs this, and by what rules? Read on."], disclaimer: ["这些结论能说明什么、不能说明什么？看看说明。", "What do these results mean, and what don't they? See the limits."],

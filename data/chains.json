@@ -11,7 +11,7 @@
  "market_cap": {
   "source": "CoinGecko /coins/markets, top 200 by market cap (rank, id, symbol and name only)",
   "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=200&page=1&sparkline=false",
-  "queried_at_utc": "2026-12-29T03:36:34Z"
+  "queried_at_utc": "2026-12-29T12:03:50Z"
  },
  "chains": [
   {
@@ -185,7 +185,7 @@
      "type": "thirdparty",
      "grade": "primary",
      "name": "Blockstream spends coins on Liquid, a sidechain of Bitcoin with its own blocks, using the post-quantum signature SHRINCS (blocks 3,759,445 and 3,759,623; it reported them on 3 March). A contract checks the signature and no wallet supports it. Liquid's link to Bitcoin and its blocks still use classical cryptography. Bitcoin itself is unchanged.",
-     "zh": "Blockstream 在比特币侧链 Liquid（自己出块的另一条网络）上，用抗量子签名 SHRINCS 花出两笔币（区块 3,759,445 和 3,759,623，3 月 3 日公布）。签名由合约验证，还没有钱包支持；Liquid 和比特币之间的锚定、Liquid 的出块仍用传统密码。比特币本身没有变。",
+     "zh": "Blockstream 在比特币侧链 Liquid（自己出块的另一条网络）上，用抗量子签名 SHRINCS 花出两笔币（区块 3,759,445 和 3,759,623，3 月 3 日公布）。签名由合约验证，还没有钱包支持；Liquid 和比特币之间的锚定、Liquid 的出块仍用传统密码学算法。比特币本身没有变。",
      "status": {
       "en": "On Liquid, not on Bitcoin; the code still needs an audit",
       "zh": "在 Liquid 上，不是比特币；代码还需审计"
@@ -455,8 +455,8 @@
      "progress": false,
      "pq": "core",
      "news": {
-      "en": "A revised Bitcoin design drops the rule that could switch off the classical signature, so the quantum-resistant one is optional. Draft only; mainnet unchanged.",
-      "zh": "比特币设计稿改了：传统签名不会再被停用，抗量子签名变成可选；只是草案，主网没变。"
+      "en": "Waystone, a forum draft by ten developers, no longer switches off classical signatures and makes quantum-resistant ones optional. Nothing changed on mainnet.",
+      "zh": "Waystone（十位开发者的论坛草案）改了：不再停用传统签名，抗量子签名变成可选。主网没变。"
      }
     },
     {
@@ -541,7 +541,7 @@
      "type": "statement",
      "summary": {
       "en": "Jeremy Rubin, a Bitcoin developer, warns that adding the post-quantum SHRINCS signature would shrink what a block can hold: 600 to 700 transactions if every spend used its larger form, against 6,500 ordinary ones now.",
-      "zh": "比特币开发者 Jeremy Rubin 提醒：加入抗量子签名 SHRINCS 会让区块能装的交易变少。每笔都用较大的那种，只装得下 600 到 700 笔，现在普通交易是 6,500 笔。"
+      "zh": "比特币开发者 Jeremy Rubin 提醒：加入抗量子签名 SHRINCS 会让区块能装的交易变少。每笔都用较大的那种，一个区块只装得下 600 到 700 笔；现在能装约 6,500 笔普通交易。"
      },
      "url": "https://x.com/JeremyRubin/status/2137711992165282064",
      "checked": "2026-12-29"
@@ -589,7 +589,7 @@
      "type": "statement",
      "summary": {
       "en": "Adam Back, CEO of Blockstream, says AI mathematics risk brought the post-quantum upgrade timeline forward, not an expected quantum computer able to break keys. None may come soon, but a planned, timely upgrade also helps against classical attacks.",
-      "zh": "Blockstream CEO Adam Back 称抗量子升级提前是因为 AI 在数学上的风险，不是能破解密码的量子计算机快来了：它近期可能不会有，但按计划及时升级，也有助于防传统攻击。"
+      "zh": "Blockstream CEO Adam Back 称抗量子升级提前是因为 AI 在数学上的风险，不是能破解密码学算法的量子计算机快来了：它近期可能不会有，但按计划及时升级，也有助于防传统攻击。"
      },
      "url": "https://x.com/adam3us/status/2135606525221613886",
      "checked": "2026-12-24"
@@ -2384,7 +2384,11 @@
        "leanSPHINCS"
       ],
       "optional": true,
-      "source": "https://dora.hegota-devnet-0.ethpandaops.io/tx/0xc139f7726972e3db0be8be24ab35a01446d900f30b86e439c9b0e861705176ec"
+      "source": "https://dora.hegota-devnet-0.ethpandaops.io/tx/0xc139f7726972e3db0be8be24ab35a01446d900f30b86e439c9b0e861705176ec",
+      "optional_with": [
+       "ECDSA (secp256k1)",
+       "leanSPHINCS"
+      ]
      }
     },
     {
@@ -2405,6 +2409,13 @@
      },
      "level": null,
      "signed_by": null
+    }
+   ],
+   "pair_rule": [
+    {
+     "list": "both",
+     "how": "choice",
+     "source": "https://github.com/ethereum/EIPs/blob/2a8d5a46622e01fe04eb602965c33fdd1cc6d57f/EIPS/eip-8141.md#L898-L914"
     }
    ],
    "scheme_label": {
@@ -6442,7 +6453,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "dogecoin",
-   "mcap_rank": 14,
+   "mcap_rank": 15,
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
@@ -6591,7 +6602,7 @@
      "type": "proposal",
      "grade": "primary",
      "name": "Draft DIP for claims on hash-locked outputs opened as a pull request in dogecoin/dips (not merged): coins could be spent only to a destination registered on chain beforehand, so revealing the key in a spend gives an attacker nothing. Heights and depth are placeholders.",
-     "zh": "哈希地址先登记后花的 DIP 草案在 dogecoin/dips 提交了合并请求（未合并）：币只能转到事先在链上登记的去处，花币时露出公钥也不会被人抢走。启用高度和等待深度还是占位数。",
+     "zh": "哈希地址先登记后花的 DIP 草案在 dogecoin/dips 提交了合并请求（未合并）：币只能转到事先在链上登记的去处，付款时露出公钥也不会被人抢走。启用高度和等待深度还是占位数。",
      "status": {
       "en": "Open pull request; not merged",
       "zh": "合并请求仍开着；未合并"
@@ -6883,7 +6894,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "monero",
-   "mcap_rank": 15,
+   "mcap_rank": 14,
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
@@ -8341,6 +8352,13 @@
      }
     }
    ],
+   "pair_rule": [
+    {
+     "list": "both",
+     "how": "choice",
+     "source": "https://github.com/starknet-innovation/bramble/blob/00fbc0a337dfcdd5602e0b4de4e7b43b78acc8e8/contracts/pq-account/crates/account/src/signature.cairo#L87-L117"
+    }
+   ],
    "intro": {
     "en": "Starknet is a layer-2 network that scales Ethereum, bundling transactions off-chain and proving them to Ethereum for settlement. Its Alpha version went live on mainnet in November 2021.",
     "zh": "Starknet 是以太坊的二层扩容网络，在链下打包处理交易，再向以太坊提交证明完成结算。其 Alpha 版本于 2021 年 11 月上线主网。"
@@ -8387,7 +8405,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "algorand",
-   "mcap_rank": 64,
+   "mcap_rank": 65,
    "projects_id": "algorand",
    "stage": 4,
    "stage_label": "Mainnet opt-in",
@@ -10233,6 +10251,13 @@
      }
     }
    ],
+   "pair_rule": [
+    {
+     "list": "pqs",
+     "how": "choice",
+     "source": "https://github.com/RAQ-coin/Raqcoin/blob/12abb0cf9a12c34a324e48a55b358e973d36a8f4/src/librainbowpro/src/rainbow/core/rb_core_rainbow-sign.c#L214-L237"
+    }
+   ],
    "scheme_label": {
     "rainbow": {
      "en": "Rainbow · non-standard parameters (Rainbow was a NIST round 3 finalist, not selected)",
@@ -10983,7 +11008,7 @@
      "role": "official",
      "type": "statement",
      "summary": {
-      "zh": "QRL 称 Anthropic 的格密码论文不影响自家哈希签名的 1.x 网络，2.0 用的 ML-DSA-87、Falcon-1024 和 ML-KEM-1024 在实际中仍然可用，路线图不改，并强调密码算法可替换。",
+      "zh": "QRL 称 Anthropic 的格密码论文不影响自家哈希签名的 1.x 网络，2.0 用的 ML-DSA-87、Falcon-1024 和 ML-KEM-1024 在实际中仍然可用，路线图不改，并强调密码学算法可替换。",
       "en": "Says Anthropic's lattice paper does not affect QRL's hash-based 1.x network, that QRL 2.0's ML-DSA-87, Falcon-1024 and ML-KEM-1024 remain practical, and that the roadmap stays unchanged because the design can swap algorithms."
      },
      "url": "https://x.com/QRLedger/status/2127887339263549790",
@@ -12112,7 +12137,7 @@
    },
    "algo_note": {
     "en": "Custom lattice-based PQRingCT/PQRingCTX schemes. Versioned cryptographic schemes; mining algorithm choice is a separate matter.",
-    "zh": "自研的格密码方案 PQRingCT/PQRingCTX。密码方案带版本号；挖矿算法的选择是另一回事。"
+    "zh": "自研的格密码方案 PQRingCT/PQRingCTX。密码学方案带版本号；挖矿算法的选择是另一回事。"
    },
    "sources": [
     "https://api.pqabelian.io/v2/block/detail?height=300000",
@@ -12536,6 +12561,7 @@
     {
      "param_std": false,
      "role": "legacy",
+     "accepted_in": "code",
      "since": {
       "en": "In the code since 2020-05; start on mainnet not found",
       "zh": "2020-05 起在代码中；主网从哪天可用没有查到"
@@ -12570,6 +12596,7 @@
     {
      "param_std": false,
      "role": "legacy",
+     "accepted_in": "code",
      "since": {
       "en": "In the code since 2020-05; start on mainnet not found",
       "zh": "2020-05 起在代码中；主网从哪天可用没有查到"
@@ -12601,6 +12628,7 @@
     {
      "param_std": false,
      "role": "legacy",
+     "accepted_in": "code",
      "since": {
       "en": "In the code since 2020-05; start on mainnet not found",
       "zh": "2020-05 起在代码中；主网从哪天可用没有查到"
@@ -12797,7 +12825,7 @@
      "role": "official",
      "type": "research",
      "summary": {
-      "zh": "转发一篇针对 NIST 第三轮格密码方案的新密码分析论文；称对 ML-DSA 没有直接影响，QuantumCoin 用的是混合签名方案。",
+      "zh": "转发一篇针对 NIST 第三轮格密码方案的新密码学分析论文；称对 ML-DSA 没有直接影响，QuantumCoin 用的是混合签名方案。",
       "en": "Shared new cryptanalysis of NIST third-round lattice schemes; says there is no immediate impact on ML-DSA and that QuantumCoin uses hybrid schemes."
      },
      "url": "https://x.com/TheQuantumCoin/status/2108591653992948006",
@@ -13013,6 +13041,18 @@
       "source": "https://github.com/quantumcoinproject/circl/blob/57ce7ca0b2eda9c9277790eb76ecacf16a3c28c9/sign/hybrideds/hybrideds.go#L553-L566"
      },
      "combo": "and"
+    }
+   ],
+   "pair_rule": [
+    {
+     "list": "both",
+     "how": "every",
+     "source": "https://github.com/quantumcoinproject/quantum-coin-go/blob/a8952bb87e4d0bfe3c8d550662d0bcbbc40c2abd/crypto/cryptobase/cryptobase.go#L290-L307"
+    },
+    {
+     "list": "pqs",
+     "how": "choice",
+     "source": "https://github.com/quantumcoinproject/quantum-coin-go/blob/a8952bb87e4d0bfe3c8d550662d0bcbbc40c2abd/crypto/cryptobase/cryptobase.go#L290-L307"
     }
    ],
    "intro": {
@@ -15037,7 +15077,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "bitcoin-cash",
-   "mcap_rank": 22,
+   "mcap_rank": 23,
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
@@ -15496,7 +15536,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "litecoin",
-   "mcap_rank": 24,
+   "mcap_rank": 25,
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
@@ -16302,7 +16342,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "dash",
-   "mcap_rank": 104,
+   "mcap_rank": 103,
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
@@ -16356,8 +16396,8 @@
     "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "Dash Platform code now asks that a new master key be ML-DSA-65 with ECDSA P-384, or SLH-DSA; not released yet.",
-     "zh": "Dash Platform 的代码改为要求身份新加的主密钥用 ML-DSA-65 加 ECDSA P-384 的组合，或用 SLH-DSA；还没发布。"
+     "en": "Dash Platform code now asks that a new master key be ML-DSA-65 with ECDSA P-384, or SLH-DSA; in a test release only.",
+     "zh": "Dash Platform 的代码改为要求身份新加的主密钥用 ML-DSA-65 加 ECDSA P-384 的组合，或用 SLH-DSA；目前只在测试版里。"
     }
    },
    "milestones": [
@@ -16619,7 +16659,7 @@
      "checked": false,
      "news": {
       "en": "Dash merged the rules for spending with quantum-resistant signatures; they are switched off.",
-      "zh": "达世币合入用抗量子签名花币的规则；还没有启用。"
+      "zh": "达世币合入用抗量子签名付款的规则；还没有启用。"
      }
     },
     {
@@ -16647,20 +16687,21 @@
      "name": "Dash Platform merges a stricter rule into its development branch: from protocol version 16, a new master key for an identity must be ML-DSA-65 combined with ECDSA P-384, or SLH-DSA. ML-DSA alone is no longer enough there. It is about Platform identities, not DASH coins.",
      "zh": "Dash Platform 往开发分支合入更严的规则：从协议版本 16 起，身份新加的主密钥必须是 ML-DSA-65 加 ECDSA P-384 的组合密钥，或 SLH-DSA 密钥，单用 ML-DSA 不再够。这只管 Platform 的身份，不管 DASH 币。",
      "status": {
-      "en": "Merged; in no release yet",
-      "zh": "已合并，还没进发布版本"
+      "en": "In prerelease v5.2.0-dev.3 (29 December); no stable release",
+      "zh": "已进预发布版 v5.2.0-dev.3（12 月 29 日）；没有正式版"
      },
      "source_url": "https://github.com/dashpay/platform/pull/7966",
      "extra_sources": [
-      "https://github.com/dashpay/platform/pull/7965"
+      "https://github.com/dashpay/platform/pull/7965",
+      "https://github.com/dashpay/platform/releases/tag/v5.2.0-dev.3"
      ],
      "verified": true,
      "checked": false,
      "progress": false,
      "pq": "core",
      "news": {
-      "en": "Dash Platform code now asks that a new master key be ML-DSA-65 with ECDSA P-384, or SLH-DSA; not released yet.",
-      "zh": "Dash Platform 的代码改为要求身份新加的主密钥用 ML-DSA-65 加 ECDSA P-384 的组合，或用 SLH-DSA；还没发布。"
+      "en": "Dash Platform code now asks that a new master key be ML-DSA-65 with ECDSA P-384, or SLH-DSA; in a test release only.",
+      "zh": "Dash Platform 的代码改为要求身份新加的主密钥用 ML-DSA-65 加 ECDSA P-384 的组合，或用 SLH-DSA；目前只在测试版里。"
      }
     }
    ],
@@ -16742,8 +16783,8 @@
      "since_date": "2026-12-05",
      "source": "https://github.com/dashpay/dips/blob/058f4148765c8da6785a1fad5e4b355ed17ba232/dip-pq-outputs.md#L99",
      "note": {
-      "en": "For user outputs. The library (#8395), the script-tree groundwork (#8420) and the spending rules (#8421) are merged; the pull request that would switch them on (#8422) is open.",
-      "zh": "用于持币人的输出。算法库（#8395）、脚本树的基础代码（#8420）和花币时的验签规则（#8421）都已合入；到时打开这套规则的 PR（#8422）还没合并。"
+      "en": "For user outputs. The library (#8395), the script-tree groundwork (#8420) and the spending rules (#8421) are merged, and so is the rule that turns them on once the network activates it (#8422, 29 December).",
+      "zh": "用于持币人的输出。算法库（#8395）、脚本树的基础代码（#8420）和付款时的验签规则（#8421）都已合入；网络启用后打开这套规则的 #8422 也在 12-29 合入。"
      },
      "since_source": "https://www.dash.org/blog/dash-post-quantum-cryptography/",
      "level": 3,
@@ -16764,8 +16805,8 @@
      "since_date": "2026-12-05",
      "source": "https://github.com/dashpay/dips/blob/058f4148765c8da6785a1fad5e4b355ed17ba232/dip-pq-outputs.md#L100",
      "note": {
-      "en": "For user outputs. SLH-DSA checking (#8419) is merged, and so are the outputs' script trees (#8420) and spending rules (#8421); the switch for them (#8422) is still an open pull request.",
-      "zh": "用于持币人的输出。SLH-DSA 验签代码（#8419）、这类输出的脚本树（#8420）和花币规则（#8421）都已合并；负责打开它们的 #8422 还没合并。"
+      "en": "For user outputs. SLH-DSA checking (#8419) is merged, and so are the outputs' script trees (#8420) and spending rules (#8421). The rule that turns them on once the network activates it (#8422) was merged on 29 December.",
+      "zh": "用于持币人的输出。SLH-DSA 验签代码（#8419）、这类输出的脚本树（#8420）和付款规则（#8421）都已合并；网络启用后打开它们的 #8422 也在 12-29 合并。"
      },
      "since_source": "https://www.dash.org/blog/dash-post-quantum-cryptography/",
      "level": 1,
@@ -16921,7 +16962,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "kaspa",
-   "mcap_rank": 84,
+   "mcap_rank": 82,
    "stage": 3,
    "stage_label": "Testnet",
    "stage_basis": {
@@ -17723,7 +17764,7 @@
      "type": "research",
      "grade": "primary",
      "name": "Thomas Vellekoop, one of four authors, opens the problem statement \"Quantum-secure settlement layer\", now CPS-0030. The merged text covers every cryptographic primitive in the base layer and ranks Ed25519 signatures as the highest priority.",
-     "zh": "Thomas Vellekoop 提出问题陈述「Quantum-secure settlement layer」（共四位作者），即现在的 CPS-0030。合并时的正文涵盖基础层的每一种密码组件，把 Ed25519 签名列为最优先。",
+     "zh": "Thomas Vellekoop 提出问题陈述「Quantum-secure settlement layer」（共四位作者），即现在的 CPS-0030。合并时的正文涵盖基础层的每一种密码学组件，把 Ed25519 签名列为最优先。",
      "status": {
       "en": "Opened; merged on 2026-08-19. Problem statement, Open; specifies no change",
       "zh": "已提出；2026-08-19 合并。问题陈述，状态 Open；未提出具体改动"
@@ -19015,7 +19056,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "avalanche-2",
-   "mcap_rank": 31,
+   "mcap_rank": 33,
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
@@ -19859,7 +19900,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "cosmos",
-   "mcap_rank": 95,
+   "mcap_rank": 94,
    "stage": 1,
    "stage_label": "Research",
    "algo": {
@@ -20493,7 +20534,7 @@
      "role": "founder_core",
      "type": "plan",
      "summary": {
-      "zh": "DFINITY 创始人 Dominic Williams 讲计划：AI 可能削弱新旧密码，攻击者须两样都破；结果用约 5 小时一换的传统密钥签，抗量子双重签名担保。下一个是 Internet Identity。",
+      "zh": "DFINITY 创始人 Dominic Williams 计划：AI 可能削弱新旧密码学算法，攻击者须两样都破；约 5 小时一换的传统密钥签结果，抗量子双重签名担保。下个是 Internet Identity。",
       "en": "Dominic Williams, founder of DFINITY, says AI may weaken old and new cryptography alike, so an attacker should have to break both. A post-quantum double signature would vouch for a classical key, renewed about every 5 hours. Internet Identity is next."
      },
      "url": "https://x.com/dominic_w/status/2133958882758160823",
@@ -20509,7 +20550,7 @@
      "role": "founder_core",
      "type": "statement",
      "summary": {
-      "zh": "认为 AI 发现了区块链所用「抗量子」方案的问题，主张链应转向防范 AI 破解协议，依靠经过多年审查的传统密码，而不是急着上新的抗量子方案。",
+      "zh": "认为 AI 发现了区块链所用「抗量子」方案的问题，主张链应转向防范 AI 破解协议，依靠经过多年审查的传统密码学算法，而不是急着上新的抗量子方案。",
       "en": "Argues AI has found problems in the post-quantum schemes blockchains use, and that chains should focus on AI breaking protocols and rely on long-reviewed classical cryptography instead of rushing to adopt new post-quantum schemes."
      },
      "url": "https://x.com/dominic_w/status/2127459404106842559",
@@ -20525,7 +20566,7 @@
      "role": "founder_core",
      "type": "statement",
      "summary": {
-      "zh": "认为能破解密码的量子计算机 2030 年前不会出现；眼下更大的风险是 AI 可能攻破尚不成熟的「抗量子」方案，比如 HAWK。",
+      "zh": "认为能破解密码学算法的量子计算机 2030 年前不会出现；眼下更大的风险是 AI 可能攻破尚不成熟的「抗量子」方案，比如 HAWK。",
       "en": "Says cryptographically relevant quantum computers will not appear before 2030; the nearer risk is AI breaking immature \"quantum-safe\" schemes such as HAWK."
      },
      "url": "https://x.com/dominic_w/status/2116502313900613677",
@@ -21382,7 +21423,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "the-open-network",
-   "mcap_rank": 38,
+   "mcap_rank": 37,
    "stage": 2,
    "stage_label": "Proposal",
    "algo": {
@@ -22489,7 +22530,7 @@
    ],
    "agility_note": {
     "en": "An account picks its signature scheme and can add a key of another scheme as an alias. Sui says it was built for cryptographic agility.",
-    "zh": "账户可以自选签名方案，也可以把另一种方案的密钥加成别名。Sui 称自己从一开始就按「能换密码方案」设计。"
+    "zh": "账户可以自选签名方案，也可以把另一种方案的密钥加成别名。Sui 称自己从一开始就按「能换密码学方案」设计。"
    }
   },
   {
@@ -22551,11 +22592,11 @@
    "latest_step": {
     "date": "2026-12-22",
     "text": "Version 3.30.0 of hiero-cryptography, the cryptography library of Hedera's code base, adds ML-DSA-44 and ML-DSA-87: key generation, signing and checking (pull request #820). The network does not use it yet.",
-    "zh": "Hedera 代码库的密码库 hiero-cryptography 发布 3.30.0，加入 ML-DSA-44 和 ML-DSA-87：生成密钥、签名、验签（PR #820）。网络还没有用上。",
+    "zh": "Hedera 代码库的密码学库 hiero-cryptography 发布 3.30.0，加入 ML-DSA-44 和 ML-DSA-87：生成密钥、签名、验签（PR #820）。网络还没有用上。",
     "pq": "core",
     "news": {
      "en": "Hedera's cryptography library added quantum-resistant ML-DSA signatures; the network does not use them yet.",
-     "zh": "Hedera 的密码库加入抗量子 ML-DSA 签名；网络还没有用上。"
+     "zh": "Hedera 的密码学库加入抗量子 ML-DSA 签名；网络还没有用上。"
     }
    },
    "milestones": [
@@ -22659,7 +22700,7 @@
      "type": "code",
      "grade": "primary",
      "name": "Version 3.30.0 of hiero-cryptography, the cryptography library of Hedera's code base, adds ML-DSA-44 and ML-DSA-87: key generation, signing and checking (pull request #820). The network does not use it yet.",
-     "zh": "Hedera 代码库的密码库 hiero-cryptography 发布 3.30.0，加入 ML-DSA-44 和 ML-DSA-87：生成密钥、签名、验签（PR #820）。网络还没有用上。",
+     "zh": "Hedera 代码库的密码学库 hiero-cryptography 发布 3.30.0，加入 ML-DSA-44 和 ML-DSA-87：生成密钥、签名、验签（PR #820）。网络还没有用上。",
      "status": {
       "en": "Released library; not used by the network",
       "zh": "库已发布；网络未使用"
@@ -22673,7 +22714,7 @@
      "pq": "core",
      "news": {
       "en": "Hedera's cryptography library added quantum-resistant ML-DSA signatures; the network does not use them yet.",
-      "zh": "Hedera 的密码库加入抗量子 ML-DSA 签名；网络还没有用上。"
+      "zh": "Hedera 的密码学库加入抗量子 ML-DSA 签名；网络还没有用上。"
      }
     }
    ],
@@ -22881,7 +22922,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "xdce-crowd-sale",
-   "mcap_rank": 88,
+   "mcap_rank": 89,
    "stage": 1,
    "stage_label": "Research",
    "algo": {
@@ -23200,7 +23241,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "canton-network",
-   "mcap_rank": 23,
+   "mcap_rank": 22,
    "stage": 1,
    "stage_label": "Research",
    "algo": {
@@ -23262,7 +23303,7 @@
      "type": "research",
      "grade": "official",
      "name": "Digital Asset's position on post-quantum cryptography: Canton's cryptography is pluggable so new signature and encryption schemes can be added; the main near-term risk named is store-now-decrypt-later.",
-     "zh": "Digital Asset 发布抗量子密码立场：Canton 的密码模块可插拔，能加入新的签名和加密方案；文中点名的近期主要风险是「先收集、后解密」。",
+     "zh": "Digital Asset 发布抗量子密码立场：Canton 的密码学模块可插拔，能加入新的签名和加密方案；文中点名的近期主要风险是「先收集、后解密」。",
      "status": {
       "en": "Official statement",
       "zh": "官方表态"
@@ -23693,7 +23734,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "bittensor",
-   "mcap_rank": 37,
+   "mcap_rank": 38,
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "algo": {
@@ -24337,7 +24378,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "crypto-com-chain",
-   "mcap_rank": 47,
+   "mcap_rank": 46,
    "stage": 3,
    "stage_label": "Testnet",
    "algo": {
@@ -24675,7 +24716,7 @@
    "network_status": "mainnet",
    "layer": "L2",
    "coingecko_id": "mantle",
-   "mcap_rank": 82,
+   "mcap_rank": 83,
    "stage": 1,
    "stage_label": "Research",
    "algo": {
@@ -24976,7 +25017,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "kucoin-shares",
-   "mcap_rank": 101,
+   "mcap_rank": 100,
    "stage": 0,
    "stage_label": "No public work",
    "algo": {
@@ -25403,7 +25444,7 @@
    "network_status": "mainnet",
    "layer": "L2",
    "coingecko_id": "gatechain-token",
-   "mcap_rank": 74,
+   "mcap_rank": 73,
    "stage": 0,
    "stage_label": "No public work",
    "algo": {
@@ -25547,7 +25588,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "injective-protocol",
-   "mcap_rank": 94,
+   "mcap_rank": 95,
    "stage": 1,
    "stage_label": "Research",
    "algo": {
@@ -25902,7 +25943,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "pi-network",
-   "mcap_rank": 83,
+   "mcap_rank": 81,
    "stage": 0,
    "stage_label": "No public work",
    "algo": {
@@ -26048,7 +26089,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "blockstack",
-   "mcap_rank": 112,
+   "mcap_rank": 111,
    "stage": 1,
    "stage_label": "Research",
    "algo": {
@@ -26630,7 +26671,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "memecore",
-   "mcap_rank": 62,
+   "mcap_rank": 61,
    "stage": 0,
    "stage_label": "No public work",
    "algo": {
@@ -26761,7 +26802,7 @@
    "network_status": "mainnet",
    "layer": "L2",
    "coingecko_id": "okb",
-   "mcap_rank": 41,
+   "mcap_rank": 43,
    "stage": 2,
    "stage_label": "Proposal",
    "algo": {
@@ -27230,7 +27271,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "bitway",
-   "mcap_rank": 100,
+   "mcap_rank": 104,
    "stage": 0,
    "stage_label": "No public work",
    "algo": {
@@ -27278,7 +27319,7 @@
    "latest_step": {
     "date": "2026-12-26",
     "text": "As of 2026-12-26, no public post-quantum work found in proposals or code. On 5 December Bitway's official account said it had joined YZi Labs' joint statement on cryptography in the quantum era.",
-    "zh": "截至 2026-12-26 未找到公开的抗量子工作（提案和代码里都没有）。12 月 5 日 Bitway 官方号说，它加入了 YZi Labs 关于量子时代密码的联合声明。",
+    "zh": "截至 2026-12-26 未找到公开的抗量子工作（提案和代码里都没有）。12 月 5 日 Bitway 官方号说，它加入了 YZi Labs 关于量子时代密码学的联合声明。",
     "is_check_date": true,
     "pq": "core"
    },
@@ -27363,7 +27404,7 @@
      "type": "research",
      "grade": "official",
      "name": "Bitway's official X account, posts of 26 September to 25 December 2026: it joined a joint statement on quantum-era cryptography; no plan of its own",
-     "zh": "Bitway 官方 X 账号 2026-09-26 至 12-25 的帖子：加入一份关于量子时代密码的联合声明；没有自己的计划",
+     "zh": "Bitway 官方 X 账号 2026-09-26 至 12-25 的帖子：加入一份关于量子时代密码学的联合声明；没有自己的计划",
      "status": {
       "en": "No plan or code",
       "zh": "没有计划和代码"
@@ -27396,7 +27437,7 @@
      "type": "statement",
      "summary": {
       "en": "Says it joined YZi Labs and other projects in a joint statement on cryptography in the AI and quantum era, and will work with the community on practical post-quantum readiness.",
-      "zh": "称和 YZi Labs 等一起加入关于 AI 和量子时代密码的联合声明，会和社区一起做实际的抗量子准备。"
+      "zh": "称和 YZi Labs 等一起加入关于 AI 和量子时代密码学的联合声明，会和社区一起做实际的抗量子准备。"
      },
      "url": "https://x.com/BitwayOfficial/status/2129121094888309135",
      "checked": "2026-12-26"
@@ -27414,7 +27455,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "pearl-2",
-   "mcap_rank": 86,
+   "mcap_rank": 87,
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "algo": {
@@ -30576,6 +30617,17 @@
      }
     }
    ],
+   "pair_rule": [
+    {
+     "list": "both",
+     "how": "every",
+     "on": {
+      "en": "Cosmos lane",
+      "zh": "Cosmos 通道"
+     },
+     "source": "https://github.com/qorechain/qorechain-core/blob/ce5fcd1ad3185ac70b75b3e85ee0950f02d69783/x/pqc/ante_hybrid.go#L381-L426"
+    }
+   ],
    "intro": {
     "en": "QoreChain (QOR) is a proof-of-stake layer-1 blockchain for building apps with Ethereum, Cosmos and Solana tools. Mainnet block 1 was on 29 June 2026. The project says it is run by QoreChain Association, a Swiss foundation.",
     "zh": "QoreChain（QOR）是权益证明一层区块链，开发者可使用以太坊、Cosmos 和 Solana 的工具构建应用。主网第 1 个区块出现于 2026 年 6 月 29 日。项目称运营方为瑞士基金会 QoreChain Association。"
@@ -31379,7 +31431,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "filecoin",
-   "mcap_rank": 105,
+   "mcap_rank": 102,
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
@@ -31979,7 +32031,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "vechain",
-   "mcap_rank": 107,
+   "mcap_rank": 106,
    "stage": 0,
    "stage_label": "No public work",
    "stage_basis": {
@@ -32009,7 +32061,7 @@
    "latest_step": {
     "date": null,
     "text": "As of 2026-12-26, no public post-quantum work found in proposals or code. On 4 December VeChain's official account said the team was listing every place it uses cryptography, so that it knows what to upgrade.",
-    "zh": "截至 2026-12-26 未找到公开的抗量子工作（提案和代码里都没有）。12 月 4 日唯链官方号说，团队正在清点每一处用到密码的地方，好知道要升级什么。",
+    "zh": "截至 2026-12-26 未找到公开的抗量子工作（提案和代码里都没有）。12 月 4 日唯链官方号说，团队正在清点每一处用到密码学算法的地方，好知道要升级什么。",
     "pq": "core"
    },
    "milestones": [],
@@ -32101,7 +32153,7 @@
      "type": "research",
      "grade": "official",
      "name": "VeChain's official X account, posts of 26 September to 25 December 2026: the team is listing where it uses cryptography; no post-quantum plan",
-     "zh": "唯链官方 X 账号 2026-09-26 至 12-25 的帖子：团队在清点哪里用到密码；没有抗量子计划",
+     "zh": "唯链官方 X 账号 2026-09-26 至 12-25 的帖子：团队在清点哪里用到密码学算法；没有抗量子计划",
      "status": {
       "en": "No plan or code",
       "zh": "没有计划和代码"
@@ -32138,7 +32190,7 @@
      "type": "plan",
      "summary": {
       "en": "Explains the post-quantum headlines and says it is extending an internal tool, security-watchtower, to track every place VeChain uses cryptography, so that it knows what to upgrade.",
-      "zh": "解释近期的抗量子新闻，并称正在扩展内部工具 security-watchtower，记录唯链每一处用到密码的地方，好知道要升级什么。"
+      "zh": "解释近期的抗量子新闻，并称正在扩展内部工具 security-watchtower，记录唯链每一处用到密码学算法的地方，好知道要升级什么。"
      },
      "url": "https://x.com/vechainofficial/status/2128659737667629209",
      "checked": "2026-12-26"
@@ -32156,7 +32208,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "aptos",
-   "mcap_rank": 118,
+   "mcap_rank": 119,
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "stage_basis": {
@@ -32902,7 +32954,11 @@
        "SLH-DSA-SHA2-128s"
       ],
       "source": "https://github.com/aptos-labs/aptos-core/blob/74dacabf79704b88a91c6f3da218bfa1f6a50fe8/types/src/transaction/authenticator.rs#L1636-L1639",
-      "optional": true
+      "optional": true,
+      "optional_with": [
+       "Ed25519",
+       "SLH-DSA-SHA2-128s"
+      ]
      }
     },
     {
@@ -32932,6 +32988,13 @@
       ],
       "source": "https://github.com/aptos-labs/aptos-core/blob/8fa32c99b826e993e5958c7ea6a7b7f197bda84f/types/src/transaction/authenticator.rs#L1651-L1653"
      }
+    }
+   ],
+   "pair_rule": [
+    {
+     "list": "both",
+     "how": "choice",
+     "source": "https://github.com/aptos-labs/aptos-core/blob/74dacabf79704b88a91c6f3da218bfa1f6a50fe8/types/src/transaction/authenticator.rs#L1410-L1450"
     }
    ],
    "agility_note": {
@@ -32986,7 +33049,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "hash-2",
-   "mcap_rank": 102,
+   "mcap_rank": 105,
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
@@ -33195,7 +33258,7 @@
      "type": "statement",
      "summary": {
       "en": "Says quantum exposure is not the same across a blockchain: each cryptographic tool in Provenance does a different job and needs its own response. Its threat model looks at three areas.",
-      "zh": "称区块链各部分面对的量子风险不一样：Provenance 里每种密码工具作用不同，应对也不同；它的风险分析列了三个方面。"
+      "zh": "称区块链各部分面对的量子风险不一样：Provenance 里每种密码学工具作用不同，应对也不同；它的风险分析列了三个方面。"
      },
      "url": "https://x.com/provenancefdn/status/2131074172369486095",
      "checked": "2026-12-26"
@@ -33229,7 +33292,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "celestia",
-   "mcap_rank": 131,
+   "mcap_rank": 132,
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
@@ -33628,7 +33691,7 @@
      "type": "statement",
      "summary": {
       "en": "Says the post-quantum move is also about data availability, not only signatures: Ethereum's PeerDAS uses KZG commitments, which rely on pairing-based cryptography, a kind the NSA named that week.",
-      "zh": "称改用抗量子密码不只是换签名，还有数据可用性：以太坊的 PeerDAS 用 KZG 承诺，依赖配对密码，正是 NSA 那周点名的一类。"
+      "zh": "称改用抗量子密码不只是换签名，还有数据可用性：以太坊的 PeerDAS 用 KZG 承诺，依赖配对密码学，正是 NSA 那周点名的一类。"
      },
      "url": "https://x.com/musalbas/status/2128941560498905225",
      "checked": "2026-12-26"
@@ -33667,7 +33730,7 @@
    "network_status": "mainnet",
    "layer": "L2",
    "coingecko_id": "bittorrent",
-   "mcap_rank": 103,
+   "mcap_rank": 101,
    "stage": 0,
    "stage_label": "No public work",
    "stage_basis": {
@@ -33810,7 +33873,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "bitcoin-cash-sv",
-   "mcap_rank": 121,
+   "mcap_rank": 122,
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
@@ -34140,7 +34203,7 @@
      "type": "statement",
      "summary": {
       "en": "On the quantum headlines: says Bitcoin's cryptography has not been broken, no attack on secp256k1 has been published, and the December warnings named no algorithm and no method; it won't act on claims without evidence.",
-      "zh": "回应量子新闻：称比特币的密码没有被攻破，secp256k1 没有公开的攻击，12 月的警告没说是哪种算法、什么方法；没有证据就不行动。"
+      "zh": "回应量子新闻：称比特币的密码学算法没有被攻破，secp256k1 没有公开的攻击，12 月的警告没说是哪种算法、什么方法；没有证据就不行动。"
      },
      "url": "https://x.com/BSVAssociation/status/2130698095302418621",
      "checked": "2026-12-26"
@@ -34162,7 +34225,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "terra-luna",
-   "mcap_rank": 148,
+   "mcap_rank": 149,
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
@@ -34350,7 +34413,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "tezos",
-   "mcap_rank": 141,
+   "mcap_rank": 145,
    "stage": 3,
    "stage_label": "Testnet",
    "stage_basis": {
@@ -35069,7 +35132,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "sei-network",
-   "mcap_rank": 143,
+   "mcap_rank": 144,
    "stage": 2,
    "stage_label": "Proposal",
    "stage_basis": {
@@ -35562,7 +35625,7 @@
      "role": "official",
      "type": "plan",
      "summary": {
-      "zh": "发布 SIP-5 全文：Sei 的抗量子迁移路径，在量子或 AI 密码攻击成为可能时启用。",
+      "zh": "发布 SIP-5 全文：Sei 的抗量子迁移路径，在量子或 AI 能攻击密码学算法时启用。",
       "en": "Publishes the full SIP-5 proposal, Sei's post-quantum migration path, to be used if quantum or AI-driven cryptographic attacks become possible."
      },
      "url": "https://x.com/SeiNetwork/status/2127492284451266767",
@@ -35578,7 +35641,7 @@
      "role": "official",
      "type": "plan",
      "summary": {
-      "zh": "宣布 SIP-5 为抗量子迁移计划，若量子或 AI 攻击现有密码成为可能则实施。",
+      "zh": "宣布 SIP-5 为抗量子迁移计划，若量子或 AI 攻击现有密码学算法成为可能则实施。",
       "en": "Announces SIP-5 as Sei's post-quantum migration plan, to be implemented if a quantum or AI-related cryptographic attack becomes possible."
      },
      "url": "https://x.com/SeiNetwork/status/2107870046924267945",
@@ -35747,7 +35810,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "plasma",
-   "mcap_rank": 187,
+   "mcap_rank": 186,
    "stage": 0,
    "stage_label": "No public work",
    "stage_basis": {
@@ -35886,7 +35949,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "gnosis",
-   "mcap_rank": 155,
+   "mcap_rank": 154,
    "stage": 0,
    "stage_label": "No public work",
    "stage_basis": {
@@ -36088,7 +36151,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "monad",
-   "mcap_rank": 129,
+   "mcap_rank": 131,
    "stage": 2,
    "stage_label": "Proposal",
    "stage_basis": {
@@ -36596,7 +36659,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "ozone-chain",
-   "mcap_rank": 142,
+   "mcap_rank": 141,
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
@@ -36790,7 +36853,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "beam-2",
-   "mcap_rank": 145,
+   "mcap_rank": 148,
    "stage": 0,
    "stage_label": "No public work",
    "stage_basis": {
@@ -36924,7 +36987,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "thorchain",
-   "mcap_rank": 162,
+   "mcap_rank": 161,
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
@@ -37507,7 +37570,7 @@
      "type": "statement",
      "summary": {
       "en": "Says every chain will have to change its cryptography and that its governance was built for such changes. Its coin mixing combines a classical and a post-quantum key exchange, so one still holds if the other breaks.",
-      "zh": "称每条链迟早都要换密码，它的治理就是为此设计的；混币同时用传统和抗量子两种密钥交换，一种被攻破还有另一种。"
+      "zh": "称每条链迟早都要换密码学算法，它的治理就是为此设计的；混币同时用传统和抗量子两种密钥交换，一种被攻破还有另一种。"
      },
      "url": "https://x.com/decredproject/status/2128620071320785122",
      "checked": "2026-12-26"
@@ -37536,7 +37599,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "kaia",
-   "mcap_rank": 161,
+   "mcap_rank": 168,
    "stage": 1,
    "stage_label": "Research",
    "stage_basis": {
@@ -38173,7 +38236,7 @@
    "network_status": "mainnet",
    "layer": "L2",
    "coingecko_id": "soon-2",
-   "mcap_rank": 195,
+   "mcap_rank": 191,
    "stage": 0,
    "stage_label": "No public work",
    "stage_basis": {
@@ -38289,7 +38352,7 @@
    "network_status": "mainnet",
    "layer": "L2",
    "coingecko_id": "adi-token",
-   "mcap_rank": 117,
+   "mcap_rank": 116,
    "stage": 0,
    "stage_label": "No public work",
    "stage_basis": {
@@ -39413,7 +39476,7 @@
    "stage_label": "Mainnet default",
    "stage_basis": {
     "en": "Since the 2026-11-03 mainnet genesis, a spend needs a valid zk-STARK proof and carries no signature; the core code has no elliptic-curve signing.",
-    "zh": "自 2026-11-03 主网创世起，花币要有通过验证的 zk-STARK 证明，不带签名；核心代码里没有椭圆曲线签名。"
+    "zh": "自 2026-11-03 主网创世起，付款要有通过验证的 zk-STARK 证明，不带签名；核心代码里没有椭圆曲线签名。"
    },
    "pq_mainnet_since": {
     "date": "2026-11-03",
@@ -39547,8 +39610,8 @@
     "grade": "primary"
    },
    "algo_note": {
-    "en": "Rescue-Prime hash (Winterfell Rp64_256) inside the STARK statement, SHA3-256 Merkle commitments, FRI low-degree test. Payment data uses hybrid X25519 + ML-KEM-1024 (FIPS 203). Asset tokens, whose issuers sign with ML-DSA-87, are not enabled on mainnet. The consensus check is consensus.rs lines 257–272, calling krypton_zk::verify; no ECDSA or EdDSA path exists in the core, proof or crypto crates, and curve code appears only in the Bitcoin atomic-swap crate.",
-    "zh": "STARK 语句里用 Rescue-Prime 哈希（Winterfell 的 Rp64_256），Merkle 承诺用 SHA3-256，并用 FRI 低次测试。付款数据用 X25519 加 ML-KEM-1024 混合加密（FIPS 203）。资产代币由发行方用 ML-DSA-87 签名，主网还没有启用。共识检查在 consensus.rs 第 257–272 行，调用 krypton_zk 的 verify 函数；核心、证明和密码三个 crate 里没有 ECDSA 或 EdDSA 路径，曲线代码只出现在比特币原子互换的 crate 里。"
+    "en": "Rescue-Prime hash (Winterfell Rp64_256) inside the STARK statement, SHA3-256 Merkle commitments, FRI low-degree test. Payment data uses hybrid X25519 + ML-KEM-1024 (FIPS 203). Asset tokens, whose issuers sign with ML-DSA-87, are not enabled on mainnet. The consensus check is consensus.rs lines 257–272, calling krypton_zk::verify; no ECDSA or EdDSA path exists in the core, proof or crypto crates.",
+    "zh": "STARK 语句里用 Rescue-Prime 哈希（Winterfell 的 Rp64_256），Merkle 承诺用 SHA3-256，并用 FRI 低次测试。付款数据用 X25519 加 ML-KEM-1024 混合加密（FIPS 203）。资产代币由发行方用 ML-DSA-87 签名，主网还没有启用。共识检查在 consensus.rs 第 257–272 行，调用 krypton_zk 的 verify 函数；核心、证明和密码学三个 crate 里没有 ECDSA 或 EdDSA 路径。"
    },
    "searched": [
     "genoryn/genoryn source: consensus.rs, types.rs, krypton-zk, krypton-crypto, params.rs, difficulty.rs, docs/launch.md, docs/audit",
@@ -39626,8 +39689,8 @@
     "url": "https://github.com/genoryn/genoryn/releases/tag/v1.0.82"
    },
    "agility_note": {
-    "en": "Changing what nodes accept needs a consensus upgrade; none is scheduled. Release 1.0.82 (17 December 2026) only added an offline tool that lists the cryptography in use.",
-    "zh": "要改节点接受的算法，须做共识升级，目前没有排期。1.0.82 版（2026-12-17）只加了一个列出所用密码算法的离线工具。"
+    "en": "Changing what nodes accept needs a consensus upgrade; none is scheduled. Release 1.0.82 (17 December 2026) added an offline tool that lists the cryptography in use.",
+    "zh": "要改节点接受的算法，须做共识升级，目前没有排期。1.0.82 版（2026-12-17）加了一个列出所用密码学算法的离线工具。"
    },
    "basis_parts": [
     {
@@ -39642,7 +39705,7 @@
     },
     {
      "en": "a spend needs a valid zk-STARK proof and carries no signature;",
-     "zh": "花币要有通过验证的 zk-STARK 证明，不带签名；",
+     "zh": "付款要有通过验证的 zk-STARK 证明，不带签名；",
      "url": "https://github.com/genoryn/genoryn/blob/6b985fa038fdfb6f05c98cfe3745b85e74b8460c/crates/krypton-core/src/consensus.rs#L257-L272",
      "label": {
       "en": "Consensus code: spend proof check",
@@ -39656,7 +39719,7 @@
      "url": "https://github.com/genoryn/genoryn/blob/6b985fa038fdfb6f05c98cfe3745b85e74b8460c/README.md#L400-L402",
      "label": {
       "en": "Project README: what protects spends",
-      "zh": "项目说明：花币靠什么保护"
+      "zh": "项目说明：付款靠什么保护"
      },
      "supports": "README: RSA and elliptic curves do not protect GNR; spends are guarded by hash-based proofs. The core crate lists no elliptic-curve signing library."
     }
@@ -39996,7 +40059,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "stable-2",
-   "mcap_rank": 137,
+   "mcap_rank": 138,
    "stage": 0,
    "stage_label": "No public work",
    "stage_basis": {
@@ -40145,7 +40208,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "fetch-ai",
-   "mcap_rank": 153,
+   "mcap_rank": 156,
    "stage": 0,
    "stage_label": "No public work",
    "stage_basis": {
@@ -40347,7 +40410,7 @@
    "network_status": "mainnet",
    "layer": "L1",
    "coingecko_id": "kite-2",
-   "mcap_rank": 144,
+   "mcap_rank": 146,
    "stage": 0,
    "stage_label": "No public work",
    "stage_basis": {
@@ -42617,6 +42680,13 @@
       ],
       "source": "https://github.com/pqch-core/pqch/blob/dc18ad2cba62a64b39b0cb058a298716557f0ff9/src/script/p2mr.cpp#L195-L200"
      }
+    }
+   ],
+   "pair_rule": [
+    {
+     "list": "both",
+     "how": "wallet",
+     "source": "https://github.com/pqch-core/pqch/blob/dc18ad2cba62a64b39b0cb058a298716557f0ff9/src/script/sign.cpp#L678-L715"
     }
    ],
    "intro": {
@@ -44929,10 +44999,17 @@
      }
     }
    ],
+   "pair_rule": [
+    {
+     "list": "pqs",
+     "how": "wallet",
+     "source": "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/crates/rime-cli/src/lib.rs#L52-L63"
+    }
+   ],
    "audit": {
     "value": "none_found",
     "en": "The project states that no part of the code or its cryptographic libraries has been audited for this use.",
-    "zh": "项目自己写明，代码和所用密码库的任何部分都没有为这一用途做过审计。",
+    "zh": "项目自己写明，代码和所用密码学库的任何部分都没有为这一用途做过审计。",
     "source_url": "https://github.com/rime-network/rime/blob/c4690ca998c261453b851553806706f15958c363/docs/known-issues.md",
     "grade": "primary"
    },
@@ -45259,6 +45336,13 @@
       "source": "https://github.com/SilasEigen/neb/blob/2640e4c43a8db5a168accf7191d5aa3693468fb3/node/crates/neb-chain/src/keys.rs#L55-L63"
      },
      "combo": "and"
+    }
+   ],
+   "pair_rule": [
+    {
+     "list": "both",
+     "how": "choice",
+     "source": "https://github.com/SilasEigen/neb/blob/2640e4c43a8db5a168accf7191d5aa3693468fb3/node/crates/neb-chain/src/tx.rs#L26-L37"
     }
    ],
    "audit": {
@@ -46064,7 +46148,7 @@
    "agility": "fork",
    "note": {
     "en": "Gateway addresses have been switched off on mainnet since 27 September 2026: a flaw let someone mint coins, and the chain was rolled back. They stay off until an independent audit is done. The team is building an emergency switch, not released: if elliptic curves break, it turns off those signatures, and coins are spent with a proof of the seed phrase. Ordinary private addresses are to move to a stronger elliptic curve, which is not post-quantum.",
-    "zh": "Gateway 地址自 2026-09-27 起在主网停用：漏洞被人用来增发，链因此回滚，独立审计完成前不恢复。团队在做紧急开关（还没发布）：椭圆曲线被攻破时停用旧签名，改凭助记词的证明花币。普通隐私地址计划换到更强的椭圆曲线，那不是抗量子方案。"
+    "zh": "Gateway 地址自 2026-09-27 起在主网停用：漏洞被人用来增发，链因此回滚，独立审计完成前不恢复。团队在做紧急开关（还没发布）：椭圆曲线被攻破时停用旧签名，改凭助记词的证明付款。普通隐私地址计划换到更强的椭圆曲线，那不是抗量子方案。"
    },
    "four": {
     "today": {
@@ -46073,7 +46157,7 @@
     },
     "watch": {
      "en": "Gateway addresses have been switched off on mainnet since 27 September 2026: a flaw let someone mint coins, and the chain was rolled back. They stay off until an independent audit is done. The team is building an emergency switch, not released: if elliptic curves break, it turns off those signatures, and coins are spent with a proof of the seed phrase. Ordinary private addresses are to move to a stronger elliptic curve, which is not post-quantum.",
-     "zh": "Gateway 地址自 2026-09-27 起在主网停用：漏洞被人用来增发，链因此回滚，独立审计完成前不恢复。团队在做紧急开关（还没发布）：椭圆曲线被攻破时停用旧签名，改凭助记词的证明花币。普通隐私地址计划换到更强的椭圆曲线，那不是抗量子方案。"
+     "zh": "Gateway 地址自 2026-09-27 起在主网停用：漏洞被人用来增发，链因此回滚，独立审计完成前不恢复。团队在做紧急开关（还没发布）：椭圆曲线被攻破时停用旧签名，改凭助记词的证明付款。普通隐私地址计划换到更强的椭圆曲线，那不是抗量子方案。"
     },
     "can": {
      "en": "There is nothing to switch to yet.",
@@ -47379,8 +47463,8 @@
      "date": "2026-04-02",
      "type": "research",
      "grade": "official",
-     "name": "The project announces an invite-only pre-mainnet whose transactions are signed with FIPS 204 signatures at security level 5. Its roadmap says the chain began to produce blocks in August.",
-     "zh": "项目公布只限邀请的预主网，称交易用 FIPS 204 第 5 级的签名。它的路线图写的是 8 月开始出块。",
+     "name": "The project announces an invite-only pre-mainnet whose transactions carry hybrid signatures with FIPS 204, NIST category 5. Its roadmap says the chain began to produce blocks in August.",
+     "zh": "项目公布只限邀请的预主网，称交易用混合签名，其中一种是 FIPS 204（NIST 第 5 类）。它的路线图写的是 8 月开始出块。",
      "status": {
       "en": "Project statement; nothing publicly verifiable",
       "zh": "项目自述；没有可公开核查的内容"
@@ -52801,7 +52885,7 @@
      "type": "research",
      "grade": "official",
      "name": "MultiversX publishes \"MultiversX Accounts Unlock Post-Quantum Security Foundations\". Accounts would register a new key and keep their address; from an upgrade on, Ed25519 signatures would no longer spend. ML-DSA is the first candidate and Falcon is being considered. Whoever registers late would prove knowledge of the account seed. No dates.",
-     "zh": "MultiversX 发布《MultiversX Accounts Unlock Post-Quantum Security Foundations》：账户登记新密钥，地址不变；某次升级启用后，Ed25519 签名不能再花币。首选 ML-DSA，也在考虑 Falcon。登记晚了的人，要证明自己知道账户种子。没有给出日期。",
+     "zh": "MultiversX 发布《MultiversX Accounts Unlock Post-Quantum Security Foundations》：账户登记新密钥，地址不变；某次升级启用后，Ed25519 签名不能再付款。首选 ML-DSA，也在考虑 Falcon。登记晚了的人，要证明自己知道账户种子。没有给出日期。",
      "status": {
       "en": "Plan; no dates",
       "zh": "方案；没有日期"
@@ -52819,7 +52903,7 @@
    "latest_step": {
     "date": "2026-10-29",
     "text": "MultiversX publishes \"MultiversX Accounts Unlock Post-Quantum Security Foundations\". Accounts would register a new key and keep their address; from an upgrade on, Ed25519 signatures would no longer spend. ML-DSA is the first candidate and Falcon is being considered. Whoever registers late would prove knowledge of the account seed. No dates.",
-    "zh": "MultiversX 发布《MultiversX Accounts Unlock Post-Quantum Security Foundations》：账户登记新密钥，地址不变；某次升级启用后，Ed25519 签名不能再花币。首选 ML-DSA，也在考虑 Falcon。登记晚了的人，要证明自己知道账户种子。没有给出日期。",
+    "zh": "MultiversX 发布《MultiversX Accounts Unlock Post-Quantum Security Foundations》：账户登记新密钥，地址不变；某次升级启用后，Ed25519 签名不能再付款。首选 ML-DSA，也在考虑 Falcon。登记晚了的人，要证明自己知道账户种子。没有给出日期。",
     "pq": "core",
     "news": {
      "en": "MultiversX published a plan to move accounts to quantum-resistant keys at the same address; no dates.",
@@ -52833,7 +52917,7 @@
      "nothing_found": true,
      "grade": "primary",
      "name": "Mainnet reports node version v2.1.11. In that version user transactions are checked with Ed25519; we found no post-quantum signature in its cryptography library (mx-chain-crypto-go).",
-     "zh": "主网报的节点版本是 v2.1.11。这一版用 Ed25519 验用户交易；在它用的密码库 mx-chain-crypto-go 里没有找到抗量子签名。",
+     "zh": "主网报的节点版本是 v2.1.11。这一版用 Ed25519 验用户交易；在它用的密码学库 mx-chain-crypto-go 里没有找到抗量子签名。",
      "status": {
       "en": "Nothing found there",
       "zh": "这些地方没有找到"
@@ -53523,7 +53607,7 @@
    },
    "stage_basis": {
     "en": "On mainnet, a payment is valid only with two post-quantum signatures: ML-DSA-65 and SLH-DSA-SHA2-128s. No classical signature can spend coins.",
-    "zh": "主网上，一笔付款要 ML-DSA-65 和 SLH-DSA-SHA2-128s 两个抗量子签名都有效才算数，没有传统签名能花币。"
+    "zh": "主网上，一笔付款要 ML-DSA-65 和 SLH-DSA-SHA2-128s 两个抗量子签名都有效才算数，没有传统签名能付款。"
    },
    "pq_mainnet_since": {
     "date": "2026-12-14",
@@ -53667,6 +53751,13 @@
       "same_math": false,
       "source": "https://github.com/NostraPQ/nostra-chain/blob/6c29084fdb286620e7c1985ad67643ca87d11f7d/chain/payment.js#L152-L159"
      }
+    }
+   ],
+   "pair_rule": [
+    {
+     "list": "pqs",
+     "how": "every",
+     "source": "https://github.com/NostraPQ/nostra-chain/blob/6c29084fdb286620e7c1985ad67643ca87d11f7d/chain/payment.js#L158-L159"
     }
    ]
   },
@@ -53939,8 +54030,8 @@
    "stage": 5,
    "stage_label": "Mainnet default",
    "algo": {
-    "en": "SQIsign Level 1, a NIST round 3 candidate, not a standard",
-    "zh": "SQIsign 第 1 级，NIST 第三轮候选，还不是标准"
+    "en": "SQIsign (NIST category 1), a NIST round 3 candidate, not a standard",
+    "zh": "SQIsign（NIST 第 1 类），NIST 第三轮候选，还不是标准"
    },
    "algo_chips": [
     "family"

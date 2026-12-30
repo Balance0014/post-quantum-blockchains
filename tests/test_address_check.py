@@ -29,6 +29,7 @@ import build_site as B  # noqa: E402
 SLUG = 'quantum-address-check'
 JS = (ROOT / 'scripts/site/address.js').read_text(encoding='utf-8')
 DOC = json.loads((ROOT / f'data/pages/{SLUG}.json').read_text(encoding='utf-8'))
+NAMES = {c['id']: (c['name'], c.get('zh_name') or c['name']) for c in json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains']}
 CASES = json.loads((ROOT / 'tests/address_cases.json').read_text(encoding='utf-8'))['cases']
 
 
@@ -67,6 +68,21 @@ class Rules(unittest.TestCase):
             self.assertIn(why, u['src'])
 
 
+class Coverage(unittest.TestCase):
+    """0.7.56: how the table says each chain is checked (looked up, read from the address, the rule only) is what the script does with each chain's own sample addresses."""
+
+    def test_groups(self):
+        eg = json.loads((ROOT / 'tests/address_examples.json').read_text(encoding='utf-8'))['examples']
+        does = {x['chain']: 'look' if x['lookup'] else 'rule' if x['expect']['k'] in ('rule', 'ruleyes') else 'read' for x in eg}
+        self.assertEqual({k: x['how'] for k, x in DOC['chains'].items()}, does)
+        head = next(s for s in DOC['sections'] if s['id'] == 'types')['h']
+        for lang in ('en', 'zh'):
+            self.assertIn('{chains}', head[lang], 'the number of chains is counted at the build, never typed')
+        self.assertEqual({r['c'] for r in DOC['rows']}, set(DOC['chains']), 'every chain the page checks has its row')
+        for r in DOC['rows']:
+            self.assertIn(r['when'], DOC['ui']['cov']['when'])
+
+
 class Privacy(unittest.TestCase):
     def test_the_policy_lists_exactly_the_hosts_the_script_asks(self):
         code, out = node('-e', "console.log(JSON.stringify(require('./scripts/site/address.js').HOSTS))")
@@ -95,13 +111,12 @@ class Privacy(unittest.TestCase):
                'mainnet-idx.4160.nodely.dev': ('Algorand', 'Algorand', 'Nodely'), 'near.api.pocket.network': ('NEAR', 'NEAR', 'Pocket Network')}
         sec = next(s for s in DOC['sections'] if s['id'] == 'privacy')
         for lang in ('en', 'zh'):
-            rows = [r.get('text', r)[lang] for b in sec['body'] if 'list' in b for r in b['list']]
-            said, t = [x for r in rows for x in re.split(r'\. |。', r)], json.dumps(rows, ensure_ascii=False)
+            rows, t = [(NAMES[DOC['chains'][r['c']]['id']][lang == 'zh'], r['to'][lang]) for r in DOC['asks']], json.dumps([b['p'][lang] for b in sec['body'] if 'p' in b], ensure_ascii=False)
             for h in B.TOOL_HOSTS['address']:
                 host = h.split('//')[1]
                 self.assertIn(host, who, f'{host} is asked by the script: name it on the page, then here')
                 coin, name = who[host][lang == 'zh'], who[host][2]
-                self.assertTrue(any(coin in x and name in x for x in said), f'{host} is asked and no sentence names {name} with {coin} ({lang})')
+                self.assertTrue(any((coin in c or coin in x) and name in x for c, x in rows), f'{host} is asked and no row names {name} for {coin} ({lang})')
             # the promise of 0.7.31, word for word (0.7.41: visits and errors are not counted on this page either)
             self.assertIn({'en': 'This page keeps nothing: no analytics, no cookies, no address in links or shared images.', 'zh': '本页不留任何记录：不做访问统计，不用 Cookie，链接和分享图里也没有地址。'}[lang], t)
             self.assertIn('href="#privacy"', re.search(r'id="adr-who">.*', (ROOT / 'scripts/site/app.js').read_text(encoding='utf-8')).group(0))
@@ -140,8 +155,7 @@ class Page(unittest.TestCase):
             for s in DOC['sections']:
                 self.assertIn(f'id="{s["id"]}"', body)
             self.assertLess(body.index('data-desc'), body.index('id="adr"'))
-            shown = re.sub(r'<details class="dsc fold-l">.*?</details>', '', body, flags=re.S)
-            self.assertLessEqual(shown.count('class="cic"'), 1, 'the marks of 23 chains are 65 KB: they load when a list is opened')
+            self.assertTrue(all('loading="lazy"' in x for x in re.findall(r'<img class="cic"[^>]*>', body)), 'the marks of 25 chains are 65 KB: they load as the reader gets to them')
             self.assertGreaterEqual(body.count('class="cic"'), 20, 'a chain named in a list has its mark')
             self.assertLess(body.index('id="adr"'), body.index('id="types"'))
 

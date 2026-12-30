@@ -69,8 +69,8 @@ class WhenItJudges(unittest.TestCase):
         self.assertTrue(A.release_time('0.7.29', branch='main', env={'RELEASE_CHECK': '1'}))
 
     def test_the_workflow_runs_it_on_the_built_site(self):
-        wf = (ROOT / '.github' / 'workflows' / 'data-checks.yml').read_text(encoding='utf-8')
-        self.assertIn('scripts/archive.py --release-check _site', wf)
+        import checks
+        self.assertIn(['scripts/archive.py', '--release-check', '_site'], [c[2:] for _, c in checks.groups('_site')['site']])
 
 
 if __name__ == '__main__':

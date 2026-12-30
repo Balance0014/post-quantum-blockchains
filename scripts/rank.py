@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Refresh the market-cap rank list used to pick "the largest blockchains".
 
-Writes data/market_cap.json: CoinGecko's top TOP_N coins by market cap (TOP_N below is the one place the site's
+Writes data/market_cap.json: CoinGecko's top TOP_N coins by market cap (top_n in data/rules.json is the one place the site's
 "largest blockchains" cut-off is set: the home page, the share image, llms.txt and validate.py all read it), keeping only rank, id, symbol
 and name (no prices). Then checks that every coin in that list is either tracked in data/chains.json
 (by coingecko_id) or listed in chains.json "not_listed" with the reason it is left out.
@@ -29,7 +29,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PENDING_DAYS = 7  # how long a coin new to the top N may wait for a person to classify it before the data checks fail
-TOP_N = 200  # how many of the largest coins by market cap are checked (CoinGecko returns up to 250 in one page)
+TOP_N = json.loads((Path(__file__).resolve().parents[1] / 'data/rules.json').read_text(encoding='utf-8'))['numbers']['top_n']  # how many of the largest coins by market cap are checked (CoinGecko returns up to 250 in one page)
 URL = 'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page={n}&page=1&sparkline=false'
 CTX = ssl.create_default_context(cafile='/etc/ssl/cert.pem') if os.path.exists('/etc/ssl/cert.pem') else ssl.create_default_context()
 

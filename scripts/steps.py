@@ -80,7 +80,7 @@ def targets_of(rec, today):
     for t in rec.get('targets') or []:
         a, b = span(t['date'])
         out.append({'when': t.get('say') or {l: say_target(t['date'], l) for l in ('en', 'zh')}, 'en': t['en'], 'zh': t['zh'], 'by': t.get('by') or SET_BY[t['set_by']],
-                    'url': t['url'], 'due': t['due'], **({'only': ONLY[t['due']]} if t['due'] in ONLY else {}), 'from': a.isoformat(), 'to': b.isoformat(), 'past': b.isoformat() < today})
+                    'url': t['url'], 'due': t['due'], **({'only': ONLY[t['due']]} if t['due'] in ONLY else {}), **({'done': t['done']} if t.get('done') else {}), 'from': a.isoformat(), 'to': b.isoformat(), 'past': b.isoformat() < today})
     return sorted(out, key=lambda t: (t['to'], t['from']))
 
 
@@ -300,7 +300,7 @@ def ahead(chains, today):
     no date and with nothing dated on record. With the usable chains they are all the chains given."""
     recs = {c['id']: load()['chains'].get(c['id'], {}) for c in chains}
     ways = {c['id']: way(c, recs[c['id']]) for c in chains}
-    goals = [{'id': c['id'], 'due': t['due'], **{k: t[k] for k in ('en', 'zh', 'when', 'by', 'url', 'to', 'past')}} for c in chains if ways[c['id']] == 'target' for t in targets_of(recs[c['id']], today)]
+    goals = [{'id': c['id'], 'due': t['due'], **{k: t[k] for k in ('en', 'zh', 'when', 'by', 'url', 'to', 'past', 'done') if k in t}} for c in chains if ways[c['id']] == 'target' for t in targets_of(recs[c['id']], today)]
     for g in goals:  # an early-in-the-year date ends with the year on record, but is read, and drawn, before the dates later in it
         if g['when']['en'].startswith('Early '):
             g['ord'] = g['to'][:4] + '-01-31'

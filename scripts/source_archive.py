@@ -35,6 +35,26 @@ UA = 'post-quantum-blockchains-data/1.0 (https://github.com/Balance0014/post-qua
 CTX = ssl.create_default_context(cafile='/etc/ssl/cert.pem') if os.path.exists('/etc/ssl/cert.pem') else ssl.create_default_context()
 
 
+MORE = ('holders', 'steps', 'authority-timeline', 'authority-deadlines', 'token-economics')  # the other files whose sources the pages link to
+
+
+def more_urls(read=None):
+    """The source pages in MORE, wherever they stand in the file. GitHub keeps its own history: not asked for here."""
+    out = []
+
+    def walk(o):
+        if isinstance(o, (dict, list)):
+            for v in o.values() if isinstance(o, dict) else o:
+                walk(v)
+        elif isinstance(o, str) and re.match(r'https://\S+$', o) and not NEVER.match(o) and not NOT_PAGE.search(o) and not re.search(r'(^|\.)github(usercontent)?\.com$', o.split('/')[2]):
+            out.append(o)
+    for name in MORE:
+        f = ROOT / 'data' / f'{name}.json'
+        if read or f.exists():
+            walk(json.loads(read(name) if read else f.read_text(encoding='utf-8')))
+    return sorted(set(out))
+
+
 def source_urls(chains):
     """Every source page the chain pages link to: milestone sources and the chain's own sources."""
     out = []
@@ -51,7 +71,7 @@ def source_urls(chains):
 def get(url, timeout=40):
     req = urllib.request.Request(url, headers={'User-Agent': UA})
     with urllib.request.urlopen(req, timeout=timeout, context=CTX) as r:
-        return r.status, r.headers, r.read()
+        return r.geturl(), r.headers, r.read()
 
 
 def snap_of(ts, url):
@@ -69,8 +89,9 @@ def lookup(url):
 
 def save(url):
     """Ask Save Page Now for a capture; the snapshot it made, when the answer names one."""
-    _, h, _ = get('https://web.archive.org/save/' + url, timeout=120)
-    m = re.search(r'/web/(\d{14})/', h.get('Content-Location', '') or h.get('Location', '') or '')
+    # the answer leads on to the new copy, so its number is in the address we end at (12-29: only the headers were read, and every copy counted as not made)
+    at, h, _ = get('https://web.archive.org/save/' + url, timeout=120)
+    m = next(filter(None, (re.search(r'/web/(\d{14})/', x or '') for x in (at, h.get('Content-Location'), h.get('Location')))), None)
     return snap_of(m.group(1), url) if m else None
 
 
@@ -80,7 +101,7 @@ def main():
     ap.add_argument('--saves', type=int, default=SAVES)
     a = ap.parse_args()
     chains = json.loads((ROOT / 'data' / 'chains.json').read_text(encoding='utf-8'))['chains']
-    urls = source_urls(chains)
+    urls = sorted({*source_urls(chains), *more_urls()})
     doc = json.loads(OUT.read_text(encoding='utf-8')) if OUT.exists() else {}
     snaps, tried = doc.get('snapshots', {}), doc.get('tried', {})
     today = datetime.now(timezone.utc).date()
@@ -111,7 +132,7 @@ def main():
             print(f'skipped {u}: {type(e).__name__}: {str(e)[:120]}', file=sys.stderr)
         looked += 1
         time.sleep(LOOKUP_GAP)
-    doc = {'about': 'The newest Wayback Machine snapshot of each source page linked from data/chains.json (scripts/source_archive.py). '
+    doc = {'about': 'The newest Wayback Machine snapshot of each source page linked from data/chains.json and the files beside it (scripts/source_archive.py). '
                     'x.com, twitter.com and t.co links are never looked up or submitted. tried: the last day a source was looked up '
                     'without a snapshot (it is tried again after %d days).' % RETRY_DAYS,
            'snapshots': dict(sorted(snaps.items())), 'tried': dict(sorted(tried.items()))}

@@ -105,7 +105,7 @@ def comment_for(issue):
     lines = []
     if kind == 'submission':
         lines.append(f"Thanks for the submission. It's in the review queue, and a maintainer will reply within {REPLY_DAYS} days; a review decision usually comes within {DECISION_DAYS} days. "
-                     f"Each claim is checked against its sources before anything is listed ([what gets listed]({REPO_URL}#submit-a-project)).")
+                     f"Each claim is checked against its sources before anything is listed ([what gets listed]({REPO_URL}#submit-a-chain)).")
     else:
         lines.append(f"Thanks for the correction. A maintainer will reply within {REPLY_DAYS} days and check it against the sources; a decision usually comes within {DECISION_DAYS} days.")
     lines += ['', '**Automatic checks** (these don\'t verify any claim):', '']
@@ -143,7 +143,7 @@ def other_reply(issue):
         return None
     new = f'{REPO_URL}/issues/new?template='
     return (f'Thanks for writing. A maintainer reads this and replies within {REPLY_DAYS} days. If it proposes a project for the list, no second issue is needed: '
-            f'we check it as it stands ([what gets listed]({REPO_URL}#submit-a-project)). The forms for [a project]({new}new-project.yml) and '
+            f'we check it as it stands ([what gets listed]({REPO_URL}#submit-a-chain)). The forms for [a project]({new}new-project.yml) and '
             f'[a correction]({new}correction.yml) show which sources we look for.')
 
 

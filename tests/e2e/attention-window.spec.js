@@ -48,7 +48,7 @@ test.describe('/attention/ time navigator', () => {
   });
 
   test('the y axis fits the window: a spike outside it no longer flattens the rest', async ({ page, u }) => {
-    const top = () => page.evaluate(() => Math.max(...[...document.querySelectorAll('#att-chart svg text')].map((t) => t.textContent.trim()).filter((t) => /^\d+k?$/.test(t)).map((t) => parseInt(t, 10) * (t.endsWith('k') ? 1000 : 1))));
+    const top = () => page.evaluate(() => Math.max(...[...document.querySelectorAll('#att-chart svg text')].map((t) => t.textContent.trim()).filter((t) => /^\d+(k|\s?万)?$/.test(t)).map((t) => parseInt(t, 10) * (t.endsWith('k') ? 1000 : t.endsWith('万') ? 10000 : 1))));
     await page.goto(u('attention/'));
     const all = await top();
     await page.goto(u('attention/#v?win=2025-01-01_2025-06-30'));

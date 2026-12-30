@@ -153,7 +153,7 @@ test.describe('Structure for assistive technology', () => {
 const AXE_PAGES = ['', 'chains/', 'chains/bitcoin/', 'compare/', 'compare/bitcoin-vs-ethereum/', 'designers/', 'milestones/', 'official/',
   'questions/', 'attention/', 'x/', 'data/', 'make/', 'use/', 'view/cov-testnet/', 'method/', 'about/', 'changes/', 'quantum-address-check/',
   'listing/', 'verify/', 'fix/', 'disclaimer/', 'edge-cases/', 'ethereum-layer-2/', 'quantum-threat/', 'ml-dsa/',
-  'quantum-resistant-blockchains/', 'quantum-resistant-privacy-coins/', 'did-ai-break-bitcoin/', 'notes/', 'no-such-page/'];
+  'quantum-resistant-blockchains/', 'quantum-resistant-privacy-coins/', 'topics/', 'did-ai-break-bitcoin/', 'notes/', 'no-such-page/'];
 const AXE_IGNORED = require('fs').readFileSync(require('path').join(__dirname, '..', 'check_ignore.tsv'), 'utf8').split('\n')
   .map((l) => l.split('\t')).filter((c) => c[0] === 'axe').map((c) => [c[1].split(' ')[0], c[1].slice(c[1].indexOf(' ') + 1)]);
 
@@ -167,6 +167,8 @@ test('axe finds nothing on one page of each kind', async ({ page, u }, info) => 
     await page.goto(u(p));
     // what a fold holds is looked at too (axe leaves closed content out), from the top of the page (a header over a link is not the link's fault)
     await page.evaluate(() => { document.querySelectorAll('details').forEach((d) => { d.open = true; }); window.scrollTo(0, 0); });
+    // /chains/ jumps to its table once it is drawn: back to the top until it stays there, or the links under the header are measured
+    await expect(async () => { await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(150); expect(await page.evaluate(() => window.scrollY)).toBe(0); }).toPass();
     const found = await page.evaluate(async (ignored) => {
       const r = await window.axe.run(document, {
         preload: false /* the fonts' style sheet is another site's: the page may not fetch it */, resultTypes: ['violations'],

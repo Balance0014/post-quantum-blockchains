@@ -65,7 +65,7 @@ test.describe('Dates in other time zones', () => {
   test('"N days ago" follows one rule: whole days from today\'s UTC date, never negative, and it moves at UTC midnight only', async ({ browser, u, request }, info) => {
     const o = info.project.use, tz = 'Pacific/Auckland';
     await checkDay(request);
-    const ago = (t) => (t.match(/\d+ (?:days?|天) ?(?:ago|前)|昨天|今天|yesterday|today|(?:a|1) day ago/gi) || []);
+    const ago = (t) => (t.match(/\d+ (?:days?|天) ?(?:ago|前)|昨天|今天|yesterday|today(?!['’]s)|(?:a|1) day ago/gi) || []);
     const before = await text(browser, o, tz, local('UTC', 0, 23, 55), u('')); // 12:55 the next day in Auckland, still the check day in UTC
     const after = await text(browser, o, tz, local('UTC', 1, 0, 5), u('')); // 13:05 in Auckland, the next day in UTC too
     const utcBefore = await text(browser, o, 'UTC', local('UTC', 0, 23, 55), u(''));
