@@ -1711,7 +1711,7 @@ const F = {
   scope: { vals: ["top", "other"], lab: (v) => L("scope")[v], def: (v) => DF.scope[v], test: (c, v) => c.scope === v },
   stage: { vals: [0, 1, 2, 3, 4, 5], lab: (v) => stageTitle(v), def: (v) => DF.stage[v], test: (c, v) => c.stage === v },
   design: { vals: ["native", "upgraded", "notyet"], lab: (v) => L("design")[v], def: (v) => DF.design[v], test: (c, v) => c.design === v },
-  ss: { vals: STATUSES, lab: ssLab, def: (v) => DF.ss[v], test: (c, v) => (c.ssf || []).includes(v) },
+  ss: { vals: STATUSES, lab: (v) => (v === "none" ? L("sfam").none : ssLab(v)), /* the same 34 chains have the same name in both rows */ def: (v) => DF.ss[v], test: (c, v) => (c.ssf || []).includes(v) },
   cov: { vals: COVS, lab: (v) => L("cov")[v], def: (v) => DF.cov[v], test: (c, v) => c.cov === v },
   fam: { vals: SFAMS, lab: (v) => L("sfam")[v], def: (v) => DF.sfam[v], test: (c, v) => (c.sfam || []).includes(v) },
   sgn: { vals: SGNS, lab: (v) => L("sgn")[v], def: (v) => DF.sgn[v] + (v === "pqs" ? sgnMath() : ""), test: (c, v) => (c.sgn || []).includes(v) },
