@@ -529,8 +529,8 @@
      "date": "2026-12-25",
      "type": "thirdparty",
      "grade": "primary",
-     "name": "The vault is called PQB. Its December 25 status note lists two completed withdrawals, both in December and both with a Ledger, and no outside audit, and says to deposit only what you can afford to lose. On 26 December we read that deposits were switched on; the page gives no opening date.",
-     "zh": "金库叫 PQB。12 月 25 日的状态文档列出两笔完整取款，都在 12 月、都用 Ledger，没有外部审计，还提醒只存亏得起的数目。12 月 26 日我们读到存款开关是开着的；哪天开放的，原文没写。",
+     "name": "It is a PQB vault. Its December 25 status note lists two completed withdrawals, both in December and both with a Ledger, and no outside audit, and says to deposit only what you can afford to lose. On 26 December we read that deposits were switched on; the page gives no opening date.",
+     "zh": "这是一个 PQB 金库。12 月 25 日的状态文档列出两笔完整取款，都在 12 月、都用 Ledger，没有外部审计，还提醒只存亏得起的数目。12 月 26 日我们读到存款开关是开着的；哪天开放的，原文没写。",
      "status": {
       "en": "Open on mainnet; third party, no outside audit",
       "zh": "主网可用；第三方，没有外部审计"
@@ -12552,13 +12552,13 @@
     },
     "block_interval_s": 63,
     "block_interval_source": "https://rpc.cellframe.net/",
-    "probe_source": "Cellframe's public JSON-RPC node (rpc.cellframe.net, listed in the official developer wiki), newest Backbone main-chain block; the old /connect path now returns 404 and the root path answers (block 644,632 at 2026-12-16 03:07 UTC). The explorer API (api.explorer.cellframe.net) stopped at block 634,791 (2026-12-08 09:14 UTC), so the node is read instead. It is the project's own node, not an independent source. The node has not answered since 2026-12-25; the last block read was 650,982 (2026-12-24 10:14 UTC). On 2026-12-30 every cellframe.net address tried timed out (the node on ports 80 and 443, the explorer and its API, the wiki and the home page). No other public source was found: CoinGecko lists only this explorer for the native chain, and third-party wallet code on GitHub calls the same node.",
+    "probe_source": "Cellframe's public JSON-RPC node (rpc.cellframe.net, listed in the official developer wiki), newest Backbone main-chain block; the old /connect path now returns 404 and the root path answers (block 644,632 at 2026-12-16 03:07 UTC). The explorer API (api.explorer.cellframe.net) stopped at block 634,791 (2026-12-08 09:14 UTC), so the node is read instead. It is the project's own node, not an independent source. The node has not answered since 2026-12-25; the last block read was 650,982 (2026-12-24 10:14 UTC). On 2026-12-30 these cellframe.net addresses timed out (the node on ports 80 and 443, the explorer and its API, and the home page; the developer wiki answers). No other public source was found: CoinGecko lists only this explorer for the native chain, and third-party wallet code on GitHub calls the same node.",
     "view_url": "https://scan.cellframe.net/",
     "block_interval_note": "No published target found; measured on the public node: blocks 636,411 to 636,610 took 3 h 28 min on 2026-12-09/10 (median gap 34 s, longest 6 min).",
     "source_kind": "project",
     "unread": {
-     "en": "The project's public node, website and explorer have not answered since 25 December 2026, and no other public source shows its blocks.",
-     "zh": "项目的公开节点、官网和区块浏览器从 2026-12-25 起都连不上，也没有别的公开来源能看到它的区块。",
+     "en": "The project's public node has not answered since 25 December 2026; its website and explorer did not answer on 30 December either. No other public source shows its blocks.",
+     "zh": "项目的公开节点从 2026-12-25 起连不上；12 月 30 日，官网和区块浏览器也连不上。没有别的公开来源能看到它的区块。",
      "until": "2027-01-07"
     }
    },
@@ -12667,7 +12667,7 @@
     "2026-12-24: 30 Backbone main-chain blocks read through rpc.cellframe.net: 26 transfer signatures, all sig_dil with a 1,196-byte public key and a 2,096-byte signature; mode 1 of the code gives 1,184 and 2,044 before headers, mode 2 would give 1,472 and 2,701",
     "2026-12-24: the project's channel, 3 December: it is hardening its bridge's cryptography and may rework it for the post-quantum era; nothing decided",
     "2026-12-29: how blocks accept transfers read in cellframe-sdk 8b51359d (23 December 2026) with dap-sdk 8c889bd7: BLISS, qTESLA and Picnic signatures only log a deprecation warning and are then checked like the others. The public node (rpc.cellframe.net) returned nothing when asked for its version, so which version mainnet nodes run is not known; the finding holds for this code only",
-    "2026-12-30: rpc.cellframe.net, scan.cellframe.net, api.explorer.cellframe.net, wiki.cellframe.net and cellframe.net all timed out; no second public source of Backbone blocks was found on CoinGecko or in public code on GitHub"
+    "2026-12-30: rpc.cellframe.net, scan.cellframe.net, api.explorer.cellframe.net and cellframe.net timed out; wiki.cellframe.net answered later that day; no second public source of Backbone blocks was found on CoinGecko or in public code on GitHub"
    ],
    "sig_sets": [
     {
@@ -35621,8 +35621,8 @@
     "zh": "sei-chain 的 v6.9 分支把新生成的验证者抗量子密钥默认从 ML-DSA-44 换成 ML-DSA-65（#5228）。ML-DSA-44 仍可选用，网络允许哪几种仍由治理决定。这只管验证者，不管账户。",
     "pq": "core",
     "news": {
-     "en": "Sei changed the default quantum-resistant key for validators to the larger ML-DSA-65 in its next release. Accounts are not covered.",
-     "zh": "Sei 把下一版里验证者默认用的抗量子密钥换成更大的 ML-DSA-65；不涉及账户。"
+     "en": "Sei made the larger ML-DSA-65 the default quantum-resistant key for validators in its v6.9 code, not released yet. Accounts are not covered.",
+     "zh": "Sei 在还没发布的 v6.9 代码里，把验证者默认的抗量子密钥换成更大的 ML-DSA-65；不涉及账户。"
     }
    },
    "milestones": [
@@ -35926,8 +35926,8 @@
      "verified": true,
      "pq": "core",
      "news": {
-      "en": "Sei changed the default quantum-resistant key for validators to the larger ML-DSA-65 in its next release. Accounts are not covered.",
-      "zh": "Sei 把下一版里验证者默认用的抗量子密钥换成更大的 ML-DSA-65；不涉及账户。"
+      "en": "Sei made the larger ML-DSA-65 the default quantum-resistant key for validators in its v6.9 code, not released yet. Accounts are not covered.",
+      "zh": "Sei 在还没发布的 v6.9 代码里，把验证者默认的抗量子密钥换成更大的 ML-DSA-65；不涉及账户。"
      }
     }
    ],
@@ -48806,7 +48806,7 @@
     "block_interval_source": "https://midnight.subscan.io/block",
     "view_url": "https://midnight.subscan.io/",
     "source_kind": "community",
-    "probe_source": "The first page of the Subscan explorer carries the newest blocks with their times. The project's own open node and indexer addresses answer HTTP 410 (closed) since they began to need a token."
+    "probe_source": "The first page of the Subscan explorer carries the newest blocks with their times. The project's own open node and indexer addresses answer HTTP 410: they were shut down (the indexer on 2026-10-09), and access now goes through Blockfrost, which needs a token."
    },
    "migration": {
     "value": "planned",
@@ -51189,7 +51189,7 @@
     "block_interval_s": 120,
     "block_interval_source": "https://nexa.2miners.com/api/stats",
     "source_kind": "community",
-    "probe_source": "The mining pool 2Miners shows the height of its own Nexa node. It gives no block time, so the height is read again until it rises. The official explorer (explorer.nexa.org) answered HTTP 520 on 2026-12-24 and 2026-12-30."
+    "probe_source": "The mining pool 2Miners shows the height of its own Nexa node. It gives no block time, so the height is read again until it rises. The official explorer (explorer.nexa.org) answered some requests of 2026-12-24 with HTTP 520."
    },
    "intro": {
     "en": "Nexa is a proof-of-work layer 1 with a UTXO model, scripting and native tokens. Its genesis block is dated June 2022.",
@@ -53670,7 +53670,7 @@
     "block_interval_source": "https://gateway.multiversx.com/network/config",
     "view_url": "https://explorer.multiversx.com/",
     "source_kind": "project",
-    "probe_source": "The project's public gateway, the metachain's status: nonce and time of its newest block. Read three times on 2026-12-30, 7 blocks apart each time."
+    "probe_source": "The project's public gateway, the metachain's status: nonce and time of its newest block."
    },
    "intro": {
     "en": "MultiversX, called Elrond until 2022, is a proof-of-stake chain split into three shards and a metachain. Its mainnet started in July 2020.",

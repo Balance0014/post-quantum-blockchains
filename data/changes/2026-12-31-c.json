@@ -36,8 +36,8 @@
    "items": [
     {
      "field": "timeline",
-     "en": "Added 30 December 2026: in the next release of sei-chain, new post-quantum validator keys are ML-DSA-65 by default, in place of ML-DSA-44. Accounts are not covered.",
-     "zh": "新增 2026-12-30：sei-chain 下一版里，新生成的验证者抗量子密钥默认用 ML-DSA-65，不再是 ML-DSA-44；不涉及账户。"
+     "en": "Added 30 December 2026: in the v6.9 code of sei-chain, not released yet, new post-quantum validator keys are ML-DSA-65 by default, in place of ML-DSA-44. Accounts are not covered.",
+     "zh": "新增 2026-12-30：sei-chain 还没发布的 v6.9 代码里，新生成的验证者抗量子密钥默认用 ML-DSA-65，不再是 ML-DSA-44；不涉及账户。"
     },
     {
      "field": "latest",
