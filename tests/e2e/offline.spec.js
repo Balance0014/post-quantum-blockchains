@@ -25,6 +25,8 @@ test.describe('Offline', () => {
     await page.locator('html:not([data-app="wait"])').waitFor({ state: 'attached' });
     await expect(rows(page).first()).toBeVisible();
     const all = await rows(page).count();
+    const which = async () => (await rows(page).allInnerTexts()).join('|'); // which rows, not how many: 12 chains stand at stage 3 and a phone shows 12 rows (0.7.59)
+    const before = await which();
     site.rules.down = true; await context.setOffline(true);
 
     // a filter: the table changes and says how many
@@ -33,9 +35,9 @@ test.describe('Offline', () => {
     const chip = page.locator('[data-e2e-chip]');
     await chip.scrollIntoViewIfNeeded();
     await chip.click();
-    await expect.poll(() => rows(page).count(), { message: 'the filter changed the table offline' }).not.toBe(all);
+    await expect.poll(which, { message: 'the filter changed the table offline' }).not.toBe(before);
     await chip.click(); // and back
-    await expect.poll(() => rows(page).count()).toBe(all);
+    await expect.poll(which).toBe(before);
     if (await page.locator('.fs-x:visible').count()) await page.locator('.fs-x').click(); // the phone's filter drawer
 
     // the search box over the table
