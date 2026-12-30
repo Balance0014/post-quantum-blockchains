@@ -646,7 +646,7 @@ code.cite{display:block;padding:10px var(--sp-3);border-radius:var(--r-md);backg
 .wy-here{display:inline-block;padding:0 8px;margin-inline-end:4px;border-radius:var(--r-full);background:var(--sc);color:var(--si);font-size:var(--t-xs);line-height:20px;white-space:nowrap}
 .wy-s.s0 .wy-here,.wy-s.s0.now .no{box-shadow:inset 0 0 0 1px var(--line-2)}
 .wy-a{white-space:nowrap}.wy-ss{display:block;margin-top:var(--sp-1)}.wy-a[data-n]{display:inline-block;max-width:100%;white-space:normal;margin-right:var(--sp-3)}
-@media (max-width:640px){.wy-ss .wy-a[data-n],.wy-ss~.wy-a,.solo-a{display:inline-flex;align-items:center;min-height:44px}} /* one source a line: each its own 44 px, or the second lies over the first */
+@media (max-width:640px){.wy-ss .wy-a[data-n],.wy-ss~.wy-a{display:inline-block;padding-block:calc(22px - .8em);padding-block:calc((44px - 1lh)/2);min-height:44px;box-sizing:border-box}.solo-a{display:inline-flex;align-items:center;min-height:44px;gap:.35em}} /* one source a line: each its own 44 px, or the second lies over the first */
 .tl-src>a:has(+.tl-d){display:inline-block;padding-right:38px}.tl-src>a:has(+.tl-d)+.tl-d>summary{margin-left:-38px;z-index:1}@media (max-width:640px){.tl-src>a:has(+.tl-d){position:relative}.tl-src>a:has(+.tl-d)::after{content:"";position:absolute;inset:-11px 0}} /* Safari set the arrow outside the column instead of moving the link down with it: the link keeps its room */
 .prose li>.nb-w{display:inline-block;max-width:100%;white-space:normal} /* Safari let the closing bracket stick out of the column */
 .wy-nx{margin:0;padding:8px var(--sp-4);border:1px dashed var(--accent);border-radius:var(--r-md);display:grid;gap:4px;color:var(--ink);line-height:1.6}
@@ -1479,7 +1479,8 @@ details.dz-g summary .n{font:500 12px/1.5 var(--f-mono);color:var(--ink-3);backg
   tr.row a.nm{position:relative}
   tr.row a.nm::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
   /* small links in captions and bars: a 44px target without making the line taller */
-  .xk-go,.fig-f a,.crumb a,footer.site .fine a{display:inline-flex;align-items:center;min-height:44px;margin-block:-12px}
+  .xk-go{display:inline-flex;align-items:center;min-height:44px;gap:.35em;margin-block:-12px}
+  .fig-f a,.crumb a,footer.site .fine a{display:inline-block;padding-block:calc(22px - .8em);padding-block:calc((44px - 1lh)/2);min-height:44px;box-sizing:border-box;margin-block:-12px} /* 0.7.63: a flex link sets the pieces of its words apart and eats the spaces between them ("CC BY4.0"): a link with a sentence in it is a block */
   .about-l a{display:inline-flex;align-items:center;min-height:44px}
   /* the credit line wraps with a link on each line: lines 30px apart, so each 44px target stops short of the next line's link */
   footer.site .fcredit{line-height:30px}footer.site .fcredit a{margin-block:-7px}
@@ -2107,7 +2108,8 @@ main:focus{outline:none}
 @media (max-width:760px){
   .of-axis .of-n::after{content:"";position:absolute;inset:-8px}
   .of-axis .of-dy{min-height:44px;display:inline-flex;align-items:center}
-  .of-d a,.of-src a,.of-mean-a a,.dz-c a,.dz-use a,.dz-apart a,p > a[href$=".json"]:first-child,.check-a a{display:inline-flex;align-items:center;min-height:44px}
+  .of-d a,.of-src a,.of-mean-a a{display:inline-block;padding-block:calc(22px - .8em);padding-block:calc((44px - 1lh)/2);min-height:44px;box-sizing:border-box}
+  .dz-c a,.dz-use a,.dz-apart a,p > a[href$=".json"]:first-child,.check-a a{display:inline-flex;align-items:center;min-height:44px;gap:.35em}
   .check-a{margin:0 0 calc(-1*var(--sp-2))}
   .dz-use a,.dz-apart a,.dz-more a{min-width:44px}
   .dz-more a{min-height:44px;display:inline-flex;align-items:center}
@@ -2261,6 +2263,7 @@ table.scale.mvt th{white-space:nowrap}
 .m-tl{font-weight:600;color:var(--ink);margin:0 0 var(--sp-2)} /* a section's one-line opening: method and text pages (0.7.6) */
 .how details.m-more{border-top:1px solid var(--line);margin:0 0 var(--sp-5)}
 .how details.m-more>summary .m-tl{margin:0;color:var(--ink)}
+@media (max-width:760px){.how details.m-more>summary{padding-block:10px}.how details.m-more>summary>.chev{margin-left:auto}} /* 0.7.63: the arrows of the folded parts stand in one column on a phone; after a short line they stood in the middle */
 /* §6.2 (12-09): the designers of a standard, folded under its card */
 .dz-who[open] summary{margin-bottom:var(--sp-2)}
 /* §6.6 (12-09): the archived copy beside a source; in the sources list it sits on the same line as the source */
@@ -2417,7 +2420,7 @@ a.dz-pl:focus-visible{color:var(--accent-ink);text-decoration-color:currentColor
   .qls-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important}.prose .qls-cards .qls-c{padding:12px;gap:8px}
   .qls-h{display:none}.qls-t{border:0;background:none}.prose .qls-t ul{gap:8px}
   .qls-t li{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface)}
-  .qls-c{min-height:44px}.qls-w a{display:inline-flex;align-items:center;min-height:44px}.qls-ol{display:inline}
+  .qls-c{min-height:44px}.qls-w a{display:inline-block;padding-block:calc(22px - .8em);padding-block:calc((44px - 1lh)/2);min-height:44px;box-sizing:border-box}.qls-ol{display:inline}
 }
 /* 0.7.56: up to three figures that answer the page's question, under its answer; then a table on a text page */
 .prose .nums{list-style:none;padding:0;margin:0;max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.prose .nums li{max-width:none;display:grid}
@@ -2533,7 +2536,8 @@ html:not([data-app="ready"]) .fpick,html[data-app="ready"] .pk-nj{display:none}
 .fl-fold>.card.flash{margin-top:var(--sp-2)}
 /* phones: a link or button that is a line of its own is a 44px target (running text is exempt: a taller link in a sentence pushes the "）" after it to the next line); where several sit together the rows grow, not the hit areas overlap */
 @media (max-width:640px){
-  .fx-chain,.cn-c,.cmp-s a,.cmp-ex a,.cmp-sum td a,.cmp-sum th a,.scale td a:not([href^="#"]){display:inline-flex;align-items:center;min-height:44px}
+  .fx-chain,.cn-c{display:inline-flex;align-items:center;min-height:44px}
+  .cmp-s a,.cmp-ex a,.cmp-sum td a,.cmp-sum th a,.scale td a:not([href^="#"]){display:inline-block;padding-block:calc(22px - .8em);padding-block:calc((44px - 1lh)/2);min-height:44px;box-sizing:border-box}
   .sub-l a,.sub-rl a{position:relative} /* the home page keeps its height: a transparent hit area of 44px instead of a taller line */
   .sub-l a::after,.sub-rl a::after{content:"";position:absolute;left:0;right:0;top:-15px;bottom:-15px}
   .sub-rl{margin-top:calc(var(--sp-1) + 24px)} /* two stacked links with 44px hit areas: the areas must not overlap, or the lower one takes the upper one's touches */
@@ -2541,6 +2545,7 @@ html:not([data-app="ready"]) .fpick,html[data-app="ready"] .pk-nj{display:none}
   .mk-act .btn,.mk-out .row-btns .btn{min-height:44px}
   .rel li>a,.cr-g h3 a,.go-line a{display:inline-flex;align-items:center;min-height:44px}
   .chip-x,.mk-seg button{min-height:44px}
+  .mk-seg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.mk-seg button{grid-column:span 2;padding-inline:4px;line-height:1.3}.mk-seg button:is(:first-child:nth-last-child(2),:first-child:nth-last-child(2)~button,:first-child:nth-last-child(4),:first-child:nth-last-child(4)~button){grid-column:span 3} /* 0.7.63: rows of three, or of two for two and four choices; every row had its own widths */
 }
 
 /* "Stage changes in the last 90 days": a day's chains side by side, wrapping; each still a 44px target on a phone */
