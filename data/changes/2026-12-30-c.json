@@ -3,8 +3,8 @@
  "kind": "corrections",
  "version": "0.7.59",
  "title": {
-  "en": "Secret Network's version 2.0 dates; XRP Ledger's AlphaNet drill",
-  "zh": "Secret Network 2.0 版的日期；XRP Ledger 的 AlphaNet 演练"
+  "en": "XRP Ledger's AlphaNet drill; testnet readings of Cronos and Tempo",
+  "zh": "XRP Ledger 的 AlphaNet 演练；Cronos 和 Tempo 测试网的读数"
  },
  "about": "Each project's own page was read. On Cronos the setting was read from the testnet itself; on Tempo both networks were asked for their upgrade schedule.",
  "chains": [
@@ -19,25 +19,6 @@
      "field": "timeline",
      "en": "Added 29 December 2026: the test network AlphaNet refuses secp256k1 and Ed25519 account signatures until its next reset. Mainnet is unchanged.",
      "zh": "新增 2026-12-29：测试网 AlphaNet 拒收 secp256k1 和 Ed25519 账户签名，到下次重置为止。主网不变。"
-    },
-    {
-     "field": "latest",
-     "en": "Now 29 Dec 2026.",
-     "zh": "现为 2026-12-29。"
-    }
-   ]
-  },
-  {
-   "chain": "secret-network",
-   "short": {
-    "en": "version 2.0 goes to a vote on 5 January",
-    "zh": "2.0 版 1 月 5 日提交投票"
-   },
-   "items": [
-    {
-     "field": "timeline",
-     "en": "Added 29 December 2026: version 2.0 goes to a vote on 5 January 2027, with the upgrade about eight days later. New accounts could then use ML-DSA-65.",
-     "zh": "新增 2026-12-29：2.0 版定于 2027-01-05 提交投票，约八天后升级；之后新建的账户可用 ML-DSA-65。"
     },
     {
      "field": "latest",

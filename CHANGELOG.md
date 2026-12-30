@@ -10,7 +10,6 @@ Topics read like articles, and a chart leaves the site as you see it. No chain's
 - Charts: a shared, saved or copied chart follows day and night and the period picked. The archived and cited copies stay light.
 - Milestones: the image, the CSV file and the link keep the period on the screen.
 - The day and night switch answers at once while a page is still opening; other buttons show that they were pressed.
-- Secret Network: version 2.0, with optional ML-DSA-65 for new accounts, goes to a vote on 5 January 2027.
 - XRP Ledger: its test network AlphaNet refuses the old account signatures until its next reset. Mainnet is unchanged.
 - X posts by official accounts of 29 and 30 December.
 
