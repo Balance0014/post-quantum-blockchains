@@ -36,7 +36,7 @@ NOT_MERGED = re.compile(r'\bnot (?:yet )?merged\b|\bunmerged\b|\bwithout merg|\b
 # a title or a name quoted in the text ("... (DRAFT)") is not the state of the pull request
 QUOTED = re.compile(r'"[^"]*"|\u201c[^\u201d]*\u201d|\u300c[^\u300d]*\u300d')
 # a GitHub draft, as the site writes it: "Draft pull request", "as a Draft pull request", "(draft, open)", "draft, open"
-DRAFT = re.compile(r'\bdraft pull request\b|\(draft\b|\bdraft, open\b|\bpull request \(draft\b', re.I)
+DRAFT = re.compile(r'\bdraft pull request\b|\(draft(?=[,);:])|\bdraft, open\b', re.I)  # not '(draft DIP, ...': a proposal can be a draft while its pull request is ready for review (Dogecoin, 12-30)
 
 
 def stored_state(m):

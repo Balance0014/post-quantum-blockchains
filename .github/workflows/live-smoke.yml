@@ -138,7 +138,7 @@ jobs:
   # so `workflow_run` was silent after all of those, and a failed one would have raised no alert. A workflow may start another by name.
   after:
     needs: [live, address, share-full, fresh]
-    if: always()  # 0.7.61: also when a job was cancelled, which is how one that hung until its time limit ends
+    if: always() && github.ref == 'refs/heads/main'  # 0.7.61: also when a job was cancelled, which is how one that hung until its time limit ends; not for a trial run on a branch (issue 250)
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
