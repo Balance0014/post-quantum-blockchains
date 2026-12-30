@@ -342,6 +342,9 @@ test.describe('Method page', () => {
     expect(await folds.count()).toBeGreaterThan(10);
     expect(await page.locator('.how details.m-more[open]').count()).toBe(0);
     for (const id of ['rules', 'stage-evidence', 'categories', 'updates']) await expect(page.locator(`#${id} + details.m-more > summary .m-tl`)).toBeVisible(); // 0.7.14: the one line is the fold's toggle
+    // 0.7.63: every fold says its answer (six said only "Details"), and no row promises a month where the rule is 45 days or a day
+    expect(await folds.evaluateAll((ds) => ds.filter((d) => !d.querySelector(':scope > summary .m-tl')).map((d) => d.previousElementSibling?.id || d.id))).toEqual([]);
+    expect(await page.locator('.how').evaluate((e) => e.textContent.match(/每月(?!抗量子|帖)|\bMonthly\b/g) || [])).toEqual([]);
     await expect(page.locator('#stages ~ .scalebox').first()).toBeVisible();
     await page.goto(u('method/#rule-3'));
     await expect(page.locator('#rule-3')).toBeVisible();

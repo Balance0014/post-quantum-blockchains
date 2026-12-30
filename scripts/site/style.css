@@ -2051,8 +2051,7 @@ main:focus{outline:none}
    same way */
 .fig-top{display:flex;align-items:center;gap:var(--sp-3);margin:0 0 var(--sp-3);min-height:18px}
 .fig-hint{display:flex;align-items:center;gap:6px;margin:0;font-size:var(--t-xs);color:var(--ink-3);flex:0 1 auto;min-width:0}
-.fig-hint::before{content:"";width:6px;height:6px;border-radius:var(--r-full);background:var(--accent);flex:none}
-.srows{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto 14px;column-gap:var(--sp-3);row-gap:2px}
+.srows{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto 20px;column-gap:var(--sp-3);row-gap:2px} /* 20 = the 12px arrow and the row's padding: with 14 the arrow was squeezed to a dot */
 .srow{display:contents} /* the rows share one grid, so every bar starts at the same place */
 .sr-b{all:unset;box-sizing:border-box;cursor:pointer;grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center;min-height:44px;padding:4px var(--sp-2);border-radius:var(--r-md)}@media (hover:hover){.sr-b:hover{background:var(--sunk)}}
 .sr-b:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
@@ -2075,7 +2074,7 @@ main:focus{outline:none}
 .ychart button.mc:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .yr-list .yl{margin-top:2px}
 @media (max-width:640px){
-  .srows{column-gap:var(--sp-2);grid-template-columns:auto minmax(2.5em,1fr) auto 12px}
+  .srows{column-gap:var(--sp-2);grid-template-columns:auto minmax(2.5em,1fr) auto 14px}
   .sr-b{padding:4px 2px}
 }
 .am-list{margin-top:var(--sp-3);padding:var(--sp-3) var(--sp-4);border:1px solid var(--line);border-radius:var(--r-md);background:var(--sunk)}
@@ -2991,7 +2990,7 @@ section.hs h2{font-size:var(--t-xl);line-height:1.35;margin:0 0 var(--sp-3)}
   .cr-t th{width:5em;padding-right:8px}.cr-t td,.xks .xk *,main .ct *{overflow-wrap:anywhere!important}.xks{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ledger tr.row{grid-template-columns:minmax(0,1fr)}.ledger tr.row td.c-stage{grid-column:1;grid-row:auto}.ledger tr.row td.c-stage .stagecell{justify-items:start}
   .toolbar{grid-template-areas:"q q" "acts f" "sort sort"}.xbar .toolbar .search{flex:1 0 100%}.qls-cards{grid-template-columns:minmax(0,1fr)!important}.urlbox code.url{overflow-wrap:anywhere;min-width:0;flex-basis:100%}.sigsz-tog{max-width:100%}.sigsz-tog .btn{white-space:normal;min-width:0;padding-inline:8px}.dd-k{display:none}
-  .srows{grid-template-columns:minmax(0,1fr) auto 12px;row-gap:8px}.sr-b{row-gap:6px}.sr-hd{grid-column:1/-1}.sr-bar{grid-column:1/-1;grid-row:2}
+  .srows{grid-template-columns:minmax(0,1fr) auto 14px;row-gap:8px}.sr-b{row-gap:6px}.sr-hd{grid-column:1/-1}.sr-bar{grid-column:1/-1;grid-row:2}
   /* 0.7.32: a chart's title takes the whole width, its two buttons the line under it; the Chinese answer breaks where a line is full, not only after a comma */
   figure .fig-h .fig-t > :is(h2,h3),figure .fig-h .fig-t:has(> .term) > :is(h2,h3){flex-basis:100%}figure .fig-h .fig-t > .fig-sh{margin:0 auto 0 0}
   .hero .hero-lede:lang(zh){word-break:normal}.hero .hero-lede .nw,.hero .hero-lede .nw .v-k{white-space:nowrap!important}

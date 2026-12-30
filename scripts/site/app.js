@@ -183,7 +183,6 @@ const UI = {
     na_deploy: "Not applicable: rated from stage 3", map_multi: "A chain can appear in more than one row.",
     kpi_use: (d, o) => `offer post-quantum signatures on mainnet (${d} default, ${o} opt-in)`,
     kpi_all: "chains, each rated on stages 0–5",
-    kpi_date: "last checked · network and X daily, sources at least every 45 days",
     ov_seg: (s, nm, c) => `Stage ${s} · ${nm}: ${plural(c, "chain", "chains")}. Show them in the table`,
     /* 0.7.8: the home charts state their answer in the title; the line under it says what is counted */
     st_title: (k, n) => k ? `${k} of ${n} major chains offer post-quantum signatures on mainnet` : `None of ${n} major chains offers post-quantum signatures on mainnet yet`,
@@ -268,7 +267,8 @@ const UI = {
     at_sub: "",
     at_s1: "posts about quantum and crypto in those 7 days", at_s2: "vs. the previous 7 days", at_s2s: (n) => `${n} posts in the previous 7 days`, at_s3: "vs. weekly avg. (52 weeks)", at_s3s: (n) => `average ${n} a week`,
     at_rank: (k, n, w) => `Last complete week (week of ${w}): ${k === 1 ? "the highest" : ordinal(k) + " highest"} of ${n} complete weeks since 2018`, at_rank_def: "Only complete Monday–Sunday weeks are ranked; the week in progress is not. Flagged weeks are left out.", at_mark: (d) => `7 days to ${d}`, at_run: (k) => `This week so far (day ${k} of 7)`,
-    at_ch: "Posts per week, by language", m_more: "Details", m_tl: { "rules": "Rated at the highest stage the sources prove. Hiding public keys alone gets a chain no higher than stage 2. Its own claims alone get it no higher than stage 1.", "stage-evidence": "Stages 3 to 5 need node code, a release or chain data; an SDK or docs are not enough.", "categories": "We group chains by whether the mainnet is live and whether it was post-quantum at launch.", "network": "Each chain's newest block is read every day; a chain with no recent block is marked.", "algorithms": "What each algorithm tag means, and where each scheme stands in NIST’s process.", "evidence": "Only primary sources set stages 2 to 5; a project's own roadmap can support stage 1.", "xtalk": "Only quantum posts by people with a public role in the chain, each opened and checked.", "charts": "Every chart is drawn from the same data file; no number is typed by hand.", "coverage": "Top-200 coins with their own network, plus post-quantum chains and projects.", "updates": "Automated checks run daily; no script changes a stage; every row is checked again at least every 45 days.", "limits": "Rates what each protocol supports. Wallets, exchanges and bridges are not rated." }, at_ch_m: "Posts per month, by language", at_gw: "By week", at_gm: "By month", at_month: (y, m) => `${MONTHS_EN[m - 1]} ${y}`, at_run_n: (k, n) => `This week (${k}/7 days): ${n}`, at_run_m: (k, d) => `This month, in progress (day ${k} of ${d})`, at_ctl: "Chart range and scale", at_r3m: "3 mo", at_r3m_l: "Last 3 months", at_r1y: "1 yr", at_r1y_l: "Last year", at_r5: "5 yr", at_r5_l: "Last 5 years", at_rall: "All", at_rall_l: "Since 2018", at_lin: "Linear", at_log: "Log", at_ch_d: "Posts per day, by language", at_ch_w: "Posts per week, by language",
+    at_ch: "Posts per week, by language", m_more: "Details", m_tl: { "rules": "Rated at the highest stage the sources prove. Hiding public keys alone gets a chain no higher than stage 2. Its own claims alone get it no higher than stage 1.", "stage-evidence": "Stages 3 to 5 need node code, a release or chain data; an SDK or docs are not enough.", "categories": "We group chains by whether the mainnet is live and whether it was post-quantum at launch.", "network": "Each chain's newest block is read every day; a chain with no recent block is marked.", "algorithms": "What each algorithm tag means, and where each scheme stands in NIST’s process.", "evidence": "Only primary sources set stages 2 to 5; a project's own roadmap can support stage 1.", "xtalk": "Only quantum posts by people with a public role in the chain, each opened and checked.", "charts": "Every chart is drawn from the same data file; no number is typed by hand.", "coverage": "Top-200 coins with their own network, plus post-quantum chains and projects.", "updates": "Automated checks run daily; no script changes a stage; every row is checked again at least every 45 days.", "limits": "Rates what each protocol supports. Wallets, exchanges and bridges are not rated.",
+      "groups": "One row per option; a chain that uses several signatures counts under each of them.", "numbers": (h) => `${h.use} of ${h.all} chains support post-quantum signatures on mainnet: ${h.default} by default, ${h.optin} opt-in.`, "data": "Chain data is read daily, posts on X twice a week, sources at least every 45 days.", "versions": (h, v) => `v${v} is in use; every change is recorded with its day.`, "dates": "A milestone carries the day it happened (UTC); the day we checked is given apart.", "cite": "Free to use, also commercially, with a credit and a link." }, at_ch_m: "Posts per month, by language", at_gw: "By week", at_gm: "By month", at_month: (y, m) => `${MONTHS_EN[m - 1]} ${y}`, at_run_n: (k, n) => `This week (${k}/7 days): ${n}`, at_run_m: (k, d) => `This month, in progress (day ${k} of ${d})`, at_ctl: "Chart range and scale", at_r3m: "3 mo", at_r3m_l: "Last 3 months", at_r1y: "1 yr", at_r1y_l: "Last year", at_r5: "5 yr", at_r5_l: "Last 5 years", at_rall: "All", at_rall_l: "Since 2018", at_lin: "Linear", at_log: "Log", at_ch_d: "Posts per day, by language", at_ch_w: "Posts per week, by language",
     at_nv: "Time navigator, 2018 to now", at_nv_l: "Start of the period shown", at_nv_r: "End of the period shown", at_nv_m: "Move the period shown", at_reset: "Reset", at_scale: "Scale", at_zoom: "Drag the ends of the strip above to zoom; drag its middle to move.",
     at_ax: { d: "posts per day", w: "posts per week", m: "posts per month" },
     at_c_vs: { d: "vs the same day last week", w: "vs the week before", m: "vs the month before" }, at_c_unit: { d: "day", w: "week", m: "month" },
@@ -394,7 +394,7 @@ const UI = {
     hot_l: "Largest coins", hot_more: "All chains",
     blk_l: "Latest block",
     hist_h: "Stage history", hist_cols: ["Date", "Stage", "Why", "Source"], hist_ev: "Happened", hist_our: "Rated by us", hist_first: (v) => `First published stage (version ${v})`, hist_note: "", hist_dl: "All chains' stage history (CSV)",
-    mv_h: "Method versions", mv_cols: ["Version", "In effect from", "What changed"], mv_none: "None", mv_dl: "Method versions (CSV)", mv_now: (v) => `Method v${v}`, mv_cur: (v) => `In use now: method v${v}.`,
+    mv_h: "Method versions", mv_cols: ["Version", "In effect from", "What changed"], mv_none: "None", mv_dl: "Method versions (CSV)", mv_now: (v) => `Method v${v}`,
     dates_h: "Dates on this site", dates: (a, n) => [`Data as of ${a}: the newest date behind anything on the site (a network check, a source review or a post on X we opened). Chart source lines and citations carry it.`, `Network data as of ${n}: when the daily automated check last read each chain's newest block and code activity.`, "Data checked: on each chain page, the day its claims were last checked against their primary sources; its ⓘ lists the network and market-cap dates too.", "X posts: that ⓘ also has the day we last opened them; the data has a day for each.", "Site check: a row on a chain's timeline recording our own check, not a project event.", "Milestone dates are the day the event happened, in UTC, not the day we read about it.", "A proposal is dated by the day it was first merged into the chain's proposal repository; one never merged, by the day its pull request was opened. Later acceptance or finalization goes in its status with that date; one closed without merging is listed apart, under the timeline.", "Latest milestone is the newest row on the chain's timeline. Ordinary version releases and code pushes are not timeline events; our own checks are listed separately."],
     ab_title: "About this tracker",
     ab_who_h: "Who builds it", ab_how_h: "How stages are assigned", ab_how: (v) => `Stages 0 to 5 follow published rules (method v${v}).`, ab_go_fix: "Send a correction or a listing request",
@@ -606,7 +606,6 @@ const UI = {
     na_deploy: "不适用：阶段 3 起才评", map_multi: "一条链可能出现在多行。",
     kpi_use: (d, o) => `条主网可用抗量子签名（默认 ${d} 条，可选 ${o} 条）`,
     kpi_all: "条链，每条评定 0–5 阶段",
-    kpi_date: "最近核对 · 网络和 X 每天，出处每月",
     ov_seg: (s, nm, c) => `阶段 ${s} · ${nm}：${c} 条。在表格中只看这些`,
     st_title: (k, n) => k ? `${n} 条主流链里，${k} 条的主网支持抗量子签名` : `${n} 条主流链里，还没有一条主网支持抗量子签名`,
     st_scope: () => `市值前 ${D.top_n} 里要升级的链（原生链另计）。`,
@@ -687,7 +686,8 @@ const UI = {
     at_sub: "",
     at_s1: "这 7 天谈量子和加密的帖子", at_s2: "比前 7 天", at_s2s: (n) => `前 7 天 ${n} 条`, at_s3: "是前 52 周平均的", at_s3s: (n) => `平均每周 ${n} 条`,
     at_rank: (k, n, w) => `上一个完整周（${w} 起）在 2018 年以来 ${n} 个完整周里排第 ${k}`, at_rank_def: "只给完整的周（周一到周日）排名，进行中的周不排；标记周不计。", at_mark: (d) => `截至 ${d} 的 7 天`, at_run: (k) => `本周至今（第 ${k}/7 天）`,
-    at_ch: "每周帖子数，按语言分", m_more: "细节", m_tl: { "rules": "按出处能证明的最高阶段评；只藏公钥的最高阶段 2，只有项目自述的最高阶段 1。", "stage-evidence": "阶段 3 到 5 要节点代码、发布版本或链上数据，SDK 和文档不够。", "categories": "三类只看两件事：主网上线没有，上线时是不是默认抗量子。", "network": "每天查一次各链的最新区块，近期没有新块的会标出来。", "algorithms": "每个算法标签的意思，和各方案在 NIST 走到哪一步。", "evidence": "阶段 2 到 5 只看原始出处；核心团队的路线图可支撑阶段 1。", "xtalk": "只收和这条链有公开关系的人谈量子的帖子，每条都打开核对。", "charts": "所有图表都从同一份数据画出，没有手写数字。", "coverage": "前 {{top_n}} 名里自带网络的币，加上抗量子链和项目。", "updates": "每天自动巡查；程序不会自动改阶段；每行最长 45 天对着出处重核一遍。", "limits": "只看协议层，不评钱包、交易所和跨链桥。" }, at_ch_m: "每月帖子数，按语言分", at_gw: "按周", at_gm: "按月", at_month: (y, m) => `${y} 年 ${m} 月`, at_run_n: (k, n) => `本周第 ${k}/7 天：${n} 条，未画`, at_run_m: (k, d) => `本月进行中（第 ${k}/${d} 天）`, at_ctl: "图表范围和刻度", at_r3m: "3 个月", at_r3m_l: "近 3 个月", at_r1y: "1 年", at_r1y_l: "近 1 年", at_r5: "5 年", at_r5_l: "近 5 年", at_rall: "全部", at_rall_l: "2018 年起", at_lin: "线性", at_log: "对数", at_ch_d: "每天帖子数，按语言分", at_ch_w: "每周帖子数，按语言分",
+    at_ch: "每周帖子数，按语言分", m_more: "细节", m_tl: { "rules": "按出处能证明的最高阶段评；只藏公钥的最高阶段 2，只有项目自述的最高阶段 1。", "stage-evidence": "阶段 3 到 5 要节点代码、发布版本或链上数据，SDK 和文档不够。", "categories": "三类只看两件事：主网上线没有，上线时是不是默认抗量子。", "network": "每天查一次各链的最新区块，近期没有新块的会标出来。", "algorithms": "每个算法标签的意思，和各方案在 NIST 走到哪一步。", "evidence": "阶段 2 到 5 只看原始出处；核心团队的路线图可支撑阶段 1。", "xtalk": "只收和这条链有公开关系的人谈量子的帖子，每条都打开核对。", "charts": "所有图表都从同一份数据画出，没有手写数字。", "coverage": "前 {{top_n}} 名里自带网络的币，加上抗量子链和项目。", "updates": "每天自动巡查；程序不会自动改阶段；每行最长 45 天对着出处重核一遍。", "limits": "只看协议层，不评钱包、交易所和跨链桥。",
+      "groups": "一行一个选项；一条链用到几种签名的，每种里都算它。", "numbers": (h) => `${h.all} 条里 ${h.use} 条的主网支持抗量子签名：默认 ${h.default} 条，可选 ${h.optin} 条。`, "data": "链上数据每天读，X 帖数每周两次，出处最长 45 天重核一遍。", "versions": (h, v) => `现行的是 v${v}；每次改了什么、哪天改的都记着。`, "dates": "里程碑写事情发生那天（UTC），我们哪天核的另外写。", "cite": "写明出处、带上链接就能免费用，商用也行。" }, at_ch_m: "每月帖子数，按语言分", at_gw: "按周", at_gm: "按月", at_month: (y, m) => `${y} 年 ${m} 月`, at_run_n: (k, n) => `本周第 ${k}/7 天：${n} 条，未画`, at_run_m: (k, d) => `本月进行中（第 ${k}/${d} 天）`, at_ctl: "图表范围和刻度", at_r3m: "3 个月", at_r3m_l: "近 3 个月", at_r1y: "1 年", at_r1y_l: "近 1 年", at_r5: "5 年", at_r5_l: "近 5 年", at_rall: "全部", at_rall_l: "2018 年起", at_lin: "线性", at_log: "对数", at_ch_d: "每天帖子数，按语言分", at_ch_w: "每周帖子数，按语言分",
     at_nv: "时间轴，2018 年至今", at_nv_l: "所选时段的起点", at_nv_r: "所选时段的终点", at_nv_m: "平移所选时段", at_reset: "复原", at_scale: "刻度", at_zoom: "拖上面这条的两端放大，拖中间平移。",
     at_ax: { d: "每天帖子数", w: "每周帖子数", m: "每月帖子数" },
     at_c_vs: { d: "对比上周同一天", w: "对比前一周", m: "对比前一个月" }, at_c_unit: { d: "天", w: "周", m: "月" },
@@ -813,7 +813,7 @@ const UI = {
     hot_l: "市值最大的币", hot_more: "全部链",
     blk_l: "最新区块",
     hist_h: "阶段历史", hist_cols: ["日期", "阶段", "原因", "出处"], hist_ev: "事情发生", hist_our: "本站评定", hist_first: (v) => `首次公开评级（版本 ${v}）`, hist_note: "", hist_dl: "全部链的阶段历史（CSV）",
-    mv_h: "方法版本", mv_cols: ["版本", "生效日期", "改了什么"], mv_none: "无", mv_dl: "方法版本（CSV）", mv_now: (v) => `方法 v${v}`, mv_cur: (v) => `现行方法：v${v}。`,
+    mv_h: "方法版本", mv_cols: ["版本", "生效日期", "改了什么"], mv_none: "无", mv_dl: "方法版本（CSV）", mv_now: (v) => `方法 v${v}`,
     dates_h: "本站的日期", dates: (a, n) => [`数据截至 ${a}：全站所有内容背后最新的日期（网络核查、出处核对或打开 X 原帖的日子），图表出处行和引用里都写着它。`, `网络数据截至 ${n}：每日巡查最近一次读取各条链最新区块和代码活跃度的日子。`, "数据核对：链页上，说法最近一次对照出处核对的日子；ⓘ 里另列其他日期。", "X 帖子：最近一次打开原帖的日子也在那个 ⓘ 里；每一条的日子在数据里。", "本站核查：链时间线上记录我们自己核查的一行，不是项目进展。", "里程碑日期是事件发生的日子（UTC），不是我们读到的日子。", "提案的日期取它第一次合并进这条链提案仓库的日子；没合并的，取 PR 打开的日子。之后的接受、定稿写进状态并带日期；关闭未合并的单列在时间线下方。", "「最新里程碑」取这条链时间线上最新的一行。普通版本发布和代码推送不算时间线事件；我们自己的核对另列。"],
     ab_title: "关于这份进度表",
     ab_who_h: "谁在做", ab_how_h: "阶段判定方法", ab_how: (v) => `阶段 0 到 5 按公开规则评定（方法 v${v}）。`, ab_go_fix: "提交纠错或申请收录",
@@ -4941,18 +4941,18 @@ const METHOD = {
     dims_h: "Every metric: what it counts, where it comes from, how often, and its limits", dims_cols: ["Metric", "What it counts", "Where it comes from", "How often", "Limits", "Script or file"],
     dims: [
       ["Stage (0 to 5)", "What holders can do with post-quantum signatures today", "Proposal repositories, client releases, chain parameters; a core-team roadmap supports stage 1 only", "Watched proposals daily; every row at least every 45 days; no script changes the stage", "Protocol level only; wallets, exchanges and bridges are not rated", ["scripts/patrol.py", "data/chains.json"]],
-      ["Standard status and NIST security category", "Where the scheme stands as a standard; the NIST category of each named parameter set", "NIST FIPS 204 and 205, the Falcon selection (FIPS 206 in development), NIST SP 800-208, IETF RFC 8391, the chain's own specification", "Monthly", "A custom scheme is not assessed; a standard scheme can still be implemented badly", ["scripts/build_site.py"]],
+      ["Standard status and NIST security category", "Where the scheme stands as a standard; the NIST category of each named parameter set", "NIST FIPS 204 and 205, the Falcon selection (FIPS 206 in development), NIST SP 800-208, IETF RFC 8391, the chain's own specification", "NIST news daily; the rest with the row", "A custom scheme is not assessed; a standard scheme can still be implemented badly", ["scripts/build_site.py"]],
       ["Reference sizes", "Public key and signature bytes of each named parameter set", "The algorithm specifications", "When a parameter set is added", "Reference encodings, not whole transactions; a chain's own encoding can differ", ["data/signature-sizes.json"]],
       ["Availability", "Default for new accounts, opt-in, testnet only, or none", "Follows from the stage", "With the stage", "Says nothing about wallet support", ["scripts/build_site.py"]],
-      ["Migration path", "Whether coins that already exist can move to post-quantum keys, and how (stage 2 and up)", "Specifications, code and release notes; project posts only when nothing more direct exists, and marked †", "Monthly", "Read from specifications and code; we do not run a migration on mainnet ourselves", ["data/chains.json"]],
+      ["Migration path", "Whether coins that already exist can move to post-quantum keys, and how (stage 2 and up)", "Specifications, code and release notes; project posts only when nothing more direct exists, and marked †", "With the row", "Read from specifications and code; we do not run a migration on mainnet ourselves", ["data/chains.json"]],
       ["Coins with exposed public keys", "Published estimates only", "Research named on the chain page", "When new research appears", "We do not compute it ourselves; a chain with no published figure has no such row", ["data/chains.json"]],
-      ["Audit", "An independent audit of the post-quantum signing code in use (stage 3 and up)", "Audit reports linked from the repository or project site, and the auditors' public report lists", "Monthly", "An audit covers one version; no public report is recorded as “no audit found”, not as a flaw", ["data/chains.json"]],
+      ["Audit", "An independent audit of the post-quantum signing code in use (stage 3 and up)", "Audit reports linked from the repository or project site, and the auditors' public report lists", "With the row", "An audit covers one version; no public report is recorded as “no audit found”, not as a flaw", ["data/chains.json"]],
       ["Post-quantum progress", "Milestones with a primary source in the 90 days to the check date, and the newest milestone of any grade", "Milestones recorded on this site", "Daily patrol, and each time the chain is checked", "Only what we have recorded; not a keyword count of commits", ["scripts/build_site.py", "data/chains.json"]],
       ["Post-quantum signatures first usable on mainnet", "The day post-quantum signatures could first be used on the current mainnet", "Genesis block or activation record: block explorer, pinned code or release notes; the project's own statement only when nothing more direct exists, marked †", "Set once; re-checked with the row", "Chains whose start dates we can’t source are listed separately", ["data/chains.json"]],
       ["Latest block (background)", "Height, time and age of the newest block, the highest of two or three reads; running while younger than max(10 min, 6 target block times)", "The explorer or public RPC named for each chain", "Daily", "A public endpoint can lag; one source alone never marks a chain as stopped", ["scripts/patrol.py"]],
       ["Main repository commits (background)", "Commits on the default branch of the main node repository in the 90 days before the check, whatever they change; bot accounts left out", "GitHub API", "Daily", "Measures maintenance, not post-quantum work; large chains spread work over many repositories", ["scripts/patrol.py"]],
       ["Latest release (background)", "The main node repository's release marked Latest on GitHub, or its newest stable one; test versions are left out (its newest tag if there are none)", "GitHub releases", "Daily", "Release names differ by project", ["scripts/patrol.py"]],
-      ["Market-cap rank (background)", `CoinGecko rank on the snapshot date, top ${D.top_n} only`, "CoinGecko", "Monthly", "Background only, not a quality signal", ["scripts/rank.py"]],
+      ["Market-cap rank (background)", `CoinGecko rank on the snapshot date, top ${D.top_n} only`, "CoinGecko", "Daily", "Background only, not a quality signal", ["scripts/rank.py"]],
       ["Changes", "What differs from the previous automated check, checked against the sources", "Results of the automated check", "Daily", "A change appears only after review", ["scripts/patrol.py"]],
     ],
     who_h: "Which chains are listed",
@@ -5024,18 +5024,18 @@ const METHOD = {
     dims_h: "每个指标：统计什么、从哪来、多久更新、有什么局限", dims_cols: ["指标", "统计什么", "出处", "更新频率", "局限", "脚本或文件"],
     dims: [
       ["阶段（0 到 5）", "持币人今天能在多大程度上用上抗量子签名", "提案库、客户端发布版本、链上参数；核心团队的路线图只支撑阶段 1", "跟踪的提案每天查；每行最长 45 天重核一遍；程序不会自动改阶段", "只看协议层；钱包、交易所和跨链桥不评", ["scripts/patrol.py", "data/chains.json"]],
-      ["标准状态和 NIST 安全类别", "方案的标准化程度；每个写明的参数集对应的 NIST 安全类别", "NIST FIPS 204 和 205、Falcon 选定结果（FIPS 206 制定中）、NIST SP 800-208、IETF RFC 8391、链自己的规范", "每月", "自研方案不评估；标准方案也可能实现得不好", ["scripts/build_site.py"]],
+      ["标准状态和 NIST 安全类别", "方案的标准化程度；每个写明的参数集对应的 NIST 安全类别", "NIST FIPS 204 和 205、Falcon 选定结果（FIPS 206 制定中）、NIST SP 800-208、IETF RFC 8391、链自己的规范", "每天看 NIST 公告；其余随整行", "自研方案不评估；标准方案也可能实现得不好", ["scripts/build_site.py"]],
       ["参考大小", "每个写明的参数集的公钥和签名字节数", "算法规范", "新增参数集时", "是参考编码，不是整笔交易；各链自己的编码可能不同", ["data/signature-sizes.json"]],
       ["可用范围", "新账户默认、可选、仅限测试网或没有", "由阶段推出", "随阶段", "不反映钱包是否支持", ["scripts/build_site.py"]],
-      ["迁移路径", "已有的币能否、以及怎样转到抗量子密钥上（阶段 2 及以上）", "规范、代码和发布说明；找不到更直接的记录时才用项目文章，并标 †", "每月", "依据规范和代码判断；不在主网上亲自做迁移", ["data/chains.json"]],
+      ["迁移路径", "已有的币能否、以及怎样转到抗量子密钥上（阶段 2 及以上）", "规范、代码和发布说明；找不到更直接的记录时才用项目文章，并标 †", "随整行", "依据规范和代码判断；不在主网上亲自做迁移", ["data/chains.json"]],
       ["公钥已暴露的币", "只引用已发表的估算", "链页面写明的研究", "有新研究时", "不自行计算；没有已发表数字的链，页面上没有这一行", ["data/chains.json"]],
-      ["审计", "正在使用的抗量子签名代码是否经过独立审计（阶段 3 及以上）", "代码库或项目官网链接的审计报告，以及审计机构公开的报告列表", "每月", "审计只覆盖某个版本；找不到公开报告记为「未找到审计」，不等于有缺陷", ["data/chains.json"]],
+      ["审计", "正在使用的抗量子签名代码是否经过独立审计（阶段 3 及以上）", "代码库或项目官网链接的审计报告，以及审计机构公开的报告列表", "随整行", "审计只覆盖某个版本；找不到公开报告记为「未找到审计」，不等于有缺陷", ["data/chains.json"]],
       ["抗量子进展", "截至核对日的 90 天内带原始出处的进展条数，以及最近一条进展（不限等级）", "已收录的里程碑", "每日巡查，核这条链时一起核", "只算已收录的；不按关键词数提交", ["scripts/build_site.py", "data/chains.json"]],
       ["抗量子首次可用日期", "抗量子签名第一次能在现行主网上用的那天", "创世区块或升级生效记录：区块浏览器、固定版本的代码或发布说明；找不到更直接的记录时才用项目自述，并标 †", "录入一次；随整行重核", "找不到出处的链单独列出，不做推测", ["data/chains.json"]],
       ["最新区块（背景）", "最新区块的高度、时间和距今多久，读两到三次取最高；不超过 10 分钟与 6 倍目标出块间隔中较大的那个，算正常出块", "每条链写明的区块浏览器或公开 RPC", "每天", "公开接口可能落后；只有一个来源时不会判定「近期无新区块」", ["scripts/patrol.py"]],
       ["主仓库提交（背景）", "核查日之前 90 天主节点代码库默认分支上的提交，不论改了什么；不含机器人账户", "GitHub API", "每天", "反映有没有人维护，不反映抗量子工作；大链的工作分散在很多仓库", ["scripts/patrol.py"]],
       ["最新发布版本（背景）", "主节点代码库在 GitHub 上标为最新的发布，没有就取最近的稳定版；测试版不算（都没有时取最新标签）", "GitHub 发布记录", "每天", "各项目的版本命名不同", ["scripts/patrol.py"]],
-      ["市值排名（背景）", `取数当日的 CoinGecko 排名，只看前 ${D.top_n}`, "CoinGecko", "每月", "仅作背景，不代表质量", ["scripts/rank.py"]],
+      ["市值排名（背景）", `取数当日的 CoinGecko 排名，只看前 ${D.top_n}`, "CoinGecko", "每天", "仅作背景，不代表质量", ["scripts/rank.py"]],
       ["变化记录", "与上一次巡查相比的差异，逐条对过出处", "巡查输出", "每天", "核对后才会出现", ["scripts/patrol.py"]],
     ],
     who_h: "收录范围",
@@ -5085,7 +5085,7 @@ Object.assign(METHOD.zh, {
 /* 欠账总表 §6.3 (12-09): the method page reads as one line per section; the detail of each section is folded under it
    (the stage table stays open). A link to an anchor inside a fold opens it (renderMethod). */
 function foldMethod(html) {
-  const tl = L("m_tl");
+  const tl = Object.fromEntries(Object.entries(L("m_tl")).map(([k, v]) => [k, typeof v === "function" ? (D.head ? v(D.head, D.method) : "") : v])); /* 0.7.63: every fold says its answer; six said only "Details" */
   /* a section wrapped in its own element (the numbers block) has its heading lifted out first, so each fold closes inside it */
   html = html.replace(/(<section class="[\w -]+">)\s*(<h2 id="[\w-]+">[\s\S]*?<\/h2>)/g, "$2$1");
   return html.replace(/(<h2 id="([\w-]+)">[\s\S]*?<\/h2>)([\s\S]*?)(?=<h2 id="|$)/g, (m, h, id, body) => id === "stages" || !body.trim() ? m
@@ -5136,7 +5136,7 @@ function howHTML() {
     ${D.left_out && D.left_out.length ? `<details class="dsc left"><summary>${esc(M.left_h(D.left_out.length))}${ICON_CHEV}</summary>${table(M.left_cols, D.left_out.map((x) => `<tr><td class="mono">#${x.rank}</td><td>${esc(T(x.name))} <span class="mono" style="color:var(--ink-3)">${esc(T(x.symbol))}</span></td><td>${esc(T(x.reason))}${x.note ? PAR(esc(T(x.note))) : ""}</td></tr>`).join(""))}</details>` : ""}
     ${H("updates", "cad_h")}${ul(M.cad)}
     ${H("limits", "open_h")}${ul(M.open)}
-    <h2 id="versions">${esc(L("mv_h"))}</h2><p>${esc(L("mv_cur")(D.method))}</p>${table(L("mv_cols"), (D.methods || []).slice().reverse().map((m) => `<tr><td class="mono">v${esc(m.version)}</td><td class="mono">${dayCell(fmtDate(m.date))}</td><td>${esc(T(m))}</td></tr>`).join(""), "mvt")}
+    <h2 id="versions">${esc(L("mv_h"))}</h2>${table(L("mv_cols"), (D.methods || []).slice().reverse().map((m) => `<tr><td class="mono">v${esc(m.version)}</td><td class="mono">${dayCell(fmtDate(m.date))}</td><td>${esc(T(m))}</td></tr>`).join(""), "mvt")}
     <p><a href="${D.base}data/method-versions.csv">${esc(L("mv_dl"))}</a> · <a href="${D.base}data/stage-history.csv">${esc(L("hist_dl"))}</a></p>
     <h2 id="dates">${esc(L("dates_h"))}</h2>${ul(L("dates")(fmtDate(D.asof), fmtDate(D.checked)))}
     ${cite}
@@ -5167,7 +5167,7 @@ function renderMethod() {
   const qp = ((D.extra || {}).pages || []).some((x) => x.slug === "questions");
   const gl = qp ? `<p class="go-line" id="terms"><a href="${href("questions/")}#terms">${esc(L("gl_h"))}\u00a0→</a></p>` : glossHTML();
 
-  put("app", () => `<div class="page">${howHTML()}${ec ? `<p class="note-small ec-link"><a href="${href("edge-cases/")}">${esc(L("ec_more"))}\u00a0→</a></p>` : ""}${gl}
+  put("app", () => `<div class="page">${howHTML()}${ec ? `<p class="go-line"><a href="${href("edge-cases/")}">${esc(L("ec_more"))}\u00a0→</a></p>` : ""}${gl}
     ${submitBox()}</div>`);
   if (PRE) return;
   const openTo = () => { const t = HASH() && document.getElementById(decHash(HASH().slice(1))); const d = t && t.closest("details.m-more"); if (d && !d.open) { d.open = true; t.scrollIntoView(); hashOpened(d, () => { d.open = false; }); } };

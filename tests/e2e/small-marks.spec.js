@@ -46,3 +46,13 @@ test('the words on a button are one piece: no gap inside them', async ({ page, u
     expect(bad, `/${p}`).toEqual([]);
   }
 });
+
+test('an icon is drawn in its own shape: none is squeezed by the column it stands in', async ({ page, u }) => { // the arrows of the first chart were 6 px wide and read as a dot (0.7.63)
+  for (const p of ['', 'changes/', 'milestones/', 'designers/', 'quantum-threat/', 'chains/bitcoin/', 'chains/raqcoin/', 'make/']) {
+    await page.goto(u(p), { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('html')).toHaveAttribute('data-app', 'ready');
+    const bad = await page.evaluate(() => { document.querySelectorAll('details').forEach((d) => { d.open = true; });
+      return [...new Set([...document.querySelectorAll('svg[width],img[width]')].filter((e) => e.checkVisibility() && +e.getAttribute('width') <= 64).map((e) => { const s = getComputedStyle(e); return { k: `${e.getAttribute('class') || e.tagName} in .${(e.parentElement.getAttribute('class') || '').split(' ')[0]}`, a: +e.getAttribute('width') / +e.getAttribute('height'), w: parseFloat(s.width), h: parseFloat(s.height) }; }).filter((x) => x.w && x.w / x.h < x.a - 0.08).map((x) => `${x.k}: drawn ${x.w} by ${x.h}`))]; });
+    expect(bad, `/${p}`).toEqual([]);
+  }
+});
