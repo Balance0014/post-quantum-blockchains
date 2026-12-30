@@ -51330,15 +51330,16 @@
      "date": "2026-12-10",
      "type": "code",
      "grade": "primary",
-     "name": "Pull request #58 merged into ts-lib-crypto, Waves' JavaScript library for keys and signatures: it can check ML-DSA signatures; making them takes a separate library. A test build, 1.6.0-snapshot.1, came out the same day.",
-     "zh": "PR #58 合并进 Waves 的 JavaScript 密钥和签名库 ts-lib-crypto：能验证 ML-DSA 签名；要生成签名，得另装一个库。同一天出了试用版 1.6.0-snapshot.1。",
+     "name": "Pull request #58 merged into ts-lib-crypto, Waves' JavaScript library for keys and signatures: it can check ML-DSA signatures. Version 1.6.0, released on 28 December, can make them too.",
+     "zh": "PR #58 合并进 Waves 的 JavaScript 密钥和签名库 ts-lib-crypto：能验证 ML-DSA 签名。12 月 28 日发布的 1.6.0 版还能生成签名。",
      "status": {
-      "en": "Merged; the current stable version does not have it",
-      "zh": "已合并；现在的正式版还没有"
+      "en": "Merged; released in version 1.6.0",
+      "zh": "已合并；1.6.0 版起正式发布"
      },
      "source_url": "https://github.com/wavesplatform/ts-lib-crypto/pull/58",
      "extra_sources": [
-      "https://registry.npmjs.org/@waves/ts-lib-crypto"
+      "https://registry.npmjs.org/@waves/ts-lib-crypto",
+      "https://github.com/wavesplatform/ts-lib-crypto/releases/tag/v1.6.0"
      ],
      "verified": true,
      "progress": false,
