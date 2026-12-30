@@ -2,6 +2,13 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.60 — December 30, 2026
+
+Data only. Bittensor's mainnet stopped on 30 December; its page no longer reads as if a key could be switched now.
+
+- Bittensor: until mainnet restarts nothing can be sent and no key switched. Earlier that day one ML-DSA-65 key was attached to five accounts by a proof, without an account signature, and moved the balance of one of them.
+- The share text says so first.
+
 ## 0.7.59 — December 30, 2026
 
 Data only. Waves moves from stage 1 to 3: its public testnet switched on ML-DSA checks for account scripts on 30 December.

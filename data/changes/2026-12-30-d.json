@@ -1,0 +1,41 @@
+{
+ "date": "2026-12-30",
+ "kind": "corrections",
+ "version": "0.7.60",
+ "title": {
+  "en": "Bittensor: mainnet stopped on 30 December",
+  "zh": "Bittensor：主网 12 月 30 日停了"
+ },
+ "about": "Read from the archive node on 30 December 2026. The stage stays 4.",
+ "chains": [
+  {
+   "chain": "bittensor",
+   "short": {
+    "en": "mainnet stopped",
+    "zh": "主网停了"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Mainnet stopped at block 9,833,943, so nothing can be sent and no key switched until it restarts. The page read as if a key could be switched now.",
+     "zh": "主网停在第 9,833,943 个区块，恢复之前不能转账，也不能换密钥；原来写得像现在就能换。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 30 December 2026: a proof, with no account signature, attached one ML-DSA-65 key to five accounts, and that key moved 108,063 TAO out of one of them.",
+     "zh": "新增 2026-12-30：五个账户凭证明、不用账户签名，被挂上同一把 ML-DSA-65 密钥，这把密钥从其中一个转走 108,063 TAO。"
+    },
+    {
+     "field": "data",
+     "en": "Corrected: the switch by a proof from the old seed works without a freeze of the old signatures. The page said it needed one.",
+     "zh": "改正：凭旧助记词的证明换密钥，不必等冻结旧签名；原来写成要等。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 30 Dec 2026.",
+     "zh": "现为 2026-12-30。"
+    }
+   ]
+  }
+ ]
+}

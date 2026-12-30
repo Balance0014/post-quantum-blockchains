@@ -82,6 +82,8 @@ const PQSay = (() => {
       } else { h = who(`${n} 的新账户已经默认用抗量子签名了。`, `${n} now uses quantum-resistant signatures by default for new accounts.`); e = z("看看它和别的链差在哪。", "See how it compares."); }
     } else if (c.u === "switch") {
       h = who(`${n} 能用抗量子签名了，但你的币不会自动升级。`, `${n} now supports quantum-resistant signatures, but your coins don't switch over by themselves.`); e = seeTodo;
+    } else if (c.u === "stopped") {
+      h = who(`${n} 的主网停了，恢复之前不能转账，也换不了密钥。`, `${n}'s mainnet has stopped. Until it restarts, nothing can be sent and no key switched.`); e = seeTodo;
     } else if (c.u === "nowallet") {
       h = who(`${n} 的网络已经支持抗量子签名，但官方钱包还不支持。`, `${n}'s network accepts quantum-resistant signatures, but its official wallet doesn't support them yet.`); e = seeTodo;
     } else if (c.u === "notool") {
@@ -127,6 +129,8 @@ const PQSay = (() => {
       t: z(`${n}的新账户默认就用抗量子签名，不用自己开启。`, `${n} uses quantum-resistant signatures by default: new accounts have nothing to switch on.`), q: z("用的是哪种签名、证据在哪：", "Which signature it uses, with the evidence:") }),
     switch: (n) => ({ tone: "yes", h: z("[今天就能用]\n抗量子签名", "[You can use]\nquantum-resistant\nsignatures today"), sub: z("要自己开启，不是默认", "You can turn them on yourself"),
       t: z(`${n}今天就能用抗量子签名，不过要自己开启，不是默认。`, `${n} lets you use quantum-resistant signatures today, but you have to turn them on yourself.`), q: z("怎么开、还差什么：", "How to turn them on, and what is still missing:") }),
+    stopped: (n) => ({ tone: "no", h: z("[主网停了]\n现在换不了密钥", "[Mainnet has stopped:]\nno key can be\nswitched now"), sub: z("恢复之前也不能转账", "Nothing can be sent until it restarts"),
+      t: z(`${n}的主网停了，恢复之前不能转账，也换不了密钥。`, `${n}'s mainnet has stopped. Until it restarts, nothing can be sent and no key switched.`), q: z("停之前做到哪一步：", "How far it had got:") }),
     nowallet: (n) => ({ tone: "yes", warn: true, h: z("抗量子签名能用了\n[但官方钱包不支持]", "Quantum-resistant\nsignatures work,\n[but not in the\nofficial wallet]"), sub: z("要用别的工具自己签名", "You need other tools to sign"),
       t: z(`${n}的网络已经支持抗量子签名，但官方钱包还不支持。`, `${n}'s network accepts quantum-resistant signatures, but its official wallet does not support them yet.`), q: z("现在还能怎么用：", "What holders can do for now:") }),
     notool: (n) => ({ tone: "yes", warn: true, h: z("抗量子签名能用了\n[但没查到官方工具]", "Quantum-resistant\nsignatures work,\n[but we found no\nofficial tool]"), sub: z("要自己开启，不是默认", "They are not the default"),
@@ -161,7 +165,7 @@ const PQSay = (() => {
 
   /* ---------- several chains ---------- */
   /* what each chain of a comparison has done, grouped, furthest behind first: "比特币和以太坊还在提案，Solana 还在研究" */
-  const DID = (u, s, k) => ({ default: z("默认就用", k > 1 ? "use them by default" : "uses them by default"), switch: z("已经能用了", "can use them today"), nowallet: z("能用，但官方钱包不支持", k > 1 ? "have them, but not in the official wallet" : "has them, but not in the official wallet"),
+  const DID = (u, s, k) => ({ default: z("默认就用", k > 1 ? "use them by default" : "uses them by default"), switch: z("已经能用了", "can use them today"), stopped: z("主网停了，现在用不了", k > 1 ? "cannot use them now, their mainnets have stopped" : "cannot use them now, its mainnet has stopped"), nowallet: z("能用，但官方钱包不支持", k > 1 ? "have them, but not in the official wallet" : "has them, but not in the official wallet"),
     notool: z("能用，但没查到官方工具", k > 1 ? "have them, but we found no official tool" : "has them, but we found no official tool"), sdk: z("能用，但官方工具只有开发包", k > 1 ? "have them, but the official tool is for developers" : "has them, but the official tool is for developers"), test: z("还在测试", k > 1 ? "are still testing" : "is still testing"), pre: z("主网还没上线", k > 1 ? "have not launched" : "has not launched") })[u]
     || [z(k > 1 ? "都还没有计划" : "还没有计划", k > 1 ? "have no public plan" : "has no public plan"), z(k > 1 ? "都还在研究" : "还在研究", k > 1 ? "are still studying them" : "is still studying them"), z(k > 1 ? "都还在提案" : "还在提案", k > 1 ? "are at the proposal step" : "is at the proposal step")][s];
   function did(cs) {
@@ -174,15 +178,16 @@ const PQSay = (() => {
   /* what stands between the holders and a network that already takes the signatures */
   const LACK = (c) => c.u === "nowallet" ? z(`${nm(c)}官方钱包不支持`, `not in ${nm(c)}'s official wallet`) : z(`${nm(c)}没查到官方工具`, `no official tool found on ${nm(c)}`);
   function compare(cs) {
+    const off = (c) => c.u === "stopped"; /* it has them, and its mainnet makes no blocks */
     const ok = cs.filter(can), hf = cs.filter(half), no = cs.filter((c) => !can(c) && !half(c)), N = cs.length; let h;
     if (N === 1) { /* one chain left on the timeline: named, not "None of these 1" */
       const a = nm(cs[0]);
-      h = ok.length ? z(`${a}\n[今天能用]抗量子签名`, `${a}: [yes], quantum-resistant signatures can be used today`) : hf.length ? z(`${a}\n网络支持抗量子签名\n[但${cs[0].u === "nowallet" ? "官方钱包不支持" : "没查到官方工具"}]`, `Quantum-resistant signatures: [${LACK(cs[0])}]`) : z(`${a}\n[还用不上]抗量子签名`, `${a} [has no] quantum-resistant signatures yet`);
+      h = ok.length ? z(`${a}\n[今天能用]抗量子签名`, `${a}: [yes], quantum-resistant signatures can be used today`) : hf.length ? z(`${a}\n网络支持抗量子签名\n[但${cs[0].u === "nowallet" ? "官方钱包不支持" : "没查到官方工具"}]`, `Quantum-resistant signatures: [${LACK(cs[0])}]`) : z(`${a}\n[还用不上]抗量子签名`, off(cs[0]) ? `${a}: [mainnet has stopped], quantum-resistant signatures cannot be used now` : `${a} [has no] quantum-resistant signatures yet`);
     } else if (N === 2) {
       const [a, b] = cs.map(nm), pair = z(`${a}和${b}`, `${a} and ${b}`);
       if (ok.length === 2) h = z(`${pair}的主网\n[都能用]抗量子签名`, `${pair}: [both offer] quantum-resistant signatures on mainnet`);
-      else if (no.length === 2) h = z(`${pair}的主网\n[都还用不上]抗量子签名`, `${pair}: [neither] has quantum-resistant signatures on mainnet yet`);
-      else if (ok.length && no.length) h = z(`[${nm(ok[0])}主网能用]抗量子签名\n${nm(no[0])}主网还没有`, `Quantum-resistant signatures on mainnet: [yes on ${nm(ok[0])}], not yet on ${nm(no[0])}`);
+      else if (no.length === 2) h = z(`${pair}的主网\n[都还用不上]抗量子签名`, no.some(off) ? `${pair}: [neither] can use quantum-resistant signatures on mainnet now` : `${pair}: [neither] has quantum-resistant signatures on mainnet yet`);
+      else if (ok.length && no.length) h = z(`[${nm(ok[0])}主网能用]抗量子签名\n${nm(no[0])}主网${off(no[0]) ? "停了" : "还没有"}`, `Quantum-resistant signatures on mainnet: [yes on ${nm(ok[0])}], ${off(no[0]) ? `not now on ${nm(no[0])}, which has stopped` : `not yet on ${nm(no[0])}`}`);
       else if (hf.length === 2) h = hf.every((c) => c.u === "nowallet") ? z(`${pair}\n网络支持抗量子签名\n[但官方钱包都不支持]`, `${pair}: the networks are ready, [the official wallets are not]`) : z(`${pair}\n网络支持抗量子签名\n[但没查到官方工具]`, `${pair}: the networks are ready, but [we found no official tool]`);
       else if (ok.length) h = z(`[${nm(ok[0])}主网能用]抗量子签名\n${LACK(hf[0])}`, `Quantum-resistant signatures on mainnet: [yes on ${nm(ok[0])}], ${LACK(hf[0])}`);
       else h = z(`抗量子签名，[${LACK(hf[0])}]\n${nm(no[0])}还用不上`, `Quantum-resistant signatures: [${LACK(hf[0])}], nothing live on ${nm(no[0])}`);
@@ -190,11 +195,11 @@ const PQSay = (() => {
       /* 0.7.46: one or two are named, and it says mainnet; "2 of these 4" sent the reader to the rows below to find out which */
       : ok.length <= 2 && ok.length ? ((w, opt) => z(`[${w}]的主网\n${opt ? "可以选用" : "能用"}抗量子签名`, opt ? `[${w}] let${ok.length === 1 ? "s" : ""} holders opt in to quantum-resistant signatures on mainnet` : `[${w}] offer${ok.length === 1 ? "s" : ""} quantum-resistant signatures on mainnet`))(join(ok.map(nm)), ok.every((c) => c.u !== "default"))
       : ok.length ? z(`这 ${N} 条链里，[${ok.length} 条]的主网\n能用抗量子签名`, `[${ok.length} of these ${N}] offer quantum-resistant signatures on mainnet`)
-        : hf.length ? z(`这 ${N} 条链，抗量子签名\n[都没查到官方工具能用]`, `Quantum-resistant signatures: [no official tool] found on any of these ${N}`) : z(`这 ${N} 条链的主网\n[都还用不上]抗量子签名`, `[None of these ${N}] has quantum-resistant signatures on mainnet yet`);
+        : hf.length ? z(`这 ${N} 条链，抗量子签名\n[都没查到官方工具能用]`, `Quantum-resistant signatures: [no official tool] found on any of these ${N}`) : z(`这 ${N} 条链的主网\n[都还用不上]抗量子签名`, no.some(off) ? `[None of these ${N}] can use quantum-resistant signatures on mainnet now` : `[None of these ${N}] has quantum-resistant signatures on mainnet yet`);
     const o = { tone: "v", h, fig: onSteps(cs), t: did(cs), t2: `${isZh() ? h.replace(/[[\]]/g, "").replace(/([^，])\n(?=\S)/, N === 2 ? "$1，" : "$1").replace(/\n/g, "") : plain(h)}${z("。", ".")}`, q: z(N === 2 ? "两条链的抗量子进度，并排看：" : `${N} 条链的抗量子进度，并排看：`, "What each one still lacks, side by side:") };
     /* hook: who is ahead; value: where each one stands in plain words; end: add your own */
     const WHERE = [z("还没有计划", "no public plan yet"), z("还在研究", "still studying it"), z("还在提案，没上线", "a proposal, not live"), z("只在测试网上", "on a testnet only"), z("能用，要自己开启", "live, but you turn it on yourself"), z("默认就用", "on by default")];
-    const where = (c) => (can(c) ? (c.u === "default" ? WHERE[5] : WHERE[4]) : half(c) ? (c.u === "nowallet" ? z("网络支持，官方钱包不支持", "the network accepts them, the official wallet does not") : z("网络支持，没查到官方工具", "the network accepts them, no official tool found")) : c.u === "pre" ? z("主网还没上线", "mainnet not launched") : c.s === 3 && c.tk ? z(`只在${c.tk}上`, `on ${c.tk} only`) : c.s === 2 && c.cc ? z("合约能验证，还不能用来转账", "contracts can check them, transfers can't use them") : WHERE[Math.min(c.s, 3)]);
+    const where = (c) => (can(c) ? (c.u === "default" ? WHERE[5] : WHERE[4]) : half(c) ? (c.u === "nowallet" ? z("网络支持，官方钱包不支持", "the network accepts them, the official wallet does not") : z("网络支持，没查到官方工具", "the network accepts them, no official tool found")) : off(c) ? z("主网停了，现在用不了", "its mainnet has stopped, so not now") : c.u === "pre" ? z("主网还没上线", "mainnet not launched") : c.s === 3 && c.tk ? z(`只在${c.tk}上`, `on ${c.tk} only`) : c.s === 2 && c.cc ? z("合约能验证，还不能用来转账", "contracts can check them, transfers can't use them") : WHERE[Math.min(c.s, 3)]);
     o.pl = { h: o.t2, m: [cs.slice(0, 4).map((c) => `${nm(c)}${z("", ": ")}${where(c)}`).join(z("；", "; ")) + z("。", ".")], e: N === 2 ? z("你的币呢？加进来比一比。", "And your coin? Add it and compare.") : z("你的币呢？也加进来比一比。", "And your coin? Add it to the comparison.") };
     return o;
   }
