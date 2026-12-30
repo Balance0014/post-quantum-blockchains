@@ -2,6 +2,12 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.59 — December 30, 2026
+
+Data only. Waves moves from stage 1 to 3: its public testnet switched on ML-DSA checks for account scripts on 30 December.
+
+- Waves: on Testnet, an account can install a script that requires an ML-DSA-44, 65 or 87 signature for transfers. No transfer signed this way has been read yet. Mainnet has none.
+
 ## 0.7.58 — December 30, 2026
 
 Data only. Injective, Zano and Hyperliquid move to stage 3: post-quantum signatures can be tried on their public testnets. Mainnet has none of them yet.

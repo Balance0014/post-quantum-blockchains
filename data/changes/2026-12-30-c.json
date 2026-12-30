@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-30",
+ "kind": "corrections",
+ "version": "0.7.59",
+ "title": {
+  "en": "Waves moves to stage 3: ML-DSA checks are on in its public testnet",
+  "zh": "Waves 升到第 3 阶段：公开测试网启用了 ML-DSA 验签"
+ },
+ "about": "The feature status was read from the Testnet node on 30 December 2026, after block 4,398,000.",
+ "chains": [
+  {
+   "chain": "waves",
+   "short": {
+    "en": "stage 1 → 3",
+    "zh": "阶段 1 → 3"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "1 → 3: on 30 December Waves Testnet switched on ML-DSA checks for account scripts, so an account there can require such a signature for transfers. We have not read a transfer signed this way yet. Mainnet has none.",
+     "zh": "1 → 3：Waves 测试网 12 月 30 日启用了账户脚本的 ML-DSA 验签，那里的账户可以要求转账带这种签名。我们还没读到这样签的转账。主网没有。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 30 December 2026: feature 27 takes effect on Testnet at block 4,398,000 (05:41 UTC).",
+     "zh": "新增 2026-12-30：第 27 号功能在测试网第 4,398,000 个区块启用（05:41 UTC）。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 30 Dec 2026.",
+     "zh": "现为 2026-12-30。"
+    }
+   ]
+  }
+ ]
+}
