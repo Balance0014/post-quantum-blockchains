@@ -466,7 +466,7 @@ const UI = {
     fx_add: "A chain is missing", fx_add_d: "Name it and link its code, its network and the post-quantum work it has live or planned.", fx_add_b: "Submit a chain",
     fx_fix: "A stage or a fact is wrong", fx_fix_d: "Say what should change and link the primary source: code at a fixed version, a release, on-chain data or the proposal itself.", fx_fix_b: "Report an error",
     fx_rules: "What counts as evidence", fx_rules_l: ["Running code, on-chain parameters and proposals in a project's own proposal process set a stage.", "A project's own statement alone reaches stage 1 at most.", "Media articles and posts are leads, not evidence.", "When we change a stage, the change and its source go on the chain's page and into the change log."],
-    share: "Share", sh_page: "Share", sh_to: "Share to", sh_more: "More…", sh_link: "Text and link", sh_img_alt: "The image that goes out with your share", sh_save: "Save image", sh_copy_l: "Copy link", sh_style: "Change style", sh_board: "Progress board", sh_text: "Ready-made text", sh_hold: "Press and hold the image to save it.", pic_again: "Ready. Press again to save.", sh_close: "Close", sh_wait: "Drawing the image…", sh_load: "Loading the image…", sh_fail: "The image could not be drawn. Reload the page to try again.", sh_off: "You are offline. The image will appear when you are connected again.", mk_fail: "The image could not be drawn. Change anything above to try again, or reload the page.", sh_saved: "Saved",  sh_paste: "Text copied: paste it into your LinkedIn post", sh_dl: "Download", crd_v: (v) => `data v${v}`, crd_id: "ID", cite_b: "Copy citation", cite_one: "One line", cite_pop: "Copy a citation",
+    share: "Share", sh_page: "Share", sh_to: "Share to", sh_more: "More…", sh_link: "Text and link", sh_img_alt: "The image that goes out with your share", sh_save: "Save image", sh_copy_l: "Copy link", sh_style: "Change style", sh_board: "Make an image", sh_text: "Ready-made text", sh_hold: "Press and hold the image to save it.", pic_again: "Ready. Press again to save.", sh_close: "Close", sh_wait: "Drawing the image…", sh_load: "Loading the image…", sh_fail: "The image could not be drawn. Reload the page to try again.", sh_off: "You are offline. The image will appear when you are connected again.", mk_fail: "The image could not be drawn. Change anything above to try again, or reload the page.", sh_saved: "Saved",  sh_paste: "Text copied: paste it into your LinkedIn post", sh_dl: "Download", crd_v: (v) => `data v${v}`, crd_id: "ID", cite_b: "Copy citation", cite_one: "One line", cite_pop: "Copy a citation",
     cite_line: (u, d, v) => `Data: Post-Quantum Blockchains (${u}) · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014), data checked ${d}, data version ${v}.`,
     shot_l1: "Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · @balance0014", shot_l2: (d, v, id) => `Data as of ${d} · Free to quote with attribution`,
     card_l1: (nm, s, sn) => [nm, `: stage ${s} · ${sn}`], card_l2: (d) => `Data checked ${d} · github.com/Balance0014/post-quantum-blockchains`, card_id: "Chart",
@@ -884,7 +884,7 @@ const UI = {
     fx_add: "漏了一条链", fx_add_d: "写上名字，附上它的代码、网络，和已经上线或计划中的抗量子功能。", fx_add_b: "申请收录",
     fx_fix: "阶段或事实写错了", fx_fix_d: "写清哪里该改，附上原始出处：固定版本的代码、版本发布、链上数据或提案原文。", fx_fix_b: "提交纠错",
     fx_rules: "什么算证据", fx_rules_l: ["在跑的代码、链上参数、项目自己提案流程里的提案，才能评定阶段。", "只有项目方自己的说法，最多到阶段 1。", "媒体文章和帖子只当线索，不当证据。", "调整阶段时，改动和出处都写在链页上，并记进更新记录。"],
-    share: "分享", sh_page: "分享", sh_to: "分享到", sh_more: "更多…", sh_link: "文字和链接", sh_img_alt: "随这次分享发出的图片", sh_save: "保存图片", sh_copy_l: "复制链接", sh_style: "改样式", sh_board: "进度榜", sh_text: "现成的文字", sh_hold: "长按图片即可保存。", pic_again: "图备好了，再点一次保存。", sh_close: "关闭", sh_wait: "正在画图…", sh_load: "图片加载中…", sh_fail: "图没画出来。刷新页面再试一次。", sh_off: "现在没有网络，连上后图会自动出来。", mk_fail: "图没画出来。改一下上面任何一项再试，或刷新页面。", sh_saved: "已保存",  sh_paste: "文字已复制，粘贴到领英帖子里", sh_dl: "下载", crd_v: (v) => `数据版本 v${v}`, crd_id: "编号", cite_b: "复制引用", cite_one: "一句话", cite_pop: "复制引用",
+    share: "分享", sh_page: "分享", sh_to: "分享到", sh_more: "更多…", sh_link: "文字和链接", sh_img_alt: "随这次分享发出的图片", sh_save: "保存图片", sh_copy_l: "复制链接", sh_style: "改样式", sh_board: "做一张图", sh_text: "现成的文字", sh_hold: "长按图片即可保存。", pic_again: "图备好了，再点一次保存。", sh_close: "关闭", sh_wait: "正在画图…", sh_load: "图片加载中…", sh_fail: "图没画出来。刷新页面再试一次。", sh_off: "现在没有网络，连上后图会自动出来。", mk_fail: "图没画出来。改一下上面任何一项再试，或刷新页面。", sh_saved: "已保存",  sh_paste: "文字已复制，粘贴到领英帖子里", sh_dl: "下载", crd_v: (v) => `数据版本 v${v}`, crd_id: "编号", cite_b: "复制引用", cite_one: "一句话", cite_pop: "复制引用",
     cite_line: (u, d, v) => `出处：抗量子区块链进度表（${u}） · github.com/Balance0014/post-quantum-blockchains · 作者 @balance0014（x.com/balance0014），数据核对日期：${d}，数据版本 ${v}。`,
     shot_l1: "抗量子区块链进度表 · github.com/Balance0014/post-quantum-blockchains · @balance0014", shot_l2: (d, v, id) => `数据截至 ${d} · 引用注明出处即可`,
     card_l1: (nm, s, sn) => [nm, `：阶段 ${s} · ${sn}`], card_l2: (d) => `数据核对 ${d} · github.com/Balance0014/post-quantum-blockchains`, card_id: "图号",
@@ -2039,6 +2039,10 @@ if (!PRE) document.addEventListener("click", (e) => {
    next deadline, say) is not a choice. "quiet" (a chain page's "Show N more") only keeps the address in step, no entry */
 /* a # part that is not valid percent-encoding (a typed "%") is read as written instead of throwing */
 const decHash = (h) => { try { return decodeURIComponent(h); } catch { return h; } };
+/* a link that carries a chart's choice opens at that chart, held there while the page settles, until the reader moves it */
+function showAt(el) { if (PLACE.pending) return; let quit = false; const stop = () => { quit = true; }, go = () => { if (!quit) el.scrollIntoView({ block: "start", behavior: "instant" }); };
+  ["wheel", "touchstart", "keydown", "pointerdown"].forEach((k) => addEventListener(k, stop, { capture: true, passive: true, once: true }));
+  requestAnimationFrame(go); if (document.fonts) document.fonts.ready.then(() => requestAnimationFrame(go)); setTimeout(stop, 1700); }
 const VSTEP = {
   q: () => new URLSearchParams(location.hash.startsWith("#v?") ? location.hash.slice(3) : ""),
   get: (k) => VSTEP.q().get(k),
@@ -2541,6 +2545,8 @@ function shareFile(p, im) {
   p._file = null;
   if (navigator.canShare && navigator.share && matchMedia("(pointer: coarse)").matches) picGet(im.src, `${p.dataset.fn}.png`, () => blobAt(im.src)).p.then((f) => { p._file = f; }).catch(() => {});
 }
+/* a chart drawn here for the panel is drawn by day for a reader who has the page by day (0.7.60); the card a link shows elsewhere is always the dark one */
+const byDay = () => (PRE || isDark() ? {} : { theme: "light" });
 /* a panel that depends on the page's state is written again as it opens */
 function shareFill(p, o) {
   const say = o.say || pageSay();
@@ -3750,7 +3756,7 @@ function renderHome() {
     const yr = e.target.closest("[data-yr]");
     if (yr) { pickList(yr, "[data-yr]", document.getElementById("yr-list"), () => yrList(yr.dataset.yr)); return; }
     const a = e.target.closest(".anchor");
-    if (a) { const id = a.dataset.anchor, qs = id === "chains" ? stateQS() : ""; const hash = "#" + id + (qs ? "?" + qs : ""); history.replaceState(history.state, "", hash); TIP.copy(a, location.origin + location.pathname + hash, L("link_copied")); return; }
+    if (a) { const id = a.dataset.anchor, qs = id === "chains" ? stateQS() : ""; const hash = "#" + id + (qs ? "?" + qs : ""); if (id === "chains" || !/^#(chains|v)\?/.test(location.hash)) history.replaceState(history.state, "", hash); /* 0.7.60: the filters and the order in the address stay: only the link copied is the section's */ TIP.copy(a, location.origin + location.pathname + hash, L("link_copied")); return; }
     /* "Show all" expands in place; "Show fewer" folds the list and returns the reader to where they opened it */
     if (e.target.closest("#showall button")) {
       if (!expanded) { expanded = true; openY = document.querySelector("#showall button").getBoundingClientRect().top; const nv = [...document.querySelectorAll(".ledger tr.row")].filter((r) => r.getClientRects().length).length; renderTable(true); const r = document.querySelectorAll(".ledger tr.row")[nv]; /* the first row the cut had hidden */ if (r) r.querySelector("a").focus({ preventScroll: true }); }
@@ -4690,7 +4696,7 @@ function renderData() {
   chrome("data");
   const pick = [...D.pick].sort((a, b) => (a.rank || 9999) - (b.rank || 9999) || a.name.localeCompare(b.name));
   const first = pick[0], o = D.origin + D.base;
-  const file = (n, sub) => `<a class="file" href="${D.base}${n.endsWith(".txt") ? "" : "data/"}${n}"><span class="fn mono">${n}</span><span class="fs">${esc(sub)}</span></a>`;
+  const file = (n, sub) => `<a class="file" href="${n.endsWith(".txt") ? (lang === "zh" ? D.base + "zh/" : D.base) /* 0.7.60: the same file as the card above links */ : D.base + "data/"}${n}"><span class="fn mono">${n}</span><span class="fs">${esc(sub)}</span></a>`;
   /* a URL as a copyable block: a break may fall only after a "/", each segment (hyphens and all) stays whole, and the copied text is the plain URL */
   const urlCell = (u, k) => `<span class="urlbox"><span class="verb mono" translate="no">GET</span><code class="mono url" id="u-${k}">${((m) => (m ? [m[1], ...m[2].split("/")] : u.split("/")))(u.match(/^(https?:\/\/[^/]+)\/(.*)$/)).map((seg, i, a) => `<span class="useg">${esc(seg)}</span>${i < a.length - 1 ? "/<wbr>" : ""}`).join("")}</code><button type="button" class="btn sm" data-copy="u-${k}">${esc(L("copy"))}</button></span>`;
   const rows = (cols, rs, urls) => `<div class="scalebox"><table class="scale"><thead><tr>${cols.map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${rs.map(([a, b], k) => `<tr><td data-l="${esc(cols[0])}">${urls ? urlCell(a, k) : `<code class="mono">${esc(a)}</code>`}</td><td data-l="${esc(cols[1])}">${esc(b).replace(/`([^`]+)`/g, "<code>$1</code>")}</td></tr>`).join("")}</tbody></table></div>`;
@@ -5575,7 +5581,8 @@ function attFactsOf(done, run, range, gran, win) {
 const attLink = (range, win, log) => { const q = range === "1y" ? [] : range ? [`range=${range}`] : win && win.length === 2 ? [`win=${win[0]}_${win[1]}`] : []; if (log) q.push("log=true"); return `${D.site_url}attention/${q.length ? "#v?" + q.join("&") : ""}`; };
 /* o: rs the rows drawn, g their interval (d, w, m), range the preset's name or "" for a window of the reader's own, win its two days */
 const attShareOpts = (o) => { const done = o.rs.filter((r) => r[5]), last = o.rs[o.rs.length - 1], run = last && !last[5] ? last : null, f = attFactsOf(done, run, o.range || "win", o.g, o.win);
-  return { id: "att", date: D.asof, url: attLink(o.range, o.win, o.log), say: PQSay.of(f).post, job: { kind: "attention", size: "og", path: "attention/", f }, make: `k=attention&r=${o.range || "2y"}&i=${o.g === "m" ? "m" : "w"}`, fn: `post-quantum-attention-${o.range || "window"}-${o.g}${lang === "zh" ? "-zh" : ""}`, ms: "attention" }; };
+  if (o.log) f.log = 1;
+  return { id: "att", date: D.asof, url: attLink(o.range, o.win, o.log), say: PQSay.of(f).post, job: { kind: "attention", size: "og", path: "attention/", ...byDay(), f }, make: `k=attention&r=${o.range || "2y"}&i=${o.g === "m" ? "m" : "w"}`, fn: `post-quantum-attention-${o.range || "window"}-${o.g}${lang === "zh" ? "-zh" : ""}`, ms: "attention" }; };
 /* a saved chart: the colors resolved (a file has no page styles), a background, and two bottom lines: what is counted, for the interval drawn (day, week or month), and whose it is */
 function attSave(kind, rows, log, gran = "w", l7 = false, from = null) {
   const cs = getComputedStyle(document.documentElement), res = (s) => s.replace(/var\((--[a-z0-9-]+)\)/g, (_, v) => (cs.getPropertyValue(v).trim() || "#888").replace(/"/g, "'"));
@@ -5641,9 +5648,7 @@ function renderMilestones() {
   VSTEP.bind("rng", "y2", (v) => { const b = document.querySelector(`#app [data-rng="${CSS.escape(v)}"]`); if (b && b.getAttribute("aria-pressed") !== "true") b.click(); });
   /* 0.7.59: a link shared from the chart in another range opens at the chart, unfolded, not at the top of the page */
   if (VSTEP.get("rng") && !PLACE.pending) { const f = document.getElementById("fig-months"), b = f.querySelector(".mf-b"); f.classList.add("open"); if (b) b.setAttribute("aria-expanded", "true");
-    let quit = false; const stop = () => { quit = true; }, go = () => { if (!quit) f.scrollIntoView({ block: "start", behavior: "instant" }); };
-    ["wheel", "touchstart", "keydown", "pointerdown"].forEach((k) => addEventListener(k, stop, { capture: true, passive: true, once: true }));
-    requestAnimationFrame(go); if (document.fonts) document.fonts.ready.then(() => requestAnimationFrame(go)); setTimeout(stop, 1700); }
+    showAt(f); }
 }
 /* ---------- signature size scatter (P108): public-key bytes vs signature bytes ---------- */
 const SZ_COL = { "lattice-based": "#2866b2", "hash-based": "#b84d21", multivariate: "#157952", classical: "#69647b" };
@@ -5658,7 +5663,7 @@ function scatterSection() {
   const S = D.scatter; if (!S) return "";
   const share = "designers/share/sizes/", plot = scatterSVG("main");
   return `<section class="sigsz" id="sig-sizes" aria-labelledby="sig-sizes-h">
-    <div class="sigsz-h"><h2 id="sig-sizes-h">${esc(L("sz_h"))}</h2>${shareMenu({ id: "sig-sizes", ico: L("share") + CO() + L("sz_h"), say: PQSay.of({ t: "scatter", n: S.n_plotted }).post, url: `${D.site_url}${share}`, date: D.asof, card: ogOf(`${D.site_url}${share}`), imageError: true, fn: "post-quantum-signature-sizes" + (lang === "zh" ? "-zh" : "") })}</div>
+    <div class="sigsz-h"><h2 id="sig-sizes-h">${esc(L("sz_h"))}</h2>${shareMenu(scatterShare("main", true))}</div>
     <div class="sigsz-tog" role="group" aria-label="${esc(L("sz_h"))}">
       <button type="button" class="btn sm" data-sigszm="main" aria-pressed="true">${esc(L("sz_btn")(L("sz_main"), S.groups.main.n))}</button>
       <button type="button" class="btn sm" data-sigszm="all" aria-pressed="false">${esc(L("sz_btn")(L("sz_all"), S.groups.all.n))}</button>
@@ -5694,6 +5699,10 @@ function scatterCount(p, mode) {
   if (mode === "main") return p.n_main;
   return p.n_all;
 }
+/* the same in share.py scatter_facts: the picture and the link of the group picked (0.7.60) */
+const scatterFacts = (mode) => ({ t: "scatter", n: D.scatter.groups[mode].drawn, ...(mode === "main" ? { m: "main" } : {}), pts: scatterPoints(mode).map((p) => ({ id: p.id, name: p.name, fam: p.family, pk: p.pk, sig: p.sig, n: scatterCount(p, mode), ids: (mode === "main" ? ["mainnet"] : ["mainnet", "verify", "proposal", "testnet"]).flatMap((k) => p.chains[k]) })) });
+const scatterShare = (mode, card) => { const path = `designers/share/sizes${mode === "all" ? "-all" : ""}/`, f = scatterFacts(mode), url = D.site_url + path;
+  return { id: "sig-sizes", ico: L("share") + CO() + L("sz_h"), say: PQSay.of(f).post, url, date: D.asof, ...(card ? { card: ogOf(url), imageError: true } : { job: { kind: "scatter", size: "og", path, ...byDay(), f } }), fn: `post-quantum-signature-sizes${mode === "all" ? "-all" : ""}${lang === "zh" ? "-zh" : ""}` }; };
 const scatterPoints = (mode) => D.scatter.points.filter((p) => scatterCount(p, mode) > 0 || p.ref || p.family === "classical");
 /* 0.7.25: the picker's points grouped by family (the legend's order and words), by name inside each */
 const scatterChoices = (mode, family = "") => { const ps = scatterPoints(mode).filter((p) => !family || p.family === family);
@@ -5918,6 +5927,8 @@ function bindScatter() {
   };
   if (phone() && !location.hash.startsWith("#v?")) render("");
   VSTEP.bind("sizes", "main", restore);
+  SHARE_LIVE["sh-sig-sizes"] = () => scatterShare(mode);
+  if (VSTEP.get("sizes") && !locked) showAt(document.getElementById("sig-sizes")); /* a link to the group "All" opens at the chart */
   /* B5: a link to one dot (#v?point=…) opens at the chart, its card open, not at the top of the page */
   /* 0.7.26 (独立验收 #3): kept in place while the page settles (fonts, lazily drawn sections above), until the reader scrolls or
      touches; on a phone the chosen dot sits in the space above the sheet, so the sheet covers the chart's lower part, not other text */
@@ -6981,15 +6992,18 @@ function viewIndex() {
    No chain left: the home view again, never a list of nothing */
 function tableShareOpts() {
   const on = KEYS.filter((k) => state[k] != null), q = state.q.trim(), rows = filtered(), n = rows.length, url = tableShareURL(), o = { id: "tb", date: D.asof, url };
-  if (!n || (!on.length && !q)) return { ...o, url: D.site_url, make: "k=overview&s=top20", card: ogOf(D.site_url) };
+  if (!n || (!on.length && !q)) return { ...o, url: SORTED() ? url : D.site_url, make: "k=overview&s=top20", card: ogOf(D.site_url) };
   const make = `k=overview&s=pick&c=${PQSay.shownIds(rows.map((c) => c.id), 40).join(",")}`;
-  if (on.length === 1 && !q) { const k = on[0], f = { t: "view", slug: VIEW_SLUG(k, state[k]), n, N: D.chain_count, ...(n === 1 ? { c: mini(rows[0]) } : {}) }; return { ...o, make, card: ogOf(url), say: PQSay.of(f).post }; }
+  if (on.length === 1 && !q) { const k = on[0], f = { t: "view", slug: VIEW_SLUG(k, state[k]), n, N: D.chain_count, ...(n === 1 ? { c: mini(rows[0]) } : {}) }; return { ...o, make, card: ogOf(D.site_url + viewPath(k, state[k])), say: PQSay.of(f).post }; }
   const f = { ...listFacts(rows), fig: { k: "grid", ids: PQSay.shownIds(rows.map((c) => c.id), 20), all: n, on: rows.filter((c) => c.stage >= 4).map((c) => c.id) } };
   return { ...o, make, job: { kind: "view", size: "og", path: "view/", f }, say: PQSay.of(f).post };
 }
 SHARE_LIVE["sh-tb"] = tableShareOpts;
-/* where a filtered table is shared from: its own view page when one filter is on, else /view/?… with the filters as a query */
+/* where a filtered table is shared from: its own view page when one filter is on, else /view/?… with the filters as a query. 0.7.60: a list the reader
+   put in another order is shared as the list itself, filters and order (those pages have an order of their own, and the order was lost on the way) */
+const SORTED = () => state.sort !== "default";
 function tableShareURL() {
+  if (SORTED()) return `${D.site_url}#chains?${stateQS().replace(/&?all=1$/, "")}`;
   const on = KEYS.filter((k) => state[k] != null);
   if (on.length === 1 && !state.q.trim()) return D.site_url + viewPath(on[0], state[on[0]]);
   const qs = stateQS(); return D.site_url + (qs ? "view/?" + qs : "");
@@ -7141,6 +7155,8 @@ function cmpSummary(skip = []) {
     <tbody>${cs.map((c) => `<tr${skip.includes(c.id) ? " hidden" : ""}><th scope="row"><a href="${chainURL(c.id)}">${chainIcon(c, 24)}${esc(name(c))}</a></th><td data-l="${esc(L("c_stage"))}">${badgeTerm(c.stage)}</td><td data-l="${esc(L("c_use"))}"><b class="cmp-use u${c.stage >= 4 ? "y" : c.stage === 3 ? "m" : "n"}">${esc(FACT.lead(c))}</b></td><td data-l="${esc(L("c_goal"))}">${cmpGoal(c)}</td></tr>`).join("")}</tbody></table></div>
     <details class="dsc cmp-more"><summary>${esc(L("cmp_pairs"))}${ICON_CHEV}</summary><p class="cmp-pairs">${pairs.map(([a, b]) => `<a href="${href(`compare/${a.id}-vs-${b.id}/`)}">${chainLab(a)}${lang === "zh" ? "&nbsp;对比&nbsp;" : "&nbsp;vs&nbsp;"}${chainLab(b)}</a>`).join(" ")}</p></details></section>`;
 }
+/* the address printed on a comparison's picture: the pair's own page when it has one, else these chains (0.7.60: it was /compare/, which opens the example) */
+const cmpPath = (ids) => { const t = top20().map((c) => c.id); /* 0.7.46: the page of a pair is named in the order of rank, whichever coin was picked first */ return ids.length === 2 && ids.every((id) => t.includes(id)) ? `compare/${t.filter((id) => ids.includes(id)).join("-vs-")}/` : `compare/?c=${ids.map(mkShort.of).join(",")}`; };
 function renderCompare() {
   chrome("compare");
   /* no chains in the address (not even "?c="): Bitcoin, Ethereum and Solana as an example, marked so; it is not written into the address until the reader changes something */
@@ -7178,7 +7194,7 @@ function renderCompare() {
   put("app", () => `<div class="page cmpp">
     ${D.pick ? `<div class="crumb"><a href="${href("")}#chains">← ${esc(L("vw_back"))}</a></div>` : ""}
     <header class="dhead"><h1>${esc(title)}</h1><p class="vw-d" data-desc>${esc(D.pick && cs.length === 2 ? L("cmp_pair_d")(cs[0], cs[1]) : L("cmp_lede"))}</p>
-      <div class="pg-share">${shareMenu({ id: "cmp", label: L("sh_page"), url, date: D.asof, make: cs.length >= 2 && !ex ? `k=compare&s=pick&c=${ids.join(",")}` : "", ...(D.pick || ex || cs.length < 2 ? { card: ogOf(D.pick ? url : D.site_url + "compare/") } : { job: { kind: "compare", size: "og", path: "compare/", f: { t: "cmp", cs: cs.map(mini) } }, fn: "post-quantum-compare" + (lang === "zh" ? "-zh" : "") }), say: D.pick || ex || cs.length < 2 ? undefined : PQSay.of({ t: "cmp", cs: cs.map(mini) }).post })}${chg}</div></header>
+      <div class="pg-share">${!ex && cs.length < 2 ? "" /* 0.7.60: one chain is no comparison yet; its link opened the example of three */ : shareMenu({ id: "cmp", label: L("sh_page"), url, date: D.asof, make: cs.length >= 2 && !ex ? `k=compare&s=pick&c=${ids.join(",")}` : "", ...(D.pick || ex || cs.length < 2 ? { card: ogOf(D.pick ? url : D.site_url + "compare/") } : { job: { kind: "compare", size: "og", path: cmpPath(ids), f: { t: "cmp", cs: cs.map(mini) } }, fn: "post-quantum-compare" + (lang === "zh" ? "-zh" : "") }), say: D.pick || ex || cs.length < 2 ? undefined : PQSay.of({ t: "cmp", cs: cs.map(mini) }).post })}${chg}</div></header>
     ${picker}${table}
     <p class="note-small">${esc(L("cmp_note"))}${SEP(L("cmp_note"))}<a href="${href("fix/")}">${esc(L("fx_title"))}${SEP(L("fx_title"))}→</a></p>
   </div>`);
@@ -7336,7 +7352,7 @@ function mkLanding(st) {
   if (st.k === "designer") return `${D.site_url}designers/${st.p}/`;
   if (st.k === "attention") return attLink(st.r);
   if (st.k === "eco" || st.k === "board") return D.site_url; /* the home page, where the table of every chain is */
-  if (st.k === "compare" || st.k === "steps") { const t = top20().map((c) => c.id); /* 0.7.46: the page of a pair is named in the order of rank, whichever coin was picked first */ return st.c.length === 2 && st.c.every((id) => t.includes(id)) ? `${D.site_url}compare/${t.filter((id) => st.c.includes(id)).join("-vs-")}/` : `${D.site_url}compare/?c=${st.c.map(mkShort.of).join(",")}`; }
+  if (st.k === "compare" || st.k === "steps") return D.site_url + cmpPath(st.c);
   if (st.s === "top20") return D.site_url + "view/top-20/";
   if (st.s === "native") return D.site_url + "view/cat-native/";
   /* the picked chains' own overview, at its shortest address (专页 12-10: a card never sends the viewer to the maker) */

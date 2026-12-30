@@ -14,17 +14,31 @@ const open = async (page, id) => {
   const got = await p.evaluate((e) => ({ img: e.querySelector('.sp-img img').src, dl: [...e.querySelectorAll('.sp-dl a')].map((a) => a.href), url: e.querySelector('[data-shu]').dataset.shu }));
   await page.keyboard.press('Escape'); return got;
 };
-const CHARTS = [['', ['fig-stages', 'fig-years', 'fig-algo']], ['milestones/', ['fig-since', 'fig-months']]];
+// 0.7.60: the charts are found, not listed: every page of the sitemap (one of each kind) is read, and every Share button on it is a chart's unless it
+// stands in LINK. Those give the card of a link, which is dark for everybody, as the one the reader's friend will see. A chart that comes later is in.
+const LINK = ['page', 'tb', 'cmp', 'chain', 'view'];
 
-for (const [p, ids] of CHARTS) test(`${p || 'home'}: a chart's picture is dark by night and light by day`, async ({ page, u }) => {
-  await page.goto(u(p)); await expect(page.locator('html')).toHaveAttribute('data-app', 'ready');
-  for (const theme of ['dark', 'light']) {
-    if (await page.locator('html').getAttribute('data-theme') !== theme) await page.locator('#theme').evaluate((b) => b.click());
-    for (const id of ids) {
-      const g = await open(page, id);
-      for (const src of [g.img, g.dl.find((h) => h.endsWith('.png')), g.dl.find((h) => h.endsWith('.svg'))]) {
-        const l = await luma(page, src);
-        if (theme === 'dark') expect(l, `${id} by night: ${src}`).toBeLessThan(70); else expect(l, `${id} by day: ${src}`).toBeGreaterThan(200);
+test('Every chart with a Share button of its own: its picture is dark by night and light by day', async ({ page, u, request, lang }) => {
+  test.setTimeout(120_000);
+  const pre = lang === 'zh' ? 'zh/' : '', all = [...(await (await request.get('sitemap.xml')).text()).matchAll(/<loc>[^<]*?\/post-quantum-blockchains\/([^<]*)<\/loc>/g)].map((m) => m[1]);
+  const kinds = new Map();
+  for (const p of all.filter((x) => x.startsWith('zh/') === !!pre).map((x) => x.slice(pre.length))) { const k = p.split('/').length > 2 ? `${p.split('/')[0]}/*` : p; if (!kinds.has(k)) kinds.set(k, p); }
+  expect(kinds.size, 'the sitemap was read').toBeGreaterThan(15);
+  const at = [];
+  for (const p of kinds.values()) {
+    const ids = [...new Set([...(await (await request.get(u(p))).text()).matchAll(/class="share-b[^>]*aria-controls="sh-([\w-]+)"/g)].map((m) => m[1]))].filter((i) => !LINK.includes(i));
+    if (ids.length) at.push([p, ids]);
+  }
+  expect(at.flatMap(([, i]) => i).length, `charts found: ${JSON.stringify(at)}`).toBeGreaterThanOrEqual(7);
+  for (const [p, ids] of at) {
+    await page.goto(u(p)); await expect(page.locator('html')).toHaveAttribute('data-app', 'ready');
+    for (const theme of ['light', 'dark']) { // the last one is dark: the next page opens as this one was left
+      if (await page.locator('html').getAttribute('data-theme') !== theme) await page.locator('#theme').evaluate((b) => b.click());
+      for (const id of ids) {
+        await page.locator(`[aria-controls="sh-${id}"]`).evaluate((b) => b.click());
+        const pop = page.locator(`#sh-${id}`); await expect(pop.locator('.sp-img'), `${p} ${id}`).toHaveAttribute('data-ready', '1', { timeout: 20_000 });
+        const src = await pop.evaluate((e) => [e.querySelector('.sp-img img').src, ...[...e.querySelectorAll('.sp-dl a')].map((a) => a.href).filter((h) => /\.(png|svg)$/.test(h))]); await page.keyboard.press('Escape');
+        for (const x of src) { const l = await luma(page, x); if (theme === 'dark') expect(l, `${p} ${id} by night: ${x}`).toBeLessThan(70); else expect(l, `${p} ${id} by day: ${x}`).toBeGreaterThan(200); }
       }
     }
   }
@@ -59,4 +73,59 @@ test('Before the page\'s script has come: day and night switch at once, and any 
   const b = page.locator('.toolbar .share-b').first(); await b.evaluate((x) => x.click()); await expect(b).toHaveClass(/pq-w/);
   go(); await expect(h).toHaveAttribute('data-app', 'ready', { timeout: 20_000 });
   await expect(h, 'and it is not switched back').toHaveAttribute('data-theme', 'light'); await expect(page.locator('.pq-w')).toHaveCount(0); await expect(b).toHaveAttribute('aria-expanded', 'true');
+});
+
+// 0.7.60: the same for everything else the reader can switch before sharing
+const panel = async (page, scope) => {
+  await page.locator(`${scope} .share-b`).first().evaluate((b) => b.click());
+  const p = page.locator('.share-pop:not([hidden])'); await expect(p.locator('.sp-img')).toHaveAttribute('data-ready', '1', { timeout: 20_000 });
+  const got = await p.evaluate((e) => ({ img: e.querySelector('.sp-img img').src, url: e.querySelector('[data-shu]').dataset.shu, text: e.querySelector('[data-shu]').dataset.t }));
+  const texts = await page.evaluate(() => (window.PQCards ? [...window.PQCards.texts] : [])); await page.keyboard.press('Escape'); return { ...got, texts };
+};
+const own = (url) => url.split('/post-quantum-blockchains/')[1];
+
+test('The size chart: the picture, the text and the link are the group picked, by night and by day', async ({ page, u }) => {
+  await page.goto(u('designers/#sig-sizes')); await expect(page.locator('html')).toHaveAttribute('data-app', 'ready');
+  const seen = [];
+  for (const m of ['main', 'all']) {
+    await page.locator(`[data-sigszm="${m}"]`).evaluate((b) => b.click());
+    const g = await panel(page, '#sig-sizes'), n = await page.evaluate((k) => window.PQ.scatter.groups[k].drawn, m);
+    expect(g.text, `${m}: the number of chains in the chart`).toMatch(new RegExp(`(^|\\D)${n}(\\D|$)`)); seen.push(g.url);
+    expect(await luma(page, g.img)).toBeLessThan(70);
+    await page.locator('#theme').evaluate((b) => b.click()); expect(await luma(page, (await panel(page, '#sig-sizes')).img), 'by day').toBeGreaterThan(200); await page.locator('#theme').evaluate((b) => b.click());
+  }
+  expect(seen[0]).not.toBe(seen[1]);
+  await page.goto('about:blank'); await page.goto(own(seen[1])); await expect(page.locator('html')).toHaveAttribute('data-app', 'ready');
+  await expect(page.locator('[data-sigszm="all"]')).toHaveAttribute('aria-pressed', 'true'); await expect(page.locator('#sig-sizes')).toBeInViewport();
+});
+
+test('The attention chart: the picture follows night and day and the scale', async ({ page, u }) => {
+  await page.goto(u('attention/#v?range=5y')); await expect(page.locator('html')).toHaveAttribute('data-app', 'ready');
+  const bytes = (src) => page.evaluate(async (s) => { const i = new Image(); i.src = s; await i.decode(); const c = document.createElement('canvas'); c.width = 300; c.height = 158; const x = c.getContext('2d'); x.drawImage(i, 0, 0, 300, 158); let h = 0; for (const v of x.getImageData(0, 0, 300, 158).data) h = (h * 31 + v) | 0; return h; }, src);
+  const a = await panel(page, '.att-fig-h'); expect(await luma(page, a.img)).toBeLessThan(70); const h1 = await bytes(a.img);
+  await page.goto('about:blank'); await page.goto(u('attention/#v?range=5y&log=true')); await expect(page.locator('html')).toHaveAttribute('data-app', 'ready');
+  const b = await panel(page, '.att-fig-h'); expect(await bytes(b.img), 'the log scale is another picture').not.toBe(h1); expect(b.url).toContain('log=true');
+  await page.locator('#theme').evaluate((x) => x.click()); expect(await luma(page, (await panel(page, '.att-fig-h')).img), 'by day').toBeGreaterThan(200);
+});
+
+test('The list: a filter and an order are both in the link, an order alone too', async ({ page, u }) => {
+  for (const q of ['stage=4&sort=name', 'sort=name']) {
+    await page.goto('about:blank'); await page.goto(u(`#chains?${q}`)); await expect(page.locator('html')).toHaveAttribute('data-app', 'ready');
+    const ids = () => page.locator('#tbody tr.row').evaluateAll((r) => r.slice(0, 10).map((x) => x.dataset.id)), want = await ids(), g = await panel(page, '.toolbar');
+    await page.goto('about:blank'); await page.goto(own(g.url)); await expect(page.locator('html')).toHaveAttribute('data-app', 'ready'); expect(await ids(), g.url).toEqual(want);
+  }
+});
+
+test('A comparison: its picture prints its own address, and one chain alone is not shared', async ({ page, u }) => {
+  await page.goto(u('compare/?c=ethereum,bitcoin')); await expect(page.locator('html')).toHaveAttribute('data-app', 'ready');
+  expect((await panel(page, '.dhead')).texts.join(' ')).toContain('compare/bitcoin-vs-ethereum/');
+  await page.goto(u('compare/?c=bitcoin,qrl')); await expect(page.locator('html')).toHaveAttribute('data-app', 'ready');
+  expect((await panel(page, '.dhead')).texts.join(' ')).toContain('compare/?c=btc,qrl');
+  await page.locator('[data-rm="qrl"]').click(); await expect(page.locator('[data-rm]')).toHaveCount(1); await expect(page.locator('.dhead .share-b')).toHaveCount(0);
+});
+
+test('The link icon of a section leaves the filters and the order in the address', async ({ page, u }) => {
+  await page.goto(u('#chains?stage=4&sort=name')); await expect(page.locator('html')).toHaveAttribute('data-app', 'ready');
+  await page.locator('.anchor[data-anchor="charts"]').evaluate((b) => b.click());
+  expect(new URL(page.url()).hash).toBe('#chains?stage=4&sort=name');
 });

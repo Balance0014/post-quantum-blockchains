@@ -756,9 +756,14 @@ def prog_rows(v, lang):
     return [[_day(t['date'], lang), (t.get('zh') if lang == 'zh' and t.get('zh') else t.get('en')) or '', _dom(t.get('url'))] for t in tl]
 
 
-def scatter_pts(scatter):
-    return [{'id': p['id'], 'name': p['name'], 'fam': p['family'], 'pk': p['pk'], 'sig': p['sig'], 'n': p['n_all'],
-             'ids': [i for k in ('mainnet', 'verify', 'proposal', 'testnet') for i in p['chains'][k]]} for p in scatter['points']]
+def scatter_facts(scatter, mode):
+    """The size chart as its share picture tells it, in one of the two groups the page offers (scatterShare in scripts/site/app.js): 'main', the chains
+    that sign with one on mainnet, as the page opens; or 'all'. (0.7.60: the picture always held every chain and the link always opened the first group.)"""
+    bags = ('mainnet',) if mode == 'main' else ('mainnet', 'verify', 'proposal', 'testnet')
+    count = 'n_main' if mode == 'main' else 'n_all'
+    return {'t': 'scatter', 'n': scatter['groups'][mode]['drawn'], **({'m': 'main'} if mode == 'main' else {}),
+            'pts': [{'id': p['id'], 'name': p['name'], 'fam': p['family'], 'pk': p['pk'], 'sig': p['sig'], 'n': p[count], 'ids': [i for k in bags for i in p['chains'][k]]}
+                    for p in scatter['points'] if p[count] or p.get('ref') or p['family'] == 'classical']}
 
 
 # 0.7.26 (A4): each home chart shares an address of its own (charts/<slug>/), whose preview image tells the same numbers as the

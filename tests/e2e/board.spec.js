@@ -1,5 +1,5 @@
 // 0.7.32: the post-quantum progress board, a comparison picture ready to use (scripts/share.py board_facts, scripts/site/cards.js boardCard).
-//  - From the home page it is two taps away: Share, then Progress board; it is drawn, can be saved at full size, and posted.
+//  - From the home page it is two taps away: Share, then Make an image (0.7.60: the words of the page it leads to); it is drawn, can be saved at full size, and posted.
 //  - It shows every chain in the same cells: name, step, newest step with its date, next date; our address, the handle and the data date.
 //  - The same picture has a fixed address, drawn at every deploy.
 //  - The pictures of the dated updates name the chains and what changed (every update is drawn by scripts/site/og_cards.js at each deploy).
@@ -9,16 +9,17 @@ const fs = require('fs');
 const drawn = (page) => expect(page.locator('#mk-dl')).toBeEnabled({ timeout: 20000 });
 
 test.describe('The post-quantum progress board', () => {
-  test('Two taps from the home page: Share, Progress board; the picture is there, saves at full size and is ready to post', async ({ page, u, lang }) => {
+  test('Two taps from the home page: Share, Make an image; the picture is there, saves at full size and is ready to post', async ({ page, u, lang }) => {
     await page.goto(u(''));
     await page.locator('.share-b').first().click();
     const go = page.locator('.share-pop:not([hidden]) a[data-board]');
     await expect(go).toBeVisible();
-    await expect(go).toHaveAccessibleName(lang === 'zh' ? '进度榜' : 'Progress board');
+    await expect(go).toHaveAccessibleName(lang === 'zh' ? '做一张图' : 'Make an image'); const says = (await go.textContent()).trim();
     const box = await go.boundingBox();
     expect(Math.min(box.width, box.height), 'a finger-sized target').toBeGreaterThanOrEqual(44);
     await go.click();
     await expect(page).toHaveURL(/\/make\/\?k=board$/);
+    await expect(page.locator('#app h1'), 'the page is called what the button said').toHaveText(says);
     await drawn(page);
     await expect(page.locator('[data-mk="kind"][data-v="board"]')).toHaveAttribute('aria-checked', 'true');
     expect(await page.evaluate(() => { const c = document.getElementById('mk-cv'); return [c.width, c.height]; })).toEqual([1080, 1440]);

@@ -844,7 +844,7 @@ def broken_internal_links(out, base, pending=frozenset()):
                 continue
             if not dest.exists() and str(dest.relative_to(out)) not in pending:
                 errors.append(f'{f.relative_to(out)}: broken link {link}')
-            elif frag and dest.suffix == '.html' and frag not in pages[dest].ids:
+            elif frag and frag != 'v' and dest.suffix == '.html' and frag not in pages[dest].ids:  # "#v?sizes=all": a choice on the page, not a place (VSTEP in app.js)
                 errors.append(f'{f.relative_to(out)}: missing anchor {link}')
     return errors
 
@@ -4926,13 +4926,12 @@ def main():
                                            'rows': {'chain': v['id'], 'name': nm, 'ticker': v.get('ticker'), 'title': '进展' if lang == 'zh' else 'Progress',
                                                     'date': checked, 'kind': 'prog', 'n': f['n'], 'd': f['d'],
                                                     'rows': S.prog_rows(v, lang)}}})
-        if scatter:
-            rel = 'designers/share/sizes/'
+        for rel, mode, to in (('designers/share/sizes/', 'main', '#sig-sizes'), ('designers/share/sizes-all/', 'all', '#v?sizes=all')) if scatter else ():
             title = '公钥和签名有多大' if lang == 'zh' else 'How large are the public key and the signature'
             desc = ('每组参数的公钥和签名字节数，画在一张图上。' if lang == 'zh' else 'Public-key and signature sizes of each parameter set, on one chart.')
-            write_share(lang, rel, title, desc, 'designers/', f"og/{lang}/{S.og_rel(rel)}", '#sig-sizes', desc)
+            write_share(lang, rel, title, desc, 'designers/', f"og/{lang}/{S.og_rel(rel)}", to, desc)
             share_jobs.append({'lang': lang, 'rel': rel, 'file': f"og/{lang}/{S.og_rel(rel)}",
-                               'job': {'kind': 'scatter', 'size': 'og', 'path': rel, 'f': {'t': 'scatter', 'n': scatter['n_plotted'], 'pts': S.scatter_pts(scatter)}}})
+                               'job': {'kind': 'scatter', 'size': 'og', 'path': rel, 'f': S.scatter_facts(scatter, mode)}})
     # A4: a home chart's own share address, its preview image telling the chart's numbers; it opens the chart on the home page
     def ch_title(f, lang):
         zh = lang == 'zh'

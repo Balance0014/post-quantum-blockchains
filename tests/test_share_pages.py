@@ -35,6 +35,7 @@ class SharePages(unittest.TestCase):
             if any(m.get('date') for m in v.get('timeline') or []):
                 out.append((f"chains/{v['id']}/share/progress/", f"chains/{v['id']}/", '#d-prog'))
         out.append(('designers/share/sizes/', 'designers/', '#sig-sizes'))
+        out.append(('designers/share/sizes-all/', 'designers/', '#v?sizes=all'))
         return out
 
     def test_every_share_url_has_a_static_page_and_an_og_png(self):
