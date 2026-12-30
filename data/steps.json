@@ -1058,8 +1058,8 @@
     {
      "date": "2027-01",
      "due": "default",
-     "zh": "Slush 钱包正式版，新钱包默认用抗量子地址",
-     "en": "Slush wallet release, post-quantum by default for new wallets",
+     "zh": "Slush 钱包正式版，支持的新钱包类型默认用抗量子地址",
+     "en": "Slush wallet release, post-quantum by default for new wallets of the supported types",
      "set_by": "team",
      "url": "https://www.sui.io/post-quantum",
      "checked": true

@@ -436,7 +436,7 @@ const UI = {
     mk_text: "Text to post with it", mk_copy_t: "Copy text", mk_post_x: "Post on X", mk_post_tg: "Send on Telegram", mk_link: "The link opens",
     mk_fix: "This picture at a fixed address, drawn again at every daily update", mk_note: "Images and text are free to reuse under CC BY 4.0; keep the address on the image, it is the credit.",
     /* the top line of an image and its text: what it means for holders, from the stage (the chain page's "Can holders use it today?") */
-    copy_no: "This browser would not copy it. Select the text below and copy it yourself:", copy_no_sel: "This browser would not copy it. The text is selected: copy it yourself.", fl_fold: (n) => `Download ready-made images (${n})`, fl_d: "Stage changes we recorded in the last 30 days, each dated by the day it happened, and new progress of the last 7, with images. CC BY 4.0.",
+    copy_no: "This browser would not copy it. Select the text below and copy it yourself:", copy_no_sel: "This browser would not copy it. The text is selected: copy it yourself.", fl_fold: (n) => `Ready-made images to download (${n})`, fl_d: "Stage changes we recorded in the last 30 days, each dated by the day it happened, and new progress of the last 7, with images. CC BY 4.0.",
     fl_x: "Image for X", fl_tg: "Image for Telegram", fl_more: "Customize this image", fl_new: (a, b, d) => `${stageName(a)} to ${stageName(b)}, ${d}`, fl_ev: (t, d) => `${t}, ${d}`,
     team_h: "For the project team", team_d: "The stage as a badge for your site or README. It updates itself and links here.", team_ph: "Your chain", team_go: "Get the badge", team_no: "No chain of this name. Pick one from the list.",
     num_src: (d) => `Counted from our stages on ${d}; each stage cites its primary source on the chain page.`, t_native_l: (n) => `${n} chains started with post-quantum signatures`,
@@ -461,7 +461,7 @@ const UI = {
     cmp_ex: "Example: Bitcoin, Ethereum and Solana. Remove a chain or add your own.", cmp_add: "Add a chain", cmp_full: "Four chains is the most this page compares. Remove one to add another.", cmp_rm: (n) => `Remove ${n}`, cmp_need: "Pick 2 to 4 chains to compare.", cmp_try: "For example:", cmp_change: "Change the chains", cmp_row: "Row", cmp_basis: "Evidence",
     lad_turned: (a, d, b, e) => `Reached out of order: ${a} (${d}) before ${b} (${e})`,
     cmp_note: "Each chain page has the details and every source.",
-    c_stage: "Stage", c_use: "Use today", c_scheme: "Signatures", c_exp: "Coins with exposed public keys", c_goal: "Target date", c_goal_w: "For what, on what conditions", c_goal_on: "Usable on mainnet now", c_old5: "Nothing to move: post-quantum addresses since launch", c_old0: "No post-quantum address to move to yet", c_audit: "Outside audit of this code", lad: { now: "here now", next: "next", none: "no separate date", skip: "not needed", open: "" },
+    c_stage: "Stage", c_use: "Use today", c_scheme: "Signatures", c_exp: "Coins with exposed public keys", c_goal: "Target date", c_goal_w: "For what, on what conditions", c_goal_on: "Already the mainnet default", c_goal_4: "No date found for making it the default", c_old5: "Nothing to move: post-quantum addresses since launch", c_old0: "No post-quantum address to move to yet", c_audit: "Outside audit of this code", lad: { now: "here now", next: "next", none: "no separate date", skip: "not needed", open: "" },
     fx_title: "Missing a chain, or got one wrong?", fx_page: "Page", fx_now: "Listed now", fx_on: "About",
     fx_lede: "Tell us, and include a source. We reply within 2 days and usually decide within 3.",
     fx_add: "A chain is missing", fx_add_d: "Name it and link its code, its network and the post-quantum work it has live or planned.", fx_add_b: "Submit a chain",
@@ -510,7 +510,7 @@ const UI = {
     scheme_other: "Custom scheme",
     level: (a, open) => a === "unassessed" ? "Not assessed" : a === "not_stated" ? "Parameter set not stated" : a === "no_category" ? "NIST gives the set in use no category" : `NIST security category ${a.join(" / ")}` + (open && open.length ? ` · ${open.join(", ")} set not stated` : ""),
     hybrid: "Hybrid",
-    cov: { default: "Mainnet default", optin: "Mainnet, opt-in", contract: "Contract wallets only", validators: "Validators only", testnet: "Testnet only", none: "None yet" }, cov_new: { default: "Default", none: "No post-quantum signing yet" }, dot_key: ["The dot after a name:", "Dot:"], dot_keys: { ok: "making blocks", quiet: "no new code in 90 days", stalled: "no recent block", unknown: "could not check", old: "not checked in 36 hours" },
+    cov: { default: "Mainnet default", optin: "Mainnet, opt-in", contract: "Contract wallets only", validators: "Validators only", testnet: "Testnet only", none: "None yet" }, cov_new: { default: "Default", none: "No post-quantum signing yet" }, dot_key: ["The dot after a name:", "Dot:"], dot_keys: { ok: "making blocks", quiet: "making blocks, no new code in 90 days", stalled: "no recent block", unknown: "could not check", old: "not checked in 36 hours" },
     mig_part: "Most coins need no move; one old address type does", mig_old: "Nothing to move at new addresses; coins at classical ones need moving", mig_open: "Not needed", mig: { native: "Not needed (post-quantum from the start)", available: "Possible now", testnet: "Only on a testnet", planned: "Planned, not possible yet", none: "No published way yet", unknown: "No clear way yet" },
     mig_s: { native: "Not needed", available: "Available", testnet: "Testnet only", planned: "Planned", none: "None published", unknown: "Unclear", noscheme: "No scheme yet" },
     agility_w: { yes: "Holders can switch to another signature the network supports, without an upgrade.", fork: "Changing the signature takes an upgrade of the whole network.", unknown: "The sources we read do not say." },
@@ -854,7 +854,7 @@ const UI = {
     mk_by: "你的名字或 @账号（选填）", mk_wait: "正在画图…", mk_dl: "下载 PNG", mk_copy: "复制图片", mk_share: "分享图片…", mk_copied: "图片已复制", mk_copy_no: "这个浏览器复制不了", mk_hold: "长按图片即可保存", mk_hold_alt: "做好的图片",
     mk_text: "配图文字", mk_copy_t: "复制文字", mk_post_x: "发到 X", mk_post_tg: "发到电报", mk_link: "链接打开的是",
     mk_fix: "这张图的固定网址，每天更新数据后重画", mk_note: "图和文字按 CC BY 4.0 免费使用；图上的网址就是署名，请保留。",
-    copy_no: "这个浏览器不让复制。请选中下面的文字，自己复制：", copy_no_sel: "这个浏览器不让复制。文字已选中，请自己复制。", fl_fold: (n) => `下载配图（${n} 条）`, fl_d: "近 30 天记下的阶段变化（日期是事情发生那天）、近 7 天的新进展，图已做好，CC BY 4.0。",
+    copy_no: "这个浏览器不让复制。请选中下面的文字，自己复制：", copy_no_sel: "这个浏览器不让复制。文字已选中，请自己复制。", fl_fold: (n) => `可以下载的配图（${n} 条）`, fl_d: "近 30 天记下的阶段变化（日期是事情发生那天）、近 7 天的新进展，图已做好，CC BY 4.0。",
     fl_x: "X 用图", fl_tg: "电报用图", fl_more: "文字、尺寸和署名", fl_new: (a, b, d) => `${d} 从${stageName(a)}到${stageName(b)}`, fl_ev: (t, d) => `${d} ${t}`,
     team_h: "给项目方", team_d: "阶段徽章放到网站或 README 上，自动更新并链回本页。", team_ph: "输入你的链", team_go: "拿徽章", team_no: "没有这个名字的链，请从列表里选。",
     num_src: (d) => `按 ${d} 的阶段计数；每个阶段的原始出处都在链页上。`, t_native_l: (n) => `${n} 条链一开始就按抗量子设计`,
@@ -878,7 +878,7 @@ const UI = {
     cmp_ex: "示例：比特币、以太坊和 Solana。可以删掉其中一条，或换成你想比的链。", cmp_add: "加一条链", cmp_full: "最多同时对比 4 条链。先移除一条，再添加别的。", cmp_rm: (n) => `移除${n}`, cmp_need: "选 2 到 4 条链来对比。", cmp_try: "例如：", cmp_change: "换几条链", cmp_row: "项目", cmp_basis: "阶段依据",
     lad_turned: (a, d, b, e) => `${a}（${d}）比${b}（${e}）先做到`,
     cmp_note: "内容和各链页一致，每条的出处在链页。",
-    c_stage: "阶段", c_use: "今天能用", c_scheme: "签名", c_exp: "公钥已暴露的币", c_goal: "目标日期", c_goal_w: "做什么、有什么条件", c_goal_on: "主网现在就能用", c_old5: "不用动，上线起就是抗量子地址", c_old0: "还没有抗量子地址可以转", c_audit: "这部分代码的外部审计", lad: { now: "现在在这", next: "下一步", none: "没单独记日期", skip: "不用走", open: "" },
+    c_stage: "阶段", c_use: "今天能用", c_scheme: "签名", c_exp: "公钥已暴露的币", c_goal: "目标日期", c_goal_w: "做什么、有什么条件", c_goal_on: "已经是主网默认", c_goal_4: "没查到改成默认的日期", c_old5: "不用动，上线起就是抗量子地址", c_old0: "还没有抗量子地址可以转", c_audit: "这部分代码的外部审计", lad: { now: "现在在这", next: "下一步", none: "没单独记日期", skip: "不用走", open: "" },
     fx_title: "漏了或放错了？", fx_page: "页面", fx_now: "现在的阶段", fx_on: "关于",
     fx_lede: "带出处告诉我们。2 天内回复，一般 3 天内定。",
     fx_add: "漏了一条链", fx_add_d: "写上名字，附上它的代码、网络，和已经上线或计划中的抗量子功能。", fx_add_b: "申请收录",
@@ -927,7 +927,7 @@ const UI = {
     scheme_other: "自研方案",
     level: (a, open) => a === "unassessed" ? "未评估" : a === "not_stated" ? "未写明参数集" : a === "no_category" ? "在用的参数集没有 NIST 类别" : `NIST 第 ${a.join("、")} 类` + (open && open.length ? ` · ${open.join("、")} 未写明参数集` : ""),
     hybrid: "混合签名",
-    cov: { default: "主网默认", optin: "主网可选", contract: "仅合约钱包", validators: "仅验证节点", testnet: "仅测试网", none: "尚无" }, cov_new: { default: "默认启用", none: "还不能用抗量子签名" }, dot_key: ["名字后面的圆点：", "圆点："], dot_keys: { ok: "在出块", quiet: "代码 90 天没更新", stalled: "近期没有新区块", unknown: "暂时查不到", old: "超过 36 小时没查" },
+    cov: { default: "主网默认", optin: "主网可选", contract: "仅合约钱包", validators: "仅验证节点", testnet: "仅测试网", none: "尚无" }, cov_new: { default: "默认启用", none: "还不能用抗量子签名" }, dot_key: ["名字后面的圆点：", "圆点："], dot_keys: { ok: "在出块", quiet: "在出块，代码 90 天没更新", stalled: "近期没有新区块", unknown: "暂时查不到", old: "超过 36 小时没查" },
     mig_part: "大多不用动，有一种旧地址要转", mig_old: "新地址不用动，传统地址里的币要转", mig_open: "不用换", mig: { native: "不用换（一开始就是抗量子的）", available: "能换了", testnet: "只能在测试网上换", planned: "还在计划，现在不能换", none: "还没有公开的办法", unknown: "还没有明确的办法" },
     mig_s: { native: "不用迁移", available: "可迁移", testnet: "仅测试网", planned: "计划中", none: "还没公布迁移办法", unknown: "尚不明确", noscheme: "尚无方案" },
     agility_w: { yes: "网络已经支持的签名，持币人可以直接换过去，不用等全网升级。", fork: "以后想换签名算法，要等全网升级。", unknown: "读到的资料里没有写。" },
@@ -7283,7 +7283,7 @@ const goalDone = (t) => `${esc(L("gz_done"))}${CO()}${esc(T(t.done))}${(t.done.s
 /* the date a chain has set for its next step, who set it and where */
 function cmpGoal(c) {
   const g = D.side && D.side[c.id] && D.side[c.id].goal;
-  return g ? `<b>${esc(g.t)}</b>${g.p ? ` <span class="wy-past">${esc(L("st_past"))}</span>` : ""}${g.s ? `<span class="cmp-s"><a href="${chainURL(c.id)}#ha-next">${esc(L("c_goal_w"))}</a></span>` : ""}${g.u ? `<span class="cmp-s"><a href="${esc(g.u)}" target="_blank" rel="noopener">${esc(g.b || L("source"))}\u00a0↗</a></span>` : ""}` : esc(c.stage >= 4 ? L("c_goal_on") : L("st_none"));
+  return g ? `<b>${esc(g.t)}</b>${g.p ? ` <span class="wy-past">${esc(L("st_past"))}</span>` : ""}${g.s ? `<span class="cmp-s"><a href="${chainURL(c.id)}#ha-next">${esc(L("c_goal_w"))}</a></span>` : ""}${g.u ? `<span class="cmp-s"><a href="${esc(g.u)}" target="_blank" rel="noopener">${esc(g.b || L("source"))}\u00a0↗</a></span>` : ""}` : esc(c.stage === 5 ? L("c_goal_on") : c.stage === 4 ? L("c_goal_4") : L("st_none"));
 }
 /* the largest chains, each with its stage and today's answer, and a link to every pair among them (the comparison pages that are
    linked there, build_site.py COMPARE_TOP): what /compare/ shows before anyone has picked a chain */

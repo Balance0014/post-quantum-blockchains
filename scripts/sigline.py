@@ -37,9 +37,10 @@ def join(xs, lang):
 
 
 def level(rs, lang):
-    """The strength levels the sets state ("NIST 第 1 类", "NIST categories 3 and 5", as in the glossary), or nothing while one of them has none on record."""
+    """The strength levels the sets state ("NIST 第 1 类", "NIST categories 3 and 5", as in the glossary), or nothing while one of them has none on record. A level the
+    project gave its own parameters is none of NIST's categories (0.7.63: Raqcoin's own Rainbow sets stood there as "NIST category 1")."""
     ns = sorted({str(r['level']) for r in rs if r.get('level') is not None})
-    if not ns or any(r.get('level') is None for r in rs):
+    if not ns or any(r.get('level') is None or r.get('level_by') == 'project' for r in rs):
         return ''
     return f"NIST 第 {'、'.join(ns)} 类" if lang == 'zh' else ('NIST category ' if len(ns) == 1 else 'NIST categories ') + join(ns, 'en')
 
