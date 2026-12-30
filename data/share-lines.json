@@ -113,9 +113,9 @@
  },
  "hyperliquid": {
   "stage": 3,
-  "en": "It is on the testnet only, and no mainnet date has been given.",
-  "zh": "目前只在测试网上，主网日期还没公布。",
-  "src": "hold.today, hold.when"
+  "en": "No mainnet date has been given.",
+  "zh": "主网日期还没公布。",
+  "src": "hold.when"
  },
  "internet-computer": {
   "stage": 1,
@@ -268,9 +268,9 @@
  },
  "conflux": {
   "stage": 3,
-  "en": "Works only on a development network; mainnet accounts have not changed.",
-  "zh": "只在开发网络上能用，主网账户没有变。",
-  "src": "hold.today"
+  "en": "Its targets: contract wallets around mid-2027, hard forks within 2028.",
+  "zh": "它的目标：2027 年年中出合约钱包，2028 年内硬分叉。",
+  "src": "hold.when"
  },
  "arc": {
   "stage": 2,
@@ -290,14 +290,20 @@
  },
  "injective": {
   "stage": 3,
-  "en": "It is on the testnet only, and no mainnet date has been given.",
-  "zh": "目前只在测试网上，主网日期还没公布。",
-  "src": "hold.today, hold.when"
+  "en": "No mainnet date has been given.",
+  "zh": "主网日期还没公布。",
+  "src": "hold.when"
  },
  "zano": {
   "stage": 3,
-  "en": "It is for Gateway addresses, on the testnet only. Mainnet does not have it yet.",
-  "zh": "只给 Gateway 地址用，而且只在测试网上，主网还没有。",
+  "en": "For now it covers Gateway addresses only.",
+  "zh": "目前只给 Gateway 地址用。",
+  "src": "hold.today"
+ },
+ "waves": {
+  "stage": 3,
+  "en": "It works through an account script, not a new account type.",
+  "zh": "用法是给账户装一段脚本，不是新的账户类型。",
   "src": "hold.today"
  }
 }

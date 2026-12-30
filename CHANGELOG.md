@@ -13,6 +13,7 @@ Topics read like articles, and a chart leaves the site as you see it. No chain's
 - XRP Ledger: its test network AlphaNet refuses the old account signatures until its next reset. Mainnet is unchanged.
 - THORChain, IoTeX and Retium: a new latest step each. Zcash: the two proposals of 29 December are final, and the fees are written with their conditions.
 - Every signature set named by a standard is checked against the category that standard gives it.
+- Share texts of chains on a test network say once, not three times, that mainnet does not have it yet.
 - Submissions: a step a person set stays until the submitter adds something.
 - X posts by official accounts of 29 and 30 December.
 - Size of keys and signatures: the image and the link are of the group picked, mainnet or all, and the link opens at the chart in that group.

@@ -52,7 +52,11 @@ const PQSay = (() => {
   /* the freshest dated event that has a plain sentence of its own (share.py fresh_of: the milestone's `news`, only inside 30 days of the
      data date), said with its date: for a chain it is line 2; for a list, a comparison or the overview it is the latest among them. The
      sentence comes from the data and names who did what; never "just" or "today": the date is the claim. No sentence, no news line. */
-  const NEWS_LOW = /^(?:A|An|The|One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|After|On|All|New|Developers|Researchers|Validators|Experimental|Shielded)(?= )/;
+  const NEWS_LOW = /^(?:A|An|The|One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|After|On|All|Accounts|New|Developers|Researchers|Validators|Experimental|Shielded)(?= )/;
+  /* 0.7.60: "not on mainnet yet" is said once in a text. The hook says it ("not yet for real coins"), so the news under it leaves that clause out; where the news opens the text and says it, nothing repeats it */
+  const NOT_MAIN = /主网(?:还没有|还不能|还不行|没变)|\bmainnet (?:cannot|does not|doesn|do not|has no|is unchanged|is not)|\bnot mainnet/i;
+  const TAIL = /；(?:供测试，)?主网(?:还没有|还不能|还不行|没变)[^；。]*。$|; (?:for testing, not mainnet|mainnet (?:cannot|does not|do not|has no|is unchanged|is not)[^;.]*)\.$/i;
+  const noTail = (t) => t.replace(TAIL, z("。", "."));
   const freshOf = (nw) => (nw && nw.d && nw[isZh() ? "zh" : "en"] ? z(`${date(nw.d)}，${nw.zh}`, `On ${date(nw.d)}, ${nw.en.replace(NEWS_LOW, (w) => w.toLowerCase()).replace(/ now(?= )/, "") /* 0.7.60: "On 6 December, Q-BitX now encrypts" had two times in it */}`) : "");
   /* common words a news line may begin with: after "On 24 December, " they are written small (scripts/validate.py reads this list). Core is not one of them: it is also the name of a chain */
   /* a chain's post, in the owner's words (2026-12-17): the hook says who it is for and where the chain stands; the value is the chain's
@@ -118,7 +122,7 @@ const PQSay = (() => {
       if (!/签名|signature/i.test(fr)) return { h, m: ms, e, n: fr }; /* the news is about something else: it never takes the place of the limit */
       return { h, m: ms, e, n: fr, hn, hm: [...(says(c.v) ? [] : [`${contractLine(c)}${z("。", ".")}`]), c.v].filter(Boolean) }; /* the limit stays where the news becomes the hook */
     }
-    return { h, m: ms, e, ...(fr ? { n: fr } : {}), ...(hn ? { hn, ...(hm ? { hm: hm.filter(Boolean) } : {}) } : {}) };
+    return { h, m: ms, e, ...(fr ? { n: /真币还用不上|not yet for real coins/.test(h) ? noTail(fr) : fr } : {}), ...(hn ? { hn, ...(hm ? { hm: hm.filter(Boolean) } : {}) } : {}) };
   }
 
   /* ---------- one chain ---------- */
@@ -624,13 +628,13 @@ const PQSay = (() => {
     if (f.k === "stage" && f.to >= 4) { return { h: who(`${n} 的抗量子签名${d}能用了。`, `${n}'s quantum-resistant signatures became usable on ${d}.`), m: c.v ? [c.v] : [z("你的币不会自动升级，要自己动手。", "Your coins don't switch over by themselves.")], e: z("看看它的下一步。", "See what comes next.") }; }
     if (f.k === "stage") { /* our own stage change is not news by itself: the text leads with what happened (f.nw: the sentence of the entry behind it, or the change's own reason), then says where that leaves the chain. No day in it where the source gives none */
       const own = f.nw && f.nw[isZh() ? "zh" : "en"], fr = own ? (f.nd ? own : freshOf(f.nw)) : freshOf(c.nw);
-      return { h: fr ? who(fr, fr) : who(at(f.to), at(f.to)), m: [fr ? left(f.to) : "", c.v].filter(Boolean), e: z("看看它还差哪几步。", "See what it still has to do.") };
+      return { h: fr ? who(fr, fr) : who(at(f.to), at(f.to)), m: [fr && !NOT_MAIN.test(fr) ? left(f.to) : "", c.v].filter(Boolean), e: z("看看它还差哪几步。", "See what it still has to do.") };
     }
     /* any other event: its own plain sentence (the data's `news`) when the chain's newest news is this event, else where the chain stands */
     /* the event's own sourced title, when it is short enough to read at a glance, is the plain sentence where the data has no `news` for it */
     const tx0 = f.tx && f.tx[isZh() ? "zh" : "en"], tx = tx0 && sents(tx0)[0], own = tx && tx.length <= (isZh() ? 75 : 150) && !/[「」『』【】"“”]/.test(tx) ? z(`${d}，${n}：${tx.replace(/[。.]$/, "")}。`, `On ${d}, ${n}: ${tx.replace(/[。.]$/, "")}.`) : "";
     const fr = f.nw ? freshOf(f.nw) : c.nw && c.nw.d === f.d ? freshOf(c.nw) : own;
-    return { h: fr ? who(fr, fr) : who(`${at(c.s)}${d}有更新。`, `${at(c.s)} Update dated ${d}.`), m: [fr ? left(Math.min(c.s, 4)) : "", c.v].filter(Boolean), e: z("看看说了什么、出处在哪。", "See what it says and where it comes from.") };
+    return { h: fr ? who(fr, fr) : who(`${at(c.s)}${d}有更新。`, `${at(c.s)} Update dated ${d}.`), m: [fr && !(c.s < 4 && NOT_MAIN.test(fr)) ? left(Math.min(c.s, 4)) : "", c.v].filter(Boolean), e: z("看看说了什么、出处在哪。", "See what it says and where it comes from.") };
   });
   /* every other page type: the first sentence of its conclusion is the hook, the rest is the value, and the end says what the link shows */
   const ENDS = {
