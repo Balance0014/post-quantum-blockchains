@@ -3,8 +3,8 @@
  "kind": "corrections",
  "version": "0.7.59",
  "title": {
-  "en": "XRP Ledger's AlphaNet drill; new steps of THORChain, IoTeX and Retium; testnet readings of Cronos and Tempo",
-  "zh": "XRP Ledger 的 AlphaNet 演练；THORChain、IoTeX、Retium 的新进展；Cronos 和 Tempo 测试网的读数"
+  "en": "XRP Ledger's AlphaNet drill; new steps of THORChain, IoTeX and Retium; testnet readings of Cronos and Tempo; Zano and Hyperliquid: NIST category corrected",
+  "zh": "XRP Ledger 的 AlphaNet 演练；THORChain、IoTeX、Retium 的新进展；Cronos 和 Tempo 测试网的读数；Zano、Hyperliquid 改正 NIST 类别"
  },
  "about": "Each project's own page was read. On Cronos the setting was read from the testnet itself; on Tempo both networks were asked for their upgrade schedule.",
  "chains": [
@@ -109,6 +109,72 @@
      "field": "data",
      "en": "On 30 December both networks still reported T14 as the last upgrade in their schedules. The targets stay 7 January for testnet and 12 January 2027 for mainnet.",
      "zh": "12 月 30 日两个网络报出的升级时间表都还只到 T14。目标不变：测试网 2027-01-07，主网 2027-01-12。"
+    }
+   ]
+  },
+  {
+   "chain": "zano",
+   "short": {
+    "en": "NIST category 1, not 3; research since 6 December",
+    "zh": "NIST 第 1 类，不是第 3 类；研究从 12-06 起"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Corrected: SLH-DSA-SHAKE-128s is NIST category 1 (FIPS 205). The page said category 3.",
+     "zh": "改正：SLH-DSA-SHAKE-128s 是 NIST 第 1 类（FIPS 205），原来写成第 3 类。"
+    },
+    {
+     "field": "data",
+     "en": "Research now starts on 6 December 2026, when the developers added experimental SLH-DSA code. It read 22 December.",
+     "zh": "「研究」改从 2026-12-06 算起，那天开发者加入了 SLH-DSA 实验代码；原来写 12-22。"
+    }
+   ]
+  },
+  {
+   "chain": "hyperliquid",
+   "short": {
+    "en": "NIST category 1, not 3",
+    "zh": "NIST 第 1 类，不是第 3 类"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Corrected: SLH-DSA-SHA2-128s is NIST category 1 (FIPS 205). The page said category 3.",
+     "zh": "改正：SLH-DSA-SHA2-128s 是 NIST 第 1 类（FIPS 205），原来写成第 3 类。"
+    },
+    {
+     "field": "latest",
+     "en": "Now says that 29 December is the day Hyperliquid announced it. The testnet had accepted a key on 26 December.",
+     "zh": "改成：12-29 是 Hyperliquid 宣布的日子；测试网 12-26 就收下过密钥。"
+    }
+   ]
+  },
+  {
+   "chain": "injective",
+   "short": {
+    "en": "research since 4 December",
+    "zh": "研究从 12-04 起"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Research now starts on 4 December 2026, when Injective said accounts and consensus will move to ML-DSA-65. It read 23 December.",
+     "zh": "「研究」改从 2026-12-04 算起，那天官方说账户和共识要换成 ML-DSA-65；原来写 12-23。"
+    }
+   ]
+  },
+  {
+   "chain": "bitcoin",
+   "short": {
+    "en": "BitGo's statement added",
+    "zh": "加入 BitGo 的说法"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 21 December 2026: BitGo says over 115,000 BTC moved to addresses with hidden public keys. It is a company's statement, not a step of Bitcoin.",
+     "zh": "新增 2026-12-21：BitGo 说有超过 11.5 万枚比特币搬到没露公钥的地址。这是公司的说法，不算比特币的进展。"
     }
    ]
   }
