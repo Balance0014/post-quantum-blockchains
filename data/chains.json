@@ -12467,8 +12467,8 @@
     "zh": "签名类型按钱包选择：Dilithium、Falcon 或 SPHINCS+。"
    },
    "note": {
-    "en": "The project's public node has not answered since 25 December 2026; the last block we read was 650,982, on 24 December. We found no other public source, so we cannot say whether the chain is still producing blocks. This page covers native CF-20 assets only, not ERC-20 or BEP-20 tokens. All three schemes are earlier revisions of published designs, not the project's own variants. Picnic is an old scheme, deprecated, and current wallets cannot choose it. The dap-sdk code still has a verifier flaw that Fireblocks published for Shipovnik; the build files suggest current nodes do not compile Shipovnik in. The Fireblocks write-up does not name Cellframe. The mainnet date rests on the project's own Telegram post, and releases are not published on GitHub. We have not been able to read Cellframe's public node since 25 December 2026. The last block we read was 650,982, on 24 December. This does not mean the chain has stopped.",
-    "zh": "项目的公开节点从 2026-12-25 起连不上，最后读到的是 12 月 24 日的第 650,982 个区块。没有找到别的公开来源，所以说不准链现在还出不出块。本页只说原生 CF-20 资产，不含 ERC-20、BEP-20 代币。三种签名方案都是已发表方案的旧版本，不是项目自己的变体。Picnic 是以前的方案，已弃用，现在的钱包不能选。dap-sdk 代码里仍有 Fireblocks 公布过的 Shipovnik 验签漏洞；从构建文件看，当前节点没有编译 Shipovnik。Fireblocks 的文章没有点名 Cellframe。主网日期只出自项目自己的 Telegram 帖子，版本没有在 GitHub 上发布。2026 年 12 月 25 日起，我们读不到 Cellframe 的公开节点；最后读到的是 12 月 24 日的第 650,982 块。这不等于链停了。"
+    "en": "The project's public node has not answered since 25 December 2026; the last block we read was 650,982, on 24 December. We found no other public source, so we cannot say whether the chain is still producing blocks. This page covers native CF-20 assets only, not ERC-20 or BEP-20 tokens. All three schemes are earlier revisions of published designs, not the project's own variants. Picnic is an old scheme, deprecated, and current wallets cannot choose it. The dap-sdk code still has a verifier flaw that Fireblocks published for Shipovnik; the build files suggest current nodes do not compile Shipovnik in. The Fireblocks write-up does not name Cellframe. The mainnet date rests on the project's own Telegram post, and releases are not published on GitHub.",
+    "zh": "项目的公开节点从 2026-12-25 起连不上，最后读到的是 12 月 24 日的第 650,982 个区块。没有找到别的公开来源，所以说不准链现在还出不出块。本页只说原生 CF-20 资产，不含 ERC-20、BEP-20 代币。三种签名方案都是已发表方案的旧版本，不是项目自己的变体。Picnic 是以前的方案，已弃用，现在的钱包不能选。dap-sdk 代码里仍有 Fireblocks 公布过的 Shipovnik 验签漏洞；从构建文件看，当前节点没有编译 Shipovnik。Fireblocks 的文章没有点名 Cellframe。主网日期只出自项目自己的 Telegram 帖子，版本没有在 GitHub 上发布。"
    },
    "latest_step": {
     "date": "2026-12-22",
@@ -12555,7 +12555,12 @@
     "probe_source": "Cellframe's public JSON-RPC node (rpc.cellframe.net, listed in the official developer wiki), newest Backbone main-chain block; the old /connect path now returns 404 and the root path answers (block 644,632 at 2026-12-16 03:07 UTC). The explorer API (api.explorer.cellframe.net) stopped at block 634,791 (2026-12-08 09:14 UTC), so the node is read instead. It is the project's own node, not an independent source. The node has not answered since 2026-12-25; the last block read was 650,982 (2026-12-24 10:14 UTC). On 2026-12-30 every cellframe.net address tried timed out (the node on ports 80 and 443, the explorer and its API, the wiki and the home page). No other public source was found: CoinGecko lists only this explorer for the native chain, and third-party wallet code on GitHub calls the same node.",
     "view_url": "https://scan.cellframe.net/",
     "block_interval_note": "No published target found; measured on the public node: blocks 636,411 to 636,610 took 3 h 28 min on 2026-12-09/10 (median gap 34 s, longest 6 min).",
-    "source_kind": "project"
+    "source_kind": "project",
+    "unread": {
+     "en": "The project's public node, website and explorer have not answered since 25 December 2026, and no other public source shows its blocks.",
+     "zh": "项目的公开节点、官网和区块浏览器从 2026-12-25 起都连不上，也没有别的公开来源能看到它的区块。",
+     "until": "2027-01-07"
+    }
    },
    "code": {
     "repo": "demlabs-cellframe/cellframe-node",
@@ -16907,7 +16912,7 @@
      "type": "code",
      "grade": "primary",
      "name": "From protocol version 16, ML-DSA-65 alone is no longer enough for a new master key: it needs ECDSA P-384 beside it, or SLH-DSA instead. It is about Platform identities, not DASH coins.",
-     "zh": "从协议版本 16 起，新主密钥单用 ML-DSA-65 不再够，要加 ECDSA P-384，或改用 SLH-DSA。这只管 Platform 的身份，不管 DASH 币。",
+     "zh": "从协议版本 16 起，ML-DSA-65 不能单独作新主密钥：要再配一把 P-384 的 ECDSA 密钥，或改用 SLH-DSA。这只管 Platform 的身份，不管 DASH 币。",
      "status": {
       "en": "In prerelease v5.2.0-dev.3 (29 December); no stable release",
       "zh": "已进预发布版 v5.2.0-dev.3（12 月 29 日）；没有正式版"
@@ -22882,7 +22887,7 @@
      "type": "research",
      "grade": "official",
      "name": "On the Hedera blog, Chief Scientist Leemon Baird's roadmap puts ML-DSA-87 account keys on testnet first, with mainnet to follow. It also targets post-quantum event and block signatures for consensus nodes in 2027.",
-     "zh": "首席科学家 Leemon Baird 在 Hedera 博客上写的路线图：ML-DSA-87 账户密钥先上测试网，主网随后。路线图还计划 2027 年让共识节点改用抗量子的事件和区块签名。",
+     "zh": "首席科学家 Leemon Baird 在 Hedera 博客上写明了顺序：ML-DSA-87 密钥先给测试网的账户用，主网随后。路线图还计划 2027 年让共识节点改用抗量子的事件和区块签名。",
      "status": {
       "en": "Plan (testnet target Q1 2027)",
       "zh": "计划（目标 2027 年第一季度上测试网）"
@@ -23759,16 +23764,32 @@
     "https://canton.foundation/canton-network-fast-tracks-its-first-post-quantum-upgrade-for-onchain-finance/"
    ],
    "network": {
-    "probe": null,
-    "no_probe_reason": {
-     "en": "Canton has no public chain of blocks, so there is no block height to read. It is running: the network state at api.cantonnodes.com shows mining round 127,194 opened on 23 December 2026, 18:15 UTC.",
-     "zh": "Canton 没有公开的区块链，读不到区块高度。它在运行：网络状态接口 api.cantonnodes.com 显示，第 127,194 轮挖矿于 2026-12-23 18:15 UTC 开始。"
+    "probe": {
+     "url": "https://api.cantonnodes.com/v0/dso",
+     "steps": [
+      {
+       "url": "https://api.cantonnodes.com/v0/dso",
+       "extract": {
+        "height": "latest_mining_round.contract.payload.round.number",
+        "time": "latest_mining_round.contract.created_at"
+       }
+      }
+     ],
+     "time_fmt": "iso"
     },
     "view_url": null,
     "view_none": {
      "en": "No official block explorer found (checked 2026-12-10).",
      "zh": "未找到官方区块浏览器（2026-12-10 核对）。"
-    }
+    },
+    "block_interval_s": 600,
+    "block_interval_source": "https://api.cantonnodes.com/v0/dso",
+    "height_name": {
+     "en": "Newest mining round",
+     "zh": "最新一轮挖矿"
+    },
+    "source_kind": "community",
+    "probe_source": "Canton has no public chain of blocks. An open copy of the network's state gives the newest mining round and when it was written; a new one comes about every 10 minutes (tickDuration in the same answer)."
    },
    "code": {
     "repo": "digital-asset/canton",
@@ -24136,8 +24157,8 @@
      "name": "The docs call the ML-DSA-65 migration code an unaudited prototype. One migration call accepts a proof from the old seed without waiting for a freeze of the old signatures (PR #3397, in release-500).",
      "zh": "文档称 ML-DSA-65 迁移代码是未经审计的原型。其中一个迁移操作凭旧助记词的证明就能用，不必等冻结旧签名（PR #3397，进 release-500）。",
      "status": {
-      "en": "Merged; on mainnet the first account attached an ML-DSA-44 key on 18 December (block 9,750,673), and the first ML-DSA-65 key came on 24 December (block 9,788,832); switching with a proof was turned off on 30 December",
-      "zh": "已合并；主网上第一个账户 12 月 18 日挂上 ML-DSA-44 密钥（第 9,750,673 个区块），第一个 ML-DSA-65 密钥是 12 月 24 日（第 9,788,832 个区块）；凭证明换密钥 12 月 30 日关掉"
+      "en": "Merged. On mainnet the first ML-DSA-44 key was attached on 18 December (block 9,750,673), the first ML-DSA-65 key on 24 December (block 9,788,832). Switching with a proof was turned off on 30 December",
+      "zh": "已合并。主网上第一个 ML-DSA-44 密钥是 12 月 18 日挂上的（第 9,750,673 个区块），第一个 ML-DSA-65 密钥是 12 月 24 日（第 9,788,832 个区块）。凭证明换密钥 12 月 30 日关掉"
      },
      "source_url": "https://github.com/RaoFoundation/subtensor/pull/3397",
      "verified": true,
@@ -27741,6 +27762,11 @@
     "view_none": {
      "en": "No official block explorer found (checked 2026-12-10).",
      "zh": "未找到官方区块浏览器（2026-12-10 核对）。"
+    },
+    "unread": {
+     "en": "The one public node that answers has stood at block 7,082,778 since 16 August 2026; the other nine in the Cosmos chain registry do not answer.",
+     "zh": "还能连上的公开节点只有一个，从 2026-08-16 起停在第 7,082,778 个区块；Cosmos 链登记表里的另外九个都连不上。",
+     "until": "2027-01-14"
     }
    },
    "code": {
@@ -41361,8 +41387,8 @@
    },
    "agility": "unknown",
    "note": {
-    "en": "The mainnet is new, the project is small, and no audit was found. The network has no machine-readable block endpoint.",
-    "zh": "主网刚上线，项目规模小，也未找到审计。网络没有机器可读的出块接口。"
+    "en": "The mainnet is new, the project is small, and no audit was found.",
+    "zh": "主网刚上线，项目规模小，也未找到审计。"
    },
    "four": {
     "today": {
@@ -41370,8 +41396,8 @@
      "zh": "钱包默认用见证版本 2 的 ML-DSA-65 地址，由共识代码验证。"
     },
     "watch": {
-     "en": "The mainnet is new, the project is small, and no audit was found. The network has no machine-readable block endpoint.",
-     "zh": "主网刚上线，项目规模小，也未找到审计。网络没有机器可读的出块接口。"
+     "en": "The mainnet is new, the project is small, and no audit was found.",
+     "zh": "主网刚上线，项目规模小，也未找到审计。"
     },
     "can": {
      "en": "Nothing to move, as the chain has no classical-key coins; keep the wallet file private and backed up. If you use the optional grouped addresses (MercaWeave), back up the whole wallet after creating one, before you give it out. From an older backup, coins paid to it may not show up.",
@@ -41511,14 +41537,29 @@
     "https://github.com/Mercatura-Official/Mercatura-Core/blob/master/doc/mercaweave-backup-recovery.md"
    ],
    "network": {
-    "probe": null,
-    "no_probe_reason": {
-     "en": "The official explorer shows the blocks on its pages only; its one data address gives hashrate and difficulty.",
-     "zh": "官方区块浏览器只在网页上显示区块，数据接口只给出算力和难度。"
+    "probe": {
+     "url": "https://explorer.mercaturacore.com/",
+     "steps": [
+      {
+       "url": "https://explorer.mercaturacore.com/",
+       "extract": {
+        "height": "re:href=\"/block/(\\d+)\\?network=mainnet\""
+       }
+      },
+      {
+       "url": "https://explorer.mercaturacore.com/block/{height}?network=mainnet",
+       "extract": {
+        "time": "re:(?s)Timestamp.{0,400}?(\\w{3} \\d+, \\d{4}, \\d+:\\d\\d:\\d\\d [AP]M)"
+       }
+      }
+     ],
+     "time_fmt": "en_utc"
     },
     "block_interval_s": 150,
     "block_interval_source": "https://github.com/Mercatura-Official/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/doc/mainnet-v1.0.0.md#L34",
-    "view_url": "https://explorer.mercaturacore.com/"
+    "view_url": "https://explorer.mercaturacore.com/",
+    "source_kind": "project",
+    "probe_source": "The project's explorer has no data interface for blocks; its own pages are read: the newest block's number on the first page, its time (UTC) on that block's page."
    },
    "code": {
     "repo": "Mercatura-Official/Mercatura-Core"
@@ -43236,8 +43277,8 @@
    },
    "agility": "yes",
    "note": {
-    "en": "We did not check which wallets can create a post-quantum account. The rating covers account (holder) signatures; validator consensus keys on mainnet are still Ed25519. Verona was formerly called XION.",
-    "zh": "没有核实哪些钱包能建抗量子账户。阶段只看持币人账户的签名；主网验证者的共识密钥仍是 Ed25519。Verona 原名 XION。"
+    "en": "We did not check which wallets can create a post-quantum account. From the start to 30 December 2026, no mainnet account had signed a transaction with ML-DSA-65. The rating covers account (holder) signatures; validator consensus keys on mainnet are still Ed25519. Verona was formerly called XION.",
+    "zh": "没有核实哪些钱包能建抗量子账户。从开通到 2026-12-30，主网上还没有账户用 ML-DSA-65 签过交易。阶段只看持币人账户的签名；主网验证者的共识密钥仍是 Ed25519。Verona 原名 XION。"
    },
    "latest_step": {
     "date": "2026-12-24",
@@ -44689,7 +44730,12 @@
     "block_interval_source": null,
     "probe_source": "explorer.qbxchain.org/chain.json is the data file of the project explorer; on 2026-12-19 it showed three nodes at height 4 and a latest block time of 2026-12-16 02:37:17 UTC.",
     "source_kind": "project",
-    "view_url": "https://explorer.qbxchain.org/"
+    "view_url": "https://explorer.qbxchain.org/",
+    "unread": {
+     "en": "The project's explorer has shown block 4, from 16 December 2026, as the newest since then, and there is no other public source.",
+     "zh": "项目的区块浏览器上，最新的一直是 2026-12-16 的第 4 个区块，也没有别的公开来源。",
+     "until": "2027-01-14"
+    }
    },
    "code": {
     "repo": "Rezamoradifar/Quantum-Bitcoin"
@@ -46989,7 +47035,10 @@
      "time_fmt": "ms"
     },
     "view_url": "https://minascan.io/mainnet",
-    "source_kind": "community"
+    "source_kind": "community",
+    "block_interval_s": 288,
+    "block_interval_source": "https://api.minascan.io/node/mainnet/v1/graphql",
+    "block_interval_note": "A slot is 90 seconds (slotDuration in the node's answer) and many stay empty; average of the last 120 blocks on 2026-12-30 = 288 s."
    },
    "code": {
     "repo": "MinaProtocol/mina"
@@ -48101,6 +48150,11 @@
     "view_none": {
      "en": "No public block explorer: the project says one opens at public mainnet (checked 2026-12-23).",
      "zh": "没有公开的区块浏览器：项目称公开主网时开放（2026-12-23 核对）。"
+    },
+    "unread": {
+     "en": "The network is invite-only: the project says it opens nodes, explorer and chain ID to the public with its public mainnet.",
+     "zh": "网络只限邀请：项目称节点、区块浏览器和链 ID 要到公开主网时才开放。",
+     "until": "2027-01-14"
     }
    },
    "last_reviewed": "2026-12-26",
@@ -48696,14 +48750,24 @@
     }
    },
    "network": {
-    "probe": null,
-    "no_probe_reason": {
-     "en": "Read there on 24 December 2026: block 4,004,406.",
-     "zh": "2026-12-24 在那里读到第 4,004,406 个区块。"
+    "probe": {
+     "url": "https://midnight.subscan.io",
+     "steps": [
+      {
+       "url": "https://midnight.subscan.io",
+       "extract": {
+        "height": "re:\"block_num\":(\\d+),\"block_timestamp\":\\d+",
+        "time": "re:\"block_num\":\\d+,\"block_timestamp\":(\\d+)"
+       }
+      }
+     ],
+     "time_fmt": "s"
     },
     "block_interval_s": 6,
     "block_interval_source": "https://midnight.subscan.io/block",
-    "view_url": "https://midnight.subscan.io/"
+    "view_url": "https://midnight.subscan.io/",
+    "source_kind": "community",
+    "probe_source": "The first page of the Subscan explorer carries the newest blocks with their times. The project's own open node and indexer addresses answer HTTP 410 (closed) since they began to need a token."
    },
    "migration": {
     "value": "planned",
@@ -51069,12 +51133,24 @@
     "host_name": "GitLab"
    },
    "network": {
-    "probe": null,
-    "no_probe_reason": {
-     "en": "It answered some requests with an error (HTTP 520) on 24 December 2026.",
-     "zh": "2026-12-24 它有时打不开（返回 HTTP 520）。"
+    "probe": {
+     "url": "https://nexa.2miners.com/api/stats",
+     "steps": [
+      {
+       "url": "https://nexa.2miners.com/api/stats",
+       "extract": {
+        "height": "nodes.0.height"
+       }
+      }
+     ],
+     "height_only": true,
+     "wait_s": 600
     },
-    "view_url": "https://explorer.nexa.org/"
+    "view_url": "https://explorer.nexa.org/",
+    "block_interval_s": 120,
+    "block_interval_source": "https://nexa.2miners.com/api/stats",
+    "source_kind": "community",
+    "probe_source": "The mining pool 2Miners shows the height of its own Nexa node. It gives no block time, so the height is read again until it rises. The official explorer (explorer.nexa.org) answered HTTP 520 on 2026-12-24 and 2026-12-30."
    },
    "intro": {
     "en": "Nexa is a proof-of-work layer 1 with a UTXO model, scripting and native tokens. Its genesis block is dated June 2022.",
@@ -53538,14 +53614,24 @@
     "repo": "multiversx/mx-chain-go"
    },
    "network": {
-    "probe": null,
-    "no_probe_reason": {
-     "en": "Read on 27 December 2026: metachain block 46,695,404.",
-     "zh": "2026-12-27 读到元链第 46,695,404 个区块。"
+    "probe": {
+     "url": "https://gateway.multiversx.com/network/status/4294967295",
+     "steps": [
+      {
+       "url": "https://gateway.multiversx.com/network/status/4294967295",
+       "extract": {
+        "height": "data.status.erd_nonce",
+        "time": "data.status.erd_block_timestamp"
+       }
+      }
+     ],
+     "time_fmt": "s"
     },
     "block_interval_s": 0.6,
     "block_interval_source": "https://gateway.multiversx.com/network/config",
-    "view_url": "https://explorer.multiversx.com/"
+    "view_url": "https://explorer.multiversx.com/",
+    "source_kind": "project",
+    "probe_source": "The project's public gateway, the metachain's status: nonce and time of its newest block. Read three times on 2026-12-30, 7 blocks apart each time."
    },
    "intro": {
     "en": "MultiversX, called Elrond until 2022, is a proof-of-stake chain split into three shards and a metachain. Its mainnet started in July 2020.",
