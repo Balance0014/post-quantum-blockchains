@@ -216,7 +216,7 @@ async function brokenPage(page, broken, how = '') {
 const SORTS = ':is(#sortdd .dd-list:not([hidden]), .dd-pop.dd-sheet:not([hidden]) [role=listbox])';
 async function pickSort(page, opt) { await page.locator('#sortdd .dd-btn').click(); await page.locator(`${SORTS} [role=option]${opt}`).first().click(); }
 
-// the theme switch: a button of the header, on a phone too (0.7.62)
+// the theme switch: a button of the header, on a phone too (0.7.60)
 async function flipTheme(page) { await page.locator('#theme').click(); }
 
 /* long enough for what a press starts, then until every panel has stood where it is for 8 frames in a row (5 s at most): on a busy cloud machine a sheet

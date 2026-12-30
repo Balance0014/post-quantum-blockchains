@@ -1,4 +1,4 @@
-// 0.7.62: one search over everything that happened: the box on Updates, the box on Attention and the header's dialog. Which entries come is
+// 0.7.60: one search over everything that happened: the box on Updates, the box on Attention and the header's dialog. Which entries come is
 // tests/test_news_search.py; here is what a reader does with the box
 const { test, expect } = require('./helpers');
 const noSideScroll = (page) => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
@@ -39,7 +39,7 @@ test('Attention: a coin gives its own chart and its posts', async ({ page, u, la
 test('The header\u2019s search finds updates too and leads to all of them', async ({ page, u, lang }) => {
   await page.goto(u('chains/bitcoin/')); await page.locator('#hd-check').click(); const q = lang === 'zh' ? '审计' : 'audit';
   await page.locator('#fd-q').fill(q); await expect(page.locator('#fd-l .fd-nw').first()).toBeVisible();
-  await page.locator('#fd-l').getByText(lang === 'zh' ? /看全部 \d+ 条动态/ : /all [\d,]+ (updates|results)/i).click();
+  const all = page.locator('#fd-l .cl-all[data-url*="changes/?q="]'); await expect(all).toHaveText(lang === 'zh' ? /看全部\s*[\d,]+\s*条动态/ : /All [\d,]+ updates/); await all.click();
   await expect(page).toHaveURL(/changes\/\?q=/); await expect(items(page).first()).toBeVisible();
 });
 
@@ -52,7 +52,7 @@ test('Letters come up while a phone types: no key waits', async ({ page, u, phon
   expect(slow).toBeLessThan(400);
 });
 
-/* 0.7.62: the chain page's X block, and the theme switch on the narrowest phone */
+/* 0.7.60: the chain page's X block, and the theme switch on the narrowest phone */
 test('A coin few talk about gets one sentence, not an empty chart; one with posts gets a bar for each day', async ({ page, u, request }) => {
   const ids = ((await (await request.get('data/chains.json')).json()).chains).map((c) => c.id); let few = 0, many = 0;
   for (const id of ids) { const h = await (await request.get(`${u(`chains/${id}/`)}`)).text(), i = h.indexOf('id="d-x"'); if (i < 0) continue;
@@ -80,4 +80,14 @@ test('The strip of sections marks the one being read: the table, the posts, the 
 test('Compare with one chain left: the list of others does not hold the chain itself', async ({ page, u }) => {
   await page.goto(u('compare/?c=btc')); await expect(page.locator('.cmp-sum tbody tr:visible').first()).toBeVisible();
   await expect(page.locator('.cmp-sum tbody tr:visible a[href$="/chains/bitcoin/"]')).toHaveCount(0);
+});
+test('How many addresses: the number of the file, its day, a source and how far it was checked; without one the page says why', async ({ page, u, request, lang }) => {
+  const doc = await (await request.get('data/usage.json')).json(), no = (n) => n.toLocaleString('en-US');
+  for (const id of ['raqcoin', 'zcash', 'nexus', 'algorand', 'bittensor']) { const x = doc.chains[id]; await page.goto(u(`chains/${id}/`)); const b = page.locator('#ha-use');
+    await expect(b.locator('.us-n b'), id).toHaveText(no(x.count)); await expect(b.locator('.us-n')).toContainText(x.what[lang].split(' ')[0]);
+    expect((await b.innerText()).replace(/[\s\u2060]+/g, ''), id).toContain(doc.checks[x.check][lang].replace(/\s+/g, '')); await expect(b.locator(`a[href="${x.source}"]`)).toBeVisible();
+    await expect(b.locator('svg[role=img]')).toHaveCount(x.history.length >= 14 ? 1 : 0); expect(await noSideScroll(page), id).toBe(true); }
+  await page.goto(u('chains/abelian/')); await expect(page.locator('#ha-use')).toContainText(lang === 'zh' ? '隐私链，地址不公开' : 'Private by design');
+  await page.goto(u('chains/bitcoin/')); await expect(page.locator('#ha-use')).toHaveCount(0);
+  await page.goto(u('quantum-resistant-blockchains/#addresses')); for (const l of await page.locator('.us-l').all()) { const n = (await l.locator('b').allTextContents()).map((t) => +t.replace(/,/g, '')); expect(n.length).toBeGreaterThan(3); expect(n).toEqual([...n].sort((a, b) => b - a)); }
 });

@@ -51,9 +51,10 @@ test.describe('Small faults of the phone check', () => {
   test('Algorithm table: a note has side padding, a link does not push its sentence apart, no English word is left in a Chinese parameter cell', async ({ page, u, phone, lang }) => {
     test.skip(!phone, 'phone only');
     await page.goto(u('chains/raqcoin/'));
-    const r = await page.evaluate(() => ({ pad: [...document.querySelectorAll('.sig-n td')].map((e) => parseFloat(getComputedStyle(e).paddingLeft)),
-      gaps: [...document.querySelectorAll('.sigtab .v')].filter((v) => v.querySelector('a') && v.textContent.length > 60).map((v) => { const g = document.createRange(); g.selectNodeContents(v); const t = [...new Set([...g.getClientRects()].filter((q) => q.height < 40).map((q) => Math.round(q.top)))].sort((a, b) => a - b); return Math.max(...t.slice(1).map((y, i) => y - t[i])); }) }));
-    expect(Math.min(...r.pad)).toBeGreaterThanOrEqual(8);
+    const r = await page.evaluate(() => ({ pad: [...document.querySelectorAll('.sig-n td')].map((e) => { const g = document.createRange(), w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); g.selectNodeContents(w.nextNode()); const n = document.querySelector('.sig-r .sg-n').getBoundingClientRect().left; return Math.abs(g.getBoundingClientRect().left - n); }), // 0.7.60: no tint behind it any more, so it stands exactly under the name
+     
+      gaps: [...document.querySelectorAll('.sig-n td')].filter((v) => v.querySelector('a') && v.textContent.length > 60).map((v) => { const g = document.createRange(); g.selectNodeContents(v); const t = [...new Set([...g.getClientRects()].filter((q) => q.height < 40).map((q) => Math.round(q.top)))].sort((a, b) => a - b); return Math.max(...t.slice(1).map((y, i) => y - t[i])); }) }));
+    expect(r.pad.length).toBeGreaterThan(0); expect(r.gaps.length).toBeGreaterThan(0); expect(Math.max(...r.pad)).toBeLessThanOrEqual(1);
     expect(Math.max(...r.gaps), 'even lines').toBeLessThan(32);
     if (lang === 'zh') for (const c of ['ethereum', 'bittensor']) { await page.goto(u(`chains/${c}/`)); expect((await page.locator('.sigtab .mono').allTextContents()).join(' ')).not.toMatch(/signatures|padded/); }
   });

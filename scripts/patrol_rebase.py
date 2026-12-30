@@ -13,7 +13,7 @@ import rank
 
 NET = 'data/network.json'
 # what the patrol reads from outside. Everything else in its commit is made from these and from main (patrol_prepare.sh)
-READ = [NET, 'data/usage.json', 'data/market_cap.json', 'data/authority-candidates.json', 'data/source-state.json', 'data/content-state.json',
+READ = [NET, 'data/usage.json', 'data/usage-state.json', 'data/market_cap.json', 'data/authority-candidates.json', 'data/source-state.json', 'data/content-state.json',
         'data/attention/wiki_monthly.json', 'data/source-archive.json']
 MADE = ['data/chains.json', 'data/og-published.json', 'data/page-dates.json', 'README.md', 'README.zh-CN.md',
         'data/projects.csv', 'data/signature-sizes.csv', 'docs/projects.md', 'docs/signature-sizes.md',

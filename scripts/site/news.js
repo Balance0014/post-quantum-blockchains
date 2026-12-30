@@ -1,4 +1,4 @@
-/* One search over everything that happened and every post on X (0.7.62): the box on Updates, the header's dialog and the box on Attention all call PQNews.find, so the
+/* One search over everything that happened and every post on X (0.7.60): the box on Updates, the header's dialog and the box on Attention all call PQNews.find, so the
    same words give the same entries. Plain ES5 like search.js, which it uses for the names of coins; tests/test_news_search.mjs runs it in Node over the built index.
 
    What it does with the words:
@@ -49,7 +49,7 @@
       if (group(w) || STOP[w] || w.length < 2) return null;
       var r = S.find(chains, w, { lang: opt.lang, tokens: null });
       if (r.exact) { var ex = r.hits.filter(function (h) { return h.tier <= 1; }); return ex.length && ex.length < 4 ? ex.map(function (h) { return h.c; }) : null; }
-      if (loose && r.go) { fix.push([w, CJK.test(w) ? r.go.zh_name || r.go.name : r.go.name]); return [r.go]; }
+      if (loose && r.go) { fix.push([w, opt.lang === "zh" ? r.go.zh_name || r.go.name : r.go.name]); return [r.go]; }
       return null;
     };
     var hit = coin(q, false); if (hit) return { coins: hit, terms: [], fix: fix, whole: true };

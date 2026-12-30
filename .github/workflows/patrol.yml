@@ -59,7 +59,7 @@ jobs:
         run: python3 -B scripts/wiki_views.py
       - name: Count the addresses with post-quantum signatures (a source that fails keeps its last number and day)
         continue-on-error: true
-        timeout-minutes: 10
+        timeout-minutes: 20
         run: python3 -B scripts/usage.py --report "$RUNNER_TEMP/usage.md"
       - name: Look up web-archive copies of the sources (capped; never x.com; a failure is logged, never red)
         continue-on-error: true
@@ -126,7 +126,7 @@ jobs:
         shell: bash
         run: |
           bash scripts/patrol_prepare.sh 2>&1 | tee "$RUNNER_TEMP/publish.log"
-          git add data/og-published.json data/page-dates.json data/network.json data/usage.json data/market_cap.json data/chains.json data/authority-candidates.json data/source-state.json data/content-state.json data/attention/wiki_monthly.json data/source-archive.json README.md README.zh-CN.md data/projects.csv data/signature-sizes.csv docs/projects.md docs/signature-sizes.md charts/deployment-timeline.svg charts/algorithm-map.svg scripts/site/og.png scripts/site/og-zh.png scripts/site/og.json
+          git add data/og-published.json data/page-dates.json data/network.json data/usage.json data/usage-state.json data/market_cap.json data/chains.json data/authority-candidates.json data/source-state.json data/content-state.json data/attention/wiki_monthly.json data/source-archive.json README.md README.zh-CN.md data/projects.csv data/signature-sizes.csv docs/projects.md docs/signature-sizes.md charts/deployment-timeline.svg charts/algorithm-map.svg scripts/site/og.png scripts/site/og-zh.png scripts/site/og.json
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

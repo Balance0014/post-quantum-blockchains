@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""What each source of a chain page proves, and who wrote it (0.7.62).
+"""What each source of a chain page proves, and who wrote it (0.7.60).
 
 The list of sources was a list of file names and "web page": a reader could not tell which one stood behind which sentence. Most of the addresses
 are already cited beside a fact somewhere in the data (a milestone, a signature set, a step, the audit...), so the words come from there and

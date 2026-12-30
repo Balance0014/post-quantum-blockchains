@@ -121,6 +121,53 @@ def xcoin():
     return {'n': int(re.search(r'([\d,]+) addresses hold coins', t).group(1).replace(',', '')), 'height': st['height']}
 
 
+def tidecoin():
+    t = re.sub(r'<!--.*?-->', '', http('https://tidecoin.org/explorer/holders'))
+    n = int(re.search(r'([\d,]+)\s+holders</span>', t).group(1).replace(',', ''))
+    return {'n': n, 'height': int(http('https://explorer.tidecoin.org/api/getblockcount'))}
+
+
+def qbit():
+    d = js('https://qbitinfo.org/api/summary')
+    b = d['metrics']['buckets']
+    if not d['ready'] or sum(x['count'] for x in b) != d['holders'] or sum(x['sats'] for x in b) != d['total_sats'] \
+            or abs(d['total_sats'] / d['metrics']['issued_expected'] - 1) > .001:
+        raise RuntimeError('the balances do not add up to the supply')
+    day = lambda t: time.strftime('%Y-%m-%d', time.gmtime(t))
+    past = {day(h[0]): h[2] for h in d['history'] if day(h[0]) < day(time.time())}  # the last reading of each past day
+    return {'n': d['holders'], 'height': d['tip'], 'past': [list(x) for x in sorted(past.items())]}
+
+
+def quantaureum():
+    """A chain with under 200 transactions: every address that ever appeared in one, in genesis or as a block producer, asked for its balance."""
+    u, x = 'https://rpc.quantaureum.com', 'https://quantaureum.com/api/explorer/'
+    seen, made, n, p = set(), [], 0, 1
+    while True:
+        d = js(x + f'transactions?page={p}&limit=50')
+        for t in d['txs']:
+            seen |= {a.lower() for a in (t['from'], t.get('to')) if a} | {'0x' + w for w in re.findall(r'0{24}([0-9a-f]{40})', t.get('input') or '')}
+        made += [t['hash'] for t in d['txs'] if not t.get('to')]
+        n += len(d['txs'])
+        p += 1
+        if not d.get('hasMore') or not d['txs']:
+            break
+    if n != d['total'] or n > 5000:
+        raise RuntimeError(f'{n} of {d["total"]} transactions read')
+    src = http('https://raw.githubusercontent.com/Quantaureum/qau/HEAD/node/network_genesis.go')
+    seen |= {a.lower() for a in re.findall(r'"(0x[0-9a-fA-F]{40})"', src[:src.index('Alloc:', src.index('Alloc:') + 5)])}
+    seen |= {b['miner'].lower() for b in js(x + 'blocks?limit=50')['blocks']}
+    height = int(rpc(u, 'eth_blockNumber', []), 16)
+    with concurrent.futures.ThreadPoolExecutor(2) as ex:
+        for r in ex.map(lambda h: rpc(u, 'eth_getTransactionReceipt', [h]), made):  # new contracts: they hold most of the supply
+            seen |= {r['contractAddress'].lower()} if r.get('contractAddress') else set()
+            seen |= {'0x' + w for w in re.findall(r'0{24}([0-9a-f]{40})', json.dumps(r.get('logs') or []))}
+        bal = {a: v for a, v in zip(seen, ex.map(lambda a: int(rpc(u, 'eth_getBalance', [a, 'latest']), 16), seen)) if v}
+        code = dict(zip(bal, ex.map(lambda a: rpc(u, 'eth_getCode', [a, 'latest']), bal)))
+    if not .99 <= sum(bal.values()) / 1e18 / 20e6 <= 1.01:  # genesis put out 20,000,000 QAU; a balance we missed would show here
+        raise RuntimeError(f'the balances found add up to {sum(bal.values()) / 1e18:,.0f} QAU')
+    return {'n': sum(c in ('0x', '0x0', '', None) for c in code.values()), 'height': height}
+
+
 # ---- chains where a holder switches by themselves
 def zcash():
     d = js('https://api.zecblock.com/v1/network/supply/transparent-breakdown')
@@ -208,6 +255,69 @@ def algorand():
             'past': [[x['day'], x['accounts']] for x in t['adoption'] if x['day'] <= day]}
 
 
+
+# Two chains have no list anywhere, so their transactions are read one by one since the switch went live. Where the reading
+# stopped is kept in data/usage-state.json; a day reads only that day's new blocks.
+STATE = {}
+LIMIT = 300  # seconds a day for one chain
+
+
+def scan(name, start, tip, step, read):
+    """Adds every sender of a post-quantum signature in blocks start..tip to the chain's state; `read(a, b)` gives those of a range, whole or an error."""
+    st = STATE.setdefault(name, {'next': start, 'who': []})
+    who, t0 = set(st['who']), time.time()
+    with concurrent.futures.ThreadPoolExecutor(2) as ex:
+        while st['next'] <= tip:
+            if time.time() - t0 > LIMIT:
+                raise RuntimeError(f"read up to block {st['next'] - 1:,} of {tip:,}; goes on next time")
+            parts = [(a, min(a + step - 1, tip)) for a in range(st['next'], min(st['next'] + 2 * step, tip + 1), step)]
+            for (_, b), got in zip(parts, ex.map(lambda ab: read(*ab), parts)):
+                who |= set(got)
+                st.update(next=b + 1, who=sorted(who))
+    return {'n': len(who), 'height': tip, 'whole': True}  # whole: every block was read, so 0 means nobody
+
+
+def aere():
+    u = 'https://rpc.aere.network'
+
+    def post(calls):
+        d = js(u, [{'jsonrpc': '2.0', 'id': i, 'method': m, 'params': p} for i, (m, p) in enumerate(calls)], timeout=60)
+        if not isinstance(d, list) or len(d) != len(calls) or any(x.get('result') is None for x in d):
+            raise RuntimeError(str(d)[:120])
+        return [x['result'] for x in sorted(d, key=lambda x: x['id'])]
+
+    def read(a, b):  # fee history says which blocks have transactions; only those are read
+        full = []
+        for r in post([('eth_feeHistory', [hex(min(b, x + 1023) - x + 1), hex(min(b, x + 1023)), []]) for x in range(a, b + 1, 1024)]):
+            full += [int(r['oldestBlock'], 16) + i for i, g in enumerate(r['gasUsedRatio']) if g > 0]
+        got = []
+        for i in range(0, len(full), 50):
+            for bl in post([('eth_getBlockByNumber', [hex(h), True]) for h in full[i:i + 50]]):
+                got += [t['from'].lower() for t in bl['transactions'] if t.get('type') == '0x50']
+        return got
+    return scan('aere-network', 19900000, int(post([('eth_blockNumber', [])])[0], 16) - 5, 40960, read)
+
+
+def verona():
+    u = 'https://api.xion-mainnet-1.burnt.com/cosmos/'
+
+    def read(a, b):
+        got, n, p = [], 0, 1
+        while True:
+            d = js(u + f'tx/v1beta1/txs?query=tx.height%3E%3D{a}%20AND%20tx.height%3C%3D{b}&page={p}&limit=100', timeout=60)
+            for t in d['txs']:
+                for k in (json.dumps(x.get('public_key') or {}) for x in t['auth_info']['signer_infos']):
+                    if 'dsa' in k.lower():
+                        got.append(json.loads(k).get('key') or k)
+            n += len(d['txs'])
+            p += 1
+            if n >= int(d['total']):
+                return got
+            if not d['txs']:
+                raise RuntimeError(f"{n} of {d['total']} transactions in {a}-{b}")
+    return scan('verona', 24718000, int(js(u + 'base/tendermint/v1beta1/blocks/latest')['block']['header']['height']) - 2, 10000, read)
+
+
 HOLD = {'en': 'addresses with a balance', 'zh': '个地址有余额'}
 SW = {'en': 'addresses have switched', 'zh': '个地址已换成抗量子签名'}
 # How far a number was checked. Fixed words, one per chain, shown with the number.
@@ -224,25 +334,30 @@ NONE = {
 }
 PRIVATE = ('abelian', 'neptune-cash', 'neptune-privacy', 'discrete')
 C = {  # id: (kind, reader, a page where a reader finds the same number, what is counted, how, how far checked)
-    'raqcoin': ('native', raqcoin, 'https://explorer.raqscan.top/holders', HOLD, {'en': 'As stated by a block explorer.', 'zh': '照抄区块浏览器上写的数。'}, 'two'),
+    'raqcoin': ('native', raqcoin, 'https://explorer.raqscan.top/holders', HOLD, {'en': 'As stated by a block explorer.', 'zh': '区块链浏览器上写的数。'}, 'two'),
     'mochimo': ('native', mochimo, 'https://mochiscan.org/richlist', HOLD, {'en': 'The accounts on the rich list, less the empty ones.', 'zh': '富豪榜上的全部账户，减去余额为 0 的。'}, 'one'),
-    'dilithion': ('native', dilithion, 'https://explorer.dilithion.org/#/holders', HOLD, {'en': "As stated by the project's explorer.", 'zh': '照抄官方浏览器上写的数。'}, 'one'),
-    'quantus': ('native', quantus, 'https://qtcscan.com/accounts/', HOLD, {'en': "As stated by a block explorer; the project's own index agrees.", 'zh': '照抄区块浏览器上写的数，和项目方自己的索引对得上。'}, 'two'),
-    'midstate': ('native', midstate, 'https://rpc.cypherpunk.gold/supply', HOLD, {'en': 'As stated by a public node ("holders"). An address is used once, so one person has many.', 'zh': '照抄公开节点写的数（holders）。这条链的地址用一次就换，一个人会有很多个。'}, 'one'),
-    'parano1d': ('native', parano1d, 'https://noidexplorer.org/api/v1/richlist?limit=10000', HOLD, {'en': "Counted in the explorer's full list of balances.", 'zh': '按浏览器的完整余额名单数出来。'}, 'two'),
-    'qrl': ('native', qrl, 'https://explorer.theqrl.org/richlist', HOLD, {'en': "Counted in the official explorer's full list of balances.", 'zh': '按官方浏览器的完整余额名单数出来。'}, 'sum'),
-    'xcoin': ('native', xcoin, 'https://superknet.com/richlist', HOLD, {'en': "As stated by the project's explorer.", 'zh': '照抄区块浏览器上写的数。'}, 'sum'),
-    'zcash': ('optin', zcash, 'https://api.zecblock.com/v1/network/supply/transparent-breakdown', {'en': 'post-quantum addresses with a balance', 'zh': '个抗量子地址有余额'}, {'en': 'As stated by ZecBlock; the share is of all ZEC on transparent addresses. Another node gives the same amount of ZEC.', 'zh': '照抄 ZecBlock 写的数；占比是占全部透明地址里的 ZEC。ZEC 的总额和另一个节点对得上。'}, 'one'),
+    'dilithion': ('native', dilithion, 'https://explorer.dilithion.org/#/holders', HOLD, {'en': "As stated by the project's explorer.", 'zh': '官方区块链浏览器上写的数。'}, 'one'),
+    'quantus': ('native', quantus, 'https://qtcscan.com/accounts/', HOLD, {'en': "As stated by a block explorer; the project's own index agrees.", 'zh': '区块链浏览器上写的数，和项目方自己的索引对得上。'}, 'two'),
+    'midstate': ('native', midstate, 'https://rpc.cypherpunk.gold/supply', HOLD, {'en': 'As stated by a public node ("holders"). An address is used once, so one person has many.', 'zh': '公开节点给的数（holders）。这条链的地址用一次就换，一个人会有很多个。'}, 'one'),
+    'parano1d': ('native', parano1d, 'https://noidexplorer.org/api/v1/richlist?limit=10000', HOLD, {'en': "Counted in the explorer's full list of balances.", 'zh': '按区块链浏览器的完整余额名单数出来。'}, 'two'),
+    'qrl': ('native', qrl, 'https://explorer.theqrl.org/richlist', HOLD, {'en': "Counted in the official explorer's full list of balances.", 'zh': '按官方区块链浏览器的完整余额名单数出来。'}, 'sum'),
+    'xcoin': ('native', xcoin, 'https://superknet.com/richlist', HOLD, {'en': "As stated by the project's explorer.", 'zh': '区块链浏览器上写的数。'}, 'sum'),
+    'tidecoin': ('native', tidecoin, 'https://tidecoin.org/explorer/holders', HOLD, {'en': "As stated by the project's explorer.", 'zh': '官方区块链浏览器上写的数。'}, 'one'),
+    'qbit': ('native', qbit, 'https://qbitinfo.org/api/summary', HOLD, {'en': 'As stated by a block explorer ("holders").', 'zh': '区块链浏览器上写的数（holders）。'}, 'sum'),
+    'quantaureum': ('native', quantaureum, 'https://quantaureum.com/explorer/', HOLD, {'en': 'Every address in any transaction, in genesis or producing blocks, asked for its balance; contracts left out.', 'zh': '把交易、创世分配和出块人里出现过的地址逐个查余额，不含合约。'}, 'sum'),
+    'zcash': ('optin', zcash, 'https://api.zecblock.com/v1/network/supply/transparent-breakdown', {'en': 'post-quantum addresses with a balance', 'zh': '个抗量子地址有余额'}, {'en': 'As stated by ZecBlock; the share is of all ZEC on transparent addresses. Another node gives the same amount of ZEC.', 'zh': '区块链浏览器 ZecBlock 上写的数；占比是占全部透明地址里的 ZEC。ZEC 的总额和另一个节点对得上。'}, 'one'),
     'algorand': ('optin', algorand, 'https://algotables.github.io/quantum/', {'en': 'accounts have signed with Falcon', 'zh': '个账户用 Falcon 签过名'}, {'en': 'Counted by ALGO Tables since 2026-08-22; its number for each day is checked against the chain.', 'zh': 'ALGO Tables 从 2026-08-22 起累计的数；每天的数我们回链上核一遍。'}, 'two'),
     'nervos-ckb': ('optin', nervos, 'https://explorer.ckbccc.com/mainnet/scripts', {'en': 'addresses hold CKB behind the quantum-resistant lock', 'zh': '个地址把 CKB 放在抗量子锁下面'}, {'en': 'Every live cell behind the official quantum-resistant lock.', 'zh': '数官方抗量子锁下面全部还没花掉的币。'}, 'chain'),
-    'nexus': ('optin', nexus, 'https://explorer.nexus.io/api/v1/mainnet/register/list/crypto?limit=1000&where=results.auth%3D01%2A', {'en': 'accounts have registered a Falcon key', 'zh': '个账户登记了 Falcon 密钥'}, {'en': "Counted in the official explorer's API; the share is of all accounts.", 'zh': '用官方浏览器的接口数；占比是占全部账户。'}, 'chain'),
+    'nexus': ('optin', nexus, 'https://explorer.nexus.io/api/v1/mainnet/register/list/crypto?limit=1000&where=results.auth%3D01%2A', {'en': 'accounts have registered a Falcon key', 'zh': '个账户登记了 Falcon 密钥'}, {'en': "Counted in the official explorer's API; the share is of all accounts.", 'zh': '用官方区块链浏览器的接口数；占比是占全部账户。'}, 'chain'),
+    'aere-network': ('optin', aere, 'https://explorer.aere.network/block/19900028', {'en': 'addresses have signed with ML-DSA', 'zh': '个地址用 ML-DSA 签过交易'}, {'en': 'Every transaction since it became possible on 2026-09-23.', 'zh': '从 2026-09-23 开通起，每一笔交易都读过。'}, 'chain'),
+    'verona': ('optin', verona, 'https://api.xion-mainnet-1.burnt.com/cosmos/base/tendermint/v1beta1/blocks/latest', {'en': 'accounts have signed with ML-DSA-65', 'zh': '个账户用 ML-DSA-65 签过交易'}, {'en': 'Every transaction since it became possible on 2026-10-28.', 'zh': '从 2026-10-28 开通起，每一笔交易都读过。'}, 'chain'),
     'bittensor': ('optin', bittensor, 'https://archive.chain.opentensor.ai', SW, {'en': 'Read from the on-chain registry at the newest final block.', 'zh': '读最新确认区块里的链上登记表。'}, 'chain'),
 }
 
 
-def held_back(n, old):
-    """Why a new number is not published by itself, or None."""
-    if not isinstance(n, int) or n <= 0:
+def held_back(n, old, whole=False):
+    """Why a new number is not published by itself, or None. `whole`: every transaction was read, so 0 is a result."""
+    if not isinstance(n, int) or n < 0 or n == 0 and not whole:
         return f'read {n!r}'
     if old and old > 20 and not old / 2 <= n <= old * 1.5:
         return f'{old:,} → {n:,} in one step'
@@ -271,7 +386,16 @@ def main():
             json.dump(data, f, ensure_ascii=False, indent=1)
             f.write('\n')
         os.replace(a.out + '.tmp', a.out)
+        if STATE:
+            with open(state + '.tmp', 'w', encoding='utf-8') as f:
+                json.dump(STATE, f, indent=1)
+                f.write('\n')
+            os.replace(state + '.tmp', state)
 
+    state = a.out[:-5] + '-state.json'
+    if os.path.exists(state):
+        with open(state, encoding='utf-8') as f:
+            STATE.update(json.load(f))
     ids = [i for i in C if not a.only or i in a.only.split(',')]
     bad, ask = [], []
 
@@ -286,7 +410,7 @@ def main():
             i, r, err, sec = f.result()
             kind, _, src, what, how, chk = C[i]
             c = data['chains'].setdefault(i, {'kind': kind, 'count': None, 'history': []})
-            why = err or held_back(r['n'], c['count'])
+            why = err or held_back(r['n'], c['count'], r.get('whole'))
             if not why and r.get('second') and abs(r['second'][1] - r['n']) > .03 * r['n']:
                 why = f"{r['n']:,}, but {r['second'][0]} says {r['second'][1]:,}"
             print(f'{i:12} {"HELD " + why if why else format(r["n"], ",")}  {sec:.0f}s', flush=True)

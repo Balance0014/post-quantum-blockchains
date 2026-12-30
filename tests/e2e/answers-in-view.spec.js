@@ -35,7 +35,7 @@ test('Size chart: mainnet or all is pressed and the chart that changes is on the
   expect(after).not.toBe(before);
 });
 
-// 0.7.61: "Show all days" was pressed, the rows opened under the resting mouse, and Bitcoin's card came up over them
+// 0.7.60: "Show all days" was pressed, the rows opened under the resting mouse, and Bitcoin's card came up over them
 test('A card opens for a mouse that moves, not for a page that moves under it', async ({ page, u, phone }) => {
   test.skip(phone, 'no card on a touch screen');
   await page.goto(u('milestones/'));

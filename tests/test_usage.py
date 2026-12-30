@@ -65,6 +65,10 @@ class Daily(unittest.TestCase):
             c, r = run(lambda n=n: {'n': n, 'height': 5}, old())
             self.assertEqual((c['count'], bool(r)), (1000, True))
 
+    def test_zero_is_a_result_only_when_every_transaction_was_read(self):
+        c, r = run(lambda: {'n': 0, 'height': 5, 'whole': True})
+        self.assertEqual((c['count'], r), (0, ''))
+
     def test_a_jump_by_more_than_half_waits_for_a_person(self):
         for n in (400, 1600):
             c, r = run(lambda n=n: {'n': n, 'height': 5}, old())
@@ -81,6 +85,32 @@ class Daily(unittest.TestCase):
     def test_a_first_run_that_fails_shows_no_number(self):
         c, _ = run(fail)
         self.assertIsNone(c['count'])
+
+
+class Scan(unittest.TestCase):
+    def setUp(self):
+        U.STATE.clear()
+
+    def test_a_second_day_reads_only_the_new_blocks(self):
+        asked = []
+
+        def read(a, b):
+            asked.append((a, b))
+            return ['x'] if a <= 15 <= b else []
+        self.assertEqual(U.scan('c', 10, 39, 10, read)['n'], 1)
+        self.assertEqual(U.scan('c', 10, 45, 10, read), {'n': 1, 'height': 45, 'whole': True})
+        self.assertEqual(sorted(asked), [(10, 19), (20, 29), (30, 39), (40, 45)])
+
+    def test_a_range_that_fails_is_read_again(self):
+        def read(a, b):
+            raise OSError('timed out')
+        with self.assertRaises(OSError):
+            U.scan('c', 10, 39, 10, read)
+        self.assertEqual(U.STATE['c']['next'], 10)
+
+    def test_a_reading_that_is_not_finished_gives_no_number(self):
+        with mock.patch.object(U, 'LIMIT', -1), self.assertRaises(RuntimeError):
+            U.scan('c', 10, 39, 10, lambda a, b: [])
 
 
 class Published(unittest.TestCase):

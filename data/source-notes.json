@@ -353,7 +353,7 @@
   "https://github.com/Quantus-Network/chain/blob/main/pallets/reversible-transfers/README.md": {
    "g": "use",
    "en": "High-security transfers can be cancelled",
-   "zh": "高安全账户的转账可延迟、可取消"
+   "zh": "转账可设延迟、可取消的账户"
   },
   "https://github.com/Quantus-Network/quantus-cli/blob/main/README.md": {
    "g": "use",
@@ -497,8 +497,8 @@
   },
   "https://www.avalanche.com/quill": {
    "g": "use",
-   "en": "Quill: post-quantum signing for Safe",
-   "zh": "Quill 给 Safe 多签做抗量子签名"
+   "en": "Quill: post-quantum signing for multisig wallets",
+   "zh": "Quill 给多签钱包做抗量子签名"
   }
  },
  "cosmos": {
@@ -709,7 +709,7 @@
   "https://github.com/dilithion/dilithion/releases/tag/v4.5.1": {
    "g": "news",
    "en": "v4.5.1 mandatory security update, details withheld",
-   "zh": "v4.5.1 强制安全更新，细节暂不公开"
+   "zh": "v4.5.1 必须更新，细节暂不公开"
   },
   "https://github.com/dilithion/dilithion/commit/2afb0e96b064741fa2bfb92d5b9b8c0e61734769": {
    "g": "base",
@@ -1456,7 +1456,7 @@
  "casper": {
   "https://chainwire.org/2026/05/12/casper-network-publishes-the-casper-manifest-a-multi-year-roadmap-to-power-regulated-real-world-assets-and-the-machine-economy/": {
    "g": "next",
-   "en": "Roadmap: quantum safety work through 2027",
+   "en": "Roadmap: post-quantum work through 2027",
    "zh": "路线图：抗量子工作做到 2027 年"
   }
  },

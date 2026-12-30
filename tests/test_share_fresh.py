@@ -88,7 +88,7 @@ class Fresh(unittest.TestCase):
 
     def test_a_comparison_names_the_one_or_two_chains_that_have_them_and_says_mainnet(self):
         # 0.7.46: "2 of these 4 offer them today" named neither the two nor the network
-        for ids, live in ((('bitcoin', 'bittensor', 'zcash', 'solana'), ('bittensor', 'zcash')), (('bitcoin', 'zcash', 'solana'), ('zcash',)),
+        for ids, live in ((('bitcoin', 'nexus', 'zcash', 'solana'), ('nexus', 'zcash')), (('bitcoin', 'zcash', 'solana'), ('zcash',)),
                           (('bitcoin', 'ethereum', 'solana'), ()), (('bitcoin', 'algorand'), ('algorand',)), (('algorand', 'zcash', 'near', 'solana'), ())):
             for lang in ('en', 'zh'):
                 first = say(lang, [{'t': 'cmp', 'cs': [S.mini(self.by[i], lang) for i in ids]}])[0].split('\n')[0]
@@ -96,6 +96,11 @@ class Fresh(unittest.TestCase):
                 self.assertNotRegex(first, r'today|今天')
                 for i in live:
                     self.assertIn(S.mini(self.by[i], lang)['n'], first)
+        # 0.7.60: a chain whose mainnet has stopped offers nothing today, so it is not named as one that does
+        for i in json.loads((ROOT / 'data/share-lines.json').read_text(encoding='utf-8')).get('stopped') or {}:
+            for lang in ('en', 'zh'):
+                first = say(lang, [{'t': 'cmp', 'cs': [S.mini(self.by[k], lang) for k in ('bitcoin', i, 'zcash', 'solana')]}])[0].split('\n')[0]
+                self.assertTrue(S.mini(self.by[i], lang)['n'] not in first or re.search('stopped|停', first), first)
 
     def test_the_news_never_pushes_out_the_meaning_the_number_or_the_action(self):
         # Bitcoin: the exposed coins and the question stay; Zcash: which coins it covers; Aztec: the reason
@@ -132,6 +137,10 @@ class Fresh(unittest.TestCase):
         for lang in ('en', 'zh'):
             lt = S.latest_of(self.views, '2026-12-17', lang)
             self.assertIsNotNone(lt)
+            bare = say(lang, [{'t': 'home', 'maj': 1, 'n': 70, 'can': []}])[0]
+            if lang == 'en' and len(bare) + 23 + len(lt['en']) + len('On 17 December, ') + 2 > 280:  # a post holds 280 characters: news too long for it is left out, whole
+                self.assertNotIn(lt['en'][:30], say(lang, [{'t': 'home', 'maj': 1, 'n': 70, 'can': [], 'lt': lt}])[0])
+                lt = {**lt, 'en': 'Cronos POS Chain released version 9; accounts can use quantum-resistant keys.'}
             says = lt[lang] if lang == 'zh' else re.sub(r' now(?= )', '', lt[lang], count=1)  # 0.7.60: after "On 17 December, " its own "now" is left out
             p = say(lang, [{'t': 'home', 'maj': 1, 'n': 70, 'can': [], 'lt': lt}])[0]
             self.assertIn(day(lt['d'], lang), p)

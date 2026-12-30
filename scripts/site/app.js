@@ -549,7 +549,7 @@ const UI = {
     need: { every: "Required for every payment", wallet: "Wallet default", choice: "Optional" }, need_c: ", plus a classical one", need_b: "Both", need_l: { choice: "“Optional”: unless you turned it on yourself, you do not have it.", every: "“Required”: the chain accepts no other way to pay.", wallet: "“Wallet default”: you sign this way unless you change it, and the chain accepts others." },
     sgn_math: " The chain's page says whether the two rest on the same kind of math.", sgn_same: (l) => ` Same math: ${l}.`, sgn_diff: (l) => ` Different math: ${l}.`,
     sgn_looked: (t) => `How many signatures one payment needs is not confirmed. ${t}`,
-    sig_heads: ["Scheme", "Public key, bytes", "Signature, bytes"], sig_nob: "not stated", sig_but: (n) => `All but ${n}`, us_h: "How many addresses", us_pct: (p, t) => (t ? `${p}% of all transactions that day` : `share ${p}%`), us_act: (d, n) => `${n} on ${d} alone`, us_new: (d) => `the newest on ${d}`, us_how: "How we count", us_alt: (n, a, b, x, y) => `${n}: from ${x} on ${a} to ${y} on ${b}`, us_g: ["Quantum-resistant from the first block · addresses with a balance", "Holders switch by themselves · addresses that did"], xc_all: (n, k) => `All posts that name it, last ${k} days: ${n}.`, xc_few: (n, k) => `Only ${n} post${n === "1" ? "" : "s"} about it and quantum in the last ${k} days.`, xc_zero: (k) => `No post about it and quantum in the last ${k} days.`, xc_k_n: (k) => `posts in the last ${k} days`, xc_rank: (n) => `#${n}`, xc_k_r: (n) => `among ${n} chains`, xc_k_s: (m) => `of its posts are about quantum${m != null ? `; the middle chain: ${m}%` : ""}`, xc_bar: (n) => `${n} post${n === "1" ? "" : "s"}`, xc_day: "one bar a day", xc_alt: (n, a, b, m, d) => `Posts a day on X about ${n} and quantum, ${a} to ${b}. Most: ${m}, on ${d}`, pv_g: { step: "Where it stands", sig: "Signatures", next: "What comes next", news: "What happened recently", use: "What holders can do", base: "Basics", rest: "Other sources" }, sigs_h: "Signature details", sigs_ds: "Source of the date", sigs_prop: "Proposed", sigs_when: "Schedule", sigs_date_when: "Date or schedule", sigs_cols: ["Scheme", "Parameters", "Role", "Since", "Published break", "Source"], sigs_notsig: "Not a signature scheme", sigs_tip_mv: "First number: field size. Then the variable counts.", sigs_tip_and: "One transaction carries both signatures, and both must verify.", sigs_tip_hy: "One transaction carries all the signatures, and all must verify.", sigs_combo: { classical_pq: "Classical + post-quantum", pq_pq: "2 post-quantum signatures", classical_pq_pq: "Classical + 2 post-quantum", math: (same) => same ? " (same math)" : " (different math)", un: "Combination (verification rule unconfirmed)" }, sigs_tag: { genesis: "Genesis", fork: "Network upgrade" }, src_w: "Source", sigs_src: { code: "Code", paper: "Paper", doc: "Docs" },
+    sig_heads: ["Scheme", "Public key, bytes", "Signature, bytes"], sig_nob: "not stated", sig_but: (n) => `All but ${n}`, us_h: "How many addresses", us_pct: (p, t) => (t ? `${p}% of all transactions that day` : `share ${p}%`), us_act: (d, n) => `${n} on ${d} alone`, us_new: (d) => `the newest registered on ${d}`, us_how: "How we count", us_alt: (n, a, b, x, y) => `${n}: from ${x} on ${a} to ${y} on ${b}`, us_g: ["Quantum-resistant from the first block · addresses with a balance", "Holders switch by themselves · addresses that did"], xc_all: (n, k) => `All posts that name it, last ${k} days: ${n}.`, xc_few: (n, k) => `Only ${n} post${n === "1" ? "" : "s"} about it and quantum in the last ${k} days.`, xc_zero: (k) => `No post about it and quantum in the last ${k} days.`, xc_k_n: (k) => `posts in the last ${k} days`, xc_rank: (n) => `#${n}`, xc_k_r: (n) => `among ${n} chains`, xc_k_s: (m) => `of its posts are about quantum${m != null ? `; the middle chain: ${m}%` : ""}`, xc_bar: (n) => `${n} post${n === "1" ? "" : "s"}`, xc_day: "one bar a day", xc_alt: (n, a, b, m, d) => `Posts a day on X about ${n} and quantum, ${a} to ${b}. Most: ${m}, on ${d}`, pv_g: { step: "Where it stands", sig: "Signatures", next: "What comes next", news: "What happened recently", use: "What holders can do", base: "Basics", rest: "Other sources" }, sigs_h: "Signature details", sigs_ds: "Source of the date", sigs_prop: "Proposed", sigs_when: "Schedule", sigs_date_when: "Date or schedule", sigs_cols: ["Scheme", "Parameters", "Role", "Since", "Published break", "Source"], sigs_notsig: "Not a signature scheme", sigs_tip_mv: "First number: field size. Then the variable counts.", sigs_tip_and: "One transaction carries both signatures, and both must verify.", sigs_tip_hy: "One transaction carries all the signatures, and all must verify.", sigs_combo: { classical_pq: "Classical + post-quantum", pq_pq: "2 post-quantum signatures", classical_pq_pq: "Classical + 2 post-quantum", math: (same) => same ? " (same math)" : " (different math)", un: "Combination (verification rule unconfirmed)" }, sigs_tag: { genesis: "Genesis", fork: "Network upgrade" }, src_w: "Source", sigs_src: { code: "Code", paper: "Paper", doc: "Docs" },
     sigs_code: "Legacy, still accepted by the node code", sigs_conf: "not shown to be FIPS 204", sigs_std: { conf: "Standard sizes, conformance not tested", true: "Standard parameters", spec: "Parameters as published", false: "Non-standard parameters", pre: "Pre-standard version", r2: "NIST round 2 parameter set" }, sigs_role: { dedicated_testnet: "Dedicated test network", scheduled: "Scheduled, not active yet", default: "Default for new keys", selectable: "Selectable", legacy: "Legacy, still accepted", testnet: "Testnet", proposed: "Proposed, not enabled", experimental: "Experimental, not enabled", validators: "Validators only", verify: "Verification only" }, sigs_none: "None found", sigs_at: { unchecked: "Not checked", weakened: "Published attack, not a practical break" },
     d_algo_h: "Algorithm", d_cov_h: "Availability", d_prog_h: "What happened recently", d_ev_h: "Sources", ev_n: (n) => String(n), lk_h: (n) => `Searched, nothing found (${n})`, lk_cols: ["Where we looked", "Checked"], d_bg_h: "Basics", intro_label: "About the project", recent_l: "Recently", net_why: "Post-quantum features only matter while the chain is running.", maint_k: "Maintenance",
     d_bg_note: "",
@@ -967,7 +967,7 @@ const UI = {
     need: { every: "每笔必须", wallet: "钱包默认", choice: "可以选" }, need_c: "，另要一个传统签名", need_b: "两种都签", need_l: { choice: "标「可以选」的，自己没选就没有这层保护。", every: "「每笔必须」：这条链不接受别的签法。", wallet: "「钱包默认」：不改就是这样签，但链也接受别的。" },
     sgn_math: "这两种的数学基础相同还是不同，链页上写明。", sgn_same: (l) => `数学基础相同的：${l}。`, sgn_diff: (l) => `数学基础不同的：${l}。`,
     sgn_looked: (t) => `一笔转账要几种签名，没查到。${t}`,
-    sig_heads: ["算法", "公钥 字节", "签名 字节"], sig_nob: "没写明", sig_but: (n) => `除 ${n} 外`, us_h: "有多少地址", us_pct: (p, t) => (t ? `占当天全部交易的 ${p}%` : `占比 ${p}%`), us_act: (d, n) => `${d} 这一天有 ${n} 个`, us_new: (d) => `最近一个在 ${d}`, us_how: "怎么数的", us_alt: (n, a, b, x, y) => `${n}：${a} 有 ${x} 个，${b} 有 ${y} 个`, us_g: ["一上线就是抗量子 · 有余额的地址", "要自己换 · 换过去的地址"], xc_all: (n, k) => `近 ${k} 天提到它的帖一共 ${n} 条。`, xc_few: (n, k) => `近 ${k} 天只有 ${n} 条帖谈到它和量子。`, xc_zero: (k) => `近 ${k} 天没有帖谈到它和量子。`, xc_k_n: (k) => `近 ${k} 天的帖数`, xc_rank: (n) => `第 ${n}`, xc_k_r: (n) => `${n} 条链里`, xc_k_s: (m) => `提到它的帖里谈量子的${m != null ? `；居中的链是 ${m}%` : ""}`, xc_bar: (n) => `${n} 条帖`, xc_day: "每天一根", xc_alt: (n, a, b, m, d) => `X 上每天谈${n}和量子的帖数，${a} 至 ${b}；最多的一天是 ${d}，${m} 条`, pv_g: { step: "走到哪一步", sig: "用什么签名", next: "计划和日期", news: "最近发生了什么", use: "持币人能做什么", base: "基本情况", rest: "其他出处" }, sigs_h: "签名算法明细", sigs_ds: "日期出处", sigs_prop: "提出", sigs_when: "排期", sigs_date_when: "日期或排期", sigs_cols: ["算法", "参数集", "角色", "起用", "已公开的攻击", "出处"], sigs_notsig: "不是签名算法", sigs_tip_mv: "第一个数是域的大小，后面是变量个数。", sigs_tip_and: "一笔交易同时带两个签名，两个都通过才有效。", sigs_tip_hy: "一笔交易同时带多个签名，全部通过才有效。", sigs_combo: { classical_pq: "传统和抗量子两种都要", pq_pq: "两种抗量子都要", classical_pq_pq: "传统的和两种抗量子的都要", math: (same) => same ? "（数学基础相同）" : "（数学基础不同）", un: "组合（验证方式未确认）" }, sigs_tag: { genesis: "创世", fork: "网络升级" }, src_w: "出处", sigs_src: { code: "代码", paper: "论文", doc: "文档" },
+    sig_heads: ["算法", "公钥 字节", "签名 字节"], sig_nob: "没写明", sig_but: (n) => `除 ${n} 外`, us_h: "有多少地址", us_pct: (p, t) => (t ? `占当天全部交易的 ${p}%` : `占比 ${p}%`), us_act: (d, n) => `${d} 这一天有 ${n} 个`, us_new: (d) => `最近一个登记于 ${d}`, us_how: "怎么数的", us_alt: (n, a, b, x, y) => `${n}：${a} 有 ${x} 个，${b} 有 ${y} 个`, us_g: ["一上线就是抗量子 · 有余额的地址", "要自己换 · 换过去的地址"], xc_all: (n, k) => `近 ${k} 天提到它的帖一共 ${n} 条。`, xc_few: (n, k) => `近 ${k} 天只有 ${n} 条帖谈到它和量子。`, xc_zero: (k) => `近 ${k} 天没有帖谈到它和量子。`, xc_k_n: (k) => `近 ${k} 天的帖数`, xc_rank: (n) => `第 ${n}`, xc_k_r: (n) => `${n} 条链里`, xc_k_s: (m) => `提到它的帖里谈量子的${m != null ? `；居中的链是 ${m}%` : ""}`, xc_bar: (n) => `${n} 条帖`, xc_day: "每天一根", xc_alt: (n, a, b, m, d) => `X 上每天谈${n}和量子的帖数，${a} 至 ${b}；最多的一天是 ${d}，${m} 条`, pv_g: { step: "走到哪一步", sig: "用什么签名", next: "计划和日期", news: "最近发生了什么", use: "持币人能做什么", base: "基本情况", rest: "其他出处" }, sigs_h: "签名算法明细", sigs_ds: "日期出处", sigs_prop: "提出", sigs_when: "排期", sigs_date_when: "日期或排期", sigs_cols: ["算法", "参数集", "角色", "起用", "已公开的攻击", "出处"], sigs_notsig: "不是签名算法", sigs_tip_mv: "第一个数是域的大小，后面是变量个数。", sigs_tip_and: "一笔交易同时带两个签名，两个都通过才有效。", sigs_tip_hy: "一笔交易同时带多个签名，全部通过才有效。", sigs_combo: { classical_pq: "传统和抗量子两种都要", pq_pq: "两种抗量子都要", classical_pq_pq: "传统的和两种抗量子的都要", math: (same) => same ? "（数学基础相同）" : "（数学基础不同）", un: "组合（验证方式未确认）" }, sigs_tag: { genesis: "创世", fork: "网络升级" }, src_w: "出处", sigs_src: { code: "代码", paper: "论文", doc: "文档" },
     sigs_code: "节点代码仍接受", sigs_conf: "没有证据表明就是 FIPS 204", sigs_std: { conf: "长度同标准参数，没做一致性测试", true: "标准参数", spec: "方案公布的参数", false: "非标准参数", pre: "标准前版本", r2: "NIST 第 2 轮参数" }, sigs_role: { dedicated_testnet: "专用测试网", scheduled: "已排期，还没启用", default: "新密钥默认", selectable: "可选用", legacy: "仍被接受", testnet: "测试网", proposed: "已提出，未启用", experimental: "实验版本，未启用", validators: "仅验证者", verify: "只能验证，账户不能用它签" }, sigs_none: "没查到公开的攻击", sigs_at: { unchecked: "没核实", weakened: "有公开攻击，没有实际攻破" },
     d_algo_h: "算法", d_cov_h: "可用范围", d_prog_h: "最近发生了什么", d_ev_h: "出处", ev_n: (n) => `${n} 条`, lk_h: (n) => `查过，未找到（${n} 处）`, lk_cols: ["查过的地方", "核对日期"], d_bg_h: "基本情况", intro_label: "项目介绍", recent_l: "最近在做什么", net_why: "抗量子功能要链在运行才有意义。", maint_k: "维护",
     d_bg_note: "",
@@ -2136,13 +2136,13 @@ function sigSummary(c) {
   p.push(zh ? "。" : "."); /* 0.7.30: the sentence is about the sets in use; an older set has its own row below, with its break and sources */
   return p.join("");
 }
-/* 0.7.62: the bytes a set takes, from its own row; of a NIST standard named without them, from the standard (FIPS 204 table 2, FIPS 205 table 2). A row that names several sets gives the range */
+/* 0.7.60: the bytes a set takes, from its own row; of a NIST standard named without them, from the standard (FIPS 204 table 2, FIPS 205 table 2). A row that names several sets gives the range */
 const STD_B = { "ML-DSA 44": [1312, 2420], "ML-DSA 65": [1952, 3309], "ML-DSA 87": [2592, 4627], "SLH-DSA 128s": [32, 7856], "SLH-DSA 128f": [32, 17088], "SLH-DSA 192s": [48, 16224], "SLH-DSA 192f": [48, 35664], "SLH-DSA 256s": [64, 29792], "SLH-DSA 256f": [64, 49856] };
 function sigBytes(r) {
   const n = (x) => x.replace(/\d+/g, (d) => N0(+d)).replace("-", "–"), m = r.params.match(/\((\d+) B, ([\d-]+) B\)$/); if (m) return [n(m[1]), n(m[2])];
   const ids = isStd(r) ? sigIds(r).map((x) => STD_B[x.replace(/ (?:SHA2|SHAKE)? /, " ")]) : [];
   if (ids.length && ids.every(Boolean)) return [0, 1].map((k) => { const v = ids.map((x) => x[k]), a = Math.min(...v), b = Math.max(...v); return a === b ? N0(a) : `${N0(a)}–${N0(b)}`; });
-  const w = ((r.note || {}).en || "").match(/\(public key (\d+) B, signature (\d+) B\)/); if (w) return [n(w[1]), n(w[2])]; /* the row's own note gives them (Cellframe) */
+  const w = ((r.note || {}).en || "").match(/public key ([\d,]+) (?:B|bytes), signature ([\d,]+) (?:B|bytes)|([\d,]+)-byte keys, ([\d,]+)-byte signatures/i); if (w) return [n((w[1] || w[3]).replace(/,/g, "")), n((w[2] || w[4]).replace(/,/g, ""))]; const w2 = ((r.note || {}).en || "").match(/signature ([\d,]+) (?:B|bytes), public key ([\d,]+) (?:B|bytes)/i); if (w2) return [n(w2[2].replace(/,/g, "")), n(w2[1].replace(/,/g, ""))]; /* the row's own note gives them (Cellframe, Zcash) */
   /* a Falcon public key has one length for each degree; its signature is compressed or padded, so it is said only where the row gives it */
   const k = r.params.match(/^Falcon-(512|1024)/); if (!k) return ["", ""]; const o = r.params.match(/\((\d+) B\)$/); return [k[1] === "512" ? "897" : "1,793", o && +o[1] < 700 ? o[1] : ""];
 }
@@ -2156,7 +2156,7 @@ function sigRowName(c, r) {
   if (bare.toLowerCase().startsWith(root.toLowerCase()) && bare.length <= 34) return [r.zh_name && lang === "zh" ? bare.replace(root, `${root} ${r.zh_name}`) : bare, ""];
   return /^(?:SHA2-|SHAKE-)?\d{3}[sf](?:, |$)/.test(bare) && bare.length < 34 ? [`${r.scheme} ${bare}`, ""] : [sigName(r), sigPar(c, r)];
 }
-/* 0.7.62: the sets stand open under the sentence, by what they are used for: the ones in use first, the old ones last. A thing true of several rows (the standard, no published
+/* 0.7.60: the sets stand open under the sentence, by what they are used for: the ones in use first, the old ones last. A thing true of several rows (the standard, no published
    attack, the day, a note) is said once, under the table, with the names it is about when it is not true of all */
 const SIG_ORD = ["default", "validators", "selectable", "scheduled", "testnet", "dedicated_testnet", "experimental", "proposed", "legacy"];
 const sigTable = (c) => {
@@ -2170,7 +2170,7 @@ const sigTable = (c) => {
     const k0 = r.role === "scheduled" ? L("sigs_when") : r.role === "proposed" ? L("sigs_prop") : L("sigs_cols")[3];
     return {
       trk: combo ? "" : `<span class="ssw ${r.track}" aria-hidden="true"></span> ${esc(r.family === "notsig" ? L("sigs_notsig") : L("sfam")[r.family])} · ${esc(sigTrack(r))}${sigPreTip(r) ? ` <span class="dg" role="img" tabindex="0" aria-label="${esc(sigPreTip(r))}" data-tip="${esc(sigPreTip(r))}">ⓘ</span>` : ""}`,
-      std: isStd(r) || !std ? "" : esc(std), /* a standard set says so in the line above: its standard is named there */
+      std: isStd(r) || !std || stdSay(c) ? "" : esc(std), /* a standard set says so in the line above: its standard is named there */
       hit: r.break ? `<b>${esc(L("sigs_cols")[4])}</b>${CO()}${hit(r.break)}` : r.attack ? `${esc(L("sigs_at")[r.attack.state])}${r.attack.state === "weakened" ? `${CO()}${hit(r.attack, L("src_w"))}` : ""}` : stdSay(c) ? "" : esc(L("sigs_none")), /* the sentence above says it for all of them */
       note: [r.note && T(r.note), lk && L("sgn_looked")(T(lk))].filter(Boolean).map(esc).join(zh ? "" : " "),
       alt: !combo && (r.signed_by || {}).optional_with && (c.pr || {}).both ? esc(L("sigs_combo").classical_pq + CO() + needWord(c.pr.both)) : "",
@@ -2188,7 +2188,7 @@ const sigTable = (c) => {
   /* the lines under the table: the facts about the same rows in one paragraph */
   const groups = new Map(); foot.forEach((f) => { const g = f.k === "hit" && f.v === esc(L("sigs_none")) && f.ix.length < rows.length && f.ix.length === facts.filter((x) => x.hit === f.v).length ? "none" : f.ix.length === rows.length ? "" : who(f.ix); groups.set(g, [...(groups.get(g) || []), g === "none" ? esc(L("std_none_o")) : f.v]); });
   const dot = zh ? "。" : ". ", join = (xs) => xs.map((x, i) => x + (i < xs.length - 1 ? (/[。.]$/.test(x.replace(/<[^>]*>/g, "")) ? (zh ? "" : " ") : /<\/a>$/.test(x) ? " " : dot) : "")).join("");
-  const under = [...groups].sort((a, b) => (a[0] === "" ? 0 : a[0] === "none" ? 2 : 1) - (b[0] === "" ? 0 : b[0] === "none" ? 2 : 1)).map(([g, xs]) => `<p>${g && g !== "none" ? `<b>${g.split(NSEP).map(sigNm).join(zh ? "、" : ", ")}</b>${CO()}` : ""}${join(xs)}</p>`).join("");
+  const under = [...groups].sort((a, b) => (a[0] === "" ? 0 : a[0] === "none" ? 2 : 1) - (b[0] === "" ? 0 : b[0] === "none" ? 2 : 1)).map(([g, xs]) => `<p>${g && g !== "none" ? `<b>${g.split(NSEP).map(sigNm).join(zh ? "、" : ", ")}</b>${CO()}` : ""}${cutP(join(xs))}</p>`).join("");
   const bytes = rows.map(sigBytes), size = bytes.some((b) => b[0] || b[1]), H = L("sig_heads"); let last = "";
   const body = rows.map((r, i) => {
     const f = facts[i], combo = sigComboWord(r), own = KEYS.filter((k) => f[k] && !same[k].has(i) && !["trk", "std", "src"].includes(k)).map((k) => f[k]);
@@ -2198,9 +2198,9 @@ const sigTable = (c) => {
     const name = combo ? `<b class="sg-n">${esc(zh ? r.scheme.replace(/ \(([^()]+)\)/g, "（$1）") : r.scheme)}</b>` : `<b class="sg-n"${tipMv}>${sigNm(names[i][0])}</b>`;
     const sub = [combo && `<b class="sg-c"${tipCo}>${esc(combo + need)}</b>`, combo ? sigNoB(sigPar(c, r)) && `<span class="mono">${esc(sigNoB(sigPar(c, r)))}</span>` : names[i][1] && `<span class="mono">${esc(names[i][1])}</span>`, r.level && esc(L("level")([r.level])), f.std && !same.std.has(i) && f.std, f.trk && !same.trk.has(i) && f.trk, !same.src.has(i) && f.src].filter(Boolean);
     const g = role(r), head = g !== last ? `<tr class="sig-g"><th colspan="${size ? 3 : 1}" scope="rowgroup">${esc(g)}${many[g] > 1 ? ` · ${many[g]}` : ""}</th></tr>` : ""; last = g;
-    return `${head}<tr class="sig-r"><td>${name}${sub.length ? `<span class="sg-s">${sub.join(" · ")}</span>` : ""}</td>${size ? bytes[i].map((b, k) => `<td class="mono" data-l="${esc(H[k + 1])}">${b ? esc(b) : `<span class="sg-0">${esc(L("sig_nob"))}</span>`}</td>`).join("") : ""}</tr>${own.length ? `<tr class="sig-n"><td colspan="${size ? 3 : 1}">${join(own)}</td></tr>` : ""}`;
+    return `${head}<tr class="sig-r"><td>${name}${sub.length ? `<span class="sg-s">${sub.join(" · ")}</span>` : ""}</td>${size ? bytes[i].map((b, k) => `<td class="mono" data-l="${esc(H[k + 1])}">${b ? esc(b) : `<span class="sg-0">${esc(L("sig_nob"))}</span>`}</td>`).join("") : ""}</tr>${own.length ? `<tr class="sig-n"><td colspan="${size ? 3 : 1}">${cutP(join(own))}</td></tr>` : ""}`;
   }).join("");
-  return `<div class="sigs"><table class="sigtab${size ? "" : " no-b"}"><thead><tr>${(size ? H : H.slice(0, 1)).map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table>${under ? `<div class="sig-u">${under}</div>` : ""}</div>`;
+  return `<div class="sigs"><table class="sigtab${size ? "" : " no-b"}"><thead><tr>${(size ? H : H.slice(0, 1)).map((h) => `<th scope="col">${size ? esc(h) : `<span class="vh">${esc(h)}</span>`}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table>${under ? `<div class="sig-u">${under}</div>` : ""}</div>`;
 };
 const algoPre = (c) => {
   /* a chain whose deployment does not fit the stage's wording states it in data/chains.json algo_label (stellar: live for contracts, not accounts) */
@@ -2355,7 +2355,7 @@ const moreSum = () => ["cat", "cons", ...MORE_F].filter((k) => state[k] != null)
 function filtersHTML() {
   const phone = typeof matchMedia !== "undefined" && matchMedia("(max-width:640px)").matches;
   const more = MORE_F.filter((k) => HAS_ECON() || (k !== "cons" && k !== "issue"));
-  /* 0.7.33: on a computer one row (the stages) stands over the list, the rest is one press away, so the list starts on the first screen; on a phone too since 0.7.61: it opened unfolded with its rows below the sheet, and the first press on it folded them away */
+  /* 0.7.33: on a computer one row (the stages) stands over the list, the rest is one press away, so the list starts on the first screen; on a phone too since 0.7.60: it opened unfolded with its rows below the sheet, and the first press on it folded them away */
   return `<div class="filters">${frow("stage")}
     <details class="dsc moref"${phone && moreSum() ? " open" : ""}><summary><span>${esc(L("more_filters"))}</span><span class="mb" id="moresum">${esc(moreSum())}</span>${ICON_CHEV}</summary><div class="filters">${frow("cat")}${HAS_ECON() ? consSel() : ""}${more.map(frow).join("")}</div></details></div>`;
 }
@@ -4103,19 +4103,27 @@ function stepsCard(c) {
   return `<section class="steps" id="ha-plan"><span id="d-hist"></span><h2>${esc(L("st_toc"))}${info(L("st_rule"), L("st_toc"))}</h2><ol class="wys">${c.steps.filter((r) => !AHEAD.includes(r.k) && !(r.k === "none" && r.native)).map((r) => stepLi(r, c)).join("")}</ol>${ladTurned(ladOf(c), true).map((x) => `<p class="note-small">${esc(x)}</p>`).join("")}${limitLine(c)}</section>`;
 }
 /* 0.7.46: a fact that changes what the stage means stands in the open right under it (holders.json `limit`); the rest of what we found is in the fold nt_h */
-const limitLine = (c) => { const x = c.hold && c.hold.limit; return x ? `<p class="wy-lim">${esc(T(x))}${lang === "zh" ? "" : " "}${x.src.map((s) => stepSrc(s.url, s.n || L("source"))).join(" ")}</p>` : ""; };
+const limitLine = (c) => { const x = c.hold && c.hold.limit; return x ? `<p class="wy-lim">${cutP(esc(T(x)))}${lang === "zh" ? "" : " "}${x.src.map((s) => stepSrc(s.url, s.n || L("source"))).join(" ")}</p>` : ""; };
 /* 0.7.60: how many addresses hold or have switched to post-quantum signatures (data/usage.json, read every day by scripts/usage.py). Every word is a fixed one from that
    file; a chain without a total that can be checked says so. A balance or a registered key is not use, so the block never says "in use" */
 const usBits = (x, c) => [x.amount != null && x.kind === "optin" ? `${N0(Math.round(x.amount))} ${c.ticker}` : "", x.pct != null ? L("us_pct")(x.pct < 0.1 ? x.pct : Math.round(x.pct * 100) / 100, !!x.txs) : "", x.active ? L("us_act")(fmtDate(x.d), N0(x.active)) : "", x.newest ? L("us_new")(fmtDate(x.newest)) : ""].filter(Boolean);
 function usBox(c) {
   const x = c.use; if (!x) return "";
-  const wrap = (b) => `<section class="hs us" id="ha-use"><h2>${esc(L("us_h"))}${x.no ? "" : info(T(x.note), L("us_h"))}</h2>${b}</section>`;
+  const wrap = (b) => `<section class="hs" id="ha-use"><h2>${esc(L("us_h"))}${x.no ? "" : info(T(x.note), L("us_h"))}</h2>${b}</section>`;
   if (x.no) return wrap(`<p class="us-no">${esc(T(x.no))}</p>`);
   const h = x.hist || [], bits = usBits(x, c); let chart = "";
   if (h.length) { const W = 640, H = 96, t0 = Date.parse(h[0][0]), t1 = Date.parse(h[h.length - 1][0]), mx = Math.max(...h.map((p) => p[1])), at = ([d, n]) => `${((Date.parse(d) - t0) / (t1 - t0) * W).toFixed(1)},${(H - n / mx * (H - 6)).toFixed(1)}`, line = h.map(at).join(" ");
     chart = `<figure class="xc-f us-f"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(L("us_alt")(name(c), fmtDate(h[0][0]), fmtDate(h[h.length - 1][0]), N0(h[0][1]), N0(h[h.length - 1][1])))}"><polygon points="0,${H} ${line} ${W},${H}"/><polyline points="${line}"/></svg><div class="xc-ax" aria-hidden="true"><span>${esc(fmtDate(h[0][0]))} · ${esc(N0(h[0][1]))}</span><span>${esc(fmtDate(h[h.length - 1][0]))} · ${esc(N0(h[h.length - 1][1]))}</span></div></figure>`; }
-  return wrap(`<p class="us-n"><b>${esc(N0(x.n))}</b> ${esc(T(x.what))}</p>${bits.length ? `<p class="us-b">${esc(bits.join(" · "))}</p>` : ""}${chart}<p class="note-small">${esc(fmtDate(x.d))} · ${stepSrc(x.src, L("source"))} · ${esc(T(x.how))}${lang === "zh" ? "" : " "}${esc(T(x.check))} <a href="${blob("scripts/usage.py")}" target="_blank" rel="noopener">${esc(L("us_how"))}\u00a0↗</a></p>`);
+  return wrap(`<p class="us-n"><b>${esc(N0(x.n))}</b> ${esc(x.n === 1 && lang !== "zh" ? T(x.what).replace(/^(address|account)(?:es|s) have/, "$1 has") : T(x.what))}</p>${bits.length ? `<p class="us-b">${esc(bits.join(" · "))}</p>` : ""}${chart}<p class="us-w">${esc(fmtDate(x.d))} · ${esc(T(x.how))}${lang === "zh" ? "" : " "}${esc(T(x.check))}</p><p class="us-s">${stepSrc(x.src, L("source"))} <a href="${blob("scripts/usage.py")}" target="_blank" rel="noopener">${esc(L("us_how"))}\u00a0↗</a></p>`);
 }
+/* 0.7.60: a paragraph a reader has to stop in is set in shorter ones, cut where a sentence ends (70 Chinese characters or 45 English words, scripts/density.py) */
+const cutP = (h) => { const zh = lang === "zh", size = (x) => { const t = x.replace(/<[^>]*>/g, ""); return zh ? (t.match(/[\u4e00-\u9fff]|[A-Za-z0-9][\w.,%’'-]*/g) || []).length : t.split(/\s+/).filter(Boolean).length; }, max = zh ? 68 : 43; /* a little under: a source link after it counts too */
+  if (size(h) <= max) return h;
+  const at = (t, re) => t.replace(re, "$1\u0002").split("\u0002").filter((x) => x.trim()), out = [];
+  /* at the end of a sentence; inside one, at its semicolons, only where it is too long by itself */
+  const parts = at(h, zh ? /(。)(?![^<]*>)/g : /(\. )(?=["“]?[A-Z0-9<])(?![^<]*>)/g).flatMap((x) => (size(x) > max ? at(x, zh ? /(；)(?![^<]*>)/g : /(; )(?![^<]*>)/g) : [x]));
+  for (const p of parts) { const l = out.length - 1; if (l >= 0 && size(out[l] + p) <= max && (out[l].match(/<a /g) || []).length === (out[l].match(/<\/a>/g) || []).length) out[l] += p; else out.push(p); }
+  return out.map((x) => x.trim()).join("<br>"); };
 /* the signature a chain uses: one sentence put together from the signature table (scripts/sigline.py), then what the sets are (standard or not,
    a published break or none) and the audit. Nothing here is written by hand */
 function signsBox(c, more = []) {
@@ -4181,7 +4189,7 @@ function renderChain() {
   const archName = (s) => { const k = T(s.kind), n = L("archived")(k); if (archKinds.filter((x) => x === k).length < 2) return n;
     const m = s.url.match(/\/web\/(\d{4})(\d{2})(\d{2})/); /* two copies of the same kind: told apart by the date they were archived */
     return m ? `${n} · ${fmtDate(`${m[1]}-${m[2]}-${m[3]}`)}` : n; };
-  /* 0.7.62: a row says what it proves; at its end who wrote it, never "web page" (scripts/proves.py). Sources with no words yet stand together, by who wrote them */
+  /* 0.7.60: a row says what it proves; at its end who wrote it, never "web page" (scripts/proves.py). Sources with no words yet stand together, by who wrote them */
   const srcA = (s, t) => `<a href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(arch(s) ? archName(s) : (s.label && typeof s.label === "object" ? T(s.label) : s.label) || srcShort(s.url))}">${esc(T(s.who))}\u00a0↗${t ? `<span class="sr"> ${esc(t)}</span>` : ""}</a>${s.arc ? ` <span class="arc-c">${arcLink(s.arc)}</span>` : ""}`;
   const pv = c.proves || [], srcRows = (g) => pv.filter((r) => r.g === g && r.en).map((r) => `<li><span class="pv-t">${esc(T(r))}</span><span class="pv-w">${r.u.map((k) => srcA(srcs[k], T(r))).join(" ")}</span></li>`).join("");
   const bare = pv.filter((r) => !r.en).flatMap((r) => r.u), kinds2 = new Map(); bare.forEach((k) => { const w = T(srcs[k].who); kinds2.set(w, [...(kinds2.get(w) || []), k]); });
@@ -4191,9 +4199,9 @@ function renderChain() {
   const sizes = ap.params.filter((p) => p.pk && p.sig).map((p) => esc(L("size_row")(p.name, p.pk, p.sig)) + (p.ref ? `<br><span class="note-small">${esc(L("size_ref")(p.ref))}</span>` : "")).join("<br>");
   const agilityNote = T(c.agility_note || {});
   const exposed = ((c.hold || {}).asks || []).find((a) => a.k === "exposed");
-  /* 0.7.62: what the table does not say itself: how the chain changes signatures, notes on the scheme, what the audit search found. The scheme's own sentence and its designers are in Basics */
-  const sigMore = [!c.sig_sets && sizes ? [L("k_sizes"), sizes] : null, c.algo_note || c.snote ? [L("k_algo_note"), [c.snote, c.algo_note].filter((x) => x && T(x)).map((x) => esc(noStop(T(x)))).join(lang === "zh" ? "。" : ". ") + (lang === "zh" ? "。" : ".")] : null,
-    [L("k_ag"), `${esc(L("agility")[c.agility])}${agilityNote ? `${CO()}${esc(agilityNote)}` : ""}`], c.audit && T(c.audit) ? [L("k_audit"), `${esc(T(c.audit))}`] : null,
+  /* 0.7.60: what the table does not say itself: how the chain changes signatures, notes on the scheme, what the audit search found. The scheme's own sentence and its designers are in Basics */
+  const sigMore = [!c.sig_sets && sizes ? [L("k_sizes"), sizes] : null, c.algo_note || c.snote ? [L("k_algo_note"), [c.snote, c.algo_note].filter((x) => x && T(x)).map((x) => cutP(esc(noStop(T(x))) + (lang === "zh" ? "。" : "."))).join(" ")] : null,
+    [L("k_ag"), `${esc(L("agility")[c.agility])}${agilityNote ? `${CO()}${cutP(esc(agilityNote))}` : ""}`], c.audit && T(c.audit) ? [L("k_audit"), cutP(esc(T(c.audit)))] : null,
     exposed ? [L("ask").exposed, `${esc(T(exposed))}${SEP(T(exposed))}${exposed.src.map((x) => srcRow(x.url)).join(" ")}`] : null, closed ? [L("tl_closed"), closed] : null].filter(Boolean);
   const algoRow = kv(L("d_algo"), `${esc(T(c.algo))}${designerLinks(c)}`, DF.th_algo) + (c.category === "pre_mainnet" ? kv(L("design_label"), esc(L("design_built")), DF.design[c.design]) : "");
   /* the figure, who published it and when stay in view; what it covers and how estimates differ sit in the label's info */
@@ -4208,7 +4216,7 @@ function renderChain() {
   const looked = lk.length ? `<details class="dsc looked"><summary>${esc(L("lk_h")(lk.length))}${ICON_CHEV}</summary><table><thead><tr>${L("lk_cols").map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${lk.map((x) => `<tr><td><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(T(x))}</a></td><td class="mono">${esc(fmtDate(x.date))}</td></tr>`).join("")}</tbody></table></details>` : "";
   /* 0.7.28 (老板 12-21: "证据…不是所有人都会用到的…占据了很多画面"): the evidence is one closed row, "Evidence 7", that opens to a
      tight list; the † key stays in view, and only on a page that has a † mark */
-  /* 0.7.61: the number is the sources there are. Claims not confirmed and the places searched in vain were in it: Mantle said 5 and had 3; those have a heading and a number of their own inside */
+  /* 0.7.60: the number is the sources there are. Claims not confirmed and the places searched in vain were in it: Mantle said 5 and had 3; those have a heading and a number of their own inside */
   const evN = srcs.length, evAny = evN || (c.unverified || []).length || lk.length;
   const evSec = evAny ? `<section class="dsec" id="d-ev" aria-labelledby="d-ev-h"><details class="dsc ev-d"><summary><h2 id="d-ev-h">${esc(L("d_ev_h"))}</h2>${evN ? `<span class="ev-n">${esc(L("ev_n")(evN))}</span>` : ""}${ICON_CHEV}</summary><div class="ev-b">${srcList}${unv}${looked}<!--dgkey--></div></details></section>`
     : dsec("d-ev", L("d_ev_h"), `${unv}<!--dgkey-->`);
@@ -4260,7 +4268,7 @@ function renderChain() {
       ${dsec("d-prog", L("d_prog_h"), prog, "", kinds.length ? info(kinds.join("\n") + "\n" + L("tk").c, L("d_prog_h")) : "")}
       ${D.flash ? flashCard([D.flash], false) : ""}
       ${communityBlock(c)}
-      ${c.note && T(c.note) ? dsec("d-note", L("nt_h"), `<p class="nt-b">${esc(T(c.note)).replace(`「${esc(L("d_prog_h"))}」`, `「${recentLink()}」`)}</p>`) : ""}
+      ${c.note && T(c.note) ? dsec("d-note", L("nt_h"), `<p class="nt-b">${cutP(esc(T(c.note))).replace(`「${esc(L("d_prog_h"))}」`, `「${recentLink()}」`)}</p>`) : ""}
       <div class="folds">
       ${evSec}
       ${foldSec("d-bg", L("d_bg_h"), (bg.match(/class="kv"/g) || []).length, bg, "", true)}
@@ -4365,7 +4373,7 @@ const pendBadge = (s) => `<span class="badge pend">${esc(L("wl_tag"))} · ${s} $
 const watchNote = (c) => { const L0 = c.listing; const th = (k) => `<th scope="row">${esc(L(k))}</th>`; return `<section class="card wnote" role="note" id="watch-note"><table class="watch-t wnote-t"><caption class="sr">${esc(L("wc_h"))}</caption><tbody><tr>${th("wc_status")}<td><b>${esc(L("wc_h"))}</b>${lang === "zh" ? "" : " "}${esc(L("wc_p")(fmtDate(L0.since)))}</td></tr><tr>${th("wc_miss")}<td>${esc(WCR(c))}${lang === "zh" ? "。" : "."}</td></tr><tr>${th("wc_found")}<td>${esc(T(L0.note))}</td></tr><tr>${th("wc_rules")}<td>${esc(L("wc_not"))}${lang === "zh" ? "" : " "}<a href="${href("listing/")}">${esc(L("wc_rules"))} →</a></td></tr></tbody></table></section>`; };
 const isNew = (c) => !!c.listed && Date.parse(D.asof) - Date.parse(c.listed) <= 14 * 864e5; /* first listed in the last 14 days */
 const newTag = (c) => isNew(c) ? `<span class="newb" title="${esc(L("new_t")(fmtDate(c.listed)))}">${esc(L("new_b"))}</span>` : "";
-/* 0.7.62: posts about the chain and quantum, a bar a day (the last 7 days bright), with three numbers: how many this week, its place among the chains with a full week, and the share of
+/* 0.7.60: posts about the chain and quantum, a bar a day (the last 7 days bright), with three numbers: how many this week, its place among the chains with a full week, and the share of
    the chain's own posts, beside the middle chain's. Against last week only when both weeks are whole. Under 5 posts there is a sentence and no chart */
 const XC_FEW = 5;
 function communityBlock(c) {
@@ -5209,7 +5217,8 @@ function renderProse() {
   /* 0.7.60: /topics/: a card for each question; the whole card is the link. The covers are drawings of our own (scripts/covers.py) */
   const cover = (s) => s.replaceAll("%BASE%", D.base);
   const topics = (xs) => `<ul class="tpc">${xs.map((x) => `<li><a class="tpc-a" href="${esc(siteLink(x.href))}">${cover(x.cover)}<span class="tpc-k">${esc(x.k)}</span><h2>${esc(x.q)}</h2><p>${esc(x.a)}</p><span class="tpc-d">${esc(x.d)}</span></a></li>`).join("")}</ul>`;
-  const usList = (b) => b.usage.map((g, i) => `<h3 class="us-h3">${esc(L("us_g")[i])}</h3><ol class="us-l">${g.map((x) => `<li><a class="li-c" href="${chainURL(x.id)}">${chainIcon(x, 24)}<span>${esc(x.name)}</span></a><b>${esc(N0(x.n))}</b><small>${esc([fmtDate(x.d), ...usBits({ ...x, active: 0 }, x)].join(" · "))}</small></li>`).join("")}</ol>`).join("") + b.no.map((g) => `<p class="us-x"><b>${esc(noStop(T(g.t)))}</b>${CO()}${g.of.map((x) => `<a href="${chainURL(x.id)}">${esc(x.name)}</a>`).join(lang === "zh" ? "、" : ", ")}</p>`).join("");
+  const usDay = (g) => g.map((x) => x.d).sort().pop();
+  const usList = (b) => b.usage.map((g, i) => `<h3 class="us-h3">${esc(L("us_g")[i])} · ${esc(fmtDate(usDay(g)))}</h3><ol class="us-l">${g.map((x) => { const w = [x.d === usDay(g) ? "" : fmtDate(x.d), ...usBits({ ...x, active: 0, pct: x.txs ? x.pct : null }, x)].filter(Boolean).join(" · "); return `<li><a class="li-c" href="${chainURL(x.id)}">${chainIcon(x, 24)}<span>${esc(x.name)}</span></a><b>${esc(N0(x.n))}</b>${w ? `<small>${esc(w)}</small>` : ""}</li>`; }).join("")}</ol>`).join("") + b.no.map((g) => `<p class="us-x"><b>${esc(noStop(T(g.t)))}</b>${CO()}${g.of.map((x) => `<a href="${chainURL(x.id)}">${esc(x.name)}</a>`).join(lang === "zh" ? "、" : ", ")}</p>`).join("");
   const byCoin = (b) => !b.ordered && b.list.length > 1 && b.list.every((x) => x.chain);
   /* 0.7.41: a folded list says its rule and names its chains; the rows, with their marks (65 KB), come when it is opened */
   const block = (b) => b.fold ? `<details class="dsc fold-l"><summary><span><b>${esc(b.label)}</b>${CO()}${b.list.map((x) => esc(x.chain.name)).join(lang === "zh" ? "、" : ", ")}</span>${ICON_CHEV}</summary>${block({ list: b.list })}</details>` : b.topics ? topics(b.topics) : b.cards ? `<ul class="qls-cards">${b.cards.map((x) => `<li>${coin(x)}</li>`).join("")}</ul>` : b.rows ? rows(b) : b.table ? table(b.table) : b.usage ? usList(b) : b.coin ? coinRow(b) : b.p ? `<p>${b.label ? `<b>${esc(b.label)}</b>${SEP(b.label)}` : ""}${esc(b.p)}</p>` : b.list ? `${b.label ? `<p class="ul-l"><b>${esc(b.label)}</b></p>` : ""}${b.ordered ? `<ol class="ol-n">` : byCoin(b) ? `<ul class="by-coin">` : "<ul>"}${b.list.map((x) => `<li>${li(x)}</li>`).join("")}${b.ordered ? "</ol>" : "</ul>"}`
@@ -6556,7 +6565,7 @@ TIP.copy = (el, text, done, selectEl) => {
     pop.textContent = L("copy_no") + " "; const t = document.createElement("span"); t.textContent = text; pop.appendChild(t); place(el); sel(t); };
   if (navigator.clipboard) navigator.clipboard.writeText(text).then(ok, pick); else pick();
 };
-/* 0.7.61: what comes to lie under a mouse that has not moved is not pointed at: "Show all days" was pressed, the rows opened under the pointer and Bitcoin's card
+/* 0.7.60: what comes to lie under a mouse that has not moved is not pointed at: "Show all days" was pressed, the rows opened under the pointer and Bitcoin's card
    came up over them. The browser's own mouseover is held back until the mouse moves, then it is given to what is under it. mousemove always follows mouseover, so the place of the
    last one is still the old place when the reader does move */
 if (!PRE) { let mx = -1, my = -1, held = false;
@@ -7169,7 +7178,7 @@ const initFlash = () => document.querySelectorAll(".fl-dl").forEach((a) => a.add
 /* a section folded behind its heading with a count, closed on a phone and open from 641px up (the evidence block's pattern; initFoldPh opens it) */
 const foldSec = (id, h, n, body, cls = "", closed = false) => `<section class="dsec ${cls}" id="${id}" aria-labelledby="${id}-h"><details class="dsc ev-d fold-ph${closed ? " fold-closed" : ""}"><summary><h2 id="${id}-h">${esc(h)}</h2>${n ? `<span class="ev-n">${esc(L("ev_n")(n))}</span>` : ""/* no count, no unit: Chinese read a lone "条" */}${ICON_CHEV}</summary><div class="ev-b">${body}</div></details></section>`;
 const initFoldPh = () => { if (matchMedia("(min-width:641px)").matches) document.querySelectorAll("details.fold-ph:not(.fold-closed)").forEach((d) => { d.open = true; }); };
-/* 0.7.62: the badge and its code for a project's own site stand in the Share menu (#d-embed), and the image maker links there; an address that named the old block opens them */
+/* 0.7.60: the badge and its code for a project's own site stand in the Share menu (#d-embed), and the image maker links there; an address that named the old block opens them */
 const initTeam = () => { if (location.hash === "#d-team") { history.replaceState(history.state, "", location.pathname + location.search + "#d-embed"); dispatchEvent(new HashChangeEvent("hashchange")); } };
 /* the chain page says where each line of its share card comes from (requirement §3): stage, exposure, deadline */
 /* the source of the image's fact the page does not otherwise cite: the government deadline (what is still exposed has its source beside
@@ -7555,7 +7564,7 @@ function renderMake() {
     <section class="mk-team" id="team" aria-labelledby="team-h"><h2 id="team-h">${esc(L("team_h"))}</h2><p>${esc(L("team_d"))}</p><form id="team-f" class="mk-tf"><label class="search">${ICON_SEARCH}<span class="sr">${esc(L("team_ph"))}</span><input id="team-q" type="search" placeholder="${esc(L("team_ph"))}" list="team-l" ${RAW}></label><datalist id="team-l">${D.chains.map((c) => `<option value="${esc(name(c))}">${esc(c.ticker)}</option>`).join("")}</datalist><button type="submit" class="btn">${esc(L("team_go"))}</button></form><p class="note-small" id="team-n" role="status"></p></section>
   </div>`);
   if (PRE) return;
-  /* 0.7.62: a project's own badge: its chain, then the badge and its code in that chain's Share menu */
+  /* 0.7.60: a project's own badge: its chain, then the badge and its code in that chain's Share menu */
   document.getElementById("team-f").addEventListener("submit", (e) => { e.preventDefault(); const r = PQSearch.find(D.chains, document.getElementById("team-q").value, { lang }), c = r.go || (r.exact ? r.hits[0].c : null); if (c) location.href = chainURL(c.id) + "#d-embed"; else document.getElementById("team-n").textContent = L("team_no"); });
   const st2 = mkState(); let blob = null, drawing = 0, flFrom = st2.ff, listFor = "";
   /* the page is drawn ahead of time without the address: an old address that names a chain pending listing gets its notice here */
@@ -7704,7 +7713,7 @@ function fdChains() {
   if (!FD.ask) FD.ask = fetch(fdIndexURL()).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((j) => { FD.list = j; FD.bad = false; return j; }).catch(() => { FD.ask = null; FD.bad = Date.now(); FD.list = []; return []; });
   return FD.ask;
 }
-/* ---------- 0.7.62: one search over the updates (news.js): the box on Updates, the box on Attention (posts only, with the coin's week) and the header's dialog ----------
+/* ---------- 0.7.60: one search over the updates (news.js): the box on Updates, the box on Attention (posts only, with the coin's week) and the header's dialog ----------
    assets/news.json is asked for when the box is touched or the address carries ?q=; a failed ask is asked again with the next letter */
 const NW = { idx: null, xc: {}, ask: null, bad: false };
 function nwLoad() {
@@ -7768,7 +7777,7 @@ function fdDraw() {
   const q = inp.value, r = fdFind(q), rows = [];
   let h = "";
   const head = (t) => `<li class="cl-h" role="presentation">${esc(t)}</li>`;
-  /* 0.7.62: and the updates that have the words: three, then all of them on their page */
+  /* 0.7.60: and the updates that have the words: three, then all of them on their page */
   const nq = norm(q).length > 1 && !r.token && !isAddr(q); if (nq && !NW.idx && !NW.bad) nwLoad().then(() => { if (FD.open && NW.idx) fdDraw(); });
   const nr = nq && NW.idx ? nwFind(q) : null, ns = nr && !nr.none ? nr.lit.concat(nr.near, nr.also || []) : [];
   if (r.none && !ns.length) { setHTML(ul, `<li class="cl-none" role="presentation">${notFound(q, dymHTML(suggest(q, FD.list)))}</li>`); st.textContent = L("fd_none"); FD.rows = []; FD.act = -1; inp.removeAttribute("aria-activedescendant"); return; }

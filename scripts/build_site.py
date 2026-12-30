@@ -1822,6 +1822,10 @@ def check_text_doc(doc, where, keys=('nav', 'title', 'desc', 'lede')):
         if 'tl' in sec and not (isinstance(sec['tl'], dict) and set(sec['tl']) == {'en', 'zh'} and sec['tl']['en'] and sec['tl']['zh']):
             sys.exit(f'{where}: section {sec["id"]}: tl (the one-line opening under the heading) needs en and zh')
         for b in sec['body']:
+            if 'usage' in b:  # 0.7.60: made by usage_list(), two groups and the chains without a number
+                if set(b) != {'usage', 'no'} or len(b['usage']) != 2 or not all(b['usage']):
+                    sys.exit(f'{where}: section {sec["id"]}: the list of addresses has two groups with a number and the chains without one')
+                continue
             kinds = set(b) - {'label', 'faq', 'ordered', 'coin'} - ({'fold'} if b.get('fold') is True and 'label' in b and all('chain' in x for x in b.get('list', [{}])) else set())
             if len(kinds) != 1 or not kinds <= {'p', 'list', 'note', 'links', 'cards', 'rows', 'table', 'rows_of', 'topics'} or 'coin' in b and 'list' not in b or ('label' in b and not kinds & {'p', 'links', 'list'}) or b.get('faq', True) is not True:
                 sys.exit(f'{where}: section {sec["id"]}: each body block is one of p, links or list (each with an optional label), note, table, cards or rows (the list page); faq can only be true')
@@ -2181,7 +2185,7 @@ def usage_of(c):
     if c['stage'] < 4:
         return None
     x = doc['chains'].get(c['id'])
-    if not x or not x['count']:
+    if not x or x['count'] is None:  # 0 is a result where every transaction was read (Verona)
         return {'no': doc['none']['private' if c['id'] in doc['private'] else 'none']}
     h = x['history']
     return {'n': x['count'], 'd': x['as_of'], 'src': x['source'], 'what': x['what'], 'how': x['how'], 'check': doc['checks'][x['check']], 'note': doc['note'], 'kind': x['kind'],

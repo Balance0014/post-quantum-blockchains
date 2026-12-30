@@ -88,7 +88,9 @@ ANSWER_LIMIT = {'en': 125, 'zh': 65}
 # p.upd-w) and "We checked" (div.upd-ck, the chain's newest step under each of its posts, by design) are labels, and the one link to its
 # own source is not counted either (ENTRY_SRC). Everything else on these pages is counted as before.
 ENTRY_LIMIT = {'en': 170, 'zh': 80}  # as validate.py holds the plain-words sentence (news) of a milestone
-LABEL = ('xh', 'answer', 'entry')  # kinds left out of the repeats: labels, and sentences with a limit of their own
+# 0.7.60: a row of a chain page's folded sources says which statement the source stands behind (span.pv-t), so it repeats that statement by its job; the
+# groups are named by the chapters. Such a row is a label, held to the length of a paragraph (PARA).
+LABEL = ('xh', 'answer', 'entry', 'source')  # kinds left out of the repeats: labels, and sentences with a limit of their own
 STATUS_HREF = re.compile(r'/status/(\d+)')
 VOID = {'br', 'img', 'input', 'meta', 'link', 'hr', 'source', 'wbr', 'col', 'area', 'base', 'track'}
 
@@ -139,6 +141,9 @@ class Page(HTMLParser):
             self.stack[-1] = (tag, True, wm, classes)
             self.hidden += 1
         if tag in BLOCK:
+            if tag in ('h3', 'li') and any('pvs' in s[3] for s in self.stack):
+                self.start_block(tag, 'source')
+                return
             entry = next((s[3] for s in reversed(self.stack) if s[3] & {'upd', 'news-l'}), None)
             if entry:
                 self.start_block(tag, 'xh' if 'news-l' in entry or 'upd-t' not in classes else 'post' if 'upd-x' in entry else 'entry')
@@ -274,6 +279,7 @@ def check_page(path, lang):
     post_over = [x for x in p.posts if len(x['text']) > XPOST_LIMIT[lang] and x['id'] not in XPOST_LISTED]
     post_over += [{'text': t} for _, t, _, kind in p.out if kind == 'answer' and len(t) > ANSWER_LIMIT[lang]]
     post_over += [{'text': t} for _, t, _, kind in p.out if kind == 'entry' and len(t) > ENTRY_LIMIT[lang]]
+    post_over += [{'text': t} for _, t, _, kind in p.out if kind == 'source' and size(t.split(' ↗')[0], lang) > PARA[lang]]
     if lang == 'zh':  # 0.7.9 (12-16): a chain's Latin name in two lists of a Chinese page ("Akash Network") is a label, not a fact written twice
         phrases = [x for x in phrases if re.search(r'[\u4e00-\u9fff]', x)]
     # the "who" line of a post is a label (see the note above), so it is left out here too

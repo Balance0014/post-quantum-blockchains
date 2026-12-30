@@ -2,18 +2,22 @@
 
 Each release opens with a short summary; the details follow.
 
-## 0.7.61 — December 30, 2026
+## 0.7.60 — December 30, 2026
 
-Bittensor's mainnet stopped on 30 December; the site no longer reads as if its quantum-resistant keys could be used now. The stage stays 4.
+One search over everything that happened, chain pages with the answers in the open, and Bittensor's mainnet stop. No chain's stage changes.
 
 - Bittensor: until mainnet restarts nothing can be sent and no key switched. Earlier that day one ML-DSA-65 key was attached to six accounts without an account signature. No official cause yet.
 - Share texts, share pictures and comparisons of a chain whose mainnet has stopped say so.
 - "Show all" on the home page keeps its place.
-
-## 0.7.60 — December 30, 2026
-
-Topics read like articles, and a chart leaves the site as you see it. No chain's stage changes.
-
+- Updates have a search box: a coin, a word or both, in either language. A letter wrong, pinyin and former names are understood. What has the words as typed comes first, similar wording after it, with the word it was found by. The words stand in the address.
+- Attention has the same box for the posts on X; a coin shows its own chart first. The search in the header finds updates too.
+- Chain pages: the signature table stands open under the lines about signatures, the ones in use first and the old ones last. A fact true of every row is said once.
+- Chain pages: posts on X about the coin and quantum, one bar a day, with the number of the week, its place among the chains, and the share of all posts that name the coin. With under five posts it is one sentence.
+- Chain pages: a source says what it proves, and who wrote it (code, chain data, official, document). The limits we found stand open. The stage history left; its address leads to the steps.
+- The badge for a project's own site moved to "Make an image"; old addresses open the badge code.
+- Phones: the day and night switch stands in the header. A swipe in the middle of a page no longer goes back; the edge of the screen does.
+- Compare with one chain left no longer lists that chain among the others.
+- How many addresses hold or have switched to post-quantum signatures, on the page of each chain usable on mainnet and in one list: 17 chains have a number, each with its day, its source and how far it was checked. It is read again every day.
 - Topics: a cover drawn from the data, the question and its answer on each card; the articles have one narrow column, larger text, and the date and minutes to read under the title.
 - Charts: a shared, saved or copied chart follows day and night and the period picked. The archived and cited copies stay light.
 - Milestones: the image, the CSV file and the link keep the period on the screen.

@@ -181,7 +181,7 @@ class Steps(Built):
     def test_one_fact_is_said_once(self):
         clauses = lambda x: {re.sub(r'^(?:但|目前|but |and )', '', y).strip().lower() for y in re.split(r'[；。，：;,:]|\.(?=\s|$)', x)}
         for c, lang, h, head, rows in self.pages():
-            # the lines of the card; since 0.7.62 the table of the sets stands open under them, its rows with their own day and source
+            # the lines of the card; since 0.7.60 the table of the sets stands open under them, its rows with their own day and source
             slot = lambda i: plain(re.sub(r'<span id="d-algo"></span>.*', '', (re.search(rf'<section class="hs" id="{i}".*?</section>', h, re.S) or [''])[0], flags=re.S))
             said = {'now': plain(next(b for cl, no, nm, b in rows if cl[0] == 'now')), 'signs': slot('ha-sig'), 'next': slot('ha-next')}
             ks = list(said)

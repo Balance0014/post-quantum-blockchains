@@ -1,4 +1,4 @@
-"""The search over the updates and the posts on X (0.7.62): scripts/site/news.js in Node over the built assets/news.json.
+"""The search over the updates and the posts on X (0.7.60): scripts/site/news.js in Node over the built assets/news.json.
 
 What a reader types and what must come first. A case names what each of the first three entries has to hold (a chain, or words in the entry's own text,
 in either language), so new entries do not break it; two words for one thing must give the same entries; words that only look alike must not.

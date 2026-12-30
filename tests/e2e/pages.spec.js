@@ -58,7 +58,7 @@ const BATCHES = Array.from({ length: Math.ceil(CHAIN_IDS.length / 15) }, (_, i) 
 // a sentence that stands twice in the running text of a page (Rule C, 'Each thing said once' below)
 const repeated = (main) => {
   /* per-item fields: a designer card's NIST status and names, a flagged week's reason on the attention page */
-  const SKIP = 'table, summary, .note-small, small, figure, figcaption, .xl, nav, footer, [hidden], .disclaimer, button, .chip, .ttag, .l2, .of-meta, .kv .k, .dz-st, .dz-names, .att-ev, .upd-w, .upd-ck, .tl-d, .own, .tl-src'; // 0.7.31: on a card of the stream, who posted and "We verified" (the chain's newest step, side by side with the post)
+  const SKIP = 'table, summary, .note-small, small, figure, figcaption, .xl, nav, footer, [hidden], .disclaimer, button, .chip, .ttag, .l2, .of-meta, .kv .k, .dz-st, .dz-names, .att-ev, .upd-w, .upd-ck, .tl-d, .own, .tl-src, .pvs'; // 0.7.60 .pvs: a source in the closed fold names the statement it stands behind; 0.7.31: on a card of the stream, who posted and "We verified" (the chain's newest step, side by side with the post)
   const zh = document.documentElement.lang.startsWith('zh');
   const seen = new Map();
   const BLOCK = 'p, dd, blockquote, li, .txt, .basis';
@@ -811,7 +811,7 @@ test.describe('Chain page top card says each thing once', () => {
       await expect(page.locator('.dhead .ans')).toHaveCount(0);
       expect(await page.locator('.answer > *').first().evaluate((el) => el.matches('section.steps'))).toBe(true);
       await expect(page.locator('.answer .wy-s.now')).toHaveCount(1);
-      const facts = await page.locator('.answer').innerText();
+      const facts = await page.locator('.answer').evaluate((a) => [...a.querySelectorAll('.wys, .hs-f, .us-n')].map((e) => e.innerText).join('\n')); // 0.7.60: the full table stands open under these lines
       expect(facts, 'top card algorithm row is short').not.toMatch(/NIST round 3|第三轮/);
     });
   }
@@ -995,7 +995,7 @@ test.describe('Warning labels', () => {
     await expect(page.locator('#ha-sig')).toContainText(/broken in 2022|2022\s*年已被公开攻破/);
     const top = await page.evaluate(() => { const a = document.querySelector('.answer').cloneNode(true); a.querySelector('#ha-sig').remove(); return document.querySelector('.dhead').textContent + a.textContent; });
     expect(top).not.toMatch(/broken|caveat|攻破|需要注意/i);
-    await expect(page.locator('table.sigtab tr.sig-r', { hasText: 'Rainbow(16,32,32,32)' })).toContainText(/2022/);
+    await expect(page.locator('table.sigtab tr.sig-r', { hasText: /Rainbow(?: 彩虹)?\(16,32,32,32\)/ }).locator('xpath=self::tr | following-sibling::tr[1]').filter({ hasText: /2022/ })).not.toHaveCount(0);
     await openEverything(page);
     await expect(page.locator('#d-bg .ln-independent')).toHaveText(/single source|只有一个来源/);
     await page.goto(u('#chains?view=broken'));

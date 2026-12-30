@@ -6,8 +6,8 @@ test.describe('Signature algorithms', () => {
     await page.goto(u('chains/raqcoin/'));
     const rows = page.locator('table.sigtab tbody tr.sig-r');
     await expect(rows).toHaveCount(8);
-    await expect(page.locator('#ha-sig table.sigtab')).toBeVisible(); // 0.7.62: the table stands open, right under the lines
-    const t = await page.locator(".sigs").first().innerText();
+    await expect(page.locator('#ha-sig table.sigtab')).toBeVisible(); // 0.7.60: the table stands open, right under the lines
+    const t = (await page.locator(".sigs").first().innerText()).replace(/ 彩虹/g, ''); // its Chinese name stands between the name and the numbers
     expect(t).toContain('Rainbow(16,72,8,48)');
     expect(t).toContain('Rainbow(16,32,32,32)');
     expect(t).toMatch(lang === 'zh' ? /非标准参数/ : /Non-standard parameters/);
@@ -17,8 +17,8 @@ test.describe('Signature algorithms', () => {
     for (const w of [390, 1024]) {
       await page.setViewportSize({ width: w, height: 900 });
       await page.goto(u('chains/raqcoin/'));
-      /* 0.7.62: nothing is folded: every set is on show */
-      const lastOld = await page.evaluate(() => /Rainbow\(16,32,32,32\)/.test([...document.querySelectorAll('table.sigtab tr.sig-r')].pop().textContent));
+      /* 0.7.60: nothing is folded: every set is on show */
+      const lastOld = await page.evaluate(() => /Rainbow(?: 彩虹)?\(16,32,32,32\)/.test([...document.querySelectorAll('table.sigtab tr.sig-r')].pop().textContent));
       await openEverything(page);
       const r = await page.evaluate(() => {
         const t = document.querySelector('table.sigtab'), box = t.closest('.sigs').getBoundingClientRect();
@@ -29,7 +29,7 @@ test.describe('Signature algorithms', () => {
           clipped: cells.filter((c) => c.getBoundingClientRect().right > box.right + 1 || c.scrollWidth > c.clientWidth + 1).length,
           cols: t.querySelectorAll('thead th').length,
           unlabelled: rows.flatMap((x) => [...x.children].slice(1)).filter((c) => !c.dataset.l).length, hidden: rows.filter((x) => !x.getClientRects().length).length,
-          styles: new Set(rows.map((x) => getComputedStyle(x.children[0]).backgroundColor)).size, firstDefault: /Rainbow\(16,72,8,48\)/.test(rows[0].innerText),
+          styles: new Set(rows.map((x) => getComputedStyle(x.children[0]).backgroundColor)).size, firstDefault: /Rainbow(?: 彩虹)?\(16,72,8,48\)/.test(rows[0].innerText),
           breaks: [...t.querySelectorAll('td')].filter((c) => /^\s*[—–-]\s*$/.test(c.textContent)).length,
         };
       });
@@ -65,11 +65,11 @@ test('pre-standard versions are named as such, with the exact FIPS number only o
   expect(t.replace(/\s+/g, '')).toContain(lang === 'zh' ? '标准前版本（第3轮）' : 'Pre-standard(round3)');
   expect(t).not.toContain('FIPS 204/205');
   // the three older schemes the node still accepts were never standard drafts of today's names: their rows, the last three, say what became of them; no row above them does
-  const own = (await page.locator('.sigs').first().locator('tr.sig-r').allInnerTexts()).map((x) => (lang === 'zh' ? /没有参加 NIST|没有进入第 3 轮|未被选用/ : /never in the NIST|not advanced|not selected/).test(x));
+  const own = (await page.locator('.sigs').first().locator('tr.sig-r').allInnerTexts()).map((x) => (lang === 'zh' ? /没有参加 NIST|没有进入第 3 轮|未被选用/ : /never in the NIST|not advanced|not selected/).test(x.replace(/\s/g, ' ')));
   expect(own).toEqual([false, false, false, false, true, true, true]);
   expect((await page.locator('#ha-sig').innerText()).replace(/\s+/g, '')).toMatch(lang === 'zh' ? /Dilithium、Falcon、SPHINCS\+：标准前版本/ : /Dilithium,Falcon,SPHINCS\+:pre-standardversions?/i);
   await page.goto(u('chains/dogecoin/')); await openEverything(page);
-  expect(await page.locator('table.sigtab').innerText()).toContain(lang === 'zh' ? 'NIST 正式标准（FIPS 204）' : 'NIST standard (FIPS 204)');
+  expect(await page.locator('#ha-sig .sigs').innerText()).toContain(lang === 'zh' ? 'NIST 正式标准（FIPS 204）' : 'NIST standard (FIPS 204)');
 });
 
 test('every chain with sig_sets shows its table (or the one line when the list is empty), and its lines at the top say no more than the table', async ({ lang }) => {

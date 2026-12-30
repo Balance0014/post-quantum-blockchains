@@ -2901,6 +2901,13 @@ html.sigsz-open,html.fd-open{overflow:hidden} /* 0.7.25: the search layer holds 
 :lang(zh) :is(.page,.prose):has(> .toc) > .toc::before{letter-spacing:0} /* on its own: a browser without :has() drops the whole rule */
 :lang(zh) .ttag{font-size:13px} /* bold Han strokes run together at 11px */
 
+/* 0.7.60: how many addresses (usBox on a chain page, usList on the list of chains usable on mainnet) */
+.us-n{margin:0;font-size:16px;line-height:1.5;color:var(--ink)}.us-n b{font:600 30px/1.25 var(--f-display);font-variant-numeric:tabular-nums;margin-right:4px}
+.sigtab.no-b thead th{padding:0;border:0}
+.us-b,.us-no{margin:4px 0 0;font-size:15px;line-height:1.6;color:var(--ink-2)}.us-w{margin:var(--sp-2) 0 0;font-size:14px;line-height:1.6;color:var(--ink-3)}.us-s{margin:4px 0 0;font-size:14px}
+.us-f{max-width:640px;margin-top:var(--sp-3)}.us-f svg{height:96px}.us-f polygon{fill:var(--accent);opacity:.16}.us-f polyline{fill:none;stroke:var(--accent);stroke-width:2;vector-effect:non-scaling-stroke}
+.us-h3{font-size:16px;margin:var(--sp-5) 0 0}.us-l{list-style:none;margin:0;padding:0}.us-l li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 var(--sp-3);align-items:center;padding:var(--sp-2) 0;border-bottom:1px solid var(--line);margin:0}
+.us-l b{font-variant-numeric:tabular-nums}.us-l small{grid-column:1/-1;font-size:13px;line-height:20px;color:var(--ink-3)}.us-x{margin-top:var(--sp-4)}
 /* 0.7.29 breathing room (12-22 review): the text people read is 15px on a phone and 16px from 641px up; tables, chips and labels keep their sizes.
    Spacing here uses only 4, 8, 12, 16, 24, 32, 48. */
 .progress-body .ev,.progress-body p,.prose p,.prose li,.dsec > p,.xtalk p{font-size:15px;line-height:1.6}
@@ -3250,9 +3257,3 @@ html.js:not([data-app="failed"]) .page[data-v="s"] [data-rel]{display:none}
 @media (max-width:640px){.art-by{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;font-size:15px}.art .art-by .pg-date{font-size:15px}.art-by .art-m{grid-column:1}.art-by .pg-share{grid-column:2;grid-row:1/span 2}}
 /* a button pressed before the page's script has come: seen as pressed until it answers (0.7.60) */
 .pq-w{opacity:.55}
-/* 0.7.60: how many addresses (usBox on a chain page, usList on the list of chains usable on mainnet) */
-.us-n{margin:0;font-size:16px;line-height:1.5;color:var(--ink)}.us-n b{font:600 30px/1.25 var(--f-display);font-variant-numeric:tabular-nums;margin-right:4px}
-.us-b,.us-no{margin:4px 0 0;font-size:15px;line-height:1.6;color:var(--ink-2)}.us .note-small{margin:var(--sp-2) 0 0}
-.us-f{max-width:640px;margin-top:var(--sp-3)}.us-f svg{height:96px}.us-f polygon{fill:var(--accent);opacity:.16}.us-f polyline{fill:none;stroke:var(--accent);stroke-width:2;vector-effect:non-scaling-stroke}
-.us-h3{font-size:16px;margin:var(--sp-5) 0 0}.us-l{list-style:none;margin:0;padding:0}.us-l li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 var(--sp-3);align-items:center;padding:var(--sp-2) 0;border-bottom:1px solid var(--line);margin:0}
-.us-l b{font-variant-numeric:tabular-nums}.us-l small{grid-column:1/-1;font-size:13px;line-height:20px;color:var(--ink-3)}.us-x{margin-top:var(--sp-4)}

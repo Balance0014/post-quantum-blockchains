@@ -35,7 +35,9 @@ SLOTS = [
     ('header h1', None), ('header meta', None), ('header pg-share', None),
     ('watch-note', lambda c, lang: LST.is_watch(c)),
     ('toc', None), # 0.7.32: the contents lead the page, so a phone's row of chapters is there from the first screen
-    ('card ha-plan', None), ('card ha-sig', None),
+    ('card ha-plan', None),
+    ('card ha-use', lambda c, lang: c['stage'] >= 4),  # 0.7.60: how many addresses, on every chain usable on mainnet; without a number it says why
+    ('card ha-sig', None),
     ('card ha-next', 'some'),  # what comes next: there when somebody official said something or a date stands ahead
     ('card wy-foot', None),
     ('stale', 'some'),
@@ -285,7 +287,7 @@ class OwnPageOnly(Built):
             top = re.sub(r'<script.*?</script>', '', h[h.index('<header class="dhead'):h.index('id="d-prog"')], flags=re.S)
             slot = re.search(r'<section class="hs" id="ha-sig"[^>]*>.*?</section>', top, re.S).group(0)
             said = lambda x: re.findall(r'(?i)\bbroken\b|攻破', re.sub(r'<[^>]+>', '', x))
-            tab = re.search(r'<table class="sigtab.*?</table>', slot, re.S).group(0)  # 0.7.62: the table stands open: the old set's own row says by whom and when, with the sources
+            tab = re.search(r'<table class="sigtab.*?</table>', slot, re.S).group(0)  # 0.7.60: the table stands open: the old set's own row says by whom and when, with the sources
             self.assertEqual([x for x in re.split(r'<tr class="sig-g">', tab)[1:-1] if '2022' in x and said(re.sub(r'Beullens[^。.]*(?:NIST)[^。.]*[。.]', '', x))], [], f'{lang}: in the table only at the old set, the last group (the sentence on the sets once submitted to NIST names those)')
             rest = top.replace(slot, ''); slot = slot.replace(tab, '')
             self.assertEqual(len(said(slot)), 1, f'{lang}: beside the signatures, once')
@@ -315,14 +317,14 @@ class OwnPageOnly(Built):
                     self.assertRegex(x, r'\d', f'{lang}{f.parent.name}')
 
     def test_the_number_beside_sources_counts_sources(self):
-        """0.7.61: Mantle said "Sources 5" with 3 on the page: the places searched in vain and the claims not confirmed were in the number."""
+        """0.7.60: Mantle said "Sources 5" with 3 on the page: the places searched in vain and the claims not confirmed were in the number."""
         for lang in ('', 'zh/'):
             for f in sorted((self.site / lang / 'chains').glob('*/index.html')):
                 m = re.search(r'<section class="dsec" id="d-ev".*?</section>(?=<section|</div>|<nav|<aside)', f.read_text(encoding='utf-8'), re.S)
                 if not m:
                     continue
                 n = re.search(r'<h2 id="d-ev-h">[^<]*</h2>(?:<span class="ev-n">(\d+)[^<]*</span>)?', m.group(0))
-                at = {unescape(x) for x in re.findall(r'<a href="([^"]+)"', re.sub(r'<span class="arc-c">.*?</span>', '', ''.join(re.findall(r'<ul class="src">(.*?)</ul>', m.group(0), re.S)), flags=re.S))}  # 0.7.62: a row is a fact and may have several sources
+                at = {unescape(x) for x in re.findall(r'<a href="([^"]+)"', re.sub(r'<span class="arc-c">.*?</span>', '', ''.join(re.findall(r'<ul class="src">(.*?)</ul>', m.group(0), re.S)), flags=re.S))}  # 0.7.60: a row is a fact and may have several sources
                 self.assertEqual(int(n.group(1) or 0), len(at), f'{lang}{f.parent.name}')
 
     def test_a_chain_has_one_name(self):

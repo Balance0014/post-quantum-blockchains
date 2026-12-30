@@ -1,4 +1,4 @@
-// 0.7.61: what a press brings must be where the reader looks. buttons-answer.spec.js asks whether anything changed; three presses had passed it (30 December 2026: Raqcoin's
+// 0.7.60: what a press brings must be where the reader looks. buttons-answer.spec.js asks whether anything changed; three presses had passed it (30 December 2026: Raqcoin's
 // folded signature sets, the dates of the official deadlines, mainnet or all on the size chart) because what changed was off the screen, on a page it did not open, or in a fold it skipped.
 // Here: every chain page and every main page, each fold open, two controls of each kind (three on the main pages), on a computer and on a phone. If words appear that were not on the page
 // before, at least one of them is on the screen. Words are read as text nodes: a sentence with a link in it counts as much as one without.

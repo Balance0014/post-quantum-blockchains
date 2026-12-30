@@ -103,7 +103,7 @@ _ST = {}
 
 
 def standing(doc, end):
-    """{chain: {rank, of, share, mid}} among the chains with a full week of both counts (0.7.62): the place by posts about the coin and quantum (the same number,
+    """{chain: {rank, of, share, mid}} among the chains with a full week of both counts (0.7.60): the place by posts about the coin and quantum (the same number,
     the same place), the share of the coin's posts that are about quantum, and the median share of these chains. A coin with fewer than MIN_BASE posts has no share."""
     k = (id(doc), end)
     if k not in _ST:

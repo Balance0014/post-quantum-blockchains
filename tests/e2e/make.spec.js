@@ -88,7 +88,7 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
         if (u === 'notool' && !/official tool|官方工具/.test(h)) bad.push(`${c.id}: the headline leaves out the tool: ${h}`);
         if (u === 'sdk' && !/developers|开发/.test(h)) bad.push(`${c.id}: the headline leaves out who the tool is for: ${h}`);
         if (c.stage < 4 && o.tone !== 'no') bad.push(`${c.id}: not orange`);
-        /* 0.7.61: a chain whose mainnet has stopped can sign nothing now: orange, and the headline says that it has stopped */
+        /* 0.7.60: a chain whose mainnet has stopped can sign nothing now: orange, and the headline says that it has stopped */
         if (c.stage >= 4 && o.tone !== (u === 'stopped' ? 'no' : 'yes')) bad.push(`${c.id}: ${u === 'stopped' ? 'has stopped and is not orange' : 'not green'}`);
         if (u === 'stopped' && !/has stopped|停了/.test(h)) bad.push(`${c.id}: the headline leaves out that its mainnet has stopped: ${h}`);
         if (o.fig.at !== c.stage) bad.push(`${c.id}: stands on step ${o.fig.at}, stage ${c.stage}`);
@@ -243,7 +243,7 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
   });
 
   test('The news moment and the project team: ready images on /changes/ and the chain page, the badge code on every chain page', async ({ page, u, request }) => {
-    // 0.7.62: the project team's block left the chain page; it has one home, on this page, and leads to the badge code of the coin typed in
+    // 0.7.60: the project team's block left the chain page; it has one home, on this page, and leads to the badge code of the coin typed in
     await page.goto(u('make/')); const team = page.locator('#team'); await expect(team).toBeVisible();
     await page.goto(u('chains/bitcoin/')); await expect(page.locator('#d-team')).toHaveCount(0);
     await page.goto(u('make/')); expect(await team.innerText(), 'stage names only').not.toMatch(/certif|secure|rat(ed|ing)|认证|安全|评级/i);

@@ -34,7 +34,7 @@ const plain0 = (page) => page.evaluate(() => { for (let y = innerHeight - 90; y 
 /* (while one page fades into the next the whole screen belongs to the fade: ask again) */
 const plain = async (page) => { let y = 0; await expect.poll(async () => (y = await plain0(page)), { timeout: 4000 }).toBeGreaterThan(0); return y; };
 
-/* 0.7.62: a swipe in the middle of the page took readers away who only wanted to scroll or look at a wide table; the phone's own edge does it */
+/* 0.7.60: a swipe in the middle of the page took readers away who only wanted to scroll or look at a wide table; the phone's own edge does it */
 test('a finger moved sideways in the middle of a page neither moves it nor leaves it', async ({ page, u }) => {
   await page.goto(u(''));
   for (const p of ['chains/bitcoin/', 'changes/2026-12/']) {

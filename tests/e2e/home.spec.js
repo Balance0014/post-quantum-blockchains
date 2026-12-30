@@ -242,7 +242,7 @@ test.describe('Home', () => {
     await expect(page.locator('.fbtn[data-k="cat"]').first()).toBeHidden();
     await more.locator('summary').click();
     for (const k of ['cat', 'cons', 'ss']) await expect(page.locator(`.fbtn[data-k="${k}"]`).first()).toBeVisible();
-    // 0.7.61: a phone's sheet had them open below its edge, and the first press folded them away
+    // 0.7.60: a phone's sheet had them open below its edge, and the first press folded them away
     for (const k of ['cat', 'cons']) await expect(page.locator(`.fbtn[data-k="${k}"]`).nth(1), 'on the screen after one press').toBeInViewport();
     await more.locator('summary').click();
     await expect(more).not.toHaveAttribute('open', '');
@@ -737,7 +737,7 @@ test.describe('Phone first', () => {
     // 0.7.45: Safari reads the colour of its bars again only when something new stands at both edges: two strips of the page's colour, gone at once
     await page.evaluate(() => { window.dye = []; new MutationObserver((l) => l.forEach((m) => m.addedNodes.forEach((n) => { if (n.className === 'bar-dye') { const r = n.getBoundingClientRect(); window.dye.push([Math.round(r.top) === 0, Math.round(r.bottom) === innerHeight, r.height >= 12, getComputedStyle(n).backgroundColor === getComputedStyle(document.body).backgroundColor]); } }))).observe(document.body, { childList: true }); });
     await sw.tap(); await expect(html).not.toHaveAttribute('data-theme', was);
-    expect(await page.evaluate(() => window.dye)).toEqual([[true, false, true, true], [false, true, true, true]]); await expect(page.locator('.bar-dye')).toHaveCount(0); expect((await sw.boundingBox()).height).toBeGreaterThanOrEqual(44);
+    expect(await page.evaluate(() => window.dye)).toEqual([[true, false, true, true], [false, true, true, true]]); await expect(page.locator('.bar-dye')).toHaveCount(0); await expect.poll(async () => (await sw.boundingBox()).height, 'full size once the press is over').toBeGreaterThanOrEqual(44);
   });
 
   test('First screen: the question, the coin search and the first stages (no separate button)', async ({ page }) => {
@@ -1189,7 +1189,7 @@ test('In-page links then Back (§5.3): back to the place, and what they opened c
   await expect(page.locator('#rule-3')).toBeVisible();
   await page.goBack();
   await expect.poll(() => page.locator('#rule-3').evaluate((li) => !!li.closest('details') && li.closest('details').open)).toBe(open0);
-  // 0.7.62: the badge code is one of the Share menu's lines; an old address (#d-team) opens it too, Back and Escape close it
+  // 0.7.60: the badge code is one of the Share menu's lines; an old address (#d-team) opens it too, Back and Escape close it
   await page.goto(u('chains/bitcoin/#d-team'));
   await expect.poll(() => page.locator('#d-embed').evaluate((d) => d.open)).toBe(true);
   await expect(page.locator('#d-embed pre').first()).toBeVisible();

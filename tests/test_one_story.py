@@ -177,7 +177,7 @@ class OneStory(Built):
 
     def test_the_day_of_a_step_is_the_day_it_happened(self):
         """THORChain: "16 December" alone read as the day of the event, which was the 3rd."""
-        for p, a, b in (('', '3 Dec 2026', '16 Dec 2026'), ('zh/', '2026-12-03', '2026-12-16')):  # 0.7.62: the stage history went; the step itself carries the day
+        for p, a, b in (('', '3 Dec 2026', '16 Dec 2026'), ('zh/', '2026-12-03', '2026-12-16')):  # 0.7.60: the stage history went; the step itself carries the day
             h = self.page(p + 'chains/thorchain')
             text = re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', ' ', h[h.index('id="ha-plan"'):h.index('id="ha-sig"')])))
             self.assertIn(a, text)

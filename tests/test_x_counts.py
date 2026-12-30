@@ -84,7 +84,7 @@ class Maths(unittest.TestCase):
 
 class Colours(unittest.TestCase):
     def test_the_shared_attention_picture_has_the_page_s_colours(self):
-        """0.7.61: English was blue on the page and violet in the picture made from it."""
+        """0.7.60: English was blue on the page and violet in the picture made from it."""
         root = Path(__file__).resolve().parent.parent / 'scripts/site'
         css, js = (root / 'style.css').read_text(encoding='utf-8'), (root / 'cards.js').read_text(encoding='utf-8')
         sets = re.findall(r'--att-en:([^;]+); ?--att-zh:([^;]+); ?--att-o:([^;]+);', css)
@@ -173,7 +173,7 @@ class Page(unittest.TestCase):
         def text(rel):
             return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', (self.site / rel).read_text(encoding='utf-8'))).replace('\xa0', ' ')).replace(' 2026-12-21 。', ' 2026-12-21。')
         en, zh = text('chains/raqcoin/index.html'), text('zh/chains/raqcoin/index.html')
-        # 0.7.62: the block counts the posts about the chain and quantum, one bar a day; all posts that name it are one sentence under it
+        # 0.7.60: the block counts the posts about the chain and quantum, one bar a day; all posts that name it are one sentence under it
         self.assertIn('Posts on X about it and quantum', en)
         self.assertRegex(en, r'14\s+posts in the last 7 days · ↓ 50% vs last week')
         self.assertRegex(en, r'10%\s+of its posts are about quantum')

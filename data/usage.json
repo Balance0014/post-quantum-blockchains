@@ -27,7 +27,7 @@
    },
    "how": {
     "en": "As stated by a block explorer.",
-    "zh": "照抄区块浏览器上写的数。"
+    "zh": "区块链浏览器上写的数。"
    },
    "check": "two",
    "second": {
@@ -75,7 +75,7 @@
    },
    "how": {
     "en": "As stated by the project's explorer.",
-    "zh": "照抄官方浏览器上写的数。"
+    "zh": "官方区块链浏览器上写的数。"
    },
    "check": "one"
   },
@@ -97,7 +97,7 @@
    },
    "how": {
     "en": "As stated by a block explorer; the project's own index agrees.",
-    "zh": "照抄区块浏览器上写的数，和项目方自己的索引对得上。"
+    "zh": "区块链浏览器上写的数，和项目方自己的索引对得上。"
    },
    "check": "two",
    "second": {
@@ -123,7 +123,7 @@
    },
    "how": {
     "en": "As stated by a public node (\"holders\"). An address is used once, so one person has many.",
-    "zh": "照抄公开节点写的数（holders）。这条链的地址用一次就换，一个人会有很多个。"
+    "zh": "公开节点给的数（holders）。这条链的地址用一次就换，一个人会有很多个。"
    },
    "check": "one"
   },
@@ -145,7 +145,7 @@
    },
    "how": {
     "en": "Counted in the explorer's full list of balances.",
-    "zh": "按浏览器的完整余额名单数出来。"
+    "zh": "按区块链浏览器的完整余额名单数出来。"
    },
    "check": "two",
    "second": {
@@ -171,7 +171,7 @@
    },
    "how": {
     "en": "Counted in the official explorer's full list of balances.",
-    "zh": "按官方浏览器的完整余额名单数出来。"
+    "zh": "按官方区块链浏览器的完整余额名单数出来。"
    },
    "check": "sum"
   },
@@ -193,7 +193,193 @@
    },
    "how": {
     "en": "As stated by the project's explorer.",
-    "zh": "照抄区块浏览器上写的数。"
+    "zh": "区块链浏览器上写的数。"
+   },
+   "check": "sum"
+  },
+  "tidecoin": {
+   "kind": "native",
+   "count": 8669,
+   "history": [
+    [
+     "2026-12-30",
+     8669
+    ]
+   ],
+   "as_of": "2026-12-30",
+   "height": 2877187,
+   "source": "https://tidecoin.org/explorer/holders",
+   "what": {
+    "en": "addresses with a balance",
+    "zh": "个地址有余额"
+   },
+   "how": {
+    "en": "As stated by the project's explorer.",
+    "zh": "官方区块链浏览器上写的数。"
+   },
+   "check": "one"
+  },
+  "qbit": {
+   "kind": "native",
+   "count": 43350,
+   "history": [
+    [
+     "2026-11-30",
+     40522
+    ],
+    [
+     "2026-12-01",
+     40409
+    ],
+    [
+     "2026-12-02",
+     40306
+    ],
+    [
+     "2026-12-03",
+     40368
+    ],
+    [
+     "2026-12-04",
+     40244
+    ],
+    [
+     "2026-12-05",
+     40295
+    ],
+    [
+     "2026-12-06",
+     41225
+    ],
+    [
+     "2026-12-07",
+     41649
+    ],
+    [
+     "2026-12-08",
+     41733
+    ],
+    [
+     "2026-12-09",
+     41740
+    ],
+    [
+     "2026-12-10",
+     41697
+    ],
+    [
+     "2026-12-11",
+     41659
+    ],
+    [
+     "2026-12-12",
+     41727
+    ],
+    [
+     "2026-12-13",
+     41744
+    ],
+    [
+     "2026-12-14",
+     41571
+    ],
+    [
+     "2026-12-15",
+     41501
+    ],
+    [
+     "2026-12-16",
+     41461
+    ],
+    [
+     "2026-12-17",
+     41635
+    ],
+    [
+     "2026-12-18",
+     41649
+    ],
+    [
+     "2026-12-19",
+     41674
+    ],
+    [
+     "2026-12-20",
+     41668
+    ],
+    [
+     "2026-12-21",
+     41652
+    ],
+    [
+     "2026-12-22",
+     41671
+    ],
+    [
+     "2026-12-23",
+     41496
+    ],
+    [
+     "2026-12-24",
+     41415
+    ],
+    [
+     "2026-12-25",
+     42965
+    ],
+    [
+     "2026-12-26",
+     43374
+    ],
+    [
+     "2026-12-27",
+     43307
+    ],
+    [
+     "2026-12-28",
+     43399
+    ],
+    [
+     "2026-12-29",
+     43351
+    ],
+    [
+     "2026-12-30",
+     43350
+    ]
+   ],
+   "as_of": "2026-12-30",
+   "height": 241316,
+   "source": "https://qbitinfo.org/api/summary",
+   "what": {
+    "en": "addresses with a balance",
+    "zh": "个地址有余额"
+   },
+   "how": {
+    "en": "As stated by a block explorer (\"holders\").",
+    "zh": "区块链浏览器上写的数（holders）。"
+   },
+   "check": "sum"
+  },
+  "quantaureum": {
+   "kind": "native",
+   "count": 33,
+   "history": [
+    [
+     "2026-12-30",
+     33
+    ]
+   ],
+   "as_of": "2026-12-30",
+   "height": 610037,
+   "source": "https://quantaureum.com/explorer/",
+   "what": {
+    "en": "addresses with a balance",
+    "zh": "个地址有余额"
+   },
+   "how": {
+    "en": "Every address in any transaction, in genesis or producing blocks, asked for its balance; contracts left out.",
+    "zh": "把交易、创世分配和出块人里出现过的地址逐个查余额，不含合约。"
    },
    "check": "sum"
   },
@@ -215,7 +401,7 @@
    },
    "how": {
     "en": "As stated by ZecBlock; the share is of all ZEC on transparent addresses. Another node gives the same amount of ZEC.",
-    "zh": "照抄 ZecBlock 写的数；占比是占全部透明地址里的 ZEC。ZEC 的总额和另一个节点对得上。"
+    "zh": "区块链浏览器 ZecBlock 上写的数；占比是占全部透明地址里的 ZEC。ZEC 的总额和另一个节点对得上。"
    },
    "check": "one",
    "pct": 0.06,
@@ -803,12 +989,34 @@
    },
    "how": {
     "en": "Counted in the official explorer's API; the share is of all accounts.",
-    "zh": "用官方浏览器的接口数；占比是占全部账户。"
+    "zh": "用官方区块链浏览器的接口数；占比是占全部账户。"
    },
    "check": "chain",
    "pct": 0.308,
    "of": 33440,
    "newest": "2023-03-03"
+  },
+  "aere-network": {
+   "kind": "optin",
+   "count": 1,
+   "history": [
+    [
+     "2026-12-30",
+     1
+    ]
+   ],
+   "as_of": "2026-12-30",
+   "height": 33831768,
+   "source": "https://explorer.aere.network/block/19900028",
+   "what": {
+    "en": "addresses have signed with ML-DSA",
+    "zh": "个地址用 ML-DSA 签过交易"
+   },
+   "how": {
+    "en": "Every transaction since it became possible on 2026-09-23.",
+    "zh": "从 2026-09-23 开通起，每一笔交易都读过。"
+   },
+   "check": "chain"
   },
   "bittensor": {
    "kind": "optin",
@@ -833,7 +1041,7 @@
    "check": "chain"
   }
  },
- "checked_at_utc": "2026-12-30T11:08:04Z",
+ "checked_at_utc": "2026-12-30T11:32:45Z",
  "checks": {
   "two": {
    "en": "Two sources agree.",
