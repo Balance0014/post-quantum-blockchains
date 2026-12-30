@@ -4277,7 +4277,7 @@ function renderChain() {
      No version numbers, commit counts or tokenomics paragraphs. */
   const introSrc = (c.intro_sources || []).map((u) => srcLink(u)).join(" · ");
   /* 0.7.63: what there is to say about the supply stands with the supply, not in a row called "Note"; "Recent work" (code with nothing to do with signatures, on 17 pages) and "Design" (the same words on 8) are gone */
-  const capNote = `${c.econ && c.econ.note ? `<br>${esc(T(c.econ.note))}` : ""}${c.supply ? `<br>${esc(T(c.supply))} <span class="note-small">${srcLink(c.supply.source_url)}${dagger(c.supply.grade)}</span>` : ""}`;
+  const capNote = `${c.econ && c.econ.note ? `<br>${esc(T(c.econ.note))}` : ""}${c.supply ? `<br>${esc(T(c.supply))}${lang === "zh" ? "" : " "}<span class="note-small">${srcLink(c.supply.source_url)}${dagger(c.supply.grade)}</span>` : ""}`;
   const bg = `<div class="card dcard kvgrid">
     ${(c.intro && T(c.intro)) || c.formerly ? kv(L("intro_label"), `${esc([c.formerly && !(c.intro && T(c.intro).includes(c.formerly)) ? `${L("formerly")(c.formerly).replace(/^f/, "F")}${lang === "zh" ? "。" : "."}` : "", (c.intro && T(c.intro)) || ""].filter(Boolean).join(lang === "zh" ? "" : " "))}${introSrc ? `<br><span class="note-small">${esc(L("source"))}${CO()}${introSrc}</span>` : ""}${listNote(c, "disclosure")}`) : ""}
     ${kv(L("k_mcap"), c.rank ? `<span data-live>${esc(L("rank")(c.rank) + PAR("CoinGecko").trimEnd())}</span>` : "", DF.bg_rank)}
