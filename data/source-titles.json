@@ -391,6 +391,8 @@
   "https://github.com/ciphernom/midstate/releases/tag/v6.7.0": "Midstate v6.7.0 release",
   "https://rime.network/llms.txt": "Rime: protocol facts",
   "https://github.com/syscoin/pali-wallet/pull/1660": "feat(wallet): integrate SYS account recovery and prepaid 5757 Frames",
-  "https://www.naox.org/blog/naox-pre-mainnet-passes-one-million-blocks": "NaoX Pre-Mainnet Passes One Million Cumulative Blocks"
+  "https://www.naox.org/blog/naox-pre-mainnet-passes-one-million-blocks": "NaoX Pre-Mainnet Passes One Million Cumulative Blocks",
+  "https://secret.zone/blog/secret-network-v2-0/": "Secret Network v2.0 (Secret3)",
+  "https://secret.zone/docs/v2-upgrade/user-unwrap-checklist": "Secret Network v2.0: unwrap checklist"
  }
 }

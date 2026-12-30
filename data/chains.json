@@ -51957,7 +51957,7 @@
    "layer": "L1",
    "mcap_rank": null,
    "unverified": [],
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-30",
    "name": "Secret Network",
    "aliases": [
     "SCRT"
@@ -51967,12 +51967,12 @@
    "coingecko_id": "secret",
    "stage": 1,
    "stage_basis": {
-    "en": "Secret3, which publishes Secret Network's mainnet software, reported an upgrade rehearsal that moves 10 project treasury accounts to ML-DSA-65 keys. The version 2.0 code is private and not on mainnet.",
-    "zh": "发布 Secret Network 主网软件的 Secret3 团队公布了一次升级演练：10 个项目金库账户换成 ML-DSA-65 密钥。2.0 版代码未公开，也没上主网。"
+    "en": "Secret3, publisher of Secret Network's mainnet software, plans ML-DSA-65 keys for 7 project treasury accounts in version 2.0. Its code is not public yet, nor on mainnet.",
+    "zh": "发布 Secret Network 主网软件的 Secret3 团队计划在 2.0 版里把 7 个项目金库账户换成 ML-DSA-65 密钥。2.0 版代码还没公开，也没上主网。"
    },
    "algo": {
-    "en": "No post-quantum account signatures yet (announced for version 2.0: ML-DSA-65 for 10 project treasury accounts)",
-    "zh": "尚无抗量子账户签名（公布的 2.0 版计划：10 个项目金库账户用 ML-DSA-65）"
+    "en": "No post-quantum account signatures yet (planned for version 2.0: ML-DSA-65 for 7 project treasury accounts)",
+    "zh": "尚无抗量子账户签名（2.0 版计划：7 个项目金库账户用 ML-DSA-65）"
    },
    "algo_chips": [
     "fips204"
@@ -51993,16 +51993,16 @@
      "zh": "Secret Network 主网上还不能使用抗量子签名。账户用 secp256k1 签名，验证者用 Ed25519。"
     },
     "watch": {
-     "en": "Encryption is a separate job. Secret’s documentation says contract input encryption uses X25519 for key exchange and a symmetric cipher for the input. For version 2.0, Secret3 describes a key service that wraps keys with X25519 and ML-KEM-768. We found no statement on the quantum risk to data already encrypted on chain.",
-     "zh": "加密是另一回事。Secret 官方文档说明，合约输入加密流程用 X25519 协商密钥，由对称加密算法加密输入。Secret3 介绍的 2.0 版密钥服务用 X25519 加 ML-KEM-768 封装密钥。链上已经加密过的数据有什么量子风险，没找到官方说法。"
+     "en": "Secret3 asks holders of sSCRT and other wrapped tokens to withdraw them from contracts and unwrap them before the version 2.0 upgrade. Tokens still inside a contract at that point cannot be unwrapped later. Native and staked SCRT need no action.",
+     "zh": "Secret3 请持有 sSCRT 等包装币的人，在 2.0 版升级前从合约里取出并换回原币。升级那一刻还在合约里的，之后换不回来。原生 SCRT 和质押中的 SCRT 不用动。"
     },
     "can": {
-     "en": "There is no post-quantum step to take on mainnet now.",
-     "zh": "主网上目前没有可做的抗量子操作。"
+     "en": "No post-quantum step on mainnet now. Wallets for ordinary holders do not support ML-DSA-65 yet, Secret3 says.",
+     "zh": "主网上目前没有可做的抗量子操作。Secret3 说，普通钱包还不支持 ML-DSA-65 签名。"
     },
     "next": {
-     "en": "A version 2.0 upgrade proposal on mainnet. There was none on 26 December 2026, and no date is set.",
-     "zh": "主网上的 2.0 版升级提案。2026-12-26 时还没有，日期也没定。"
+     "en": "The version 2.0 upgrade vote, which Secret3 plans to open on 5 January 2027. If it passes, the upgrade is targeted for about 13 January.",
+     "zh": "2.0 版升级投票，Secret3 计划 2027-01-05 提交；通过的话，约 1 月 13 日升级。"
     }
    },
    "milestones": [
@@ -52023,6 +52023,28 @@
       "en": "Secret Network's developers rehearsed an upgrade that moves 10 project treasury accounts to quantum-resistant ML-DSA-65 keys; mainnet is unchanged.",
       "zh": "Secret Network 开发团队演练了升级：10 个项目金库账户换成抗量子的 ML-DSA-65 密钥；主网尚未改动。"
      }
+    },
+    {
+     "date": "2026-12-29",
+     "type": "research",
+     "grade": "official",
+     "name": "Secret3 sets out version 2.0: an upgrade vote on 5 January 2027 and the upgrade about eight days later. It would move 7 of 10 project treasury accounts to ML-DSA-65 keys; 3 stay on secp256k1.",
+     "zh": "Secret3 公布 2.0 版安排：2027-01-05 提交升级投票，约八天后升级。10 个项目金库账户里 7 个换成 ML-DSA-65 密钥，3 个仍用 secp256k1。",
+     "status": {
+      "en": "Planned; the vote has not opened",
+      "zh": "计划；投票还没开始"
+     },
+     "source_url": "https://secret.zone/blog/secret-network-v2-0/",
+     "extra_sources": [
+      "https://secret.zone/docs/v2-upgrade/user-unwrap-checklist"
+     ],
+     "verified": true,
+     "progress": true,
+     "pq": "core",
+     "news": {
+      "en": "Secret Network plans an upgrade about 13 January that gives 7 project treasury accounts quantum-resistant keys; ordinary accounts do not change.",
+      "zh": "Secret Network 计划约 1 月 13 日升级，给 7 个项目金库账户换上抗量子密钥；普通账户不变。"
+     }
     }
    ],
    "searched": [
@@ -52042,15 +52064,17 @@
     "https://github.com/Secret3dev/SecretNetwork/blob/bcc9e888db875dfe7c07d588fe44099dd677fc38/cosmwasm/enclaves/shared/contract-engine/src/io.rs#L127-L132",
     "https://lcd.secret.mainnet.secret3.dev/cosmos/auth/v1beta1/params",
     "https://lcd.secret.mainnet.secret3.dev/cosmos/consensus/v1/params",
-    "https://github.com/SecretFoundation/docs/blob/6ed4f467c782078370466610487c4b6ee58e1eb8/introduction/secret-network-techstack/privacy-technology/encryption-key-management/key-derivation-and-encryption-techniques.md#elliptic-curve-diffie-hellman"
+    "https://github.com/SecretFoundation/docs/blob/6ed4f467c782078370466610487c4b6ee58e1eb8/introduction/secret-network-techstack/privacy-technology/encryption-key-management/key-derivation-and-encryption-techniques.md#elliptic-curve-diffie-hellman",
+    "https://secret.zone/blog/secret-network-v2-0/",
+    "https://secret.zone/docs/v2-upgrade/user-unwrap-checklist"
    ],
    "basis_cite": {
-    "url": "https://secret.zone/blog/trinity-c-mainnet-state-rehearsal/",
+    "url": "https://secret.zone/blog/secret-network-v2-0/",
     "label": {
-     "en": "Secret3's upgrade rehearsal, 21 December 2026",
-     "zh": "Secret3 的升级演练说明（2026-12-21）"
+     "en": "Secret3: Secret Network v2.0",
+     "zh": "Secret3：Secret Network 2.0 版"
     },
-    "supports": "Section 'Post-quantum security for ten core treasuries': ten wallets move to ML-DSA-65 accounts during v2.0."
+    "supports": "Post of 29 December 2026: \"At the upgrade height, 7 of the 10 protocol and vesting treasury wallets migrate atomically\" to ML-DSA-65; \"Cosmos consumer and hardware wallets do not yet natively support ML-DSA-65 signing\". The upgrade docs say the source tag will be published shortly before the upgrade."
    },
    "code": {
     "repo": "Secret3dev/SecretNetwork"
@@ -52096,18 +52120,18 @@
       "zh": "2026-12-21 公布演练"
      },
      "since_date": "2026-12-21",
-     "source": "https://secret.zone/blog/trinity-c-mainnet-state-rehearsal/",
+     "source": "https://secret.zone/blog/secret-network-v2-0/",
      "note": {
-      "en": "Announced for 10 project treasury accounts in version 2.0; not on mainnet.",
-      "zh": "公布用于 2.0 版里的 10 个项目金库账户；主网还没有。"
+      "en": "Planned for 7 project treasury accounts in version 2.0; not on mainnet.",
+      "zh": "计划用于 2.0 版里的 7 个项目金库账户；主网还没有。"
      },
      "level": 3,
      "level_by": "standard"
     }
    ],
    "note": {
-    "en": "Encryption is a separate job. Secret’s documentation says contract input encryption uses X25519 for key exchange and a symmetric cipher for the input. For version 2.0, Secret3 describes a key service that wraps keys with X25519 and ML-KEM-768. We found no statement on the quantum risk to data already encrypted on chain.",
-    "zh": "加密是另一回事。Secret 官方文档说明，合约输入加密流程用 X25519 协商密钥，由对称加密算法加密输入。Secret3 介绍的 2.0 版密钥服务用 X25519 加 ML-KEM-768 封装密钥。链上已经加密过的数据有什么量子风险，没找到官方说法。"
+    "en": "Secret3 asks holders of sSCRT and other wrapped tokens to withdraw them from contracts and unwrap them before the version 2.0 upgrade. Tokens still inside a contract at that point cannot be unwrapped later. Native and staked SCRT need no action.",
+    "zh": "Secret3 请持有 sSCRT 等包装币的人，在 2.0 版升级前从合约里取出并换回原币。升级那一刻还在合约里的，之后换不回来。原生 SCRT 和质押中的 SCRT 不用动。"
    },
    "holder_can_use_today": {
     "en": "No post-quantum signature is available on Secret Network mainnet. Accounts sign with secp256k1 and validators with Ed25519.",
@@ -52115,13 +52139,13 @@
    },
    "stage_label": "Research",
    "latest_step": {
-    "date": "2026-12-21",
-    "text": "Secret3 reports a rehearsal of the version 2.0 upgrade that moves 10 project treasury accounts to post-quantum ML-DSA-65 keys.",
-    "zh": "Secret3 公布 2.0 版升级演练：10 个项目金库账户换成抗量子的 ML-DSA-65 密钥。",
     "pq": "core",
+    "date": "2026-12-29",
+    "text": "Secret3 sets out version 2.0: an upgrade vote on 5 January 2027 and the upgrade about eight days later. It would move 7 of 10 project treasury accounts to ML-DSA-65 keys; 3 stay on secp256k1.",
+    "zh": "Secret3 公布 2.0 版安排：2027-01-05 提交升级投票，约八天后升级。10 个项目金库账户里 7 个换成 ML-DSA-65 密钥，3 个仍用 secp256k1。",
     "news": {
-     "en": "Secret Network's developers rehearsed an upgrade that moves 10 project treasury accounts to quantum-resistant ML-DSA-65 keys; mainnet is unchanged.",
-     "zh": "Secret Network 开发团队演练了升级：10 个项目金库账户换成抗量子的 ML-DSA-65 密钥；主网尚未改动。"
+     "en": "Secret Network plans an upgrade about 13 January that gives 7 project treasury accounts quantum-resistant keys; ordinary accounts do not change.",
+     "zh": "Secret Network 计划约 1 月 13 日升级，给 7 个项目金库账户换上抗量子密钥；普通账户不变。"
     }
    },
    "x_talk": [],

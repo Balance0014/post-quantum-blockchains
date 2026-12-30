@@ -4782,25 +4782,25 @@
    "zh": "Secret Network 主网上还不能使用抗量子签名。账户用 secp256k1 签名，验证者用 Ed25519。"
   },
   "signal": {
-   "en": "A version 2.0 upgrade proposal on mainnet, published version 2.0 code, or a test network anyone can join.",
-   "zh": "关注主网的 2.0 版升级提案、2.0 版代码公开，或任何人都能加入的测试网。"
+   "en": "The version 2.0 upgrade vote, which Secret3 plans to open on 5 January 2027. If it passes, the upgrade is targeted for about 13 January.",
+   "zh": "2.0 版升级投票，Secret3 计划 2027-01-05 提交；通过的话，约 1 月 13 日升级。"
   },
   "action": {
-   "en": "There is no post-quantum step to take on mainnet now.",
-   "zh": "主网上目前没有可做的抗量子操作。"
+   "en": "No post-quantum step on mainnet now. Wallets for ordinary holders do not support ML-DSA-65 yet, Secret3 says.",
+   "zh": "主网上目前没有可做的抗量子操作。Secret3 说，普通钱包还不支持 ML-DSA-65 签名。"
   },
   "stage": 1,
   "answer": {
-   "en": "A change is planned for 10 project treasury accounts; mainnet has nothing post-quantum yet.",
-   "zh": "计划先给 10 个项目金库账户换抗量子密钥；主网现在还没有。"
+   "en": "Planned for 7 project treasury accounts, team target about 13 January 2027; nothing for ordinary accounts yet.",
+   "zh": "计划给 7 个项目金库账户换抗量子密钥，目标约 2027-01-13；普通账户还没有。"
   },
   "signs": {
    "zh": "ECDSA（secp256k1）；也接受 ECDSA（P-256）",
    "en": "ECDSA (secp256k1); ECDSA (P-256) also accepted"
   },
   "when": {
-   "en": "No mainnet date.",
-   "zh": "主网日期未定。"
+   "en": "Team target for the treasury accounts: about 13 January 2027. No date for ordinary accounts.",
+   "zh": "金库账户：项目目标约 2027-01-13；普通账户没有日期。"
   },
   "classic": {
    "default": {
