@@ -10109,8 +10109,8 @@
     "zh": "由密钥的配置选择算法；已有的密钥不会自动更换。"
    },
    "note": {
-    "en": "Keys made with the original Rainbow(16,32,32,32) parameters, before block 267,120, are still accepted; their private keys can be recovered with a published classical attack. Configuration 274, the default for new keys, is Rainbow(16,72,8,48), which the code labels Security Level 1; it is not one of the NIST Rainbow parameter sets, and we found no published analysis of it. The website the project has linked since 5 December 2026 (raqcoin.top) says every transaction uses UOV signatures; in the node code the default is still Rainbow, and UOV is an option. Only an explorer linked to the project was found; no third-party explorer, pool, audit or market on an exchange CoinGecko tracks was found. No company, foundation or publicly identified developer is behind it.",
-    "zh": "分叉高度 267,120 之前用原参数 Rainbow(16,32,32,32)生成的密钥仍被接受，这类密钥的私钥可以用已公开的经典攻击恢复。新密钥默认用的配置 274 是 Rainbow(16,72,8,48)，代码里标注为「Security Level 1」；它不是 NIST 的 Rainbow 参数集，我们没有找到对它的公开分析。项目 2026-12-05 起链接的网站 raqcoin.top 说每笔交易都用 UOV 签名；节点代码里默认仍是 Rainbow，UOV 是可选项。只找到项目方关联的区块浏览器，没有找到第三方浏览器、矿池、审计，也没有找到 CoinGecko 收录交易所上的交易对。没有公司、基金会，也没有公开身份的开发者。"
+    "en": "Keys made with the original Rainbow(16,32,32,32) parameters, before block 267,120, are still accepted; their private keys can be recovered with a published classical attack. Configuration 274, the default for new keys, is Rainbow(16,72,8,48), which the code labels Security Level 1; it is not one of the NIST Rainbow parameter sets, and we found no published analysis of it. The website the project has linked since 5 December 2026 (raqcoin.top) says every transaction uses UOV signatures; in the node code the default is still Rainbow, and UOV is an option. We found no pool, audit or market on an exchange CoinGecko tracks. No company, foundation or publicly identified developer is behind it.",
+    "zh": "分叉高度 267,120 之前用原参数 Rainbow(16,32,32,32)生成的密钥仍被接受，这类密钥的私钥可以用已公开的经典攻击恢复。新密钥默认用的配置 274 是 Rainbow(16,72,8,48)，代码里标注为「Security Level 1」；它不是 NIST 的 Rainbow 参数集，我们没有找到对它的公开分析。项目 2026-12-05 起链接的网站 raqcoin.top 说每笔交易都用 UOV 签名；节点代码里默认仍是 Rainbow，UOV 是可选项。没有找到矿池、审计，也没有找到 CoinGecko 收录交易所上的交易对。没有公司、基金会，也没有公开身份的开发者。"
    },
    "latest_step": {
     "date": "2026-01-07",
@@ -10564,8 +10564,8 @@
     ],
     "source": "https://github.com/RAQ-coin/Raqcoin",
     "note": {
-     "en": "Only the project-linked explorer was found; no third-party explorer, pool, audit or CoinGecko-tracked exchange market was found.",
-     "zh": "只找到项目方关联的区块浏览器，没有找到第三方浏览器、矿池、审计，也没有 CoinGecko 收录交易所上的交易对。"
+     "en": "We found no pool, audit or CoinGecko-tracked exchange market.",
+     "zh": "没有找到矿池、审计，也没有 CoinGecko 收录交易所上的交易对。"
     },
     "notes": [
      "independent"
@@ -12501,8 +12501,8 @@
     "zh": "签名类型按钱包选择：Dilithium、Falcon 或 SPHINCS+。"
    },
    "note": {
-    "en": "Cellframe uses published versions of all three schemes from earlier revisions. Scope is native CF-20 assets, not ERC-20/BEP-20 tokens. Picnic is a historical/deprecated route, not a current wallet option in this release. Shipovnik: a verifier flaw that Fireblocks published for Shipovnik (its write-up does not name Cellframe) is still in the dap-sdk code, but the build files suggest current nodes do not compile Shipovnik in. The mainnet date rests on the project's own Telegram post. Releases are not published on GitHub.",
-    "zh": "这三种都是已发表方案的旧版本，不是项目自己的变体。范围限于原生 CF-20 资产，不含 ERC-20/BEP-20 代币。Picnic 是以前的方案，已弃用，现在的钱包不能选。Shipovnik：Fireblocks 公布的 Shipovnik 验签漏洞（文章没有点名 Cellframe）仍在 dap-sdk 代码中，但从构建文件看，当前节点没有编译 Shipovnik。主网日期只出自项目自己的 Telegram 帖子。版本没有在 GitHub 上发布。"
+    "en": "Cellframe uses published versions of all three schemes from earlier revisions. Scope is native CF-20 assets, not ERC-20/BEP-20 tokens. Picnic is a historical/deprecated route, not a current wallet option in this release. Shipovnik: a verifier flaw that Fireblocks published for Shipovnik (its write-up does not name Cellframe) is still in the dap-sdk code, but the build files suggest current nodes do not compile Shipovnik in. The mainnet date rests on the project's own Telegram post. Releases are not published on GitHub. We have not been able to read Cellframe's public node since 25 December 2026. The last block we read was 650,982, on 24 December. This does not mean the chain has stopped.",
+    "zh": "这三种都是已发表方案的旧版本，不是项目自己的变体。范围限于原生 CF-20 资产，不含 ERC-20/BEP-20 代币。Picnic 是以前的方案，已弃用，现在的钱包不能选。Shipovnik：Fireblocks 公布的 Shipovnik 验签漏洞（文章没有点名 Cellframe）仍在 dap-sdk 代码中，但从构建文件看，当前节点没有编译 Shipovnik。主网日期只出自项目自己的 Telegram 帖子。版本没有在 GitHub 上发布。2026 年 12 月 25 日起，我们读不到 Cellframe 的公开节点；最后读到的是 12 月 24 日的第 650,982 块。这不等于链停了。"
    },
    "latest_step": {
     "date": "2026-12-22",
@@ -24087,8 +24087,8 @@
     "zh": "权威证明（PoA）· Aura + GRANDPA"
    },
    "holder_can_use_today": {
-    "en": "Mainnet stopped on 30 December at block 9,833,943, so nothing can be sent or switched until it restarts. Before that, a holder could opt in to an ML-DSA-44, ML-DSA-65 or Falcon key; Sr25519 and Ed25519 stay the default.",
-    "zh": "主网 12 月 30 日停在第 9,833,943 个区块，恢复之前不能转账，也不能换密钥。停之前，持币人可以选用 ML-DSA-44、ML-DSA-65 或 Falcon 密钥，默认仍是 Sr25519 和 Ed25519。"
+    "en": "Mainnet stopped on 30 December at block 9,833,943, so nothing can be sent or switched until it restarts. The team says it halted the chain itself and gave no restart date. Before that, a holder could opt in to an ML-DSA-44, ML-DSA-65 or Falcon key; Sr25519 and Ed25519 stay the default.",
+    "zh": "主网 12 月 30 日停在第 9,833,943 个区块，恢复之前不能转账，也不能换密钥。团队称是自己暂停的，没说哪天恢复。停之前，持币人可以选用 ML-DSA-44、ML-DSA-65 或 Falcon 密钥，默认仍是 Sr25519 和 Ed25519。"
    },
    "agility": "yes",
    "note": {
@@ -24097,8 +24097,8 @@
    },
    "four": {
     "today": {
-     "en": "Mainnet stopped on 30 December at block 9,833,943, so nothing can be sent or switched until it restarts. Before that, a holder could opt in to an ML-DSA-44, ML-DSA-65 or Falcon key; Sr25519 and Ed25519 stay the default.",
-     "zh": "主网 12 月 30 日停在第 9,833,943 个区块，恢复之前不能转账，也不能换密钥。停之前，持币人可以选用 ML-DSA-44、ML-DSA-65 或 Falcon 密钥，默认仍是 Sr25519 和 Ed25519。"
+     "en": "Mainnet stopped on 30 December at block 9,833,943, so nothing can be sent or switched until it restarts. The team says it halted the chain itself and gave no restart date. Before that, a holder could opt in to an ML-DSA-44, ML-DSA-65 or Falcon key; Sr25519 and Ed25519 stay the default.",
+     "zh": "主网 12 月 30 日停在第 9,833,943 个区块，恢复之前不能转账，也不能换密钥。团队称是自己暂停的，没说哪天恢复。停之前，持币人可以选用 ML-DSA-44、ML-DSA-65 或 Falcon 密钥，默认仍是 Sr25519 和 Ed25519。"
     },
     "watch": {
      "en": "When mainnet stopped (block 9,833,943), nine accounts had a post-quantum key on record: three ML-DSA-44, six ML-DSA-65. Five of the six share one key, attached on 30 December; another account is registered for the same key. The call used takes a proof made from the old seed instead of an account signature. Nothing we read shows the ML-DSA signature itself being broken. SLH-DSA-SHAKE-128s keys are accepted too. Falcon here is the original format, not FIPS 206.",
@@ -24129,8 +24129,8 @@
    },
    "latest_step": {
     "date": "2026-12-30",
-    "text": "Mainnet stopped at block 9,833,943 (06:22 UTC). Earlier, calls with no account signature attached one ML-DSA-65 key to six accounts. One of them had 108,063 TAO before and about 0 after. No official cause yet.",
-    "zh": "主网停在第 9,833,943 个区块（06:22 UTC）。此前六个账户被挂上同一把 ML-DSA-65 密钥，没用到账户签名；其中一个由 108,063 TAO 变成约 0。官方还没说原因。",
+    "text": "Mainnet stopped at block 9,833,943 (06:22 UTC). Earlier, calls with no account signature attached one ML-DSA-65 key to six accounts. One of them had 108,063 TAO before and about 0 after.",
+    "zh": "主网停在第 9,833,943 个区块（06:22 UTC）。此前六个账户被挂上同一把 ML-DSA-65 密钥，没用到账户签名；其中一个由 108,063 TAO 变成约 0。",
     "pq": "core",
     "news": {
      "en": "Bittensor stopped after one quantum-resistant key was attached to six accounts.",
@@ -24259,8 +24259,8 @@
      ],
      "pq": "core",
      "news": {
-      "en": "Bittensor merged a way to move accounts to quantum-resistant ML-DSA-65 keys; it is on mainnet and hardly used so far.",
-      "zh": "Bittensor 合并了把账户迁移到抗量子 ML-DSA-65 密钥的方法；主网已有，目前几乎没人用。"
+      "en": "Bittensor merged a way to move accounts to quantum-resistant ML-DSA-65 keys; it is on mainnet.",
+      "zh": "Bittensor 合并了把账户迁移到抗量子 ML-DSA-65 密钥的方法；主网已有。"
      }
     },
     {
@@ -24314,8 +24314,8 @@
      "date": "2026-12-30",
      "type": "mainnet",
      "grade": "primary",
-     "name": "Mainnet stopped at block 9,833,943 (06:22 UTC). Earlier, calls with no account signature attached one ML-DSA-65 key to six accounts. One of them had 108,063 TAO before and about 0 after. No official cause yet.",
-     "zh": "主网停在第 9,833,943 个区块（06:22 UTC）。此前六个账户被挂上同一把 ML-DSA-65 密钥，没用到账户签名；其中一个由 108,063 TAO 变成约 0。官方还没说原因。",
+     "name": "Mainnet stopped at block 9,833,943 (06:22 UTC). Earlier, calls with no account signature attached one ML-DSA-65 key to six accounts. One of them had 108,063 TAO before and about 0 after.",
+     "zh": "主网停在第 9,833,943 个区块（06:22 UTC）。此前六个账户被挂上同一把 ML-DSA-65 密钥，没用到账户签名；其中一个由 108,063 TAO 变成约 0。",
      "status": {
       "en": "Read from the chain",
       "zh": "从链上读到"
@@ -24336,6 +24336,28 @@
      "news": {
       "en": "Bittensor stopped after one quantum-resistant key was attached to six accounts.",
       "zh": "Bittensor 主网停了；此前六个账户被挂上同一把抗量子密钥。"
+     }
+    },
+    {
+     "date": "2026-12-30",
+     "type": "research",
+     "grade": "official",
+     "name": "The team says it halted block production to look into unusual transfers. It says it has found the problem and will upgrade the chain once a fix is reviewed. It gave no date.",
+     "zh": "团队称已暂停出块，调查异常转账。团队说问题已经找到，修复审完后升级，没给日期。",
+     "status": {
+      "en": "Paused; no restart date",
+      "zh": "暂停中；没有恢复日期"
+     },
+     "source_url": "https://discord.com/channels/799672011265015819/830075335084474390/1587718113036738571",
+     "extra_sources": [
+      "https://discord.com/channels/799672011265015819/830075335084474390/1587756142036131851"
+     ],
+     "verified": true,
+     "checked": false,
+     "pq": "usability",
+     "news": {
+      "en": "Bittensor's team says it halted block production to look into unusual transfers; until it resumes, no account can switch to a quantum-resistant key.",
+      "zh": "Bittensor 团队称已暂停出块，调查异常转账；恢复之前，账户换不了抗量子密钥。"
      }
     }
    ],
@@ -24442,7 +24464,9 @@
     "https://github.com/RaoFoundation/subtensor/pull/3397",
     "https://github.com/RaoFoundation/subtensor/releases",
     "https://www.bittensor.com/docs/guides/post-quantum",
-    "https://github.com/RaoFoundation/subtensor/blob/1291cbb03b1b970f7f95412190b6acfa5a2b7231/common/src/pq_signature.rs#L18"
+    "https://github.com/RaoFoundation/subtensor/blob/1291cbb03b1b970f7f95412190b6acfa5a2b7231/common/src/pq_signature.rs#L18",
+    "https://discord.com/channels/799672011265015819/830075335084474390/1587718113036738571",
+    "https://discord.com/channels/799672011265015819/830075335084474390/1587756142036131851"
    ],
    "network": {
     "probe": {
@@ -31514,8 +31538,8 @@
     "zh": "权益证明（PoS）· QPOS"
    },
    "holder_can_use_today": {
-    "en": "Transactions are signed with Dilithium3 (round-3 version), the only signature the node accepts. A mainnet transaction of 2026-12-15 (block 535,877) carries 1,000 QAU and the signature type 'dilithium3'. All the transactions we read came from one address (nonce 84), so we cannot say that holders other than the project use it.",
-    "zh": "交易用 Dilithium3（第三轮版本）签名，节点只接受这一种。2026-12-15 的一笔主网交易（区块 535,877）转移 1,000 QAU，签名类型为 dilithium3。我们读到的交易都来自同一个地址（nonce 84），所以不能说明项目方以外的持币人在使用。"
+    "en": "Transactions are signed with Dilithium3 (round-3 version), the only signature the node accepts. A mainnet transaction of 2026-12-15 (block 535,877) carries 1,000 QAU and the signature type 'dilithium3'. As of 30 December the project's explorer lists 175 transactions from 8 addresses. One genesis address sent 164 of them, so we cannot say that holders other than the project use it.",
+    "zh": "交易用 Dilithium3（第三轮版本）签名，节点只接受这一种。2026-12-15 的一笔主网交易（区块 535,877）转移 1,000 QAU，签名类型为 dilithium3。到 12 月 30 日，项目浏览器列出 175 笔交易，来自 8 个地址。其中 164 笔出自同一个创世地址，所以不能说明项目方以外的持币人在使用。"
    },
    "agility": "unknown",
    "note": {
@@ -31524,8 +31548,8 @@
    },
    "four": {
     "today": {
-     "en": "Transactions are signed with Dilithium3 (round-3 version), the only signature the node accepts. A mainnet transaction of 2026-12-15 (block 535,877) carries 1,000 QAU and the signature type 'dilithium3'. All the transactions we read came from one address (nonce 84), so we cannot say that holders other than the project use it.",
-     "zh": "交易用 Dilithium3（第三轮版本）签名，节点只接受这一种。2026-12-15 的一笔主网交易（区块 535,877）转移 1,000 QAU，签名类型为 dilithium3。我们读到的交易都来自同一个地址（nonce 84），所以不能说明项目方以外的持币人在使用。"
+     "en": "Transactions are signed with Dilithium3 (round-3 version), the only signature the node accepts. A mainnet transaction of 2026-12-15 (block 535,877) carries 1,000 QAU and the signature type 'dilithium3'. As of 30 December the project's explorer lists 175 transactions from 8 addresses. One genesis address sent 164 of them, so we cannot say that holders other than the project use it.",
+     "zh": "交易用 Dilithium3（第三轮版本）签名，节点只接受这一种。2026-12-15 的一笔主网交易（区块 535,877）转移 1,000 QAU，签名类型为 dilithium3。到 12 月 30 日，项目浏览器列出 175 笔交易，来自 8 个地址。其中 164 笔出自同一个创世地址，所以不能说明项目方以外的持币人在使用。"
     },
     "watch": {
      "en": "Mainnet is running: we read a transaction on it signed with Dilithium3 (block 535,877), so the stage is 5. The project's README also says mainnet is running; its whitepaper and docs/NETWORK.md still say testnet phase. All network data comes from the project's own node and explorer; its README says the team operates all six validators. The node’s public interface returns truncated public keys and signatures, so we could not read a full signature, and block signatures could not be read from the public RPC. No responsible person is named. The published node code was not matched to the running program.",
@@ -43483,8 +43507,8 @@
    },
    "agility": "yes",
    "note": {
-    "en": "Verona was formerly called XION. The rating covers account (holder) signatures. Validator consensus keys on mainnet are still Ed25519. We did not check whether any mainnet account already uses an ML-DSA-65 key, or which wallets can create one.",
-    "zh": "Verona 原名 XION。阶段判定针对账户（持币人）签名。主网验证者的共识密钥仍是 Ed25519。我们没有核实主网上是否已有账户在用 ML-DSA-65 密钥，也没有核实哪些钱包能创建这种账户。"
+    "en": "Verona was formerly called XION. The rating covers account (holder) signatures. Validator consensus keys on mainnet are still Ed25519. We have not checked which wallets can create such an account.",
+    "zh": "Verona 原名 XION。阶段判定针对账户（持币人）签名。主网验证者的共识密钥仍是 Ed25519。哪些钱包能创建这种账户，我们没有核实。"
    },
    "latest_step": {
     "date": "2026-12-24",
