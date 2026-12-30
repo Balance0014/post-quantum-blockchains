@@ -5520,7 +5520,7 @@
       "en": "An optional key beside the ECDSA key; per the documentation, both sign. We have not read a transfer signed this way. Mainnet does not have it.",
       "zh": "在 ECDSA 密钥之外可选的一把密钥；按文档，两把都要签名。我们还没读到这样签的转账。主网没有。"
      },
-     "level": 3,
+     "level": 1,
      "level_by": "standard",
      "signed_by": {
       "kind": "classical_pq",
@@ -46551,7 +46551,7 @@
       "en": "For Gateway addresses only. New addresses need at least one SLH-DSA key, but can also let a classical key pay alone. The code is in the development branch, not in a release; mainnet does not have it.",
       "zh": "只用于 Gateway 地址。新登记的地址至少要有一把 SLH-DSA 密钥，但也可以让传统密钥单独花币。代码在开发主线里，还没随版本发布；主网没有。"
      },
-     "level": 3,
+     "level": 1,
      "level_by": "standard",
      "signed_by": {
       "kind": "one",
