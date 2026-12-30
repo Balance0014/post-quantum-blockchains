@@ -5291,8 +5291,8 @@
    },
    "latest_step": {
     "date": "2026-12-29",
-    "text": "Hyperliquid says SLH-DSA-SHA2-128s signatures are live on its testnet and asks users and developers to try them. We read a testnet address with such a key set: an example address in its documentation, whose private key is public. We have not read a transfer signed this way.",
-    "zh": "Hyperliquid 宣布 SLH-DSA-SHA2-128s 签名已在测试网上线，请用户和开发者试用。我们读到测试网上一个设了这种密钥的地址：它是官方文档里的示例地址，私钥是公开的。用它签的转账，我们还没读到。",
+    "text": "Hyperliquid says SLH-DSA-SHA2-128s signatures are live on its testnet and asks for feedback. We read one testnet address with such a key set, an example from its documentation, but no transfer signed with it.",
+    "zh": "Hyperliquid 宣布 SLH-DSA-SHA2-128s 签名已在测试网上线，请用户试用。我们读到一个设了这种密钥的测试网地址（官方文档里的示例），还没读到用它签的转账。",
     "is_check_date": false,
     "pq": "core",
     "news": {
@@ -5368,8 +5368,8 @@
      "date": "2026-12-29",
      "type": "testnet",
      "grade": "official",
-     "name": "Hyperliquid says SLH-DSA-SHA2-128s signatures are live on its testnet and asks users and developers to try them. We read a testnet address with such a key set: an example address in its documentation, whose private key is public. We have not read a transfer signed this way.",
-     "zh": "Hyperliquid 宣布 SLH-DSA-SHA2-128s 签名已在测试网上线，请用户和开发者试用。我们读到测试网上一个设了这种密钥的地址：它是官方文档里的示例地址，私钥是公开的。用它签的转账，我们还没读到。",
+     "name": "Hyperliquid says SLH-DSA-SHA2-128s signatures are live on its testnet and asks for feedback. We read one testnet address with such a key set, an example from its documentation, but no transfer signed with it.",
+     "zh": "Hyperliquid 宣布 SLH-DSA-SHA2-128s 签名已在测试网上线，请用户试用。我们读到一个设了这种密钥的测试网地址（官方文档里的示例），还没读到用它签的转账。",
      "status": {
       "en": "Testnet only; node code not public",
       "zh": "只在测试网；节点代码未公开"
@@ -46341,8 +46341,8 @@
    },
    "latest_step": {
     "date": "2026-12-30",
-    "text": "On Zano's testnet, restarted on 24 December with the new rules, a Gateway address spent coins with only an SLH-DSA-SHAKE-128s signature: block 4,400. Ordinary private addresses do not have this option, and no release has the code yet.",
-    "zh": "Zano 测试网 12 月 24 日用新规则重启后，一个 Gateway 地址只用 SLH-DSA-SHAKE-128s 签名就花出了测试币：第 4,400 块。普通隐私地址没有这个选项，也还没有发布版包含这些代码。",
+    "text": "On Zano's testnet, a Gateway address spent coins with only an SLH-DSA-SHAKE-128s signature, in block 4,400. Ordinary private addresses do not have this option, and no release has the code yet.",
+    "zh": "Zano 测试网第 4,400 块里，一个 Gateway 地址只用 SLH-DSA-SHAKE-128s 签名就花出了测试币。普通隐私地址没有这个选项，也还没有发布版包含这些代码。",
     "is_check_date": false,
     "pq": "core",
     "news": {
@@ -46435,8 +46435,8 @@
      "date": "2026-12-30",
      "type": "testnet",
      "grade": "primary",
-     "name": "On Zano's testnet, restarted on 24 December with the new rules, a Gateway address spent coins with only an SLH-DSA-SHAKE-128s signature: block 4,400. Ordinary private addresses do not have this option, and no release has the code yet.",
-     "zh": "Zano 测试网 12 月 24 日用新规则重启后，一个 Gateway 地址只用 SLH-DSA-SHAKE-128s 签名就花出了测试币：第 4,400 块。普通隐私地址没有这个选项，也还没有发布版包含这些代码。",
+     "name": "On Zano's testnet, a Gateway address spent coins with only an SLH-DSA-SHAKE-128s signature, in block 4,400. Ordinary private addresses do not have this option, and no release has the code yet.",
+     "zh": "Zano 测试网第 4,400 块里，一个 Gateway 地址只用 SLH-DSA-SHAKE-128s 签名就花出了测试币。普通隐私地址没有这个选项，也还没有发布版包含这些代码。",
      "status": {
       "en": "Testnet only; no release",
       "zh": "只在测试网；没有发布版"
