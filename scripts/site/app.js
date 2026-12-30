@@ -6357,7 +6357,16 @@ function renderOfficial() {
     document.querySelector(".ld-grid").addEventListener("click", (e) => {
       const b = e.target.closest("[data-ld]"); if (!b) return; const n = nodes[+b.dataset.ld];
       document.querySelectorAll(".ld-n").forEach((z) => z.classList.toggle("on", z === b));
+      const y = b.getBoundingClientRect().top;
       setHTML(lp, `<p class="of-meta">${esc(when(n))} · <b>${esc(rowName(n.row))}</b> · ${esc(KD[n.kind])}</p>${quoteHTML(n)}`);
+      /* 0.7.60: the reader's press opens it under the row pressed (under the whole chart it was below the screen); the point stays under the pointer,
+         and only what is still off the screen brings the page along. The one open from the start stays under the chart */
+      if (!e.isTrusted) return;
+      b.closest(".ld-row").after(lp);
+      const by = (d) => { if (Math.abs(d) > 1) window.scrollBy({ top: d, behavior: "instant" }); };
+      by(b.getBoundingClientRect().top - y);
+      const r = lp.getBoundingClientRect(), hd = document.querySelector("header.top"), top = b.getBoundingClientRect().top - (hd ? hd.getBoundingClientRect().bottom : 0) - 16;
+      if (r.bottom > innerHeight - 16) by(Math.max(0, Math.min(r.bottom - innerHeight + 16, top)));
     });
     document.querySelector(".ld-filter").addEventListener("click", (e) => {
       const b = e.target.closest("[data-ldg]"); if (!b) return; const g = b.dataset.ldg; VSTEP.set("g", g, "", e);

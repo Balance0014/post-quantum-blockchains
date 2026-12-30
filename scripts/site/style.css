@@ -1298,6 +1298,8 @@ footer.site{contain-intrinsic-size:auto 280px}
   .sigsz-t,.sigsz-ax{font-size:23px}
   .sigsz-n{font-size:19px}
   .sigsz-leg{flex-wrap:wrap;gap:4px}
+  /* 0.7.60: mainnet or all was pressed above a long legend, and the chart that changed was below the screen: the chart comes first, its legend under it */
+  .sigsz{display:flex;flex-direction:column}.sigsz>*{order:3;min-width:0}.sigsz>:is(.sigsz-h,.sigsz-tog,.sigsz-num,.sigsz-picker){order:0}.sigsz>.sigsz-tog{align-self:flex-start}.sigsz>.sigsz-stage{order:1}.sigsz>.sigsz-leg{order:2;margin-top:var(--sp-3)}
   .sigsz-fam{padding:2px 6px;font-size:var(--t-sm)}
 }
 
@@ -1749,6 +1751,8 @@ section.arch-i{margin-block:var(--sp-6)}
 .ld-n .ld-y{padding:1px 2px;font:500 11px/1 var(--f-body);white-space:nowrap;background:var(--surface)}.ld-n.on .ld-y{background:none}
 @media (max-width:940px){.ld-n.ld-lo .ld-y{margin-top:13px}.ld-track:has(.ld-lo){min-height:67px}}
 .ld-n .ld-mk{margin-top:2px}
+/* 0.7.60: what a date says opens under its own row; under the whole chart it was below the screen */
+.ld-grid>.ld-panel{position:relative;z-index:2;padding:var(--sp-3) var(--sp-4);border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--bg);margin:0 0 var(--sp-3)}
 .ld-n.on .ld-mk,.ld-n:focus-visible .ld-mk{transform:scale(1.3)}@media (hover:hover){.ld-n:hover .ld-mk{transform:scale(1.3)}}
 .ld-n.k-disallow.on .ld-mk,.ld-n.k-disallow:focus-visible .ld-mk{transform:rotate(45deg) scale(1.15)}@media (hover:hover){.ld-n.k-disallow:hover .ld-mk{transform:rotate(45deg) scale(1.15)}}
 .ld-n.on{color:var(--ink);background:var(--sunk)}
