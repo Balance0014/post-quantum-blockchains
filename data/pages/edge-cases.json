@@ -203,16 +203,16 @@
          "href": "https://balance0014.github.io/post-quantum-blockchains/edge-cases/#test-networks"
         },
         {
-         "en": "2",
-         "zh": "2"
+         "en": "3",
+         "zh": "3"
         },
         {
-         "en": "Its testnet registers a post-quantum key; no use found",
-         "zh": "测试网能登记抗量子密钥，没找到有人用上"
+         "en": "Its open testnet accepted a post-quantum key for an address, then that address's next action",
+         "zh": "公开测试网收下了抗量子密钥，也收下了那个地址之后的操作"
         },
         {
-         "en": "Chain data that shows such a key in use",
-         "zh": "链上看得到有人用这种密钥"
+         "en": "Mainnet",
+         "zh": "主网支持"
         }
        ],
        [
