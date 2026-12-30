@@ -47494,8 +47494,8 @@
      "date": "2026-12-25",
      "who": "easyBTX",
      "relation": {
-      "en": "easyBTX, wallet and node software for BTX by another team",
-      "zh": "easyBTX：别的团队做的 BTX 钱包和节点软件"
+      "en": "Wallet and node software for BTX by another team",
+      "zh": "别的团队做的 BTX 钱包和节点软件"
      },
      "role": "community",
      "type": "release",

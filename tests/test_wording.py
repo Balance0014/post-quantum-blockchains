@@ -102,9 +102,12 @@ class Repository(unittest.TestCase):
         terms = json.loads((ROOT / 'data/retired-terms.json').read_text(encoding='utf-8'))['terms']
         page = lambda x: f'<html><body data-tip="查询于 2026-12-30"><main><p>{x}</p></main></body></html>'
         for x in ('抗量子功能要链在运行才有意义。', '<b>现在在这</b> <span>2026-12-27 核对</span> Whitechain 的代码库', '最新区块 <span>#56,576,675</span> · 区块时间 02:52 UTC', '提案（不算里程碑） · 状态：未合并',
-                  '代码 · 状态：已合并', 'Code · Status: Merged', '<b>Here now</b> <span>checked 27 Dec 2026</span> No post-quantum', 'Post ↗ · this post checked 9 Dec 2026', '我们 2026-12-26 查过：项目方没有'):
+                  '代码 · 状态：已合并', 'Code · Status: Merged', '<b>Here now</b> <span>checked 27 Dec 2026</span> No post-quantum', 'Post ↗ · this post checked 9 Dec 2026', '我们 2026-12-26 查过：项目方没有',
+                  'Dash 称密钥已改用 ML-DSA。<span class="own">（项目自己说的）</span>', 'Dash says its keys moved to ML-DSA. <span class="own">(Project statement)</span>', 'Starknet：阶段 4，主网可选。默认：ECDSA',
+                  'Mantle: stage 1, research. Mainnet: ECDSA', '37 条定了上主网的日子，7 条只定了更早一步（提案或测试网）的日子', '默认关闭，我们没有查过。'):
             self.assertTrue(V.page_hits(page(x), terms, 'p'), x)
-        for x in ('提案 · 未合并', '最新区块 <span>#56,576,675</span>（2026-12-30）', '代码库里都没有抗量子计划（2026-12-27 查）。', 'Block data comes only from the project\'s own node or explorer.'):
+        for x in ('提案 · 未合并', '最新区块 <span>#56,576,675</span>（2026-12-30）', '代码库里都没有抗量子计划（2026-12-27 查）。', 'Block data comes only from the project\'s own node or explorer.',
+                  'Cellframe 发布了节点 5.8 正式版。<span class="own">（项目自己说的）</span>', 'Dash 称密钥已改用 ML-DSA。</p><p>Foo 主网上线。（项目自己说的）', '默认关闭，没有查过。', '<th>Starknet</th><td>阶段 4，主网可选</td>'):
             self.assertEqual(V.page_hits(page(x), terms, 'p'), [], x)
 
     def test_the_real_list_has_no_stale_new_word(self):

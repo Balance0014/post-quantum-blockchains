@@ -1271,6 +1271,188 @@
    "term": "this site's checker",
    "match": "page",
    "now": "The latest block is on its explorer ↗"
+  },
+  {
+   "term": "还没有满足全部三个条件",
+   "match": "contains",
+   "now": "这 26 条还差下面某一项",
+   "page": true
+  },
+  {
+   "term": "do not pass all three tests below yet",
+   "match": "contains",
+   "now": "These 26 still miss one of the tests below",
+   "page": true
+  },
+  {
+   "term": "条只定了更早一步",
+   "match": "contains",
+   "now": "表里一行：只定了提案或测试网的日子",
+   "page": true
+  },
+  {
+   "term": "条只定到更早的一步",
+   "match": "contains",
+   "now": "表里一行：只定了提案或测试网的日子",
+   "page": true
+  },
+  {
+   "term": "only for an earlier step",
+   "match": "contains",
+   "now": "a row of the table: Only a proposal or testnet date set",
+   "page": true
+  },
+  {
+   "term": "也去链上查：",
+   "match": "contains",
+   "now": "小标题「会去链上查」下面一列",
+   "page": true
+  },
+  {
+   "term": "Looked up too: ",
+   "match": "contains",
+   "now": "a column under \"Looked up on chain\"",
+   "page": true
+  },
+  {
+   "term": "只讲规则",
+   "match": "contains",
+   "now": "只说明规则",
+   "page": true
+  },
+  {
+   "term": "每行开头的日期是那次高峰",
+   "match": "contains",
+   "now": "每个日期自己带小标签：发帖最多的一天",
+   "page": true
+  },
+  {
+   "term": "Each row starts with the busiest day",
+   "match": "contains",
+   "now": "every date has its own label: Busiest day",
+   "page": true
+  },
+  {
+   "term": "的普通账户还不能用；Starknet 可以自选",
+   "match": "contains",
+   "now": "三行：现在能自己选用 / 还是传统签名 / 最早的目标日",
+   "page": true
+  },
+  {
+   "term": "Not yet for ordinary accounts on Arbitrum",
+   "match": "contains",
+   "now": "three lines: Opt in today / Still classical signatures / Earliest target",
+   "page": true
+  },
+  {
+   "term": "个小币一开始就用抗量子密码；",
+   "match": "contains",
+   "now": "三行：一开始就用抗量子密码 / 部分能用 / 还不能用",
+   "page": true
+  },
+  {
+   "term": "small coins, from the start; Zcash",
+   "match": "contains",
+   "now": "three lines: Post-quantum from the start / In part / Not available yet",
+   "page": true
+  },
+  {
+   "term": "我们没有查过",
+   "match": "contains",
+   "now": "没有查过",
+   "page": true
+  },
+  {
+   "term": "Not checked by us",
+   "match": "contains",
+   "now": "Not checked",
+   "page": true
+  },
+  {
+   "term": "off by default; we have not checked it",
+   "match": "contains",
+   "now": "off by default; not checked",
+   "page": true
+  },
+  {
+   "term": "在本站还待收录，所以没有结论",
+   "match": "contains",
+   "now": "整句不写",
+   "page": true
+  },
+  {
+   "term": "is pending listing here, so it has no answer yet",
+   "match": "contains",
+   "now": "no line at all",
+   "page": true
+  },
+  {
+   "term": "Offchain 说，Security Council",
+   "match": "contains",
+   "now": "表里一行：Security Council 多签 / 改用抗量子签名的工作已经开始",
+   "page": true
+  },
+  {
+   "term": "Arbitrum: Offchain says work to move",
+   "match": "contains",
+   "now": "a row of the table: Security Council multisig / Work on post-quantum signing is under way",
+   "page": true
+  },
+  {
+   "term": "它的文章把多签、证明系统和跨链桥列为要改的部分",
+   "match": "contains",
+   "now": "表里一行：多签、证明系统、跨链桥",
+   "page": true
+  },
+  {
+   "term": "its post lists multisigs, proving and bridges",
+   "match": "contains",
+   "now": "a row of the table: Multisigs, proving and bridges",
+   "page": true
+  },
+  {
+   "term": "没能打开原文，所以没用它",
+   "match": "contains",
+   "now": "整句不写",
+   "page": true
+  },
+  {
+   "term": "We could not open the original, so it is not used here",
+   "match": "contains",
+   "now": "no line at all",
+   "page": true
+  },
+  {
+   "term": "每个方案的标准状态、可用范围、迁移、审计、",
+   "match": "contains",
+   "now": "三组：用什么和哪天上线 / 证据 / 引用和复用",
+   "page": true
+  },
+  {
+   "term": "standard status per scheme, coverage, migration, audit,",
+   "match": "contains",
+   "now": "three groups: What it signs with, and since when / Evidence / To cite and reuse",
+   "page": true
+  },
+  {
+   "term": "(?<![现名])称[^\\n]{2,300}（项目自己说的）",
+   "match": "page",
+   "now": "句子里写明谁说的，末尾不再加括号"
+  },
+  {
+   "term": "\\b[Ss]ays\\b[^\\n]{2,400}\\(Project statement\\)",
+   "match": "page",
+   "now": "the sentence names who says it; no bracket after it"
+  },
+  {
+   "term": "(?:Starknet|Mantle|X Layer|Aztec)：阶段 \\d，[^\\n]{1,20}。(?:默认|主网)：",
+   "match": "page",
+   "now": "一张表：链 / 走到哪一步 / 现在的签名 / 可选或提案"
+  },
+  {
+   "term": "(?:Starknet|Mantle|X Layer|Aztec): stage \\d, [^\\n]{1,30}\\. (?:Default|Mainnet): ",
+   "match": "page",
+   "now": "a table: Network / How far / Signs with now / Optional or proposed"
   }
  ]
 }
