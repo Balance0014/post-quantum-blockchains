@@ -113,22 +113,36 @@ class Classes(unittest.TestCase):
             if 'own' in v['pfam'] and len(v['pfam']) == 1:
                 self.assertIn('custom', {st for _, st in v['schemes']}, f"{v['id']}: filed as own design but has a published scheme")
 
+    WANT = (('ML-DSA', 'std'), ('SLH-DSA', 'std'), ('Falcon', 'sel'), ('FN-DSA', 'sel'), ('XMSS', 'hash'), ('LMS', 'hash'), ('Rainbow', 'dropped'), ('UOV', 'round3'), ('SQIsign', 'round3'))
+
+    def want(self, scheme):  # a row may hold two schemes ("Ed25519 + ML-DSA-44 + SLH-DSA"): the first that NIST names
+        return next((w for k, w in self.WANT if k in (scheme or '')), None)
+
     def test_scheme_to_status(self):
-        """One status per scheme as used: a variant or non-standard parameters is only 'var'; WOTS+ alone is never SP 800-208."""
+        """One status per scheme as used, read from the signature table (0.7.62; the hand-kept tags said otherwise for 18 chains): the standard's own
+        parameters count with the standard, a variant or parameters of its own only as 'var', and WOTS+ alone is never SP 800-208. A chain at
+        stage 4 or 5 counts by what its mainnet runs: Algorand's ML-DSA, on a preview network only, is not its status yet."""
+        rows = {c['id']: [s for s in c.get('sig_sets') or [] if s.get('track') and s['role'] != 'legacy' and (c['stage'] < 4 or s['role'] in B.LIVE_ROLES)]
+                for c in json.loads((ROOT / 'data' / 'chains.json').read_text(encoding='utf-8'))['chains']}
+        seen = 0
         for v in self.all:
-            for n in v['nist']:
-                want = {'ML-DSA': 'std', 'SLH-DSA': 'std', 'Falcon': 'sel', 'XMSS': 'hash', 'Rainbow': 'dropped', 'UOV': 'round3', 'SQIsign': 'round3'}.get(n['scheme'])
-                if n['scheme'] == 'WOTS+':
-                    self.assertIn('var', v['ssf'], v['id'])
-                elif want and n['var']:
-                    self.assertIn('var', v['ssf'], f"{v['id']}: variant {n['scheme']}")
-                elif want:
-                    self.assertIn(want, v['ssf'], f"{v['id']}: {n['scheme']}")
-        for v in self.all:
-            if not any(n['scheme'] in ('ML-DSA', 'SLH-DSA') and not n['var'] for n in v['nist']):
-                self.assertNotIn('std', v['ssf'], v['id'])
-            if not any(n['scheme'] == 'XMSS' and not n['var'] for n in v['nist']):
-                self.assertNotIn('hash', v['ssf'], f"{v['id']}: SP 800-208 option without a standard XMSS/LMS")
+            own = rows[v['id']]
+            for s in own:
+                want = self.want(s['scheme'])
+                if want and s['param_std']:
+                    seen += 1
+                    self.assertIn(want, v['ssf'], f"{v['id']}: {s['scheme']}")
+                elif s['track'] == 'var' or s['scheme'] == 'WOTS+':
+                    seen += 1
+                    self.assertIn('var', v['ssf'], f"{v['id']}: {s['scheme']}")
+            if not own:  # no table yet: the tags are all there is
+                for n in v['nist']:
+                    want = 'var' if n['var'] or n['scheme'] == 'WOTS+' else self.want(n['scheme'])
+                    if want:
+                        self.assertIn(want, v['ssf'], f"{v['id']}: {n['scheme']}")
+            std = {self.want(s['scheme']) for s in own if s['param_std']} if own else {self.want(n['scheme']) for n in v['nist'] if not n['var']}
+            self.assertLessEqual({'std', 'hash'} & set(v['ssf']), std, f"{v['id']}: a standard's option without its parameters")
+        self.assertGreater(seen, 90)
 
     def test_multivariate_chains(self):
         for v in self.all:

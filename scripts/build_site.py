@@ -491,12 +491,12 @@ SCHEME_FAM = {'mldsa': 'lattice', 'falcon': 'lattice', 'slhdsa': 'hash', 'xmss':
 
 def row_status(c, s):
     """The standard status of one row of the signature table, in the filter's words. Falcon before FIPS 206 counts with FIPS 206, as its tag
-    always has, unless the chain runs a variant of it; Dilithium and SPHINCS+ before the standards, and a round 3 candidate with parameters
-    of its own, are "non-standard parameters"."""
+    always has, unless the chain runs a variant of it; Dilithium and SPHINCS+ before the standards, and a round 3 candidate or an XMSS with
+    parameters of its own, are "non-standard parameters"."""
     t, name = s['track'], (s['scheme'] + ' ' + (s.get('params') or '')).lower()
     if t in ('pre2', 'pre3'):
         return 'sel' if ('falcon' in name or 'fn-dsa' in name) and 'falcon' not in (c.get('scheme_label') or {}) else 'var'
-    return 'var' if t == 'round3' and not s.get('param_std') else t
+    return 'var' if t in ('round3', 'hash') and not s.get('param_std') else t
 
 
 def ss_filter(c):

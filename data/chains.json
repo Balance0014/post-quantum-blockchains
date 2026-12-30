@@ -28156,7 +28156,7 @@
      "family": "hash",
      "params": "XMSS-SHAKE256_5_256 (SHAKE256, n=32, w=16, h=5, d=1)",
      "param_std": false,
-     "track": "hash",
+     "track": "var",
      "role": "selectable",
      "since": {
       "en": "Spend with an XMSS signature at block 56,313 (2026-05-19)",
