@@ -2291,10 +2291,10 @@
    },
    "path": {
     "1": {
-     "date": "2026-12-22",
-     "url": "https://blog.zano.org/zanos-post-quantum-roadmap/",
-     "en": "Zano published its post-quantum roadmap.",
-     "zh": "Zano 发布抗量子路线图。"
+     "date": "2026-12-06",
+     "url": "https://github.com/hyle-team/zano/commit/788d37bb0e37963186ab33b5bd161eb8ce18fe69",
+     "en": "Zano's developers added experimental SLH-DSA code on a separate branch.",
+     "zh": "Zano 开发者在单独的分支上加入 SLH-DSA 实验代码。"
     }
    },
    "undated": {
@@ -2414,10 +2414,10 @@
    },
    "path": {
     "1": {
-     "date": "2026-12-23",
-     "url": "https://injhub.com/proposal/729/",
-     "en": "A member of the Injective Labs team put a post-quantum testnet to an on-chain vote.",
-     "zh": "Injective Labs 的一名团队成员把抗量子测试网提交链上投票。"
+     "date": "2026-12-04",
+     "url": "https://x.com/injective/status/2128854796216226150",
+     "en": "Injective said accounts and consensus will move to ML-DSA-65 signatures, and what must happen before mainnet.",
+     "zh": "Injective 官方说账户和共识要换成 ML-DSA-65 签名，并写明上主网前要做什么。"
     }
    },
    "undated": {
@@ -2852,19 +2852,33 @@
   },
   "waves": {
    "now": {
-    "date": "2026-12-25",
-    "url": "https://nodes-stagenet.wavesnodes.com/activation/status",
-    "en": "Account scripts can require ML-DSA signatures, only on Stagenet, Waves' experimental public test network.",
-    "zh": "账户脚本能要求 ML-DSA 签名，只限 Waves 的公开实验测试网 Stagenet。"
+    "date": "2026-12-30",
+    "url": "https://nodes-testnet.wavesnodes.com/activation/status",
+    "en": "On Testnet, account scripts can require ML-DSA signatures. Mainnet has none.",
+    "zh": "测试网的账户脚本可以要求 ML-DSA 签名。主网还没有。"
    },
    "need": {
-    "en": "A technical specification from the Waves team, or ML-DSA transfers on a test network where anyone can get coins",
-    "zh": "Waves 团队发布技术规范，或在谁都能领币的测试网上用 ML-DSA 转账"
+    "en": "A mainnet release with feature 27, then a vote by block producers",
+    "zh": "带第 27 号功能的主网版本，再由出块节点投票通过"
    },
    "code": {
     "state": "running_testnet",
     "covers": "accounts",
     "url": "https://github.com/wavesplatform/Waves/releases/tag/v1.7.0"
+   },
+   "path": {
+    "1": {
+     "date": "2026-12-08",
+     "url": "https://github.com/wavesplatform/Waves/pull/4169",
+     "en": "Waves merged code that lets account scripts check ML-DSA signatures.",
+     "zh": "Waves 合并代码，账户脚本能验证 ML-DSA 签名。"
+    }
+   },
+   "undated": {
+    "2": {
+     "en": "We found no separate proposal; the code went to the testnet.",
+     "zh": "没找到单独的提案，代码直接上了测试网。"
+    }
    }
   },
   "digibyte": {

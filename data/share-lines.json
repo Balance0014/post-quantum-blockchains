@@ -299,5 +299,11 @@
   "en": "It is for Gateway addresses, on the testnet only. Mainnet does not have it yet.",
   "zh": "只给 Gateway 地址用，而且只在测试网上，主网还没有。",
   "src": "hold.today"
+ },
+ "waves": {
+  "stage": 3,
+  "en": "It is an option set by an account script, on the testnet only. Mainnet does not have it yet.",
+  "zh": "要给账户装一段脚本才能用，而且只在测试网上，主网还没有。",
+  "src": "hold.today"
  }
 }

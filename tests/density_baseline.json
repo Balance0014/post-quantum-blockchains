@@ -4735,12 +4735,12 @@
  },
  "en /chains/waves/": {
   "chips_card": 0,
-  "ext_links": 29,
+  "ext_links": 35,
   "long": 6,
   "over": 0,
-  "phrases": 3,
-  "repeated": 1,
-  "src_alone": 1
+  "phrases": 4,
+  "repeated": 2,
+  "src_alone": 3
  },
  "en /chains/waves/share/progress/": {
   "chips_card": 0,
@@ -13045,7 +13045,7 @@
   "ext_links": 32,
   "long": 8,
   "over": 1,
-  "phrases": 10,
+  "phrases": 11,
   "repeated": 0,
   "src_alone": 3
  },
@@ -13099,7 +13099,7 @@
   "ext_links": 25,
   "long": 7,
   "over": 2,
-  "phrases": 10,
+  "phrases": 11,
   "repeated": 1,
   "src_alone": 3
  },
@@ -15130,12 +15130,12 @@
  },
  "zh /chains/waves/": {
   "chips_card": 0,
-  "ext_links": 29,
+  "ext_links": 35,
   "long": 6,
   "over": 0,
-  "phrases": 8,
-  "repeated": 1,
-  "src_alone": 1
+  "phrases": 12,
+  "repeated": 2,
+  "src_alone": 3
  },
  "zh /chains/waves/share/progress/": {
   "chips_card": 0,
