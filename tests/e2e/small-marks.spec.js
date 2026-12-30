@@ -45,11 +45,11 @@ test('the line of the timeline goes through the middle of its dots', async ({ pa
   expect(off.length).toBeGreaterThan(2); expect(Math.max(...off), 'px between the line and the middle of a dot').toBeLessThanOrEqual(1);
 });
 
-test('the words on a button are one piece: no gap inside them', async ({ page, u }) => { // a flex button sets every child apart; a word kept whole ("800-208") in the middle of the text became a child of its own (0.7.63)
-  for (const p of ['', 'method/', 'questions/', 'chains/bitcoin/', 'data/', 'make/']) {
+test('the words on a button or a mark are one piece: no gap inside them', async ({ page, u }) => { // a flex button sets every child apart; a word kept whole ("800-208") in the middle of the text became a child of its own (0.7.63)
+  for (const p of ['', 'method/', 'questions/', 'chains/bitcoin/', 'data/', 'make/', 'changes/']) {
     await page.goto(u(p), { waitUntil: 'domcontentloaded' });
     await expect(page.locator('html')).toHaveAttribute('data-app', 'ready');
-    const bad = await page.evaluate(() => [...document.querySelectorAll('button, a.btn, .fbtn, .nk')].filter((e) => /flex/.test(getComputedStyle(e).display) && [...e.childNodes].some((x) => x.nodeType === 3 && x.textContent.trim()) && e.querySelector(':scope > .nb-w')).map((e) => e.textContent.trim()));
+    const bad = await page.evaluate(() => [...document.querySelectorAll('button, a.btn, .fbtn, .nk, #app *')].filter((e) => /flex/.test(getComputedStyle(e).display) && parseFloat(getComputedStyle(e).columnGap) > 0 && [...e.childNodes].some((x) => x.nodeType === 3 && x.textContent.trim()) && e.querySelector(':scope > .nb-w')).map((e) => e.textContent.trim()));
     expect(bad, `/${p}`).toEqual([]);
   }
 });
