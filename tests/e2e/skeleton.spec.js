@@ -43,7 +43,7 @@ test('from page to page the head stays put: the title on one line across the men
     await page.goto(u(p));
     at[p] = await page.evaluate(() => { const h = [...document.querySelectorAll('#app h1')].find((e) => e.getClientRects().length), r = h.getBoundingClientRect(), n = h.nextElementSibling, lede = n && n.matches('p:not(.pg-date, .note-small)') && n.getClientRects().length ? [Math.round(n.getBoundingClientRect().top - r.bottom), getComputedStyle(n).fontSize].join() : ''; return { x: Math.round(r.left), y: Math.round(r.top + scrollY), lede, up: !!document.querySelector('#app .crumb') }; });
   }
-  // 0.7.56: a page under Topics has the way back above its title; 0.7.58: it is an article in a column of its own in the middle: those are compared with each other
+  // 0.7.56: a page under Topics has the way back above its title; 0.7.59: it is an article in a column of its own in the middle: those are compared with each other
   const odd = (k, up) => { const L = Object.entries(at).filter(([, o]) => o.up === up), v = L.map(([, o]) => o[k]).filter((x) => x !== ''), most = v.sort((a, b) => v.filter((x) => x === b).length - v.filter((x) => x === a).length)[0]; return L.filter(([, o]) => o[k] !== '' && o[k] !== most).map(([p, o]) => `${p} ${k}=${o[k]}, the others ${most}`); };
   expect(['x', 'y', 'lede'].flatMap((k) => [...odd(k, false), ...odd(k, true)])).toEqual([]);
 });

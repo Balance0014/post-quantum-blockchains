@@ -93,7 +93,7 @@ def reached(v, r):
 def own_correction(v, h):
     """No step of the chain stands behind the change; only the rating changed (Quantaureum, 2 to 5 on 2026-12-17, live since September). Said by
     `chain_step`: false on the change in data/stage-history.json (build_site.py stage_history makes `own` of it; validate.py asks for the
-    field on every change). 0.7.58: it was read out of the sentence ("our error"), so Q-BitX, whose sentence said it in other words, counted as a new step."""
+    field on every change). 0.7.59: it was read out of the sentence ("our error"), so Q-BitX, whose sentence said it in other words, counted as a new step."""
     return bool(h.get('own'))
 
 

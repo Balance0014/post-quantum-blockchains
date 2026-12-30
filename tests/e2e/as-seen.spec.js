@@ -1,4 +1,4 @@
-// 0.7.58: what the Share panel gives is what the reader has on the screen. Every chart's picture was the light archived original at its first range,
+// 0.7.59: what the Share panel gives is what the reader has on the screen. Every chart's picture was the light archived original at its first range,
 // so a reader at night, or one looking at the last three months, saved and sent another picture than the one in front of them. For each chart and both
 // themes: the picture in the panel and the one under Download are dark by night and light by day; for the milestones chart in each range: the picture,
 // the data and the link are that range's, and the link opens at it.

@@ -12,7 +12,7 @@ const TEXT = ['about/', 'disclaimer/', 'method/', 'data/', 'edge-cases/', 'listi
 const noList = async (page, p) => { if (await page.locator('nav.toc').count()) return false; expect(await page.locator('#app article h2[id]').count(), `/${p}: a page with more chapters has the list`).toBeLessThan(4); return true; };
 const CHAINS = ['chains/bitcoin/', 'chains/ethereum/', 'chains/solana/', 'chains/whitechain/'];
 const READ = 680;
-const ART = ['quantum-threat/', 'did-ai-break-bitcoin/', 'ml-dsa/', 'ethereum-layer-2/', 'quantum-resistant-privacy-coins/']; // 0.7.58: a topic is an article, one column of 720 px, as the layout chosen for it has it
+const ART = ['quantum-threat/', 'did-ai-break-bitcoin/', 'ml-dsa/', 'ethereum-layer-2/', 'quantum-resistant-privacy-coins/']; // 0.7.59: a topic is an article, one column of 720 px, as the layout chosen for it has it
 const readOf = (p) => (ART.includes(p) ? 720 : READ);
 
 // The widest line of every running text on the page: a block whose own text takes two lines or more, outside tables and code

@@ -206,7 +206,7 @@ class Fresh(unittest.TestCase):
             self.assertIn(got.get(key, d), (d,), key)
 
     def test_a_change_of_our_rating_alone_is_never_news(self):
-        """0.7.58: told by `chain_step` in data/stage-history.json, not by words in its sentence. Q-BitX's change has the address of a dated
+        """0.7.59: told by `chain_step` in data/stage-history.json, not by words in its sentence. Q-BitX's change has the address of a dated
         entry of February, and its sentence never said "our error": it was counted as a step of 29 December."""
         own = {(v['id'], h['date']): v for v, h in self.rows() if S.own_correction(v, h)}
         said = json.loads((ROOT / 'data/stage-history.json').read_text(encoding='utf-8'))['changes']

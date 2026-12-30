@@ -3609,7 +3609,7 @@ TOPIC_GROUPS = (('coins', {'en': 'Coins and chains', 'zh': '币和链'}), ('thre
 
 
 def topics_page(pages, views):
-    """/topics/ (0.7.56): every answer page as one card (0.7.58): its cover, its kind, its question, the answer in one sentence, the day it was last
+    """/topics/ (0.7.56): every answer page as one card (0.7.59): its cover, its kind, its question, the answer in one sentence, the day it was last
     checked. A page joins by carrying `topic`: (group, the sentence, the day), and a cover in scripts/covers.py, whose order the cards take; it then
     stays out of the top menu and gets a link back here (tests/test_topics.py)."""
     site, kinds = ORIGIN + PUBLIC_BASE, dict(TOPIC_GROUPS)
@@ -4169,7 +4169,7 @@ def answer_pages(views, head, asof, gov=None):
         'qa': {'q': {'en': 'Which privacy coins are quantum resistant?', 'zh': '哪些隐私币用抗量子密码？'}, 'ids': [c['id'] for c in pc['coins']], 'day': pc['reviewed']},
         'sf': {'n': len(pc['coins']), 'b': len(p_new)}, 'sf_ids': [c['id'] for c in pc['coins']],
     })
-    for p in pages:  # 0.7.58: every one of them is a topic: its cover, and the name of its kind
+    for p in pages:  # 0.7.59: every one of them is a topic: its cover, and the name of its kind
         p['cover'], p['kind'] = CV.cover(p, views), dict(TOPIC_GROUPS)[p['topic'][0]]
     pages.append(topics_page(pages, views))
     for p in pages:

@@ -276,7 +276,7 @@ def draw_charts(site, version, files):
 
 def draw_seen(site, files):
     """At every deploy (scripts/og_cards.py): the pictures the Share panel of a chart gives (shots/C03-m3-dark.png, ...): the chart as the reader has it
-    on the screen, by night or by day and in the range picked (0.7.58: they were always the light archived original, at its first range). `files`
+    on the screen, by night or by day and in the range picked (0.7.59: they were always the light archived original, at its first range). `files`
     is what the pages ask for (build_site.py seen_files): one that was not drawn stops the deploy."""
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)

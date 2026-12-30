@@ -1,4 +1,4 @@
-"""/topics/ (0.7.56): the pages that answer one question stand on one page, as cards with a cover (0.7.58), not in the menu.
+"""/topics/ (0.7.56): the pages that answer one question stand on one page, as cards with a cover (0.7.59), not in the menu.
 
 The menu keeps the same number of entries whatever pages are added; a page with `topic` has a card on /topics/ and a link back to it, and is
 never an entry of its own. The words of every menu entry and footer link share a word with the heading of the page they open."""

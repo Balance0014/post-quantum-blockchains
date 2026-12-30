@@ -1,4 +1,4 @@
-"""The covers of the topics (0.7.58): one drawing, 16:9, for each page that answers one question, shown on its card on /topics/ and at its head.
+"""The covers of the topics (0.7.59): one drawing, 16:9, for each page that answers one question, shown on its card on /topics/ and at its head.
 
 A cover is drawn from the data the page itself is written from, so a number on it cannot differ from the page. Its colours are the site's own
 variables: it follows day and night. A page joins with one entry here, in the order the cards stand in; a topic without a cover stops the build.
