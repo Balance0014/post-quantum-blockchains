@@ -180,6 +180,7 @@ test.describe('The news card on the first screen', () => {
   });
 
   test('nothing on the first screen shifts when the card appears; Share keeps its size', async ({ page, u, phone }) => {
+    page.ownFonts = true; await page.addInitScript(() => { window.__ownFonts = true; }); // off CI the tests' stand-in font arrives after the first paint and moves the page by itself (0.7.61)
     await page.addInitScript(() => { window.__cls = 0; try { new PerformanceObserver((l) => l.getEntries().forEach((e) => { if (!e.hadRecentInput) window.__cls += e.value; })).observe({ type: 'layout-shift', buffered: true }); } catch (e) { /* only Chromium reports shifts */ } });
     await page.goto(u(''));
     await page.locator('.news').scrollIntoViewIfNeeded();

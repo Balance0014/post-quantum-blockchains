@@ -12467,8 +12467,8 @@
     "zh": "签名类型按钱包选择：Dilithium、Falcon 或 SPHINCS+。"
    },
    "note": {
-    "en": "The project's public node has not answered since 25 December 2026; the last block we read was 650,982, on 24 December. We found no other public source, so we cannot say whether the chain is still producing blocks. This covers native CF-20 assets only, not ERC-20 or BEP-20 tokens. All three schemes are earlier revisions of published designs, not the project's own variants. Picnic is an old scheme, deprecated, and current wallets cannot choose it. The dap-sdk code still has a verifier flaw that Fireblocks published for Shipovnik; the build files suggest current nodes do not compile Shipovnik in. The Fireblocks write-up does not name Cellframe. The mainnet date rests on the project's own Telegram post, and releases are not published on GitHub. We have not been able to read Cellframe's public node since 25 December 2026. The last block we read was 650,982, on 24 December. This does not mean the chain has stopped.",
-    "zh": "项目的公开节点从 2026-12-25 起连不上，最后读到的是 12 月 24 日的第 650,982 个区块。没有找到别的公开来源，所以说不准链现在还出不出块。这里说的只是原生 CF-20 资产，不含 ERC-20、BEP-20 代币。三种签名方案都是已发表方案的旧版本，不是项目自己的变体。Picnic 是以前的方案，已弃用，现在的钱包不能选。dap-sdk 代码里仍有 Fireblocks 公布过的 Shipovnik 验签漏洞；从构建文件看，当前节点没有编译 Shipovnik。Fireblocks 的文章没有点名 Cellframe。主网日期只出自项目自己的 Telegram 帖子，版本没有在 GitHub 上发布。2026 年 12 月 25 日起，我们读不到 Cellframe 的公开节点；最后读到的是 12 月 24 日的第 650,982 块。这不等于链停了。"
+    "en": "The project's public node has not answered since 25 December 2026; the last block we read was 650,982, on 24 December. We found no other public source, so we cannot say whether the chain is still producing blocks. This page covers native CF-20 assets only, not ERC-20 or BEP-20 tokens. All three schemes are earlier revisions of published designs, not the project's own variants. Picnic is an old scheme, deprecated, and current wallets cannot choose it. The dap-sdk code still has a verifier flaw that Fireblocks published for Shipovnik; the build files suggest current nodes do not compile Shipovnik in. The Fireblocks write-up does not name Cellframe. The mainnet date rests on the project's own Telegram post, and releases are not published on GitHub. We have not been able to read Cellframe's public node since 25 December 2026. The last block we read was 650,982, on 24 December. This does not mean the chain has stopped.",
+    "zh": "项目的公开节点从 2026-12-25 起连不上，最后读到的是 12 月 24 日的第 650,982 个区块。没有找到别的公开来源，所以说不准链现在还出不出块。本页只说原生 CF-20 资产，不含 ERC-20、BEP-20 代币。三种签名方案都是已发表方案的旧版本，不是项目自己的变体。Picnic 是以前的方案，已弃用，现在的钱包不能选。dap-sdk 代码里仍有 Fireblocks 公布过的 Shipovnik 验签漏洞；从构建文件看，当前节点没有编译 Shipovnik。Fireblocks 的文章没有点名 Cellframe。主网日期只出自项目自己的 Telegram 帖子，版本没有在 GitHub 上发布。2026 年 12 月 25 日起，我们读不到 Cellframe 的公开节点；最后读到的是 12 月 24 日的第 650,982 块。这不等于链停了。"
    },
    "latest_step": {
     "date": "2026-12-22",
@@ -14139,7 +14139,7 @@
    },
    "agility": "yes",
    "note": {
-    "en": "This is not a claim that every spend carries both signatures or that a new fallback can be added after a key is compromised. Only the project's own block explorer was found.",
+    "en": "Not every spend carries both signatures, and no new fallback can be added after a key is compromised. Only the project's own block explorer was found.",
     "zh": "并非每笔交易都带两种签名；密钥泄露后也无法再补加备用路径。只找到项目方自己的区块浏览器。"
    },
    "latest_step": {
@@ -25453,8 +25453,8 @@
    },
    "agility": "fork",
    "note": {
-    "en": "The two pull requests only add signature-verification precompiles for contracts; neither is merged. A devnet is not a public testnet, and the blog's Amoy and mainnet steps are plans. Polygon says validator signatures and checkpoints come next, with no date.",
-    "zh": "这两个 PR 只是给合约提供签名验证预编译，都还没合并。开发网不是公开测试网，博客提到的 Amoy 和主网步骤只是计划。Polygon 称之后轮到验证者签名和检查点，没有给日期。"
+    "en": "Polygon's two pull requests only add signature-verification precompiles for contracts; neither is merged. A devnet is not a public testnet, and the blog's Amoy and mainnet steps are plans. Polygon says validator signatures and checkpoints come next, with no date.",
+    "zh": "Polygon 的两个 PR 只是给合约提供签名验证预编译，都还没合并。开发网不是公开测试网，博客提到的 Amoy 和主网步骤只是计划。Polygon 称之后轮到验证者签名和检查点，没有给日期。"
    },
    "four": {
     "today": {
@@ -25462,8 +25462,8 @@
      "zh": "Polygon PoS 账户只用 secp256k1（EVM）签名。"
     },
     "watch": {
-     "en": "The two pull requests only add signature-verification precompiles for contracts; neither is merged. A devnet is not a public testnet, and the blog's Amoy and mainnet steps are plans. Polygon says validator signatures and checkpoints come next, with no date.",
-     "zh": "这两个 PR 只是给合约提供签名验证预编译，都还没合并。开发网不是公开测试网，博客提到的 Amoy 和主网步骤只是计划。Polygon 称之后轮到验证者签名和检查点，没有给日期。"
+     "en": "Polygon's two pull requests only add signature-verification precompiles for contracts; neither is merged. A devnet is not a public testnet, and the blog's Amoy and mainnet steps are plans. Polygon says validator signatures and checkpoints come next, with no date.",
+     "zh": "Polygon 的两个 PR 只是给合约提供签名验证预编译，都还没合并。开发网不是公开测试网，博客提到的 Amoy 和主网步骤只是计划。Polygon 称之后轮到验证者签名和检查点，没有给日期。"
     },
     "can": {
      "en": "There is no post-quantum step to take now; two unmerged code changes would only let contracts check post-quantum signatures, not change your account.",
@@ -39250,7 +39250,7 @@
    "agility": "fork",
    "note": {
     "en": "The post describes engineering discussions, not a finished design. The team is also following Bitcoin's work on SHRINCS, to see whether both could share a standard.",
-    "zh": "这是工程讨论，设计没定稿；团队在看能否和比特币的 SHRINCS 共用标准。"
+    "zh": "帖子说的还是工程讨论，设计没定稿；团队在看能否和比特币的 SHRINCS 共用标准。"
    },
    "latest_step": {
     "date": "2026-12-12",
@@ -39644,7 +39644,7 @@
    },
    "agility": "unknown",
    "note": {
-    "en": "Its CTO led a paper (September 2026) on what a quantum attack on Bitcoin and Ethereum would cost; it does not cover a defense for Theta.",
+    "en": "Theta's CTO led a paper (September 2026) on what a quantum attack on Bitcoin and Ethereum would cost; it does not cover a defense for Theta.",
     "zh": "首席技术官牵头的论文（2026 年 9 月）估算了攻击比特币和以太坊的成本，不涉及 Theta 的防护。"
    },
    "latest_step": {
@@ -39886,8 +39886,8 @@
    },
    "agility": "fork",
    "note": {
-    "en": "This is STARK-proven hash locks, not a NIST signature scheme, and there is no full independent audit. The mainnet started on 3 November 2026, and one account does most of the development.",
-    "zh": "这是 STARK 证明的哈希锁，不是 NIST 标准的签名方案，也没有完整的独立审计。主网 2026-11-03 才上线，开发主要由一个账号完成。"
+    "en": "Genoryn uses STARK-proven hash locks, not a NIST signature scheme, and there is no full independent audit. The mainnet started on 3 November 2026, and one account does most of the development.",
+    "zh": "Genoryn 用的是 STARK 证明的哈希锁，不是 NIST 标准的签名方案，也没有完整的独立审计。主网 2026-11-03 才上线，开发主要由一个账号完成。"
    },
    "four": {
     "today": {
@@ -39895,8 +39895,8 @@
      "zh": "按设计，转账由基于哈希函数的 zk-STARK 证明授权，不使用椭圆曲线签名。"
     },
     "watch": {
-     "en": "This is STARK-proven hash locks, not a NIST signature scheme, and there is no full independent audit. The mainnet started on 3 November 2026, and one account does most of the development.",
-     "zh": "这是 STARK 证明的哈希锁，不是 NIST 标准的签名方案，也没有完整的独立审计。主网 2026-11-03 才上线，开发主要由一个账号完成。"
+     "en": "Genoryn uses STARK-proven hash locks, not a NIST signature scheme, and there is no full independent audit. The mainnet started on 3 November 2026, and one account does most of the development.",
+     "zh": "Genoryn 用的是 STARK 证明的哈希锁，不是 NIST 标准的签名方案，也没有完整的独立审计。主网 2026-11-03 才上线，开发主要由一个账号完成。"
     },
     "can": {
      "en": "Nothing to move for coins on Krypton, the present mainnet. The earlier GENORYN Mainnet 1.0 was a separate chain: its coins are not on Krypton, and its recovery phrase does not bring them over. Keep your recovery phrase; swaps in progress are stored only in the wallet file, so finish or refund them before relying on the phrase alone.",
@@ -48789,8 +48789,8 @@
      "zh": "账户仍用 ECDSA 签名。主网合约能验证 SLH-DSA-SHA2-128s 签名；持币人不能用它给交易签名。"
     },
     "watch": {
-     "en": "The check is for contracts and its interface is marked experimental. The code comment advises pairing it with classical signatures.",
-     "zh": "这项验签是给合约用的，接口标注为实验性。代码注释建议和传统签名一起使用。"
+     "en": "Arc's SLH-DSA check is for contracts and its interface is marked experimental. The code comment advises pairing it with classical signatures.",
+     "zh": "Arc 的 SLH-DSA 验签是给合约用的，接口标注为实验性。代码注释建议和传统签名一起使用。"
     },
     "can": {
      "en": "There is no post-quantum signature to move to yet. An account can record a post-quantum public key in Circle's PQ Registry; Circle says that does not protect funds and promises no way to recover them.",
@@ -49038,8 +49038,8 @@
     }
    ],
    "note": {
-    "en": "The check is for contracts and its interface is marked experimental. The code comment advises pairing it with classical signatures.",
-    "zh": "这项验签是给合约用的，接口标注为实验性。代码注释建议和传统签名一起使用。"
+    "en": "Arc's SLH-DSA check is for contracts and its interface is marked experimental. The code comment advises pairing it with classical signatures.",
+    "zh": "Arc 的 SLH-DSA 验签是给合约用的，接口标注为实验性。代码注释建议和传统签名一起使用。"
    },
    "holder_can_use_today": {
     "en": "Accounts still sign with ECDSA. Contracts on mainnet can check an SLH-DSA-SHA2-128s signature; a holder cannot sign a transaction with it.",
@@ -51930,8 +51930,8 @@
      "zh": "DigiByte 主网还没有抗量子签名。交易用 ECDSA 或 Schnorr（secp256k1）签名。团队发布的是研究草稿。"
     },
     "watch": {
-     "en": "The two drafts differ. The plan names ML-DSA-44 first; the later blueprint recommends hash-based SLH-DSA. The plan names \"Irene (DigiByte PQC Research)\" as its author and says it needs Jared Tate's review before any work starts.",
-     "zh": "两份草稿选的不一样：计划先用 ML-DSA-44，后来的蓝图推荐基于哈希的 SLH-DSA。计划的署名是「Irene (DigiByte PQC Research)」，并写明动手前要 Jared Tate 审过。"
+     "en": "DigiByte's two drafts choose different algorithms. The plan names ML-DSA-44 first; the later blueprint recommends hash-based SLH-DSA. The plan names \"Irene (DigiByte PQC Research)\" as its author and says it needs Jared Tate's review before any work starts.",
+     "zh": "DigiByte 的两份草稿选的算法不一样：计划先用 ML-DSA-44，后来的蓝图推荐基于哈希的 SLH-DSA。计划的署名是「Irene (DigiByte PQC Research)」，并写明动手前要 Jared Tate 审过。"
     },
     "can": {
      "en": "There is no post-quantum step to take on mainnet now.",
@@ -52202,8 +52202,8 @@
     }
    ],
    "note": {
-    "en": "The two drafts differ. The plan names ML-DSA-44 first; the later blueprint recommends hash-based SLH-DSA. The plan names \"Irene (DigiByte PQC Research)\" as its author and says it needs Jared Tate's review before any work starts.",
-    "zh": "两份草稿选的不一样：计划先用 ML-DSA-44，后来的蓝图推荐基于哈希的 SLH-DSA。计划的署名是「Irene (DigiByte PQC Research)」，并写明动手前要 Jared Tate 审过。"
+    "en": "DigiByte's two drafts choose different algorithms. The plan names ML-DSA-44 first; the later blueprint recommends hash-based SLH-DSA. The plan names \"Irene (DigiByte PQC Research)\" as its author and says it needs Jared Tate's review before any work starts.",
+    "zh": "DigiByte 的两份草稿选的算法不一样：计划先用 ML-DSA-44，后来的蓝图推荐基于哈希的 SLH-DSA。计划的署名是「Irene (DigiByte PQC Research)」，并写明动手前要 Jared Tate 审过。"
    },
    "holder_can_use_today": {
     "en": "DigiByte mainnet has no post-quantum signature yet. Transactions use ECDSA or Schnorr (secp256k1). What the team has published is draft research.",
@@ -52755,8 +52755,8 @@
      "zh": "MANTRA Chain 主网上还不能使用抗量子签名。ML-DSA-65 代码只在开发分支里。账户用 ECDSA（secp256k1）签名。"
     },
     "watch": {
-     "en": "The code adds ML-DSA-65 to Cosmos-style transactions; EVM (Ethereum-style) transactions cannot be signed with these keys.",
-     "zh": "这份代码把 ML-DSA-65 加到 Cosmos 类交易上；EVM（以太坊式）交易不能用这种密钥签名。"
+     "en": "The code in the development branch adds ML-DSA-65 to Cosmos-style transactions; EVM (Ethereum-style) transactions cannot be signed with these keys.",
+     "zh": "开发分支里的代码把 ML-DSA-65 加到 Cosmos 类交易上；EVM（以太坊式）交易不能用这种密钥签名。"
     },
     "can": {
      "en": "There is no post-quantum step to take on mainnet now.",
@@ -52863,8 +52863,8 @@
     }
    ],
    "note": {
-    "en": "The code adds ML-DSA-65 to Cosmos-style transactions; EVM (Ethereum-style) transactions cannot be signed with these keys.",
-    "zh": "这份代码把 ML-DSA-65 加到 Cosmos 类交易上；EVM（以太坊式）交易不能用这种密钥签名。"
+    "en": "The code in the development branch adds ML-DSA-65 to Cosmos-style transactions; EVM (Ethereum-style) transactions cannot be signed with these keys.",
+    "zh": "开发分支里的代码把 ML-DSA-65 加到 Cosmos 类交易上；EVM（以太坊式）交易不能用这种密钥签名。"
    },
    "holder_can_use_today": {
     "en": "No post-quantum signature is available on MANTRA Chain mainnet. The ML-DSA-65 code is on a development branch only. Accounts sign with ECDSA (secp256k1).",

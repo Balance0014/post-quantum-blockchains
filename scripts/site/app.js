@@ -4144,10 +4144,12 @@ const cutP = (h) => { const zh = lang === "zh", size = (x) => { const t = bareTe
   return out.map((x) => x.trim()).join("<br>"); };
 /* 0.7.61: what to keep in mind, a sentence a line, the first three in view. A few words that only finish the sentence before them ("The dates are targets.") stay on its line */
 const WATCH_SHOW = 3;
+/* a sentence that points back ("It has no date.", "它没有定日期") stays on the line of the one it points to: alone on a line nobody can tell what "it" is */
+const POINTS_BACK = { zh: /^(?:它|他们|这(?!里)|该|其(?!他|余)|此(?!前)|所以|因此|但|不过|而|并且|也|后者|前者|两者|两种说法|届时)/, en: /^(?:It|Its|They|Their|These|Those|Both|But|However|So|This(?! page)|Neither (?:is|has|of|can)|Either)\b/ };
 function watchList(c) {
   const zh = lang === "zh", all = (c.note && T(c.note)) || "", t = c.audit && T(c.audit) ? all.replace(T(c.audit), "").replace(/ {2,}/g, " ").trim() : all, out = [];
   for (const x of t.replace(zh ? /([。！？][」）]?)(?=.)/g : /([.!?]["”)]?) (?=["“(]?[A-Z0-9])/g, "$1\u0002").split("\u0002").map((x) => x.trim()).filter(Boolean))
-    if (out.length && (zh ? [...x].length <= 12 : x.split(/\s+/).length <= 5)) out[out.length - 1] += (zh ? "" : " ") + x; else out.push(x);
+    if (out.length && (POINTS_BACK[lang].test(x) || (zh ? [...x].length <= 12 : x.split(/\s+/).length <= 5))) out[out.length - 1] += (zh ? "" : " ") + x; else out.push(x);
   const n = out.length - WATCH_SHOW, li = (x, i) => `<li${i >= WATCH_SHOW ? " hidden data-x" : ""}>${cutP(esc(x)).replace(`「${esc(L("d_prog_h"))}」`, `「${recentLink()}」`)}</li>`;
   return out.length ? `<ul class="nt-b">${out.map(li).join("")}${n > 0 ? `<li class="more-n"><button type="button" class="link-btn" data-fold aria-expanded="false" data-n="${n}">${esc(L("list_more")(n))}</button></li>` : ""}</ul>` : "";
 }
