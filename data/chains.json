@@ -5555,7 +5555,14 @@
     "zh": "没有找到对 SLH-DSA 代码的审计：官方审计页列的是旧跨链桥合约和 Circle 的合约，节点代码也没有公开。",
     "source_url": "https://hyperliquid.gitbook.io/hyperliquid-docs/audits",
     "grade": "official"
-   }
+   },
+   "pair_rule": [
+    {
+     "list": "both",
+     "how": "choice",
+     "source": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/core-endpoint"
+    }
+   ]
   },
   {
    "id": "zcash",
