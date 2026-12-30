@@ -263,10 +263,10 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
       expect(r.status(), img).toBe(200);
       expect(r.headers()['content-type']).toContain('image/png');
     }
-    // the same item on its chain's page
+    // 0.7.61: not on the chain's page, where the box of downloads cut the reading in two
     const chain = await fl.locator('th a[href*="/chains/"]').first().getAttribute('href');
     await page.goto(new URL(chain, page.url()).href);
-    await expect(page.locator('.card.flash a.fl-dl')).toHaveCount(2);
+    await expect(page.locator('.card.flash')).toHaveCount(0);
   });
 
   test('/make/: the ready text links to the page the image shows, the download is a PNG and counts one image made', async ({ page, u, lang }) => {

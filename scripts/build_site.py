@@ -4544,7 +4544,7 @@ def main():
             sp = ' ' if nm[-1].isascii() else ''
             page_u, badge_u, card_u, short_u = embed_urls(v, base)
             # the description and the structured data are cut from the rendered page (chain_card), after prerendering
-            pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], nav=nav, flash=next((f for f in flash if f['id'] == v['id'] and f['fresh'] and not f.get('old')), None), embed={'page': page_u, 'badge': badge_u, 'card': card_u, 'short': short_u, 'w': embed_widths(v['stage'])},
+            pages.append((lang, f"chains/{v['id']}/", dict(common, page='chain', chains=[v], nav=nav, embed={'page': page_u, 'badge': badge_u, 'card': card_u, 'short': short_u, 'w': embed_widths(v['stage'])},
                                                                   more=chain_answer_links(v), ans=page_answer(v, lang)),
                           ANS.title(v, lang), '', None))
         # a chain pending listing keeps its page (noindex, no badge, no card of its own, not in the sitemap): the page says what is missing
@@ -4843,7 +4843,7 @@ def main():
     for j in og_jobs:
         j['file'] = f"og/{j['lang']}/{S.og_rel(j['rel'])}"
     # the news style's ready images (requirement §8): each fresh stage change or progress item, both languages, X and Telegram
-    # sizes, at a fixed address (flash/<lang>/<chain>-<date>-<size>.png) that /changes/ and the chain page link to
+    # sizes, at a fixed address (flash/<lang>/<chain>-<date>-<size>.png) that /changes/ links to
     by_id = {v['id']: v for v in views}
     og_jobs += [{'lang': lang, 'rel': f"flash/{f['slug']}-{z}/", 'job': {'kind': 'flash', 'size': z, 'path': f"chains/{f['id']}/", 'f': S.news_facts(f, by_id[f['id']], lang, S.up_of(views))},
                  'file': f"flash/{lang}/{f['slug']}-{z}.png"} for f in flash if f['fresh'] for lang in ('en', 'zh') for z in ('x', 'tg')]
