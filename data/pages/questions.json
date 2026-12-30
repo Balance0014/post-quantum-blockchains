@@ -64,6 +64,13 @@
         "en": "Ethereum layer 2s",
         "zh": "以太坊 layer 2"
        }
+      },
+      {
+       "href": "https://balance0014.github.io/post-quantum-blockchains/quantum-resistant-privacy-coins/",
+       "text": {
+        "en": "Privacy coins",
+        "zh": "隐私币"
+       }
       }
      ]
     }
@@ -287,13 +294,6 @@
        "text": {
         "en": "Coins whose public key is already visible",
         "zh": "哪些币的公钥已经公开"
-       }
-      },
-      {
-       "href": "https://balance0014.github.io/post-quantum-blockchains/quantum-resistant-privacy-coins/",
-       "text": {
-        "en": "Privacy coins",
-        "zh": "隐私币"
        }
       },
       {

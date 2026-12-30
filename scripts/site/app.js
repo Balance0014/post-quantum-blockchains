@@ -5157,7 +5157,7 @@ function numbersHTML() {
 /* the glossary (data/glossary.json): on /questions/ since 0.7.4 §6.4; the method page keeps the #terms anchor with a link to it */
 const foldBtn = (n) => `<button type="button" class="tb-x" aria-expanded="false" aria-label="${esc(L("tb_x")(n))}">${ICON_CHEV}</button>`; /* 0.7.63: what opens a line of a list on a phone; not there on a desk */
 const glossHTML = () => (D.gloss || []).length ? `<section class="layer how" id="terms"><div class="sec-h"><div class="h2row"><h2>${esc(L("gl_h"))}</h2></div></div>
-    <div class="tscroll"><table class="scale gl-t"><thead><tr><th scope="col">${esc(L("gl_cols")[0])}</th><th scope="col">${esc(L("gl_cols")[1])}</th></tr></thead><tbody>${D.gloss.map((g) => `<tr><th scope="row">${esc(g.t)}${foldBtn(g.t)}</th><td>${esc(g.d)}</td></tr>`).join("")}</tbody></table></div></section>` : "";
+    <div class="tscroll"><table class="scale gl-t"><thead><tr><th scope="col">${esc(L("gl_cols")[0])}</th><th scope="col">${esc(L("gl_cols")[1])}</th></tr></thead><tbody>${D.gloss.map((g) => `<tr><th scope="row"><span>${esc(g.t)}</span>${foldBtn(g.t)}</th><td>${esc(g.d)}</td></tr>`).join("")}</tbody></table></div></section>` : "";
 function renderMethod() {
   chrome("method");
   const ec = ((D.extra || {}).pages || []).find((x) => x.slug === "edge-cases");

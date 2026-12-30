@@ -771,6 +771,7 @@ table.scale{width:100%;border-collapse:collapse;font-size:var(--t-md)}
 .scale th,.scale td{text-align:left;padding:var(--sp-3) 14px;border-bottom:1px solid var(--line);vertical-align:top}
 .scale tbody tr:last-child td{border-bottom:0}
 .scale th{font-size:var(--t-xs);color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.gl-t tbody th{font-size:var(--t-sm);color:var(--ink);text-transform:none;letter-spacing:0} /* 0.7.63: a term is a name: Shor, Schnorr and Taproot stood there in capitals */
 .scale td:first-child{white-space:nowrap}
 .scale td:first-child .nk{white-space:normal} /* long NIST status names wrap on a phone */
 .scalebox{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);overflow-x:auto}
@@ -2439,6 +2440,8 @@ a.dz-pl:focus-visible{color:var(--accent-ink);text-decoration-color:currentColor
   :is(.tb-ad,.tb-ml,.tb-as) tr{display:grid;gap:0 12px;padding:4px 0}.tb-f tbody tr.tb-c{border-top:0;padding-top:0}:is(.tb-ad,.tb-ml,.tb-as) td{margin:0}
   .tb-ad tr{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.tb-ad tbody th{grid-column:1/-1;display:flex;align-items:center;gap:8px}.tb-ad td:nth-last-child(2){grid-row:span 2}.tb-ad td:last-child{grid-column:1}.tb-ad .tb-w>td{grid-column:1/-1;grid-row:auto}
   .tb-ad tbody th>a{min-height:40px;padding-block:0;margin-block:-8px;vertical-align:top} /* 40 px and no more: the link of the row above ends there */
+  /* 0.7.63: two columns fit a phone as they are; the name of the second stood in every row again */
+  .prose .tb-f.tb-2{display:table}.tb-f.tb-2 thead{display:table-header-group;position:static;width:auto;height:auto;overflow:visible;clip-path:none}.tb-f.tb-2 tbody{display:table-row-group}.tb-f.tb-2 tr{display:table-row}.tb-f.tb-2 :is(th,td){display:table-cell;padding:10px 0;border-top:1px solid var(--line-2)}.tb-f.tb-2 thead :is(tr,th){border-top:0;padding-top:0}.tb-f.tb-2 td::before{content:none}.tb-f.tb-2 th:first-child{width:38%!important;min-width:0;padding-right:12px}
   .tb-as tr{grid-template-columns:minmax(0,3fr) minmax(0,4fr)}.tb-as td{grid-column:2;align-self:center}
   .tb-ml tr{grid-template-columns:minmax(0,1fr) minmax(min-content,5.6em) 9.2em;column-gap:8px}:lang(zh) .tb-ml tr{grid-template-columns:minmax(0,1fr) 5.1em 8.5em}.tb-q tbody th a{display:inline-block;padding:5px 0}.tb-f tbody :is(th,td)>a{margin-inline:0;padding-inline:0}.tb-ml td{overflow-wrap:break-word}.tb-ml tr:not(.tb-c) td:last-child{grid-column:2/-1;grid-row:1;line-height:32px;text-align:right}.tb-ml tbody th{grid-column:1}.tb-ml th:has(small){grid-column:1/-1;grid-row:1}.tb-ml .tb-c td:first-child{grid-row:1/span 2}.tb-ml .tb-c td:last-child{grid-column:2/-1;grid-row:2;text-align:right}
 }
@@ -2461,7 +2464,7 @@ a.dz-pl:focus-visible{color:var(--accent-ink);text-decoration-color:currentColor
   html.js .tb-fold td[data-f]>div{display:inline}html.js .tb-fold::before{content:attr(data-h);display:block;padding:0 24px 8px 0;text-align:right;font-size:var(--t-sm);color:var(--ink-3)}html.js .tb-fold tbody tr:first-child{border-top:1px solid var(--line-2)}
   html.js .tb-fold tr.on:is(.tb-g,.tb-c)+.tb-c.on{padding-top:12px;border-top:1px solid var(--line)}
   .tb-two{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}html.js .tb-fold tbody tr.tb-n>td:first-child:last-child{grid-column:1/-1}html.js .tb-fold tr.on:is(.tb-g,.tb-c)+.tb-n.tb-c.on{padding-top:0;border-top:0}
-  html.js .gl-t tr{padding:0 14px;border-width:1px 0 0;border-radius:0;background:none}html.js .gl-t tr+tr{margin:0}html.js .gl-t th{display:flex;align-items:center;min-height:48px;padding:0 24px 0 0}html.js .gl-t tr.on td{padding:0 0 12px}
+  html.js .gl-t tr{padding:0;border-width:1px 0 0;border-radius:0;background:none}html.js .gl-t tr+tr{margin:0}html.js .gl-t th{display:flex;align-items:center;min-height:48px;padding:0 24px 0 0;border-bottom:0}html.js .gl-t tr.on td{padding:0 0 12px}
 }
 /* a coin and the two answers about it (the privacy coins); lines that are each about one chain, its mark in the place of the bullet */
 .qa-coin{display:grid;grid-template-columns:minmax(0,24fr) minmax(0,76fr);gap:12px 16px;padding:16px 24px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface)}
