@@ -5760,7 +5760,7 @@
      "extra_sources": [
       "https://github.com/zcash/zips/commit/ec3caaa6b0718db2ecc57194696b5ac397096e8f",
       "https://github.com/zcash/zips/blob/13b8af0ef39562f030c1f3c258bf6a604c97273d/zips/zip-2005.md",
-      "https://github.com/zcash/zips/commit/a2770929"
+      "https://github.com/zcash/zips/commit/13b8af0ef39562f030c1f3c258bf6a604c97273d"
      ]
     },
     {
@@ -5782,7 +5782,7 @@
       "zh": "Zcash 提案库收入第一份与量子有关的草案：以后能找回一部分屏蔽资金，不是抗量子签名。"
      },
      "extra_sources": [
-      "https://github.com/zcash/zips/commit/a2770929"
+      "https://github.com/zcash/zips/commit/13b8af0ef39562f030c1f3c258bf6a604c97273d"
      ]
     },
     {
@@ -5885,7 +5885,7 @@
      "pq": "core",
      "extra_sources": [
       "https://github.com/zcash/zips/pull/1518",
-      "https://github.com/zcash/zips/commit/a2770929"
+      "https://github.com/zcash/zips/commit/a277092972eda9a4948432604a5c39b2ffb10c10"
      ]
     },
     {
@@ -5907,7 +5907,7 @@
      "pq": "core",
      "extra_sources": [
       "https://github.com/zcash/zips/pull/1520",
-      "https://github.com/zcash/zips/commit/a2770929"
+      "https://github.com/zcash/zips/commit/a277092972eda9a4948432604a5c39b2ffb10c10"
      ]
     },
     {
