@@ -19,6 +19,11 @@ const words = () => {
     const over = n.parentElement.closest('header.top, #pop, dialog, [role=dialog], [popover]');
     out.push([over ? `panel: ${t}` : t, (over || b.bottom > top) && b.top < innerHeight - 8 && b.bottom > 0 && b.right > 0 && b.left < innerWidth ? 1 : 0]);
   }
+  /* a picture is an answer too: the Share panel of /about/ showed its image and the platforms' marks, with every word of it just below the edge (30 December 2026) */
+  for (const e of document.querySelectorAll('img')) {
+    const b = e.getBoundingClientRect(); if (b.width < 120 || b.height < 60 || !e.complete || !e.naturalWidth) continue;
+    out.push([`picture: ${e.getAttribute('src')}`, b.bottom > top && b.top < innerHeight - 60 && b.right > 0 && b.left < innerWidth ? 1 : 0]);
+  }
   return out;
 };
 const tag = (max) => {

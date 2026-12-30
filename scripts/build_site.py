@@ -2200,7 +2200,7 @@ def usage_list(vs, nm):
         if v['use'].get('no'):
             no.setdefault(v['use']['no']['en'], []).append(v)
     return {'usage': [[say(v) for v in sorted((v for v in vs if v['use'].get('kind') == k), key=lambda v: -v['use']['n'])] for k in ('native', 'optin')],
-            'no': [{'t': g[0]['use']['no'], 'of': [{'id': v['id'], 'name': nm(v)} for v in g]} for g in no.values()]}
+            'no': [{'t': g[0]['use']['no'], 'of': [{'id': v['id'], 'icon': v['icon'], 'name': nm(v), 'ticker': v['ticker']} for v in g]} for g in no.values()]}
 
 
 def news_index(views, upto):
