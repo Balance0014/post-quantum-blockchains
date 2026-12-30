@@ -7,6 +7,8 @@ Each release opens with a short summary; the details follow.
 Data only. Waves moves from stage 1 to 3: its public testnet switched on ML-DSA checks for account scripts on 30 December.
 
 - Waves: on Testnet, an account can install a script that requires an ML-DSA-44, 65 or 87 signature for transfers. No transfer signed this way has been read yet. Mainnet has none.
+- Zano and Hyperliquid: their SLH-DSA sets are NIST category 1; the pages said 3.
+- Injective and Zano: the research step starts on 4 and 6 December, at the first public work.
 
 ## 0.7.58 — December 30, 2026
 
