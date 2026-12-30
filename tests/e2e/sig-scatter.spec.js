@@ -104,6 +104,24 @@ test.describe('Signature size scatter', () => {
     await expect(page.locator('#sigsz-sheet')).toBeHidden();
   });
 
+  test('A family picked goes with the link: whoever opens it finds it picked, with the group beside it', async ({ page, u }) => {
+    for (const all of [false, true]) {
+      await page.goto(u('designers/'));
+      if (all) await page.locator('[data-sigszm="all"]').click();
+      await page.locator('[data-sigszf="hash-based"]').click();
+      await page.locator('#sig-sizes .share-b').click();
+      const url = new URL(new URL(await page.locator('#sh-sig-sizes a[data-net="x"]').getAttribute('href')).searchParams.get('url'));
+      expect(url.pathname).toMatch(all ? /designers\/share\/sizes-all\/$/ : /designers\/share\/sizes\/$/);
+      expect(url.searchParams.get('family')).toBe('hash-based');
+      await page.goto('about:blank');
+      await page.goto(u(url.pathname.replace(/^\/post-quantum-blockchains\/(zh\/)?/, '') + url.search));
+      await expect(page).toHaveURL(all ? /designers\/#v\?sizes=all&family=hash-based$/ : /designers\/#v\?family=hash-based$/);
+      await expect(page.locator('[data-sigszf="hash-based"]')).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.locator(`[data-sigszm="${all ? 'all' : 'main'}"]`)).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.locator('#sig-sizes')).toBeInViewport();
+    }
+  });
+
   test('mainnet toggle hides proposal-only points; share panel opens for the chart', async ({ page, u }) => {
     await page.goto(u('designers/share/sizes/'));
     await expect(page).toHaveURL(/designers\/#sig-sizes$/);

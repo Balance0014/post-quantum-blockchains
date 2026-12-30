@@ -36,6 +36,16 @@ class Topics(unittest.TestCase):
             got = list(menu(self.read(pre)))
             self.assertEqual(len(got), ENTRIES, f'{pre or "en"}: {got}')
 
+    def test_a_topic_takes_about_the_same_time_in_both_languages(self):
+        # 0.7.60: Chinese pages counted only Chinese characters, and one article took 4 minutes in English and 1 in Chinese
+        far = []
+        for slug in sorted(self.pages):
+            en, zh = (int(re.search(r'class="art-m">[^<\d]*(\d+)', self.read(pre + slug))[1]) for pre in ('', 'zh/'))
+            if abs(en - zh) > 1:
+                far.append(f'{slug}: {en} in English, {zh} in Chinese')
+        self.assertTrue(self.pages)
+        self.assertFalse(far, '\n'.join(far))
+
     def test_every_answer_page_is_a_row_and_not_an_entry(self):
         self.assertEqual(self.pages, set(B.ANSWER_SLUGS))
         for pre in ('', 'zh/'):

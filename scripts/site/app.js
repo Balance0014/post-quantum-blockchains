@@ -5102,7 +5102,8 @@ function renderProse() {
   /* 0.7.31 (P215): the list page's cards (logo, name, signature) and rows (with what to turn it on, what to do with the coins already held) */
   const coin = (x) => `<a class="qls-c" href="${esc(siteLink(x.href))}">${chainIcon(x.chain, 32)}<span><b>${esc(x.name)}</b><small>${esc(x.sig)}</small></span></a>`;
   const rows = (b) => `<div class="qls-t"><div class="qls-h" aria-hidden="true">${L("ql_h").map((x) => `<span>${esc(x)}</span>`).join("")}</div><ul>${b.rows.map((x) => `<li>${coin(x)}<div class="qls-w"><span class="vh">${esc(L("ql_h")[1])}${CO()}</span><b class="qls-k k-${x.tool.kind}">${QL_IC[x.tool.kind]}${esc(L("ql_kind")[x.tool.kind])}</b><a href="${esc(x.tool.url)}" target="_blank" rel="noopener">${esc(x.tool.text)}\u00a0↗</a></div><div class="qls-o"><span class="qls-ol">${esc(L("ql_old_l"))}</span>${oldCoins(x.old)}</div></li>`).join("")}</ul></div>`;
-  const bar = (x) => `<p class="qls-lead">${esc(x.lead)}${CO()}</p><nav class="qls-bar" aria-label="${esc(x.lead)}">${x.parts.map((p, i) => `<a href="#${p.id}" class="p${i}" style="flex-grow:${p.n}"><b>${p.n}</b><span>${esc(p.a)}<small>${esc(p.b)}</small></span></a>`).join("")}</nav>`;
+  const hy = (t) => esc(t).replace(/[A-Za-z]+-[A-Za-z]+/g, '<span class="nb-w">$&</span>').replace(/，([^，]{1,6})$/, '，<span class="nb-w">$1</span>'); /* a narrow box: "opt-" ended one line and "in" began the next; 「有工」「具」 */
+  const bar = (x) => `<p class="qls-lead">${esc(x.lead)}${CO()}</p><nav class="qls-bar" aria-label="${esc(x.lead)}">${x.parts.map((p, i) => `<a href="#${p.id}" class="p${i}" style="flex-grow:${p.n}"><b>${p.n}</b><span>${hy(p.a)}<small>${hy(p.b)}</small></span></a>`).join("")}</nav>`;
   /* 0.7.31: a coin with the two answers about it side by side (the privacy coins); a list in which every line is about one chain has the marks for bullets */
   const coinRow = (b) => `<div class="qa-coin">${coin(b.coin)}<ul>${b.list.map((x) => `<li>${li(x).replace(/^[^：:<]+[：:]/, "<b>$&</b>")}</li>`).join("")}</ul></div>`;
   /* 0.7.56: a table of facts; on a phone each row is a card, its cells named by their column */
@@ -5124,12 +5125,14 @@ function renderProse() {
   const heads = d.sections.filter((x) => x.h && x.toc !== false);
   const toc = heads.length > 2 && !d.bar ? /* the bar's three parts lead to their lists */ tocNav([...heads.map((x) => [x.id, x.h]), ...(d.slug === "questions" ? [["terms", L("gl_h")]] : [])], d.slug === "questions" ? " toc-w" : "") : ""; /* 0.7.14: on a phone the questions are scanned as headings, with no list of them above; 0.7.32: a computer has them at the right, where the page stood empty */
   /* a topic reads as an article: its kind, the question, the answer, a line with the day, the time it takes and Share, its cover, the text */
-  const mins = () => { const t = JSON.stringify([d.lede, d.sections]).replace(/"(?:href|id|cls|url|kind)":"[^"]*"/g, ""), zh = (t.match(/[\u4e00-\u9fff]/g) || []).length; return Math.max(1, Math.round(lang === "zh" ? zh / 400 : (t.match(/[A-Za-z][A-Za-z’'-]+/g) || []).length / 230)); };
+  /* the words read, never the names of the fields; a Chinese page has Latin names in it (coins, schemes), and they take their time too */
+  const mins = () => { const w = []; JSON.stringify([d.lede, d.bar, d.sections], (k, v) => { if (typeof v === "string" && !/^(?:href|id|cls|url|kind|icon|mark|cover|slug)$/.test(k)) w.push(v); return v; });
+    const t = w.join(" "), n = (re) => (t.match(re) || []).length; return Math.max(1, Math.round(n(/[\u4e00-\u9fff]/g) / 400 + n(/[A-Za-z][A-Za-z’'-]+/g) / 230)); };
   const day = d.updated ? `<p class="pg-date">${esc(L("tp_updated")(fmtDate(d.updated)))}</p>` : d.checked ? `<p class="pg-date">${esc(d.checked)}${d.checked_def ? info(d.checked_def, d.checked) : ""}</p>` : "";
   const lead = d.lede ? `<p class="lede" data-desc>${esc(d.lede)}</p>` : "", folded = d.bar ? `<details class="dsc qls-txt"><summary>${esc(d.bar.text)}${ICON_CHEV}</summary>${lead}</details>` : "";
   const head = d.topic ? `${d.bar ? bar(d.bar) : lead}<div class="art-by">${day}<span class="art-m">${esc(L("tp_min")(mins()))}</span><!--pg-share--></div>${cover(d.cover)}${folded}` : d.bar ? `${bar(d.bar)}<div class="qls-r">${folded}<!--pg-share--></div>` : lead;
   put("app", () => `<div class="page${d.topic ? " art" : d.slug === "topics" ? " tpp" : ""}">${d.topic ? `<div class="crumb"><a href="${href("topics/")}">← ${esc(L("nav_topics"))}</a></div>` : ""}<section class="how"><article class="prose${d.bar ? " qlist" : ""}">
-    ${d.topic ? `<p class="art-k">${esc(d.kind)}</p>` : ""}<h1>${esc(d.title).replace(/（[^）]*）$|\([^)]*\)$/, '<span class="nb-w">$&</span>').replace(/^[^？]+？(?=.)/, '<span class="nb-q">$&</span>') /* the question on its own line(s), the month in brackets whole */}</h1>${head}${d.nums ? `<ul class="nums">${d.nums.map((x) => { const own = siteLink(x.href); return `<li><a href="${esc(own || x.href)}"${own ? "" : ' target="_blank" rel="noopener"'}><b>${esc(x.n)}</b><span>${esc(x.t)}<small>${esc(x.s)}</small></span></a></li>`; }).join("")}</ul>` : ""}${d.tool ? toolHTML(d.ui) : ""}
+    ${d.topic ? `<p class="art-k">${esc(d.kind)}</p>` : ""}<h1>${esc(d.title).replace(/（[^）]*）$|\([^)]*\)$/, '<span class="nb-w">$&</span>').replace(/^[^？]+？(?=.)/, '<span class="nb-q">$&</span>') /* the question on its own line(s), the month in brackets whole */}</h1>${head}${d.nums ? `<ul class="nums">${d.nums.map((x) => { const own = siteLink(x.href); return `<li><a href="${esc(own || x.href)}"${own ? "" : ' target="_blank" rel="noopener"'}><b>${esc(x.n)}</b><span>${hy(x.t)}<small>${hy(x.s)}</small></span></a></li>`; }).join("")}</ul>` : ""}${d.tool ? toolHTML(d.ui) : ""}
     ${d.topic ? "" : day}${toc}
     ${d.sections.map((x, i) => `${x.h ? `<h2 id="${x.id}"${x.marks ? ' class="h-mk"' : ""}>${(x.marks || []).map((m) => chainIcon(m, 24)).join("")}${hT(x.h)}</h2>` : `<div id="${x.id}"></div>`}${x.tl ? `<p class="m-tl">${esc(x.tl)}</p>` : ""}${x.body.map(block).join("")}${i === d.sections.length - 1 && !d.lede ? "<!--pg-share-->" : ""}`).join("")}
     ${d.slug === "questions" ? glossHTML() : ""}
@@ -5701,7 +5704,7 @@ function scatterCount(p, mode) {
 }
 /* the same in share.py scatter_facts: the picture and the link of the group picked (0.7.60) */
 const scatterFacts = (mode) => ({ t: "scatter", n: D.scatter.groups[mode].drawn, ...(mode === "main" ? { m: "main" } : {}), pts: scatterPoints(mode).map((p) => ({ id: p.id, name: p.name, fam: p.family, pk: p.pk, sig: p.sig, n: scatterCount(p, mode), ids: (mode === "main" ? ["mainnet"] : ["mainnet", "verify", "proposal", "testnet"]).flatMap((k) => p.chains[k]) })) });
-const scatterShare = (mode, card) => { const path = `designers/share/sizes${mode === "all" ? "-all" : ""}/`, f = scatterFacts(mode), url = D.site_url + path;
+const scatterShare = (mode, card, fam) => { const path = `designers/share/sizes${mode === "all" ? "-all" : ""}/`, f = scatterFacts(mode), url = D.site_url + path + (fam ? `?family=${fam}` : "");
   return { id: "sig-sizes", ico: L("share") + CO() + L("sz_h"), say: PQSay.of(f).post, url, date: D.asof, ...(card ? { card: ogOf(url), imageError: true } : { job: { kind: "scatter", size: "og", path, ...byDay(), f } }), fn: `post-quantum-signature-sizes${mode === "all" ? "-all" : ""}${lang === "zh" ? "-zh" : ""}` }; };
 const scatterPoints = (mode) => D.scatter.points.filter((p) => scatterCount(p, mode) > 0 || p.ref || p.family === "classical");
 /* 0.7.25: the picker's points grouped by family (the legend's order and words), by name inside each */
@@ -5927,8 +5930,8 @@ function bindScatter() {
   };
   if (phone() && !location.hash.startsWith("#v?")) render("");
   VSTEP.bind("sizes", "main", restore);
-  SHARE_LIVE["sh-sig-sizes"] = () => scatterShare(mode);
-  if (VSTEP.get("sizes") && !locked) showAt(document.getElementById("sig-sizes")); /* a link to the group "All" opens at the chart */
+  SHARE_LIVE["sh-sig-sizes"] = () => scatterShare(mode, false, fam);
+  if ((VSTEP.get("sizes") || fam) && !locked) showAt(document.getElementById("sig-sizes")); /* a link to the group "All", or to a family, opens at the chart */
   /* B5: a link to one dot (#v?point=…) opens at the chart, its card open, not at the top of the page */
   /* 0.7.26 (独立验收 #3): kept in place while the page settles (fonts, lazily drawn sections above), until the reader scrolls or
      touches; on a phone the chosen dot sits in the space above the sheet, so the sheet covers the chart's lower part, not other text */

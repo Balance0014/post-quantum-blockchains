@@ -1694,8 +1694,13 @@ LEAD_ON = ("(function(t){var v=new URLSearchParams(location.search).get('via'),r
            "var u=new URL(t,location.href);if(v)u.searchParams.set('via',v);location.replace(u.href)})")
 
 
-def lead_on(to):
-    return f'<script>{LEAD_ON}({json.dumps(to)});</script>'
+# the size chart: the family picked when it was shared (?family=hash-based) is picked again where the link leads (0.7.60)
+FAMILY_ON = "var f=new URLSearchParams(location.search).get('family');if(/^[a-z-]{1,20}$/.test(f||''))u.hash=(/^#v\\?/.test(u.hash)?u.hash+'&':'#v?')+'family='+f;"
+
+
+def lead_on(to, family=False):
+    code = LEAD_ON.replace('if(v)u.', FAMILY_ON + 'if(v)u.') if family else LEAD_ON
+    return f'<script>{code}({json.dumps(to)});</script>'
 
 
 def moved_page(lang, to, title, line, canonical=None):
@@ -4863,7 +4868,7 @@ def main():
 
     # Dedicated share addresses for a chain section or the signature-size chart: X strips a #fragment, so the
     # preview image has to live on a crawlable path. The page names that image, then the browser opens the section.
-    def write_share(lang, rel, title, desc, canon_rel, image_rel, dest_hash, alt, limits=''):
+    def write_share(lang, rel, title, desc, canon_rel, image_rel, dest_hash, alt, limits='', family=False):
         t = TEXT[lang]
         to = path_for(lang, canon_rel) + dest_hash
         canon = ORIGIN + path_for(lang, canon_rel)
@@ -4882,7 +4887,7 @@ def main():
             f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}">'
             f'<meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{img}">'
             f'<meta name="twitter:image:alt" content="{esc(alt)}">'
-            f'{lead_on(to)}</head>'
+            f'{lead_on(to, family)}</head>'
             f'<body><p>{esc(desc)}</p><p><a href="{esc(to)}">{esc(title)}</a></p>'
             + (f'<details class="nt-d"><summary>{esc(LIMITS_H[lang])}</summary><p>{esc(limits)}</p></details>' if limits else '') +
             f'<footer class="site"><p>{esc(embeds.CREDIT_ZH if lang == "zh" else embeds.CREDIT_EN)}</p></footer></body></html>\n'
@@ -4929,7 +4934,7 @@ def main():
         for rel, mode, to in (('designers/share/sizes/', 'main', '#sig-sizes'), ('designers/share/sizes-all/', 'all', '#v?sizes=all')) if scatter else ():
             title = '公钥和签名有多大' if lang == 'zh' else 'How large are the public key and the signature'
             desc = ('每组参数的公钥和签名字节数，画在一张图上。' if lang == 'zh' else 'Public-key and signature sizes of each parameter set, on one chart.')
-            write_share(lang, rel, title, desc, 'designers/', f"og/{lang}/{S.og_rel(rel)}", to, desc)
+            write_share(lang, rel, title, desc, 'designers/', f"og/{lang}/{S.og_rel(rel)}", to, desc, family=True)
             share_jobs.append({'lang': lang, 'rel': rel, 'file': f"og/{lang}/{S.og_rel(rel)}",
                                'job': {'kind': 'scatter', 'size': 'og', 'path': rel, 'f': S.scatter_facts(scatter, mode)}})
     # A4: a home chart's own share address, its preview image telling the chart's numbers; it opens the chart on the home page
