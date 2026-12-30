@@ -100,7 +100,7 @@ test.describe('Chapters on a phone', () => {
   });
 
   test('Every chapter is one tap away: a finger-sized entry whose words begin its heading, and the heading lands clear of the row', async ({ page, u }) => {
-    for (const p of ['edge-cases/', 'about/', 'chains/ethereum/']) {
+    for (const p of ['listing/', 'about/', 'chains/ethereum/']) {
       await page.goto(u(p));
       const links = page.locator('nav.toc a');
       for (let i = 0; i < await links.count(); i++) {
@@ -133,7 +133,7 @@ test.describe('Chapters on a phone', () => {
   });
 
   test('At doubled text the row is still one row of whole words, and nothing slides sideways', async ({ page, u }) => {
-    for (const p of ['edge-cases/', 'ml-dsa/', 'chains/ethereum/']) {
+    for (const p of ['listing/', 'ml-dsa/', 'chains/ethereum/']) {
       await page.goto(u(p));
       await page.evaluate(scale, { k: 2, min: 0 });
       await page.waitForTimeout(100);
