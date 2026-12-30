@@ -88,7 +88,9 @@ test.describe('Sharing: the image maker, view and compare pages', () => {
         if (u === 'notool' && !/official tool|官方工具/.test(h)) bad.push(`${c.id}: the headline leaves out the tool: ${h}`);
         if (u === 'sdk' && !/developers|开发/.test(h)) bad.push(`${c.id}: the headline leaves out who the tool is for: ${h}`);
         if (c.stage < 4 && o.tone !== 'no') bad.push(`${c.id}: not orange`);
-        if (c.stage >= 4 && o.tone !== 'yes') bad.push(`${c.id}: not green`);
+        /* 0.7.61: a chain whose mainnet has stopped can sign nothing now: orange, and the headline says that it has stopped */
+        if (c.stage >= 4 && o.tone !== (u === 'stopped' ? 'no' : 'yes')) bad.push(`${c.id}: ${u === 'stopped' ? 'has stopped and is not orange' : 'not green'}`);
+        if (u === 'stopped' && !/has stopped|停了/.test(h)) bad.push(`${c.id}: the headline leaves out that its mainnet has stopped: ${h}`);
         if (o.fig.at !== c.stage) bad.push(`${c.id}: stands on step ${o.fig.at}, stage ${c.stage}`);
       }
       return bad;
