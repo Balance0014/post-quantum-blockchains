@@ -1507,7 +1507,7 @@
   "ext_links": 27,
   "long": 7,
   "over": 2,
-  "phrases": 2,
+  "phrases": 3,
   "repeated": 0,
   "src_alone": 3
  },
@@ -2404,7 +2404,7 @@
  },
  "en /chains/ethereum/": {
   "chips_card": 0,
-  "ext_links": 49,
+  "ext_links": 50,
   "long": 8,
   "over": 4,
   "phrases": 4,
@@ -2926,7 +2926,7 @@
  },
  "en /chains/kvanta5/": {
   "chips_card": 0,
-  "ext_links": 22,
+  "ext_links": 23,
   "long": 3,
   "over": 0,
   "phrases": 3,
@@ -3727,7 +3727,7 @@
  },
  "en /chains/pqch/": {
   "chips_card": 0,
-  "ext_links": 26,
+  "ext_links": 27,
   "long": 2,
   "over": 0,
   "phrases": 2,
@@ -11902,7 +11902,7 @@
   "ext_links": 27,
   "long": 9,
   "over": 2,
-  "phrases": 9,
+  "phrases": 10,
   "repeated": 0,
   "src_alone": 3
  },
@@ -12799,10 +12799,10 @@
  },
  "zh /chains/ethereum/": {
   "chips_card": 0,
-  "ext_links": 49,
+  "ext_links": 50,
   "long": 12,
   "over": 4,
-  "phrases": 6,
+  "phrases": 7,
   "repeated": 0,
   "src_alone": 3
  },
@@ -13321,7 +13321,7 @@
  },
  "zh /chains/kvanta5/": {
   "chips_card": 0,
-  "ext_links": 22,
+  "ext_links": 23,
   "long": 3,
   "over": 0,
   "phrases": 7,
@@ -14122,7 +14122,7 @@
  },
  "zh /chains/pqch/": {
   "chips_card": 0,
-  "ext_links": 26,
+  "ext_links": 27,
   "long": 2,
   "over": 0,
   "phrases": 7,
@@ -14395,7 +14395,7 @@
   "ext_links": 38,
   "long": 5,
   "over": 0,
-  "phrases": 9,
+  "phrases": 10,
   "repeated": 0,
   "src_alone": 3
  },

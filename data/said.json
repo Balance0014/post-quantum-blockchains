@@ -118,9 +118,9 @@
   },
   "ethereum": {
    "stage": 3,
-   "newest": "2026-12-28",
-   "steps": 33,
-   "checked": "2026-12-29",
+   "newest": "2026-12-29",
+   "steps": 34,
+   "checked": "2026-12-30",
    "rows": [
     {
      "said": {
@@ -146,8 +146,8 @@
      },
      "found": {
       "k": "plan",
-      "zh": "核心开发者还没定日期；现在能试的只有开发网络。",
-      "en": "Core developers have set no date. Only a developer network runs it now.",
+      "zh": "没定日期；给账户用的部分叫 Bogotá，目标 Q1 末到 Q2 初。",
+      "en": "No date set. Bogotá, the part for accounts, aims for the end of Q1 or early Q2.",
       "url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-8081.md",
       "until": "2027-03-31"
      }

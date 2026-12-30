@@ -134,13 +134,14 @@ test.describe('The reader\'s place never flashes', () => {
 // light). Each frame is sampled from the start of the document (requestAnimationFrame runs before each paint), and the colour
 // the frame paints behind the page is worked out as the browser does: the root's background, else the body's (which the
 // canvas takes), else the canvas colour of the page's colour scheme. Firefox runs the first callback before the root element
-// exists; that frame holds none of the page and is not counted, but the next one must already be dark.
+// exists; that frame holds none of the page and is not counted, nor is one before the first lines of <head> have come (12-30: no colour
+// scheme, no theme, no body: the browser still shows the page before); from <meta name="color-scheme"> on, each must be dark.
 const paint = () => {
   const fr = []; window.__paint = fr;
   const clear = (c) => !c || c === 'transparent' || /^rgba\(.*,\s*0\)$/.test(c);
   const tick = () => {
     const de = document.documentElement, b = document.body;
-    if (!de) fr.push(null);
+    if (!de || !b && !de.hasAttribute('data-theme') && !document.querySelector('meta[name="color-scheme"]')) fr.push(null);
     else {
       const h = getComputedStyle(de), bb = b && getComputedStyle(b).backgroundColor;
       fr.push(!clear(h.backgroundColor) ? h.backgroundColor : !clear(bb) ? bb : /^(only )?dark$/.test(h.colorScheme.trim()) ? 'canvas-dark' : 'canvas-light');

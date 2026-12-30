@@ -11,6 +11,7 @@ class TableReporter {
     this.rows = new Map();
     this.notes = new Map();
     this.fails = [];
+    this.again = []; // what passed only on a second try, and pages WebKit had to be asked for twice (helpers.js): said out loud, so a rise shows
   }
 
   onTestEnd(test, result) {
@@ -23,6 +24,9 @@ class TableReporter {
     let status = result.status;
     if (status === 'passed' && result.retry > 0) status = 'flaky';
     this.rows.get(key).cells[project] = status;
+    const file = path.basename(test.location.file);
+    if (status === 'flaky') this.again.push(`SECOND-TRY\t${project}\t${file}\t${control}`);
+    for (const a of result.annotations || test.annotations) if (a.type === 'reopened') this.again.push(`REOPENED\t${project}\t${file}\t${control}\t${a.description}`);
     if (status === 'skipped') {
       const why = test.annotations.find((a) => a.type === 'skip');
       if (why && why.description) this.notes.set(key, why.description);
@@ -45,11 +49,12 @@ class TableReporter {
       `${count('flaky') ? ` (${count('flaky')} on the second try)` : ''}, ${count('failed') + count('timedOut')} failed, ${count('skipped')} not applicable.`;
     const md = `## Browser tests: every control on every page\n\n${total}\n\n${head}\n${body}\n` +
       (this.fails.length ? `\n### Failures\n\n${this.fails.join('\n')}\n` : '') +
+      (this.again.length ? `\n### Needed a second try\n\n${this.again.map((x) => `- ${x.replace(/\t/g, ' · ')}`).join('\n')}\n` : '') +
       '\nRuns: English and Chinese, on a 1280 × 800 desktop and a Pixel 7 phone (touch). — means the check does not apply to that run.\n';
     fs.mkdirSync('report', { recursive: true });
     fs.writeFileSync(path.join('report', 'results.md'), md);
     if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);
-    console.log(`\n${total}\nTable: tests/e2e/report/results.md (status ${result.status})`);
+    console.log(`\n${total}\nTable: tests/e2e/report/results.md (status ${result.status})${this.again.map((x) => `\n${x}`).join('')}`);
   }
 
   printsToStdio() { return false; }

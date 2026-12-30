@@ -137,6 +137,20 @@ def urls_in(text):
     return seen
 
 
+# What the submitter says of a link that is closed on purpose ("market.html now returns HTTP 404"): the words between it and the next link or the end of its line
+GONE_RE = re.compile(r'\b(?:404|410)\b|\bnot found\b|\bno longer (?:exists?|online|available|up)\b|\b(?:is|are|was|were|has been|have been) (?:now |since |permanently )*(?:gone|offline|shut down|closed|removed|deleted|taken down)\b'
+                     r'|已(?:经)?(?:下线|关闭|关停|删除|撤下)|打不开|不再(?:开放|提供)', re.I)
+
+
+def said_gone(url, text):
+    """Does the submitter say, right after the link, that this page is closed? Then that it does not open is what they told us, not missing material."""
+    for m in re.finditer(re.escape(url) + r'(?![\w/-])', read_body(text)):
+        after = re.split(r'https?://|\n|[。；;]|[.!?](?=\s)', text and read_body(text)[m.end():m.end() + 120])[0]
+        if GONE_RE.search(after):
+            return True
+    return False
+
+
 def host_ok(host):
     """True when the host may be requested: a public name, or a public IP address. No local, private, loopback, link-local,
     reserved or metadata address, no name without a dot, no number written as a single integer or in hexadecimal."""
@@ -315,10 +329,10 @@ def checks(issue, fetcher=fetch, today=None, extra_text=''):
     for u in shown:
         ok, why = classify(u)
         if not ok:
-            rows.append((u, 'not_https' if why == 'not_https' else 'skipped'))
+            rows.append((u, {'not_https': 'not_https', 'never': 'x'}.get(why, 'skipped')))  # 'x': X or Reddit, which turn programs away; that is our limit, nothing is missing
             continue
         st, _ = fetcher(u)
-        rows.append((u, 'opened' if st == 'ok' else 'not_found' if st == 'http' else 'retry'))
+        rows.append((u, 'opened' if st == 'ok' else 'retry' if st != 'http' else 'said' if said_gone(u, body + '\n' + extra_text) else 'not_found'))
     repos = {r for r in (repo_of(u) for u in every) if r}
     name = f.get('name', '')
     required = [k for k in ('name', 'links', 'responsible', 'presale', 'mainnet') if blank(f.get(k)) and not (k == 'mainnet' and f.get(k) and parse_date(f[k]) == 'none')]
@@ -366,6 +380,8 @@ T = rules.fill_doc({
         'links_n': '- Links: {ok} of {n} opened.',
         'links_retry': '  - Could not be opened just now, so we will try again: {u}',
         'links_nf': '  - The page did not open (it answered "not found" or an error): {u}',
+        'links_said': '  - Closed, as you wrote: {u}',
+        'links_x': '  - Not opened by this program (X and Reddit turn programs away); a person looks at it: {u}',
         'links_bad': '  - Not requested (not an https address, or not a public address): {u}',
         'links_more': '  - Only the first {n} links were checked.',
         'name_none': '- Name and ticker: no match with an entry we already hold.',
@@ -402,6 +418,8 @@ T = rules.fill_doc({
         'links_n': '- 链接：{n} 个里 {ok} 个打得开。',
         'links_retry': '  - 刚才没能打开，我们会再试：{u}',
         'links_nf': '  - 页面没能打开（返回「找不到」或错误）：{u}',
+        'links_said': '  - 已关闭，和你写的一样：{u}',
+        'links_x': '  - 程序没有去读（X 和 Reddit 不让程序读），由人来看：{u}',
         'links_bad': '  - 没有请求（不是 https 地址，或不是公网地址）：{u}',
         'links_more': '  - 只检查了前 {n} 个链接。',
         'name_none': '- 名称和代码：和我们已有的条目没有重名。',
@@ -455,12 +473,16 @@ def reply_text(issue, c, phrase=None, labeled=True, now=None):
         L.append(t['links_none'])
     else:
         ok = sum(1 for _, s in rows if s == 'opened')
-        L.append(t['links_n'].format(ok=ok, n=len(rows)))
+        L.append(t['links_n'].format(ok=ok, n=sum(1 for _, s in rows if s not in ('x', 'said'))))
         for u, s in rows:
             if s == 'retry':
                 L.append(t['links_retry'].format(u=code(u, MAX_URL)))
             elif s == 'not_found':
                 L.append(t['links_nf'].format(u=code(u, MAX_URL)))
+            elif s == 'said':
+                L.append(t['links_said'].format(u=code(u, MAX_URL)))
+            elif s == 'x':
+                L.append(t['links_x'].format(u=code(u, 120)))
             elif s in ('not_https', 'skipped'):
                 L.append(t['links_bad'].format(u=code(u, 120)))
         if c['extra_links']:

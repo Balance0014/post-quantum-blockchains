@@ -1082,8 +1082,8 @@
     "zh": "账户抽象（ERC-4337）允许智能合约账户替换验证逻辑；基础协议里普通账户的密钥不变。"
    },
    "note": {
-    "en": "Three statements about timing, none of them an activation date: the Ethereum Foundation favours Hegotá on mainnet in Q1 2027; Ethlabs set H1 2027 as its target for a post-quantum base layer; core developers have not set a date. The Foundation's roadmap page places the upgrade after it, Izar, under Q1/Q2 2027 and marks its date as open. Work on consensus clients covers validator signatures, not your account.",
-    "zh": "关于时间有三种说法，都不是激活日期：以太坊基金会倾向于 2027 年 Q1 在主网上线 Hegotá；Ethlabs 把 2027 年 H1 定为基础层抗量子的目标；核心开发者还没有定日期。基金会的路线图页把再下一次升级 Izar 放在 2027 年 Q1/Q2 那一栏，并写明日期未定。共识客户端上的工作针对验证者签名，与你的账户无关。"
+    "en": "Bogotá, part of Hegotá until 29 December, is meant to let accounts use post-quantum signatures. Core developers target late Q1 or early Q2 2027; Ethlabs targets H1 2027 for the base layer. Neither is an activation date. Heze and Izar, planned earlier, cover only validators.",
+    "zh": "让账户能用抗量子签名的升级叫 Bogotá，12 月 29 日前属于 Hegotá。核心开发者的目标是 2027 年 Q1 末到 Q2 初，Ethlabs 的基础层目标是 2027 年 H1，都不是激活日期。更早的 Heze 和 Izar 只涉及验证者。"
    },
    "four": {
     "today": {
@@ -1091,27 +1091,27 @@
      "zh": "主网协议层暂无抗量子签名：普通外部账户（EOA）仍用 secp256k1 签名（智能合约账户可自行定义验签逻辑）。leanSPHINCS 签名目前只能在 hegota-devnet-0 上用，那是为 Hegotá 升级搭的开发网，不在 Sepolia 或 Hoodi 测试网上。"
     },
     "watch": {
-     "en": "Three statements about timing, none of them an activation date: the Ethereum Foundation favours Hegotá on mainnet in Q1 2027; Ethlabs set H1 2027 as its target for a post-quantum base layer; core developers have not set a date. The Foundation's roadmap page places the upgrade after it, Izar, under Q1/Q2 2027 and marks its date as open. Work on consensus clients covers validator signatures, not your account.",
-     "zh": "关于时间有三种说法，都不是激活日期：以太坊基金会倾向于 2027 年 Q1 在主网上线 Hegotá；Ethlabs 把 2027 年 H1 定为基础层抗量子的目标；核心开发者还没有定日期。基金会的路线图页把再下一次升级 Izar 放在 2027 年 Q1/Q2 那一栏，并写明日期未定。共识客户端上的工作针对验证者签名，与你的账户无关。"
+     "en": "Bogotá, part of Hegotá until 29 December, is meant to let accounts use post-quantum signatures. Core developers target late Q1 or early Q2 2027; Ethlabs targets H1 2027 for the base layer. Neither is an activation date. Heze and Izar, planned earlier, cover only validators.",
+     "zh": "让账户能用抗量子签名的升级叫 Bogotá，12 月 29 日前属于 Hegotá。核心开发者的目标是 2027 年 Q1 末到 Q2 初，Ethlabs 的基础层目标是 2027 年 H1，都不是激活日期。更早的 Heze 和 Izar 只涉及验证者。"
     },
     "can": {
-     "en": "There is no post-quantum step to take now. ethereum.org says the aim is that you keep your account and switch how it is secured; the original key also has to be retired. Two changes that let an account retire that key are scheduled for Hegotá (EIP-7851, EIP-8151).",
-     "zh": "目前不用做什么。ethereum.org 说，目标是账户不变、只换保护账户的办法，原来的旧密钥也必须停用。已排进 Hegotá 的两项改动（EIP-7851、EIP-8151）能让账户停用旧密钥。"
+     "en": "There is no post-quantum step to take now. ethereum.org says the aim is that you keep your account and switch how it is secured; the original key also has to be retired. Two changes that let an account retire that key are scheduled for the Bogotá upgrade (EIP-7851, EIP-8151).",
+     "zh": "目前不用做什么。ethereum.org 说，目标是账户不变、只换保护账户的办法，原来的旧密钥也必须停用。已排进 Bogotá 升级的两项改动（EIP-7851、EIP-8151）能让账户停用旧密钥。"
     },
     "next": {
-     "en": "An activation date for the Hegotá upgrade, first on Sepolia and Hoodi. It lists EIP-8141 (Frame Transaction) and EIP-8483 (post-quantum key registration for validators and builders) as Scheduled for Inclusion; both are still Draft. EIP-8051 and EIP-8052 are in none of Hegotá’s lists.",
-     "zh": "Hegotá 升级确定激活日期，先是 Sepolia 和 Hoodi。该升级已把 EIP-8141（帧交易）和 EIP-8483（验证者与区块构建者的抗量子密钥登记）列为「计划纳入」，两者都还是草案。EIP-8051 和 EIP-8052 不在 Hegotá 的任何名单里。"
+     "en": "An activation date for the Bogotá upgrade, first on Sepolia and Hoodi. It carries EIP-8141 (Frame Transaction), which lets accounts use post-quantum signatures. Key registration for validators (EIP-8483) moved to an earlier upgrade, Heze. Both EIPs are still Draft.",
+     "zh": "Bogotá 升级确定激活日期，先是 Sepolia 和 Hoodi。账户用抗量子签名要靠其中的 EIP-8141（帧交易）；验证者登记抗量子密钥（EIP-8483）已移到更早的 Heze 升级。两者都还是草案。"
     }
    },
    "latest_step": {
-    "date": "2026-12-28",
-    "text": "orb-devnet-1 starts, the second public developer network for post-quantum consensus (draft EIP-8558). It runs the Izar upgrade's rules from its first block, with validators signing with leanXMSS. It covers validators, not holder accounts, and is not Sepolia, Hoodi or mainnet.",
-    "zh": "开发网络 orb-devnet-1 启动，这是第二个测试抗量子共识（EIP-8558 草案）的公开开发网络：从第一个区块起就按 Izar 升级的规则运行，验证者用 leanXMSS 签名。它只涉及验证者，不涉及持币人账户，也不是 Sepolia、Hoodi 或主网。",
+    "date": "2026-12-29",
+    "text": "Core developers split Hegotá (call ACDE #252). Heze lets validators register post-quantum keys (EIP-8483); Izar then moves them to post-quantum signatures. Bogotá, with the frame transactions meant to let accounts use such signatures (EIP-8141), keeps its target: end of Q1 or early Q2 2027.",
+    "zh": "核心开发者把 Hegotá 拆开（ACDE 第 252 次会议）：Heze 先让验证者登记抗量子密钥（EIP-8483），Izar 再让他们换用抗量子签名。账户要靠的帧交易（EIP-8141）留在 Bogotá，目标不变：2027 年 Q1 末到 Q2 初。",
     "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "Ethereum developers started a second network whose validators sign with quantum-resistant leanXMSS; holder accounts are not part of it.",
-     "zh": "以太坊开发者启动第二个开发网络，验证者用抗量子的 leanXMSS 签名，不涉及持币人账户。"
+     "en": "Ethereum split its next quantum-resistance upgrade: validators go first, and accounts follow at the end of Q1 or early Q2 2027 as planned.",
+     "zh": "以太坊把抗量子升级拆开：验证者先换，账户仍按原计划在 2027 年 Q1 末到 Q2 初。"
     }
    },
    "milestones": [
@@ -1744,12 +1744,13 @@
      "name": "EIP-8560 gets a mainnet start date, 7 January 2027, and enters Last Call. From that day until Izar, nodes refuse the proofs that penalize validators for conflicting votes. Whoever broke one combined BLS key, by quantum computer or otherwise, could use such a proof against up to 131,072 validators at once. It adds no post-quantum signature.",
      "zh": "EIP-8560 定下主网启用日 2027-01-07，进入最后征求意见。从那天到 Izar 升级，节点不再接受「投了互相矛盾的票」这类处罚证据：谁用量子计算机或别的办法破解一把合并的 BLS 密钥，就能拿它一次罚掉多达 131,072 个验证者。这项改动不增加抗量子签名。",
      "status": {
-      "en": "Last Call; starts on mainnet on 7 January 2027; Lighthouse, Lodestar, Teku and Nimbus have released it",
-      "zh": "最后征求意见；2027-01-07 在主网启用；Lighthouse、Lodestar、Teku、Nimbus 已发版"
+      "en": "Last Call; starts on mainnet on 7 January 2027; Lighthouse, Lodestar, Teku, Nimbus and Prysm have released it",
+      "zh": "最后征求意见；2027-01-07 在主网启用；Lighthouse、Lodestar、Teku、Nimbus、Prysm 已发版"
      },
      "source_url": "https://github.com/ethereum/EIPs/commit/ac34b0a5761332f33805f910d6aab52ccc495954",
      "extra_sources": [
       "https://eips.ethereum.org/EIPS/eip-8560",
+      "https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727",
       "https://github.com/sigp/lighthouse/releases/tag/v9.0.0",
       "https://github.com/ChainSafe/lodestar/releases/tag/v2.1.0",
       "https://github.com/ConsenSys/teku/releases/tag/26.12.1",
@@ -1810,6 +1811,29 @@
      },
      "verified": true,
      "progress": false
+    },
+    {
+     "date": "2026-12-29",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "Core developers split Hegotá (call ACDE #252). Heze lets validators register post-quantum keys (EIP-8483); Izar then moves them to post-quantum signatures. Bogotá, with the frame transactions meant to let accounts use such signatures (EIP-8141), keeps its target: end of Q1 or early Q2 2027.",
+     "zh": "核心开发者把 Hegotá 拆开（ACDE 第 252 次会议）：Heze 先让验证者登记抗量子密钥（EIP-8483），Izar 再让他们换用抗量子签名。账户要靠的帧交易（EIP-8141）留在 Bogotá，目标不变：2027 年 Q1 末到 Q2 初。",
+     "status": {
+      "en": "Decided on the call; EIP-8081 still lists both EIPs; no activation date",
+      "zh": "会上已定；EIP-8081 仍列着这两份 EIP；没有激活日期"
+     },
+     "source_url": "https://github.com/ethereum/forkcast/blob/main/public/artifacts/acde/2026-12-29_252/key_decisions.json",
+     "extra_sources": [
+      "https://github.com/ethereum/forkcast/blob/main/public/artifacts/acde/2026-12-29_252/tldr.json",
+      "https://forkcast.org/api/upgrades.json"
+     ],
+     "verified": true,
+     "progress": true,
+     "pq": "core",
+     "news": {
+      "en": "Ethereum split its next quantum-resistance upgrade: validators go first, and accounts follow at the end of Q1 or early Q2 2027 as planned.",
+      "zh": "以太坊把抗量子升级拆开：验证者先换，账户仍按原计划在 2027 年 Q1 末到 Q2 初。"
+     }
     }
    ],
    "unverified": [],
@@ -2087,7 +2111,8 @@
     "https://hegota-devnet-0.ethpandaops.io/",
     "https://ethereum.org/roadmap/security/quantum-resistance/",
     "https://blog.ethereum.org/en/2026/12/08/pqai-2",
-    "https://github.com/ethereum/EIPs/pull/12945"
+    "https://github.com/ethereum/EIPs/pull/12945",
+    "https://github.com/ethereum/forkcast/blob/main/public/artifacts/acde/2026-12-29_252/key_decisions.json"
    ],
    "network": {
     "probe": {
@@ -2124,7 +2149,7 @@
      "label": "EIP-8141"
     }
    ],
-   "last_reviewed": "2026-12-29",
+   "last_reviewed": "2026-12-30",
    "migration": {
     "value": "testnet",
     "en": "On hegota-devnet-0, a developer network, accounts already authorize transfers with leanSPHINCS. For mainnet the plan is to keep the account and switch how it is secured, with the original key retired. The mainnet date is not set.",
@@ -2237,7 +2262,8 @@
     "2026-12-16: ethereum/EIPs pull requests #12904 (EIP-8558, merged 2026-12-15) and #12896 (EIP-8483 update, merged 2026-12-10); ethereum/pm issue 2322 (ACDC 193, 2026-12-10: EIP-8483 moved to Scheduled for Inclusion; both Orbit and PQ-Gasper continue in parallel)",
     "2026-12-17: ethereum/EIPs commit c4f09a4 (EIP-8081, 2026-12-11 10:12 UTC) adds EIP-8483 to Scheduled for Inclusion; EIP-8081 on the default branch lists no EIP-8051 or EIP-8052; EIP-8483 at commit f34250b is Draft (created 2026-11-02).",
     "2026-12-22: ethereum/go-ethereum pull requests #36137 (merged 2026-12-14), #36363 (EIP-8483 registration requests, merged 2026-12-13) and #36489 (merged 2026-12-22) read",
-    "2026-12-29: hegota-devnet-0 answers through its public RPC, explorer and faucet page. The transfer of block 61,218 read frame by frame: a leanSPHINCS check, the approval by the account, the payment; r, s and v are empty, and the account pays its own fee. The code of that account (48 bytes) checks one leanSPHINCS key and nothing else"
+    "2026-12-29: hegota-devnet-0 answers through its public RPC, explorer and faucet page. The transfer of block 61,218 read frame by frame: a leanSPHINCS check, the approval by the account, the payment; r, s and v are empty, and the account pays its own fee. The code of that account (48 bytes) checks one leanSPHINCS key and nothing else",
+    "2026-12-30: ACDE #252 (29 December) key decisions, summary and transcript read; Forkcast lists EIP-8483 under Heze, EIP-8558 under Izar and EIP-8141, EIP-7851 and EIP-8151 under Bogotá; EIP-8081 unchanged since 11 December"
    ],
    "sig_sets": [
     {
@@ -12672,8 +12698,8 @@
    "stage": 5,
    "stage_label": "Mainnet default",
    "stage_basis": {
-    "en": "Mainnet transfers have used hybrid signatures since launch: from block 3,426,263 (3 February 2026) the default is Ed25519 + ML-DSA, with an SLH-DSA public key embedded in the signature.",
-    "zh": "主网转账从上线起就用混合签名：从第 3,426,263 个区块（2026-02-03）起，默认是 Ed25519 加 ML-DSA，签名里嵌入 SLH-DSA 公钥。"
+    "en": "Mainnet transfers have used hybrid signatures from launch; since block 3,426,263 (3 February 2026) they can use Ed25519 + ML-DSA, the default for new keys in the official SDK.",
+    "zh": "主网转账从上线起就用混合签名；从第 3,426,263 个区块（2026-02-03）起，可以用 Ed25519 加 ML-DSA，官方工具包新建密钥默认用它。"
    },
    "pq_mainnet_since": {
     "date": "2023-12-31",
@@ -12698,8 +12724,8 @@
     "zh": "权益证明（PoS）"
    },
    "holder_can_use_today": {
-    "en": "Since block 3,426,263 the default QuantumCoin signature is a hybrid of Ed25519 and ML-DSA with an embedded SLH-DSA key; the earlier hybrid, which the project calls Dilithium and SPHINCS+, is still accepted.",
-    "zh": "自第 3,426,263 个区块起，QuantumCoin 默认使用 Ed25519 加 ML-DSA 的混合签名，并嵌入 SLH-DSA 公钥；早期的混合签名（项目称之为 Dilithium 和 SPHINCS+）仍被接受。"
+    "en": "New keys from the official QuantumCoin SDK sign by default with a hybrid of Ed25519 and ML-DSA with an embedded SLH-DSA key, accepted since block 3,426,263. The earlier hybrid, which the project calls Dilithium and SPHINCS+, is still accepted, and most transactions in late December 2026 still used it.",
+    "zh": "QuantumCoin 官方工具包新建的密钥，默认用 Ed25519 加 ML-DSA 的混合签名，并嵌入 SLH-DSA 公钥；主网从第 3,426,263 个区块起接受。早期的混合签名（项目称之为 Dilithium 和 SPHINCS+）仍被接受，2026 年 12 月底的交易多数还在用它。"
    },
    "agility": "yes",
    "agility_note": {
@@ -12707,17 +12733,17 @@
     "zh": "每个签名里的方案编号选择算法组合。"
    },
    "note": {
-    "en": "Different versions of the protocol combine different signature components. ML-KEM node handshakes are not transaction signatures. Legacy scheme ID 1, the default before block 3,426,263, uses the same ML-DSA-44 and SLH-DSA-SHAKE-256f packages with a different compact construction (a 40-byte nonce and a SHA3-512 hybrid hash). Ed25519 must verify as well, so a forger would have to break both. About 15% of the maximum supply existed at launch, given to holders of an earlier token, DogeP.",
-    "zh": "不同协议阶段的签名组合不一定相同。节点间的 ML-KEM 握手不是交易签名。旧的方案编号 1 在第 3,426,263 个区块之前是默认方案，用的是同样的 ML-DSA-44 和 SLH-DSA-SHAKE-256f 软件包，只是紧凑模式的构造不同（40 字节随机数加 SHA3-512 混合哈希）。Ed25519 也必须验证通过，所以要两种都攻破才能伪造。上线时已有约 15% 的供应上限，分给了更早的代币 DogeP 的持有人。"
+    "en": "Different versions of the protocol combine different signature components. ML-KEM node handshakes are not transaction signatures. Legacy scheme ID 1, the only one accepted for transfers before block 3,426,263, uses the same ML-DSA-44 and SLH-DSA-SHAKE-256f packages with a different compact construction (a 40-byte nonce and a SHA3-512 hybrid hash). Ed25519 must verify as well, so a forger would have to break both. About 15% of the maximum supply existed at launch, given to holders of an earlier token, DogeP.",
+    "zh": "不同协议阶段的签名组合不一定相同。节点间的 ML-KEM 握手不是交易签名。在第 3,426,263 个区块之前，转账只收旧的方案编号 1，它用的是同样的 ML-DSA-44 和 SLH-DSA-SHAKE-256f 软件包，只是紧凑模式的构造不同（40 字节随机数加 SHA3-512 混合哈希）。Ed25519 也必须验证通过，所以要两种都攻破才能伪造。上线时已有约 15% 的供应上限，分给了更早的代币 DogeP 的持有人。"
    },
    "latest_step": {
     "date": "2026-02-03",
-    "text": "From block 3,426,263 validation uses the compact hybrid: Ed25519 + ML-DSA with an embedded SLH-DSA key.",
-    "zh": "自第 3,426,263 个区块起，验证使用紧凑混合签名：Ed25519 加 ML-DSA，并嵌入 SLH-DSA 公钥。",
+    "text": "From block 3,426,263 mainnet also accepts transfers signed with Ed25519 + ML-DSA, with an SLH-DSA public key embedded; the earlier hybrid is still accepted.",
+    "zh": "自第 3,426,263 个区块起，主网也接受用 Ed25519 加 ML-DSA 签名、并嵌入 SLH-DSA 公钥的转账；早期的混合签名照收。",
     "pq": "core",
     "news": {
-     "en": "QuantumCoin moved its hybrid validation to Ed25519 plus quantum-resistant ML-DSA with an embedded SLH-DSA key.",
-     "zh": "QuantumCoin 把混合验证换成 Ed25519 加抗量子 ML-DSA，并嵌入 SLH-DSA 公钥。"
+     "en": "QuantumCoin mainnet began accepting transfers signed with Ed25519 plus quantum-resistant ML-DSA; the earlier hybrid signature is still accepted.",
+     "zh": "QuantumCoin 主网开始接受 Ed25519 加抗量子 ML-DSA 签名的转账，早期的混合签名照收。"
     }
    },
    "milestones": [
@@ -12739,17 +12765,19 @@
      "date": "2026-02-03",
      "type": "code",
      "grade": "primary",
-     "name": "From block 3,426,263 (produced 2026-02-03), validation uses the compact hybrid: Ed25519 + ML-DSA with an embedded SLH-DSA key (switch block set in defaults/config.go).",
-     "zh": "从第 3,426,263 个区块（2026-02-03 产出）起，验证采用紧凑混合签名：Ed25519 加 ML-DSA，并嵌入 SLH-DSA 公钥（切换区块写在 defaults/config.go）。",
+     "name": "From block 3,426,263 (produced 2026-02-03), mainnet also accepts transfers signed with Ed25519 + ML-DSA, with an SLH-DSA public key embedded. The earlier hybrid is still accepted for transfers. Validators’ proposals and votes must use the new signature from that block (defaults/config.go).",
+     "zh": "从第 3,426,263 个区块（2026-02-03）起，主网也接受 Ed25519 加 ML-DSA 签名、嵌入 SLH-DSA 公钥的转账，早期混合签名的转账照收。验证者的提案和投票从这一块起必须用新签名（defaults/config.go）。",
      "source_url": "https://quantumscan.com/block/3426263",
      "verified": true,
      "pq": "core",
      "news": {
-      "en": "QuantumCoin moved its hybrid validation to Ed25519 plus quantum-resistant ML-DSA with an embedded SLH-DSA key.",
-      "zh": "QuantumCoin 把混合验证换成 Ed25519 加抗量子 ML-DSA，并嵌入 SLH-DSA 公钥。"
+      "en": "QuantumCoin mainnet began accepting transfers signed with Ed25519 plus quantum-resistant ML-DSA; the earlier hybrid signature is still accepted.",
+      "zh": "QuantumCoin 主网开始接受 Ed25519 加抗量子 ML-DSA 签名的转账，早期的混合签名照收。"
      },
      "extra_sources": [
-      "https://github.com/quantumcoinproject/quantum-coin-go/blob/v2.0.84/defaults/config.go#L323"
+      "https://github.com/quantumcoinproject/quantum-coin-go/blob/v2.0.84/defaults/config.go#L323",
+      "https://github.com/quantumcoinproject/quantum-coin-go/blob/a8952bb87e4d0bfe3c8d550662d0bcbbc40c2abd/crypto/cryptobase/cryptobase.go#L296-L303",
+      "https://github.com/quantumcoinproject/quantum-coin-go/blob/a8952bb87e4d0bfe3c8d550662d0bcbbc40c2abd/crypto/cryptobase/cryptobase.go#L309-L321"
      ]
     }
    ],
@@ -12855,7 +12883,7 @@
     "value": "native",
     "en": "QuantumCoin has only ever signed with post-quantum hybrids: Ed25519 with what the project first called Dilithium and SPHINCS+, now ML-DSA and SLH-DSA. So there are no classical-only coins. The network still accepts transactions signed with the earlier hybrid scheme.",
     "zh": "QuantumCoin 只用过抗量子混合签名：先是 Ed25519 加项目当时称为 Dilithium 和 SPHINCS+ 的签名，现在是 ML-DSA 和 SLH-DSA。没有只靠传统签名的币，早期混合签名下的币仍然有效。",
-    "source_url": "https://github.com/quantumcoinproject/quantum-coin-go/blob/a8952bb87e4d0bfe3c8d550662d0bcbbc40c2abd/crypto/cryptobase/cryptobase.go#L309-L320",
+    "source_url": "https://github.com/quantumcoinproject/quantum-coin-go/blob/a8952bb87e4d0bfe3c8d550662d0bcbbc40c2abd/crypto/cryptobase/cryptobase.go#L296-L303",
     "grade": "primary"
    },
    "audit": {
@@ -12874,7 +12902,8 @@
     "https://github.com/quantumcoinproject/qcip",
     "https://quantumcoin.org/faq.html",
     "https://github.com/quantumcoinproject/quantum-coin-go/blob/a8952bb87e4d0bfe3c8d550662d0bcbbc40c2abd/crypto/cryptobase/cryptobase.go",
-    "https://github.com/quantumcoinproject/quantum-coin-go/blob/v2.0.84/README.md#L103"
+    "https://github.com/quantumcoinproject/quantum-coin-go/blob/v2.0.84/README.md#L103",
+    "https://github.com/quantumcoinproject/quantum-coin-js-sdk/blob/ab339a28fa30200e146a84f8de7fa72f108c4732/index.js#L555-L571"
    ],
    "basis_cite": {
     "url": "https://github.com/quantumcoinproject/quantum-coin-go/blob/a8952bb87e4d0bfe3c8d550662d0bcbbc40c2abd/crypto/cryptobase/cryptobase.go",
@@ -12893,14 +12922,14 @@
      "track": "std",
      "role": "default",
      "since": {
-      "en": "Default from block 3,426,263, 2026-02-03",
-      "zh": "从第 3,426,263 个区块起默认，2026-02-03"
+      "en": "Accepted on mainnet from block 3,426,263, 2026-02-03",
+      "zh": "主网从第 3,426,263 个区块起接受，2026-02-03"
      },
      "break": null,
      "source": "https://github.com/quantumcoinproject/circl/blob/57ce7ca0b2eda9c9277790eb76ecacf16a3c28c9/sign/hybridedmldsaslhdsa/hybridedmldsaslhdsa.go#L519-L521",
      "note": {
-      "en": "Scheme ID 3, compact mode: Ed25519 and ML-DSA-44 both sign, and both must verify. An SLH-DSA-SHAKE-256f public key travels with the signature but does not sign. Full mode (scheme ID 4), for emergencies, adds an SLH-DSA signature. The combination is the project's own, not NIST-defined.",
-      "zh": "方案编号 3，紧凑模式：Ed25519 和 ML-DSA-44 都签，两个都要验证通过。签名里还带着 SLH-DSA-SHAKE-256f 的公钥，但不用它签。应急用的完整模式（方案编号 4）再加一个 SLH-DSA 签名。组合方式是项目自己的，不是 NIST 定义的。"
+      "en": "Scheme ID 3, compact mode, the default for new keys in the official SDK: Ed25519 and ML-DSA-44 both sign, and both must verify. An SLH-DSA-SHAKE-256f public key travels with the signature but does not sign. Full mode (scheme ID 4), for emergencies, adds an SLH-DSA signature. The combination is the project's own, not NIST-defined.",
+      "zh": "方案编号 3，紧凑模式，官方工具包新建密钥默认用它：Ed25519 和 ML-DSA-44 都签，两个都要验证通过。签名里还带着 SLH-DSA-SHAKE-256f 的公钥，但不用它签。应急用的完整模式（方案编号 4）再加一个 SLH-DSA 签名。组合方式是项目自己的，不是 NIST 定义的。"
      },
      "since_source": "https://quantumscan.com/block/3426263",
      "since_date": "2026-02-03",
@@ -12995,8 +13024,8 @@
      "break": null,
      "source": "https://github.com/quantumcoinproject/circl/blob/57ce7ca0b2eda9c9277790eb76ecacf16a3c28c9/sign/hybrideds/hybrideds.go#L558-L560",
      "note": {
-      "en": "Scheme ID 1, the default before block 3,426,263. The node still accepts it, with no end block in the code. It carries a SPHINCS+ public key but does not sign with it. The project calls it Dilithium; the code checks it with ML-DSA-44's routine, without the standard's context prefix. A full mode (scheme ID 2) adds a SPHINCS+ signature; the node refuses transfers signed with it.",
-      "zh": "方案编号 1，第 3,426,263 个区块之前的默认方案。节点现在仍接受，代码里没有写停用的区块。签名里带着 SPHINCS+ 公钥，但不用它签。项目称它为 Dilithium；代码用 ML-DSA-44 的验证函数，但没有标准规定的上下文前缀。另有完整模式（方案编号 2），再加一个 SPHINCS+ 签名；用它签的转账，节点不收。"
+      "en": "Scheme ID 1, the only one accepted for transfers before block 3,426,263. The node still accepts it, with no end block in the code. It signed 33 of the 38 transactions in blocks 5,314,741 to 5,331,180 (27 to 29 December 2026). It carries a SPHINCS+ public key but does not sign with it. The project calls it Dilithium; the code checks it with ML-DSA-44's routine, without the standard's context prefix. A full mode (scheme ID 2) adds a SPHINCS+ signature; the node refuses transfers signed with it.",
+      "zh": "方案编号 1，在第 3,426,263 个区块之前，转账只收这一种。节点现在仍接受，代码里没有写停用的区块。第 5,314,741 到 5,331,180 个区块（2026-12-27 到 12-29）的 38 笔交易里，33 笔用它签。签名里带着 SPHINCS+ 公钥，但不用它签。项目称它为 Dilithium；代码用 ML-DSA-44 的验证函数，但没有标准规定的上下文前缀。另有完整模式（方案编号 2），再加一个 SPHINCS+ 签名；用它签的转账，节点不收。"
      },
      "param_tag": "pre",
      "since_tag": "genesis",
@@ -13044,12 +13073,13 @@
     "2026-12-22: crypto/cryptobase/cryptobase.go read: IsSignatureTypeAllowedForTxn accepts the older Dilithium hybrid beside the ML-DSA ones",
     "2026-12-24: releases read: v2.0.82 (8 December), v2.0.83 and v2.0.84 (13 December); the proposal repository quantumcoinproject/qcip (QCIP-1 to 12) has no newer post-quantum entry",
     "2026-12-29: crypto/cryptobase/cryptobase.go read at a8952bb8 (the same file in v2.0.86): IsSignatureTypeAllowedForTxn accepts scheme IDs 1, 3, 4 and 5 from block 3,426,263 and ID 1 alone before it; ID 2 is never accepted for a transaction. It was the full signature of block proposals before that block (consensus/proofofstake/blockverifier.go)",
-    "2026-12-29: 9,000 mainnet blocks up to 5,330,849 read through public.rpc.quantumcoinapi.com: 32 of 36 transactions carry a signature whose first byte is scheme ID 1 (2,558 bytes), 4 carry ID 3; the newest with ID 1 is in block 5,328,339 (0xb23b8379), executed with status 1. So mainnet still accepts ID 1"
+    "2026-12-29: 9,000 mainnet blocks up to 5,330,849 read through public.rpc.quantumcoinapi.com: 32 of 36 transactions carry a signature whose first byte is scheme ID 1 (2,558 bytes), 4 carry ID 3; the newest with ID 1 is in block 5,328,339 (0xb23b8379), executed with status 1. So mainnet still accepts ID 1",
+    "2026-12-30: every block from 5,314,741 to 5,331,180 read through public.rpc.quantumcoinapi.com: 38 transactions, 33 with scheme ID 1 (19 addresses), 5 with scheme ID 3 (3 addresses), no address with both. quantum-coin-js-sdk ab339a28 (2.1.1): newWallet makes key type 3 by default, and such a key signs with scheme ID 3. The node program: new accounts get the same key type, and the signing mode in defaults/config.go is 1 unless set otherwise"
    ],
    "basis_parts": [
     {
-     "en": "Mainnet transfers have used hybrid signatures since launch:",
-     "zh": "主网转账从上线起就用混合签名：",
+     "en": "Mainnet transfers have used hybrid signatures from launch;",
+     "zh": "主网转账从上线起就用混合签名；",
      "url": "https://github.com/quantumcoinproject/quantum-coin-go/blob/a8952bb87e4d0bfe3c8d550662d0bcbbc40c2abd/crypto/cryptobase/cryptobase.go",
      "label": {
       "en": "Node code: signing modes",
@@ -13058,7 +13088,7 @@
      "supports": "Signing modes: the hybrid Ed25519 + ML-DSA signature with an embedded SLH-DSA key, and the conditions that switch modes."
     },
     {
-     "en": "from block 3,426,263 (3 February 2026)",
+     "en": "since block 3,426,263 (3 February 2026)",
      "zh": "从第 3,426,263 个区块（2026-02-03）起，",
      "url": "https://github.com/quantumcoinproject/quantum-coin-go/blob/v2.0.84/defaults/config.go#L323",
      "label": {
@@ -13068,14 +13098,14 @@
      "supports": "config.go: SigAlgSwitchBlock is 3426263."
     },
     {
-     "en": "the default is Ed25519 + ML-DSA, with an SLH-DSA public key embedded in the signature.",
-     "zh": "默认是 Ed25519 加 ML-DSA，签名里嵌入 SLH-DSA 公钥。",
-     "url": "https://github.com/quantumcoinproject/quantum-coin-go/blob/v2.0.84/README.md#L103",
+     "en": "they can use Ed25519 + ML-DSA, the default for new keys in the official SDK.",
+     "zh": "可以用 Ed25519 加 ML-DSA，官方工具包新建密钥默认用它。",
+     "url": "https://github.com/quantumcoinproject/quantum-coin-js-sdk/blob/ab339a28fa30200e146a84f8de7fa72f108c4732/index.js#L555-L571",
      "label": {
-      "en": "QuantumCoin README",
-      "zh": "QuantumCoin README"
+      "en": "QuantumCoin JavaScript SDK",
+      "zh": "QuantumCoin JavaScript 工具包"
      },
-     "supports": "README: compact mode is the default signing mode."
+     "supports": "index.js, newWallet: without a key type it creates type 3, which signs with scheme ID 3."
     }
    ]
   },
@@ -29586,8 +29616,8 @@
     "zh": "项目称，抗量子的节点连接在公开测试网上运行，两种节点软件都有。主网的连接仍是传统加密。",
     "pq": "core",
     "news": {
-     "en": "Aere Network says its testnet nodes now connect with quantum-resistant encryption.",
-     "zh": "Aere Network 称测试网节点之间已改用抗量子加密连接。"
+     "en": "Aere Network says post-quantum connections between nodes now run on its public testnet.",
+     "zh": "Aere Network 称公开测试网的节点之间已有抗量子连接。"
     },
     "is_check_date": false
    },
@@ -29758,8 +29788,8 @@
      "date": "2026-10-30",
      "type": "mainnet",
      "grade": "official",
-     "name": "AIP-22 stage 5 at block 25,080,000: every block header carries the proposer's Falcon-512 seal and no longer an ECDSA signature (validator layer).",
-     "zh": "AIP-22 自己的第 5 步（第 25,080,000 个区块）：每个区块头都带提议者的 Falcon-512 封印，不再带 ECDSA 签名（验证者层）。",
+     "name": "AIP-22 stage 5 at block 25,080,000: every block header carries the proposer's Falcon-512 seal and no ECDSA signature. The header of block 25,079,999 has 7 ECDSA signatures; that of block 25,080,000 has none.",
+     "zh": "AIP-22 自己的第 5 步（第 25,080,000 个区块）：区块头都带提议者的 Falcon-512 封印，不再带 ECDSA 签名。第 25,079,999 个区块的区块头有 7 个 ECDSA 签名，这一块是 0 个。",
      "status": {
       "en": "Live (validator layer)",
       "zh": "已上线（验证者层）"
@@ -29773,7 +29803,8 @@
       "zh": "Aere Network 的每个区块现带出块者的抗量子 Falcon-512 封印；验证者层。"
      },
      "extra_sources": [
-      "https://aere.network/press-release-consensus-without-ecdsa.html"
+      "https://aere.network/press-release-consensus-without-ecdsa.html",
+      "https://aere.network/tools/header-seals.mjs"
      ]
     },
     {
@@ -29841,8 +29872,8 @@
      "progress": false,
      "pq": "core",
      "news": {
-      "en": "Aere Network says its testnet nodes now connect with quantum-resistant encryption.",
-      "zh": "Aere Network 称测试网节点之间已改用抗量子加密连接。"
+      "en": "Aere Network says post-quantum connections between nodes now run on its public testnet.",
+      "zh": "Aere Network 称公开测试网的节点之间已有抗量子连接。"
      },
      "checked": false
     }
@@ -29864,7 +29895,8 @@
     "aere.network press release (status 2026-11-16) and verifiable-claims.json (block interval, validator set, notClaimed limits)",
     "git.aere.network/aere-network: repo list (aere-node, aere-client2, aere-research, aere-docs), AIP-20",
     "rpc.aere.network: eth_chainId (0xaf0 = 2800), latest block, block 19,900,028 full transactions (type 0x50 present)",
-    "CoinGecko search 'aere': no listing; GitHub: no repos (code is on Gitea)"
+    "CoinGecko search 'aere': no listing; GitHub: no repos (code is on Gitea)",
+    "2026-12-30: block headers decoded from rpc.aere.network with our own reader. Blocks 24,300,000, 25,079,990, 25,079,998 and 25,079,999: 7 signatures of 65 bytes, no proposer seal. Blocks 25,080,000 to 25,080,002, 28,000,000, 31,992,199 to 31,992,201 and 33,720,229: no 65-byte signature, one proposer seal of 652 to 658 bytes starting with 0x39, the header byte of a Falcon-512 signature. Node code (PqHeaderSealRule.java at 17c109b6): from the header block on, a header with an ECDSA seal is refused and the proposer seal is checked with Falcon-512. A second reader who had not written the entry decoded 12,700 consecutive blocks up to 33,720,398 and 82 others: no exception. We did not verify the signatures ourselves. The messages of the 17 December stage are not stored on chain"
    ],
    "sources": [
     "https://aere.network/press-release-post-quantum-identity.html",
@@ -30042,8 +30074,8 @@
      "since_date": "2026-08-09",
      "source": "https://git.aere.network/aere-network/aere-node/src/commit/17c109b6e74eae375b6a4de4576e4735d2953ec8/anchor/consensus/common/src/main/java/org/hyperledger/besu/consensus/common/bft/FalconSealScheme.java#L19-L20",
      "note": {
-      "en": "Validator seals and anchor certificates. The code uses Bouncy Castle's Falcon-512; FIPS 206 is not final.",
-      "zh": "验证者封印和锚点证书。代码用 Bouncy Castle 的 Falcon-512；FIPS 206 还没有定稿。"
+      "en": "Validator seals and anchor certificates. Since block 25,080,000 (30 October 2026) every block header carries one proposer's seal, where anyone can read it. The code uses Bouncy Castle's Falcon-512; FIPS 206 is not final.",
+      "zh": "验证者封印和锚点证书。从第 25,080,000 个区块（2026-10-30）起，每个区块头都带一个提议者的封印，在链上读得到。代码用 Bouncy Castle 的 Falcon-512；FIPS 206 还没有定稿。"
      },
      "since_source": "https://aere.network/docs/network/forks",
      "level": 1,
@@ -40615,13 +40647,19 @@
       "en": "Live",
       "zh": "运行中"
      },
-     "source_url": "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/consensus/kvanta5p2qr.cpp#L192",
+     "source_url": "https://kvanta5.org/explorer/api/block/1",
      "verified": true,
      "pq": "core",
      "news": {
       "en": "Kvanta5 mined its first mainnet block; consensus verifies quantum-resistant ML-DSA-87 signatures.",
       "zh": "Kvanta5 主网挖出第一个区块；共识验证抗量子的 ML-DSA-87 签名。"
-     }
+     },
+     "extra_sources": [
+      {
+       "label": "Consensus code: ML-DSA-87 check",
+       "url": "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/consensus/kvanta5p2qr.cpp#L192"
+      }
+     ]
     },
     {
      "date": "2026-06-02",
@@ -40823,7 +40861,8 @@
        "ML-DSA-87"
       ],
       "source": "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/consensus/kvanta5p2qr.cpp#L164-L200"
-     }
+     },
+     "since_source": "https://kvanta5.org/explorer/api/block/1"
     }
    ],
    "intro": {
@@ -42412,8 +42451,8 @@
     "eligible_on": "2027-02-25",
     "source": "https://pqch.org/",
     "note": {
-     "en": "Mainnet started on 27 November 2026; only the project's own explorer was listed. The site names no responsible person; it states no premine, no sale and no founder or team reserve.",
-     "zh": "主网 2026 年 11 月 27 日上线；只列出项目方自己的区块浏览器。官网没有写明负责人，但写明无预挖、无预售、无创始人或团队预留。"
+     "en": "Mainnet started on 27 November 2026. Block data comes from the project's own explorer and the two public nodes it runs. Both nodes serve every block header since then; up to 29 December, block times show no gap longer than 20 minutes. The site names no responsible person; it states no premine, no sale and no founder or team reserve.",
+     "zh": "主网 2026 年 11 月 27 日上线。区块数据来自项目自己的区块浏览器和它运行的两个公开节点。从两个节点都能读到上线以来的全部区块头；到 12 月 29 日，按区块时间，最长间隔不到 20 分钟。官网没有写明负责人，但写明无预挖、无预售、无创始人或团队预留。"
     }
    },
    "stage": 5,
@@ -42450,8 +42489,8 @@
    },
    "agility": "yes",
    "note": {
-    "en": "The mainnet launched on 2026-11-27. The repository has one star, the coin is not on CoinGecko or CoinMarketCap, and the only block data comes from the project's own explorer. Activity found: posts on the project's Telegram channel (30 Nov 2026) and release v1.0.0.",
-    "zh": "主网 2026-11-27 上线。代码库有 1 颗星，币未被 CoinGecko 和 CoinMarketCap 收录，区块数据只有项目自己的区块浏览器。找到的活跃迹象：项目 Telegram 频道的发帖（2026-11-30）和 v1.0.0 发布。"
+    "en": "The mainnet launched on 2026-11-27. The repository has one star, the coin is not on CoinGecko or CoinMarketCap, and block data comes from the project's own explorer and the two public nodes it runs. Activity found: posts on the project's Telegram channel (30 Nov 2026) and release v1.0.0.",
+    "zh": "主网 2026-11-27 上线。代码库有 1 颗星，币未被 CoinGecko 和 CoinMarketCap 收录，区块数据来自项目自己的区块浏览器和它运行的两个公开节点。找到的活跃迹象：项目 Telegram 频道的发帖（2026-11-30）和 v1.0.0 发布。"
    },
    "latest_step": {
     "date": "2026-11-27",
@@ -42516,7 +42555,8 @@
     "https://github.com/pqch-core/pqch/releases/tag/v1.0.0",
     "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/script/interpreter.cpp#L1962-L1967",
     "https://github.com/pqch-core/pqch/blob/5edd438a542813c85171dc6176bddcbd04f8f700/src/wallet/wallet.cpp#L3831",
-    "https://t.me/s/pqch_official"
+    "https://t.me/s/pqch_official",
+    "https://github.com/pqch-core/pqch/blob/v1.0.0/contrib/seeds/nodes_main.txt"
    ],
    "network": {
     "probe": {

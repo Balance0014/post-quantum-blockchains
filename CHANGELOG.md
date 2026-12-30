@@ -2,6 +2,19 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.57 — December 30, 2026
+
+Ethereum's upgrade for accounts has a new name and the same target. No chain's stage changes.
+
+- Ethereum: core developers split Hegotá on 29 December. Post-quantum signatures for accounts now wait for the Bogotá upgrade, still planned for the end of Q1 or early Q2 2027; no activation date is set.
+- QuantumCoin: since block 3,426,263 transfers can also be signed with Ed25519 and ML-DSA, the default for new keys in the official SDK. The earlier hybrid is still accepted, and most transactions in late December still used it.
+- Aere Network: the switch of its validators from ECDSA to Falcon-512 can be read in the block headers.
+- PQCH: block data can also be read from the two public nodes the project runs.
+- KVANTA5: the date its mainnet started cites block 1 on the project's explorer.
+- Phones: no page is wider than the screen while it opens.
+- Filters on a phone: a choice tapped just as the panel grows is kept. The search box of a page that does not exist keeps the first letters typed.
+- The two-signature lists: Chinese sentences break between words.
+
 ## 0.7.56 — December 30, 2026
 
 Pages that answer in seconds, and chains that take two signatures in one payment now say whether that is required. No chain's stage changes.
