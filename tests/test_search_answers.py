@@ -53,7 +53,7 @@ def shown_lines(fragment, lang, tight=False):
 
 
 def text_of(html_fragment):
-    html_fragment = re.sub(r'<span class="nb-w(?: dy)?">([^<]*)</span>', r'\1', html_fragment)  # a hyphenated name kept on one line (zhKeep) is part of its sentence
+    html_fragment = B.unwhole(html_fragment)  # a hyphenated name kept on one line (zhKeep) is part of its sentence
     return re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', ' ', html_fragment))).strip()
 
 

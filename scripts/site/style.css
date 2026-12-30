@@ -611,7 +611,7 @@ code.cite{display:block;padding:10px var(--sp-3);border-radius:var(--r-md);backg
 .dhead h1 .alt{font-size:.5em;color:var(--ink-3);font-weight:500}
 .dzp h1 .alt{font-size:.6em;color:var(--ink-3);font-weight:500;white-space:nowrap}.dz-hn .alt{color:var(--ink-3);font-size:var(--t-sm)}
 .dhead .meta{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:var(--t-md);color:var(--ink-2)}
-.dhead .meta span{display:inline-flex;align-items:center;gap:6px}
+.dhead .meta>span{display:inline-flex;align-items:center;gap:6px}
 /* 0.7.8 §五.7: where the line wraps (narrow screens), a "·" ended a line on its own; there the gap alone separates the items */
 @media (max-width:900px){.dhead .meta{column-gap:18px}.dhead .meta>span[aria-hidden="true"]{display:none}}
 .sc-k{display:none}.scale6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--sp-1)}
