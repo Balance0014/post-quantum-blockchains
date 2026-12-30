@@ -5716,13 +5716,13 @@
     "zh": "从抗量子地址花钱手续费更高：按收费规则 ZIP 317，单密钥的每笔输入约算 10 个计费单位，三签二的算 20 个。如果重复使用同一个抗量子透明地址，链上的收款可以被关联。提案写明：早期 zcashd 导出的密钥，或者不是从你手里助记词推导出来的密钥，计划中的恢复办法可能不包括。ZIP 274 写明，它还是草案时 Bonsai 的外部审计正在进行。加入这类地址的 zcashd 兼容版写明只在本地测试网测过。Zodl 的开发方提醒：各钱包、硬件钱包和交易所的支持情况不同，转过去之前先确认对方支持。提案提醒：没有人需要你的助记词才能帮你转。Zodl 介绍的 Zcash 路线是之后再加抗量子加密和新的屏蔽池，没有给日期。Shielded Labs 在做屏蔽池的抗量子密码，目标是 2027 年底前做出实现，供之后的升级使用。NU8 之后，旧的 Sapling 池只能转出，不能再转入。"
    },
    "latest_step": {
-    "date": "2026-12-23",
-    "text": "The Zcash Foundation asks anyone who holds ZEC in a FROST multisig to move it out now: the planned post-quantum recovery will not cover such funds. It says this affects very few users.",
-    "zh": "Zcash 基金会请把 ZEC 放在 FROST 多签里的人现在就转出来：计划中的抗量子恢复办法不包括这种资金。基金会说受影响的人很少。",
+    "date": "2026-12-29",
+    "text": "Zakura announced Hinoki, post-quantum proofs for the shielded pools. ZEC in the Ironwood pool would stay spendable without moving. It is planned for NU9 and targeted for January; no block height is set.",
+    "zh": "Zakura 公布 Hinoki：给屏蔽池换上抗量子证明，Ironwood 池里的 ZEC 不用转移。计划随 NU9 上线，目标 1 月，区块高度还没定。",
     "pq": "core",
     "news": {
-     "en": "The Zcash Foundation asked holders to leave FROST multisigs, which its planned quantum-resistant recovery cannot cover.",
-     "zh": "Zcash 基金会请持有人转出 FROST 多签里的资金：计划中的抗量子恢复办法不包括它。"
+     "en": "Zcash developers plan quantum-resistant proofs for shielded payments, targeted for January; no block height is set.",
+     "zh": "Zcash 开发方计划给屏蔽支付换上抗量子证明，目标 1 月，区块高度还没定。"
     }
    },
    "milestones": [
@@ -6135,6 +6135,28 @@
       "en": "The Zcash Foundation asked holders to leave FROST multisigs, which its planned quantum-resistant recovery cannot cover.",
       "zh": "Zcash 基金会请持有人转出 FROST 多签里的资金：计划中的抗量子恢复办法不包括它。"
      }
+    },
+    {
+     "date": "2026-12-29",
+     "type": "proposal",
+     "grade": "official",
+     "name": "Zakura announced Hinoki, post-quantum proofs for the shielded pools. ZEC in the Ironwood pool would stay spendable without moving. It is planned for NU9 and targeted for January; no block height is set.",
+     "zh": "Zakura 公布 Hinoki：给屏蔽池换上抗量子证明，Ironwood 池里的 ZEC 不用转移。计划随 NU9 上线，目标 1 月，区块高度还没定。",
+     "status": {
+      "en": "Planned; audits under way",
+      "zh": "计划中；正在审计"
+     },
+     "source_url": "https://zakura.com/announcements/hinoki/",
+     "extra_sources": [
+      "https://zakura.com/pq/",
+      "https://github.com/zcash/zips/pull/1629"
+     ],
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Zcash developers plan quantum-resistant proofs for shielded payments, targeted for January; no block height is set.",
+      "zh": "Zcash 开发方计划给屏蔽支付换上抗量子证明，目标 1 月，区块高度还没定。"
+     }
     }
    ],
    "unverified": [],
@@ -6413,7 +6435,10 @@
     "https://github.com/zodl-inc/zodl-ios/blob/main/CHANGELOG.md",
     "https://itunes.apple.com/lookup?id=1672392439&country=us",
     "https://zodl.com/navigating-nu8-with-zodl/",
-    "https://zodl.com/zcashs-transition-to-post-quantum-security/"
+    "https://zodl.com/zcashs-transition-to-post-quantum-security/",
+    "https://zakura.com/announcements/hinoki/",
+    "https://zakura.com/pq/",
+    "https://github.com/zcash/zips/pull/1629"
    ],
    "network": {
     "probe": {
