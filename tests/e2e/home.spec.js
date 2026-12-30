@@ -430,8 +430,9 @@ test.describe('Home', () => {
     const go = page.locator('#sr-p4 a.sr-go');
     await go.scrollIntoViewIfNeeded();
     await page.waitForTimeout(400); /* the place where the link is tapped */
-    const yChart = await pos();
+    await page.evaluate(() => addEventListener('click', () => { window.__tap = Math.round(scrollY); }, { capture: true, once: true }));
     await go.click();
+    const yChart = await page.evaluate(() => window.__tap); // where it was tapped: read before the click, the click itself could still scroll the link into view (12-30)
     await expect.poll(() => hash(page)).toBe('#chains?scope=top&stage=4');
     await expectAtTable(page);
     // Back: the filter and the sort as they were, at the chart
