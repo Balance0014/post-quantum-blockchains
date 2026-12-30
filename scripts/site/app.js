@@ -6179,7 +6179,7 @@ function renderDesigners() {
   const teamAll = (a) => `<ul class="authors">${a.team.map((p) => `<li hidden data-x>${who(p.n)}${p.a.length ? `<span class="org" lang="en" title="${esc(L("dz_affil"))}">${esc(p.a.join(" · "))}</span>` : ""}</li>`).join("")}</ul>`;
   /* the chains whose algo_chips name this scheme (worked out in build_site.py from data/chains.json), each linking to its page */
   const usedBy = (a, always) => { const u = (D.uses || {})[a.id] || []; if (!u.length && !always) return "";
-    const sep = " ", link = (c) => `${chainLink(c, 16, " " + NO)}${c.var ? `<span class="note-small">${lang === "zh" ? "（" : " ("}${esc(L("nist_var"))}${lang === "zh" ? "）" : ")"}</span>` : ""}`;
+    const sep = " ", link = (c) => c.var ? `<span class="dz-v">${chainLink(c, 16, " " + NO)}<span class="note-small">${lang === "zh" ? "（" : "("}${esc(L("nist_var"))}${lang === "zh" ? "）" : ")"}</span></span>` : chainLink(c, 16, " " + NO); /* 0.7.63: the note keeps to its chain; on a phone it ended beside the logo of the next one */
     /* 0.7.56: three counts, each saying where the scheme runs; the first ten of each show, the rest sit behind "+n" */
     const part = ([k, t], i) => { const l = u.filter((c) => c.at === k); return l.length ? `<div class="dz-use${i && l.length > 3 ? " dz-fo" : ""}"><span class="k">${esc(t)} · ${l.length}</span>${i && l.length > 3 ? foldBtn(t) : ""}${l.slice(0, 10).map(link).join(sep)}${l.length > 10 ? `<details class="dsc dz-more"><summary>+${l.length - 10}${ICON_CHEV}</summary>${l.slice(10).map(link).join(sep)}</details>` : ""}</div>` : ""; };
     const ap = (D.apart || {})[a.id] || []; /* named after the scheme, not shown to be it: said on a line of its own, never counted (0.7.39) */
