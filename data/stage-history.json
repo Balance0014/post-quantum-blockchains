@@ -866,6 +866,17 @@
     "zh": "由 1 升为 3：测试网 12 月 29 日打开了 Gateway 地址用的 SLH-DSA 密钥，已有一个地址只用 SLH-DSA 签名付款。",
     "source_url": "https://testnet.explorer.zano.org/transaction/4627c5fe82ca0a9b68b334a04b0c637806f84ec55dffe219f20be6032377d154"
    }
+  ],
+  "waves": [
+   {
+    "date": "2026-12-30",
+    "from": 1,
+    "to": 3,
+    "chain_step": true,
+    "en": "Raised from 1 to 3: Waves Testnet switched on ML-DSA checks for account scripts on 30 December. We have not read a transfer signed this way yet.",
+    "zh": "由 1 升为 3：Waves 测试网 12 月 30 日启用了账户脚本的 ML-DSA 验签。我们还没读到这样签的转账。",
+    "source_url": "https://nodes-testnet.wavesnodes.com/activation/status"
+   }
   ]
  }
 }

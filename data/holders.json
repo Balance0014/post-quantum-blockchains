@@ -4648,21 +4648,21 @@
  },
  "waves": {
   "today": {
-   "en": "Nothing post-quantum on mainnet: accounts sign with Curve25519, and Ethereum-style transactions with secp256k1.",
-   "zh": "主网还没有抗量子签名：账户用 Curve25519 签名，以太坊式交易用 secp256k1。"
+   "en": "Not on mainnet: accounts sign with Curve25519, and Ethereum-style transactions with secp256k1. On Testnet, with test coins, an account script can require an ML-DSA signature.",
+   "zh": "主网还不能：账户用 Curve25519 签名，以太坊式交易用 secp256k1。在测试网上，可以用测试币和账户脚本试 ML-DSA 签名。"
   },
   "signal": {
-   "en": "Feature 27 taking effect on Testnet at block 4,398,000, about 30 December, where anyone can try it; then a mainnet release that carries it and a vote by block producers.",
-   "zh": "第 27 号功能在 Testnet 第 4,398,000 个区块启用（约 12 月 30 日），谁都能试；之后发布带这项功能的主网版本，再由出块节点投票通过。"
+   "en": "A mainnet release that carries feature 27, then a vote by block producers.",
+   "zh": "先发布带第 27 号功能的主网版本，再由出块节点投票通过。"
   },
   "action": {
    "en": "Nothing to do now. Mainnet has no post-quantum option.",
    "zh": "现在什么都不用做，主网还没有抗量子选项。"
   },
-  "stage": 1,
+  "stage": 3,
   "answer": {
-   "en": "Mainnet has no ML-DSA yet; the code is on only in the experimental Stagenet.",
-   "zh": "主网还没有 ML-DSA，代码只在实验网 Stagenet 启用。"
+   "en": "Mainnet has no ML-DSA yet; on Testnet an account script can require it.",
+   "zh": "主网还没有 ML-DSA；测试网的账户脚本可以要求它。"
   },
   "signs": {
    "en": "Curve25519; secp256k1 for Ethereum-style transactions",
