@@ -194,6 +194,31 @@ class OneStory(Built):
                     self.assertEqual([x for x in mine if 'class="upd-con"' not in x], [], f'{p}: {c["id"]}')
             self.assertGreater(n, 0, p)
 
+    def test_a_table_with_a_column_of_stages_gives_each_chain_its_own(self):
+        """12-30: the hard cases said in a sentence that Hyperliquid is at stage 3, and in the table above it "2": a number in a cell of its
+        own stands beside no chain's name, so the reading of sentences above never saw it."""
+        names, seen = names_of(json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains'], 'en'), 0
+
+        def tables(o):
+            if isinstance(o, dict):
+                if 'table' in o:
+                    yield o['table']
+                for v in o.values():
+                    yield from tables(v)
+            elif isinstance(o, list):
+                for v in o:
+                    yield from tables(v)
+        for f in sorted((ROOT / 'data/pages').glob('*.json')):
+            for t in tables(json.loads(f.read_text(encoding='utf-8'))):
+                at = [i for i, h in enumerate(t.get('head') or t.get('cols') or []) if h.get('en') == 'Stage']
+                for r in t['rows'] if at else []:
+                    said = r[at[0]]
+                    for n in re.split(r', | and ', (r[0].get('t') or r[0])['en']):
+                        if n in names and said['en'].isdigit():
+                            seen += 1
+                            self.assertEqual((said['en'], said['zh']), (str(names[n]['stage']),) * 2, f'{f.name}: {n}')
+        self.assertGreater(seen, 7)
+
 
 if __name__ == '__main__':
     unittest.main()
