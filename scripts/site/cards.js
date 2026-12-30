@@ -537,13 +537,14 @@
       x.save(); x.translate(B.X + 18, B.Y + Ty + PH / 2); x.rotate(-Math.PI / 2); text(x, zh() ? "签名（字节）" : "Signature (bytes)", 0, 0); x.restore();
       x.textAlign = "left";
       handle(x, B.X + Lx, B.Y + Ty, PW, PH);
-      for (const p of pts) {
+      for (const p of f.on ? [...pts].sort((a, b) => (a.fam === f.on) - (b.fam === f.on)) : pts) {
         const r = 9 + Math.sqrt(p.n || 0) * 1.4;
-        const col = COL[p.fam] || COL.classical;
+        const col = COL[p.fam] || COL.classical; x.globalAlpha = f.on && p.fam !== f.on ? .16 : 1; /* the family picked on the page stands out here as it does there (0.7.60) */
         x.beginPath(); x.arc(X(p.pk), Y(p.sig), r, 0, 2 * Math.PI);
         x.fillStyle = p.n ? col : C.bg; x.fill();
         x.strokeStyle = p.n ? C.bg : col; x.lineWidth = 2; x.stroke();
       }
+      x.globalAlpha = 1;
       return true;
     },
     bubble(x, B, f, tone, fl) {
@@ -917,8 +918,8 @@
     let lx = oneRow ? pad + CW - legW : pad;
     if (!oneRow && line) y += 32;
     fnt(x, 500, legPx);
-    for (const k of Object.keys(COL)) { x.fillStyle = COL[k]; x.beginPath(); x.arc(lx + 7, y + 10, 7, 0, 7); x.fill(); x.fillStyle = C.ink2; text(x, FAM[k], lx + 18, y + 16); lx += 18 + x.measureText(FAM[k]).width + 22; }
-    y += 30;
+    for (const k of Object.keys(COL)) { x.globalAlpha = o.fig.on && k !== o.fig.on ? .4 : 1; x.fillStyle = COL[k]; x.beginPath(); x.arc(lx + 7, y + 10, 7, 0, 7); x.fill(); x.fillStyle = C.ink2; text(x, FAM[k], lx + 18, y + 16); lx += 18 + x.measureText(FAM[k]).width + 22; }
+    x.globalAlpha = 1; y += 30;
     const bottom = H - (sq ? 110 : 96), want = Math.round(H * 0.54), top = Math.max(y + 6, Math.round(H * 0.27));
     const figH = Math.min(bottom - top, Math.max(want, bottom - top));
     FIG.scatter(x, { X: pad, Y: bottom - figH, W: CW, H: figH }, o.fig, o.tone, fl);

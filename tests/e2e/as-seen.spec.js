@@ -11,7 +11,7 @@ const luma = (page, src) => page.evaluate(async (s) => {
 const open = async (page, id) => {
   const f = page.locator(`#${id}`); await f.locator('.fig-sh .share-b').first().evaluate((b) => b.click());
   const p = f.locator('.share-pop'); await expect(p.locator('.sp-img')).toHaveAttribute('data-ready', '1', { timeout: 15_000 });
-  const got = await p.evaluate((e) => ({ img: e.querySelector('.sp-img img').src, dl: [...e.querySelectorAll('.sp-dl a')].map((a) => a.href), url: e.querySelector('[data-shu]').dataset.shu }));
+  const got = await p.evaluate((e) => ({ img: e.querySelector('.sp-img img').src, dl: [...e.querySelectorAll('.sp-dl a')].map((a) => a.href), url: e.querySelector('[data-shu]').dataset.shu, say: e.dataset.t }));
   await page.keyboard.press('Escape'); return got;
 };
 // 0.7.60: the charts are found, not listed: every page of the sitemap (one of each kind) is read, and every Share button on it is a chart's unless it
@@ -54,8 +54,36 @@ test('The milestones chart in each range: its picture, its data and its link are
     const csv = (await (await request.get(g.dl.find((h) => h.endsWith('.csv')))).text()).trim().split('\n').slice(1).map((l) => l.split(',').slice(1).reduce((a, x) => a + +x, 0));
     expect(csv, `${r}: the data has the bars on the screen`).toEqual(await page.locator('#mbody .mc').evaluateAll((b) => b.map((x) => +(x.querySelector('.yv') || { textContent: 0 }).textContent)));
     expect(csv.length).toBe(n);
+    /* the text too: its unit is the range's, its number the sum of the bars (it said "month by month" for the weeks) */
+    const unit = { y2: /month by month|逐月/, all: /year by year|逐年/, m3: /week by week|逐周/ };
+    for (const k of Object.keys(unit)) expect(unit[k].test(g.say), `${r}: ${g.say}`).toBe(k === r);
+    expect(g.say).toMatch(new RegExp(`(^|\\D)${csv.reduce((a, x) => a + x, 0)}\\D`));
     await page.goto('about:blank'); await page.goto(g.url.split('/post-quantum-blockchains/')[1]); await expect(page.locator('html')).toHaveAttribute('data-app', 'ready');
     await expect(page.locator(`[data-rng="${r}"]`)).toHaveAttribute('aria-pressed', 'true'); await expect(page.locator('#fig-months')).toBeInViewport(); expect(await page.locator('#mbody .mc').count()).toBe(n);
+  }
+});
+
+test('The size chart: a family picked stands out in the picture as well, and every family is level again without it', async ({ page, u }) => {
+  await page.goto(u('designers/')); await expect(page.locator('html')).toHaveAttribute('data-app', 'ready');
+  // how many pixels of the picture have the full colour of each family (the card's own colours by night)
+  const got = async () => { await page.locator('#sig-sizes .share-b').click(); const p = page.locator('#sh-sig-sizes'); await expect(p.locator('.sp-img')).toHaveAttribute('data-ready', '1', { timeout: 20_000 });
+    const n = await p.evaluate(async (e) => { const i = new Image(); i.src = e.querySelector('.sp-img img').src; await i.decode(); const c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight; const x = c.getContext('2d'); x.drawImage(i, 0, 0);
+      const d = x.getImageData(0, 0, c.width, c.height).data, out = { lattice: 0, hash: 0 }, C = { lattice: [110, 168, 255], hash: [255, 176, 102] };
+      for (let k = 0; k < d.length; k += 4) for (const f in C) if (C[f].every((v, j) => Math.abs(d[k + j] - v) < 6)) out[f]++; return out; });
+    await page.keyboard.press('Escape'); return n; };
+  const all = await got(); expect(all.lattice).toBeGreaterThan(200); expect(all.hash).toBeGreaterThan(200);
+  await page.locator('[data-sigszf="hash-based"]').click(); const one = await got(); expect(one.hash).toBeGreaterThan(200); expect(one.lattice, 'the other families are faint').toBeLessThan(20);
+  await page.locator('[data-sigszf="hash-based"]').click(); expect(await got()).toEqual(all);
+});
+
+test('With a Share panel open on a computer nothing of the page covers the header, wherever the page is scrolled', async ({ page, u, phone }) => {
+  test.skip(phone, 'a phone has a sheet with a veil over the whole page'); test.setTimeout(90_000);
+  for (const p of ['topics/', '', 'milestones/', 'designers/', 'attention/', 'quantum-threat/', 'chains/bitcoin/']) {
+    await page.goto(u(p)); await expect(page.locator('html')).toHaveAttribute('data-app', 'ready');
+    const b = page.locator('.share-b:visible').last(); await b.click(); await expect(b).toHaveAttribute('aria-expanded', 'true');
+    const over = await page.evaluate(async () => { const out = new Set(); for (const d of [-300, 150, 150, 300, 300]) { scrollBy(0, d); await new Promise((r) => requestAnimationFrame(r)); const t = document.querySelector('.top').getBoundingClientRect();
+      for (let x = 10; x < innerWidth; x += 40) for (const y of [t.top + 8, t.bottom - 6]) { const e = document.elementFromPoint(x, y); if (e && !e.closest('.top')) out.add(e.tagName + '.' + (e.getAttribute('class') || '')); } } return [...out]; });
+    expect(over, `/${p}`).toEqual([]);
   }
 });
 

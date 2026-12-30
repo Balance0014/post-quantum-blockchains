@@ -1783,7 +1783,7 @@
  },
  "en /chains/bitcoin-sv/": {
   "chips_card": 0,
-  "ext_links": 30,
+  "ext_links": 31,
   "long": 7,
   "over": 4,
   "phrases": 3,
@@ -1810,7 +1810,7 @@
  },
  "en /chains/bitcoin/": {
   "chips_card": 0,
-  "ext_links": 31,
+  "ext_links": 32,
   "long": 8,
   "over": 5,
   "phrases": 3,
@@ -1909,7 +1909,7 @@
  },
  "en /chains/bnb-chain/": {
   "chips_card": 0,
-  "ext_links": 30,
+  "ext_links": 31,
   "long": 7,
   "over": 4,
   "phrases": 4,
@@ -4906,7 +4906,7 @@
  },
  "en /chains/zcash/": {
   "chips_card": 0,
-  "ext_links": 47,
+  "ext_links": 48,
   "long": 8,
   "over": 3,
   "phrases": 3,
@@ -12178,7 +12178,7 @@
  },
  "zh /chains/bitcoin-sv/": {
   "chips_card": 0,
-  "ext_links": 30,
+  "ext_links": 31,
   "long": 7,
   "over": 4,
   "phrases": 8,
@@ -12205,10 +12205,10 @@
  },
  "zh /chains/bitcoin/": {
   "chips_card": 0,
-  "ext_links": 31,
+  "ext_links": 32,
   "long": 10,
   "over": 3,
-  "phrases": 7,
+  "phrases": 8,
   "repeated": 0,
   "src_alone": 2
  },
@@ -12304,7 +12304,7 @@
  },
  "zh /chains/bnb-chain/": {
   "chips_card": 0,
-  "ext_links": 30,
+  "ext_links": 31,
   "long": 8,
   "over": 3,
   "phrases": 10,
@@ -15301,7 +15301,7 @@
  },
  "zh /chains/zcash/": {
   "chips_card": 0,
-  "ext_links": 47,
+  "ext_links": 48,
   "long": 7,
   "over": 3,
   "phrases": 6,

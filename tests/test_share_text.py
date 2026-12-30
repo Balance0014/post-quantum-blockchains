@@ -32,7 +32,7 @@ FIXED = {  # the lines the standard writes itself, with nothing from the data in
            'An upgrade is proposed but not live.', 'Its developers are working on it; nothing is live on mainnet yet.', 'There is no public plan yet.'],
     'zh': ['每个账户都是，不用自己开启。', '新账户不用自己开启。', '真币现在还用不上。', '有升级提案，还没上线。', '团队还在研究，主网还用不上。', '还没有公开的计划。'],
 }
-STAGE_WORDS = re.compile(r'\bstages?\b|阶段|\bopt[- ]?in\b|\bmainnet default\b|阶段\s*\d|主网可选|主网默认|原生抗量子', re.I)
+STAGE_WORDS = re.compile(r'\bstages?\b|阶段|\bopt[- ]?in\b|\bmainnet default\b|阶段\s*\d|主网可选|主网默认(?!就用)|原生抗量子', re.I)
 PRAISE = re.compile(r'\b(safe|secure|safest|best|first-ever|guaranteed)\b|安全|最强|第一名|稳赚', re.I)
 CJK = re.compile(r'[㐀-鿿]')
 

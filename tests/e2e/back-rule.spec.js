@@ -175,6 +175,23 @@ test('Back rule: the language switch keeps the choices and adds no entry', async
   expect(presses, 'presses to get back to /method/ after a switch with choices').toBeLessThanOrEqual(2);
 });
 
+test('Back rule: after the language switch, Back opens the page as it was left, then leaves; switched back again, Back takes the choice off', async ({ page, u, lang }) => {
+  const other = (url) => url.pathname.includes('/zh/') !== (lang === 'zh'), own = (url) => !other(url);
+  const CASES = [['milestones/', async () => { const b = page.locator('[data-rng="m3"]'); if (!(await b.isVisible())) await page.locator('#fig-months .mf-b').click(); await b.click(); }, () => page.locator('[data-rng][aria-pressed="true"]').getAttribute('data-rng'), 'm3'],
+    ['compare/?c=bitcoin,ethereum,zcash', async () => { await page.locator('.chip-x').nth(1).click(); }, () => page.evaluate(() => new URLSearchParams(location.search).get('c')), 'bitcoin,zcash']];
+  for (const [p, choose, read, want] of CASES) {
+    await page.goto(u('method/')); await page.goto(u(p)); const was = await read();
+    await choose(); await expect.poll(read).toBe(want);
+    await page.locator('#lang').click(); await page.waitForURL(other); await expect.poll(read, `${p}: the other language`).toBe(want);
+    await page.goBack(); await page.waitForURL(own); await expect.poll(read, `${p}: back in the first language`).toBe(want);
+    await page.goBack(); await expect.poll(() => pathOf(page), `${p}: one Back more leaves`).toMatch(/\/method\/$/);
+    // there and back again: nothing is left of it, Back takes the choice off as it always did
+    await page.goto(u(p)); await choose(); await expect.poll(read).toBe(want);
+    await page.locator('#lang').click(); await page.waitForURL(other); await page.locator('#lang').click(); await page.waitForURL(own); await expect.poll(read).toBe(want);
+    await page.goBack(); await expect.poll(read, `${p}: switched twice, then Back`).toBe(was);
+  }
+});
+
 test.describe('Overlays on a phone', () => {
   test.beforeEach(({ phone }) => { test.skip(!phone, 'the menu, the filter sheet and the share sheet are sheets on a phone only'); });
 

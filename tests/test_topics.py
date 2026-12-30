@@ -36,6 +36,12 @@ class Topics(unittest.TestCase):
             got = list(menu(self.read(pre)))
             self.assertEqual(len(got), ENTRIES, f'{pre or "en"}: {got}')
 
+    def test_a_share_on_a_cover_says_of_what(self):
+        for pre, says in (('', 'of bitcoin:'), ('zh/', '的比特币')):
+            for page in ('topics', 'quantum-threat'):
+                svg = next(s for s in re.findall(r'<svg class="tp-cv".*?</svg>', self.read(pre + page), re.S) if re.search(r'>[\d.]+%<', s))
+                self.assertIn(says, svg, pre + page)
+
     def test_a_topic_takes_about_the_same_time_in_both_languages(self):
         # 0.7.60: Chinese pages counted only Chinese characters, and one article took 4 minutes in English and 1 in Chinese
         far = []

@@ -217,6 +217,14 @@ class Data(unittest.TestCase):
                          (some, {'path': {'1': {'date': '1999-01-01', 'url': 'https://x.org', 'en': 'x', 'zh': 'x'}}}), (stage(0), {'need': {'en': 'x', 'zh': '长' * 41}}), ('no-such-chain', {})):
             self.assertTrue(bad(cid, **put), (cid, put))
 
+    def test_a_date_told_in_the_present_step_has_its_source_beside_it(self):
+        """0.7.60: Kaspa's sentence gave the roadmap's date and cited only the release of its testnet."""
+        for cid in ('bnb-chain', 'kaspa', 'cronos'):
+            d = copy.deepcopy(DOC)
+            del d['chains'][cid]['now']['src']
+            with self.subTest(chain=cid):
+                self.assertIn('whose source is not beside it', ' '.join(S.errors(d, CH)))
+
     def test_the_source_beside_a_day_is_the_record_of_that_day(self):
         """0.7.41: the present step of Kaspa said October and its source opened a roadmap of December. Drawn from made-up rows, so it holds
         whatever the data says today; the check of the data refuses a day whose source shown is not a record of it."""
@@ -228,6 +236,9 @@ class Data(unittest.TestCase):
         self.assertEqual([p['url'] for p in now({**day, **said})['parts']], ['https://a.example/kip'], 'its own sentence cites the record of the day')
         r = now(day)
         self.assertEqual(([p['url'] for p in r['parts']], r.get('day_url')), (['https://b.example/road'], 'https://a.example/kip'), 'the stage sentence keeps its source, the day has one beside it')
+        two = [{'url': 'https://b.example/road', 'en': 'Roadmap', 'zh': '路线图'}]
+        r = now({**day, **said, 'src': two})  # 0.7.60: a sentence that tells two things cites both: the day's record first, then the others by name
+        self.assertEqual([(p['url'], p['en']) for p in r['parts']], [('https://a.example/kip', 'A draft.'), ('https://b.example/road', '')])
         self.assertEqual(S.day_errors(c, day), [])
         self.assertEqual(S.day_errors(c, {'date': '2026-12-13'}), [], 'the source shown is a record of that day')
         for n, why in (({'date': '2026-10-19'}, 'not a record of 2026-10-19'), ({'date': '2026-10-19', **said}, 'not a record'), ({'date': '2026-12-13', 'url': 'https://a.example/kip'}, 'same date'), ({'url': 'https://a.example/kip'}, 'with a date')):

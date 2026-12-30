@@ -68,7 +68,11 @@ def threat(d, views, lang):
         sys.exit('cover of quantum-threat: the share of issued bitcoin is not in the figure of data/chains.json (bitcoin, expo)')
     on = round(float(m[1]) * 2)
     dots = lambda a, b, look: f'<g {look}>' + ''.join(f'<circle cx="{218 + i // 10 * 20}" cy="{84 + i % 10 * 21.5:g}" r="6.4"/>' for i in range(a, b)) + '</g>'
-    return (d.mark('bitcoin', 62, 104, 96) + text(110, 246, 30, m[1] + '%', 'var(--accent-ink)', ' text-anchor="middle"')
+    if 'public key' not in d.by['bitcoin']['expo']['en']:
+        sys.exit('cover of quantum-threat: the share is no longer that of bitcoin with its public key exposed (data/chains.json, bitcoin, expo); say under the number what it is now')
+    says = ('公钥已公开', '的比特币') if lang == 'zh' else ('of bitcoin:', 'public key', 'exposed')  # a number alone does not say of what
+    return (d.mark('bitcoin', 62, 68, 96) + text(110, 212, 34, m[1] + '%', 'var(--accent-ink)', ' text-anchor="middle"')
+            + ''.join(text(110, 246 + i * 29, 22, s, 'var(--ink-2)', ' text-anchor="middle"', 'body', 500) for i, s in enumerate(says))
             + dots(0, on, 'fill="var(--accent)"') + dots(on, 200, 'fill="var(--line-2)" opacity=".55"'))
 
 

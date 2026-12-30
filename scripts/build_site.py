@@ -1694,8 +1694,8 @@ LEAD_ON = ("(function(t){var v=new URLSearchParams(location.search).get('via'),r
            "var u=new URL(t,location.href);if(v)u.searchParams.set('via',v);location.replace(u.href)})")
 
 
-# the size chart: the family picked when it was shared (?family=hash-based) is picked again where the link leads (0.7.60)
-FAMILY_ON = "var f=new URLSearchParams(location.search).get('family');if(/^[a-z-]{1,20}$/.test(f||''))u.hash=(/^#v\\?/.test(u.hash)?u.hash+'&':'#v?')+'family='+f;"
+# the size chart: the family and the dot picked when it was shared (?family=hash-based) are picked again where the link leads (0.7.60)
+FAMILY_ON = "['family','point'].forEach(function(k){var f=new URLSearchParams(location.search).get(k);if(/^[a-z0-9-]{1,60}$/.test(f||''))u.hash=(/^#v\\?/.test(u.hash)?u.hash+'&':'#v?')+k+'='+f});"
 
 
 def lead_on(to, family=False):
@@ -3722,7 +3722,7 @@ def layer2_page(views):
                                  {'href': site + 'quantum-resistant-blockchains/', 'text': {'en': 'Which cryptocurrencies are quantum resistant?', 'zh': '抗量子币和区块链有哪些？'}}]}]},
         ],
         'qa': {'q': {'en': 'Where do Ethereum layer 2s stand on quantum resistance?', 'zh': '以太坊 layer 2 的抗量子走到哪一步？'}, 'ids': []},
-        'sf': {},
+        'sf': {'n': len(CV.L2_AT), 's': can},  # the networks of the table above (covers.py layers() stops the build when they differ), and whether Starknet is live
     }
 
 

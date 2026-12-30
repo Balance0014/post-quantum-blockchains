@@ -1966,7 +1966,7 @@ const OVL = {
     if (!o.pushed) { if (then) then(); return; }
     const u = o.chosen ? location.href : null;
     OVL.skip = true;
-    OVL.fix = () => { if (u) { if (o.prior) history.replaceState({ pqv: 1 }, "", u); else PLACE.push(u, o.rec); } };
+    OVL.fix = () => { if (u) { if (o.prior) history.replaceState({ ...(history.state || {}), pqv: 1 }, "", u); else PLACE.push(u, o.rec); } };
     OVL.then = then || null;
     history.back();
     /* Back refused, rate-limited or nothing to go back to: no popstate would come, and skip would swallow every link for good */
@@ -2012,7 +2012,7 @@ if (!PRE) addEventListener("popstate", (e) => {
     OVL.cur = null; try { o.close(); } catch (x) { /* already closed */ } e.stopImmediatePropagation();
     /* 0.7.25: Back closes the filter sheet and keeps what was chosen in it: the page's own entry takes the address, as when the sheet's
        "Show N" closes it (one Back more returns the page to how it was on arrival) */
-    if (o.chosen && o.url) { if (o.prior) history.replaceState({ pqv: 1 }, "", o.url); else PLACE.push(o.url, o.rec); OVL.kept = location.hash; setTimeout(() => { OVL.kept = ""; }, 600); }
+    if (o.chosen && o.url) { if (o.prior) history.replaceState({ ...(history.state || {}), pqv: 1 }, "", o.url); else PLACE.push(o.url, o.rec); OVL.kept = location.hash; setTimeout(() => { OVL.kept = ""; }, 600); }
   }
 }, true);
 /* a link followed from inside an open overlay waits until its entry is gone, so Back from the next page is one press, not two */
@@ -2348,7 +2348,7 @@ const hT = (t) => esc(t).replace(/post-quantum/gi, '<span class="nb-w">$&</span>
 /* what a chart's Share panel holds. A4: a home chart shares its own address (charts/<slug>/, which opens the chart here), whose preview image tells the
    chart's numbers. 0.7.60: made again each time the panel opens (shareOpen): the picture is the chart on the screen, by night or by day and in the
    range picked, and so are the link and the data */
-const FIG_NOW = { "fig-months": () => ({ csv: { all: "chart-milestones-year.csv", y2: "chart-milestones-month.csv", m3: "chart-milestones-week.csv" }[mrange], ...(mrange === "y2" ? {} : { url: `${D.site_url}milestones/#v?rng=${mrange}`, fn: `post-quantum-milestones-${mrange}${lang === "zh" ? "-zh" : ""}` }) }) };
+const FIG_NOW = { "fig-months": () => ({ say: PQSay.chart("fig-months", moSay()), csv: { all: "chart-milestones-year.csv", y2: "chart-milestones-month.csv", m3: "chart-milestones-week.csv" }[mrange], ...(mrange === "y2" ? {} : { url: `${D.site_url}milestones/#v?rng=${mrange}`, fn: `post-quantum-milestones-${mrange}${lang === "zh" ? "-zh" : ""}` }) }) };
 const chartShare = (id, say, csv, src) => ({ id, now: seenURL(id), say, url: FIG_SHARE[id] ? `${D.site_url}charts/${FIG_SHARE[id]}/` : `${D.site_url}${FIG_PAGE[id] || ""}#${id}`, cite: `${D.site_url}${FIG_PAGE[id] || ""}#${id}`, date: D.asof, csv, src, ...(FIG_NOW[id] ? FIG_NOW[id]() : {}) });
 function fig(o) {
   const f = FOLD_M.has(o.id), op = f && OPEN_M.has(o.id);
@@ -2870,6 +2870,8 @@ function bins(range) {
   }
   return out.map((bn) => { const a = [0, 0, 0]; for (const [d, t] of ev) if (bn.test(d)) a[t]++; return Object.assign(bn, { a }); });
 }
+/* what the share text says of the range on the screen: the steps the bars count, and how many chains took them (0.7.60) */
+const moSay = () => { const bs = bins(mrange), ev = D.events.filter((e) => bs.some((b) => b.test(e[0]))); return { r: mrange, y: bs[0].k.slice(0, 4), n: new Set(ev.map((e) => e[2])).size, k: ev.length }; };
 function monthsBody(range) {
   const rows = bins(range);
   const max = Math.max(1, ...rows.map((r) => r.a[0] + r.a[1] + r.a[2]));
@@ -2897,7 +2899,7 @@ function monthsBody(range) {
 function monthsHTML() {
   const seg = `<div class="seg" role="group" aria-label="${esc(L("rng_label"))}">${["all", "y2", "m3"].map((r) => `<button type="button" data-rng="${r}" aria-pressed="${mrange === r}">${esc(L("rng")[r])}</button>`).join("")}</div>`;
   const keys = L("mo_types").map((t, j) => `<span class="s${j + 2}"><i></i>${esc(t)}</span>`).join("");
-  return fig({ id: "fig-months", say: { n: new Set(D.events.map((e) => e[2])).size, k: D.events.length }, h: "h3", scope: L("sc_all")(D.chain_count), title: L("mo_title2"), sub: `<span id="mo-sub">${esc(L("mo_note2")(D.chain_count, mrange))}</span>` + info(L("mo_fine"), L("mo_title2")) + `${lang === "zh" ? "" : " "}<span class="mo-from">${esc(L("mo_from"))}</span>`, csv: "chart-milestones-month.csv", src: SRC_CHAINS, tools: seg,
+  return fig({ id: "fig-months", say: moSay(), h: "h3", scope: L("sc_all")(D.chain_count), title: L("mo_title2"), sub: `<span id="mo-sub">${esc(L("mo_note2")(D.chain_count, mrange))}</span>` + info(L("mo_fine"), L("mo_title2")) + `${lang === "zh" ? "" : " "}<span class="mo-from">${esc(L("mo_from"))}</span>`, csv: "chart-milestones-month.csv", src: SRC_CHAINS, tools: seg,
     body: `<div id="mbody">${monthsBody(mrange)}</div><div class="keys">${keys}</div>` });
 }
 /* the same dates by year: one bar per year for the chains added that year (native and upgraded stacked), the running
@@ -4046,7 +4048,7 @@ function stepBody(c, r) {
   /* a chain that began with these signatures: its launch day and where that is written; which signature is the next section's matter */
   const bare = r.since && ["genesis", "relaunch"].includes(r.since) && c.stage === 5;
   if (bare) return `<b class="wy-here">${esc(L("st_now"))}</b> <span class="wy-d">${esc(d)}</span> ${stepSrcs(r.parts)}${own}`;
-  return `<b class="wy-here">${esc(L("st_now"))}</b> ${r.date && !r.since ? day(d) : `<span class="wy-d">${term(esc(d), r.date ? DF.th_since : L("since_missing"), d)}</span>`}${r.since && c.since ? dagger(c.since.grade) : ""} ${esc(r.parts.map((p) => T(p)).join(sp))}${sp}${stepSrcs(r.parts)}${own}`;
+  return `<b class="wy-here">${esc(L("st_now"))}</b> ${r.date && !r.since ? day(d) : `<span class="wy-d">${term(esc(d), r.date ? DF.th_since : L("since_missing"), d)}</span>`}${r.since && c.since ? dagger(c.since.grade) : ""} ${esc(r.parts.map((p) => T(p)).filter(Boolean).join(sp))}${sp}${stepSrcs(r.parts)}${own}`;
 }
 const stepName = (r, c) => (r.k === "none" ? (r.native ? L(c && c.gen_open ? "st_open_n" : "st_native_n") : r.lv.length > 1 ? L("st_before") : stageName(r.lv[0])) : r.k === "later" && r.lv.length > 1 ? L("st_later") : stageName(r.lv[0]));
 const stepLi = (r, c) => { const s = r.lv[0], past = r.k === "none" && !r.native && !r.say /* a step with a sentence of its own was skipped (TRON, Kaspa: no proposal merged), so it has no tick */, tick = (r.k === "done" && !r.open) || past, word = tick ? L("st_done") : r.k === "next" ? L("st_next") : "";
@@ -5704,8 +5706,8 @@ function scatterCount(p, mode) {
 }
 /* the same in share.py scatter_facts: the picture and the link of the group picked (0.7.60) */
 const scatterFacts = (mode) => ({ t: "scatter", n: D.scatter.groups[mode].drawn, ...(mode === "main" ? { m: "main" } : {}), pts: scatterPoints(mode).map((p) => ({ id: p.id, name: p.name, fam: p.family, pk: p.pk, sig: p.sig, n: scatterCount(p, mode), ids: (mode === "main" ? ["mainnet"] : ["mainnet", "verify", "proposal", "testnet"]).flatMap((k) => p.chains[k]) })) });
-const scatterShare = (mode, card, fam) => { const path = `designers/share/sizes${mode === "all" ? "-all" : ""}/`, f = scatterFacts(mode), url = D.site_url + path + (fam ? `?family=${fam}` : "");
-  return { id: "sig-sizes", ico: L("share") + CO() + L("sz_h"), say: PQSay.of(f).post, url, date: D.asof, ...(card ? { card: ogOf(url), imageError: true } : { job: { kind: "scatter", size: "og", path, ...byDay(), f } }), fn: `post-quantum-signature-sizes${mode === "all" ? "-all" : ""}${lang === "zh" ? "-zh" : ""}` }; };
+const scatterShare = (mode, card, fam, dot) => { const path = `designers/share/sizes${mode === "all" ? "-all" : ""}/`, f = { ...scatterFacts(mode), ...(fam ? { on: fam } : {}) }, q = [["family", fam], ["point", dot]].filter((x) => x[1]).map((x) => x.join("=")).join("&"), url = D.site_url + path + (q ? "?" + q : "");
+  return { id: "sig-sizes", ico: L("share") + CO() + L("sz_h"), say: PQSay.of(f).post, url, date: D.asof, ...(card ? { card: ogOf(url), imageError: true } : { job: { kind: "scatter", size: "og", path, ...byDay(), f } }), fn: `post-quantum-signature-sizes${mode === "all" ? "-all" : ""}${fam ? "-" + fam : ""}${lang === "zh" ? "-zh" : ""}` }; };
 const scatterPoints = (mode) => D.scatter.points.filter((p) => scatterCount(p, mode) > 0 || p.ref || p.family === "classical");
 /* 0.7.25: the picker's points grouped by family (the legend's order and words), by name inside each */
 const scatterChoices = (mode, family = "") => { const ps = scatterPoints(mode).filter((p) => !family || p.family === family);
@@ -5930,7 +5932,7 @@ function bindScatter() {
   };
   if (phone() && !location.hash.startsWith("#v?")) render("");
   VSTEP.bind("sizes", "main", restore);
-  SHARE_LIVE["sh-sig-sizes"] = () => scatterShare(mode, false, fam);
+  SHARE_LIVE["sh-sig-sizes"] = () => scatterShare(mode, false, fam, locked);
   if ((VSTEP.get("sizes") || fam) && !locked) showAt(document.getElementById("sig-sizes")); /* a link to the group "All", or to a family, opens at the chart */
   /* B5: a link to one dot (#v?point=…) opens at the chart, its card open, not at the top of the page */
   /* 0.7.26 (独立验收 #3): kept in place while the page settles (fonts, lazily drawn sections above), until the reader scrolls or
@@ -6769,7 +6771,7 @@ function glossify(root) {
 const PLACE = (() => {
   const P = { pending: null, extra: () => ({}), restore: () => {}, ready: () => {} };
   if (PRE) return P;
-  const KEY = "pq-place", LKEY = "pq-place-lang", MAX = 40;
+  const KEY = "pq-place", LKEY = "pq-place-lang", BASE = "pq-base", MAX = 40;
   const here = () => location.pathname + (location.hash || window.PQ_HASH || "");
   const get = (k) => { try { return JSON.parse(sessionStorage.getItem(k) || "null"); } catch (e) { return null; } };
   const set = (k, v) => { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked or full: the place is not kept */ } };
@@ -6917,7 +6919,7 @@ const PLACE = (() => {
     if (a.getAttribute("href").startsWith("#") || (a.hash && a.pathname === location.pathname)) hop(); } }, true);
   window.addEventListener("pagehide", () => { clearTimeout(st); save(here()); });
   /* back from the browser's memory nothing is loaded again, so the part above that puts the place back does not run */
-  window.addEventListener("pageshow", (e) => { if (!e.persisted) return; clearTimeout(st); const r = (get(KEY) || {})[here()]; if (r) P.restore({ y: r.y, f: r.f, a: r.a || [] }, true); });
+  window.addEventListener("pageshow", (e) => { if (!e.persisted) return; clearTimeout(st); { const s = history.state, b = s && s.pqb && !s.pqv && (get(BASE) || {})[s.pqb]; if (b && b.path === location.pathname) { location.reload(); return; } } /* left through the language switch: opened anew, as it was left (page.html) */ const r = (get(KEY) || {})[here()]; if (r) P.restore({ y: r.y, f: r.f, a: r.a || [] }, true); });
   /* 0.7.43: whether the page before this one is a page of ours (the swipe back goes there; opened from elsewhere it goes to the list). Kept per address, as the
      language switch stands in for the entry it replaces: opened from a search engine and switched, the page before is still the search engine's */
   { const IN = "pq-in", all = get(IN) || {}, l = get("pq-in-lang"), k = location.pathname; del("pq-in-lang");
@@ -6925,12 +6927,15 @@ const PLACE = (() => {
     if (!nav || nav.type === "navigate" || !(k in all)) { delete all[k]; all[k] = l && l.to === k && Date.now() - l.at < 60000 ? l.v : r ? 1 : 0; const ks = Object.keys(all); ks.slice(0, Math.max(0, ks.length - MAX)).forEach((x) => delete all[x]); set(IN, all); }
     P.inside = () => history.length > 1 && !!(get(IN) || all)[k]; }
   /* the language switch: the other page reads the anchors once it has been drawn */
-  P.handOver = (to) => { set(LKEY, { to, at: Date.now(), rec: now(D.page === "home") }); set("pq-in-lang", { to, at: Date.now(), v: P.inside() ? 1 : 0 }); if (history.state && history.state.pqv) set("pq-view-lang", { to, at: Date.now() }); };
+  P.handOver = (to) => { set(LKEY, { to, at: Date.now(), rec: now(D.page === "home") }); set("pq-in-lang", { to, at: Date.now(), v: P.inside() ? 1 : 0 }); const hs = history.state; if (!hs || !hs.pqv) return; set("pq-view-lang", { to, at: Date.now(), b: hs.pqb });
+    /* 0.7.60: the switch stands in for the entry of the choices, so Back from the other language opened the page as it was before them. The entry before (pqb)
+       is told what the page looked like when it was left, and opens like that (the script in the page's head); switched back again, it is forgotten */
+    if (hs.pqb) { const all = get(BASE) || {}; if (all[hs.pqb]) delete all[hs.pqb]; else all[hs.pqb] = { path: location.pathname, url: location.pathname + location.search + location.hash }; const ks = Object.keys(all); ks.slice(0, Math.max(0, ks.length - MAX)).forEach((x) => delete all[x]); set(BASE, all); } };
   /* the page the switch opened is the same page with the same choices: it stands for that entry (a choice made on it replaces, as it did) */
-  { const v = get("pq-view-lang"); if (v) { del("pq-view-lang"); if (v.to === location.pathname && Date.now() - v.at < 60000 && !(history.state && history.state.pqv)) try { history.replaceState({ pqv: 1 }, "", location.href); } catch (e) { /* refused */ } } }
+  { const v = get("pq-view-lang"); if (v) { del("pq-view-lang"); if (v.to === location.pathname && Date.now() - v.at < 60000 && !(history.state && history.state.pqv)) try { history.replaceState({ pqv: 1, ...(v.b ? { pqb: v.b } : {}) }, "", location.href); } catch (e) { /* refused */ } } }
   /* the first choice on a page, one new entry in its history (setURL): the place being left is saved under its address first, so Back finds it */
   P.snap = () => now();
-  P.push = (u, rec) => { clearTimeout(st); save(here(), rec); history.pushState({ pqv: 1 }, "", u); last = here(); };
+  P.push = (u, rec) => { clearTimeout(st); save(here(), rec); const b = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); history.replaceState({ ...(history.state || {}), pqb: b }, "", location.href); history.pushState({ pqv: 1, pqb: b }, "", u); last = here(); };
   /* Back or Forward inside the page (between #… addresses): the browser no longer scrolls, so the saved place is put back;
      the place being left is saved first (the browser has not moved yet) */
   window.addEventListener("hashchange", () => { last = here(); left = null; });

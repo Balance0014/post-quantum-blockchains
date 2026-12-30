@@ -250,8 +250,8 @@
  },
  "zcash": {
   "stage": 4,
-  "en": "It covers coins on a new quantum-resistant address; the Zkool and Zodl wallets support these.",
-  "zh": "只管新的抗量子地址上的币；Zkool 和 Zodl 钱包支持这种地址。",
+  "en": "It covers coins on a new quantum-resistant address, where amounts are public. The Zkool and Zodl wallets support it.",
+  "zh": "只管新的抗量子地址上的币，转过去后金额公开；Zkool 和 Zodl 钱包支持。",
   "src": "four.today"
  },
  "mantle": {
@@ -305,5 +305,25 @@
   "en": "It works through an account script, not a new account type.",
   "zh": "用法是给账户装一段脚本，不是新的账户类型。",
   "src": "hold.today"
+ },
+ "raqcoin": {
+  "stage": 5,
+  "en": "",
+  "zh": "",
+  "src": "hold.today",
+  "hook": {
+   "en": "Raqcoin's new keys are quantum-resistant by default.",
+   "zh": "Raqcoin 的新密钥默认用抗量子签名。"
+  }
+ },
+ "cellframe": {
+  "stage": 5,
+  "en": "",
+  "zh": "",
+  "src": "hold.today",
+  "hook": {
+   "en": "CELL on Cellframe's own chain has quantum-resistant signatures by default; CELL on Ethereum and BNB Chain does not.",
+   "zh": "Cellframe 自己链上的 CELL 默认用抗量子签名；以太坊和 BNB Chain 上的 CELL 不是。"
+  }
  }
 }

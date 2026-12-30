@@ -182,6 +182,8 @@ def rows_of(c, rec, native, basis_src, today):
                  'parts': parts or [{l: own.get(l) or undated(c['stage_basis'][l], d, l) for l in ('en', 'zh')} | (
                      {'url': day_src, 'label': None} if day_src and own.get('zh') else {'url': basis_src, 'label': (c.get('basis_cite') or {}).get('label')})],
                  **({'day_url': day_src} if day_src and not own.get('zh') else {})})
+    # 0.7.60: a sentence that tells several things cites each: the others follow the first source, by name
+    rows[-1]['parts'] += [{'en': '', 'zh': '', 'url': x['url'], 'label': {l: x[l] for l in ('en', 'zh')}} for x in own.get('src') or []]
     if s < 5:
         at = {}
         for t in targets_of(rec, today):
@@ -219,6 +221,18 @@ def day_errors(c, now):
     return []
 
 
+def dated(t, lang):
+    """The ways a sentence can give a target's date: its own words, the day, or its month, quarter or half."""
+    d = t.get('date') or ''
+    y, m = d[:4], d[5:7]
+    if not DATE.match(d) or not m:  # a year alone is too common a word to tell by
+        return []
+    if m[0] in 'QH':
+        n = int(m[1])
+        return [f'{m} {y}'] if lang == 'en' else [f'{y} 年第{"一二三四"[n - 1]}季度' if m[0] == 'Q' else f'{y} 年{"上下"[n - 1]}半年']
+    return [f'{calendar.month_name[int(m)]} {y}'] if lang == 'en' else [f'{y} 年 {int(m)} 月', d[:7] + '-']
+
+
 def errors(doc, chains):
     """What is wrong with data/steps.json, as sentences; `chains` is the list of data/chains.json."""
     by, out = {c['id']: c for c in chains}, []
@@ -238,13 +252,20 @@ def errors(doc, chains):
         for lv, p in (r.get('undated') or {}).items():
             if not (lv.isdigit() and 1 <= int(lv) < c['stage'] and both(p)) or lv in (r.get('path') or {}):
                 out.append(f'{cid}.undated.{lv}: a sentence in both languages for a step passed that has no day')
-        if 'now' in r and not (set(r['now']) <= {'date', 'url', 'en', 'zh'} and ('en' in r['now']) == ('zh' in r['now']) and r['now']):
+        if 'now' in r and not (set(r['now']) <= {'date', 'url', 'en', 'zh', 'src'} and ('en' in r['now']) == ('zh' in r['now']) and r['now']):
             out.append(f'{cid}.now: a date, a sentence in both languages, or both; url is the record of that day')
         for k, o in [('now', r.get('now') or {}), *(r.get('path') or {}).items()]:  # the page writes the day in front of the sentence
             y, m = (o.get('date') or '').split('-')[:2] if (o.get('date') or '').count('-') else ('', '')
             if m and (f'{y} 年 {int(m)} 月' in (o.get('zh') or '') or f' in {calendar.month_name[int(m)]} {y}' in (o.get('en') or '')):
                 out.append(f'{cid}.{k}: the sentence says {y}-{m} again; the page already writes the day in front of it')
         out += [f'{cid}.now: {x}' for x in day_errors(c, r.get('now') or {})]
+        now, on_file = r.get('now') or {}, json.dumps([c, r.get('targets')], ensure_ascii=False)
+        if 'src' in now and not (both(now) and now['src'] and all(both(x) and f'"{x.get("url")}"' in on_file for x in now['src'])):
+            out.append(f'{cid}.now.src: the further sources of a sentence of its own, each with a name in both languages and an address this chain already cites')
+        shown = {now.get('url') or (c.get('basis_cite') or {}).get('url'), *(x.get('url') for x in now.get('src') or [])}
+        for t in r.get('targets') or []:  # 0.7.60: the day's record cannot carry a date set elsewhere
+            if both(now) and any(w in now[l] for l in ('en', 'zh') for w in dated(t, l)) and t['url'] not in shown:
+                out.append(f'{cid}.now: the sentence gives the date {t["date"]}, whose source is not beside it: add it to now.src ({t["url"]})')
         if 'need' in r and not both(r['need']):
             out.append(f'{cid}.need: both languages')
         if 'need' in r and len(r['need']['zh']) > 40:
@@ -380,5 +401,5 @@ if __name__ == '__main__':
     for v in B.site_views()[4]:
         for r in v['steps']:
             print('\t'.join([v['id'], str(v['stage']), r['k'], ','.join(map(str, r['lv'])), str(r.get('date') or ''),
-                             ' / '.join(p['zh'] for p in r.get('parts') or []) or r.get('zh') or (r.get('need') or {}).get('zh') or '',
-                             ' / '.join(p['en'] for p in r.get('parts') or []) or r.get('en') or (r.get('need') or {}).get('en') or '']))
+                             ' / '.join(p['zh'] for p in r.get('parts') or [] if p['zh']) or r.get('zh') or (r.get('need') or {}).get('zh') or '',
+                             ' / '.join(p['en'] for p in r.get('parts') or [] if p['en']) or r.get('en') or (r.get('need') or {}).get('en') or '']))

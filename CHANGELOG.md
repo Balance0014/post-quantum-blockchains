@@ -23,6 +23,9 @@ Topics read like articles, and a chart leaves the site as you see it. No chain's
 - The link button beside a heading no longer clears the filters and the order from the address.
 - Share has a button "Make an image", the name of the page it opens; it said "Progress board". In Chinese the attention picture counts in 万, as the page does.
 - The data page in Chinese links the same llms.txt in both places.
+- Present step: a sentence that tells several things links a source for each (Bitcoin, BNB Chain, Kaspa, Cronos, Zcash and six more).
+- Share texts say the condition with the fact: Cellframe (its own chain only), Zcash (amounts are public), Raqcoin (new keys) and the Ethereum layer 2s (six named networks, and Starknet).
+- After a change of language, Back opens the page as it was left.
 
 ## 0.7.59 — December 30, 2026
 
