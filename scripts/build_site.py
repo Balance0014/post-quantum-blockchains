@@ -1560,7 +1560,7 @@ def chain_card(app_html, where):
     stop = lambda x: x + ('' if re.search(r'[.!?。！？]$', x) else '。' if zh else '.')
     # the day stands before its sentence as a mark of its own; read as one text it needs a colon
     colon = lambda x: re.sub(r'<span class="wy-d">(?:<span class="term[^>]*>)?([^<]*)(?:</span>)?</span>(?=\s*[^\s<])', lambda m: m[1] + ('：' if zh else ':'),
-                             re.sub(r'<span class="nb-w">([^<]*)</span>', r'\1', x), count=1)
+                             re.sub(r'<span class="nb-w(?: dy)?">([^<]*)</span>', r'\1', x), count=1)
     lines = lambda x: ('' if zh else ' ').join(stop(clean(y)) for y in re.findall(r'<p class="wy-t">(.*?)</p>', x, re.S) or [x])  # two target days, two sentences
     tidy = lambda x: re.sub(r'：\s+', '：', x)
     # a cell of several lines is several sentences; its line of sources is links (0.7.63: "No audit found The project's page says ..." was one)

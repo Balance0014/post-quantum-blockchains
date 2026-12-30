@@ -56,7 +56,7 @@ const isoDates = (s, f) => s.replace(ISO_DAY, (_, pre, d) => pre + f(d));
 const HYPHENATED = /(^|[^\w\-./])([A-Za-z0-9]+(?:[-\u2013][A-Za-z0-9]+)+)(?![\w\-/]|\.\w)/g;
 const hyphenated = (s, f) => s.replace(HYPHENATED, (_, pre, w) => pre + f(w));
 /* 0.7.63: a table's cell that is a day and nothing else stays on one line: "2026-12-" stood over "27" in thirteen rows */
-const dayCell = (t) => esc(t).replace(/^(?:\d{4}-\d\d-\d\d|\d{1,2} [A-Z][a-z]{2} \d{4})$/, '<span class="nb-w">$&</span>');
+const dayCell = (t) => esc(t).replace(/^(?:\d{4}-\d\d-\d\d|\d{1,2} [A-Z][a-z]{2} \d{4})$/, '<span class="nb-w dy">$&</span>');
 /* a string cut after each mark (the mark stays at the end of its piece); no empty pieces */
 const splitAfter = (s, mark) => s.split(mark).map((x, i, a) => (i < a.length - 1 ? x + mark : x)).filter(Boolean);
 /* the verdict cut after each "；" and at a ". " before a digit (the full stop stays, the space goes) */
@@ -99,7 +99,8 @@ const zhKeep = (h) => window.PQ.lang !== "zh" ? h : h.split(ZH_KEEP_SKIP).map((x
   .replace(new RegExp(`([\\d%])(</(?:a|b|strong|span|em)>) (?=[${ZH_CJK}])`, "g"), "$1$2\u00a0")
   .replace(new RegExp(`([${ZH_CJK}]) (<(?:a|b|strong|span|em)\\b[^>]*>\\d)`, "g"), "$1\u00a0$2")).join("")
   /* the same at the edge of a code element (its inside is left as it is): 写成 <code>1 / 3 / 5</code> */
-  .replace(new RegExp(`([${ZH_CJK}]) (<code\\b[^>]*>\\d)`, "g"), "$1\u00a0$2").replace(new RegExp(`(\\d</code>) (?=[${ZH_CJK}])`, "g"), "$1\u00a0");
+  .replace(new RegExp(`([${ZH_CJK}]) (<code\\b[^>]*>\\d)`, "g"), "$1\u00a0$2").replace(new RegExp(`(\\d</code>) (?=[${ZH_CJK}])`, "g"), "$1\u00a0")
+  .replace(/<span class="nb-w">(\d{4}-\d\d-\d\d)<\/span>/g, '<span class="nb-w dy">$1</span>'); /* a day has room on any screen: the narrowest, where nothing else holds its line, broke 40 of them (0.7.63) */
 const oneDateStyle = (h) => h.split(/(<(script|style|code|pre|textarea|blockquote)\b[\s\S]*?<\/\2>|<[^>]*>)/).map((x, i) => (i % 3 === 1 ? tagDates(x) : i % 3 === 2 ? ""
   : window.PQ.lang === "en" ? isoDates(x, fmtDate)
   : x.replace(/(\d{4}) ?年 ?(\d{1,2}) ?月 ?(\d{1,2}) ?日 ?(?=([\u4e00-\u9fff0-9A-Za-z])?)/g, (_, y, m, d, nx) => `${y}-${m.padStart(2, "0")}-${d.padStart(2, "0")}${nx ? " " : ""}`))).join("");
@@ -2237,7 +2238,7 @@ function progCell(c) {
   if (!l) return `<div class="latest"><span class="x na">${esc(L("prog_none"))}</span></div>`;
   const x = offName(lead(l), c), tech = T(l); /* 0.7.33: the row names the chain already */
   /* the newest timeline row (our own checks excepted); one that is not counted as progress turns the whole cell grey and says so */
-  return `<div class="latest${l.np ? " np" : ""}"><span class="dl">${esc(dayLine(c, l))}</span><span class="d">${esc(fmtDate(l.date))}</span><span class="x" title="${esc(tech)}">${esc(x)}</span></div>`;
+  return `<div class="latest${l.np ? " np" : ""}"><span class="dl">${esc(dayLine(c, l))}</span><span class="d">${esc(fmtDate(l.date))}</span> <span class="x" title="${esc(tech)}">${esc(x)}</span></div>`;
 }
 /* the list shows the first rows, then a "show all" button (no-JS pages list everything) */
 const GROUP_FIRST = 8, GROUP_FIRST_M = 6; /* rows each group shows before "Show all" (desktop, phone) */
@@ -4289,7 +4290,7 @@ function renderChain() {
     ${/* data-live: read by a machine every day; it moves without the page's content changing (scripts/page_dates.py) */ kv(L("d_net"), `<span class="kv-stack" data-live><span class="dot ${b.status}" style="margin-right:7px"></span>${statusTerm(b.status, c)}<br>${blockHTML(c)}</span>`, DF.th_net)}
 </div>`;
   const talked = (c.x_talk || []).reduce((a, t) => (t.checked > a ? t.checked : a), "");
-  const meta = [D.wpage ? pendBadge(c.stage) : badgeTerm(c.stage), newTag(c), `<span class="chk">${term(esc(L("an_chk")(fmtDate(D.ans.d))), L("checked_each")(fmtDate(c.reviewed), fmtDate(c.checked), fmtDate(D.mcap_date), talked && fmtDate(talked), c.econ && c.econ.checked && fmtDate(c.econ.checked)), L("e_reviewed"))}</span>`].filter(Boolean).join("");
+  const meta = [D.wpage ? pendBadge(c.stage) : badgeTerm(c.stage), newTag(c), `<span class="chk">${term(`<span>${esc(L("an_chk")(fmtDate(D.ans.d)))}</span>`, L("checked_each")(fmtDate(c.reviewed), fmtDate(c.checked), fmtDate(D.mcap_date), talked && fmtDate(talked), c.econ && c.econ.checked && fmtDate(c.econ.checked)), L("e_reviewed"))}</span>`].filter(Boolean).join("");
   const box = nextBox(c);
   const toc = [["ha-plan", "st_toc"], ...(c.use ? [["ha-use", "us_h"]] : []), ["ha-sig", "st_sig"], ...(c.parts ? [["ha-parts", "pt_h"]] : []), ...(box ? [["ha-next", "st_nexth"]] : []), ...(prog ? [["d-prog", "d_prog_h"]] : []), ...(c.xc ? [["d-x", "xt_h_comm"]] : []), ...(watch ? [["d-note", "nt_h"]] : []), ["d-ev", "d_ev_h"], ["d-bg", "d_bg_h"]];
   put("app", () => dgKey(`<div class="page">

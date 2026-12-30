@@ -25,7 +25,7 @@ import validate as V  # noqa: E402
 
 def visible(page):
     page = page.split('window.PQ=')[0]
-    page = re.sub(r'<span class="nb-w">([^<]*)</span>', r'\1', page)
+    page = re.sub(r'<span class="nb-w(?: dy)?">([^<]*)</span>', r'\1', page)
     page = re.sub(r'<(\w+)\b[^>]*\blang="en"[^>]*>[^<]*</\1>', '', page)  # 0.7.54: an English document's own title, marked as English
     page = re.sub(r'<div class="sp-l"><pre class="mono">.*?</pre>', '', page, flags=re.S)
     return html.unescape(re.sub(r'<[^>]+>', '\n', re.sub(r'<(script|style)\b.*?</\1>', '', page, flags=re.S)))

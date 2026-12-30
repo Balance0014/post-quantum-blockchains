@@ -57,11 +57,11 @@ class Words(HTMLParser):
         if tag == 'wbr':
             return
         a = dict(attrs)
-        self.on = self.on and tag == 'span' and a.get('class') in ('nb-w', 'nb-l')
+        self.on = self.on and tag == 'span' and a.get('class') in ('nb-w', 'nb-w dy', 'nb-l')
         if tag in VOID:
             return
         off = tag in NOT_TEXT or bool(SKIP & set((a.get('class') or '').split())) or a.get('data-ref') in SKIP_REF or a.get('id') in SKIP_ID or 'data-live' in a
-        self.stack.append((tag, off, tag == 'span' and a.get('class') in ('nb-w', 'nb-l')))
+        self.stack.append((tag, off, tag == 'span' and a.get('class') in ('nb-w', 'nb-w dy', 'nb-l')))
         self.off += off
         self.main += tag == 'main'
 
