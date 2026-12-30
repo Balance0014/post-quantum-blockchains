@@ -1,5 +1,5 @@
 {
- "about": "Interface and data wording replaced in 0.7.3 and later (the word list). scripts/validate.py fails when one of these comes back in an interface string (scripts/site/app.js and the other scripts) or in a data text. \"exact\" matches a whole string only, for short words that also occur inside ordinary sentences; \"contains\" matches anywhere in a string. Words that are still in use (Stage, Research, Proposal, Testnet, Network, Default and the like) are not listed.",
+ "about": "Interface and data wording replaced in 0.7.3 and later (the word list). scripts/validate.py fails when one of these comes back in an interface string (scripts/site/app.js and the other scripts) or in a data text. \"exact\" matches a whole string only, for short words that also occur inside ordinary sentences; \"contains\" matches anywhere in a string; with \"page\": true it is also looked for in the text of every built page, because a page puts some sentences together from pieces. \"page\" is a regular expression looked for in the built pages only (tests/test_wording.py). Words that are still in use (Stage, Research, Proposal, Testnet, Network, Default and the like) are not listed.",
  "terms": [
   {
    "term": "Nothing public",
@@ -89,12 +89,12 @@
   {
    "term": "No classical keys",
    "match": "exact",
-   "now": "Not needed (native)"
+   "now": "Not needed (post-quantum from the start)"
   },
   {
    "term": "Migration: unknown",
    "match": "exact",
-   "now": "Migration: unclear"
+   "now": "No clear way yet"
   },
   {
    "term": "Security level",
@@ -364,17 +364,17 @@
   {
    "term": "无传统密钥",
    "match": "exact",
-   "now": "无需迁移（原生）"
+   "now": "不用换（一开始就是抗量子的）"
   },
   {
    "term": "迁移：尚无公开办法",
    "match": "exact",
-   "now": "迁移：暂无公开方案"
+   "now": "还没有公开的办法"
   },
   {
    "term": "迁移：不明",
    "match": "exact",
-   "now": "迁移：尚不明确"
+   "now": "还没有明确的办法"
   },
   {
    "term": "NIST 选定、未定稿",
@@ -885,6 +885,392 @@
    "term": "usable now",
    "match": "contains",
    "now": "offer post-quantum signatures on mainnet (some of these chains have no confirmed tool)"
+  },
+  {
+   "term": "抗量子功能要链在运行才有意义",
+   "match": "contains",
+   "now": "整句不写",
+   "page": true
+  },
+  {
+   "term": "Post-quantum features only matter while the chain is running",
+   "match": "contains",
+   "now": "no line at all",
+   "page": true
+  },
+  {
+   "term": "仅为说法",
+   "match": "contains",
+   "now": "他们自己说的，不等于已经做到",
+   "page": true
+  },
+  {
+   "term": "Claims. Not counted in the stage",
+   "match": "contains",
+   "now": "What they say themselves. It does not mean it is live.",
+   "page": true
+  },
+  {
+   "term": "Claims. Only the project's own roadmap counts",
+   "match": "contains",
+   "now": "What they say themselves. It does not mean it is live.",
+   "page": true
+  },
+  {
+   "term": "本帖核对",
+   "match": "contains",
+   "now": "原帖 ↗",
+   "page": true
+  },
+  {
+   "term": "X 帖核对",
+   "match": "contains",
+   "now": "原帖 ↗",
+   "page": true
+  },
+  {
+   "term": "X 帖多数在",
+   "match": "contains",
+   "now": "原帖 ↗",
+   "page": true
+  },
+  {
+   "term": "this post checked",
+   "match": "contains",
+   "now": "Post ↗",
+   "page": true
+  },
+  {
+   "term": "X post checked",
+   "match": "contains",
+   "now": "Post ↗",
+   "page": true
+  },
+  {
+   "term": "X posts mostly checked",
+   "match": "contains",
+   "now": "Post ↗",
+   "page": true
+  },
+  {
+   "term": "核对时发现的限制",
+   "match": "contains",
+   "now": "要留意的",
+   "page": true
+  },
+  {
+   "term": "Caveats we found",
+   "match": "contains",
+   "now": "Good to know",
+   "page": true
+  },
+  {
+   "term": "查过，未找到",
+   "match": "contains",
+   "now": "这些地方都没有项目方的抗量子计划（只在阶段 0）",
+   "page": true
+  },
+  {
+   "term": "查过、没有相关",
+   "match": "contains",
+   "now": "这些地方都没有项目方的抗量子计划（只在阶段 0）",
+   "page": true
+  },
+  {
+   "term": "查过的地方",
+   "match": "contains",
+   "now": "只列名字和链接",
+   "page": true
+  },
+  {
+   "term": "Searched, nothing found",
+   "match": "contains",
+   "now": "No post-quantum plan from the team in any of these places (stage 0 only)",
+   "page": true
+  },
+  {
+   "term": "looked at and found nothing in",
+   "match": "contains",
+   "now": "No post-quantum plan from the team in any of these places (stage 0 only)",
+   "page": true
+  },
+  {
+   "term": "有一样就算",
+   "match": "contains",
+   "now": "公开的抗量子计划",
+   "page": true
+  },
+  {
+   "term": "any one of them counts",
+   "match": "contains",
+   "now": "A public post-quantum plan",
+   "page": true
+  },
+  {
+   "term": "还需把抗量子提案",
+   "match": "contains",
+   "now": "抗量子提案被收进提案库",
+   "page": true
+  },
+  {
+   "term": "（合约账户的演示不算）",
+   "match": "contains",
+   "now": "只写要做到的那件事",
+   "page": true
+  },
+  {
+   "term": "smart-account demos do not count",
+   "match": "contains",
+   "now": "the one thing that is missing",
+   "page": true
+  },
+  {
+   "term": "项目方没有公布抗量子计划",
+   "match": "contains",
+   "now": "整句不写",
+   "page": true
+  },
+  {
+   "term": "the team has published no post-quantum plan",
+   "match": "contains",
+   "now": "no line at all",
+   "page": true
+  },
+  {
+   "term": "同一次查询读取",
+   "match": "contains",
+   "now": "市值第 16（CoinGecko）",
+   "page": true
+  },
+  {
+   "term": "read in the same check",
+   "match": "contains",
+   "now": "#16 by market cap (CoinGecko)",
+   "page": true
+  },
+  {
+   "term": "不算里程碑",
+   "match": "contains",
+   "now": "提案 · 未合并",
+   "page": true
+  },
+  {
+   "term": "ot counted as a milestone",
+   "match": "contains",
+   "now": "Proposal · Draft",
+   "page": true
+  },
+  {
+   "term": "not counted as milestones",
+   "match": "contains",
+   "now": "plans, research and drafts not merged yet",
+   "page": true
+  },
+  {
+   "term": "不是独立来源",
+   "match": "contains",
+   "now": "区块数据取自项目自己的节点或浏览器",
+   "page": true
+  },
+  {
+   "term": "not an independent one",
+   "match": "contains",
+   "now": "Block data is read from the project's own node or explorer",
+   "page": true
+  },
+  {
+   "term": "区块数据只有一个来源",
+   "match": "contains",
+   "now": "区块数据只在一处能查到",
+   "page": true
+  },
+  {
+   "term": "Block data from a single source",
+   "match": "contains",
+   "now": "Block data can be checked in only one place",
+   "page": true
+  },
+  {
+   "term": "阶段 0 只反映公开信息",
+   "match": "contains",
+   "now": "整句不写",
+   "page": true
+  },
+  {
+   "term": "tage 0 rating reflects only what is public",
+   "match": "contains",
+   "now": "no line at all",
+   "page": true
+  },
+  {
+   "term": "没有帖谈到它和量子",
+   "match": "contains",
+   "now": "提到它的帖有 390 条，没有一条谈到量子",
+   "page": true
+  },
+  {
+   "term": "No post about it and quantum",
+   "match": "contains",
+   "now": "none was about quantum",
+   "page": true
+  },
+  {
+   "term": "无需迁移（原生）",
+   "match": "contains",
+   "now": "不用换（一开始就是抗量子的）",
+   "page": true
+  },
+  {
+   "term": "迁移：可用",
+   "match": "contains",
+   "now": "能换了",
+   "page": true
+  },
+  {
+   "term": "迁移：已提案",
+   "match": "contains",
+   "now": "还在计划，现在不能换",
+   "page": true
+  },
+  {
+   "term": "迁移：仅测试网",
+   "match": "contains",
+   "now": "只能在测试网上换",
+   "page": true
+  },
+  {
+   "term": "迁移：暂无公开方案",
+   "match": "contains",
+   "now": "还没有公开的办法",
+   "page": true
+  },
+  {
+   "term": "迁移：尚不明确",
+   "match": "contains",
+   "now": "还没有明确的办法",
+   "page": true
+  },
+  {
+   "term": "Not needed (native)",
+   "match": "contains",
+   "now": "Not needed (post-quantum from the start)",
+   "page": true
+  },
+  {
+   "term": "Migration: available",
+   "match": "contains",
+   "now": "Possible now",
+   "page": true
+  },
+  {
+   "term": "Migration: proposed",
+   "match": "contains",
+   "now": "Planned, not possible yet",
+   "page": true
+  },
+  {
+   "term": "Migration: testnet only",
+   "match": "contains",
+   "now": "Only on a testnet",
+   "page": true
+  },
+  {
+   "term": "Migration: none published",
+   "match": "contains",
+   "now": "No published way yet",
+   "page": true
+  },
+  {
+   "term": "Migration: unclear",
+   "match": "contains",
+   "now": "No clear way yet",
+   "page": true
+  },
+  {
+   "term": "对照原文逐字核对",
+   "match": "contains",
+   "now": "整句不写",
+   "page": true
+  },
+  {
+   "term": "Every quote checked word for word",
+   "match": "contains",
+   "now": "no line at all",
+   "page": true
+  },
+  {
+   "term": "对照 NIST 页面核对",
+   "match": "contains",
+   "now": "整句不写",
+   "page": true
+  },
+  {
+   "term": "Checked against NIST's pages on",
+   "match": "contains",
+   "now": "no line at all",
+   "page": true
+  },
+  {
+   "term": "我们核对过的发言",
+   "match": "contains",
+   "now": "项目方和研究者的发言",
+   "page": true
+  },
+  {
+   "term": "Posts we checked",
+   "match": "contains",
+   "now": "Posts by teams and researchers",
+   "page": true
+  },
+  {
+   "term": "现在在这\\s*\\d{4}-\\d\\d-\\d\\d 核对",
+   "match": "page",
+   "now": "一句话，查的日子放在句末括号里"
+  },
+  {
+   "term": "Here now\\s*checked \\d",
+   "match": "page",
+   "now": "one sentence, the day at its end in brackets"
+  },
+  {
+   "term": "我们 \\d{4}-\\d\\d-\\d\\d 查过",
+   "match": "page",
+   "now": "整句不写"
+  },
+  {
+   "term": "We checked on \\d{1,2} \\w{3} \\d{4}: the team",
+   "match": "page",
+   "now": "no line at all"
+  },
+  {
+   "term": "最新区块 #[\\d,]+ ?· ?区块时间|查询于 \\d{4}-\\d\\d-\\d\\d",
+   "match": "page",
+   "now": "最新区块 #56,576,675（2026-12-30）"
+  },
+  {
+   "term": "Latest block #[\\d,]+ ?· ?block time|· checked on \\d",
+   "match": "page",
+   "now": "Latest block #56,576,675 (30 Dec 2026)"
+  },
+  {
+   "term": "(?:研究|提案|代码|测试网|主网|计划|钱包|第三方|网络)(?:（[^（）]*）)? · 状态：",
+   "match": "page",
+   "now": "提案 · 未合并"
+  },
+  {
+   "term": "(?:Research|Proposal|Code|Testnet|Mainnet|Planned|Wallet|Third party|Network)(?: \\([^()]*\\))? · Status: ",
+   "match": "page",
+   "now": "Proposal · Draft"
+  },
+  {
+   "term": "本站的检查程序",
+   "match": "page",
+   "now": "区块浏览器上能看到最新区块 ↗"
+  },
+  {
+   "term": "this site's checker",
+   "match": "page",
+   "now": "The latest block is on its explorer ↗"
   }
  ]
 }

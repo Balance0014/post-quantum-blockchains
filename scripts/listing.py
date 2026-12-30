@@ -45,7 +45,7 @@ LABELS = rules.fill_doc({
     'disclosure': {'en': 'Who is responsible, presale and team coins', 'zh': '谁负责、有没有预售、团队留币'},
 })
 NOTES = {
-    'independent': {'en': 'Block data from a single source', 'zh': '区块数据只有一个来源'},
+    'independent': {'en': 'Block data can be checked in only one place', 'zh': '区块数据只在一处能查到'},
     'disclosure': {'en': 'Responsible party, presale or team coins not all stated', 'zh': '负责人、预售、团队留币没有都写明'},
 }
 # the two words the site uses for this, in both languages everywhere

@@ -47,7 +47,7 @@ class SameEverywhere(unittest.TestCase):
         self.assertTrue(only, 'no chain is at a stage on uncounted rows alone: this test has nothing to look at')
         js = (ROOT / 'scripts' / 'site' / 'app.js').read_text(encoding='utf-8')
         said = re.findall(r'(?:^    |[ {])np(?:_tag)?: "([^"]+)"', js, re.M)
-        self.assertEqual(len(said), 6, 'the key, the tag and the definition, in both languages')
+        self.assertEqual(len(said), 4, 'the key and the definition, in both languages (the tag on each row left in 0.7.61)')
         for t in said:
             self.assertNotRegex(t, r'(?i)as progress|no effect on the stage|不计入进展|不影响阶段', f'{len(only)} chains stand at their stage on such rows: {only[:3]}')
 
@@ -97,16 +97,16 @@ class SameEverywhere(unittest.TestCase):
 
     def test_every_list_greys_them_the_same_way(self):
         js = (ROOT / 'scripts' / 'site' / 'app.js').read_text(encoding='utf-8')
-        self.assertIn('np_tag: "Not counted as a milestone"', js)
-        self.assertIn('np_tag: "不算里程碑"', js)
+        # 0.7.61: "not counted as a milestone" is our own bookkeeping: the row says what it is ("Proposal · Draft") and is grey; what grey means stands at the column's head
+        self.assertNotRegex(js, r'np_tag|ot counted as a milestone|（不算里程碑）')
         for name, pat in (('chain timeline', r'm\.np \? " np"'), ('latest-milestone column', r'l\.np \? " np"')):
             self.assertRegex(js, pat, name)
         # 0.7.31 (P216): Updates lists everything that happened, on /changes/ and in the home page's news card; the rule stands once, under the stream
         self.assertIn('plans, drafts and outside contributors’ code: the project’s own roadmap can support stage 1 at most, the rest do not change a chain’s stage', js)
         self.assertIn('计划、草案和外部贡献者的代码：项目自己发布的路线图最多支撑阶段 1，其余不改变阶段', js)
         self.assertNotIn('<span class="nptag">', js, 'a per-row tag on most rows says nothing; the column header holds the rule')
-        self.assertIn('Grey rows are not counted as milestones', js)
-        self.assertIn('灰色的行不算里程碑', js)
+        self.assertIn('Grey rows are plans, research and drafts not merged yet, and are left out of that number', js)
+        self.assertIn('灰色的行是计划、研究和还没合并的草案，不在这个条数里', js)
         self.assertNotRegex(js, r'不影响阶段"|No effect on the stage"')
 
 

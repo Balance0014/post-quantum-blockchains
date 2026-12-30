@@ -656,7 +656,7 @@ code.cite{display:block;padding:10px var(--sp-3);border-radius:var(--r-md);backg
 .answer .row-btns{margin-top:var(--sp-3)}
 /* 0.7.32: the † of the home list: on a phone its meaning is written over the list, and a finger's width around the mark opens its tip */
 @media (max-width:640px){.dg{position:relative;z-index:3} /* over the 44 px of the source link after it */ .ledger .dg{z-index:auto}.dg::after{content:"";position:absolute;left:50%;top:50%;width:32px;height:36px;transform:translate(-50%,-50%)}.ledger .dg::after{width:44px;height:44px}}.dg:active{opacity:.6} /* a rule for the pressed state: a finger beside a link lands on the mark, not on the link (0.7.40: the mark on Mochimo's page answered nothing) */
-.wy-lim{margin:var(--sp-3) 0 0;line-height:1.7}.nt-b{margin:0;line-height:1.8;max-width:var(--read)}
+.wy-lim{margin:var(--sp-3) 0 0;line-height:1.7}.nt-b{margin:0;padding-left:1.2em;line-height:1.8;max-width:var(--read);display:grid;gap:var(--sp-2)}.nt-b .more-n{list-style:none;margin-left:-1.2em}
 .wy-foot{margin:var(--sp-3) 0 0;display:flex;flex-wrap:wrap;gap:4px 24px;color:var(--ink-3);font-size:var(--t-sm);line-height:1.6}.wy-foot p{margin:0}
 @media (max-width:640px){
   .steps h2{font-size:20px}
@@ -1156,7 +1156,6 @@ footer.site{contain-intrinsic-size:auto 280px}
 /* "Quantum discussion on X": claims, set apart like the unverified block */
 .xtalk{display:grid;gap:var(--sp-2);padding:var(--sp-4) var(--sp-5);margin:var(--sp-4) 0;border:1px dashed var(--line-2);border-radius:var(--r-lg);background:var(--sunk)}
 .xtalk h3{font-size:var(--t-base);margin:0}
-.xck{display:block} /* the one "original post checked" line above a list of posts */
 .xl{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-3)}
 .xl li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:var(--sp-3)}
 .xl .when{font-size:var(--t-xs);color:var(--ink-3);padding-top:2px}
@@ -1994,7 +1993,6 @@ footer.site .fcredit > span{display:block;overflow-wrap:anywhere}
 .tl-closed{margin:var(--sp-2) 0 0}
 .tl-nd{margin-top:var(--sp-5)}
 .tl-nd h3{font-family:var(--f-body);font-size:var(--t-xs);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);margin:0 0 var(--sp-3)}
-.tl-nothing{margin:0;color:var(--ink-2)}
 .dsec .card.watch{padding:var(--sp-3) var(--sp-4)}
 .dsec .card.watch h3{font-family:var(--f-body);font-size:var(--t-xs);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
 .dsec .card.watch p{margin:0;line-height:1.55}
@@ -2098,11 +2096,6 @@ main:focus{outline:none}
   .amx tbody td{border-bottom:0;padding:2px 0}
   .amx .am-rest td:not(.am-t){grid-column:span 5;justify-self:start;padding-left:6px;font-size:var(--t-xs)}
 }
-.looked{margin-block:var(--sp-4)} /* J3: where we looked and found nothing, folded */
-.looked table{width:100%;border-collapse:collapse;font-size:var(--t-md)}
-.looked th{text-align:left;font-weight:600;color:var(--ink-3);font-size:13px;padding:4px 8px 4px 0;border-bottom:1px solid var(--line)}
-.looked td{padding:6px 8px 6px 0;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
-.looked td.mono{color:var(--ink-3);font-size:13px;white-space:nowrap}
 /* O5 (12-03): on a phone every tap target on /official/ and /designers/ is at least 44px tall; the axis markers keep their
    28px look and get a transparent 44px hit area */
 @media (max-width:760px){
@@ -3258,3 +3251,4 @@ html.js:not([data-app="failed"]) .page[data-v="s"] [data-rel]{display:none}
 @media (max-width:640px){.art-by{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;font-size:15px}.art .art-by .pg-date{font-size:15px}.art-by .art-m{grid-column:1}.art-by .pg-share{grid-column:2;grid-row:1/span 2}}
 /* a button pressed before the page's script has come: seen as pressed until it answers (0.7.60) */
 .pq-w{opacity:.55}
+.was{position:absolute} /* the old address of a block that has nothing to say on this page (0.7.61) */
