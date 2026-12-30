@@ -104,6 +104,20 @@ class OneHome(unittest.TestCase):
                         with self.subTest(rule=rule):
                             self.fail(f'{rule}: its home is {home}; {name}:{n} writes it again: {line.strip()[:160]}')
 
+    def test_the_six_stage_names(self):
+        """Programs that cannot read one another each hold the six names: the same names, in both languages, or red."""
+        read = lambda p: (ROOT / p).read_text(encoding='utf-8')
+        want = {l: re.findall(r"'([^']+)'", re.search(rf"STAGE_NAMES = \{{.*?'{l}': \[(.*?)\]", read('scripts/build_site.py'), re.S)[1]) for l in ('en', 'zh')}
+        self.assertEqual([len(v) for v in want.values()], [6, 6])
+        app, say, ans = read('scripts/site/app.js'), read('scripts/site/say.js'), read('scripts/answer.py')
+        q = lambda s: re.findall(r'"([^"]+)"', s)
+        self.assertEqual([q(x) for x in re.findall(r'stage_names: \[(.*?)\]', app)], [want['en'], want['zh']], 'app.js')
+        self.assertEqual([q(x) for x in re.search(r'const STEPS = \(\) => isZh\(\) \? \[(.*?)\] : \[(.*?)\]', say).groups()], [want['zh'], want['en']], 'say.js')
+        for l in want:
+            self.assertEqual(re.findall(r"'([^']+)'", re.search(rf"STEP = \{{.*?'{l}': \((.*?)\)", ans, re.S)[1]), [n.lower() for n in want[l]], f'answer.py {l}')
+        self.assertEqual(re.findall(r"'([^']+)'", re.search(r'STAGE_LABELS=\[(.*?)\]', read('scripts/validate.py'))[1]), want['en'], 'validate.py')
+        self.assertEqual(re.findall(r'(?m)^\| [0-5] \| ([^|]+) \| <!--r:stage', read('docs/stages.md')), want['en'], 'docs/stages.md')
+
     def test_the_check_sees_a_copy(self):
         en, zh = 'A quiet chain still makes blocks but its main code had no commit lately.', '这条链还在出块，只是主代码库近期没有新的提交。'
         self.assertEqual([len(v) for v in sentences({'scripts/a.py': f"x = '{en}'\n", 'scripts/site/b.js': f'const t = "{en}";\n'}).values()], [2])

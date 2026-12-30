@@ -656,6 +656,11 @@ LOGO_SVG = f'<svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable=
 STAGE_NAMES = {'en': ['No public work', 'Research', 'Proposal', 'Testnet', 'Mainnet opt-in', 'Mainnet default'],
                'zh': ['暂无公开进展', '研究', '提案', '测试网', '主网可选', '主网默认']}
 
+
+def stage_list(lang):
+    return ('，' if lang == 'zh' else ', ').join(f'{i} {n.lower()}' for i, n in enumerate(STAGE_NAMES[lang]))
+
+
 KIND_ZH = {
     'algorithm specification or reference implementation': '算法规范或参考实现', 'attack reproduction': '攻击复现',
     'community research': '社区研究', 'community-maintained project information': '社区维护的项目信息',
@@ -2468,9 +2473,9 @@ def llms_answers(views, head, asof, base, lang):
     lines.append('- ' + (f'{name(a)}和{name(b)}对比？{name(a)}处于阶段 {a["stage"]}（{STAGE_NAMES["zh"][a["stage"]]}），{name(b)}处于阶段 {b["stage"]}（{STAGE_NAMES["zh"][b["stage"]]}）。[{name(a)} 对比 {name(b)}]({o}compare/{a["id"]}-vs-{b["id"]}/)'
                  if zh else f'How do {name(a)} and {name(b)} compare? {name(a)} is at stage {a["stage"]} ({STAGE_NAMES["en"][a["stage"]]}) and {name(b)} at stage {b["stage"]} ({STAGE_NAMES["en"][b["stage"]]}). '
                             f'[{name(a)} vs {name(b)}]({o}compare/{a["id"]}-vs-{b["id"]}/)'))
-    lines.append('- ' + ('阶段怎么定？0 暂无公开进展，1 研究，2 提案，3 仅限测试网，4 主网可选，5 主网默认使用抗量子签名；只看已经上线的内容。'
+    lines.append('- ' + ('阶段怎么定？' + stage_list('zh') + '；只看已经上线的内容。'
                          f'[方法说明]({o}method/)' if zh else
-                         'What do the stages mean? 0 no public work, 1 research, 2 proposal, 3 testnet, 4 mainnet opt-in, 5 mainnet default; only what is already live counts. '
+                         'What do the stages mean? ' + stage_list('en') + '; only what is already live counts. '
                          f'[Method]({o}method/)'))
     return lines + ['']
 
@@ -2482,7 +2487,7 @@ def write_llms_zh(out, views, checked, release, base, asof, extra=(), watch=()):
     head = headline(views, checked)
     t = TEXT['zh']
     lines = [f'# {t["brand"]}', '',
-             f'> 开放、逐条核对出处的区块链抗量子签名进度表。{len(views)} 条链，每条按 0 到 5 分阶段评定，依据原始出处（0 暂无公开进展，1 研究，2 提案，3 仅限测试网，4 主网可选，5 主网默认使用抗量子签名）。'
+             f'> 开放、逐条核对出处的区块链抗量子签名进度表。{len(views)} 条链，每条按 0 到 5 分阶段评定，依据原始出处（{stage_list("zh")}）。'
              f'数据截至 {asof}，版本 {release["version"]}。只评已经上线的内容，不预测现有密码学何时被破解，也不涉及价格。英文版：{o}llms.txt', '',
              *llms_answers(views, head, asof, base, 'zh'),
              f'需要升级、在自己网络上运行的链，CoinGecko 市值前 {TOP_N} 名的都收录。{LST.RULE["zh"]}收录规则：{oz}listing/', '',
@@ -2552,8 +2557,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
     by_stage = lambda vs: ', '.join(f'stage {s}: {sum(1 for v in vs if v["stage"] == s)}' for s in range(6))
     lines = [f'# {TEXT["en"]["brand"]}', '',
              f'> An open, source-checked tracker of post-quantum signatures on blockchains. {len(views)} chains, each rated on '
-             f'a 0 to 5 scale from primary sources (0 no public work, 1 research, 2 proposal, 3 testnet, 4 mainnet opt-in, '
-             f'5 post-quantum by default). Data as of {asof}; version {release["version"]}. It rates only what is '
+             f'a 0 to 5 scale from primary sources ({stage_list("en")}). Data as of {asof}; version {release["version"]}. It rates only what is '
              f'already live, does not predict when current cryptography might be broken and says nothing about prices. '
              f'Chinese version of this file: {ORIGIN + base}zh/llms.txt', '',
              *llms_answers(views, headline(views, checked), asof, base, 'en'),

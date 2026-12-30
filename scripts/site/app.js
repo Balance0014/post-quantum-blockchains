@@ -2125,7 +2125,7 @@ function sigSummary(c) {
   const NL = ["testnet", "dedicated_testnet", "experimental", "proposed", "scheduled"];
   if (rows.length && rows.every((r) => NL.includes(r.role))) { const cnt = (x) => sigUniq(rows.filter((r) => r.role === x)).length,
       part = zh ? { testnet: (n) => `${n} 个在测试网`, experimental: (n) => `${n} 个是实验版本`, proposed: (n) => `${n} 个已提出` } : { testnet: (n) => `${n} on testnet`, experimental: (n) => `${n} experimental`, proposed: (n) => `${n} proposed` };
-    return (c.unv ? (zh ? "项目称主网已启用，我们尚未核实。参数集：" : "Reported live on mainnet; not confirmed by us. Parameter sets: ") : zh ? "主网尚未启用。参数集：" : "Not enabled on mainnet. Parameter sets: ") + NL.filter(cnt).map((x) => part[x] ? tnSay(c, part[x](cnt(x))) : `${L("sigs_role")[x]} (${cnt(x)})`).join(zh ? "，" : ", ") + (zh ? "。" : "."); }
+    return (c.unv ? (zh ? "项目称主网已启用，我们尚未核实。参数集：" : "The project says they are live on mainnet; we have not confirmed it. Parameter sets: ") : zh ? "主网尚未启用。参数集：" : "Not enabled on mainnet. Parameter sets: ") + NL.filter(cnt).map((x) => part[x] ? tnSay(c, part[x](cnt(x))) : `${L("sigs_role")[x]} (${cnt(x)})`).join(zh ? "，" : ", ") + (zh ? "。" : "."); }
   if (sigUniq(rows).length === 1) return zh ? `只有 1 个参数集：${rows[0].conformance ? L("sigs_std").conf : rows[0].param_tag === "pre" ? "标准前版本" : std ? "标准参数" : "非标准参数"}，${brk ? "已有公开攻击" : "没查到公开的攻击"}。` : `One parameter set: ${rows[0].conformance ? "standard sizes, conformance not tested" : rows[0].param_tag === "pre" ? "pre-standard version" : std ? "standard" : "non-standard"}, ${brk ? "published break found" : "no published attack found"}.`;
   if (n > 1 && cur.every((r) => r.param_tag === "pre")) return `${L("sigs_pre_sum")(n)}${zh ? "；" : "; "}${brk === 0 ? (zh ? "没查到公开的攻击。" : "no published attack found.") : (zh ? `其中 ${brk} 个已有公开攻击。` : `${brk} have a published break.`)}`;
   const only = now.every((r) => ["default", "selectable"].includes(r.role)), p = [];
@@ -6118,12 +6118,8 @@ function bindScatter() {
   /* a click anywhere else on the page closes the card (the chart itself picks or closes on its own click) */
   document.addEventListener("pointerdown", (e) => { if (locked && !asSheet() && !sheet.contains(e.target) && !e.target.closest(".sigsz-svg, .ddsel, #sigsz-choice, .share")) select("", e); }, true);
   addEventListener("resize", () => { const d = dotOf(); if (locked && d && !asSheet()) place(d, D.scatter.points.find((x) => x.id === locked)); });
-  /* the sheet follows a finger dragging it down; let go past a quarter of its height (or flicked) and it closes */
-  let y0 = null, t0 = 0, dy = 0;
-  sheet.addEventListener("touchstart", (e) => { const cb = sheet.querySelector(".sigsz-cb"); if (!sheet.classList.contains("sigsz-bs") || (cb && cb.scrollTop > 0 && cb.contains(e.target)) || e.touches.length > 1) { y0 = null; return; } y0 = e.touches[0].clientY; t0 = Date.now(); dy = 0; }, { passive: true });
-  sheet.addEventListener("touchmove", (e) => { if (y0 == null) return; dy = Math.max(0, e.touches[0].clientY - y0); if (dy > 0) { sheet.style.transition = "none"; sheet.style.transform = `translateY(${dy}px)`; e.preventDefault(); } }, { passive: false });
-  sheet.addEventListener("touchend", (e) => { if (y0 == null) return; y0 = null; sheet.style.transition = ""; sheet.style.transform = "";
-    if (dy > sheet.offsetHeight / 4 || (dy > 40 && Date.now() - t0 < 250)) select("", e); });
+  /* the sheet follows a finger down and closes like every other sheet (dragOff); while its text is scrolled, the finger scrolls that */
+  dragOff(sheet, { can: (e) => { const cb = sheet.querySelector(".sigsz-cb"); return sheet.classList.contains("sigsz-bs") && !(cb && cb.scrollTop > 0 && cb.contains(e.target)); }, done: () => select("", new Event("close")) });
   root.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && locked && !root.querySelector(".share-b[aria-expanded='true']")) {
       const d = dotOf(), inside = sheet.contains(e.target);

@@ -234,9 +234,13 @@ test.describe('Signature size scatter', () => {
     const b = await sheet.boundingBox();
     await sheet.evaluate((el, b) => {
       // WebKit has no Touch constructor: a plain event carrying the touch list the sheet reads
-      const t = (type, y) => { const ev = new Event(type, { bubbles: true, cancelable: true }); Object.defineProperty(ev, 'touches', { value: type === 'touchend' ? [] : [{ identifier: 1, target: el, clientX: 100, clientY: y }] }); el.dispatchEvent(ev); };
-      t('touchstart', b.y + 20); t('touchmove', b.y + 20 + b.height / 2); t('touchend', 0);
+      const t = window.__t1 = (type, y) => { const ev = new Event(type, { bubbles: true, cancelable: true }); Object.defineProperty(ev, 'touches', { value: type === 'touchend' ? [] : [{ identifier: 1, target: el, clientX: 100, clientY: y }] }); el.dispatchEvent(ev); };
+      t('touchstart', b.y + 20); t('touchmove', b.y + 34); t('touchmove', b.y + 20 + b.height / 5);
     }, b);
+    // 0.7.63: like the other sheets: a finger that stops a fifth of the way down and is lifted after a rest puts it back, half the way closes it
+    await page.waitForTimeout(150); await sheet.evaluate(() => window.__t1('touchend', 0));
+    await page.waitForTimeout(400); await expect(sheet).toHaveClass(/sigsz-in/); await expect(sheet).toBeVisible();
+    await sheet.evaluate((el, b) => { const t = window.__t1; t('touchstart', b.y + 20); t('touchmove', b.y + 34); t('touchmove', b.y + 20 + b.height / 2); t('touchend', 0); }, b);
     await expect(sheet).toBeHidden();
   });
 });
