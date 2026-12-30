@@ -1,0 +1,55 @@
+{
+ "date": "2026-12-31",
+ "kind": "corrections",
+ "version": "0.7.62",
+ "title": {
+  "en": "Aptos: a developer kit signs with ML-DSA-44; Sei: larger default key for validators",
+  "zh": "Aptos 开发包支持 ML-DSA-44；Sei 验证者默认改用更大的密钥"
+ },
+ "about": "Read from the release notes of Aptos's TypeScript kit, the feature flags of its three networks, and Sei's merged pull request. No stage changes. Not written by the patrol.",
+ "chains": [
+  {
+   "chain": "aptos",
+   "short": {
+    "en": "developer kit signs with ML-DSA-44; stage unchanged",
+    "zh": "开发包支持 ML-DSA-44；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 29 December 2026: the official TypeScript kit 8.1.0 signs with ML-DSA-44. Accounts with such keys work only on devnet for now.",
+     "zh": "新增 2026-12-29：官方 TypeScript 开发包 8.1.0 支持 ML-DSA-44 签名；这种密钥的账户目前只在开发网能用。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 29 Dec 2026.",
+     "zh": "现为 2026-12-29。"
+    }
+   ]
+  },
+  {
+   "chain": "sei",
+   "short": {
+    "en": "validators: ML-DSA-65 by default; stage unchanged",
+    "zh": "验证者默认用 ML-DSA-65；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 30 December 2026: in the v6.9 code of sei-chain, not released yet, new post-quantum validator keys are ML-DSA-65 by default, in place of ML-DSA-44. Accounts are not covered.",
+     "zh": "新增 2026-12-30：sei-chain 还没发布的 v6.9 代码里，新生成的验证者抗量子密钥默认用 ML-DSA-65，不再是 ML-DSA-44；不涉及账户。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 30 Dec 2026.",
+     "zh": "现为 2026-12-30。"
+    },
+    {
+     "field": "data",
+     "en": "Links to SIP-5 and SIP-8 follow the new file names in Sei's repository.",
+     "zh": "SIP-5 和 SIP-8 的链接换成 Sei 改名后的文件。"
+    }
+   ]
+  }
+ ]
+}

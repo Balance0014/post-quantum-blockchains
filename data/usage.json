@@ -1155,15 +1155,15 @@
   },
   "bittensor": {
    "kind": "optin",
-   "count": 9,
+   "count": 4,
    "history": [
     [
      "2026-12-30",
-     9
+     4
     ]
    ],
    "as_of": "2026-12-30",
-   "height": 9833941,
+   "height": 9836434,
    "source": "https://archive.chain.opentensor.ai",
    "what": {
     "en": "accounts have registered a post-quantum key",

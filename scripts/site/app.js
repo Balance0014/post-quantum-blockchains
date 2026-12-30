@@ -3964,10 +3964,11 @@ const ownSrc = (c) => { const one = ((c.listing || {}).notes || []).find((x) => 
   return own ? `<br><span class="note-small${one ? " ln-independent" : ""}">${esc(L("own_src")[own + (one ? "1" : "")])}</span>` : listNote(c, "independent"); };
 function blockHTML(c) {
   const b = c.net.block, q = (c.net.q || b.q || "").slice(0, 10), day = (b.t || q).slice(0, 10), old = oldDays(c);
-  if (b.ok) return `${esc(L(old ? "blk_old" : "blk_l"))} <span class="mono">#${b.h.toLocaleString("en-US")}</span>${esc(PAR(fmtDate(day) + (old ? (lang === "zh" ? "，" : ", ") + L("blk_ago")(old, fmtDate(q)) : "")).trimEnd())}${info(`${b.t ? L("blk_t")(blkT(b.t)) + "\n" : ""}${L("threshold")(c.net.threshold)}`, L("d_net"))}<br>${netLink(b)}${ownSrc(c)}${xchkHTML(c)}`;
+  const why = c.net.unread && c.net.status === "unknown" ? `<br><span class="note-small">${esc(T(c.net.unread))}</span>` : ""; /* 12-31: a chain nothing open can show says why */
+  if (b.ok) return `${esc(old ? L("blk_old") : T(c.net.hname) || L("blk_l"))} <span class="mono">#${b.h.toLocaleString("en-US")}</span>${esc(PAR(fmtDate(day) + (old ? (lang === "zh" ? "，" : ", ") + L("blk_ago")(old, fmtDate(q)) : "")).trimEnd())}${info(`${b.t ? L("blk_t")(blkT(b.t)) + "\n" : ""}${L("threshold")(c.net.threshold)}`, L("d_net"))}<br>${netLink(b)}${ownSrc(c)}${why || xchkHTML(c)}`;
   /* the daily check has no way to read this chain; a reader's browser has: the explorer is said first (0.7.61) */
   if (!b.url) return `${b.view ? `<a href="${esc(b.view)}" target="_blank" rel="noopener">${esc(L("blk_see"))}\u00a0↗</a>` : c.net.reason ? "" : esc(L("no_probe"))}${c.net.reason ? `${b.view ? "<br>" : ""}<span class="note-small">${esc(T(c.net.reason))}</span>` : ""}${!b.view && b.noview ? "<br>" + noView(b) : ""}${ownSrc(c)}`;
-  return `${esc(L("no_block"))}<span class="note-small">${b.q ? PAR(L("queried") + " " + esc(b.q.slice(0, 16).replace("T", " ")) + " UTC") : ""}</span><br>${netLink(b)}${ownSrc(c)}`;
+  return `${esc(L("no_block"))}<span class="note-small">${b.q ? PAR(L("queried") + " " + esc(b.q.slice(0, 16).replace("T", " ")) + " UTC") : ""}</span>${why}<br>${netLink(b)}${ownSrc(c)}`;
 }
 function codeHTML(code) {
   const rel = code.rel ? `<span class="mono" translate="no">${esc(code.rel)}</span>${code.rel_pre ? esc(L("pre")) : ""}${code.rel_tag ? esc(L("tag_only")) : ""} · ${esc(fmtDate(code.rel_date))}` : esc(T(code.note) || L("v_ns"));
@@ -6856,10 +6857,10 @@ function initFeel() {
   const show = (a, how) => { if (!a || (toc.scrollWidth <= toc.clientWidth && toc.scrollHeight <= toc.clientHeight)) return;
     const r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
     toc.scrollTo({ left: toc.scrollLeft + r.left - t.left - (t.width - r.width) / 2, top: toc.scrollTop + r.top - t.top - (t.height - r.height) / 2, behavior: how }); };
-  const spy = () => { let i = 0; /* 0.7.63: the last section whose heading is in the upper part of the screen, the one being read; it had to reach the very top, so the entry before it stayed lit with the next section filling the screen */
-    const y = secs.map((x) => (x ? x.getBoundingClientRect().top : Infinity)), top = parseFloat(getComputedStyle(one).scrollMarginTop), line = Math.max(top + 40, innerHeight * .42), at = y.findIndex((t) => Math.abs(t - top) < 40);
+  const spy = () => { let i = 0; /* the last section whose heading has come up to the reading line */
+    const y = secs.map((x) => (x ? x.getBoundingClientRect().top : Infinity)), dock = parseFloat(getComputedStyle(one).scrollMarginTop), line = Math.max(dock + 40, innerHeight / 3); /* 0.7.62: or into the top third of the screen: at 188 px of 900 "What happened recently" was read and the entry before it was lit */
     y.forEach((t, k) => { if (t <= line) i = k; });
-    if (at >= 0) i = at; /* a tap on an entry puts its section at the top; a short one has the next close below it */
+    const put = y.findIndex((t) => t >= dock - 4 && t <= dock + 40); if (put >= 0) i = put; /* its heading is where a tap puts it: a short section keeps the mark though the next heading shows below it */
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) { const h = secs.findIndex((x) => x && x.id === decHash(location.hash.slice(1))); /* the end of the page: the short section asked for, else the last */
       i = h >= i && h >= 0 && y[h] < innerHeight ? h : secs.length - 1; }
     if (i === was) return;

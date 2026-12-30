@@ -132,6 +132,13 @@ def card_of(v, lang, asof):
     }
 
 
+def said(t):
+    """A timeline event in words that stand alone: its headline (`news`), else its detail. 0.7.61: the detail no longer repeats the
+    headline above it on the chain page, so a picture or a list that shows only one of them shows the headline."""
+    nw = t.get('news') or {}
+    return {k: nw[k] for k in ('en', 'zh')} if nw.get('en') and nw.get('zh') else {'en': t.get('en'), 'zh': t.get('zh')}
+
+
 def flash_items(views, upto, recent=(), days=30, progress_days=7):
     """The news style (requirement §8; 专页 12-10, 0.7.8 item 13): material to post every day, newest first, in two kinds.
     - kind "stage": the stage changes we rated in the last `days` days to the data date, one per chain (its newest), each dated by the
@@ -163,7 +170,7 @@ def flash_items(views, upto, recent=(), days=30, progress_days=7):
     for e in recent:
         if plo < e['date'] <= upto and e.get('url') and not e.get('np') and (e['id'], e['date']) not in moved:
             h = hashlib.sha256(f"{e['url']}\n{e['en']}".encode('utf-8')).hexdigest()[:6]
-            keep.append({'id': e['id'], 'date': e['date'], 'kind': 'event', 'type': e['type'], 'en': e['en'], 'zh': e.get('zh'),
+            keep.append({'id': e['id'], 'date': e['date'], 'kind': 'event', 'type': e['type'], **said(e),
                          'url': e['url'], 'slug': f"{e['id']}-{e['date']}-p{h}", 'fresh': True,
                          **({'news': {'en': e['news']['en'], 'zh': e['news']['zh']}} if (e.get('news') or {}).get('en') and (e.get('news') or {}).get('zh') else {})})
     return keep
@@ -756,7 +763,7 @@ def sigs_rows(v, lang):
 
 def prog_rows(v, lang):
     tl = sorted((t for t in (v.get('timeline') or []) if t.get('date')), key=lambda t: t['date'], reverse=True)
-    return [[_day(t['date'], lang), (t.get('zh') if lang == 'zh' and t.get('zh') else t.get('en')) or '', _dom(t.get('url'))] for t in tl]
+    return [[_day(t['date'], lang), said(t).get(lang) or t.get('en') or '', _dom(t.get('url'))] for t in tl]
 
 
 def scatter_facts(scatter, mode):

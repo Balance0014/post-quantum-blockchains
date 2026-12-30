@@ -1191,7 +1191,7 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         # q: when the patrol read this chain (its block lookup, else the run); the page hides the status once it is 36 h old
         # run: when the patrol run that wrote these statuses started; the 36-hour rule counts from it for every chain (12-10)
         'net': {'status': n.get('status', 'unknown'), 'q': (b.get('queried_at_utc') or net.get('checked_at_utc')), 'run': net.get('checked_at_utc'), 'threshold': n.get('threshold_min'), 'block': block, 'code': code,
-                'reason': c['network'].get('no_probe_reason'), 'own': c['network'].get('source_kind'), 'check': xchk},
+                'reason': c['network'].get('no_probe_reason'), 'unread': c['network'].get('unread') and {k: c['network']['unread'][k] for k in ('en', 'zh')}, 'hname': c['network'].get('height_name'), 'own': c['network'].get('source_kind'), 'check': xchk},
         'timeline': [{'date': m.get('date'), 'type': m['type'], 'grade': m.get('grade', 'primary'), 'en': m['name'].replace('`', ''), 'zh': (m.get('zh') or '').replace('`', '') or None,
                       'news': m.get('news'), 'url': m.get('source_url'), 'arc': archived(m.get('source_url')), 'checked': bool(m.get('checked')), 'np': m.get('progress') is False, **({'own': False} if m.get('own') is False else {}),
                       'grp': m.get('group'),

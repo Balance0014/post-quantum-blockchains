@@ -248,6 +248,23 @@ jobs:
           else
             gh issue create --title "$title" --body-file "$RUNNER_TEMP/claims-issue.md"
           fi
+      - name: Keep one issue open for what could not be read two days in a row (scripts/unread.py; closed when all of it reads again)
+        id: unread
+        if: ${{ !cancelled() && steps.read.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          f="$RUNNER_TEMP/unread.md"
+          python3 -B scripts/unread.py --report "$f" || [ $? -eq 1 ]
+          title="Not read for two days: find another source today"
+          n="$(gh issue list --state open --search "in:title \"$title\"" --json number,title --jq ".[] | select(.title == \"$title\") | .number" | head -n 1)"
+          run="Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [ ! -s "$f" ]; then
+            if [ -n "$n" ]; then gh issue close "$n" --comment "All of it reads again. $run"; fi
+            exit 0
+          fi
+          { echo "Checked $(date -u +%F)."; echo ""; cat "$f"; echo ""; echo "$run"; } > "$RUNNER_TEMP/unread-issue.md"
+          if [ -n "$n" ]; then gh issue edit "$n" --body-file "$RUNNER_TEMP/unread-issue.md"; else gh issue create --title "$title" --body-file "$RUNNER_TEMP/unread-issue.md"; fi
       - name: List the steps that did not finish (scripts/patrol_unfinished.py; they stand first in the day's issue, and the last step turns the run red)
         if: always()
         env:
@@ -297,7 +314,7 @@ jobs:
               echo ""; cat "$r/links.md"; } >> "$body"
           fi
           [ -s "$r/intake.md" ] && { echo "" >> "$body"; cat "$r/intake.md" >> "$body"; judge=1; }
-          # the list of chains not marked running repeats every day, so on its own it opens no issue
+          # the list of chains not marked running repeats every day, so on its own it opens no issue; what fails a second day has its own (step "unread")
           if [ "$judge" = 0 ]; then echo "Nothing to check today."; exit 0; fi
           { echo ""; echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; } >> "$body"
           # an earlier issue is closed once the owner has commented on it; one nobody has looked at stays open and is named in the new one (scripts/old_issues.py, 12-26)

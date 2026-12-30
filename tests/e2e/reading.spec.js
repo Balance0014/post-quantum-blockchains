@@ -69,6 +69,9 @@ test.describe('Room to read on a computer', () => {
       // and without a tap: a section scrolled to its place takes the mark
       await page.evaluate((i) => { const e = document.getElementById(i); scrollTo({ top: e.getBoundingClientRect().top + scrollY - 90, behavior: 'instant' }); }, ids[3]);
       await expect(page.locator('nav.toc a[aria-current="location"]')).toHaveAttribute('href', `#${ids[3]}`);
+      // 0.7.62: a heading in the top third of the screen is being read (on Bittensor's page it stood at 188 px of 900 with the entry before it lit)
+      await page.evaluate((i) => { const e = document.getElementById(i); scrollTo({ top: e.getBoundingClientRect().top + scrollY - innerHeight / 3 + 20, behavior: 'instant' }); }, ids[4]);
+      await expect(page.locator('nav.toc a[aria-current="location"]'), `${p}#${ids[4]} in the top third`).toHaveAttribute('href', `#${ids[4]}`);
     }
   });
 });

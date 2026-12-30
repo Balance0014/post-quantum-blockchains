@@ -3,11 +3,35 @@
  "kind": "corrections",
  "version": "0.7.61",
  "title": {
-  "en": "Zcash: a plan for post-quantum proofs in the shielded pools",
-  "zh": "Zcash：屏蔽池计划换成抗量子证明"
+  "en": "Bittensor: mainnet is running again",
+  "zh": "Bittensor：主网恢复了"
  },
- "about": "From the announcement and plan published by Zakura, and the draft NU9 deployment ZIP. The stage stays 4.",
+ "about": "Read from Bittensor's mainnet nodes on 31 December 2026. The stage stays 4. Zcash: from the announcement and plan published by Zakura, and the draft NU9 deployment ZIP. The stage stays 4.",
  "chains": [
+  {
+   "chain": "bittensor",
+   "short": {
+    "en": "mainnet running again; stage stays 4",
+    "zh": "主网恢复；阶段仍是 4"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 30 December 2026: mainnet runs again, with holders' transactions in blocks from 17:32 UTC. The key was removed from the six accounts, and switching keys with a proof was turned off.",
+     "zh": "新增 2026-12-30：主网恢复，17:32（UTC）起持币人的交易又能进区块。那把密钥已从六个账户上清掉，凭证明换密钥的路关掉了。"
+    },
+    {
+     "field": "data",
+     "en": "Updated: what a holder can do, how to switch and the stage note no longer say that mainnet has stopped.",
+     "zh": "更新：现在能不能用、怎么换、走到哪一步，不再写主网停着。"
+    },
+    {
+     "field": "data",
+     "en": "Accounts with a post-quantum key on record: now 4, was 9. Five of the nine had the removed key.",
+     "zh": "登记了抗量子密钥的账户：现为 4 个，原为 9 个。九个里有五个挂的是被清掉的那把。"
+    }
+   ]
+  },
   {
    "chain": "zcash",
    "short": {

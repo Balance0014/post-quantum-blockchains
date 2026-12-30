@@ -580,6 +580,14 @@ def validate_chains():
                 require(pr.get('time_fmt','s') in patrol.TIME_FMTS and pr.get('height_fmt','int') in ('int','hex'),f'{cid}.network.probe time_fmt or height_fmt')
         else:
             bilingual(n.get('no_probe_reason'),f'{cid}.network.no_probe_reason')
+        # 12-31: a chain nothing open can show, looked at by a person: why, and the day to look again (scripts/unread.py lists it after that day)
+        if n.get('unread'):
+            bilingual({k:n['unread'].get(k) for k in ('en','zh')},f'{cid}.network.unread')
+            require(re.fullmatch(r'20\d\d-\d\d-\d\d',n['unread'].get('until') or ''),f'{cid}.network.unread.until: the day to look again')
+        if n.get('height_name'):
+            bilingual(n['height_name'],f'{cid}.network.height_name')
+        if n.get('probe') and n['probe'].get('wait_s') is not None:
+            require(n['probe'].get('height_only') is True and n['probe']['wait_s'] in range(120,901),f'{cid}.network.probe.wait_s: 120 to 900 seconds, only with height_only')
         # 12-10: a chain page with no explorer to open says why (no official explorer found, or the official ones are down)
         if not n.get('view_url'):
             vn=n.get('view_none') or {}

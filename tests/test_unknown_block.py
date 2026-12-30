@@ -15,7 +15,7 @@ class UnknownBlock(unittest.TestCase):
 
     def test_page_and_dot_use_them(self):
         self.assertIn('old = oldDays(c);', APP)
-        self.assertIn('L(old ? "blk_old" : "blk_l")', APP)
+        self.assertIn('old ? L("blk_old") : T(c.net.hname) || L("blk_l")', APP)
         self.assertIn('old ? (lang === "zh" ? "，" : ", ") + L("blk_ago")(old, fmtDate(q)) : ""', APP)  # 0.7.61: the days and the day of the check, in the same brackets
         self.assertIn('L("blocks_old")(blkT(b.t), oldDays(c))', APP)
 
