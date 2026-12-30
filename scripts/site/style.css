@@ -3215,14 +3215,14 @@ html.js:not([data-app="failed"]) .page[data-v="s"] [data-rel]{display:none}
 .art .prose>.art-k{margin:0 0 -8px;font-size:15px;line-height:1.4;font-weight:500;color:var(--accent-ink)}
 .art .prose>h1{font-size:44px;line-height:1.22;letter-spacing:-.02em}html:not(:lang(zh)) .art .prose>h1{font-size:40px}
 .art .prose>:is(p,ul,ol,h1,h2),.art .prose li{max-width:none}
-.art .prose :is(p,li){font-size:18px;line-height:1.8}.art .prose>.lede{font-size:20px;line-height:1.7}
+.art .prose :is(p,li){font-size:18px;line-height:1.8}.art .prose>:is(.lede,.qls-lead){font-size:20px;line-height:1.7}
 .art-by{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:15px;color:var(--ink-3)}.art .art-by .pg-date{margin:0;font-size:15px;line-height:1.6}.art-by .pg-share{margin:0 0 0 auto}
 .art .prose>.tp-cv{margin:12px 0 24px}.art .prose>h2{margin-top:32px;font-size:28px;line-height:1.35}
 .art .prose .tb-f{margin:0 0 8px}.art .prose .tb-f,.art .tb-f :is(p,li,small){font-size:15px;line-height:1.6}
-.art .prose :is(.note-small,.qls-lead,.nums *){line-height:1.5}.art .prose .note-small{font-size:var(--t-sm)}
+.art .prose :is(.note-small,.nums *){line-height:1.5}.art .prose .note-small{font-size:var(--t-sm)}
 @media (min-width:761px){.art .tb-f :is(th,td){padding-block:14px}}
 @media (min-width:1100px){.art .prose:has(>.toc){max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,720px) minmax(0,1fr);column-gap:32px}.art .prose:has(>.toc)>*{grid-column:2}.art .prose:has(>.toc)>.toc{grid-column:3}}
-@media (max-width:640px){.art{gap:16px}.art .prose{gap:16px}.art .prose>h1,html:not(:lang(zh)) .art .prose>h1{font-size:30px}.art .prose>.lede{font-size:18px}.art .prose>h2{font-size:24px;margin-top:24px}.art .prose>.tp-cv{margin:4px 0 12px}}
+@media (max-width:640px){.art{gap:16px}.art .prose{gap:16px}.art .prose>h1,html:not(:lang(zh)) .art .prose>h1{font-size:30px}.art .prose>:is(.lede,.qls-lead){font-size:18px}.art .prose>h2{font-size:24px;margin-top:24px}.art .prose>.tp-cv{margin:4px 0 12px}}
 @media (min-width:641px){.art .prose .qls-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.art .qls-bar>a:not(.p0){min-width:200px}}
 .art .qls-t{font-size:15px}.art .qls-t :is(a,.qls-ol,.nb-w){font-size:15px;line-height:1.5}.art .qls-o .nb-w{white-space:normal}.art .prose .qa-coin li{font-size:16px;line-height:1.65}
 @media (min-width:761px){.art .tb-ml th:first-child{width:25%}.art .tb-ml thead th:nth-child(2){width:27%}.art .tb-ml thead th:nth-child(3){width:15%}.art .tb-ml thead th:nth-child(4){width:21%}.art .tb-ml thead th:nth-child(5){width:12%}.art .tb-4 td:last-child a{white-space:nowrap}}
