@@ -38,7 +38,7 @@ class Families(unittest.TestCase):
     def test_the_csv_holds_the_table(self):
         with tempfile.TemporaryDirectory() as d:
             (Path(d) / 'data').mkdir()
-            B.write_chart_files(Path(d), self.views, B.milestone_months(self.views, '2026-12-22'))
+            B.write_chart_files(Path(d), self.views, B.milestone_months(self.views, '2026-12-22'), '2026-12-22')
             rows = list(csv.DictReader(io.StringIO((Path(d) / 'data' / 'chart-algorithm-map.csv').read_text(encoding='utf-8-sig'))))
         ids = [i for r in rows for i in r['chain_ids'].split()]
         self.assertEqual(set(ids), {c['id'] for c in CHAINS})

@@ -106,7 +106,8 @@ class ShareText(unittest.TestCase):
                 elif f.get('nw'):
                     # 0.7.38: a common word after "On 24 December, " is written small ("Experimental releases" stood there with a capital)
                     self.assertNotRegex(p, r'\bOn \d+ [A-Z][a-z]+, (?:A|An|The|One|Two|Ten|After|All|New|Developers|Experimental) ')
-                    self.assertIn(f['nw'][lang][1:], p, f'its news sentence is too long for one post ({xlen(f["nw"][lang])} as X counts): shorten it in data/chains.json')
+                    says = f['nw'][lang][1:] if lang == 'zh' else re.sub(r' now(?= )', '', f['nw'][lang], count=1)[1:]  # 0.7.59: the date stands before it, so its own "now" is left out
+                    self.assertIn(says, p, f'its news sentence is too long for one post ({xlen(f["nw"][lang])} as X counts): shorten it in data/chains.json')
 
     def test_a_line_on_who_had_them_first_names_what_they_had(self):
         """12-23, Quantaureum: "Only 16 of the chains we track have had them from the start" after a news line, with nothing "them" could mean."""

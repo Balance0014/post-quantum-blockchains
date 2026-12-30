@@ -36,10 +36,10 @@ class Breathing(unittest.TestCase):
 
     def test_the_new_rules_use_the_scale(self):
         new = re.sub(r'/\* fit:.*?/\* end fit \*/', '', CSS[CSS.index('0.7.29 breathing room'):], flags=re.S)
-        bad = []
+        bad = []  # a negative margin is judged by its size: -48px takes a parent's gap of 48 away (0.7.59)
         for prop, val in re.findall(r'(?<![-\w])(' + '|'.join(SPACING) + r'):\s*([^;}]+)', new):
             for n in re.findall(r'(-?[\d.]+)px', val):
-                if int(float(n)) not in SCALE or float(n) != int(float(n)):
+                if abs(int(float(n))) not in SCALE or float(n) != int(float(n)):
                     bad.append(f'{prop}: {val}')
         self.assertEqual(bad, [], 'spacing off the 4/8/12/16/24/32/48 scale')
         self.assertTrue(all(s >= 15 or s in (40, 32) or s >= 15 for s in sizes(new)))

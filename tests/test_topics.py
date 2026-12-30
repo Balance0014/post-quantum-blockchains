@@ -68,7 +68,7 @@ class Topics(unittest.TestCase):
         cards = dict(zip(covers.COVERS, re.findall(r'<svg class="tp-cv".*?</svg>', h, re.S)))
         chains = load('chains.json')
         chains = chains['chains'] if isinstance(chains, dict) else chains
-        self.assertEqual(cards['quantum-resistant-blockchains'].count('fill="#fff" stroke'), sum(1 for c in chains if c['stage'] >= 4))
+        self.assertEqual(cards['quantum-resistant-blockchains'].count('fill="#fff" stroke'), sum(1 for c in chains if c['stage'] >= 4 and not B.LST.is_watch(c)), 'the chains on the list, as on the page: those pending listing are not')
         share = re.search(r'\(([\d.]+)%', next(c for c in chains if c['id'] == 'bitcoin')['exposure']['figure'])[1]
         self.assertIn(f'>{share}%<', cards['quantum-threat'])
         self.assertEqual(re.search(r'<g fill="var\(--accent\)">(.*?)</g>', cards['quantum-threat'])[1].count('<circle'), round(float(share) * 2))

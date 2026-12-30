@@ -132,11 +132,12 @@ class Fresh(unittest.TestCase):
         for lang in ('en', 'zh'):
             lt = S.latest_of(self.views, '2026-12-17', lang)
             self.assertIsNotNone(lt)
+            says = lt[lang] if lang == 'zh' else re.sub(r' now(?= )', '', lt[lang], count=1)  # 0.7.59: after "On 17 December, " its own "now" is left out
             p = say(lang, [{'t': 'home', 'maj': 1, 'n': 70, 'can': [], 'lt': lt}])[0]
             self.assertIn(day(lt['d'], lang), p)
-            self.assertIn(lt[lang], p)
+            self.assertIn(says, p)
             if 'The other' in p or '另外' in p:  # the numbers come first, the news after them: "the other 7" keeps what it refers to
-                self.assertGreater(p.index(lt[lang]), p.index('The other' if lang == 'en' else '另外'), p)
+                self.assertGreater(p.index(says), p.index('The other' if lang == 'en' else '另外'), p)
             self.assertIsNone(S.latest_of(self.views, '2027-03-01', lang), 'nothing is fresh three months later')
             q = say(lang, [{'t': 'home', 'maj': 1, 'n': 70, 'can': []}])[0]
             self.assertNotIn(day(lt['d'], lang), q)
