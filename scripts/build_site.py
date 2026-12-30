@@ -1598,7 +1598,7 @@ def chain_ld(v, nm, lang, card, url, home):
         {'@type': 'ListItem', 'position': 2, 'name': nm, 'item': url}]}
     one = lambda a: a.replace('\n', '' if lang == 'zh' else ' ')
     ask = {'ha-plan': (f'What stage is {nm} at?', '抗量子走到第几阶段？'), 'ha-sig': (f'Which signatures does {nm} use?', '用什么签名？'),
-           'ha-parts': (f'Which parts of {nm} are post-quantum?', '哪些部位换成了抗量子？'),
+           'ha-parts': (f'Which parts of {nm} are post-quantum?', '哪些部位用了抗量子方案？'),
            'ha-next': (f'What comes next for {nm}?', '下一步是什么，官方给了什么日期？')}
     q = lambda sid: ask[sid][0] if lang == 'en' else f"{nm}{' ' if nm[-1].isascii() else ''}{ask[sid][1]}"
     qa = [(q(sid), one(f"{stage_line(v, lang)}\n{a}" if sid == 'ha-plan' else a), v['basis_src'] if sid == 'ha-plan' else None) for sid, (h, a) in card['rows'].items() if a]
@@ -4538,7 +4538,7 @@ def main():
         hv = {v['id']: home_view(v, lang) for v in views}
         stp = STEPS.load()['chains']
         side = {v['id']: {'lad': STEPS.ladder(v['steps'], lambda r, v=v: S.reached(v, r)), 'goal': STEPS.goal_of(stp.get(v['id'], {}), lang, asof), 'sgn': v['sgt'][lang], 'old': (stp.get(v['id'], {}).get('old_coins') or {}).get('value')} for v in views}  # the comparison's own rows (0.7.31)
-        cv = {v['id']: dict(hv[v['id']], card=S.card_of(v, lang, asof), listed=v.get('listed')) for v in views}  # listed: the image's "Newly listed" tag
+        cv = {v['id']: dict(hv[v['id']], card=S.card_of(v, lang, asof), listed=v.get('listed'), **{k: True for k in ('mig_part', 'gen_open') if v.get(k)}) for v in views}  # listed: the image's "Newly listed" tag
         if vindex is None:  # which filter values have chains: app.js's own filters decide (viewIndex), run once
             vindex = prerender([dict(home, page='views')])[0]['views']
         # a filter that leaves one chain shares that chain's facts, as /view/<filter>/ says them (the home list has no card data of its own)

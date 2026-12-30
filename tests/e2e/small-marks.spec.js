@@ -30,6 +30,13 @@ test.describe('Small marks', () => {
     expect(m.filter((x) => x.what === 'dot').map((x) => x.color)).not.toContain(ok);
   });
 
+  test('the phone menu says in words what each mark means', async ({ page, phone }) => {
+    test.skip(!phone, 'the bar of a wide screen has the marks alone');
+    const said = await page.evaluate(() => [...document.querySelectorAll('#mnav a:has(.q-dot:not([hidden]), .flame)')].map((a) => { const s = getComputedStyle(a, '::after'); return [s.content.split('/')[0].trim(), a.scrollWidth - a.clientWidth, a.getBoundingClientRect().height]; }));
+    expect(said.length).toBeGreaterThan(0);
+    for (const [words, over, tall] of said) { expect(words).toMatch(/[\u4e00-\u9fff]{2}|[A-Za-z]{3}/); expect(over, words).toBeLessThanOrEqual(0); expect(tall, words).toBeLessThanOrEqual(60); }
+  });
+
   test('moves for at most five seconds; not at all with reduced motion', async ({ page, phone }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     for (const x of await marks(page, phone)) { expect(x.name, `${x.what} moves`).not.toBe('none'); expect(x.secs, `${x.what} stops`).toBeLessThanOrEqual(5); }

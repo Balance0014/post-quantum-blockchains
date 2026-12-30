@@ -77,6 +77,11 @@ test.describe('/compare/: an example when nothing is picked', () => {
     await expect(cell('qrl').filter({ hasText: none }).first()).toBeVisible();
     await expect(cell('q-bitx').filter({ hasText: none })).toHaveCount(0);
     await expect(cell('q-bitx').filter({ hasText: lang === 'zh' ? '传统地址里的币要转' : 'coins at classical ones need moving' }).first()).toBeVisible();
+    // 0.7.63: the page's data left out what the row asks for, so Raqcoin had nothing to move here and one old address type to move on its own page
+    await page.goto(u('compare/?c=raqcoin,quantaureum'));
+    await expect(cell('raqcoin').filter({ hasText: none })).toHaveCount(0);
+    await expect(cell('raqcoin').filter({ hasText: lang === 'zh' ? '大多不用动，有一种旧地址要转' : 'Most coins need no move; one old address type does' }).first()).toBeVisible();
+    await expect(cell('quantaureum').filter({ hasText: none }), 'its first block could not be read').toHaveCount(0);
   });
 });
 

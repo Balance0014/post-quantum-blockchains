@@ -10,6 +10,7 @@ from html import unescape
 from test_chain_slots import Built, LANGS
 import listing as LST
 import sig_scatter as SIG
+import sigline as SGL
 import steps as STEPS
 
 
@@ -35,6 +36,23 @@ class SigTags(Built):
                     self.assertEqual(rank(g['t'][0]['r']), min(rank(r['role']) for r in sets), 'the furthest along comes first')
                 if c['stage'] >= 4:
                     self.assertIn(g['t'][0]['r'], ('default', 'selectable'))
+
+    def test_a_proposal_only_from_stage_2_on(self):
+        """"Proposal" is the name of stage 2. Below it no page calls a scheme that (0.7.63: 23 chains, Flare and Dogecoin among them)."""
+        word = {'': SGL.LABEL['proposed'][1], 'zh/': SGL.LABEL['proposed'][0]}
+        low = [c for c in self.listed if c['stage'] < 2 and any(r['role'] == 'proposed' for r in SIG.current_sets(c) or [])]
+        self.assertGreater(len(low), 10)
+        for c in low:
+            self.assertNotIn('proposed', [t['r'] for t in self.tags[c['id']]['t']], c['id'])
+            for pre in word:
+                h = self.html(f"{pre}chains/{c['id']}/index.html")
+                sig = h[h.index('id="ha-sig"'):]
+                heads = [plain(x) for x in re.findall(r'<dt[^>]*>(.*?)</dt>', sig[:sig.index('id="ha-', 20)], re.S)]
+                self.assertTrue(heads, c['id'])
+                self.assertNotIn(word[pre], heads, (pre, c['id']))
+        for c in self.listed:  # and from stage 2 on it keeps the name
+            if c['stage'] == 2:
+                self.assertNotIn('candidate', [t['r'] for t in self.tags[c['id']]['t']], c['id'])
 
     def test_the_tables(self):
         for lang, pre in LANGS.items():
