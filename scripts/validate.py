@@ -615,6 +615,8 @@ def validate_chains():
                 require(c['stage']>=min_stage,f'{key} is recorded only from stage {min_stage}: {cid}')
                 require(x.get('value') in values,f'{key}.value is one of {sorted(values)}: {cid}')
                 bilingual(x,f'{cid}.{key}')
+                if key=='migration' and x['value']=='native':  # the page's short answer is read from these words (build_site.py, MOVE_PART)
+                    require(re.search(r'no classical-(?:key|only) .*coins|no classical-only coins|(?:ha(?:ve|s) to be|must be|until they are) moved|(?:was not|could not be) checked',x['en']),f'a native chain says there are "no classical-key coins to move", which coins "have to be moved", or that its start "was not checked": {cid}')
                 require(x.get('grade') in ('primary','official'),f'{key}.grade is primary or official: {cid}')
                 if x['value']!='unknown' or x.get('source_url'):
                     https(x.get('source_url'),f'{cid}.{key}.source_url')

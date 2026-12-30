@@ -653,6 +653,8 @@ LOGO_BARS = ''.join(f'<rect x="{6 + i * 3.4:.1f}" y="{25 - (i + 1) * 3}" width="
 LOGO_SVG = f'<svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#1c1630"/>{LOGO_BARS}</svg>'
 
 
+# a native chain with old addresses whose coins the holder still moves; validate.py wants this or "no classical-key coins to move" in every native record
+MOVE_PART = r'ha(?:ve|s) to be moved|must be moved|until they are moved'
 STAGE_NAMES = {'en': ['No public work', 'Research', 'Proposal', 'Testnet', 'Mainnet opt-in', 'Mainnet default'],
                'zh': ['暂无公开进展', '研究', '提案', '测试网', '主网可选', '主网默认']}
 
@@ -1185,8 +1187,8 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         # 0.7.31: the way from stage to stage, as the steps on the chain page, the timeline and the comparison show it (scripts/steps.py)
         'tags': SIG.sig_tags(c, STEPS.load()['chains'].get(c['id'], {}).get('planned')),
         # 0.7.39: a native chain whose own record says the start could not be read (Quantaureum) is not said to sign so "since genesis"
-        **({'mig_part': True} if (c.get('migration') or {}).get('value') == 'native' and re.search(r'ha(?:ve|s) to be moved|must be moved', c['migration'].get('en') or '') else {}),
-        **({'gen_open': True} if category_of(c) == 'native' and re.search(r'from genesis could not be checked', (c.get('migration') or {}).get('en') or '') else {}),
+        **({'mig_part': True} if (c.get('migration') or {}).get('value') == 'native' and re.search(MOVE_PART, c['migration'].get('en') or '') else {}),
+        **({'gen_open': True} if category_of(c) == 'native' and re.search(r'from genesis could not be checked|before that was not checked', (c.get('migration') or {}).get('en') or '') else {}),
         'steps': STEPS.rows_of(c, STEPS.load()['chains'].get(c['id'], {}), category_of(c) == 'native', bsrc, checked), 'way': STEPS.way(c, STEPS.load()['chains'].get(c['id'], {})),
         'status': standard_status(c), 'schemes': schemes(c), 'slab': scheme_labels(c), 'snote': c.get('status_note'), 'alab': c.get('algo_label'), 'tnet': c.get('test_network'), 'pqc': 'library' if c.get('pq_code') == 'merged' and scode == 'merged_library_only' else c.get('pq_code'), **({'unv': True} if scode == 'running_mainnet_not_verified' and c['stage'] < 4 else {}), 'sig_sets': c.get('sig_sets'), **({'par_zh': pz} if (pz := {r['params']: z for r in c.get('sig_sets') or [] if (z := SIG.params_zh(r['params'])) != r['params']}) else {}), 'nist': nist_map(c), 'ap': algo_params(c, sizes),
         'cov': c.get('avail') or COVERAGE.get(c['stage'], 'none'), 'agility': c['agility'], 'agility_note': c.get('agility_note'), 'mig': field(c, 'migration'), 'audit': field({'audit': STEPS.audit_of(c, STEPS.load()['chains'].get(c['id'], {}))}, 'audit'), 'expo': field(c, 'exposure'),

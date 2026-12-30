@@ -38,6 +38,13 @@ test.describe('Small marks', () => {
   });
 });
 
+test('the line of the timeline goes through the middle of its dots', async ({ page, u }) => { // the date column grew by 8 px and the line stayed (0.7.63)
+  await page.goto(u('chains/bitcoin/'));
+  const off = await page.evaluate(() => { const n = (v) => parseFloat(v) || 0; return [...document.querySelectorAll('.tl')].filter((e) => e.checkVisibility() && e.querySelector(':scope > .pin')).slice(0, 6).map((e) => { const l = getComputedStyle(e, '::before'), p = e.querySelector(':scope > .pin'), d = getComputedStyle(p, '::before');
+    return Math.round(Math.abs(e.getBoundingClientRect().left + n(l.left) + n(l.width) / 2 - (p.getBoundingClientRect().left + n(d.left) + n(d.width) / 2))); }); });
+  expect(off.length).toBeGreaterThan(2); expect(Math.max(...off), 'px between the line and the middle of a dot').toBeLessThanOrEqual(1);
+});
+
 test('the words on a button are one piece: no gap inside them', async ({ page, u }) => { // a flex button sets every child apart; a word kept whole ("800-208") in the middle of the text became a child of its own (0.7.63)
   for (const p of ['', 'method/', 'questions/', 'chains/bitcoin/', 'data/', 'make/']) {
     await page.goto(u(p), { waitUntil: 'domcontentloaded' });

@@ -39,6 +39,8 @@ test.describe('a phone has its own layout', () => {
       expect(Math.abs((await b.boundingBox()).y - y)).toBeLessThan(2);
       const top = await link.evaluate((a) => { const r = a.getBoundingClientRect(), e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return e === a || a.contains(e); });
       expect(top, 'the source under the line can be pressed').toBe(true);
+      const nm = one.locator('th a[href*="/chains/"]'); // open, the name is a link of its own; the button lay over it (0.7.63)
+      if (await nm.count()) expect(await nm.first().evaluate((a) => { const r = a.getBoundingClientRect(), e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return e === a || a.contains(e); }), 'the name in an open line can be pressed').toBe(true);
       await b.click();
       await expect(link).toBeHidden();
     });

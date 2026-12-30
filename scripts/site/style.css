@@ -682,7 +682,7 @@ code.cite{display:block;padding:10px var(--sp-3);border-radius:var(--r-md);backg
 .legend .s0 i{box-shadow:inset 0 0 0 1px var(--ink-3)}
 .timeline{list-style:none;margin:0;padding:0;display:grid}
 .tl{display:grid;grid-template-columns:104px 28px minmax(0,1fr);position:relative}
-.tl::before{content:"";position:absolute;left:109px;top:0;bottom:0;width:2px;background:var(--line)}
+.tl::before{content:"";position:absolute;left:116px;top:0;bottom:0;width:2px;background:var(--line)}
 .tl:first-child::before{top:12px}.tl:last-child::before{bottom:calc(100% - 12px)}
 .tl .when{font:var(--t-xs) var(--f-mono);white-space:nowrap;color:var(--ink-3);padding-top:3px;text-align:right;padding-right:12px} /* "29 Dec 2026" on one line */
 .tl .when small{display:block;font:inherit;color:var(--ink-3);letter-spacing:.02em}
@@ -1330,7 +1330,7 @@ footer.site{contain-intrinsic-size:auto 280px}
 .authors li .org{display:block;font-size:var(--t-xs, 12px)}
 .dz-use{margin:0;font-size:var(--t-sm);color:var(--ink-2);display:flex;flex-wrap:wrap;gap:2px var(--sp-2);align-items:baseline}
 .dz-use .k{color:var(--ink-3)}
-.dz-use .none{color:var(--ink-3)}.dz-v{display:inline-block;max-width:100%;margin-right:var(--sp-2)}.dz-v a{margin-right:4px!important}
+.dz-use .none{color:var(--ink-3)}.dz-v{display:inline-flex;flex-wrap:wrap;align-items:center;max-width:100%;margin-right:var(--sp-2)}.dz-v a{margin-right:4px!important}
 .dz-use,.dz-apart{display:block}.dz-use .k,.dz-apart .k{display:block}.dz-use a,.dz-apart a{margin-right:var(--sp-2);display:inline-block}.dz-apart{margin:0;font-size:var(--t-sm);color:var(--ink-2)}.dz-apart .k{color:var(--ink-3)}
 details.dz-g{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}
 details.dz-g>summary{padding:var(--sp-2) var(--sp-4)}
@@ -2449,7 +2449,7 @@ a.dz-pl:focus-visible{color:var(--accent-ink);text-decoration-color:currentColor
   html.js .tb-fold tbody tr{display:grid;grid-template-columns:minmax(6.5em,1fr) fit-content(58%) 16px;gap:0 8px;padding:0;position:relative;align-items:center}
   html.js .tb-fold tbody tr.tb-c:not(.on),html.js .tb-fold tr:not(.on) td:not(.tb-k),html.js .tb-fold tr:not(.on) small,html.js .tb-fold tr.tb-g:not(.on) td{display:none}
   html.js .tb-fold tbody th{grid-column:1/-1;grid-row:1;min-height:48px;display:flex;align-items:center;flex-wrap:wrap;gap:0 8px;margin:0;max-width:calc(100% - 24px)}
-  html.js .tb-fold tr:not(.tb-g):not(.tb-c) th{grid-column:1}html.js .tb-fold tbody th>a::after{content:none}html.js .tb-fold tbody th>a{min-height:32px;margin:0;padding:0}
+  html.js .tb-fold tr:not(.tb-g):not(.tb-c) th{grid-column:1}html.js .tb-fold tbody th>a::after{content:none}html.js .tb-fold tbody th>a{min-height:32px;margin:0;padding:0}html.js .tb-fold tr.on th>a{position:relative;z-index:2} /* open: the name is a link again, the rest of the line closes it */
   html.js .tb-x{display:flex;align-items:center;justify-content:flex-end;gap:8px;position:absolute;inset:0 0 auto;height:100%;min-height:48px;width:100%;padding:0;border:0;background:none;color:var(--ink-2);font:inherit;cursor:pointer;z-index:1}
   html.js tr.on .tb-x{height:48px}html.js .tb-x>span{margin-left:auto}html.js .tb-x .chev{flex:none;width:16px;margin:0;color:var(--ink-3);transition:transform var(--d-2,.18s)}html.js tr.on .tb-x .chev{transform:rotate(180deg)}
   html.js .tb-fold td.tb-k,html.js .tb-fold td.tb-k>div{display:contents}html.js .tb-fold td.tb-k::before{content:none}

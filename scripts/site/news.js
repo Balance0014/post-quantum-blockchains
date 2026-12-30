@@ -90,7 +90,8 @@
       [B + ME + ",?\\s*(20\\d\\d)" + E, function (m) { return month(m[3], mm(m[2])); }],
       [B + "(january|february|april|june|july|august|september|october|november|december)" + E, function (m) { return month("", mm(m[2])); }],
       ["(今天|\\btoday\\b)", function () { var d = back(0); return function (e) { return e === d; }; }], ["(昨天|\\byesterday\\b)", function () { var d = back(1); return function (e) { return e === d; }; }],
-      ["(这周|本周|这一周|近一周|最近一周|\\bthis week\\b|\\bpast week\\b)", function () { var d = back(6); return function (e) { return e >= d; }; }], ["(这个月|本月|\\bthis month\\b)", function () { return month(back(0).slice(0, 4), +back(0).slice(5, 7)); }]];
+      ["(这周|本周|这一周|\\bthis week\\b)", function () { var d = back((new Date(back(0) + "T00:00:00Z").getUTCDay() + 6) % 7); return function (e) { return e >= d; }; }], /* a week starts on Monday here */
+      ["(近一周|最近一周|过去一周|\\bpast week\\b|\\blast 7 days\\b)", function () { var d = back(6); return function (e) { return e >= d; }; }], ["(这个月|本月|\\bthis month\\b)", function () { return month(back(0).slice(0, 4), +back(0).slice(5, 7)); }]];
     for (var i = 0; i < P.length; i++) { var m = q.match(new RegExp(P[i][0])), t = m && P[i][1](m); if (t) return { t: t, rest: q.replace(m[0], " ") }; }
     return null;
   }

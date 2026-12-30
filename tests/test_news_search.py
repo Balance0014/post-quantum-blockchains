@@ -107,6 +107,12 @@ class NewsSearch(unittest.TestCase):
             self.assertEqual(len(r[q]['lit']), sum(e['d'][:7] == f'{y}-{m}' for e in self.n), q)
         self.assertEqual(len(r['yesterday']['lit']), len(r['昨天']['lit']))
         self.assertGreaterEqual(len(r['这周']['lit']), len(r[top]['lit']))
+        import datetime
+        noon = datetime.date.fromisoformat(top)
+        monday, week = noon - datetime.timedelta(noon.weekday()), noon - datetime.timedelta(6)  # "this week" starts on Monday, "the past week" is seven days
+        for q, first in (('本周', monday), ('this week', monday), ('最近一周', week), ('past week', week)):
+            got = ask(self.n, self.chains, [q], now=top + 'T12:00:00')[0]['lit']
+            self.assertEqual({x[2] for x in got}, {e['d'] for e in self.n if e['d'] >= first.isoformat() and len(e['d']) == 10}, q)
         for q in (f'{y}-{m} falcon', f'{int(m)}月 审计'):
             self.assertTrue(r[q]['lit'], q)
             self.assertTrue(all(x[2][5:7] == m for x in r[q]['lit']), q)

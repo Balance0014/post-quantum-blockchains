@@ -13,8 +13,8 @@
     "zh": "难判的几条，我们怎么判"
   },
   "desc": {
-    "en": "Kaspa, Solana, Starknet, Stellar and other blockchains that are hard to place: the stage each one is at today, because of what, and what is still missing for the next one. One row each, with a link to the page of the chain and its sources.",
-    "zh": "Kaspa、Solana、Starknet、Stellar 等不好归类的链：现在算第几阶段，凭什么，离下一步还差什么。一行一条，点名字看那条链的出处。"
+    "en": "Kaspa, Solana, Starknet, Stellar and other blockchains that are hard to place: the stage each one is at today, because of what, and what is still missing for the next one. One row each; the sources are on the page of each chain.",
+    "zh": "Kaspa、Solana、Starknet、Stellar 等不好归类的链：现在算第几阶段，凭什么，离下一步还差什么。一行一条，出处在各链自己的页。"
   },
   "faq": true,
   "sections": [
@@ -54,7 +54,8 @@
                     "en": "Kaspa",
                     "zh": "Kaspa"
                   },
-                  "chain": "kaspa"
+                  "chain": "kaspa",
+                  "id": "kaspa"
                 },
                 {
                   "en": "3",
@@ -75,7 +76,8 @@
                     "en": "Cardano",
                     "zh": "Cardano"
                   },
-                  "chain": "cardano"
+                  "chain": "cardano",
+                  "id": "cardano"
                 },
                 {
                   "en": "2",
@@ -96,7 +98,8 @@
                     "en": "Bitcoin",
                     "zh": "比特币"
                   },
-                  "chain": "bitcoin"
+                  "chain": "bitcoin",
+                  "id": "bitcoin"
                 },
                 {
                   "en": "2",
@@ -117,7 +120,8 @@
                     "en": "XDC Network",
                     "zh": "XDC Network"
                   },
-                  "chain": "xdc-network"
+                  "chain": "xdc-network",
+                  "id": "validators"
                 },
                 {
                   "en": "1",
@@ -138,7 +142,8 @@
                     "en": "Starknet",
                     "zh": "Starknet"
                   },
-                  "chain": "starknet"
+                  "chain": "starknet",
+                  "id": "starknet"
                 },
                 {
                   "en": "4",
@@ -180,7 +185,8 @@
                     "en": "Ethereum",
                     "zh": "以太坊"
                   },
-                  "chain": "ethereum"
+                  "chain": "ethereum",
+                  "id": "test-networks"
                 },
                 {
                   "en": "3",
