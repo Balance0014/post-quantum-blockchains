@@ -181,13 +181,13 @@
   {
    "id": "zano",
    "group": "classical",
-   "stage": 1,
+   "stage": 3,
    "theft": {
-    "en": "Elliptic-curve so far; the post-quantum code is not released.",
-    "zh": "支出用椭圆曲线签名；抗量子工作还是计划和未发布的代码。",
+    "en": "Elliptic-curve on mainnet; on the testnet, Gateway addresses can use SLH-DSA.",
+    "zh": "主网支出用椭圆曲线签名；测试网上，Gateway 地址可以用 SLH-DSA。",
     "src": [
      {
-      "href": "https://blog.zano.org/zanos-post-quantum-roadmap/",
+      "href": "https://testnet.explorer.zano.org/transaction/1fd4674088123606d1360478b63baf5eb1aed4ff96ec4fe11116f359c0becd4e",
       "text": {
        "en": "source",
        "zh": "出处"

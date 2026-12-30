@@ -278,14 +278,14 @@
    "zh": "主网没有：账户和验证者都用 ECDSA（secp256k1）签名。只在测试网，文档允许地址在 ECDSA 密钥之外再加一把 SLH-DSA-SHA2-128s 密钥；加了之后，这个地址签的每个操作都要带两个签名。文档写明 HyperEVM 不支持。"
   },
   "signal": {
-   "en": "An address on the testnet with such a key set, and the technical proposal, which the team expects in Q1 2027.",
-   "zh": "测试网上出现已设置这种密钥的地址；以及团队预计 2027 年第一季度公布的技术提案。"
+   "en": "The technical proposal, which the team expects in Q1 2027.",
+   "zh": "团队预计 2027 年第一季度公布的技术提案。"
   },
   "action": {
    "en": "Nothing to do on mainnet. On testnet, the documentation warns that an address whose SLH-DSA secret key is lost can no longer sign actions.",
    "zh": "主网上不用做什么。测试网方面，文档提醒：SLH-DSA 私钥丢了，这个地址就再也不能签操作。"
   },
-  "stage": 2,
+  "stage": 3,
   "answer": {
    "en": "Mainnet signs with ECDSA; an extra SLH-DSA key is a testnet-only option.",
    "zh": "主网用 ECDSA 签名；可加的 SLH-DSA 密钥只限测试网。"
@@ -2100,29 +2100,29 @@
  },
  "injective": {
   "today": {
-   "en": "No post-quantum signing is available on mainnet; accounts use only secp256k1 signatures, including for Ethereum-style transactions.",
-   "zh": "主网上目前无法使用抗量子签名；账户只用 secp256k1（及以太坊式）签名。"
+   "en": "Not on mainnet, where accounts use only secp256k1 signatures. On the Frontier testnet, test coins can be sent with ML-DSA-65; it resets every day.",
+   "zh": "主网还不能，账户只用 secp256k1 签名。在测试网 Frontier 上，可以用 ML-DSA-65 签名转测试币；它每天清空。"
   },
   "signal": {
-   "en": "Watch for the public launch of Frontier, the post-quantum testnet backed by a vote on 27 December 2026.",
-   "zh": "关注抗量子测试网 Frontier 何时向公众开放；2026 年 12 月 27 日的投票已通过。"
+   "en": "The research paper with the mainnet migration plan, then a mainnet upgrade.",
+   "zh": "官方那篇讲主网迁移的论文，然后是主网升级。"
   },
   "action": {
-   "en": "Nothing to do now. Proposal 729 aims to let accounts change keys and keep their address.",
-   "zh": "现在什么都不用做。第 729 号提案打算让账户换密钥、地址不变。"
+   "en": "Nothing to do now. The team says accounts will be able to change keys and keep their address.",
+   "zh": "现在什么都不用做。官方说，以后账户可以换密钥、地址不变。"
   },
-  "stage": 1,
+  "stage": 3,
   "answer": {
-   "en": "Accounts use only secp256k1; a vote on a post-quantum testnet ends 27 December; not live.",
-   "zh": "账户只用 secp256k1；抗量子测试网在链上投票，12 月 27 日截止，还没上线。"
+   "en": "Mainnet accounts use only secp256k1; ML-DSA-65 can be tried on the Frontier testnet.",
+   "zh": "主网账户只用 secp256k1；测试网 Frontier 上可以试 ML-DSA-65。"
   },
   "signs": {
    "en": "secp256k1",
    "zh": "secp256k1"
   },
   "when": {
-   "en": "No date: the testnet follows the vote, and a roadmap is promised.",
-   "zh": "没有日期：测试网在投票之后，路线图也只是承诺。"
+   "en": "No date: a research paper on the mainnet move is promised.",
+   "zh": "没有日期：官方说会出一篇讲主网迁移的论文。"
   },
   "classic": {
    "default": {
@@ -4118,29 +4118,29 @@
  },
  "zano": {
   "today": {
-   "en": "Nothing post-quantum on mainnet.",
-   "zh": "主网暂无抗量子方案。"
+   "en": "Not on mainnet. On the testnet, coins held at a Gateway address can be sent with an SLH-DSA signature; ordinary addresses cannot.",
+   "zh": "主网还不能。在测试网上，放在 Gateway 地址里的测试币可以用 SLH-DSA 签名转出；普通地址不行。"
   },
   "signal": {
-   "en": "Watch for a post-quantum transaction on testnet and for a release with the code.",
-   "zh": "关注测试网上的抗量子交易，以及包含这些代码的正式版本。"
+   "en": "A release with the code, and the independent audit that Gateway addresses need before they return on mainnet.",
+   "zh": "包含这些代码的正式版本，以及 Gateway 地址恢复上主网前要做的独立审计。"
   },
   "action": {
-   "en": "There is nothing to switch to yet.",
-   "zh": "目前没有可切换的方案。"
+   "en": "There is nothing to switch to on mainnet yet.",
+   "zh": "主网上目前没有可切换的方案。"
   },
   "answer": {
-   "en": "Spends use elliptic-curve signatures; the post-quantum work is a plan and code that is not released.",
-   "zh": "转账用椭圆曲线签名；抗量子工作还只是计划和没发布的代码。"
+   "en": "Mainnet uses elliptic-curve signatures; on the testnet, Gateway addresses can spend with SLH-DSA.",
+   "zh": "主网用椭圆曲线签名；测试网上，Gateway 地址可以用 SLH-DSA 付款。"
   },
   "signs": {
    "en": "Elliptic-curve signatures (d/v-CLSAG)",
    "zh": "椭圆曲线签名（d/v-CLSAG）"
   },
-  "stage": 1,
+  "stage": 3,
   "when": {
-   "en": "Target: Gateway keys on testnet in the week of 22 December 2026.",
-   "zh": "目标：2026-12-22 这一周 Gateway 密钥上测试网。"
+   "en": "No mainnet date.",
+   "zh": "主网日期未定。"
   },
   "classic": {
    "default": {
