@@ -912,9 +912,10 @@ def holder_stage_errors(chains,holders):
 
 
 def chain_step_errors(history):
-    """0.7.58: every change says whether the chain itself took a step that day (`chain_step`: true) or only our rating changed (false).
+    """0.7.58: every change says whether a step of the chain or its project stands behind it (`chain_step`: true; the step has a day of its
+    own, which can be long before) or only our rating changed (false).
     Asked for on each one, never assumed: a change left without it would be counted, shown and shared as news of the chain."""
-    return [f"{cid} {x['date']}: chain_step must be true (the chain took this step) or false (only the rating changed)"
+    return [f"{cid} {x['date']}: chain_step must be true (a step of the chain stands behind it, whatever its day) or false (only the rating changed)"
             for cid,ch in (history.get('changes') or {}).items() for x in ch if not isinstance(x.get('chain_step'),bool)]
 
 
