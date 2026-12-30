@@ -21,6 +21,12 @@ Which parts of each chain are post-quantum, and pages in fewer words. No chain's
 - Posts on X about a coin: the chart names the days counted above it.
 - A statement by a third party is tagged as its maker's, not the project's.
 
+## 0.7.61 — December 31, 2026
+
+Data only. Bittensor's mainnet runs again. No chain's stage changes.
+
+- Bittensor: it stopped on 30 December at block 9,833,943 (06:22 UTC); holders' transactions got into blocks again from 17:33 UTC that day. The key attached to six accounts without an account signature was removed from them, and switching keys with a proof is turned off. Four accounts have a post-quantum key on record, down from nine.
+
 ## 0.7.60 — December 30, 2026
 
 One search over everything that happened, chain pages with the answers in the open, and Bittensor's mainnet stop. No chain's stage changes.
