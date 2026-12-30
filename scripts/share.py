@@ -211,9 +211,12 @@ def og_rel(rel):
 def use_of(v):
     """What holders can do, in one word, for the share images (PQSay, CHAIN): default (new accounts use it), switch (an
     official wallet or command for holders is recorded, pq_tool), nowallet (the chain's entry says the official wallet does not support it),
+    stopped (it could, but its mainnet has stopped: data/share-lines.json),
     notool (on mainnet, no official tool known), sdk (on mainnet, the only official tool known is for developers), test, pre (no mainnet yet), low (stages 0 to 2)."""
     if v['category'] == 'pre_mainnet':
         return 'pre'
+    if v['stage'] >= 4 and (_lines().get(v['id']) or {}).get('stopped'):  # its mainnet makes no blocks (0.7.60, Bittensor): no text says that it can be used today
+        return 'stopped'
     if v['stage'] == 5:
         return 'default'
     if v['stage'] == 4:

@@ -25,7 +25,7 @@ test.describe('Offline', () => {
     await page.locator('html:not([data-app="wait"])').waitFor({ state: 'attached' });
     await expect(rows(page).first()).toBeVisible();
     const all = await rows(page).count();
-    const which = async () => (await rows(page).allInnerTexts()).join('|'); // which rows, not how many: 12 chains stand at stage 3 and a phone shows 12 rows (0.7.59)
+    const which = async () => (await rows(page).allInnerTexts()).join('|').replace(/\s+/g, ' ').replace(/\| /g, '|').trim(); // which rows, not how many: 12 chains stand at stage 3 and a phone shows 12 rows (0.7.59)
     const before = await which();
     site.rules.down = true; await context.setOffline(true);
 
