@@ -1556,6 +1556,8 @@ def chain_card(app_html, where):
                              re.sub(r'<span class="nb-w">([^<]*)</span>', r'\1', x), count=1)
     lines = lambda x: ('' if zh else ' ').join(stop(clean(y)) for y in re.findall(r'<p class="wy-t">(.*?)</p>', x, re.S) or [x])  # two target days, two sentences
     tidy = lambda x: re.sub(r'：\s+', '：', x)
+    # a cell of several lines is several sentences; its line of sources is links (0.7.62: "No audit found The project's page says ..." was one)
+    cell = lambda x: ('' if zh else ' ').join(stop(t) for t in (clean(y) for y in re.sub(r'<span class="note-small">.*?</span>', '', x, flags=re.S).split('<br>')) if t)
     rows = {}
     for sid, body in re.findall(r'<section class="(?:steps|hs)" id="([^"]*)">(.*?)</section>', app_html, re.S):
         out = []
@@ -1563,7 +1565,7 @@ def chain_card(app_html, where):
             now = stop(tidy(clean(colon(part(r'<li class="wy-s now[^>]*>.*?<div class="wy-b">(.*?)</div></li>', body)))))
             out.append(now[:1].upper() + now[1:])
         out += [stop(clean(x)) for x in re.findall(r'<p class="hs-k">(.*?)</p>', body, re.S)]
-        out += [f"{shown_text(k)}{'：' if zh else ': '}{stop(clean(x))}" for k, x in re.findall(r'<div><dt>(.*?)</dt><dd>(.*?)</dd></div>', part(r'<dl class="hs-f">(.*?)</dl>', body), re.S)]
+        out += [f"{shown_text(k)}{'：' if zh else ': '}{cell(x)}" for k, x in re.findall(r'<div><dt>(.*?)</dt><dd>(.*?)</dd></div>', part(r'<dl class="hs-f">(.*?)</dl>', body), re.S)]
         out += [f"{shown_text(k)}{'：' if zh else ': '}{stop(clean(x))}" for k, x in re.findall(r'<tr><th scope="row">(.*?)</th><td>(.*?)</td></tr>', part(r'<table class="pt-t">(.*?)</table>', body), re.S)]
         out += [stop(tidy(clean(colon(x)))) for x in re.findall(r'<li>(.*?)</li>', part(r'<ul class="calls">(.*?)</ul>', body), re.S)]
         out += [f"{shown_text(k)}{'：' if zh else ': '}{lines(x)}" for k, x in re.findall(r'<dt>(.*?)</dt><dd>(.*?)</dd>', part(r'<ol class="wys">(.*?)</ol>', body), re.S)] if sid == 'ha-next' else []
