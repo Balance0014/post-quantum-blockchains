@@ -2,6 +2,14 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.61 — December 30, 2026
+
+Bittensor's mainnet stopped on 30 December; the site no longer reads as if its quantum-resistant keys could be used now. The stage stays 4.
+
+- Bittensor: until mainnet restarts nothing can be sent and no key switched. Earlier that day one ML-DSA-65 key was attached to six accounts without an account signature. No official cause yet.
+- Share texts, share pictures and comparisons of a chain whose mainnet has stopped say so.
+- "Show all" on the home page keeps its place.
+
 ## 0.7.60 — December 30, 2026
 
 Topics read like articles, and a chart leaves the site as you see it. No chain's stage changes.

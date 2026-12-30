@@ -4251,7 +4251,7 @@ const MORE_B = "[data-fold], [data-wf], [data-run], [data-rel], #showall button,
 if (!PRE) {
   let at = null;
   const items = (b) => (b.closest(".sigs, ul, ol") || document.getElementById("app")).querySelectorAll("li, tr, .upd-day");
-  const key = (e) => (e.matches("tr.row") && e.dataset.id) || e; /* the home table draws its rows anew */
+  const key = (e) => (e.matches("tr") && (e.dataset.id || e.textContent)) || e; /* the home table draws its rows anew, and the heads of its groups: those counted as new, and the page went to the top of the list */
   const shown = (b) => [...items(b)].filter((e) => e.getClientRects().length && !e.contains(b));
   document.addEventListener("click", (e) => { const b = e.isTrusted && e.target.closest("#app :is(" + MORE_B + ")");
     at = b && b.getAttribute("aria-expanded") !== "true" ? { b, y: b.getBoundingClientRect().top, was: new Set(shown(b).map(key)) } : null; }, true);

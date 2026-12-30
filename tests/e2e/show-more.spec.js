@@ -47,7 +47,7 @@ for (const path of PAGES) {
         await b.evaluate((x) => window.scrollBy({ top: x.getBoundingClientRect().top - innerHeight * 0.6, behavior: 'instant' }));
         await later(page, 250);
         const y = await b.evaluate((x, hold) => {
-          const on = (e) => e.getClientRects().length > 0, key = (e) => (e.matches('tr.row') && e.dataset.id) || e;
+          const on = (e) => e.getClientRects().length > 0, key = (e) => (e.matches('tr') && (e.dataset.id || e.textContent)) || e; // the home table is drawn anew: the head of a group is not new because its element is
           window.T_WAS = new Set([...document.querySelectorAll('#app li, #app tr, #app .upd-day')].filter(on).map(key));
           window.T_NEW = () => [...document.querySelectorAll('#app li, #app tr, #app .upd-day')].find((e) => on(e) && !window.T_WAS.has(key(e)) && !e.contains(x));
           const y0 = x.getBoundingClientRect().top;

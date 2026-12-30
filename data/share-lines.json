@@ -43,9 +43,11 @@
  },
  "bittensor": {
   "stage": 4,
-  "en": "btcli creates a quantum-resistant wallet or switches an account's key. Ordinary wallets stay the default.",
-  "zh": "命令行工具 btcli 能新建抗量子钱包，也能给账户换成抗量子密钥；默认的钱包还是普通的。",
-  "src": "four.today, hold.today"
+  "en": "Before the stop, btcli could switch an account to a quantum-resistant key.",
+  "zh": "停之前，命令行工具 btcli 能给账户换成抗量子密钥。",
+  "src": "four.today, hold.today",
+  "stopped": "2026-12-30",
+  "news": false
  },
  "bitway": {
   "stage": 0,

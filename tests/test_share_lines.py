@@ -42,7 +42,11 @@ class ShareLines(unittest.TestCase):
             with self.subTest(chain=i):
                 self.assertIn(i, self.views)
                 self.assertIn(e['stage'], range(6))
-                self.assertEqual(set(e) - {'hook', 'news'}, {'stage', 'en', 'zh', 'src'})
+                self.assertEqual(set(e) - {'hook', 'news', 'stopped'}, {'stage', 'en', 'zh', 'src'})
+                if e.get('stopped'):  # 0.7.60 (Bittensor): the pages say it too, and when they no longer do, this comes off with it
+                    today = json.loads((ROOT / 'data/holders.json').read_text(encoding='utf-8'))[i]['today']
+                    self.assertRegex(today['en'], r'[Mm]ainnet (?:has )?stopped')
+                    self.assertRegex(today['zh'], r'停')
                 self.assertIs(e.get('news', False), False, 'news is only ever false: leave this chain\'s news out of its share text')
                 for lang in ('en', 'zh'):  # hook: where the stage's own first line would mislead (scripts/share.py hook_of); it names the limit: not confirmed by us, testnet only, or switched off
                     h = (e.get('hook') or {}).get(lang)
