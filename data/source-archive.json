@@ -1,6 +1,10 @@
 {
  "about": "The newest Wayback Machine snapshot of each source page linked from data/chains.json and the files beside it (scripts/source_archive.py). x.com, twitter.com and t.co links are never looked up or submitted. tried: the last day a source was looked up without a snapshot (it is tried again after 30 days).",
  "snapshots": {
+  "https://129-221-199-191.sslip.io/rest/cosmos/base/tendermint/v1beta1/blocks/1": {
+   "snapshot": "https://web.archive.org/web/20261210203221/https://129-221-199-191.sslip.io/rest/cosmos/base/tendermint/v1beta1/blocks/1",
+   "date": "2026-12-10"
+  },
   "https://129-221-199-191.sslip.io/rest/cosmos/mint/v1beta1/params": {
    "snapshot": "https://web.archive.org/web/20261229133023/https://129-221-199-191.sslip.io/rest/cosmos/mint/v1beta1/params",
    "date": "2026-12-29"
@@ -9,21 +13,57 @@
    "snapshot": "https://web.archive.org/web/20261229133124/https://129-221-199-191.sslip.io/rest/cosmos/staking/v1beta1/params",
    "date": "2026-12-29"
   },
+  "https://129-221-199-191.sslip.io/rest/cosmos/tx/v1beta1/txs/B81864953E55AC0509392AE78D1D3291D4292F90DC42765B0673030B2D0B2891": {
+   "snapshot": "https://web.archive.org/web/20261229133229/https://129-221-199-191.sslip.io/rest/cosmos/tx/v1beta1/txs/B81864953E55AC0509392AE78D1D3291D4292F90DC42765B0673030B2D0B2891",
+   "date": "2026-12-29"
+  },
+  "https://129-221-199-191.sslip.io/rest/cosmos/tx/v1beta1/txs/C69DB036A01214F6859D8B926F7D687540A0A0F8680DC507F2ED9D496B4F7A04": {
+   "snapshot": "https://web.archive.org/web/20261229133319/https://129-221-199-191.sslip.io/rest/cosmos/tx/v1beta1/txs/C69DB036A01214F6859D8B926F7D687540A0A0F8680DC507F2ED9D496B4F7A04",
+   "date": "2026-12-29"
+  },
+  "https://abcscan.io/": {
+   "snapshot": "https://web.archive.org/web/20261229133421/https://abcscan.io/#/",
+   "date": "2026-12-29"
+  },
   "https://aere.network/": {
    "snapshot": "https://web.archive.org/web/20261229133611/https://aere.network/",
    "date": "2026-12-29"
+  },
+  "https://aere.network/audits.html": {
+   "snapshot": "https://web.archive.org/web/20261204115538/https://aere.network/audits.html",
+   "date": "2026-12-04"
   },
   "https://aere.network/docs/network/forks": {
    "snapshot": "https://web.archive.org/web/20261207022851/https://aere.network/docs/network/forks",
    "date": "2026-12-07"
   },
+  "https://aere.network/llms.txt": {
+   "snapshot": "https://web.archive.org/web/20261207022853/https://aere.network/llms.txt",
+   "date": "2026-12-07"
+  },
+  "https://aere.network/press-release-consensus-without-ecdsa.html": {
+   "snapshot": "https://web.archive.org/web/20261229133725/https://aere.network/press-release-consensus-without-ecdsa.html",
+   "date": "2026-12-29"
+  },
   "https://aere.network/press-release-post-quantum-identity.html": {
    "snapshot": "https://web.archive.org/web/20261204115538/https://aere.network/press-release-post-quantum-identity.html",
    "date": "2026-12-04"
   },
+  "https://aere.network/roadmap": {
+   "snapshot": "https://web.archive.org/web/20261229133840/https://aere.network/roadmap",
+   "date": "2026-12-29"
+  },
   "https://aere.network/tools/pqwallet/README.md": {
    "snapshot": "https://web.archive.org/web/20261218112611/https://aere.network/tools/pqwallet/README.md",
    "date": "2026-12-18"
+  },
+  "https://aere.network/wallet": {
+   "snapshot": "https://web.archive.org/web/20261229133953/https://aere.network/wallet",
+   "date": "2026-12-29"
+  },
+  "https://akash.network/docs/getting-started/what-is-akash/": {
+   "snapshot": "https://web.archive.org/web/20261203174620/https://akash.network/docs/getting-started/what-is-akash/",
+   "date": "2026-12-03"
   },
   "https://akash.network/docs/node-operators/architecture/": {
    "snapshot": "https://web.archive.org/web/20261229134106/https://akash.network/docs/node-operators/architecture/",
@@ -33,17 +73,65 @@
    "snapshot": "https://web.archive.org/web/20261229134242/https://akash.network/docs/node-operators/validators/",
    "date": "2026-12-29"
   },
+  "https://algorand.co/about-algorand": {
+   "snapshot": "https://web.archive.org/web/20261121200249/https://algorand.co/about-algorand",
+   "date": "2026-11-21"
+  },
+  "https://algorand.co/blog/10-questions-to-ask-your-custodian-about-quantum-risk": {
+   "snapshot": "https://web.archive.org/web/20261229134359/https://algorand.co/blog/10-questions-to-ask-your-custodian-about-quantum-risk",
+   "date": "2026-12-29"
+  },
+  "https://algorand.co/blog/algorand-new-era-post-quantum-security-for-the-entire-digital-economy": {
+   "snapshot": "https://web.archive.org/web/20261224111856/https://algorand.co/blog/algorand-new-era-post-quantum-security-for-the-entire-digital-economy",
+   "date": "2026-12-24"
+  },
   "https://algorand.co/blog/algorand-targets-broad-quantum-resilience-by-2027": {
    "snapshot": "https://web.archive.org/web/20261204173500/https://algorand.co/blog/algorand-targets-broad-quantum-resilience-by-2027",
    "date": "2026-12-04"
+  },
+  "https://algorand.co/blog/is-q-day-the-new-y2k": {
+   "snapshot": "https://web.archive.org/web/20261229134515/https://algorand.co/blog/is-q-day-the-new-y2k",
+   "date": "2026-12-29"
+  },
+  "https://algorand.co/blog/pq-matters-december-2026": {
+   "snapshot": "https://web.archive.org/web/20261219091132/https://algorand.co/blog/pq-matters-december-2026",
+   "date": "2026-12-19"
+  },
+  "https://algorand.co/blog/technical-brief-quantum-resistant-transactions-on-algorand-with-falcon-signatures": {
+   "snapshot": "https://web.archive.org/web/20261205054728/https://algorand.co/blog/technical-brief-quantum-resistant-transactions-on-algorand-with-falcon-signatures",
+   "date": "2026-12-05"
   },
   "https://algorand.co/technology/pure-proof-of-stake": {
    "snapshot": "https://web.archive.org/web/20261104234205/https://algorand.co/technology/pure-proof-of-stake",
    "date": "2026-11-04"
   },
+  "https://api-lunc-lcd.binodes.com": {
+   "snapshot": "https://web.archive.org/web/20261229134633/https://www.binodes.com/endpoints/terra?lang=en",
+   "date": "2026-12-29"
+  },
+  "https://api-testnet.qore.host/cosmos/gov/v1/proposals/75": {
+   "snapshot": "https://web.archive.org/web/20261229134744/https://api-testnet.qore.host/cosmos/gov/v1/proposals/75",
+   "date": "2026-12-29"
+  },
+  "https://api-testnet.qore.host/cosmos/tx/v1beta1/txs/B33E11A4E19F4A98A240734A8DD021BA46580B9BE6AD0491E059EA2A095FE6C9": {
+   "snapshot": "https://web.archive.org/web/20261229134911/https://api-testnet.qore.host/cosmos/tx/v1beta1/txs/B33E11A4E19F4A98A240734A8DD021BA46580B9BE6AD0491E059EA2A095FE6C9",
+   "date": "2026-12-29"
+  },
+  "https://api-tn14.kaspa.stream/blocks/fe6e8ac33e85a50d8f400a6a6d61e06120027efbb23d303bedef8a3c36473ed9?includeTransactions=false": {
+   "snapshot": "https://web.archive.org/web/20261229135007/https://api-tn14.kaspa.stream/blocks/fe6e8ac33e85a50d8f400a6a6d61e06120027efbb23d303bedef8a3c36473ed9?includeTransactions=false",
+   "date": "2026-12-29"
+  },
   "https://app.hyperliquid-testnet.xyz/explorer/address/0x5050a4f4b3f9338c3472dcc01a87c76a144b3c9c": {
    "snapshot": "https://web.archive.org/web/20261230120200/https://app.hyperliquid-testnet.xyz/explorer/address/0x5050a4f4b3f9338c3472dcc01a87c76a144b3c9c",
    "date": "2026-12-30"
+  },
+  "https://apps.apple.com/us/app/zodl-zcash-wallet/id1672392439": {
+   "snapshot": "https://web.archive.org/web/20261224112237/https://apps.apple.com/us/app/zodl-zcash-wallet/id1672392439",
+   "date": "2026-12-24"
+  },
+  "https://aptos.dev/network/blockchain/aptos-white-paper": {
+   "snapshot": "https://web.archive.org/web/20261115184431/https://aptos.dev/network/blockchain/aptos-white-paper",
+   "date": "2026-11-15"
   },
   "https://aptos.dev/network/blockchain/gas-txn-fee": {
    "snapshot": "https://web.archive.org/web/20261203174559/https://aptos.dev/network/blockchain/gas-txn-fee",
@@ -57,53 +145,117 @@
    "snapshot": "https://web.archive.org/web/20261226034030/https://archive.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features?ledger_version=8596849777",
    "date": "2026-12-26"
   },
+  "https://archive.mainnet.aptoslabs.com/v1/transactions/by_version/8596849777": {
+   "snapshot": "https://web.archive.org/web/20261229135102/https://archive.mainnet.aptoslabs.com/v1/transactions/by_version/8596849777",
+   "date": "2026-12-29"
+  },
+  "https://archive.testnet.aptoslabs.com/v1/blocks/by_version/862297618": {
+   "snapshot": "https://web.archive.org/web/20261226073946/https://archive.testnet.aptoslabs.com/v1/blocks/by_version/862297618",
+   "date": "2026-12-26"
+  },
+  "https://archive.testnet.aptoslabs.com/v1/blocks/by_version/862330278": {
+   "snapshot": "https://web.archive.org/web/20261229135201/https://archive.testnet.aptoslabs.com/v1/blocks/by_version/862330278",
+   "date": "2026-12-29"
+  },
+  "https://arweave.net/block/current": {
+   "snapshot": "https://web.archive.org/web/20261206181645/https://arweave.net/block/current",
+   "date": "2026-12-06"
+  },
+  "https://arweave.org/": {
+   "snapshot": "https://web.archive.org/web/20261218025837/https://arweave.org/",
+   "date": "2026-12-18"
+  },
+  "https://arxiv.org/abs/2603.28846": {
+   "snapshot": "https://web.archive.org/web/20261221065340/https://arxiv.org/abs/2603.28846",
+   "date": "2026-12-21"
+  },
   "https://arxiv.org/abs/2609.09582": {
    "snapshot": "https://web.archive.org/web/20261204013903/https://arxiv.org/abs/2609.09582",
    "date": "2026-12-04"
   },
   "https://arxiv.org/abs/2609.24689": {
-   "snapshot": "https://web.archive.org/web/20260923171749/https://arxiv.org/abs/2609.24689",
-   "date": "2026-09-23"
+   "snapshot": "https://web.archive.org/web/20261229135258/https://arxiv.org/abs/2609.24689",
+   "date": "2026-12-29"
   },
   "https://arxiv.org/abs/2610.32803": {
    "snapshot": "https://web.archive.org/web/20261204114935/https://arxiv.org/abs/2610.32803",
    "date": "2026-12-04"
   },
+  "https://asentum.com": {
+   "snapshot": "https://web.archive.org/web/20261229135412/https://www.asentum.com/",
+   "date": "2026-12-29"
+  },
   "https://asentum.com/docs/concepts/post-quantum": {
-   "snapshot": "https://web.archive.org/web/20260614185355/https://asentum.com/docs/concepts/post-quantum",
-   "date": "2026-06-14"
+   "snapshot": "https://web.archive.org/web/20261229135522/https://www.asentum.com/docs/concepts/post-quantum",
+   "date": "2026-12-29"
   },
   "https://asentum.com/docs/investors/staking-rewards": {
    "snapshot": "https://web.archive.org/web/20261229135648/https://asentum.com/docs/investors/staking-rewards",
    "date": "2026-12-29"
   },
   "https://asentum.com/docs/investors/token-overview": {
-   "snapshot": "https://web.archive.org/web/20260815222135/https://asentum.com/docs/investors/token-overview",
-   "date": "2026-08-15"
+   "snapshot": "https://web.archive.org/web/20261229135805/https://www.asentum.com/docs/investors/token-overview",
+   "date": "2026-12-29"
   },
   "https://asentum.com/roadmap": {
-   "snapshot": "https://web.archive.org/web/20261012073542/https://asentum.com/roadmap",
-   "date": "2026-10-12"
+   "snapshot": "https://web.archive.org/web/20261229135908/https://www.asentum.com/roadmap",
+   "date": "2026-12-29"
+  },
+  "https://aztec-mainnet.drpc.org": {
+   "snapshot": "https://web.archive.org/web/20261229140016/https://drpc.org/chainlist/aztec-mainnet-rpc",
+   "date": "2026-12-29"
   },
   "https://aztec.network/blog/accelerating-post-quantum-aztec": {
    "snapshot": "https://web.archive.org/web/20261220192035/https://aztec.network/blog/accelerating-post-quantum-aztec",
    "date": "2026-12-20"
   },
+  "https://aztec.network/blog/announcing-the-alpha-network": {
+   "snapshot": "https://web.archive.org/web/20261121213503/https://aztec.network/blog/announcing-the-alpha-network",
+   "date": "2026-11-21"
+  },
   "https://aztec.network/blog/aztec-ignition-chain-update": {
-   "snapshot": "https://web.archive.org/web/20260615045324/https://aztec.network/blog/aztec-ignition-chain-update",
-   "date": "2026-06-15"
+   "snapshot": "https://web.archive.org/web/20261229140147/https://aztec.network/blog/aztec-ignition-chain-update",
+   "date": "2026-12-29"
+  },
+  "https://aztec.network/blog/aztec-moving-to-a-zkvm": {
+   "snapshot": "https://web.archive.org/web/20261229140334/https://aztec.network/blog/aztec-moving-to-a-zkvm",
+   "date": "2026-12-29"
   },
   "https://aztec.network/blog/post-quantum-aztec": {
    "snapshot": "https://web.archive.org/web/20261121213502/https://aztec.network/blog/post-quantum-aztec",
    "date": "2026-11-21"
+  },
+  "https://aztec.network/blog/post-quantum-aztec-running-internally": {
+   "snapshot": "https://web.archive.org/web/20261220192035/https://aztec.network/blog/post-quantum-aztec-running-internally",
+   "date": "2026-12-20"
   },
   "https://aztec.network/roadmap": {
    "snapshot": "https://web.archive.org/web/20261121213457/https://aztec.network/roadmap",
    "date": "2026-11-21"
   },
   "https://aztec.network/token-regulatory-report": {
-   "snapshot": "https://web.archive.org/web/20260720191604/https://aztec.network/token-regulatory-report",
-   "date": "2026-07-20"
+   "snapshot": "https://web.archive.org/web/20261229140440/https://aztec.network/token-regulatory-report",
+   "date": "2026-12-29"
+  },
+  "https://aztecscan.xyz/": {
+   "snapshot": "https://web.archive.org/web/20261229140610/https://aztecscan.xyz/",
+   "date": "2026-12-29"
+  },
+  "https://babel-api.mainnet.iotex.io": {
+   "snapshot": "https://web.archive.org/web/20261222020605/https://babel-api.mainnet.iotex.io",
+   "date": "2026-12-22"
+  },
+  "https://beldex.io/": {
+   "snapshot": "https://web.archive.org/web/20261229140759/https://beldex.io/",
+   "date": "2026-12-29"
+  },
+  "https://beldex.io/blog/can-quantum-computers-break-beldex": {
+   "snapshot": "https://web.archive.org/web/20261229140946/https://beldex.io/blog/can-quantum-computers-break-beldex",
+   "date": "2026-12-29"
+  },
+  "https://beldex.io/roadmap": {
+   "snapshot": "https://web.archive.org/web/20261229141044/https://beldex.io/roadmap",
+   "date": "2026-12-29"
   },
   "https://beldex.io/whitepaper.pdf": {
    "snapshot": "https://web.archive.org/web/20261203174550/https://beldex.io/whitepaper.pdf",
@@ -113,17 +265,101 @@
    "snapshot": "https://web.archive.org/web/20261221145226/https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2022/05/04/national-security-memorandum-on-promoting-united-states-leadership-in-quantum-computing-while-mitigating-risks-to-vulnerable-cryptographic-systems/",
    "date": "2026-12-21"
   },
+  "https://bitcoin.org/en/how-it-works": {
+   "snapshot": "https://web.archive.org/web/20261223204637/https://bitcoin.org/en/how-it-works",
+   "date": "2026-12-23"
+  },
+  "https://bitcoincash.org/": {
+   "snapshot": "https://web.archive.org/web/20261127165152/https://bitcoincash.org/",
+   "date": "2026-11-27"
+  },
+  "https://bitcoincashnode.org/": {
+   "snapshot": "https://web.archive.org/web/20261229141338/https://bitcoincashnode.org/en/",
+   "date": "2026-12-29"
+  },
+  "https://bitcoincashresearch.org/t/2732": {
+   "snapshot": "https://web.archive.org/web/20261229141507/https://bitcoincashresearch.org/t/chip-2026-12-pqkm-post-quantum-key-migration-for-bitcoin-cash/2732",
+   "date": "2026-12-29"
+  },
+  "https://bitcoincashresearch.org/t/2745": {
+   "snapshot": "https://web.archive.org/web/20261229141617/https://bitcoincashresearch.org/t/universal-post-quantum-vault-architecture-and-slh-dsa-sha2-128s-verifier-in-bitcoin-cash-script/2745",
+   "date": "2026-12-29"
+  },
+  "https://bitcoincashresearch.org/t/2745/7": {
+   "snapshot": "https://web.archive.org/web/20261229141736/https://bitcoincashresearch.org/t/universal-post-quantum-vault-architecture-and-slh-dsa-sha2-128s-verifier-in-bitcoin-cash-script/2745/7",
+   "date": "2026-12-29"
+  },
+  "https://bitcoincashresearch.org/t/2823": {
+   "snapshot": "https://web.archive.org/web/20261229141847/https://bitcoincashresearch.org/t/chip-2026-12-pqr-bitcoin-cash-post-quantum-readiness-roadmap/2823",
+   "date": "2026-12-29"
+  },
+  "https://bitcoincashresearch.org/t/2823/8": {
+   "snapshot": "https://web.archive.org/web/20261229141957/https://bitcoincashresearch.org/t/chip-2026-12-pqr-bitcoin-cash-post-quantum-readiness-roadmap/2823/8",
+   "date": "2026-12-29"
+  },
   "https://bitcoincashresearch.org/t/quantum-resistant-bitcoin-cash-a-challenge-based-transition-protocol/1804": {
-   "snapshot": "https://web.archive.org/web/20260519171627/https://bitcoincashresearch.org/t/quantum-resistant-bitcoin-cash-a-challenge-based-transition-protocol/1804",
-   "date": "2026-05-19"
+   "snapshot": "https://web.archive.org/web/20261214091236/https://bitcoincashresearch.org/t/quantum-resistant-bitcoin-cash-a-challenge-based-transition-protocol/1804",
+   "date": "2026-12-14"
   },
   "https://bitcoincashresearch.org/t/quantumroot-quantum-secure-vaults-for-bitcoin-cash/1663": {
-   "snapshot": "https://web.archive.org/web/20260217174905/https://bitcoincashresearch.org/t/quantumroot-quantum-secure-vaults-for-bitcoin-cash/1663",
-   "date": "2026-02-17"
+   "snapshot": "https://web.archive.org/web/20261229142220/https://bitcoincashresearch.org/t/quantumroot-quantum-secure-vaults-for-bitcoin-cash/1663",
+   "date": "2026-12-29"
+  },
+  "https://bitcointalk.org/index.php?topic=5595967.0": {
+   "snapshot": "https://web.archive.org/web/20261029064837/https://bitcointalk.org/index.php?topic=5595967.0",
+   "date": "2026-10-29"
+  },
+  "https://bitway.api.kjnodes.com": {
+   "snapshot": "https://web.archive.org/web/20261229142445/https://bitway.api.kjnodes.com/",
+   "date": "2026-12-29"
+  },
+  "https://bitway.rpc.kjnodes.com": {
+   "snapshot": "https://web.archive.org/web/20260309114306/https://bitway.rpc.kjnodes.com/",
+   "date": "2026-03-09"
+  },
+  "https://blockbook.pearlresearch.ai/": {
+   "snapshot": "https://web.archive.org/web/20261229142814/https://blockbook.pearlresearch.ai/",
+   "date": "2026-12-29"
+  },
+  "https://blockbook.pearlresearch.ai/tx/1fc2168472af90dfbcd9cd6392b914c40150ce5eedaefa5d0bd60a02fbaa2b53": {
+   "snapshot": "https://web.archive.org/web/20261229142921/https://blockbook.pearlresearch.ai/tx/1fc2168472af90dfbcd9cd6392b914c40150ce5eedaefa5d0bd60a02fbaa2b53",
+   "date": "2026-12-29"
+  },
+  "https://blockchain.news/flashnews/litecoin-ltc-says-mweb-addresses-are-quantum-resistant-official-security-update-for-traders": {
+   "snapshot": "https://web.archive.org/web/20261206012943/https://blockchain.news/flashnews/litecoin-ltc-says-mweb-addresses-are-quantum-resistant-official-security-update-for-traders",
+   "date": "2026-12-06"
+  },
+  "https://blockchair.com/zcash": {
+   "snapshot": "https://web.archive.org/web/20251112224044/https://blockchair.com/zcash",
+   "date": "2025-11-12"
+  },
+  "https://blockexplorer.one/bitcoin-cash/mainnet": {
+   "snapshot": "https://web.archive.org/web/20261229143127/https://blockexplorer.one/bitcoin-cash/mainnet",
+   "date": "2026-12-29"
+  },
+  "https://blockonomi.com/qvault-opens-early-access-for-post-quantum-self-custody-on-hyperliquid/": {
+   "snapshot": "https://web.archive.org/web/20261203231504/https://blockonomi.com/qvault-opens-early-access-for-post-quantum-self-custody-on-hyperliquid/",
+   "date": "2026-12-03"
+  },
+  "https://blockstream.info/": {
+   "snapshot": "https://web.archive.org/web/20261204111019/https://blockstream.info/",
+   "date": "2026-12-04"
+  },
+  "https://blockstream.info/liquid/tx/e079f31c58655e7b37477c6bb8f23aafaa942a86fe8c47f2970840a2c0829239": {
+   "snapshot": "https://web.archive.org/web/20261229143424/https://blockstream.info/liquid/tx/e079f31c58655e7b37477c6bb8f23aafaa942a86fe8c47f2970840a2c0829239",
+   "date": "2026-12-29"
+  },
+  "https://blockstream.info/liquid/tx/f4a108b362392f18627f008bd752010ee00bb215a83ccc2b59ca5b690e54d1c2": {
+   "snapshot": "https://web.archive.org/web/20261229143635/https://blockstream.info/liquid/tx/f4a108b362392f18627f008bd752010ee00bb215a83ccc2b59ca5b690e54d1c2",
+   "date": "2026-12-29"
   },
   "https://blog.aragon.org/post-quantum-multisig/": {
    "snapshot": "https://web.archive.org/web/20261223063213/https://blog.aragon.org/post-quantum-multisig/",
    "date": "2026-12-23"
+  },
+  "https://blog.bitjson.com/bitcoin-cash-upgrade-2026/": {
+   "snapshot": "https://web.archive.org/web/20261229143843/https://blog.bitjson.com/bitcoin-cash-upgrade-2026/",
+   "date": "2026-12-29"
   },
   "https://blog.bitjson.com/quantumroot-on-chipnet/": {
    "snapshot": "https://web.archive.org/web/20261204181135/https://blog.bitjson.com/quantumroot-on-chipnet/",
@@ -140,6 +376,14 @@
   "https://blog.blockstream.com/op_checkshrincs-a-hash-based-signature-opcode-for-post-quantum-bitcoin/": {
    "snapshot": "https://web.archive.org/web/20261115054849/https://blog.blockstream.com/op_checkshrincs-a-hash-based-signature-opcode-for-post-quantum-bitcoin/",
    "date": "2026-11-15"
+  },
+  "https://blog.celestia.org/celestia-mainnet-is-live/": {
+   "snapshot": "https://web.archive.org/web/20261023173816/https://blog.celestia.org/celestia-mainnet-is-live/",
+   "date": "2026-10-23"
+  },
+  "https://blog.celestia.org/celestias-transition-to-post-quantum-cryptography/": {
+   "snapshot": "https://web.archive.org/web/20261221073411/https://blog.celestia.org/celestias-transition-to-post-quantum-cryptography/",
+   "date": "2026-12-21"
   },
   "https://blog.cronos.com/p/whats-coming-on-cronos-network-v19": {
    "snapshot": "https://web.archive.org/web/20261221073416/https://blog.cronos.com/p/whats-coming-on-cronos-network-v19",
@@ -165,37 +409,173 @@
    "snapshot": "https://web.archive.org/web/20261216101858/https://blog.ethereum.org/en/2026/12/08/pqai-2",
    "date": "2026-12-16"
   },
+  "https://blog.frostbit.io/posts/pq1-post-quantum-addresses-without-breaking-0x/": {
+   "snapshot": "https://web.archive.org/web/20261229115708/https://blog.frostbit.io/posts/pq1-post-quantum-addresses-without-breaking-0x/",
+   "date": "2026-12-29"
+  },
   "https://blog.iota.org/chrysalis-network-migration-release-date/": {
-   "snapshot": "https://web.archive.org/web/20260808192946/https://blog.iota.org/chrysalis-network-migration-release-date/",
-   "date": "2026-08-08"
+   "snapshot": "https://web.archive.org/web/20261229144138/https://blog.iota.org/chrysalis-network-migration-release-date/",
+   "date": "2026-12-29"
   },
   "https://blog.iota.org/chrysalis-update-december-11/": {
-   "snapshot": "https://web.archive.org/web/20260716194010/https://blog.iota.org/chrysalis-update-december-11/",
-   "date": "2026-07-16"
+   "snapshot": "https://web.archive.org/web/20261229144344/https://blog.iota.org/chrysalis-update-december-11/",
+   "date": "2026-12-29"
+  },
+  "https://blog.iota.org/iota-looking-ahead-2027/": {
+   "snapshot": "https://web.archive.org/web/20261223084920/https://blog.iota.org/iota-looking-ahead-2027/",
+   "date": "2026-12-23"
+  },
+  "https://blog.iota.org/rebased-mainnet-upgrade/": {
+   "snapshot": "https://web.archive.org/web/20261028194225/https://blog.iota.org/rebased-mainnet-upgrade/",
+   "date": "2026-10-28"
   },
   "https://blog.iota.org/update-q2-2026/": {
    "snapshot": "https://web.archive.org/web/20261111163118/https://blog.iota.org/update-q2-2026/",
    "date": "2026-11-11"
   },
+  "https://blog.kaia.io/how-kaia-becomes-post-quantum-ready-by-q1-2027/": {
+   "snapshot": "https://web.archive.org/web/20261221073408/https://blog.kaia.io/how-kaia-becomes-post-quantum-ready-by-q1-2027/",
+   "date": "2026-12-21"
+  },
+  "https://blog.morph.network/a-new-era-for-morph-with-bgb-as-the-native-token/": {
+   "snapshot": "https://web.archive.org/web/20261229144501/https://blog.morph.network/a-new-era-for-morph-with-bgb-as-the-native-token/",
+   "date": "2026-12-29"
+  },
   "https://blog.sei.io/research/building-giga-what-quantum-computing-means-for-high-performance-chains/": {
-   "snapshot": "https://web.archive.org/web/20261008185944/https://blog.sei.io/research/building-giga-what-quantum-computing-means-for-high-performance-chains/",
-   "date": "2026-10-08"
+   "snapshot": "https://web.archive.org/web/20261229144615/https://blog.sei.io/research/building-giga-what-quantum-computing-means-for-high-performance-chains/",
+   "date": "2026-12-29"
   },
   "https://blog.sei.io/seis-future-proofed-tokenomics-setting-the-scene-sei-is-an-open-source-permissionless-layer-1-blockchain-specifically-designed-in-response-to-the-fundamental-use-case-of-blockchains-the/": {
    "snapshot": "https://web.archive.org/web/20261023175404/https://blog.sei.io/seis-future-proofed-tokenomics-setting-the-scene-sei-is-an-open-source-permissionless-layer-1-blockchain-specifically-designed-in-response-to-the-fundamental-use-case-of-blockchains-the/",
    "date": "2026-10-23"
   },
+  "https://blog.thetatoken.org/": {
+   "snapshot": "https://web.archive.org/web/20261207154551/https://blog.thetatoken.org/",
+   "date": "2026-12-07"
+  },
+  "https://blog.thetatoken.org/cto-jieyi-long-halving-bitcoin-quantum-attack-estimate/": {
+   "snapshot": "https://web.archive.org/web/20261029070433/https://blog.thetatoken.org/cto-jieyi-long-halving-bitcoin-quantum-attack-estimate/",
+   "date": "2026-10-29"
+  },
+  "https://blog.thorchain.org/soda-labs-on-thorchains-real-crypto-risk-and-its-post-quantum-path": {
+   "snapshot": "https://web.archive.org/web/20261223121434/https://blog.thorchain.org/soda-labs-on-thorchains-real-crypto-risk-and-its-post-quantum-path",
+   "date": "2026-12-23"
+  },
+  "https://blog.zano.org/zano-monthly-project-update-24-september-october-2026/": {
+   "snapshot": "https://web.archive.org/web/20261224010048/https://blog.zano.org/zano-monthly-project-update-24-september-october-2026/",
+   "date": "2026-12-24"
+  },
+  "https://blog.zano.org/zanos-post-quantum-plan/": {
+   "snapshot": "https://web.archive.org/web/20261229144803/https://blog.zano.org/zanos-post-quantum-plan/",
+   "date": "2026-12-29"
+  },
+  "https://blog.zano.org/zanos-post-quantum-roadmap/": {
+   "snapshot": "https://web.archive.org/web/20261229144914/https://blog.zano.org/zanos-post-quantum-roadmap/",
+   "date": "2026-12-29"
+  },
+  "https://blueshift.gg/research/quantum-proofing-solana": {
+   "snapshot": "https://web.archive.org/web/20261203035947/https://blueshift.gg/research/quantum-proofing-solana",
+   "date": "2026-12-03"
+  },
+  "https://bramble.fi/": {
+   "snapshot": "https://web.archive.org/web/20261229145042/https://bramble.fi/",
+   "date": "2026-12-29"
+  },
+  "https://bsc-dataseed.bnbchain.org": {
+   "snapshot": "https://web.archive.org/web/20261228163803/https://bsc-dataseed.bnbchain.org",
+   "date": "2026-12-28"
+  },
+  "https://bscscan.com/blocks": {
+   "snapshot": "https://web.archive.org/web/20261102062407/https://bscscan.com/blocks",
+   "date": "2026-11-02"
+  },
+  "https://bscscan.com/token/0x444045b0ee1ee319a660a5e3d604ca0ffa35acaa": {
+   "snapshot": "https://web.archive.org/web/20260708201109/https://bscscan.com/token/0x444045b0ee1ee319a660a5e3d604ca0ffa35acaa",
+   "date": "2026-07-08"
+  },
+  "https://bsvassociation.org/about/": {
+   "snapshot": "https://web.archive.org/web/20261202174726/https://bsvassociation.org/about/",
+   "date": "2026-12-02"
+  },
+  "https://bsvassociation.org/news-and-insights/post-quantum-roadmap/": {
+   "snapshot": "https://web.archive.org/web/20261223121538/https://bsvassociation.org/news-and-insights/post-quantum-roadmap/",
+   "date": "2026-12-23"
+  },
   "https://bsvblockchain.com/quantum": {
    "snapshot": "https://web.archive.org/web/20261223002419/https://bsvblockchain.com/quantum",
    "date": "2026-12-23"
+  },
+  "https://bsvblockchain.org/": {
+   "snapshot": "https://web.archive.org/web/20261113002331/https://bsvblockchain.org/",
+   "date": "2026-11-13"
   },
   "https://bt.io/doc/BitTorrent-ChainWhitepaper_EN.pdf": {
    "snapshot": "https://web.archive.org/web/20261203174601/https://bt.io/doc/BitTorrent-ChainWhitepaper_EN.pdf",
    "date": "2026-12-03"
   },
+  "https://bttcscan.com/": {
+   "snapshot": "https://web.archive.org/web/20261219081317/https://bttcscan.com/",
+   "date": "2026-12-19"
+  },
+  "https://btxscan.io/": {
+   "snapshot": "https://web.archive.org/web/20261229145243/https://btxscan.io/",
+   "date": "2026-12-29"
+  },
+  "https://btxscan.io/block/1": {
+   "snapshot": "https://web.archive.org/web/20261224010420/https://btxscan.io/block/1",
+   "date": "2026-12-24"
+  },
+  "https://build.avax.network/explorer/mainnet/beam": {
+   "snapshot": "https://web.archive.org/web/20261219080407/https://build.avax.network/explorer/mainnet/beam",
+   "date": "2026-12-19"
+  },
+  "https://canton.foundation/": {
+   "snapshot": "https://web.archive.org/web/20261121041747/https://canton.foundation/",
+   "date": "2026-11-21"
+  },
+  "https://canton.foundation/accelerating-canton-networks-post-quantum-roadmap-ml-dsa-activation-in-december-2026/": {
+   "snapshot": "https://web.archive.org/web/20261224155635/https://canton.foundation/accelerating-canton-networks-post-quantum-roadmap-ml-dsa-activation-in-december-2026/",
+   "date": "2026-12-24"
+  },
   "https://canton.foundation/canton-network-fast-tracks-its-first-post-quantum-upgrade-for-onchain-finance/": {
    "snapshot": "https://web.archive.org/web/20261224061607/https://canton.foundation/canton-network-fast-tracks-its-first-post-quantum-upgrade-for-onchain-finance/",
    "date": "2026-12-24"
+  },
+  "https://cardano.org/what-is-cardano/": {
+   "snapshot": "https://web.archive.org/web/20261204211826/https://cardano.org/what-is-cardano/",
+   "date": "2026-12-04"
+  },
+  "https://cardanoscan.io/": {
+   "snapshot": "https://web.archive.org/web/20261113013358/https://cardanoscan.io/",
+   "date": "2026-11-13"
+  },
+  "https://castlelabs.io/research/quantum-readiness": {
+   "snapshot": "https://web.archive.org/web/20261229145347/https://castlelabs.io/research/quantum-readiness",
+   "date": "2026-12-29"
+  },
+  "https://category.xyz/team": {
+   "snapshot": "https://web.archive.org/web/20261209110719/https://category.xyz/team",
+   "date": "2026-12-09"
+  },
+  "https://cc.ethereumclassic.org/calls/65": {
+   "snapshot": "https://web.archive.org/web/20261229032953/https://cc.ethereumclassic.org/calls/65",
+   "date": "2026-12-29"
+  },
+  "https://ccs.getmonero.org/proposals/jeffro256-full-time-2026Q1.html": {
+   "snapshot": "https://web.archive.org/web/20261229145539/https://ccs.getmonero.org/proposals/jeffro256-full-time-2026Q1.html",
+   "date": "2026-12-29"
+  },
+  "https://celenium.io/": {
+   "snapshot": "https://web.archive.org/web/20261213183230/https://celenium.io/",
+   "date": "2026-12-13"
+  },
+  "https://cellframe.medium.com/ama-with-dmitry-gerasimov-february-26-2026-5816917a7f7e": {
+   "snapshot": "https://web.archive.org/web/20261229145647/https://cellframe.medium.com/ama-with-dmitry-gerasimov-february-26-2026-5816917a7f7e",
+   "date": "2026-12-29"
+  },
+  "https://cellframe.net/": {
+   "snapshot": "https://web.archive.org/web/20261204135600/https://cellframe.net/",
+   "date": "2026-12-04"
   },
   "https://cellframe.net/blog/ama-april-4-news-major-changes-and-preparations-for-the-mainnet-launch/": {
    "snapshot": "https://web.archive.org/web/20260308205107/https://cellframe.net/blog/ama-april-4-news-major-changes-and-preparations-for-the-mainnet-launch/",
@@ -206,24 +586,104 @@
    "date": "2026-05-20"
   },
   "https://chainwire.org/2026/05/12/casper-network-publishes-the-casper-manifest-a-multi-year-roadmap-to-power-regulated-real-world-assets-and-the-machine-economy/": {
-   "snapshot": "https://web.archive.org/web/20260617193056/https://chainwire.org/2026/05/12/casper-network-publishes-the-casper-manifest-a-multi-year-roadmap-to-power-regulated-real-world-assets-and-the-machine-economy/",
-   "date": "2026-06-17"
+   "snapshot": "https://web.archive.org/web/20261229150231/https://chainwire.org/2026/05/12/casper-network-publishes-the-casper-manifest-a-multi-year-roadmap-to-power-regulated-real-world-assets-and-the-machine-economy/",
+   "date": "2026-12-29"
+  },
+  "https://chromewebstore.google.com/detail/retium-wallet/hmhfghjamdacmjiphpkamkdoegpnbbfe": {
+   "snapshot": "https://web.archive.org/web/20261227034651/https://chromewebstore.google.com/detail/retium-wallet/hmhfghjamdacmjiphpkamkdoegpnbbfe",
+   "date": "2026-12-27"
   },
   "https://classix.dev/etc-key-exposure": {
-   "snapshot": "https://web.archive.org/web/20261009141755/https://classix.dev/etc-key-exposure",
-   "date": "2026-10-09"
+   "snapshot": "https://web.archive.org/web/20261229150523/https://classix.dev/etc-key-exposure",
+   "date": "2026-12-29"
+  },
+  "https://classix.dev/pqetc-pathway-proposal": {
+   "snapshot": "https://web.archive.org/web/20261229150628/https://classix.dev/pqetc-pathway-proposal",
+   "date": "2026-12-29"
   },
   "https://committees.docs.intersectmbo.org/intersect-technical-steering-committee/meeting-minutes/2026-tsc-meeting-minutes/meeting-minutes-december-09-2026": {
    "snapshot": "https://web.archive.org/web/20261223143117/https://committees.docs.intersectmbo.org/intersect-technical-steering-committee/meeting-minutes/2026-tsc-meeting-minutes/meeting-minutes-december-09-2026",
    "date": "2026-12-23"
   },
+  "https://committees.docs.intersectmbo.org/intersect-technical-steering-committee/meeting-minutes/2026-tsc-meeting-minutes/meeting-minutes-december-16-2026": {
+   "snapshot": "https://web.archive.org/web/20261229150808/https://committees.docs.intersectmbo.org/intersect-technical-steering-committee/meeting-minutes/2026-tsc-meeting-minutes/meeting-minutes-december-16-2026",
+   "date": "2026-12-29"
+  },
   "https://community.iotex.io/t/iotex-xinxin-fan-icbc-iotex/12911": {
-   "snapshot": "https://web.archive.org/web/20241203181402/https://community.iotex.io/t/iotex-xinxin-fan-icbc-iotex/12911",
-   "date": "2024-12-03"
+   "snapshot": "https://web.archive.org/web/20261229150948/https://community.iotex.io/t/iotex-xinxin-fan-icbc-iotex/12911",
+   "date": "2026-12-29"
+  },
+  "https://community.pqabelian.io/en/learn/abel-tokenomics": {
+   "snapshot": "https://web.archive.org/web/20261229151056/https://community.pqabelian.io/en/learn/abel-tokenomics",
+   "date": "2026-12-29"
+  },
+  "https://community.pqabelian.io/en/learn/cryptographic-agility": {
+   "snapshot": "https://web.archive.org/web/20261229151202/https://community.pqabelian.io/en/learn/cryptographic-agility",
+   "date": "2026-12-29"
+  },
+  "https://community.pqabelian.io/en/learn/mining-and-consensus.md": {
+   "snapshot": "https://web.archive.org/web/20261229151307/https://community.pqabelian.io/en/learn/mining-and-consensus.md",
+   "date": "2026-12-29"
+  },
+  "https://community.pqabelian.io/en/learn/post-quantum-cryptography.md": {
+   "snapshot": "https://web.archive.org/web/20261229151358/https://community.pqabelian.io/en/learn/post-quantum-cryptography.md",
+   "date": "2026-12-29"
+  },
+  "https://community.starknet.io/t/starknet-l1-code-is-now-public/116538": {
+   "snapshot": "https://web.archive.org/web/20261223121648/https://community.starknet.io/t/starknet-l1-code-is-now-public/116538",
+   "date": "2026-12-23"
+  },
+  "https://community.starknet.io/t/starknet-l1-consensus-and-finality-discussion-and-governance-poll/116585": {
+   "snapshot": "https://web.archive.org/web/20261229151500/https://community.starknet.io/t/starknet-l1-consensus-and-finality-discussion-and-governance-poll/116585",
+   "date": "2026-12-29"
   },
   "https://config.hegota-devnet-0.ethpandaops.io/cl/config.yaml": {
    "snapshot": "https://web.archive.org/web/20261226034543/https://config.hegota-devnet-0.ethpandaops.io/cl/config.yaml",
    "date": "2026-12-26"
+  },
+  "https://config.orb-devnet-1.ethpandaops.io/cl/config.yaml": {
+   "snapshot": "https://web.archive.org/web/20261229151613/https://config.orb-devnet-1.ethpandaops.io/cl/config.yaml",
+   "date": "2026-12-29"
+  },
+  "https://coredao.org/blog/core-airdrop-anniversary-looking-back-and-dropping-alpha": {
+   "snapshot": "https://web.archive.org/web/20261229151725/https://coredao.org/blog/core-airdrop-anniversary-looking-back-and-dropping-alpha",
+   "date": "2026-12-29"
+  },
+  "https://cosmos-rest.publicnode.com": {
+   "snapshot": "https://web.archive.org/web/20261229151941/https://cosmos-rest.publicnode.com/swagger/",
+   "date": "2026-12-29"
+  },
+  "https://cosmos.network/blog/preparing-cosmos-stack-for-post-quantum-keys": {
+   "snapshot": "https://web.archive.org/web/20261229152055/https://cosmos.network/blog/preparing-cosmos-stack-for-post-quantum-keys",
+   "date": "2026-12-29"
+  },
+  "https://creativecommons.org/licenses/by/4.0/": {
+   "snapshot": "https://web.archive.org/web/20261228184521/https://creativecommons.org/licenses/by/4.0/",
+   "date": "2026-12-28"
+  },
+  "https://cro-chain-rest.publicnode.com/cosmos/upgrade/v1beta1/current_plan": {
+   "snapshot": "https://web.archive.org/web/20261229152246/https://cro-chain-rest.publicnode.com/cosmos/upgrade/v1beta1/current_plan",
+   "date": "2026-12-29"
+  },
+  "https://cronos-pos.org/explorer/proposal/38": {
+   "snapshot": "https://web.archive.org/web/20261229152426/https://cronos-pos.org/explorer/proposal/38",
+   "date": "2026-12-29"
+  },
+  "https://crypto-economy.com/okxs-x-layer-brings-quantum-proof-signatures-to-mainnet/": {
+   "snapshot": "https://web.archive.org/web/20261229152535/https://crypto-economy.com/okxs-x-layer-brings-quantum-proof-signatures-to-mainnet/",
+   "date": "2026-12-29"
+  },
+  "https://cryptobriefing.com/?p=391243": {
+   "snapshot": "https://web.archive.org/web/20261229152748/https://cryptobriefing.com/ava-labs-backup-cryptography-ai-security/",
+   "date": "2026-12-29"
+  },
+  "https://cspr.live/": {
+   "snapshot": "https://web.archive.org/web/20261229152852/https://cspr.live/",
+   "date": "2026-12-29"
+  },
+  "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/official-comments/Picnic-official-comment.pdf": {
+   "snapshot": "https://web.archive.org/web/20261229153002/https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/official-comments/Picnic-official-comment.pdf",
+   "date": "2026-12-29"
   },
   "https://csrc.nist.gov/projects/post-quantum-cryptography/news": {
    "snapshot": "https://web.archive.org/web/20261201163038/https://csrc.nist.gov/projects/post-quantum-cryptography/news",
@@ -269,6 +729,14 @@
    "snapshot": "https://web.archive.org/web/20261214233518/https://csrc.nist.gov/pubs/sp/800/230/ipd",
    "date": "2026-12-14"
   },
+  "https://dashboard.internetcomputer.org/": {
+   "snapshot": "https://web.archive.org/web/20261205202151/https://dashboard.internetcomputer.org/",
+   "date": "2026-12-05"
+  },
+  "https://dashboard.internetcomputer.org/proposal/145687": {
+   "snapshot": "https://web.archive.org/web/20261229153200/https://dashboard.internetcomputer.org/proposal/145687",
+   "date": "2026-12-29"
+  },
   "https://dashboard.internetcomputer.org/proposal/145697": {
    "snapshot": "https://web.archive.org/web/20261221130946/https://dashboard.internetcomputer.org/proposal/145697",
    "date": "2026-12-21"
@@ -277,9 +745,29 @@
    "snapshot": "https://web.archive.org/web/20261204114911/https://dashboard.internetcomputer.org/proposal/35660",
    "date": "2026-12-04"
   },
+  "https://dcrdata.decred.org/": {
+   "snapshot": "https://web.archive.org/web/20261229153318/https://dcrdata.decred.org/",
+   "date": "2026-12-29"
+  },
+  "https://decrypt.co/363207/naoris-launches-post-quantum-blockchain-bitcoin-ethereum": {
+   "snapshot": "https://web.archive.org/web/20261229153518/https://decrypt.co/363207/naoris-launches-post-quantum-blockchain-bitcoin-ethereum",
+   "date": "2026-12-29"
+  },
+  "https://decrypt.co/378374/circle-launches-arc-mainnet-with-blackrock-dtcc-and-visa-as-validators": {
+   "snapshot": "https://web.archive.org/web/20261229153643/https://decrypt.co/378374/circle-launches-arc-mainnet-with-blackrock-dtcc-and-visa-as-validators",
+   "date": "2026-12-29"
+  },
+  "https://delvingbitcoin.org/t/2158": {
+   "snapshot": "https://web.archive.org/web/20261229153755/https://delvingbitcoin.org/t/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/2158",
+   "date": "2026-12-29"
+  },
   "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338": {
    "snapshot": "https://web.archive.org/web/20261208195249/https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338",
    "date": "2026-12-08"
+  },
+  "https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559": {
+   "snapshot": "https://web.archive.org/web/20261221071757/https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559",
+   "date": "2026-12-21"
   },
   "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835": {
    "snapshot": "https://web.archive.org/web/20261223065150/https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835",
@@ -301,9 +789,17 @@
    "snapshot": "https://web.archive.org/web/20261103203429/https://dev.algorand.co/concepts/accounts/post-quantum/",
    "date": "2026-11-03"
   },
+  "https://dev.flare.network/network/overview": {
+   "snapshot": "https://web.archive.org/web/20261214164752/https://dev.flare.network/network/overview",
+   "date": "2026-12-14"
+  },
   "https://developers.polkadot.com/wiki/kusama/kusama-inflation/": {
    "snapshot": "https://web.archive.org/web/20261220153456/https://developers.polkadot.com/wiki/kusama/kusama-inflation/",
    "date": "2026-12-20"
+  },
+  "https://developers.stellar.org/docs/build/quantum-readiness/choosing-a-setup": {
+   "snapshot": "https://web.archive.org/web/20261229153907/https://developers.stellar.org/docs/build/quantum-readiness/choosing-a-setup",
+   "date": "2026-12-29"
   },
   "https://developers.stellar.org/docs/learn/fundamentals/lumens": {
    "snapshot": "https://web.archive.org/web/20261203174527/https://developers.stellar.org/docs/learn/fundamentals/lumens",
@@ -317,6 +813,10 @@
    "snapshot": "https://web.archive.org/web/20261229154027/https://developers.stellar.org/docs/learn/fundamentals/transactions/signatures-multisig",
    "date": "2026-12-29"
   },
+  "https://developers.stellar.org/docs/networks/audits/stellar-core": {
+   "snapshot": "https://web.archive.org/web/20261229154131/https://developers.stellar.org/docs/networks/audits/stellar-core",
+   "date": "2026-12-29"
+  },
   "https://developers.tron.network/docs/resource-model": {
    "snapshot": "https://web.archive.org/web/20261203153945/https://developers.tron.network/docs/resource-model",
    "date": "2026-12-03"
@@ -325,17 +825,53 @@
    "snapshot": "https://web.archive.org/web/20261203153945/https://developers.tron.network/docs/super-representatives",
    "date": "2026-12-03"
   },
+  "https://dfinity.org/about": {
+   "snapshot": "https://web.archive.org/web/20261206115345/https://dfinity.org/about",
+   "date": "2026-12-06"
+  },
+  "https://digiexplorer.info/": {
+   "snapshot": "https://web.archive.org/web/20261116181826/https://digiexplorer.info/",
+   "date": "2026-11-16"
+  },
+  "https://digiexplorer.info/api": {
+   "snapshot": "https://web.archive.org/web/20221222194022/https://digiexplorer.info/api",
+   "date": "2022-12-22"
+  },
   "https://digital-strategy.ec.europa.eu/en/news/eu-reinforces-its-cybersecurity-post-quantum-cryptography": {
    "snapshot": "https://web.archive.org/web/20261222062640/https://digital-strategy.ec.europa.eu/en/news/eu-reinforces-its-cybersecurity-post-quantum-cryptography",
    "date": "2026-12-22"
+  },
+  "https://dilithion.org/": {
+   "snapshot": "https://web.archive.org/web/20261229154440/https://dilithion.org/",
+   "date": "2026-12-29"
+  },
+  "https://discourse.luncgoblins.com/t/486": {
+   "snapshot": "https://web.archive.org/web/20261229154654/https://discourse.luncgoblins.com/t/post-quantum-roadmap-rfc-pre-formal-discussion/486",
+   "date": "2026-12-29"
+  },
+  "https://discourse.luncgoblins.com/t/640": {
+   "snapshot": "https://web.archive.org/web/20261229154845/https://discourse.luncgoblins.com/t/post-quantum-era-preparing-terra-classic-lunc-ustc-for-the-future/640",
+   "date": "2026-12-29"
+  },
+  "https://discrete.cash/": {
+   "snapshot": "https://web.archive.org/web/20261229154950/https://discrete.cash/",
+   "date": "2026-12-29"
+  },
+  "https://doc.bt.io/": {
+   "snapshot": "https://web.archive.org/web/20261030212643/https://doc.bt.io/",
+   "date": "2026-10-30"
   },
   "https://doc.confluxnetwork.org/docs/general/conflux-basics/economics": {
    "snapshot": "https://web.archive.org/web/20261107070436/https://doc.confluxnetwork.org/docs/general/conflux-basics/economics",
    "date": "2026-11-07"
   },
+  "https://doc.confluxnetwork.org/docs/overview": {
+   "snapshot": "https://web.archive.org/web/20261107070437/https://doc.confluxnetwork.org/docs/overview",
+   "date": "2026-11-07"
+  },
   "https://docs.adi.foundation/adi-networks/adi-mainnet": {
-   "snapshot": "https://web.archive.org/web/20261014095159/https://docs.adi.foundation/adi-networks/adi-mainnet",
-   "date": "2026-10-14"
+   "snapshot": "https://web.archive.org/web/20261229155102/https://docs.adi.foundation/adi-networks/adi-mainnet",
+   "date": "2026-12-29"
   },
   "https://docs.adi.foundation/adi-token/adi-token-utility": {
    "snapshot": "https://web.archive.org/web/20261214163348/https://docs.adi.foundation/adi-token/adi-token-utility",
@@ -349,9 +885,21 @@
    "snapshot": "https://web.archive.org/web/20261229155304/https://docs.adi.foundation/core-components/how-adi-chain-is-validated",
    "date": "2026-12-29"
   },
+  "https://docs.adi.foundation/introduction/readme.md": {
+   "snapshot": "https://web.archive.org/web/20261229155448/https://docs.adi.foundation/introduction/readme.md",
+   "date": "2026-12-29"
+  },
   "https://docs.adi.foundation/llms.txt": {
-   "snapshot": "https://web.archive.org/web/20260609181734/https://docs.adi.foundation/llms.txt",
-   "date": "2026-06-09"
+   "snapshot": "https://web.archive.org/web/20261229155549/https://docs.adi.foundation/llms.txt",
+   "date": "2026-12-29"
+  },
+  "https://docs.aere.network/post-quantum.html": {
+   "snapshot": "https://web.archive.org/web/20261229155653/https://docs.aere.network/post-quantum.html",
+   "date": "2026-12-29"
+  },
+  "https://docs.anza.xyz/": {
+   "snapshot": "https://web.archive.org/web/20261113214133/https://docs.anza.xyz/",
+   "date": "2026-11-13"
   },
   "https://docs.anza.xyz/consensus/commitments": {
    "snapshot": "https://web.archive.org/web/20261203153946/https://docs.anza.xyz/consensus/commitments",
@@ -361,6 +909,10 @@
    "snapshot": "https://web.archive.org/web/20261112195747/https://docs.arc.io/arc/concepts/consensus-layer",
    "date": "2026-11-12"
   },
+  "https://docs.arc.io/arc/concepts/post-quantum-security": {
+   "snapshot": "https://web.archive.org/web/20261110070415/https://docs.arc.io/arc/concepts/post-quantum-security",
+   "date": "2026-11-10"
+  },
   "https://docs.arc.io/arc/concepts/stable-fee-design": {
    "snapshot": "https://web.archive.org/web/20261229155858/https://docs.arc.io/arc/concepts/stable-fee-design",
    "date": "2026-12-29"
@@ -369,33 +921,77 @@
    "snapshot": "https://web.archive.org/web/20261110070452/https://docs.arweave.org/developers/development/overview",
    "date": "2026-11-10"
   },
+  "https://docs.arweave.org/developers/llms-full.txt": {
+   "snapshot": "https://web.archive.org/web/20261229155958/https://docs.arweave.org/developers/llms-full.txt",
+   "date": "2026-12-29"
+  },
   "https://docs.arweave.org/developers/llms.txt": {
    "snapshot": "https://web.archive.org/web/20261204115613/https://docs.arweave.org/developers/llms.txt",
    "date": "2026-12-04"
   },
+  "https://docs.asichain.io/wallet-sdk/overview/": {
+   "snapshot": "https://web.archive.org/web/20261229160104/https://docs.asichain.io/wallet-sdk/overview/",
+   "date": "2026-12-29"
+  },
   "https://docs.avax.network/explorer/mainnet/beam/details": {
-   "snapshot": "https://web.archive.org/web/20260809095030/https://docs.avax.network/explorer/mainnet/beam/details",
-   "date": "2026-08-09"
+   "snapshot": "https://web.archive.org/web/20261229160302/https://docs.avax.network/explorer/mainnet/beam#chain",
+   "date": "2026-12-29"
+  },
+  "https://docs.aztec.network/": {
+   "snapshot": "https://web.archive.org/web/20261229160420/https://docs.aztec.network/",
+   "date": "2026-12-29"
   },
   "https://docs.aztec.network/developers/docs/foundational-topics/accounts/keys": {
-   "snapshot": "https://web.archive.org/web/20260905182621/https://docs.aztec.network/developers/docs/foundational-topics/accounts/keys",
-   "date": "2026-09-05"
+   "snapshot": "https://web.archive.org/web/20261229160634/https://docs.aztec.network/developers/docs/foundational-topics/accounts/keys",
+   "date": "2026-12-29"
   },
   "https://docs.aztec.network/developers/docs/foundational-topics/fees": {
    "snapshot": "https://web.archive.org/web/20261229160857/https://docs.aztec.network/developers/docs/foundational-topics/fees",
    "date": "2026-12-29"
   },
   "https://docs.aztec.network/networks": {
-   "snapshot": "https://web.archive.org/web/20260816171122/https://docs.aztec.network/networks",
-   "date": "2026-08-16"
+   "snapshot": "https://web.archive.org/web/20261229161028/https://docs.aztec.network/networks",
+   "date": "2026-12-29"
   },
   "https://docs.aztec.network/participate/token": {
    "snapshot": "https://web.archive.org/web/20261221224623/https://docs.aztec.network/participate/token",
    "date": "2026-12-21"
   },
+  "https://docs.bitway.com/": {
+   "snapshot": "https://web.archive.org/web/20261229161246/https://docs.bitway.com/",
+   "date": "2026-12-29"
+  },
+  "https://docs.bnbchain.org/announce/hooke-bsc/": {
+   "snapshot": "https://web.archive.org/web/20261229161452/https://docs.bnbchain.org/announce/hooke-bsc/#for-wallet-providers-and-users",
+   "date": "2026-12-29"
+  },
+  "https://docs.bnbchain.org/bnb-smart-chain/developers/json_rpc/json-rpc-endpoint/": {
+   "snapshot": "https://web.archive.org/web/20261221011933/https://docs.bnbchain.org/bnb-smart-chain/developers/json_rpc/json-rpc-endpoint/",
+   "date": "2026-12-21"
+  },
   "https://docs.bnbchain.org/bnb-smart-chain/introduction/": {
    "snapshot": "https://web.archive.org/web/20261124161101/https://docs.bnbchain.org/bnb-smart-chain/introduction/",
    "date": "2026-11-24"
+  },
+  "https://docs.bnbchain.org/bnb-smart-chain/overview/": {
+   "snapshot": "https://web.archive.org/web/20261215212251/https://docs.bnbchain.org/bnb-smart-chain/overview/",
+   "date": "2026-12-15"
+  },
+  "https://docs.bnbchain.org/newl1/core-concepts/post-quantum-accounts/": {
+   "snapshot": "https://web.archive.org/web/20261229161714/https://docs.bnbchain.org/newl1/core-concepts/post-quantum-accounts/#gas",
+   "date": "2026-12-29"
+  },
+  "https://docs.bnbchain.org/newl1/get-started/network-info/": {
+   "snapshot": "https://web.archive.org/web/20261229161822/https://docs.bnbchain.org/newl1/get-started/network-info/#endpoints",
+   "date": "2026-12-29"
+  },
+  "https://docs.burnt.com/llms.txt": {
+   "snapshot": "https://web.archive.org/web/20261229161937/https://docs.verona.dev/en/llms.txt",
+   "date": "2026-12-29"
+  },
+  "https://docs.canton.network/global-synchronizer/release-notes/canton-releases/3-7-7": {
+   "snapshot": "https://web.archive.org/web/20261224061608/https://docs.canton.network/global-synchronizer/release-notes/canton-releases/3-7-7",
+   "date": "2026-12-24"
   },
   "https://docs.canton.network/global-synchronizer/release-notes/splice": {
    "snapshot": "https://web.archive.org/web/20261203071032/https://docs.canton.network/global-synchronizer/release-notes/splice",
@@ -409,13 +1005,29 @@
    "snapshot": "https://web.archive.org/web/20261218095455/https://docs.cardano.org/about-cardano/learn/pledging-rewards",
    "date": "2026-12-18"
   },
+  "https://docs.celestia.org/": {
+   "snapshot": "https://web.archive.org/web/20261121232118/https://docs.celestia.org/",
+   "date": "2026-11-21"
+  },
+  "https://docs.coredao.org/docs/Dev-Guide/rpc-list": {
+   "snapshot": "https://web.archive.org/web/20261229162036/https://docs.coredao.org/docs/Dev-Guide/rpc-list",
+   "date": "2026-12-29"
+  },
   "https://docs.coredao.org/docs/Learn/core-token/tokenomics": {
    "snapshot": "https://web.archive.org/web/20261229162158/https://docs.coredao.org/docs/Learn/core-token/tokenomics",
    "date": "2026-12-29"
   },
   "https://docs.coredao.org/docs/Learn/introduction/core-101": {
-   "snapshot": "https://web.archive.org/web/20260418002010/https://docs.coredao.org/docs/Learn/introduction/core-101",
-   "date": "2026-04-18"
+   "snapshot": "https://web.archive.org/web/20261229162306/https://docs.coredao.org/docs/Learn/introduction/core-101",
+   "date": "2026-12-29"
+  },
+  "https://docs.cosmos.network/hub/latest/getting-started/what-is-gaia": {
+   "snapshot": "https://web.archive.org/web/20261229162501/https://docs.cosmos.network/hub/latest/getting-started/what-is-gaia",
+   "date": "2026-12-29"
+  },
+  "https://docs.cronos-pos.org/": {
+   "snapshot": "https://web.archive.org/web/20261112214536/https://docs.cronos-pos.org/",
+   "date": "2026-11-12"
   },
   "https://docs.cronos-pos.org/for-users/tokenomics-and-inflation": {
    "snapshot": "https://web.archive.org/web/20261229162605/https://docs.cronos-pos.org/for-users/tokenomics-and-inflation",
@@ -429,21 +1041,45 @@
    "snapshot": "https://web.archive.org/web/20261203154050/https://docs.cronos.com/cronos-chain-protocol/module_overview.md",
    "date": "2026-12-03"
   },
+  "https://docs.cronos.org/": {
+   "snapshot": "https://web.archive.org/web/20261229162854/https://docs.cronos.com/",
+   "date": "2026-12-29"
+  },
   "https://docs.dash.org/en/stable/docs/user/governance/using.html": {
    "snapshot": "https://web.archive.org/web/20261229163018/https://docs.dash.org/en/stable/docs/user/governance/using.html",
    "date": "2026-12-29"
   },
+  "https://docs.dash.org/en/stable/docs/user/introduction/features.html": {
+   "snapshot": "https://web.archive.org/web/20261219211819/https://docs.dash.org/en/stable/docs/user/introduction/features.html",
+   "date": "2026-12-19"
+  },
   "https://docs.dash.org/en/stable/introduction/features.html": {
-   "snapshot": "https://web.archive.org/web/20221206110308/https://docs.dash.org/en/stable/introduction/features.html",
-   "date": "2022-12-06"
+   "snapshot": "https://web.archive.org/web/20261224090606/https://docs.dash.org/en/stable/docs/user/introduction/features.html",
+   "date": "2026-12-24"
+  },
+  "https://docs.decred.org/advanced/issuance/": {
+   "snapshot": "https://web.archive.org/web/20261206010703/https://docs.decred.org/advanced/issuance/",
+   "date": "2026-12-06"
   },
   "https://docs.ergoplatform.com/faq/": {
-   "snapshot": "https://web.archive.org/web/20261013183140/https://docs.ergoplatform.com/faq/",
-   "date": "2026-10-13"
+   "snapshot": "https://web.archive.org/web/20261229163324/https://docs.ergoplatform.com/faq/",
+   "date": "2026-12-29"
+  },
+  "https://docs.ethena.fi/llms.txt": {
+   "snapshot": "https://web.archive.org/web/20261213115543/https://docs.ethena.fi/llms.txt",
+   "date": "2026-12-13"
+  },
+  "https://docs.filecoin.io/basics/what-is-filecoin": {
+   "snapshot": "https://web.archive.org/web/20261229163525/https://docs.filecoin.io/get-started/what-is-filecoin",
+   "date": "2026-12-29"
   },
   "https://docs.gnosischain.com/about/": {
-   "snapshot": "https://web.archive.org/web/20261008015227/https://docs.gnosischain.com/about/",
-   "date": "2026-10-08"
+   "snapshot": "https://web.archive.org/web/20261221073420/https://docs.gnosis.io/about/",
+   "date": "2026-12-21"
+  },
+  "https://docs.gokite.ai/": {
+   "snapshot": "https://web.archive.org/web/20261121215731/https://docs.gokite.ai/",
+   "date": "2026-11-21"
   },
   "https://docs.gokite.ai/about/tokenomics": {
    "snapshot": "https://web.archive.org/web/20261203154156/https://docs.gokite.ai/about/tokenomics",
@@ -452,6 +1088,10 @@
   "https://docs.gokite.ai/kite-chain/1-getting-started/add-kite-tokens-external-wallet": {
    "snapshot": "https://web.archive.org/web/20261206220217/https://docs.gokite.ai/kite-chain/1-getting-started/add-kite-tokens-external-wallet",
    "date": "2026-12-06"
+  },
+  "https://docs.gokite.ai/kite-chain/1-getting-started/network-information.md": {
+   "snapshot": "https://web.archive.org/web/20261229163912/https://docs.gokite.ai/kite-chain/1-getting-started/network-information.md",
+   "date": "2026-12-29"
   },
   "https://docs.gokite.ai/kite-chain/7-kite-node/mainnet-network-information": {
    "snapshot": "https://web.archive.org/web/20261206220217/https://docs.gokite.ai/kite-chain/7-kite-node/mainnet-network-information",
@@ -465,12 +1105,20 @@
    "snapshot": "https://web.archive.org/web/20261229164003/https://docs.hedera.com/evm/differences/tooling-compatibility",
    "date": "2026-12-29"
   },
+  "https://docs.hedera.com/hedera": {
+   "snapshot": "https://web.archive.org/web/20261229164110/https://docs.hedera.com/",
+   "date": "2026-12-29"
+  },
   "https://docs.hedera.com/learn/core-concepts/hashgraph": {
-   "snapshot": "https://web.archive.org/web/20261001123251/https://docs.hedera.com/learn/core-concepts/hashgraph",
-   "date": "2026-10-01"
+   "snapshot": "https://web.archive.org/web/20261229164217/https://docs.hedera.com/learn/core-concepts/hashgraph",
+   "date": "2026-12-29"
   },
   "https://docs.hedera.com/learn/core-concepts/staking": {
    "snapshot": "https://web.archive.org/web/20261229164327/https://docs.hedera.com/learn/core-concepts/staking",
+   "date": "2026-12-29"
+  },
+  "https://docs.iceroot.com/network/explorer/": {
+   "snapshot": "https://web.archive.org/web/20261229164537/https://docs.iceroot.com/network/explorer/",
    "date": "2026-12-29"
   },
   "https://docs.iceroot.com/network/fees-and-rewards/": {
@@ -481,9 +1129,17 @@
    "snapshot": "https://web.archive.org/web/20261226105844/https://docs.iceroot.com/network/status/",
    "date": "2026-12-26"
   },
+  "https://docs.iceroot.com/network/status/#announcements": {
+   "snapshot": "https://web.archive.org/web/20261229165016/https://docs.iceroot.com/network/status/",
+   "date": "2026-12-29"
+  },
   "https://docs.iceroot.com/reference/whitepaper/": {
    "snapshot": "https://web.archive.org/web/20261213200253/https://docs.iceroot.com/reference/whitepaper/",
    "date": "2026-12-13"
+  },
+  "https://docs.icn.global/introduction/icn-protocol-overview.md": {
+   "snapshot": "https://web.archive.org/web/20261229165120/https://docs.icn.global/introduction/icn-protocol-overview.md",
+   "date": "2026-12-29"
   },
   "https://docs.injective.network/about": {
    "snapshot": "https://web.archive.org/web/20261113180247/https://docs.injective.network/about",
@@ -505,9 +1161,17 @@
    "snapshot": "https://web.archive.org/web/20261203154048/https://docs.internetcomputer.org/concepts/protocol/consensus.md",
    "date": "2026-12-03"
   },
+  "https://docs.iota.org/about-iota": {
+   "snapshot": "https://web.archive.org/web/20261117070520/https://docs.iota.org/about-iota",
+   "date": "2026-11-17"
+  },
   "https://docs.iota.org/llms-full-about.txt": {
    "snapshot": "https://web.archive.org/web/20261203154154/https://docs.iota.org/llms-full-about.txt",
    "date": "2026-12-03"
+  },
+  "https://docs.kaia.io/learn/": {
+   "snapshot": "https://web.archive.org/web/20261117223316/https://docs.kaia.io/learn/",
+   "date": "2026-11-17"
   },
   "https://docs.kaia.io/learn/consensus-mechanism/": {
    "snapshot": "https://web.archive.org/web/20261215102313/https://docs.kaia.io/learn/consensus-mechanism/",
@@ -521,24 +1185,56 @@
    "snapshot": "https://web.archive.org/web/20261203154153/https://docs.kaia.io/learn/token-economics/token-economy/",
    "date": "2026-12-03"
   },
+  "https://docs.kaia.io/llms.txt": {
+   "snapshot": "https://web.archive.org/web/20261215143324/https://docs.kaia.io/llms.txt",
+   "date": "2026-12-15"
+  },
+  "https://docs.kaia.io/misc/faq/": {
+   "snapshot": "https://web.archive.org/web/20261118070554/https://docs.kaia.io/misc/faq/",
+   "date": "2026-11-18"
+  },
   "https://docs.kcc.io/overview/consensus-engine.md": {
-   "snapshot": "https://web.archive.org/web/20260719004755/https://docs.kcc.io/overview/consensus-engine.md",
-   "date": "2026-07-19"
+   "snapshot": "https://web.archive.org/web/20261229165257/https://docs.kcc.io/overview/consensus-engine.md",
+   "date": "2026-12-29"
+  },
+  "https://docs.kcc.io/overview/introduction.md": {
+   "snapshot": "https://web.archive.org/web/20261229165409/https://docs.kcc.io/overview/introduction.md",
+   "date": "2026-12-29"
+  },
+  "https://docs.learnbittensor.org/learn/introduction": {
+   "snapshot": "https://web.archive.org/web/20261229165601/https://www.bittensor.com/docs",
+   "date": "2026-12-29"
+  },
+  "https://docs.lighter.xyz/about-lighter/lit-utility.md": {
+   "snapshot": "https://web.archive.org/web/20261204115120/https://docs.lighter.xyz/about-lighter/lit-utility.md",
+   "date": "2026-12-04"
   },
   "https://docs.mantle.xyz/governance/parameters/tokenomics.md": {
-   "snapshot": "https://web.archive.org/web/20261003100938/https://docs.mantle.xyz/governance/parameters/tokenomics.md",
-   "date": "2026-10-03"
+   "snapshot": "https://web.archive.org/web/20261229165806/https://docs.mantle.xyz/governance/parameters/tokenomics.md",
+   "date": "2026-12-29"
+  },
+  "https://docs.mantle.xyz/network/introduction/overviews.md": {
+   "snapshot": "https://web.archive.org/web/20261229170001/https://docs.mantle.xyz/network/introduction/overviews.md",
+   "date": "2026-12-29"
   },
   "https://docs.mantle.xyz/network/system-information/architecture.md": {
    "snapshot": "https://web.archive.org/web/20261203154051/https://docs.mantle.xyz/network/system-information/architecture.md",
    "date": "2026-12-03"
   },
   "https://docs.mantle.xyz/network/system-information/fee-mechanism/eip-1559-support": {
-   "snapshot": "https://web.archive.org/web/20250120041820/https://docs.mantle.xyz/network/system-information/fee-mechanism/eip-1559-support",
-   "date": "2025-01-20"
+   "snapshot": "https://web.archive.org/web/20261229170220/https://docs.mantle.xyz/network/system-information/fee-mechanism/eip-1559-support",
+   "date": "2026-12-29"
   },
   "https://docs.mantrachain.io/mantra-token-background": {
    "snapshot": "https://web.archive.org/web/20261023181728/https://docs.mantrachain.io/mantra-token-background",
+   "date": "2026-10-23"
+  },
+  "https://docs.mantrachain.io/resources/chain-parameters": {
+   "snapshot": "https://web.archive.org/web/20260603205547/https://docs.mantrachain.io/resources/chain-parameters",
+   "date": "2026-06-03"
+  },
+  "https://docs.mantrachain.io/resources/network-details": {
+   "snapshot": "https://web.archive.org/web/20261023181655/https://docs.mantrachain.io/resources/network-details",
    "date": "2026-10-23"
   },
   "https://docs.memecore.com/guides/consensus.md": {
@@ -553,12 +1249,36 @@
    "snapshot": "https://web.archive.org/web/20261229171002/https://docs.memecore.com/memecore/proof-of-meme-pom.md",
    "date": "2026-12-29"
   },
+  "https://docs.memecore.com/memecore/token/usdm.md": {
+   "snapshot": "https://web.archive.org/web/20261229171202/https://docs.memecore.com/memecore/token/usdm.md",
+   "date": "2026-12-29"
+  },
   "https://docs.memecore.com/memecore/transaction-fees-and-burn.md": {
    "snapshot": "https://web.archive.org/web/20261229171351/https://docs.memecore.com/memecore/transaction-fees-and-burn.md",
    "date": "2026-12-29"
   },
+  "https://docs.memecore.com/memecore/what-is-memecore.md": {
+   "snapshot": "https://web.archive.org/web/20261229171532/https://docs.memecore.com/memecore/what-is-memecore.md",
+   "date": "2026-12-29"
+  },
+  "https://docs.minaprotocol.com/llms-full.txt": {
+   "snapshot": "https://web.archive.org/web/20261229171714/https://docs.minaprotocol.com/llms-full.txt",
+   "date": "2026-12-29"
+  },
   "https://docs.minaprotocol.com/mina-protocol/proof-of-stake": {
    "snapshot": "https://web.archive.org/web/20261229171840/https://docs.minaprotocol.com/mina-protocol/proof-of-stake",
+   "date": "2026-12-29"
+  },
+  "https://docs.minima.global/docs/run-a-node/minima-core": {
+   "snapshot": "https://web.archive.org/web/20261227034921/https://docs.minima.global/docs/run-a-node/minima-core",
+   "date": "2026-12-27"
+  },
+  "https://docs.monad.xyz": {
+   "snapshot": "https://web.archive.org/web/20261209185108/https://docs.monad.xyz",
+   "date": "2026-12-09"
+  },
+  "https://docs.monad.xyz/developer-essentials/post-quantum": {
+   "snapshot": "https://web.archive.org/web/20261229172030/https://docs.monad.xyz/developer-essentials/post-quantum",
    "date": "2026-12-29"
   },
   "https://docs.monad.xyz/introduction/monad-for-users": {
@@ -586,28 +1306,48 @@
    "date": "2026-12-03"
   },
   "https://docs.neptune.cash/print.html": {
-   "snapshot": "https://web.archive.org/web/20250619125531/https://docs.neptune.cash/print.html",
-   "date": "2025-06-19"
+   "snapshot": "https://web.archive.org/web/20261229172527/https://docs.neptune.cash/print.html",
+   "date": "2026-12-29"
   },
   "https://docs.nervos.org/docs/ckb-features/extreme-decentralization": {
    "snapshot": "https://web.archive.org/web/20261229172638/https://docs.nervos.org/docs/ckb-features/extreme-decentralization",
    "date": "2026-12-29"
   },
+  "https://docs.nervos.org/docs/getting-started/how-ckb-works": {
+   "snapshot": "https://web.archive.org/web/20261229172903/https://docs.nervos.org/docs/getting-started/how-ckb-works",
+   "date": "2026-12-29"
+  },
   "https://docs.nervos.org/docs/tech-explanation/economics": {
-   "snapshot": "https://web.archive.org/web/20251215173423/https://docs.nervos.org/docs/tech-explanation/economics",
-   "date": "2025-12-15"
+   "snapshot": "https://web.archive.org/web/20261229173014/https://docs.nervos.org/docs/assets-token-standards/economics",
+   "date": "2026-12-29"
   },
   "https://docs.onbeam.com/": {
    "snapshot": "https://web.archive.org/web/20261229173227/https://docs.onbeam.com/",
+   "date": "2026-12-29"
+  },
+  "https://docs.onbeam.com/governance/dao-entities": {
+   "snapshot": "https://web.archive.org/web/20261229173435/https://docs.onbeam.com/governance/dao-entities",
    "date": "2026-12-29"
   },
   "https://docs.onbeam.com/token/distribution": {
    "snapshot": "https://web.archive.org/web/20261229173551/https://docs.onbeam.com/token/distribution",
    "date": "2026-12-29"
   },
+  "https://docs.plasma.to/": {
+   "snapshot": "https://web.archive.org/web/20261229173652/https://www.plasma.org/docs/get-started/introduction/start-here",
+   "date": "2026-12-29"
+  },
   "https://docs.plasma.to/docs/get-started/xpl/tokenomics": {
-   "snapshot": "https://web.archive.org/web/20251107094656/https://docs.plasma.to/docs/get-started/xpl/tokenomics",
-   "date": "2025-11-07"
+   "snapshot": "https://web.archive.org/web/20261229173922/https://www.plasma.org/docs/get-started/xpl/tokenomics",
+   "date": "2026-12-29"
+  },
+  "https://docs.plasma.to/docs/plasma-chain/overview/chain-overview": {
+   "snapshot": "https://web.archive.org/web/20261229173652/https://www.plasma.org/docs/get-started/introduction/start-here",
+   "date": "2026-12-29"
+  },
+  "https://docs.polygon.technology/pos/": {
+   "snapshot": "https://web.archive.org/web/20261121223116/https://docs.polygon.technology/pos/",
+   "date": "2026-11-21"
   },
   "https://docs.polygon.technology/pos/architecture/overview.md": {
    "snapshot": "https://web.archive.org/web/20261203154051/https://docs.polygon.technology/pos/architecture/overview.md",
@@ -621,6 +1361,22 @@
    "snapshot": "https://web.archive.org/web/20261203154052/https://docs.polygon.technology/pos/concepts/transactions/eip-1559.md",
    "date": "2026-12-03"
   },
+  "https://docs.polygon.technology/pos/overview.md": {
+   "snapshot": "https://web.archive.org/web/20261229174205/https://docs.polygon.technology/pos/overview.md",
+   "date": "2026-12-29"
+  },
+  "https://docs.predict.fun/": {
+   "snapshot": "https://web.archive.org/web/20261211232832/https://docs.predict.fun/",
+   "date": "2026-12-11"
+  },
+  "https://docs.qorechain.io/developer-guide/node-operators-v330/#4-hybrid-p2p": {
+   "snapshot": "https://web.archive.org/web/20261229174702/https://docs.qorechain.io/developer-guide/node-operators-v330/",
+   "date": "2026-12-29"
+  },
+  "https://docs.quantus.com": {
+   "snapshot": "https://web.archive.org/web/20261124045725/https://docs.quantus.com",
+   "date": "2026-11-24"
+  },
   "https://docs.qubic.org/learn/tokenomics": {
    "snapshot": "https://web.archive.org/web/20261203174707/https://docs.qubic.org/learn/tokenomics",
    "date": "2026-12-03"
@@ -628,6 +1384,10 @@
   "https://docs.qubic.org/overview/consensus": {
    "snapshot": "https://web.archive.org/web/20261229174926/https://docs.qubic.org/overview/consensus",
    "date": "2026-12-29"
+  },
+  "https://docs.retium.org/developers/changelog": {
+   "snapshot": "https://web.archive.org/web/20261227111733/https://docs.retium.org/developers/changelog",
+   "date": "2026-12-27"
   },
   "https://docs.retium.org/whitepaper": {
    "snapshot": "https://web.archive.org/web/20261204115009/https://docs.retium.org/whitepaper",
@@ -637,37 +1397,241 @@
    "snapshot": "https://web.archive.org/web/20261204115654/https://docs.ritualfoundation.org",
    "date": "2026-12-04"
   },
+  "https://docs.ritualfoundation.org/": {
+   "snapshot": "https://web.archive.org/web/20261204115654/https://docs.ritualfoundation.org/",
+   "date": "2026-12-04"
+  },
+  "https://docs.scruple.money/": {
+   "snapshot": "https://web.archive.org/web/20261207152202/https://docs.scruple.money/",
+   "date": "2026-12-07"
+  },
+  "https://docs.sei.io/learn/general-overview": {
+   "snapshot": "https://web.archive.org/web/20261229175151/https://docs.sei.io/learn",
+   "date": "2026-12-29"
+  },
+  "https://docs.soniclabs.com/introduction": {
+   "snapshot": "https://web.archive.org/web/20261229175421/https://docs.soniclabs.com/",
+   "date": "2026-12-29"
+  },
+  "https://docs.soniclabs.com/sonic/s-token": {
+   "snapshot": "https://web.archive.org/web/20261229175701/https://docs.soniclabs.com/sonic/s-token",
+   "date": "2026-12-29"
+  },
   "https://docs.soniclabs.com/technology/post-quantum-roadmap": {
    "snapshot": "https://web.archive.org/web/20261216221712/https://docs.soniclabs.com/technology/post-quantum-roadmap",
    "date": "2026-12-16"
+  },
+  "https://docs.soo.network/": {
+   "snapshot": "https://web.archive.org/web/20261229175919/https://docs.soo.network/introduction/what-is-soon",
+   "date": "2026-12-29"
+  },
+  "https://docs.soo.network/introduction/soon-mainnet.md": {
+   "snapshot": "https://web.archive.org/web/20261203154154/https://docs.soo.network/introduction/soon-mainnet.md",
+   "date": "2026-12-03"
+  },
+  "https://docs.soo.network/introduction/tokenomics.md": {
+   "snapshot": "https://web.archive.org/web/20261203154154/https://docs.soo.network/introduction/tokenomics.md",
+   "date": "2026-12-03"
   },
   "https://docs.soo.network/llms.txt": {
    "snapshot": "https://web.archive.org/web/20261204115613/https://docs.soo.network/llms.txt",
    "date": "2026-12-04"
   },
+  "https://docs.stable.xyz/": {
+   "snapshot": "https://web.archive.org/web/20261229180159/https://www.stable.xyz/docs",
+   "date": "2026-12-29"
+  },
   "https://docs.stable.xyz/en/explanation/tech-overview": {
-   "snapshot": "https://web.archive.org/web/20260519125048/https://docs.stable.xyz/en/explanation/tech-overview",
-   "date": "2026-05-19"
+   "snapshot": "https://web.archive.org/web/20260904135843/https://docs.stable.xyz/en/explanation/tech-overview",
+   "date": "2026-09-04"
+  },
+  "https://docs.stable.xyz/en/reference/mainnet-information": {
+   "snapshot": "https://web.archive.org/web/20261229180643/https://www.stable.xyz/docs/en/reference/mainnet-information",
+   "date": "2026-12-29"
+  },
+  "https://docs.stable.xyz/en/reference/tokenomics": {
+   "snapshot": "https://web.archive.org/web/20261203154229/https://docs.stable.xyz/en/reference/tokenomics",
+   "date": "2026-12-03"
+  },
+  "https://docs.stable.xyz/llms-full.txt": {
+   "snapshot": "https://web.archive.org/web/20261204115636/https://docs.stable.xyz/llms-full.txt",
+   "date": "2026-12-04"
+  },
+  "https://docs.starknet.io/learn/protocol/data-availability": {
+   "snapshot": "https://web.archive.org/web/20261121232602/https://docs.starknet.io/learn/protocol/data-availability",
+   "date": "2026-11-21"
+  },
+  "https://docs.starknet.io/learn/protocol/fees": {
+   "snapshot": "https://web.archive.org/web/20261121232544/https://docs.starknet.io/learn/protocol/fees",
+   "date": "2026-11-21"
+  },
+  "https://docs.starknet.io/learn/protocol/intro": {
+   "snapshot": "https://web.archive.org/web/20261223064320/https://docs.starknet.io/learn/protocol/intro",
+   "date": "2026-12-23"
+  },
+  "https://docs.starknet.io/learn/protocol/staking": {
+   "snapshot": "https://web.archive.org/web/20261223123110/https://docs.starknet.io/learn/protocol/staking",
+   "date": "2026-12-23"
+  },
+  "https://docs.starknet.io/learn/protocol/strk": {
+   "snapshot": "https://web.archive.org/web/20261222065934/https://docs.starknet.io/learn/protocol/strk",
+   "date": "2026-12-22"
+  },
+  "https://docs.sui.io/concepts/sui-architecture": {
+   "snapshot": "https://web.archive.org/web/20261229180858/https://docs.sui.io/develop/sui-architecture",
+   "date": "2026-12-29"
+  },
+  "https://docs.sui.io/concepts/tokenomics": {
+   "snapshot": "https://web.archive.org/web/20261229181128/https://docs.sui.io/develop/sui-architecture/tokenomics-overview",
+   "date": "2026-12-29"
+  },
+  "https://docs.sui.io/concepts/tokenomics/gas-pricing": {
+   "snapshot": "https://web.archive.org/web/20261229181342/https://docs.sui.io/develop/transaction-payment/gas-in-sui",
+   "date": "2026-12-29"
+  },
+  "https://docs.sui.io/develop/sui-architecture/consensus": {
+   "snapshot": "https://web.archive.org/web/20261229181558/https://docs.sui.io/develop/sui-architecture/consensus",
+   "date": "2026-12-29"
   },
   "https://docs.sui.io/develop/transactions/transaction-auth/address-aliases": {
-   "snapshot": "https://web.archive.org/web/20260905212436/https://docs.sui.io/develop/transactions/transaction-auth/address-aliases",
-   "date": "2026-09-05"
+   "snapshot": "https://web.archive.org/web/20261229181839/https://docs.sui.io/develop/transactions/transaction-auth/address-aliases",
+   "date": "2026-12-29"
+  },
+  "https://docs.sui.io/develop/transactions/transaction-auth/post-quantum-signatures": {
+   "snapshot": "https://web.archive.org/web/20261229182142/https://docs.sui.io/develop/transactions/transaction-auth/post-quantum-signatures",
+   "date": "2026-12-29"
+  },
+  "https://docs.syscoin.org/docs/architecture/post-quantum": {
+   "snapshot": "https://web.archive.org/web/20261227112106/https://docs.syscoin.org/docs/architecture/post-quantum",
+   "date": "2026-12-27"
   },
   "https://docs.syscoin.org/docs/intro/status": {
    "snapshot": "https://web.archive.org/web/20261226110404/https://docs.syscoin.org/docs/intro/status",
    "date": "2026-12-26"
   },
+  "https://docs.tempo.xyz/docs/concepts/fees": {
+   "snapshot": "https://web.archive.org/web/20261229182400/https://tempo.com/docs/concepts/fees/",
+   "date": "2026-12-29"
+  },
+  "https://docs.tezos.com/architecture/governance": {
+   "snapshot": "https://web.archive.org/web/20261128154534/https://docs.tezos.com/architecture/governance",
+   "date": "2026-11-28"
+  },
+  "https://docs.tezos.com/overview": {
+   "snapshot": "https://web.archive.org/web/20261217065916/https://docs.tezos.com/overview",
+   "date": "2026-12-17"
+  },
+  "https://docs.theqrl.org/": {
+   "snapshot": "https://web.archive.org/web/20261229182553/https://docs.theqrl.org/",
+   "date": "2026-12-29"
+  },
   "https://docs.theqrl.org/build/fundamentals/ots-keys": {
    "snapshot": "https://web.archive.org/web/20261221073356/https://docs.theqrl.org/build/fundamentals/ots-keys",
    "date": "2026-12-21"
+  },
+  "https://docs.thetatoken.org/docs/what-is-theta-network": {
+   "snapshot": "https://web.archive.org/web/20261228101652/https://docs.thetatoken.org/docs/what-is-theta-network",
+   "date": "2026-12-28"
+  },
+  "https://docs.thetatoken.org/docs/what-is-theta-network.md": {
+   "snapshot": "https://web.archive.org/web/20261203154155/https://docs.thetatoken.org/docs/what-is-theta-network.md",
+   "date": "2026-12-03"
+  },
+  "https://docs.thetatoken.org/llms.txt": {
+   "snapshot": "https://web.archive.org/web/20261204115613/https://docs.thetatoken.org/llms.txt",
+   "date": "2026-12-04"
+  },
+  "https://docs.thorchain.org/": {
+   "snapshot": "https://web.archive.org/web/20261210012159/https://docs.thorchain.org/",
+   "date": "2026-12-10"
   },
   "https://docs.thorchain.org/llms.txt": {
    "snapshot": "https://web.archive.org/web/20261204115613/https://docs.thorchain.org/llms.txt",
    "date": "2026-12-04"
   },
+  "https://docs.thorchain.org/network-security-governance.md": {
+   "snapshot": "https://web.archive.org/web/20261229182727/https://docs.thorchain.org/network-security-governance.md",
+   "date": "2026-12-29"
+  },
+  "https://docs.thorchain.org/technical-documentation/technical-deep-dive/economic-model": {
+   "snapshot": "https://web.archive.org/web/20261229182918/https://docs.thorchain.org/technical-documentation/technical-deep-dive/economic-model",
+   "date": "2026-12-29"
+  },
+  "https://docs.thorchain.org/technical-documentation/technical-deep-dive/economic-model.md": {
+   "snapshot": "https://web.archive.org/web/20261203154150/https://docs.thorchain.org/technical-documentation/technical-deep-dive/economic-model.md",
+   "date": "2026-12-03"
+  },
+  "https://docs.thorchain.org/technical-documentation/technology/cosmos-sdk": {
+   "snapshot": "https://web.archive.org/web/20261229183029/https://docs.thorchain.org/technical-documentation/technology/cosmos-sdk",
+   "date": "2026-12-29"
+  },
+  "https://docs.thorchain.org/tokenomics-rune-tcy": {
+   "snapshot": "https://web.archive.org/web/20261208013932/https://docs.thorchain.org/tokenomics-rune-tcy",
+   "date": "2026-12-08"
+  },
+  "https://docs.thorchain.org/tokenomics-rune-tcy.md": {
+   "snapshot": "https://web.archive.org/web/20261203154150/https://docs.thorchain.org/tokenomics-rune-tcy.md",
+   "date": "2026-12-03"
+  },
+  "https://docs.ton.org/": {
+   "snapshot": "https://web.archive.org/web/20261206171754/https://docs.ton.org/",
+   "date": "2026-12-06"
+  },
+  "https://docs.ton.org/ecosystem/subsecond": {
+   "snapshot": "https://web.archive.org/web/20261229183155/https://docs.ton.org/subsecond",
+   "date": "2026-12-29"
+  },
+  "https://docs.ton.org/llms/foundations/config/content.md": {
+   "snapshot": "https://web.archive.org/web/20261203154049/https://docs.ton.org/llms/foundations/config/content.md",
+   "date": "2026-12-03"
+  },
+  "https://docs.ton.org/llms/foundations/consensus/catchain-overview/content.md": {
+   "snapshot": "https://web.archive.org/web/20261229183417/https://docs.ton.org/llms/foundations/consensus/catchain-overview/content.md",
+   "date": "2026-12-29"
+  },
+  "https://docs.ton.org/llms/foundations/glossary/content.md": {
+   "snapshot": "https://web.archive.org/web/20261203154049/https://docs.ton.org/llms/foundations/glossary/content.md",
+   "date": "2026-12-03"
+  },
+  "https://docs.ton.org/llms/foundations/whitepapers/simplex/content.md": {
+   "snapshot": "https://web.archive.org/web/20261229183535/https://docs.ton.org/llms/foundations/whitepapers/simplex/content.md",
+   "date": "2026-12-29"
+  },
+  "https://docs.ton.org/llms/foundations/whitepapers/ton/content.md": {
+   "snapshot": "https://web.archive.org/web/20261203154049/https://docs.ton.org/llms/foundations/whitepapers/ton/content.md",
+   "date": "2026-12-03"
+  },
+  "https://docs.vechain.org/": {
+   "snapshot": "https://web.archive.org/web/20261229183706/https://docs.vechain.org/",
+   "date": "2026-12-29"
+  },
+  "https://docs.vechain.org/introduction-to-vechain/about-the-vechain-blockchain": {
+   "snapshot": "https://web.archive.org/web/20260824020101/https://docs.vechain.org/introduction-to-vechain/about-the-vechain-blockchain",
+   "date": "2026-08-24"
+  },
+  "https://docs.vechain.org/introduction-to-vechain/dual-token-economic-model/vechain-vet": {
+   "snapshot": "https://web.archive.org/web/20261203174557/https://docs.vechain.org/introduction-to-vechain/dual-token-economic-model/vechain-vet",
+   "date": "2026-12-03"
+  },
+  "https://docs.vechain.org/introduction-to-vechain/dual-token-economic-model/vethor-vtho.md": {
+   "snapshot": "https://web.archive.org/web/20260824020101/https://docs.vechain.org/introduction-to-vechain/dual-token-economic-model/vethor-vtho.md",
+   "date": "2026-08-24"
+  },
   "https://docs.waves.tech/en/blockchain/blockchain-network/": {
    "snapshot": "https://web.archive.org/web/20260714032229/https://docs.waves.tech/en/blockchain/blockchain-network/",
    "date": "2026-07-14"
+  },
+  "https://docs.waves.tech/en/blockchain/mining/mining-reward": {
+   "snapshot": "https://web.archive.org/web/20261023183646/https://docs.waves.tech/en/blockchain/mining/mining-reward",
+   "date": "2026-10-23"
+  },
+  "https://docs.waves.tech/en/blockchain/token/": {
+   "snapshot": "https://web.archive.org/web/20261023183732/https://docs.waves.tech/en/blockchain/token/",
+   "date": "2026-10-23"
+  },
+  "https://docs.waves.tech/en/blockchain/token/waves": {
+   "snapshot": "https://web.archive.org/web/20261203174859/https://docs.waves.tech/en/blockchain/token/waves",
+   "date": "2026-12-03"
   },
   "https://docs.waves.tech/en/blockchain/transaction/transaction-proof": {
    "snapshot": "https://web.archive.org/web/20261221073426/https://docs.waves.tech/en/blockchain/transaction/transaction-proof",
@@ -677,17 +1641,73 @@
    "snapshot": "https://web.archive.org/web/20261221073426/https://docs.waves.tech/en/blockchain/waves-protocol/cryptographic-practical-details#signing",
    "date": "2026-12-21"
   },
+  "https://docs.waves.tech/en/blockchain/waves-protocol/leased-proof-of-stake-lpos": {
+   "snapshot": "https://web.archive.org/web/20260817110523/https://docs.waves.tech/en/blockchain/waves-protocol/leased-proof-of-stake-lpos",
+   "date": "2026-08-17"
+  },
+  "https://docs.waves.tech/en/ecosystem/waves-explorer/account-balance-top-up-in-the-test-network": {
+   "snapshot": "https://web.archive.org/web/20251212124420/https://docs.waves.tech/en/ecosystem/waves-explorer/account-balance-top-up-in-the-test-network",
+   "date": "2025-12-12"
+  },
+  "https://docs.whitechain.io/": {
+   "snapshot": "https://web.archive.org/web/20260710234259/https://docs.whitechain.io/",
+   "date": "2026-07-10"
+  },
+  "https://docs.whitechain.io/learn/general/what-is-whitechain.md": {
+   "snapshot": "https://web.archive.org/web/20261203154053/https://docs.whitechain.io/learn/general/what-is-whitechain.md",
+   "date": "2026-12-03"
+  },
   "https://docs.whitechain.io/llms.txt": {
    "snapshot": "https://web.archive.org/web/20261205235612/https://docs.whitechain.io/llms.txt",
    "date": "2026-12-05"
+  },
+  "https://docs.xdc.network/xdcchain/": {
+   "snapshot": "https://web.archive.org/web/20261119064245/https://docs.xdc.network/xdcchain/",
+   "date": "2026-11-19"
+  },
+  "https://docs.zano.org/docs/learn/emission": {
+   "snapshot": "https://web.archive.org/web/20260811014720/https://docs.zano.org/docs/learn/emission",
+   "date": "2026-08-11"
+  },
+  "https://dogechain.info/": {
+   "snapshot": "https://web.archive.org/web/20250215014314/https://dogechain.info/",
+   "date": "2025-02-15"
+  },
+  "https://dogecoin.com/": {
+   "snapshot": "https://web.archive.org/web/20261210131348/https://dogecoin.com/",
+   "date": "2026-12-10"
   },
   "https://dogecoin.com/zh-cn/dogepedia/articles/what-is-a-miner/": {
    "snapshot": "https://web.archive.org/web/20260608063514/https://dogecoin.com/zh-cn/dogepedia/articles/what-is-a-miner/",
    "date": "2026-06-08"
   },
+  "https://ec.europa.eu/newsroom/dae/redirection/document/117507": {
+   "snapshot": "https://web.archive.org/web/20261124041137/https://ec.europa.eu/newsroom/dae/redirection/document/117507",
+   "date": "2026-11-24"
+  },
+  "https://ec.europa.eu/newsroom/dae/redirection/document/135324": {
+   "snapshot": "https://web.archive.org/web/20261125221802/https://ec.europa.eu/newsroom/dae/redirection/document/135324",
+   "date": "2026-11-25"
+  },
+  "https://ecips.ethereumclassic.org/ECIPs/ecip-1017": {
+   "snapshot": "https://web.archive.org/web/20261203154027/https://ecips.ethereumclassic.org/ECIPs/ecip-1017",
+   "date": "2026-12-03"
+  },
+  "https://ecips.ethereumclassic.org/ECIPs/ecip-1099": {
+   "snapshot": "https://web.archive.org/web/20241111232819/https://ecips.ethereumclassic.org/ECIPs/ecip-1099",
+   "date": "2024-11-11"
+  },
   "https://edgenet.solana.com/": {
    "snapshot": "https://web.archive.org/web/20261218030848/https://edgenet.solana.com/",
    "date": "2026-12-18"
+  },
+  "https://eips.ethereum.org/EIPS/eip-1559": {
+   "snapshot": "https://web.archive.org/web/20261220061142/https://eips.ethereum.org/EIPS/eip-1559",
+   "date": "2026-12-20"
+  },
+  "https://eips.ethereum.org/EIPS/eip-7851": {
+   "snapshot": "https://web.archive.org/web/20261221131906/https://eips.ethereum.org/EIPS/eip-7851",
+   "date": "2026-12-21"
   },
   "https://eips.ethereum.org/EIPS/eip-8051": {
    "snapshot": "https://web.archive.org/web/20261203151543/https://eips.ethereum.org/EIPS/eip-8051",
@@ -701,29 +1721,165 @@
    "snapshot": "https://web.archive.org/web/20261208031757/https://eips.ethereum.org/EIPS/eip-8141",
    "date": "2026-12-08"
   },
+  "https://eips.ethereum.org/EIPS/eip-8151": {
+   "snapshot": "https://web.archive.org/web/20261221131906/https://eips.ethereum.org/EIPS/eip-8151",
+   "date": "2026-12-21"
+  },
   "https://eips.ethereum.org/EIPS/eip-8288": {
    "snapshot": "https://web.archive.org/web/20261203151543/https://eips.ethereum.org/EIPS/eip-8288",
    "date": "2026-12-03"
+  },
+  "https://eips.ethereum.org/EIPS/eip-8425": {
+   "snapshot": "https://web.archive.org/web/20261210002238/https://eips.ethereum.org/EIPS/eip-8425",
+   "date": "2026-12-10"
   },
   "https://eips.ethereum.org/EIPS/eip-8558": {
    "snapshot": "https://web.archive.org/web/20261216161640/https://eips.ethereum.org/EIPS/eip-8558",
    "date": "2026-12-16"
   },
+  "https://eips.ethereum.org/EIPS/eip-8560": {
+   "snapshot": "https://web.archive.org/web/20261222033004/https://eips.ethereum.org/EIPS/eip-8560",
+   "date": "2026-12-22"
+  },
+  "https://electriccoin.co/blog/zcash-begins/": {
+   "snapshot": "https://web.archive.org/web/20260718151957/https://electriccoin.co/blog/zcash-begins/",
+   "date": "2026-07-18"
+  },
+  "https://eprint.iacr.org/2022/214": {
+   "snapshot": "https://web.archive.org/web/20261208190009/https://eprint.iacr.org/2022/214",
+   "date": "2026-12-08"
+  },
   "https://eprint.iacr.org/2025/1368": {
    "snapshot": "https://web.archive.org/web/20261121195333/https://eprint.iacr.org/2025/1368",
    "date": "2026-11-21"
+  },
+  "https://eprint.iacr.org/2025/1893": {
+   "snapshot": "https://web.archive.org/web/20260709001439/https://eprint.iacr.org/2025/1893",
+   "date": "2026-07-09"
+  },
+  "https://eprint.iacr.org/2025/2203": {
+   "snapshot": "https://web.archive.org/web/20261210040319/https://eprint.iacr.org/2025/2203",
+   "date": "2026-12-10"
+  },
+  "https://erpc.xinfin.network": {
+   "snapshot": "https://web.archive.org/web/20260413012218/https://erpc.xinfin.network",
+   "date": "2026-04-13"
+  },
+  "https://etc.blockscout.com/": {
+   "snapshot": "https://web.archive.org/web/20261219081304/https://etc.blockscout.com/",
+   "date": "2026-12-19"
+  },
+  "https://etc.blockscout.com/tx/0x120ca292224e17de96101e2ff3f34966a9e601001cc2519a73219bbbf055c4ad": {
+   "snapshot": "https://web.archive.org/web/20261211214811/https://etc.blockscout.com/tx/0x120ca292224e17de96101e2ff3f34966a9e601001cc2519a73219bbbf055c4ad",
+   "date": "2026-12-11"
+  },
+  "https://ethereum-magicians.org/t/post-quantum-pq-interop-28-february-25-2026/27768": {
+   "snapshot": "https://web.archive.org/web/20260313081752/https://ethereum-magicians.org/t/post-quantum-pq-interop-28-february-25-2026/27768",
+   "date": "2026-03-13"
+  },
+  "https://ethereum-rpc.publicnode.com": {
+   "snapshot": "https://web.archive.org/web/20261228230735/https://ethereum-rpc.publicnode.com",
+   "date": "2026-12-28"
+  },
+  "https://ethereum.org/en/developers/docs/blocks/": {
+   "snapshot": "https://web.archive.org/web/20250815183940/https://ethereum.org/en/developers/docs/blocks/",
+   "date": "2025-08-15"
+  },
+  "https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/": {
+   "snapshot": "https://web.archive.org/web/20250823002806/https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/",
+   "date": "2025-08-23"
+  },
+  "https://ethereum.org/en/foundation/": {
+   "snapshot": "https://web.archive.org/web/20250830064615/https://ethereum.org/en/foundation/",
+   "date": "2025-08-30"
+  },
+  "https://ethereum.org/en/history/": {
+   "snapshot": "https://web.archive.org/web/20250829065459/https://ethereum.org/en/history/",
+   "date": "2025-08-29"
+  },
+  "https://ethereum.org/en/roadmap/merge/issuance/": {
+   "snapshot": "https://web.archive.org/web/20250818232005/https://ethereum.org/en/roadmap/merge/issuance/",
+   "date": "2025-08-18"
+  },
+  "https://ethereum.org/en/what-is-ethereum/": {
+   "snapshot": "https://web.archive.org/web/20250903212638/https://ethereum.org/en/what-is-ethereum/",
+   "date": "2025-09-03"
   },
   "https://ethereum.org/roadmap/security/quantum-resistance/": {
    "snapshot": "https://web.archive.org/web/20261218052737/https://ethereum.org/roadmap/security/quantum-resistance/",
    "date": "2026-12-18"
   },
+  "https://ethereumclassic.org/": {
+   "snapshot": "https://web.archive.org/web/20261223223412/https://ethereumclassic.org/",
+   "date": "2026-12-23"
+  },
+  "https://ethereumclassic.org/knowledge/foundation": {
+   "snapshot": "https://web.archive.org/web/20261130082210/https://ethereumclassic.org/knowledge/foundation",
+   "date": "2026-11-30"
+  },
+  "https://ethereumclassic.org/why-classic": {
+   "snapshot": "https://web.archive.org/web/20261115060546/https://ethereumclassic.org/why-classic",
+   "date": "2026-11-15"
+  },
+  "https://etherscan.io/address/0xAAA9214F675316182Eaa21C85f0Ca99160CC3AAA#code": {
+   "snapshot": "https://web.archive.org/web/20260209233738/https://etherscan.io/address/0xAAA9214F675316182Eaa21C85f0Ca99160CC3AAA#code",
+   "date": "2026-02-09"
+  },
+  "https://etherscan.io/blocks": {
+   "snapshot": "https://web.archive.org/web/20261223021948/https://etherscan.io/blocks",
+   "date": "2026-12-23"
+  },
+  "https://etherscan.io/token/0x046eee2cc3188071c02bfc1745a6b17c656e3f3d": {
+   "snapshot": "https://web.archive.org/web/20260727032214/https://etherscan.io/token/0x046eee2cc3188071c02bfc1745a6b17c656e3f3d",
+   "date": "2026-07-27"
+  },
   "https://ethresear.ch/t/how-to-hard-fork-to-save-most-users-funds-in-a-quantum-emergency/18901": {
    "snapshot": "https://web.archive.org/web/20261214095740/https://ethresear.ch/t/how-to-hard-fork-to-save-most-users-funds-in-a-quantum-emergency/18901",
    "date": "2026-12-14"
   },
+  "https://evm-rpc.sei-apis.com": {
+   "snapshot": "https://web.archive.org/web/20261221074939/https://evm-rpc.sei-apis.com",
+   "date": "2026-12-21"
+  },
+  "https://evm.confluxrpc.com": {
+   "snapshot": "https://web.archive.org/web/20261222012546/https://evm.confluxrpc.com",
+   "date": "2026-12-22"
+  },
+  "https://evm.confluxscan.io/": {
+   "snapshot": "https://web.archive.org/web/20250327211606/https://evm.confluxscan.io/",
+   "date": "2025-03-27"
+  },
+  "https://evm.cronos.org": {
+   "snapshot": "https://web.archive.org/web/20261221211019/https://evm.cronos.org",
+   "date": "2026-12-21"
+  },
+  "https://explore.qore.network/": {
+   "snapshot": "https://web.archive.org/web/20261116163906/https://explore.qore.network/",
+   "date": "2026-11-16"
+  },
   "https://explore.qore.network/block/1": {
    "snapshot": "https://web.archive.org/web/20261204114914/https://explore.qore.network/block/1",
    "date": "2026-12-04"
+  },
+  "https://explore.tempo.xyz/": {
+   "snapshot": "https://web.archive.org/web/20261129071120/https://explore.tempo.xyz/",
+   "date": "2026-11-29"
+  },
+  "https://explore.vechain.org/": {
+   "snapshot": "https://web.archive.org/web/20261219075726/https://explore.vechain.org/",
+   "date": "2026-12-19"
+  },
+  "https://explorer-blockbook.syscoin.org/": {
+   "snapshot": "https://web.archive.org/web/20250407155044/https://explorer-blockbook.syscoin.org/",
+   "date": "2025-04-07"
+  },
+  "https://explorer.adifoundation.ai/": {
+   "snapshot": "https://web.archive.org/web/20261218140936/https://explorer.adifoundation.ai/",
+   "date": "2026-12-18"
+  },
+  "https://explorer.aere.network/": {
+   "snapshot": "https://web.archive.org/web/20260819104841/https://explorer.aere.network/",
+   "date": "2026-08-19"
   },
   "https://explorer.aere.network/block/17047600": {
    "snapshot": "https://web.archive.org/web/20261207022851/https://explorer.aere.network/block/17047600",
@@ -741,17 +1897,69 @@
    "snapshot": "https://web.archive.org/web/20261228033430/https://explorer.aere.network/block/9189161",
    "date": "2026-12-28"
   },
+  "https://explorer.aptoslabs.com/?network=mainnet": {
+   "snapshot": "https://web.archive.org/web/20261205012645/https://explorer.aptoslabs.com/?network=mainnet",
+   "date": "2026-12-05"
+  },
+  "https://explorer.arc.io/": {
+   "snapshot": "https://web.archive.org/web/20261129100838/https://explorer.arc.io/",
+   "date": "2026-11-29"
+  },
   "https://explorer.asentum.com": {
    "snapshot": "https://web.archive.org/web/20261206115347/https://explorer.asentum.com",
    "date": "2026-12-06"
+  },
+  "https://explorer.cronos.org/": {
+   "snapshot": "https://web.archive.org/web/20260521213758/https://explorer.cronos.org/",
+   "date": "2026-05-21"
+  },
+  "https://explorer.dilithion.org/": {
+   "snapshot": "https://web.archive.org/web/20261106203108/https://explorer.dilithion.org/",
+   "date": "2026-11-06"
+  },
+  "https://explorer.ergoplatform.com/": {
+   "snapshot": "https://web.archive.org/web/20261007130450/https://explorer.ergoplatform.com/",
+   "date": "2026-10-07"
+  },
+  "https://explorer.firo.org/": {
+   "snapshot": "https://web.archive.org/web/20261202125820/https://explorer.firo.org/",
+   "date": "2026-12-02"
+  },
+  "https://explorer.hiro.so/": {
+   "snapshot": "https://web.archive.org/web/20261101060240/https://explorer.hiro.so/",
+   "date": "2026-11-01"
+  },
+  "https://explorer.injective.network/": {
+   "snapshot": "https://web.archive.org/web/20250612174329/https://explorer.injective.network/",
+   "date": "2025-06-12"
+  },
+  "https://explorer.iota.org/": {
+   "snapshot": "https://web.archive.org/web/20261003114419/https://explorer.iota.org/",
+   "date": "2026-10-03"
+  },
+  "https://explorer.jetsamchain.com/": {
+   "snapshot": "https://web.archive.org/web/20261007061255/https://explorer.jetsamchain.com/",
+   "date": "2026-10-07"
   },
   "https://explorer.jetsamchain.com/#/block/1": {
    "snapshot": "https://web.archive.org/web/20261007061255/https://explorer.jetsamchain.com/#/block/1",
    "date": "2026-10-07"
   },
+  "https://explorer.kaspa.org/": {
+   "snapshot": "https://web.archive.org/web/20260517152627/https://explorer.kaspa.org/",
+   "date": "2026-05-17"
+  },
   "https://explorer.lmeow.org/explorer/block/0": {
    "snapshot": "https://web.archive.org/web/20261228053804/https://explorer.lmeow.org/explorer/block/0",
    "date": "2026-12-28"
+  },
+  "https://explorer.lmeow.org/explorer/tx/71a3c6951afa3e5c654cccacffa1eae91c38e48397bcb7ea04da6d208ee49ee2": {
+   "snapshot": "https://web.archive.org/web/20261228053908/https://explorer.lmeow.org/explorer/tx/71a3c6951afa3e5c654cccacffa1eae91c38e48397bcb7ea04da6d208ee49ee2",
+   "date": "2026-12-28"
+  },
+  "https://explorer.mercaturacore.com/": {
+   "snapshot": "https://web.archive.org/web/20261007160641/https://explorer.mercaturacore.com/",
+   "date": "2026-10-07"
   },
   "https://explorer.mercaturacore.com/block/1?network=testnet": {
    "snapshot": "https://web.archive.org/web/20261228054005/https://explorer.mercaturacore.com/block/1?network=testnet",
@@ -765,21 +1973,149 @@
    "snapshot": "https://web.archive.org/web/20260319084833/https://explorer.minima.global/",
    "date": "2026-03-19"
   },
+  "https://explorer.multiversx.com/": {
+   "snapshot": "https://web.archive.org/web/20261030060804/https://explorer.multiversx.com/",
+   "date": "2026-10-30"
+  },
+  "https://explorer.near.org/": {
+   "snapshot": "https://web.archive.org/web/20261218001512/https://explorer.near.org/",
+   "date": "2026-12-18"
+  },
+  "https://explorer.nervos.org/": {
+   "snapshot": "https://web.archive.org/web/20260503014725/https://explorer.nervos.org/",
+   "date": "2026-05-03"
+  },
   "https://explorer.nervos.org/transaction/0x4598d00df2f3dc8bc40eee38689a539c94f6cc3720b7a2a6746736daa60f500a": {
    "snapshot": "https://web.archive.org/web/20261010050112/https://explorer.nervos.org/transaction/0x4598d00df2f3dc8bc40eee38689a539c94f6cc3720b7a2a6746736daa60f500a",
    "date": "2026-10-10"
+  },
+  "https://explorer.nexa.org/": {
+   "snapshot": "https://web.archive.org/web/20250820080152/https://explorer.nexa.org/",
+   "date": "2025-08-20"
+  },
+  "https://explorer.nexus.io/": {
+   "snapshot": "https://web.archive.org/web/20261207104928/https://explorer.nexus.io/",
+   "date": "2026-12-07"
+  },
+  "https://explorer.nostra.sh/": {
+   "snapshot": "https://web.archive.org/web/20261208061745/https://explorer.nostra.sh/",
+   "date": "2026-12-08"
+  },
+  "https://explorer.pqabelian.io/": {
+   "snapshot": "https://web.archive.org/web/20261205153347/https://explorer.pqabelian.io/",
+   "date": "2026-12-05"
+  },
+  "https://explorer.provenance.io/": {
+   "snapshot": "https://web.archive.org/web/20260813032524/https://explorer.provenance.io/",
+   "date": "2026-08-13"
+  },
+  "https://explorer.qbitx.org/": {
+   "snapshot": "https://web.archive.org/web/20260429231551/https://explorer.qbitx.org/",
+   "date": "2026-04-29"
+  },
+  "https://explorer.qbxchain.org/": {
+   "snapshot": "https://web.archive.org/web/20261217010239/https://explorer.qbxchain.org/",
+   "date": "2026-12-17"
+  },
+  "https://explorer.qbxchain.org/records": {
+   "snapshot": "https://web.archive.org/web/20261220112021/https://explorer.qbxchain.org/records",
+   "date": "2026-12-20"
+  },
+  "https://explorer.quantus.com/": {
+   "snapshot": "https://web.archive.org/web/20261207042143/https://explorer.quantus.com/",
+   "date": "2026-12-07"
+  },
+  "https://explorer.qubic.org/": {
+   "snapshot": "https://web.archive.org/web/20261028094200/https://explorer.qubic.org/",
+   "date": "2026-10-28"
+  },
+  "https://explorer.ritualfoundation.org/": {
+   "snapshot": "https://web.archive.org/web/20260514065156/https://explorer.ritualfoundation.org/",
+   "date": "2026-05-14"
+  },
+  "https://explorer.scruple.money/": {
+   "snapshot": "https://web.archive.org/web/20261207070412/https://explorer.scruple.money/",
+   "date": "2026-12-07"
+  },
+  "https://explorer.solana.com/": {
+   "snapshot": "https://web.archive.org/web/20260813091051/https://explorer.solana.com/",
+   "date": "2026-08-13"
+  },
+  "https://explorer.soo.network/": {
+   "snapshot": "https://web.archive.org/web/20261024004113/https://explorer.soo.network/",
+   "date": "2026-10-24"
+  },
+  "https://explorer.soqu.org/": {
+   "snapshot": "https://web.archive.org/web/20261008161459/https://explorer.soqu.org/",
+   "date": "2026-10-08"
   },
   "https://explorer.soqu.org/block-height/1": {
    "snapshot": "https://web.archive.org/web/20261203154020/https://explorer.soqu.org/block-height/1",
    "date": "2026-12-03"
   },
+  "https://explorer.theqrl.org/": {
+   "snapshot": "https://web.archive.org/web/20261205082434/https://explorer.theqrl.org/",
+   "date": "2026-12-05"
+  },
+  "https://explorer.thetatoken.org/": {
+   "snapshot": "https://web.archive.org/web/20261219081225/https://explorer.thetatoken.org/",
+   "date": "2026-12-19"
+  },
+  "https://explorer.tidecoin.org/": {
+   "snapshot": "https://web.archive.org/web/20261206172208/https://explorer.tidecoin.org/",
+   "date": "2026-12-06"
+  },
   "https://explorer.tidecoin.org/block/480ecc7602d8989f32483377ed66381c391dda6215aeef9e80486a7fd3018075": {
    "snapshot": "https://web.archive.org/web/20261203002028/https://explorer.tidecoin.org/block/480ecc7602d8989f32483377ed66381c391dda6215aeef9e80486a7fd3018075",
    "date": "2026-12-03"
   },
+  "https://explorer.whitechain.io/": {
+   "snapshot": "https://web.archive.org/web/20261219081018/https://explorer.whitechain.io/",
+   "date": "2026-12-19"
+  },
+  "https://explorer.zano.org/": {
+   "snapshot": "https://web.archive.org/web/20260503105508/https://explorer.zano.org/",
+   "date": "2026-05-03"
+  },
   "https://falcon-fpl.com/scan": {
    "snapshot": "https://web.archive.org/web/20261015122654/https://falcon-fpl.com/scan",
    "date": "2026-10-15"
+  },
+  "https://filecoin.io/blog/filecoins-plan-for-quantum-safety": {
+   "snapshot": "https://web.archive.org/web/20261221183233/https://filecoin.io/blog/filecoins-plan-for-quantum-safety",
+   "date": "2026-12-21"
+  },
+  "https://filecoin.io/blog/posts/filecoin-mainnet-is-live/": {
+   "snapshot": "https://web.archive.org/web/20260512124752/https://filecoin.io/blog/posts/filecoin-mainnet-is-live/",
+   "date": "2026-05-12"
+  },
+  "https://financialservices.house.gov/uploadedfiles/2026_12_22_house_letter_to_financial_services_leaders.pdf": {
+   "snapshot": "https://web.archive.org/web/20261223173744/https://financialservices.house.gov/uploadedfiles/2026_12_22_house_letter_to_financial_services_leaders.pdf",
+   "date": "2026-12-23"
+  },
+  "https://finder.terra.money/classic": {
+   "snapshot": "https://web.archive.org/web/20261121183327/https://finder.terra.money/classic",
+   "date": "2026-11-21"
+  },
+  "https://finviz.com/news/432008/figure-provenance-blockchain-publish-post-quantum-migration-plan": {
+   "snapshot": "https://web.archive.org/web/20261228054129/https://finviz.com/news/432008/figure-provenance-blockchain-publish-post-quantum-migration-plan",
+   "date": "2026-12-28"
+  },
+  "https://firo.org/2025/03/19/firo-roadmap-2025.html": {
+   "snapshot": "https://web.archive.org/web/20260807182441/https://firo.org/2025/03/19/firo-roadmap-2025.html",
+   "date": "2026-08-07"
+  },
+  "https://firo.org/about/roadmap/": {
+   "snapshot": "https://web.archive.org/web/20261012144149/https://firo.org/about/roadmap/",
+   "date": "2026-10-12"
+  },
+  "https://flare.network/": {
+   "snapshot": "https://web.archive.org/web/20261216132618/https://flare.network/",
+   "date": "2026-12-16"
+  },
+  "https://flarescan.com/": {
+   "snapshot": "https://web.archive.org/web/20260401104629/https://flarescan.com/",
+   "date": "2026-04-01"
   },
   "https://forum.canton.network/t/da-position-on-post-quantum-cryptography/7877": {
    "snapshot": "https://web.archive.org/web/20261204114911/https://forum.canton.network/t/da-position-on-post-quantum-cryptography/7877",
@@ -789,9 +2125,25 @@
    "snapshot": "https://web.archive.org/web/20261207215225/https://forum.dfinity.org/t/what-is-icps-post-quantum-migration-plan-for-threshold-bls-and-bls-based-randomness/75099",
    "date": "2026-12-07"
   },
+  "https://forum.firo.org/t/firo-post-quantum/2935/15": {
+   "snapshot": "https://web.archive.org/web/20261228121848/https://forum.firo.org/t/firo-post-quantum/2935/15",
+   "date": "2026-12-28"
+  },
   "https://forum.firo.org/t/firo-s-future-private-digital-money-in-a-post-quantum-world/4260": {
    "snapshot": "https://web.archive.org/web/20260817012614/https://forum.firo.org/t/firo-s-future-private-digital-money-in-a-post-quantum-world/4260",
    "date": "2026-08-17"
+  },
+  "https://forum.firo.org/t/post-quantum-and-ecc-updates-requiring-community-feedback/4597": {
+   "snapshot": "https://web.archive.org/web/20261228122236/https://forum.firo.org/t/post-quantum-and-ecc-updates-requiring-community-feedback/4597",
+   "date": "2026-12-28"
+  },
+  "https://forum.gnosis.io/t/gno-utility-and-value-proposition/2344": {
+   "snapshot": "https://web.archive.org/web/20261023013802/https://forum.gnosis.io/t/gno-utility-and-value-proposition/2344",
+   "date": "2026-10-23"
+  },
+  "https://forum.mantle.xyz/": {
+   "snapshot": "https://web.archive.org/web/20261218122437/https://forum.mantle.xyz/",
+   "date": "2026-12-18"
   },
   "https://forum.monad.xyz/t/flexible-and-upgradeable-account-authentication/526": {
    "snapshot": "https://web.archive.org/web/20261209005400/https://forum.monad.xyz/t/flexible-and-upgradeable-account-authentication/526",
@@ -805,21 +2157,97 @@
    "snapshot": "https://web.archive.org/web/20260215100702/https://forum.nexa.org/t/quantum-threats-to-blockchain-security-and-the-nexa-post-quantum-migration-strategy/1644",
    "date": "2026-02-15"
   },
+  "https://forum.nimiq.community/c/nimiq-protocol-roadmap/quantum-resistance/56": {
+   "snapshot": "https://web.archive.org/web/20261220112117/https://forum.nimiq.community/c/nimiq-protocol-roadmap/quantum-resistance/56",
+   "date": "2026-12-20"
+  },
+  "https://forum.nimiq.community/t/intro-to-the-nimiq-protocol-roadmap/2628": {
+   "snapshot": "https://web.archive.org/web/20261220112309/https://forum.nimiq.community/t/intro-to-the-nimiq-protocol-roadmap/2628",
+   "date": "2026-12-20"
+  },
   "https://forum.polkadot.network/t/post-quantum-cryptography-roadmap-for-polkadot-and-jam/13232": {
    "snapshot": "https://web.archive.org/web/20261209005419/https://forum.polkadot.network/t/post-quantum-cryptography-roadmap-for-polkadot-and-jam/13232",
    "date": "2026-12-09"
   },
+  "https://forum.polkadot.network/t/post-quantum-signatures/3456": {
+   "snapshot": "https://web.archive.org/web/20261116100916/https://forum.polkadot.network/t/post-quantum-signatures/3456",
+   "date": "2026-11-16"
+  },
+  "https://forum.soon.foundation": {
+   "snapshot": "https://web.archive.org/web/20261010195908/https://forum.soon.foundation",
+   "date": "2026-10-10"
+  },
   "https://forum.stacks.org/t/future-proofing-stacks-toward-post-quantum-cryptography-readiness/18185": {
-   "snapshot": "https://web.archive.org/web/20251023210918/https://forum.stacks.org/t/future-proofing-stacks-toward-post-quantum-cryptography-readiness/18185",
-   "date": "2025-10-23"
+   "snapshot": "https://web.archive.org/web/20261223122826/https://forum.stacks.org/t/future-proofing-stacks-toward-post-quantum-cryptography-readiness/18185",
+   "date": "2026-12-23"
+  },
+  "https://forum.tezosagora.org/t/tezos-and-post-quantum/6921": {
+   "snapshot": "https://web.archive.org/web/20251214005945/https://forum.tezosagora.org/t/tezos-and-post-quantum/6921",
+   "date": "2025-12-14"
+  },
+  "https://forum.zcashcommunity.com/t/proposal-to-disable-sapling-withdrawals-on-jan-12th-until-quantum-recovery-goes-live/60414": {
+   "snapshot": "https://web.archive.org/web/20261224012807/https://forum.zcashcommunity.com/t/proposal-to-disable-sapling-withdrawals-on-jan-12th-until-quantum-recovery-goes-live/60414",
+   "date": "2026-12-24"
+  },
+  "https://forum.zcashcommunity.com/t/the-sapling-pause-poll-where-we-are-what-is-at-stake-and-what-each-choice-stands-for/60477": {
+   "snapshot": "https://web.archive.org/web/20261229084842/https://forum.zcashcommunity.com/t/the-sapling-pause-poll-where-we-are-what-is-at-stake-and-what-each-choice-stands-for/60477",
+   "date": "2026-12-29"
+  },
+  "https://frostbit.io/": {
+   "snapshot": "https://web.archive.org/web/20220620154329/https://frostbit.io/",
+   "date": "2022-06-20"
+  },
+  "https://fullnode.mainnet.aptoslabs.com/v1": {
+   "snapshot": "https://web.archive.org/web/20261221205513/https://fullnode.mainnet.aptoslabs.com/v1",
+   "date": "2026-12-21"
+  },
+  "https://gatechain.io/docs/GateLayer/Introduction/": {
+   "snapshot": "https://web.archive.org/web/20261203154229/https://gatechain.io/docs/GateLayer/Introduction/",
+   "date": "2026-12-03"
+  },
+  "https://gatechain.io/docs/general/governance": {
+   "snapshot": "https://web.archive.org/web/20261213054219/https://gatechain.io/docs/general/governance",
+   "date": "2026-12-13"
+  },
+  "https://gatelayer-mainnet.gatenode.cc": {
+   "snapshot": "https://web.archive.org/web/20261027133413/https://gatelayer-mainnet.gatenode.cc",
+   "date": "2026-10-27"
+  },
+  "https://gateway.multiversx.com/network/config": {
+   "snapshot": "https://web.archive.org/web/20261215113703/https://gateway.multiversx.com/network/config",
+   "date": "2026-12-15"
+  },
+  "https://genoryn.io": {
+   "snapshot": "https://web.archive.org/web/20261218181610/https://genoryn.io",
+   "date": "2026-12-18"
+  },
+  "https://genoryn.io/": {
+   "snapshot": "https://web.archive.org/web/20261218181610/https://genoryn.io/",
+   "date": "2026-12-18"
+  },
+  "https://genoryn.io/v1/blocks": {
+   "snapshot": "https://web.archive.org/web/20261205115808/https://genoryn.io/v1/blocks",
+   "date": "2026-12-05"
   },
   "https://genoryn.io/v1/info": {
    "snapshot": "https://web.archive.org/web/20261205115808/https://genoryn.io/v1/info",
    "date": "2026-12-05"
   },
+  "https://geth-at.etc-network.info": {
+   "snapshot": "https://web.archive.org/web/20251225221434/https://geth-at.etc-network.info",
+   "date": "2025-12-25"
+  },
+  "https://git.aere.network/aere-network/aere-research/src/commit/521033258f9292fc7128b11ff42e662de253df00/aips/AIP-22.md": {
+   "snapshot": "https://web.archive.org/web/20261219110058/https://git.aere.network/aere-network/aere-research/src/commit/521033258f9292fc7128b11ff42e662de253df00/aips/AIP-22.md",
+   "date": "2026-12-19"
+  },
   "https://git.aere.network/aere-network/aere-research/src/commit/6e0f7d6363bfde59f4703c371648aa1bbcd58949/aips/AIP-20.md": {
    "snapshot": "https://web.archive.org/web/20261204115538/https://git.aere.network/aere-network/aere-research/src/commit/6e0f7d6363bfde59f4703c371648aa1bbcd58949/aips/AIP-20.md",
    "date": "2026-12-04"
+  },
+  "https://git.parano1d.org/ignotusnemo/parano1d": {
+   "snapshot": "https://web.archive.org/web/20261205194254/https://git.parano1d.org/ignotusnemo/parano1d",
+   "date": "2026-12-05"
   },
   "https://github.com/0xPolygon/Polygon-Improvement-Proposals": {
    "snapshot": "https://web.archive.org/web/20260421104825/https://github.com/0xPolygon/Polygon-Improvement-Proposals",
@@ -1420,115 +2848,1588 @@
   "https://github.com/dogecoinfoundation/libdogecoin/blob/0.1.5-dev/doc/spec/bip-post-quantum-signature-commitments.mediawiki": {
    "snapshot": "https://web.archive.org/web/20261204112412/https://github.com/dogecoinfoundation/libdogecoin/blob/0.1.5-dev/doc/spec/bip-post-quantum-signature-commitments.mediawiki",
    "date": "2026-12-04"
+  },
+  "https://gitlab.com/mainnet-pat/chip-2026-06-generic-sigs": {
+   "snapshot": "https://web.archive.org/web/20261203154022/https://gitlab.com/mainnet-pat/chip-2026-06-generic-sigs",
+   "date": "2026-12-03"
+  },
+  "https://gitlab.com/tezos/tezos": {
+   "snapshot": "https://web.archive.org/web/20261129090311/https://gitlab.com/tezos/tezos",
+   "date": "2026-11-29"
+  },
+  "https://gitlab.com/tezos/tezos/-/blob/master/docs/protocols/025_ushuaia.rst": {
+   "snapshot": "https://web.archive.org/web/20261204115612/https://gitlab.com/tezos/tezos/-/blob/master/docs/protocols/025_ushuaia.rst",
+   "date": "2026-12-04"
+  },
+  "https://gitlab.com/tezos/tezos/-/merge_requests/20680": {
+   "snapshot": "https://web.archive.org/web/20261215105844/https://gitlab.com/tezos/tezos/-/merge_requests/20680",
+   "date": "2026-12-15"
+  },
+  "https://gitlab.com/tezos/tezos/-/raw/master/docs/alpha/adaptive_issuance.rst": {
+   "snapshot": "https://web.archive.org/web/20261203154143/https://gitlab.com/tezos/tezos/-/raw/master/docs/alpha/adaptive_issuance.rst",
+   "date": "2026-12-03"
+  },
+  "https://gitlab.com/tezos/tezos/-/raw/master/docs/alpha/proof_of_stake.rst": {
+   "snapshot": "https://web.archive.org/web/20261203154142/https://gitlab.com/tezos/tezos/-/raw/master/docs/alpha/proof_of_stake.rst",
+   "date": "2026-12-03"
+  },
+  "https://gitlab.com/tezos/tezos/-/releases/octez-v25.0": {
+   "snapshot": "https://web.archive.org/web/20261204115612/https://gitlab.com/tezos/tezos/-/releases/octez-v25.0",
+   "date": "2026-12-04"
+  },
+  "https://gitlab.com/thorchain/thornode": {
+   "snapshot": "https://web.archive.org/web/20261207224226/https://gitlab.com/thorchain/thornode",
+   "date": "2026-12-07"
+  },
+  "https://gnosisscan.io/": {
+   "snapshot": "https://web.archive.org/web/20261219081026/https://gnosisscan.io/",
+   "date": "2026-12-19"
+  },
+  "https://governance.aptosfoundation.org/proposal/183": {
+   "snapshot": "https://web.archive.org/web/20260228155713/https://governance.aptosfoundation.org/proposal/183",
+   "date": "2026-02-28"
+  },
+  "https://governance.starknet.io/#/s:starknet.eth/proposal/0x31dffc8b6f24c580540cc967fdede3d8e9d513c105d3f699a14ae65bd0dc5d74": {
+   "snapshot": "https://web.archive.org/web/20261212173917/https://governance.starknet.io/#/s:starknet.eth/proposal/0x31dffc8b6f24c580540cc967fdede3d8e9d513c105d3f699a14ae65bd0dc5d74",
+   "date": "2026-12-12"
+  },
+  "https://graphql.mainnet.sui.io/graphql": {
+   "snapshot": "https://web.archive.org/web/20261222012212/https://graphql.mainnet.sui.io/graphql",
+   "date": "2026-12-22"
+  },
+  "https://groups.google.com/g/bitcoindev/c/8O857bRSVV8": {
+   "snapshot": "https://web.archive.org/web/20261115053935/https://groups.google.com/g/bitcoindev/c/8O857bRSVV8",
+   "date": "2026-11-15"
+  },
+  "https://groups.google.com/g/bitcoindev/c/HbVboXIFiG8": {
+   "snapshot": "https://web.archive.org/web/20261213160254/https://groups.google.com/g/bitcoindev/c/HbVboXIFiG8",
+   "date": "2026-12-13"
+  },
+  "https://groups.google.com/g/bitcoindev/c/gOfL5ag_bDU": {
+   "snapshot": "https://web.archive.org/web/20260306154552/https://groups.google.com/g/bitcoindev/c/gOfL5ag_bDU",
+   "date": "2026-03-06"
+  },
+  "https://groups.google.com/g/bitcoindev/c/uEaf4bj07rE": {
+   "snapshot": "https://web.archive.org/web/20261205205736/https://groups.google.com/g/bitcoindev/c/uEaf4bj07rE",
+   "date": "2026-12-05"
+  },
+  "https://hacken.io/audits/minima/pt-minima-minima-network-jan2023/": {
+   "snapshot": "https://web.archive.org/web/20261203083808/https://hacken.io/audits/minima/pt-minima-minima-network-jan2023/",
+   "date": "2026-12-03"
+  },
+  "https://hashscan.io/": {
+   "snapshot": "https://web.archive.org/web/20261029193212/https://hashscan.io/",
+   "date": "2026-10-29"
+  },
+  "https://hedera.com/": {
+   "snapshot": "https://web.archive.org/web/20261221181131/https://hedera.com/",
+   "date": "2026-12-21"
+  },
+  "https://hedera.com/blog/post-quantum-cryptography-and-blockchain": {
+   "snapshot": "https://web.archive.org/web/20261205113219/https://hedera.com/blog/post-quantum-cryptography-and-blockchain",
+   "date": "2026-12-05"
+  },
+  "https://hedera.com/blog/roadmap-to-post-quantum-cryptography-on-hedera/": {
+   "snapshot": "https://web.archive.org/web/20261221073406/https://hedera.com/blog/roadmap-to-post-quantum-cryptography-on-hedera/",
+   "date": "2026-12-21"
+  },
+  "https://hedera.com/treasury-management-report": {
+   "snapshot": "https://web.archive.org/web/20251015154701/https://hedera.com/treasury-management-report",
+   "date": "2025-10-15"
+  },
+  "https://horizon.stellar.org": {
+   "snapshot": "https://web.archive.org/web/20261125124641/https://horizon.stellar.org",
+   "date": "2026-11-25"
+  },
+  "https://horizon.stellar.org/ledgers/65633432": {
+   "snapshot": "https://web.archive.org/web/20261214100453/https://horizon.stellar.org/ledgers/65633432",
+   "date": "2026-12-14"
+  },
+  "https://hyperevmscan.io/": {
+   "snapshot": "https://web.archive.org/web/20261219081020/https://hyperevmscan.io/",
+   "date": "2026-12-19"
+  },
+  "https://hyperliquid.gitbook.io/hyperliquid-docs": {
+   "snapshot": "https://web.archive.org/web/20261229080812/https://hyperliquid.gitbook.io/hyperliquid-docs",
+   "date": "2026-12-29"
+  },
+  "https://hyperliquid.gitbook.io/hyperliquid-docs/about-hyperliquid/core-contributors.md": {
+   "snapshot": "https://web.archive.org/web/20261105152753/https://hyperliquid.gitbook.io/hyperliquid-docs/about-hyperliquid/core-contributors.md",
+   "date": "2026-11-05"
+  },
+  "https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/overview.md": {
+   "snapshot": "https://web.archive.org/web/20261203153946/https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/overview.md",
+   "date": "2026-12-03"
+  },
+  "https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/staking.md": {
+   "snapshot": "https://web.archive.org/web/20261203153946/https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/staking.md",
+   "date": "2026-12-03"
+  },
+  "https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees.md": {
+   "snapshot": "https://web.archive.org/web/20261203153947/https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees.md",
+   "date": "2026-12-03"
+  },
+  "https://injective.com/": {
+   "snapshot": "https://web.archive.org/web/20261207013158/https://injective.com/",
+   "date": "2026-12-07"
+  },
+  "https://insight.dash.org/insight/": {
+   "snapshot": "https://web.archive.org/web/20261224090420/https://insight.dash.org/insight/",
+   "date": "2026-12-24"
+  },
+  "https://internetcomputer.org/": {
+   "snapshot": "https://web.archive.org/web/20261224022129/https://internetcomputer.org/",
+   "date": "2026-12-24"
+  },
+  "https://internetcomputer.org/how-it-works/": {
+   "snapshot": "https://web.archive.org/web/20251206072800/https://internetcomputer.org/how-it-works/",
+   "date": "2025-12-06"
+  },
+  "https://iotex.io/blog/future-proofing-real-world-ai-iotexs-long-term-vision-for-post-quantum-security/": {
+   "snapshot": "https://web.archive.org/web/20260830201827/https://iotex.io/blog/future-proofing-real-world-ai-iotexs-long-term-vision-for-post-quantum-security/",
+   "date": "2026-08-30"
+  },
+  "https://iotexscan.io/": {
+   "snapshot": "https://web.archive.org/web/20261219081009/https://iotexscan.io/",
+   "date": "2026-12-19"
+  },
+  "https://kaia.io/": {
+   "snapshot": "https://web.archive.org/web/20261218001320/https://kaia.io/",
+   "date": "2026-12-18"
+  },
+  "https://kaiascan.io/": {
+   "snapshot": "https://web.archive.org/web/20261219080744/https://kaiascan.io/",
+   "date": "2026-12-19"
+  },
+  "https://kaspa.org/": {
+   "snapshot": "https://web.archive.org/web/20261113003945/https://kaspa.org/",
+   "date": "2026-11-13"
+  },
+  "https://kaspa.org/about-kaspa/": {
+   "snapshot": "https://web.archive.org/web/20260413091901/https://kaspa.org/about-kaspa/",
+   "date": "2026-04-13"
+  },
+  "https://kusama.subscan.io/": {
+   "snapshot": "https://web.archive.org/web/20261014034604/https://kusama.subscan.io/",
+   "date": "2026-10-14"
+  },
+  "https://kvanta5.org/": {
+   "snapshot": "https://web.archive.org/web/20260906093054/https://kvanta5.org/",
+   "date": "2026-09-06"
+  },
+  "https://ledger-api.internetcomputer.org/v2/transactions?limit=1&sort_by=-block_height": {
+   "snapshot": "https://web.archive.org/web/20261207215225/https://ledger-api.internetcomputer.org/v2/transactions?limit=1&sort_by=-block_height",
+   "date": "2026-12-07"
+  },
+  "https://lite.chain.opentensor.ai": {
+   "snapshot": "https://web.archive.org/web/20261204125954/https://lite.chain.opentensor.ai",
+   "date": "2026-12-04"
+  },
+  "https://litecoinspace.org/": {
+   "snapshot": "https://web.archive.org/web/20261219073716/https://litecoinspace.org/",
+   "date": "2026-12-19"
+  },
+  "https://livenet.xrpl.org/": {
+   "snapshot": "https://web.archive.org/web/20261224004008/https://livenet.xrpl.org/",
+   "date": "2026-12-24"
+  },
+  "https://lora.algokit.io/mainnet": {
+   "snapshot": "https://web.archive.org/web/20261123154751/https://lora.algokit.io/mainnet",
+   "date": "2026-11-23"
+  },
+  "https://lora.algokit.io/mainnet/block/64318659": {
+   "snapshot": "https://web.archive.org/web/20261203153953/https://lora.algokit.io/mainnet/block/64318659",
+   "date": "2026-12-03"
+  },
+  "https://lora.algokit.io/mainnet/transaction/7LLFUXNQUPYVWLJK3AVFPUM3BBTF3IQ2URIHHXYM7KOZNSL2CDXQ": {
+   "snapshot": "https://web.archive.org/web/20261214204728/https://lora.algokit.io/mainnet/transaction/7LLFUXNQUPYVWLJK3AVFPUM3BBTF3IQ2URIHHXYM7KOZNSL2CDXQ",
+   "date": "2026-12-14"
+  },
+  "https://mainnet-api.algonode.cloud/v2/transactions/params": {
+   "snapshot": "https://web.archive.org/web/20261016055500/https://mainnet-api.algonode.cloud/v2/transactions/params",
+   "date": "2026-10-16"
+  },
+  "https://mainnet.vechain.org/blocks/best": {
+   "snapshot": "https://web.archive.org/web/20261220232134/https://mainnet.vechain.org/blocks/best",
+   "date": "2026-12-20"
+  },
+  "https://mainnet1.neo.coz.io:443": {
+   "snapshot": "https://web.archive.org/web/20260608012643/https://mainnet1.neo.coz.io:443",
+   "date": "2026-06-08"
+  },
+  "https://mantlescan.xyz/": {
+   "snapshot": "https://web.archive.org/web/20261219081304/https://mantlescan.xyz/",
+   "date": "2026-12-19"
+  },
+  "https://mantrascan.io/mainnet": {
+   "snapshot": "https://web.archive.org/web/20261219080808/https://mantrascan.io/mainnet",
+   "date": "2026-12-19"
+  },
+  "https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF": {
+   "snapshot": "https://web.archive.org/web/20241215203633/https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF",
+   "date": "2024-12-15"
+  },
+  "https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF": {
+   "snapshot": "https://web.archive.org/web/20261213052854/https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF",
+   "date": "2026-12-13"
+  },
+  "https://medium.com/decred/decred-journal-december-2021-376a27e7cc4e": {
+   "snapshot": "https://web.archive.org/web/20240421025216/https://medium.com/decred/decred-journal-december-2021-376a27e7cc4e",
+   "date": "2024-04-21"
+  },
+  "https://memecorescan.io/": {
+   "snapshot": "https://web.archive.org/web/20261219081316/https://memecorescan.io/",
+   "date": "2026-12-19"
+  },
+  "https://mempool.qbit.org/": {
+   "snapshot": "https://web.archive.org/web/20261005011103/https://mempool.qbit.org/",
+   "date": "2026-10-05"
+  },
+  "https://mempool.qbit.org/api": {
+   "snapshot": "https://web.archive.org/web/20261210164913/https://mempool.qbit.org/api",
+   "date": "2026-12-10"
+  },
+  "https://mempool.space/tx/305a24ffea912b9cf428f29ebf952321c96dab5bab284fc0d0801562f5abab07": {
+   "snapshot": "https://web.archive.org/web/20260915020603/https://mempool.space/tx/305a24ffea912b9cf428f29ebf952321c96dab5bab284fc0d0801562f5abab07",
+   "date": "2026-09-15"
+  },
+  "https://midnight.subscan.io/": {
+   "snapshot": "https://web.archive.org/web/20261026201742/https://midnight.subscan.io/",
+   "date": "2026-10-26"
+  },
+  "https://minaprotocol.com/blog": {
+   "snapshot": "https://web.archive.org/web/20261012004127/https://minaprotocol.com/blog",
+   "date": "2026-10-12"
+  },
+  "https://minaprotocol.com/blog/mina-post-quantum-security-roadmap": {
+   "snapshot": "https://web.archive.org/web/20261221073408/https://minaprotocol.com/blog/mina-post-quantum-security-roadmap",
+   "date": "2026-12-21"
+  },
+  "https://minascan.io/mainnet": {
+   "snapshot": "https://web.archive.org/web/20261030050607/https://minascan.io/mainnet",
+   "date": "2026-10-30"
+  },
+  "https://minepi.com/about/": {
+   "snapshot": "https://web.archive.org/web/20261221164546/https://minepi.com/about/",
+   "date": "2026-12-21"
+  },
+  "https://minepi.com/blockexplorer": {
+   "snapshot": "https://web.archive.org/web/20220927013017/https://minepi.com/blockexplorer",
+   "date": "2022-09-27"
+  },
+  "https://minepi.com/roadmap/": {
+   "snapshot": "https://web.archive.org/web/20261028163144/https://minepi.com/roadmap/",
+   "date": "2026-10-28"
+  },
+  "https://minepi.com/white-paper/": {
+   "snapshot": "https://web.archive.org/web/20261203174550/https://minepi.com/white-paper/",
+   "date": "2026-12-03"
+  },
+  "https://minima.global": {
+   "snapshot": "https://web.archive.org/web/20261212210330/https://minima.global",
+   "date": "2026-12-12"
+  },
+  "https://mochimo.org/": {
+   "snapshot": "https://web.archive.org/web/20261203175815/https://mochimo.org/",
+   "date": "2026-12-03"
+  },
+  "https://mochimo.org/explorer/": {
+   "snapshot": "https://web.archive.org/web/20261206232342/https://mochimo.org/explorer/",
+   "date": "2026-12-06"
+  },
+  "https://mochimo.org/faq": {
+   "snapshot": "https://web.archive.org/web/20261207143009/https://mochimo.org/faq",
+   "date": "2026-12-07"
+  },
+  "https://monad.xyz/blog/post-quantum-roadmap": {
+   "snapshot": "https://web.archive.org/web/20261028214038/https://monad.xyz/blog/post-quantum-roadmap",
+   "date": "2026-10-28"
+  },
+  "https://monadscan.com/": {
+   "snapshot": "https://web.archive.org/web/20261219075919/https://monadscan.com/",
+   "date": "2026-12-19"
+  },
+  "https://neodyme.io/reports/Quantus_Dilithium_HDWallet.pdf": {
+   "snapshot": "https://web.archive.org/web/20260418133735/https://neodyme.io/reports/Quantus_Dilithium_HDWallet.pdf",
+   "date": "2026-04-18"
+  },
+  "https://neotube.io/": {
+   "snapshot": "https://web.archive.org/web/20260716072426/https://neotube.io/",
+   "date": "2026-07-16"
+  },
+  "https://neptune.cash/": {
+   "snapshot": "https://web.archive.org/web/20261011103010/https://neptune.cash/",
+   "date": "2026-10-11"
+  },
+  "https://neptune.cash/articles/critical-vulnerability-disclosure": {
+   "snapshot": "https://web.archive.org/web/20260907055059/https://neptune.cash/articles/critical-vulnerability-disclosure",
+   "date": "2026-09-07"
+  },
+  "https://neptune.cash/articles/mainnet-relaunch": {
+   "snapshot": "https://web.archive.org/web/20261203154017/https://neptune.cash/articles/mainnet-relaunch",
+   "date": "2026-12-03"
+  },
+  "https://neptune.cash/articles/version-0.6.0": {
+   "snapshot": "https://web.archive.org/web/20261204114838/https://neptune.cash/articles/version-0.6.0",
+   "date": "2026-12-04"
+  },
+  "https://neptune.cash/blog/inflation-bug-discovered/": {
+   "snapshot": "https://web.archive.org/web/20251007032133/https://neptune.cash/blog/inflation-bug-discovered/",
+   "date": "2025-10-07"
+  },
+  "https://neptune.cash/file-uploads/Triton_VM_Code_Final_Publishable_Audit_Hridam_Basu.pdf": {
+   "snapshot": "https://web.archive.org/web/20260129160855/https://neptune.cash/file-uploads/Triton_VM_Code_Final_Publishable_Audit_Hridam_Basu.pdf",
+   "date": "2026-01-29"
+  },
+  "https://neptune.io": {
+   "snapshot": "https://web.archive.org/web/20261011121321/https://neptune.io",
+   "date": "2026-10-11"
+  },
+  "https://neptune.io/": {
+   "snapshot": "https://web.archive.org/web/20261011121321/https://neptune.io/",
+   "date": "2026-10-11"
+  },
+  "https://neptunefundamentals.org/": {
+   "snapshot": "https://web.archive.org/web/20261010113652/https://neptunefundamentals.org/",
+   "date": "2026-10-10"
+  },
+  "https://neptunescan.io/": {
+   "snapshot": "https://web.archive.org/web/20260209172702/https://neptunescan.io/",
+   "date": "2026-02-09"
+  },
+  "https://network.fetch.ai/docs": {
+   "snapshot": "https://web.archive.org/web/20261103122530/https://network.fetch.ai/docs",
+   "date": "2026-11-03"
+  },
+  "https://network.fetch.ai/docs/guides/ledger/references/active-networks": {
+   "snapshot": "https://web.archive.org/web/20260905165109/https://network.fetch.ai/docs/guides/ledger/references/active-networks",
+   "date": "2026-09-05"
+  },
+  "https://neuralenginebyte.org/#/explorer": {
+   "snapshot": "https://web.archive.org/web/20261105032514/https://neuralenginebyte.org/#/explorer",
+   "date": "2026-11-05"
+  },
+  "https://neuralenginebyte.org/#/explorer/block/41940": {
+   "snapshot": "https://web.archive.org/web/20261105032514/https://neuralenginebyte.org/#/explorer/block/41940",
+   "date": "2026-11-05"
+  },
+  "https://neuralenginebyte.org/#/explorer/tx/441da3000f09ade6b11129070ffdb54f15c9c4eef85967472609c7fddc92fe31/42471": {
+   "snapshot": "https://web.archive.org/web/20261105032514/https://neuralenginebyte.org/#/explorer/tx/441da3000f09ade6b11129070ffdb54f15c9c4eef85967472609c7fddc92fe31/42471",
+   "date": "2026-11-05"
+  },
+  "https://nexa.org/roadmap": {
+   "snapshot": "https://web.archive.org/web/20260713214224/https://nexa.org/roadmap",
+   "date": "2026-07-13"
+  },
+  "https://nexus-wiki.org/index.php/Economics": {
+   "snapshot": "https://web.archive.org/web/20250806091336/https://nexus-wiki.org/index.php/Economics",
+   "date": "2025-08-06"
+  },
+  "https://nexus-wiki.org/index.php/Quantum_Resistance": {
+   "snapshot": "https://web.archive.org/web/20251004124605/https://nexus-wiki.org/index.php/Quantum_Resistance",
+   "date": "2025-10-04"
+  },
+  "https://nimiq.watch/": {
+   "snapshot": "https://web.archive.org/web/20260905202025/https://nimiq.watch/",
+   "date": "2026-09-05"
+  },
+  "https://nodes.wavesnodes.com/blocks/headers/last": {
+   "snapshot": "https://web.archive.org/web/20251201113738/https://nodes.wavesnodes.com/blocks/headers/last",
+   "date": "2025-12-01"
+  },
+  "https://noidexplorer.org/": {
+   "snapshot": "https://web.archive.org/web/20261010231523/https://noidexplorer.org/",
+   "date": "2026-10-10"
+  },
+  "https://nomicon.io/Economics/Economics": {
+   "snapshot": "https://web.archive.org/web/20261203154032/https://nomicon.io/Economics/Economics",
+   "date": "2026-12-03"
+  },
+  "https://nomicon.io/RuntimeSpec/Fees/": {
+   "snapshot": "https://web.archive.org/web/20251107071843/https://nomicon.io/RuntimeSpec/Fees/",
+   "date": "2025-11-07"
+  },
+  "https://nostra.sh/bridge": {
+   "snapshot": "https://web.archive.org/web/20261208112849/https://nostra.sh/bridge",
+   "date": "2026-12-08"
+  },
+  "https://nostra.sh/coin": {
+   "snapshot": "https://web.archive.org/web/20261211041849/https://nostra.sh/coin",
+   "date": "2026-12-11"
+  },
+  "https://nostra.sh/limits": {
+   "snapshot": "https://web.archive.org/web/20261208124820/https://nostra.sh/limits",
+   "date": "2026-12-08"
+  },
+  "https://notes.ethereum.org/@ethpandaops/hegota-devnet-0": {
+   "snapshot": "https://web.archive.org/web/20261211001931/https://notes.ethereum.org/@ethpandaops/hegota-devnet-0",
+   "date": "2026-12-11"
+  },
+  "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf": {
+   "snapshot": "https://web.archive.org/web/20261216021354/https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+   "date": "2026-12-16"
+  },
+  "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8610.pdf": {
+   "snapshot": "https://web.archive.org/web/20261212215103/https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8610.pdf",
+   "date": "2026-12-12"
+  },
+  "https://octez.tezos.com/docs/active/glossary.html": {
+   "snapshot": "https://web.archive.org/web/20261202095900/https://octez.tezos.com/docs/active/glossary.html",
+   "date": "2026-12-02"
+  },
+  "https://ondo.finance/blog/introducing-the-ondo-network": {
+   "snapshot": "https://web.archive.org/web/20261211024941/https://ondo.finance/blog/introducing-the-ondo-network",
+   "date": "2026-12-11"
+  },
+  "https://ozonechain.io": {
+   "snapshot": "https://web.archive.org/web/20261006085904/https://ozonechain.io",
+   "date": "2026-10-06"
+  },
+  "https://ozonechain.io/": {
+   "snapshot": "https://web.archive.org/web/20261006085904/https://ozonechain.io/",
+   "date": "2026-10-06"
+  },
+  "https://ozonechain.io/ozone-chain-post-quantum-cryptography/": {
+   "snapshot": "https://web.archive.org/web/20260613214930/https://ozonechain.io/ozone-chain-post-quantum-cryptography/",
+   "date": "2026-06-13"
+  },
+  "https://ozonechain.io/post-quantum-cryptography/": {
+   "snapshot": "https://web.archive.org/web/20260816101113/https://ozonechain.io/post-quantum-cryptography/",
+   "date": "2026-08-16"
+  },
+  "https://ozonechain.io/roadmap/": {
+   "snapshot": "https://web.archive.org/web/20261218002916/https://ozonechain.io/roadmap/",
+   "date": "2026-12-18"
+  },
+  "https://ozonechain.io/tokenomics": {
+   "snapshot": "https://web.archive.org/web/20261203154230/https://ozonechain.io/tokenomics",
+   "date": "2026-12-03"
+  },
+  "https://ozonescan.io/": {
+   "snapshot": "https://web.archive.org/web/20260813092053/https://ozonescan.io/",
+   "date": "2026-08-13"
+  },
+  "https://pages.xrpl.foundation/quantum-migration/": {
+   "snapshot": "https://web.archive.org/web/20261210072426/https://pages.xrpl.foundation/quantum-migration/",
+   "date": "2026-12-10"
+  },
+  "https://parano1d.org": {
+   "snapshot": "https://web.archive.org/web/20261009212410/https://parano1d.org",
+   "date": "2026-10-09"
+  },
+  "https://petra.app/docs/use": {
+   "snapshot": "https://web.archive.org/web/20260607222723/https://petra.app/docs/use",
+   "date": "2026-06-07"
+  },
+  "https://petra.app/faq": {
+   "snapshot": "https://web.archive.org/web/20260904173746/https://petra.app/faq",
+   "date": "2026-09-04"
+  },
+  "https://plasmascan.to/": {
+   "snapshot": "https://web.archive.org/web/20260923013243/https://plasmascan.to/",
+   "date": "2026-09-23"
+  },
+  "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9484619": {
+   "snapshot": "https://web.archive.org/web/20261203154049/https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9484619",
+   "date": "2026-12-03"
+  },
+  "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9745408": {
+   "snapshot": "https://web.archive.org/web/20261203154049/https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9745408",
+   "date": "2026-12-03"
+  },
+  "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9750673": {
+   "snapshot": "https://web.archive.org/web/20261203154049/https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9750673",
+   "date": "2026-12-03"
+  },
+  "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9780475": {
+   "snapshot": "https://web.archive.org/web/20261203154049/https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9780475",
+   "date": "2026-12-03"
+  },
+  "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9788832": {
+   "snapshot": "https://web.archive.org/web/20261203154049/https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9788832",
+   "date": "2026-12-03"
+  },
+  "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9794747": {
+   "snapshot": "https://web.archive.org/web/20261203154049/https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9794747",
+   "date": "2026-12-03"
+  },
+  "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fentrypoint-finney.opentensor.ai%3A443#/chainstate": {
+   "snapshot": "https://web.archive.org/web/20260422011033/https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fentrypoint-finney.opentensor.ai%3A443#/chainstate",
+   "date": "2026-04-22"
+  },
+  "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Ftest.finney.opentensor.ai%3A443#/explorer/query/8387512": {
+   "snapshot": "https://web.archive.org/web/20260318162742/https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Ftest.finney.opentensor.ai%3A443#/explorer/query/8387512",
+   "date": "2026-03-18"
+  },
+  "https://polkadot.subscan.io/": {
+   "snapshot": "https://web.archive.org/web/20261029171328/https://polkadot.subscan.io/",
+   "date": "2026-10-29"
+  },
+  "https://polygon-bor-rpc.publicnode.com": {
+   "snapshot": "https://web.archive.org/web/20261228200911/https://polygon-bor-rpc.publicnode.com",
+   "date": "2026-12-28"
+  },
+  "https://polygon.technology/blog/polygon-post-quantum-readiness": {
+   "snapshot": "https://web.archive.org/web/20261221073409/https://polygon.technology/blog/polygon-post-quantum-readiness",
+   "date": "2026-12-21"
+  },
+  "https://polygonscan.com/": {
+   "snapshot": "https://web.archive.org/web/20261219081120/https://polygonscan.com/",
+   "date": "2026-12-19"
+  },
+  "https://pq.ethereum.org/": {
+   "snapshot": "https://web.archive.org/web/20261221131903/https://pq.ethereum.org/",
+   "date": "2026-12-21"
+  },
+  "https://pq.ethereum.org/for-you/": {
+   "snapshot": "https://web.archive.org/web/20261218162850/https://pq.ethereum.org/for-you/",
+   "date": "2026-12-18"
+  },
+  "https://pq.ethereum.org/updates": {
+   "snapshot": "https://web.archive.org/web/20261217152524/https://pq.ethereum.org/updates",
+   "date": "2026-12-17"
+  },
+  "https://pqabelian.io": {
+   "snapshot": "https://web.archive.org/web/20261122201332/https://pqabelian.io",
+   "date": "2026-11-22"
+  },
+  "https://pqch.org": {
+   "snapshot": "https://web.archive.org/web/20261106011811/https://pqch.org",
+   "date": "2026-11-06"
+  },
+  "https://pqch.org/": {
+   "snapshot": "https://web.archive.org/web/20261106011811/https://pqch.org/",
+   "date": "2026-11-06"
+  },
+  "https://provenance.io/": {
+   "snapshot": "https://web.archive.org/web/20261218002235/https://provenance.io/",
+   "date": "2026-12-18"
+  },
+  "https://provenance.io/Provenance-Blockchain-Post-Quantum-Migration-Plan.pdf": {
+   "snapshot": "https://web.archive.org/web/20261211081624/https://provenance.io/Provenance-Blockchain-Post-Quantum-Migration-Plan.pdf",
+   "date": "2026-12-11"
+  },
+  "https://provenance.io/whitepaper-tokenomics": {
+   "snapshot": "https://web.archive.org/web/20260516140727/https://provenance.io/whitepaper-tokenomics",
+   "date": "2026-05-16"
+  },
+  "https://public-en.node.kaia.io": {
+   "snapshot": "https://web.archive.org/web/20261219080743/https://public-en.node.kaia.io",
+   "date": "2026-12-19"
+  },
+  "https://qbit.org": {
+   "snapshot": "https://web.archive.org/web/20260622155426/https://qbit.org",
+   "date": "2026-06-22"
+  },
+  "https://qbit.org/": {
+   "snapshot": "https://web.archive.org/web/20260622155426/https://qbit.org/",
+   "date": "2026-06-22"
+  },
+  "https://qbxchain.org": {
+   "snapshot": "https://web.archive.org/web/20261223005758/https://qbxchain.org",
+   "date": "2026-12-23"
+  },
+  "https://qbxchain.org/news/progress": {
+   "snapshot": "https://web.archive.org/web/20261220085649/https://qbxchain.org/news/progress",
+   "date": "2026-12-20"
+  },
+  "https://qbxchain.org/team": {
+   "snapshot": "https://web.archive.org/web/20261220085649/https://qbxchain.org/team",
+   "date": "2026-12-20"
+  },
+  "https://qorechain.io": {
+   "snapshot": "https://web.archive.org/web/20261210005541/https://qorechain.io",
+   "date": "2026-12-10"
+  },
+  "https://qorechain.io/security": {
+   "snapshot": "https://web.archive.org/web/20261010140313/https://qorechain.io/security",
+   "date": "2026-10-10"
+  },
+  "https://quantaureum.com": {
+   "snapshot": "https://web.archive.org/web/20260201155834/https://quantaureum.com",
+   "date": "2026-02-01"
+  },
+  "https://quantum.glassnode.com/": {
+   "snapshot": "https://web.archive.org/web/20261218072343/https://quantum.glassnode.com/",
+   "date": "2026-12-18"
+  },
+  "https://quantum.starkware.co/networks": {
+   "snapshot": "https://web.archive.org/web/20261214005025/https://quantum.starkware.co/networks",
+   "date": "2026-12-14"
+  },
+  "https://quantum.starkware.co/roadmap": {
+   "snapshot": "https://web.archive.org/web/20261213055927/https://quantum.starkware.co/roadmap",
+   "date": "2026-12-13"
+  },
+  "https://quantumcoin.org/allocation-block-rewards.html": {
+   "snapshot": "https://web.archive.org/web/20261203154016/https://quantumcoin.org/allocation-block-rewards.html",
+   "date": "2026-12-03"
+  },
+  "https://quantumcoin.org/faq.html": {
+   "snapshot": "https://web.archive.org/web/20261207154410/https://quantumcoin.org/faq.html",
+   "date": "2026-12-07"
+  },
+  "https://quantumscan.com/": {
+   "snapshot": "https://web.archive.org/web/20261007222054/https://quantumscan.com/",
+   "date": "2026-10-07"
+  },
+  "https://quantumscan.com/block/1/txn/page": {
+   "snapshot": "https://web.archive.org/web/20260713062609/https://quantumscan.com/block/1/txn/page",
+   "date": "2026-07-13"
+  },
+  "https://quantumscan.com/block/3426263": {
+   "snapshot": "https://web.archive.org/web/20261203154016/https://quantumscan.com/block/3426263",
+   "date": "2026-12-03"
+  },
+  "https://qubic.org/About": {
+   "snapshot": "https://web.archive.org/web/20260809035546/https://qubic.org/About",
+   "date": "2026-08-09"
+  },
+  "https://qubic.org/blog/quantum-proof-crypto-threats-standards-and-qubic-security": {
+   "snapshot": "https://web.archive.org/web/20260514071129/https://qubic.org/blog/quantum-proof-crypto-threats-standards-and-qubic-security",
+   "date": "2026-05-14"
+  },
+  "https://raqcoin.net/info.html": {
+   "snapshot": "https://web.archive.org/web/20261203154014/https://raqcoin.net/info.html",
+   "date": "2026-12-03"
+  },
+  "https://rbidocs.rbi.org.in/rdocs/Publications/PDFs/RTP28122026FL57078AE9E02048F9AB3BCB6845175643.PDF": {
+   "snapshot": "https://web.archive.org/web/20261228141049/https://rbidocs.rbi.org.in/rdocs/Publications/PDFs/RTP28122026FL57078AE9E02048F9AB3BCB6845175643.PDF",
+   "date": "2026-12-28"
+  },
+  "https://research-development.nomadic-labs.com/preparing-for-a-post-quantum-world.html": {
+   "snapshot": "https://web.archive.org/web/20261221081804/https://research-development.nomadic-labs.com/preparing-for-a-post-quantum-world.html",
+   "date": "2026-12-21"
+  },
+  "https://research-development.nomadic-labs.com/ushuaia-announcement.html": {
+   "snapshot": "https://web.archive.org/web/20261204175721/https://research-development.nomadic-labs.com/ushuaia-announcement.html",
+   "date": "2026-12-04"
+  },
+  "https://research-development.nomadic-labs.com/vienna-announcement.html": {
+   "snapshot": "https://web.archive.org/web/20261218182333/https://research-development.nomadic-labs.com/vienna-announcement.html",
+   "date": "2026-12-18"
+  },
+  "https://research-development.nomadic-labs.com/vienna-heads-up.html": {
+   "snapshot": "https://web.archive.org/web/20261221081804/https://research-development.nomadic-labs.com/vienna-heads-up.html",
+   "date": "2026-12-21"
+  },
+  "https://research.glassnode.com/measuring-bitcoins-quantum-exposed-supply/": {
+   "snapshot": "https://web.archive.org/web/20261207134348/https://research.glassnode.com/measuring-bitcoins-quantum-exposed-supply/",
+   "date": "2026-12-07"
+  },
+  "https://research.kas.pa/t/kip-22-pay-to-public-key-hash-via-p2sh/545": {
+   "snapshot": "https://web.archive.org/web/20261206030444/https://research.kas.pa/t/kip-22-pay-to-public-key-hash-via-p2sh/545",
+   "date": "2026-12-06"
+  },
+  "https://rest-fetchhub.fetch.ai/cosmos/mint/v1beta1/params": {
+   "snapshot": "https://web.archive.org/web/20261015055057/https://rest-fetchhub.fetch.ai/cosmos/mint/v1beta1/params",
+   "date": "2026-10-15"
+  },
+  "https://rest-fetchhub.fetch.ai/cosmos/staking/v1beta1/params": {
+   "snapshot": "https://web.archive.org/web/20261015055157/https://rest-fetchhub.fetch.ai/cosmos/staking/v1beta1/params",
+   "date": "2026-10-15"
+  },
+  "https://rest.cosmos.directory/cosmoshub/cosmos/mint/v1beta1/params": {
+   "snapshot": "https://web.archive.org/web/20261203154048/https://rest.cosmos.directory/cosmoshub/cosmos/mint/v1beta1/params",
+   "date": "2026-12-03"
+  },
+  "https://rest.cosmos.directory/injective/cosmos/mint/v1beta1/params": {
+   "snapshot": "https://web.archive.org/web/20261203154052/https://rest.cosmos.directory/injective/cosmos/mint/v1beta1/params",
+   "date": "2026-12-03"
+  },
+  "https://rest.sei-apis.com/seichain/mint/v1beta1/params": {
+   "snapshot": "https://web.archive.org/web/20261203034857/https://rest.sei-apis.com/seichain/mint/v1beta1/params",
+   "date": "2026-12-03"
+  },
+  "https://retium.net": {
+   "snapshot": "https://web.archive.org/web/20261024030904/https://retium.net",
+   "date": "2026-10-24"
+  },
+  "https://retium.net/": {
+   "snapshot": "https://web.archive.org/web/20261024030904/https://retium.net/",
+   "date": "2026-10-24"
+  },
+  "https://retium.org": {
+   "snapshot": "https://web.archive.org/web/20250716124112/https://retium.org",
+   "date": "2025-07-16"
+  },
+  "https://retium.org/testnet": {
+   "snapshot": "https://web.archive.org/web/20261021060541/https://retium.org/testnet",
+   "date": "2026-10-21"
+  },
+  "https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/": {
+   "snapshot": "https://web.archive.org/web/20261221073413/https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/",
+   "date": "2026-12-21"
+  },
+  "https://ritualfoundation.org/": {
+   "snapshot": "https://web.archive.org/web/20261011223104/https://ritualfoundation.org/",
+   "date": "2026-10-11"
+  },
+  "https://rpc-mainnet.kcc.network": {
+   "snapshot": "https://web.archive.org/web/20261121040257/https://rpc-mainnet.kcc.network",
+   "date": "2026-11-21"
+  },
+  "https://runescan.io/": {
+   "snapshot": "https://web.archive.org/web/20260415094552/https://runescan.io/",
+   "date": "2026-04-15"
+  },
+  "https://s.cystack.net/portal/projects/cellframe_protocol/CyStack_Report_Cellframe_Protocol.pdf": {
+   "snapshot": "https://web.archive.org/web/20261204115359/https://s.cystack.net/portal/projects/cellframe_protocol/CyStack_Report_Cellframe_Protocol.pdf",
+   "date": "2026-12-04"
+  },
+  "https://s3.us-east-2.amazonaws.com/assets.thetatoken.org/Theta-white-paper-3-0-latest.pdf": {
+   "snapshot": "https://web.archive.org/web/20261108165108/https://s3.us-east-2.amazonaws.com/assets.thetatoken.org/Theta-white-paper-3-0-latest.pdf",
+   "date": "2026-11-08"
+  },
+  "https://scalebit.xyz/reports/20251216-Quantum-Resistant-Lock-Script-Final-Audit-Report.pdf": {
+   "snapshot": "https://web.archive.org/web/20260129111643/https://scalebit.xyz/reports/20251216-Quantum-Resistant-Lock-Script-Final-Audit-Report.pdf",
+   "date": "2026-01-29"
+  },
+  "https://scan.cellframe.net/": {
+   "snapshot": "https://web.archive.org/web/20260717204836/https://scan.cellframe.net/",
+   "date": "2026-07-17"
+  },
+  "https://scan.coredao.org/": {
+   "snapshot": "https://web.archive.org/web/20261219080258/https://scan.coredao.org/",
+   "date": "2026-12-19"
+  },
+  "https://scan.kcc.io": {
+   "snapshot": "https://web.archive.org/web/20260810231535/https://scan.kcc.io",
+   "date": "2026-08-10"
+  },
+  "https://scrt.network/": {
+   "snapshot": "https://web.archive.org/web/20261216114946/https://scrt.network/",
+   "date": "2026-12-16"
+  },
+  "https://scruple.money/": {
+   "snapshot": "https://web.archive.org/web/20261212174242/https://scruple.money/",
+   "date": "2026-12-12"
+  },
+  "https://secret3.dev/": {
+   "snapshot": "https://web.archive.org/web/20261012094648/https://secret3.dev/",
+   "date": "2026-10-12"
+  },
+  "https://seitrace.com/": {
+   "snapshot": "https://web.archive.org/web/20261219080728/https://seitrace.com/",
+   "date": "2026-12-19"
+  },
+  "https://sentry.tm.injective.network": {
+   "snapshot": "https://web.archive.org/web/20261207170843/https://sentry.tm.injective.network",
+   "date": "2026-12-07"
+  },
+  "https://services.nvd.nist.gov/rest/json/cves/2.0?resultsPerPage=1": {
+   "snapshot": "https://web.archive.org/web/20261213122718/https://services.nvd.nist.gov/rest/json/cves/2.0?resultsPerPage=1",
+   "date": "2026-12-13"
+  },
+  "https://shieldedlabs.net/epoch-future-proof-cryptography-for-zcash/": {
+   "snapshot": "https://web.archive.org/web/20261204174003/https://shieldedlabs.net/epoch-future-proof-cryptography-for-zcash/",
+   "date": "2026-12-04"
+  },
+  "https://solana.org/": {
+   "snapshot": "https://web.archive.org/web/20261218014004/https://solana.org/",
+   "date": "2026-12-18"
+  },
+  "https://sonicscan.org/": {
+   "snapshot": "https://web.archive.org/web/20261219075901/https://sonicscan.org/",
+   "date": "2026-12-19"
+  },
+  "https://soqu.org": {
+   "snapshot": "https://web.archive.org/web/20261221113056/https://soqu.org",
+   "date": "2026-12-21"
+  },
+  "https://sourcify.dev/server/v2/contract/1/0xcd368c1d80120b0dd92447c87eb570154f8e685c?fields=sources": {
+   "snapshot": "https://web.archive.org/web/20261203154051/https://sourcify.dev/server/v2/contract/1/0xcd368c1d80120b0dd92447c87eb570154f8e685c?fields=sources",
+   "date": "2026-12-03"
+  },
+  "https://splendor.org/news/splendor-quantum-wallet-for-chrome": {
+   "snapshot": "https://web.archive.org/web/20261204114913/https://splendor.org/news/splendor-quantum-wallet-for-chrome",
+   "date": "2026-12-04"
+  },
+  "https://spotlight.tezos.com/introducing-quantumnet/": {
+   "snapshot": "https://web.archive.org/web/20261203154138/https://spotlight.tezos.com/introducing-quantumnet/",
+   "date": "2026-12-03"
+  },
+  "https://sqm.quantus.com/v1/graphql": {
+   "snapshot": "https://web.archive.org/web/20261205215940/https://sqm.quantus.com/v1/graphql",
+   "date": "2026-12-05"
+  },
+  "https://stablescan.xyz/": {
+   "snapshot": "https://web.archive.org/web/20260521213436/https://stablescan.xyz/",
+   "date": "2026-05-21"
+  },
+  "https://starknet-rpc.publicnode.com": {
+   "snapshot": "https://web.archive.org/web/20261223001145/https://starknet-rpc.publicnode.com",
+   "date": "2026-12-23"
+  },
+  "https://starkware.co/blog/is-starknet-post-quantum-secure/": {
+   "snapshot": "https://web.archive.org/web/20261212140056/https://starkware.co/blog/is-starknet-post-quantum-secure/",
+   "date": "2026-12-12"
+  },
+  "https://starkware.co/blog/the-architecture-advantage-starknets-quantum-readiness-roadmap/": {
+   "snapshot": "https://web.archive.org/web/20261213092420/https://starkware.co/blog/the-architecture-advantage-starknets-quantum-readiness-roadmap/",
+   "date": "2026-12-13"
+  },
+  "https://starkware.co/blog/the-first-quantum-safe-bitcoin-transaction-has-been-mined/": {
+   "snapshot": "https://web.archive.org/web/20261212140058/https://starkware.co/blog/the-first-quantum-safe-bitcoin-transaction-has-been-mined/",
+   "date": "2026-12-12"
+  },
+  "https://starkware.co/blog/whats-next-following-the-starknet-l1-vote/": {
+   "snapshot": "https://web.archive.org/web/20261214180234/https://starkware.co/blog/whats-next-following-the-starknet-l1-vote/",
+   "date": "2026-12-14"
+  },
+  "https://stellar.expert/explorer/public": {
+   "snapshot": "https://web.archive.org/web/20261222032901/https://stellar.expert/explorer/public",
+   "date": "2026-12-22"
+  },
+  "https://stellar.expert/explorer/public/ledger/65633432": {
+   "snapshot": "https://web.archive.org/web/20261203154048/https://stellar.expert/explorer/public/ledger/65633432",
+   "date": "2026-12-03"
+  },
+  "https://stellar.org/blog/developers/bell-protocol-30-upgrade-guide": {
+   "snapshot": "https://web.archive.org/web/20261222032901/https://stellar.org/blog/developers/bell-protocol-30-upgrade-guide",
+   "date": "2026-12-22"
+  },
+  "https://stellar.org/blog/developers/introducing-bell-protocol-30-on-stellar": {
+   "snapshot": "https://web.archive.org/web/20261213104043/https://stellar.org/blog/developers/introducing-bell-protocol-30-on-stellar",
+   "date": "2026-12-13"
+  },
+  "https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan": {
+   "snapshot": "https://web.archive.org/web/20261214121554/https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan",
+   "date": "2026-12-14"
+  },
+  "https://stellar.org/blog/foundation-news/stellars-quantum-preparedness-update": {
+   "snapshot": "https://web.archive.org/web/20261222032901/https://stellar.org/blog/foundation-news/stellars-quantum-preparedness-update",
+   "date": "2026-12-22"
+  },
+  "https://stellar.org/foundation": {
+   "snapshot": "https://web.archive.org/web/20261206045404/https://stellar.org/foundation",
+   "date": "2026-12-06"
+  },
+  "https://stellar.org/learn/intro-to-stellar": {
+   "snapshot": "https://web.archive.org/web/20261118011417/https://stellar.org/learn/intro-to-stellar",
+   "date": "2026-11-18"
+  },
+  "https://stellar.org/lumens": {
+   "snapshot": "https://web.archive.org/web/20230901095732/https://stellar.org/lumens",
+   "date": "2023-09-01"
+  },
+  "https://stellar.org/quantum-readiness": {
+   "snapshot": "https://web.archive.org/web/20261218144522/https://stellar.org/quantum-readiness",
+   "date": "2026-12-18"
+  },
+  "https://subnets.avax.network/c-chain": {
+   "snapshot": "https://web.archive.org/web/20260805155823/https://subnets.avax.network/c-chain",
+   "date": "2026-08-05"
+  },
+  "https://suiscan.xyz/mainnet/home": {
+   "snapshot": "https://web.archive.org/web/20261030011249/https://suiscan.xyz/mainnet/home",
+   "date": "2026-10-30"
+  },
+  "https://superintelligence.io/quantum-safe-by-design-how-asi-chain-will-launch-with-post-quantum-security/": {
+   "snapshot": "https://web.archive.org/web/20261224131239/https://superintelligence.io/quantum-safe-by-design-how-asi-chain-will-launch-with-post-quantum-security/",
+   "date": "2026-12-24"
+  },
+  "https://superknet.com": {
+   "snapshot": "https://web.archive.org/web/20261026165045/https://superknet.com",
+   "date": "2026-10-26"
+  },
+  "https://superknet.com/": {
+   "snapshot": "https://web.archive.org/web/20261026165045/https://superknet.com/",
+   "date": "2026-10-26"
+  },
+  "https://superknet.com/block/0": {
+   "snapshot": "https://web.archive.org/web/20261203154018/https://superknet.com/block/0",
+   "date": "2026-12-03"
+  },
+  "https://support.perawallet.app/en/article/create-or-upgrade-to-a-quantum-account-on-pera-wallet-19d53rn/": {
+   "snapshot": "https://web.archive.org/web/20261223113909/https://support.perawallet.app/en/article/create-or-upgrade-to-a-quantum-account-on-pera-wallet-19d53rn/",
+   "date": "2026-12-23"
+  },
+  "https://syscoin.org/news/zksys-update": {
+   "snapshot": "https://web.archive.org/web/20260722230745/https://syscoin.org/news/zksys-update",
+   "date": "2026-07-22"
+  },
+  "https://t.me/QANplatform_ANN/1009": {
+   "snapshot": "https://web.archive.org/web/20260404065340/https://t.me/QANplatform_ANN/1009",
+   "date": "2026-04-04"
+  },
+  "https://t.me/cellframeworld/481": {
+   "snapshot": "https://web.archive.org/web/20241120132305/https://t.me/cellframeworld/481",
+   "date": "2024-11-20"
+  },
+  "https://t.me/cellframeworld/487": {
+   "snapshot": "https://web.archive.org/web/20230722033920/https://t.me/cellframeworld/487",
+   "date": "2023-07-22"
+  },
+  "https://t.me/cellframeworld/488": {
+   "snapshot": "https://web.archive.org/web/20261204114837/https://t.me/cellframeworld/488",
+   "date": "2026-12-04"
+  },
+  "https://t.me/hyperliquid_announcements/606": {
+   "snapshot": "https://web.archive.org/web/20261209014518/https://t.me/hyperliquid_announcements/606",
+   "date": "2026-12-09"
+  },
+  "https://t.me/s/CoreDAOTelegram/345": {
+   "snapshot": "https://web.archive.org/web/20260406110332/https://t.me/s/CoreDAOTelegram/345",
+   "date": "2026-04-06"
+  },
+  "https://talk.neptune.cash/t/a-brief-history-of-neptune/250": {
+   "snapshot": "https://web.archive.org/web/20260818135323/https://talk.neptune.cash/t/a-brief-history-of-neptune/250",
+   "date": "2026-08-18"
+  },
+  "https://taostats.io/": {
+   "snapshot": "https://web.archive.org/web/20261218232219/https://taostats.io/",
+   "date": "2026-12-18"
+  },
+  "https://taostats.io/blocks": {
+   "snapshot": "https://web.archive.org/web/20261124113100/https://taostats.io/blocks",
+   "date": "2026-11-24"
+  },
+  "https://tempo.xyz/developers/docs/protocol/blockspace/consensus": {
+   "snapshot": "https://web.archive.org/web/20260718174803/https://tempo.xyz/developers/docs/protocol/blockspace/consensus",
+   "date": "2026-07-18"
+  },
+  "https://terra-classic-lcd.publicnode.com/cosmos/mint/v1beta1/params": {
+   "snapshot": "https://web.archive.org/web/20261203154138/https://terra-classic-lcd.publicnode.com/cosmos/mint/v1beta1/params",
+   "date": "2026-12-03"
+  },
+  "https://terra-classic-lcd.publicnode.com/cosmos/staking/v1beta1/pool": {
+   "snapshot": "https://web.archive.org/web/20260824020511/https://terra-classic-lcd.publicnode.com/cosmos/staking/v1beta1/pool",
+   "date": "2026-08-24"
+  },
+  "https://testnet.asentum.com": {
+   "snapshot": "https://web.archive.org/web/20261011141957/https://testnet.asentum.com",
+   "date": "2026-10-11"
+  },
+  "https://testnet.explorer.zano.org/": {
+   "snapshot": "https://web.archive.org/web/20260905090745/https://testnet.explorer.zano.org/",
+   "date": "2026-09-05"
+  },
+  "https://testnet.qanscan.com/": {
+   "snapshot": "https://web.archive.org/web/20261008193153/https://testnet.qanscan.com/",
+   "date": "2026-10-08"
+  },
+  "https://testnet.zec.rocks": {
+   "snapshot": "https://web.archive.org/web/20260823184321/https://testnet.zec.rocks",
+   "date": "2026-08-23"
+  },
+  "https://tezos.com/media-center/2026/tzel-quantum-resistant-private-payments/": {
+   "snapshot": "https://web.archive.org/web/20260616181636/https://tezos.com/media-center/2026/tzel-quantum-resistant-private-payments/",
+   "date": "2026-06-16"
+  },
+  "https://teztnets.com/viennanet-about": {
+   "snapshot": "https://web.archive.org/web/20261218183005/https://teztnets.com/viennanet-about",
+   "date": "2026-12-18"
+  },
+  "https://tonviewer.com/": {
+   "snapshot": "https://web.archive.org/web/20261206232259/https://tonviewer.com/",
+   "date": "2026-12-06"
+  },
+  "https://tron.network/": {
+   "snapshot": "https://web.archive.org/web/20261222161702/https://tron.network/",
+   "date": "2026-12-22"
+  },
+  "https://trondao.org/": {
+   "snapshot": "https://web.archive.org/web/20261218005555/https://trondao.org/",
+   "date": "2026-12-18"
+  },
+  "https://tzel.tezos.com": {
+   "snapshot": "https://web.archive.org/web/20261229084946/https://tzel.tezos.com",
+   "date": "2026-12-29"
+  },
+  "https://tzkt.io/": {
+   "snapshot": "https://web.archive.org/web/20261207150413/https://tzkt.io/",
+   "date": "2026-12-07"
+  },
+  "https://upgradespecs.bitcoincashnode.org/": {
+   "snapshot": "https://web.archive.org/web/20260906024620/https://upgradespecs.bitcoincashnode.org/",
+   "date": "2026-09-06"
+  },
+  "https://upgradespecs.bitcoincashnode.org/2025-05-15-upgrade/": {
+   "snapshot": "https://web.archive.org/web/20261207205207/https://upgradespecs.bitcoincashnode.org/2025-05-15-upgrade/",
+   "date": "2026-12-07"
+  },
+  "https://upgradespecs.bitcoincashnode.org/2026-05-15-upgrade/": {
+   "snapshot": "https://web.archive.org/web/20261207205207/https://upgradespecs.bitcoincashnode.org/2026-05-15-upgrade/",
+   "date": "2026-12-07"
+  },
+  "https://viewblock.io/arweave": {
+   "snapshot": "https://web.archive.org/web/20261217020504/https://viewblock.io/arweave",
+   "date": "2026-12-17"
+  },
+  "https://voyager.online/": {
+   "snapshot": "https://web.archive.org/web/20261207101629/https://voyager.online/",
+   "date": "2026-12-07"
+  },
+  "https://voyager.online/class/0x014660ce3739fbde6e33d994cebd6a9fb20e800516b2e1b6c253d4d09baa9ae0": {
+   "snapshot": "https://web.archive.org/web/20261204114805/https://voyager.online/class/0x014660ce3739fbde6e33d994cebd6a9fb20e800516b2e1b6c253d4d09baa9ae0",
+   "date": "2026-12-04"
+  },
+  "https://wavesexplorer.com/": {
+   "snapshot": "https://web.archive.org/web/20261010121448/https://wavesexplorer.com/",
+   "date": "2026-10-10"
+  },
+  "https://web3.foundation/about/": {
+   "snapshot": "https://web.archive.org/web/20261010143147/https://web3.foundation/about/",
+   "date": "2026-10-10"
+  },
+  "https://web3.okx.com/xlayer": {
+   "snapshot": "https://web.archive.org/web/20261223182402/https://web3.okx.com/xlayer",
+   "date": "2026-12-23"
+  },
+  "https://web3.okx.com/xlayer/docs/developer/build-on-xlayer/about-xlayer": {
+   "snapshot": "https://web.archive.org/web/20260527041102/https://web3.okx.com/xlayer/docs/developer/build-on-xlayer/about-xlayer",
+   "date": "2026-05-27"
+  },
+  "https://whatsonchain.com/": {
+   "snapshot": "https://web.archive.org/web/20261128221257/https://whatsonchain.com/",
+   "date": "2026-11-28"
+  },
+  "https://whitechain.io/": {
+   "snapshot": "https://web.archive.org/web/20261123163708/https://whitechain.io/",
+   "date": "2026-11-23"
+  },
+  "https://wiki.kaspa.org/en/tokenomics": {
+   "snapshot": "https://web.archive.org/web/20261203174544/https://wiki.kaspa.org/en/tokenomics",
+   "date": "2026-12-03"
+  },
+  "https://wiki.polkadot.com/general/faq/": {
+   "snapshot": "https://web.archive.org/web/20261023194502/https://wiki.polkadot.com/general/faq/",
+   "date": "2026-10-23"
+  },
+  "https://wiki.polkadot.com/general/getting-started/": {
+   "snapshot": "https://web.archive.org/web/20261020234123/https://wiki.polkadot.com/general/getting-started/",
+   "date": "2026-10-20"
+  },
+  "https://wiki.polkadot.com/learn/learn-DOT/": {
+   "snapshot": "https://web.archive.org/web/20261023233320/https://wiki.polkadot.com/learn/learn-DOT/",
+   "date": "2026-10-23"
+  },
+  "https://wiki.polkadot.com/learn/learn-staking/": {
+   "snapshot": "https://web.archive.org/web/20261021052825/https://wiki.polkadot.com/learn/learn-staking/",
+   "date": "2026-10-21"
+  },
+  "https://wiki.polkadot.network/kusama/kusama-getting-started/": {
+   "snapshot": "https://web.archive.org/web/20250706192147/https://wiki.polkadot.network/kusama/kusama-getting-started/",
+   "date": "2025-07-06"
+  },
+  "https://www.anza.xyz/blog/quantumglow-will-solana%E2%80%99s-performance-survive-quantum-computing": {
+   "snapshot": "https://web.archive.org/web/20261205092634/https://www.anza.xyz/blog/quantumglow-will-solana%E2%80%99s-performance-survive-quantum-computing",
+   "date": "2026-12-05"
+  },
+  "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era": {
+   "snapshot": "https://web.archive.org/web/20261204175811/https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era",
+   "date": "2026-12-04"
+  },
+  "https://www.arc.io/blog/arc-mainnet-goes-live-on-september-16-2026": {
+   "snapshot": "https://web.archive.org/web/20260914101903/https://www.arc.io/blog/arc-mainnet-goes-live-on-september-16-2026",
+   "date": "2026-09-14"
+  },
+  "https://www.arc.io/blog/arcs-quantum-resistant-design-and-roadmap-why-it-matters": {
+   "snapshot": "https://web.archive.org/web/20261204173007/https://www.arc.io/blog/arcs-quantum-resistant-design-and-roadmap-why-it-matters",
+   "date": "2026-12-04"
+  },
+  "https://www.asentum.com": {
+   "snapshot": "https://web.archive.org/web/20261012022523/https://www.asentum.com",
+   "date": "2026-10-12"
+  },
+  "https://www.asentum.com/devlog/secrets-on-chain": {
+   "snapshot": "https://web.archive.org/web/20260807111830/https://www.asentum.com/devlog/secrets-on-chain",
+   "date": "2026-08-07"
+  },
+  "https://www.asentum.com/devlog/the-v1-dev-log": {
+   "snapshot": "https://web.archive.org/web/20260807105323/https://www.asentum.com/devlog/the-v1-dev-log",
+   "date": "2026-08-07"
+  },
+  "https://www.avalanche.com/about": {
+   "snapshot": "https://web.archive.org/web/20261204075448/https://www.avalanche.com/about",
+   "date": "2026-12-04"
+  },
+  "https://www.avalanche.com/about/blog/avalanche-publishes-working-proof-of-concept-post-quantum-signature-verification": {
+   "snapshot": "https://web.archive.org/web/20261221073403/https://www.avalanche.com/about/blog/avalanche-publishes-working-proof-of-concept-post-quantum-signature-verification",
+   "date": "2026-12-21"
+  },
+  "https://www.avalanche.com/about/blog/introducing-quill-quantum-resistance-on-avalanche": {
+   "snapshot": "https://web.archive.org/web/20261223203157/https://www.avalanche.com/about/blog/introducing-quill-quantum-resistance-on-avalanche",
+   "date": "2026-12-23"
+  },
+  "https://www.bittensor.com/about": {
+   "snapshot": "https://web.archive.org/web/20261121230102/https://www.bittensor.com/about",
+   "date": "2026-11-21"
+  },
+  "https://www.bittensor.com/docs/concepts/chain-consensus": {
+   "snapshot": "https://web.archive.org/web/20261204114912/https://www.bittensor.com/docs/concepts/chain-consensus",
+   "date": "2026-12-04"
+  },
+  "https://www.bittensor.com/docs/guides/post-quantum": {
+   "snapshot": "https://web.archive.org/web/20261222024402/https://www.bittensor.com/docs/guides/post-quantum",
+   "date": "2026-12-22"
+  },
+  "https://www.bittorrent.com/btt/buyback-burn/": {
+   "snapshot": "https://web.archive.org/web/20261017101912/https://www.bittorrent.com/btt/buyback-burn/",
+   "date": "2026-10-17"
+  },
+  "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security": {
+   "snapshot": "https://web.archive.org/web/20261221073404/https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
+   "date": "2026-12-21"
+  },
+  "https://www.bnbchain.org/en/blog/bsc-post-quantum-cryptography-migration-report": {
+   "snapshot": "https://web.archive.org/web/20261204174132/https://www.bnbchain.org/en/blog/bsc-post-quantum-cryptography-migration-report",
+   "date": "2026-12-04"
+  },
+  "https://www.bnbchain.org/en/what-is-bnb": {
+   "snapshot": "https://web.archive.org/web/20261221011937/https://www.bnbchain.org/en/what-is-bnb",
+   "date": "2026-12-21"
+  },
+  "https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261203_Umstieg_quantensichere_Kryptografie.html": {
+   "snapshot": "https://web.archive.org/web/20261222161715/https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261203_Umstieg_quantensichere_Kryptografie.html",
+   "date": "2026-12-22"
+  },
+  "https://www.bsi.bund.de/EN/Service-Navi/Presse/Pressemitteilungen/Presse2024/241127_Post-Quantum_Cryptography.html": {
+   "snapshot": "https://web.archive.org/web/20261020022041/https://www.bsi.bund.de/EN/Service-Navi/Presse/Pressemitteilungen/Presse2024/241127_Post-Quantum_Cryptography.html",
+   "date": "2026-10-20"
+  },
+  "https://www.canton.network/": {
+   "snapshot": "https://web.archive.org/web/20261220022541/https://www.canton.network/",
+   "date": "2026-12-20"
+  },
+  "https://www.canton.network/hubfs/Canton%20Network%20Files/whitepapers/Canton%20Coin%20%20-%20MiCA%20Whitepaper.pdf": {
+   "snapshot": "https://web.archive.org/web/20261123181804/https://www.canton.network/hubfs/Canton%20Network%20Files/whitepapers/Canton%20Coin%20%20-%20MiCA%20Whitepaper.pdf",
+   "date": "2026-11-23"
+  },
+  "https://www.casper.network/news/manifest": {
+   "snapshot": "https://web.archive.org/web/20261011080110/https://www.casper.network/news/manifest",
+   "date": "2026-10-11"
+  },
+  "https://www.category.xyz/team": {
+   "snapshot": "https://web.archive.org/web/20261209110719/https://www.category.xyz/team",
+   "date": "2026-12-09"
+  },
+  "https://www.circle.com/blog/circles-post-quantum-readiness-targets": {
+   "snapshot": "https://web.archive.org/web/20261222105924/https://www.circle.com/blog/circles-post-quantum-readiness-targets",
+   "date": "2026-12-22"
+  },
+  "https://www.circle.com/blog/preparing-blockchains-for-q-day": {
+   "snapshot": "https://web.archive.org/web/20261204174937/https://www.circle.com/blog/preparing-blockchains-for-q-day",
+   "date": "2026-12-04"
+  },
+  "https://www.circle.com/pressroom/circle-launches-arc-mainnet-an-economic-operating-system-for-the-internet": {
+   "snapshot": "https://web.archive.org/web/20261204174923/https://www.circle.com/pressroom/circle-launches-arc-mainnet-an-economic-operating-system-for-the-internet",
+   "date": "2026-12-04"
+  },
+  "https://www.cisa.gov/resources-tools/resources/product-categories-technologies-use-post-quantum-cryptography-standards": {
+   "snapshot": "https://web.archive.org/web/20261206014248/https://www.cisa.gov/resources-tools/resources/product-categories-technologies-use-post-quantum-cryptography-standards",
+   "date": "2026-12-06"
+  },
+  "https://www.coingecko.com/en/coins/lmeow-2": {
+   "snapshot": "https://web.archive.org/web/20251015044040/https://www.coingecko.com/en/coins/lmeow-2",
+   "date": "2025-10-15"
+  },
+  "https://www.coingecko.com/en/coins/nervos-network": {
+   "snapshot": "https://web.archive.org/web/20261220072428/https://www.coingecko.com/en/coins/nervos-network",
+   "date": "2026-12-20"
+  },
+  "https://www.coingecko.com/en/coins/rain": {
+   "snapshot": "https://web.archive.org/web/20261203174532/https://www.coingecko.com/en/coins/rain",
+   "date": "2026-12-03"
+  },
+  "https://www.congress.gov/117/plaws/publ260/PLAW-117publ260.pdf": {
+   "snapshot": "https://web.archive.org/web/20261120011118/https://www.congress.gov/117/plaws/publ260/PLAW-117publ260.pdf",
+   "date": "2026-11-20"
+  },
+  "https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001": {
+   "snapshot": "https://web.archive.org/web/20261211153059/https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001",
+   "date": "2026-12-11"
+  },
+  "https://www.cyber.gov.au/ism/latest/guidelines-for-cryptography": {
+   "snapshot": "https://web.archive.org/web/20261204095458/https://www.cyber.gov.au/ism/latest/guidelines-for-cryptography",
+   "date": "2026-12-04"
+  },
+  "https://www.cyber.gov.au/publication/planning-for-post-quantum-cryptography": {
+   "snapshot": "https://web.archive.org/web/20261211153059/https://www.cyber.gov.au/publication/planning-for-post-quantum-cryptography",
+   "date": "2026-12-11"
+  },
+  "https://www.dash.org/blog/dash-post-quantum-cryptography/": {
+   "snapshot": "https://web.archive.org/web/20261221073405/https://www.dash.org/blog/dash-post-quantum-cryptography/",
+   "date": "2026-12-21"
+  },
+  "https://www.digibyte.org/": {
+   "snapshot": "https://web.archive.org/web/20261105003203/https://www.digibyte.org/",
+   "date": "2026-11-05"
+  },
+  "https://www.dilithion.org/wallet.html?mode=light": {
+   "snapshot": "https://web.archive.org/web/20261106203108/https://www.dilithion.org/wallet.html?mode=light",
+   "date": "2026-11-06"
+  },
+  "https://www.dlnews.com/articles/defi/dogecoin-developers-prepare-for-quantum-threat/": {
+   "snapshot": "https://web.archive.org/web/20261214091321/https://www.dlnews.com/articles/defi/dogecoin-developers-prepare-for-quantum-threat/",
+   "date": "2026-12-14"
+  },
+  "https://www.dst.gov.in/static/uploads/2026/07/dba5f97fa8f4c8db5ef668306548a470.pdf": {
+   "snapshot": "https://web.archive.org/web/20261220221356/https://www.dst.gov.in/static/uploads/2026/07/dba5f97fa8f4c8db5ef668306548a470.pdf",
+   "date": "2026-12-20"
+  },
+  "https://www.federalreserve.gov/econres/feds/harvest-now-decrypt-later-examining-post-quantum-cryptography-and-the-data-privacy-risks-for-distributed-ledger-networks.htm": {
+   "snapshot": "https://web.archive.org/web/20261204095457/https://www.federalreserve.gov/econres/feds/harvest-now-decrypt-later-examining-post-quantum-cryptography-and-the-data-privacy-risks-for-distributed-ledger-networks.htm",
+   "date": "2026-12-04"
+  },
+  "https://www.fireblocks.com/blog/shipovnik-signature-forgery-discovered": {
+   "snapshot": "https://web.archive.org/web/20261115060732/https://www.fireblocks.com/blog/shipovnik-signature-forgery-discovered",
+   "date": "2026-11-15"
+  },
+  "https://www.gatechain.io/": {
+   "snapshot": "https://web.archive.org/web/20260913172749/https://www.gatechain.io/",
+   "date": "2026-09-13"
+  },
+  "https://www.gatechain.io/docs/GateLayer/Introduction/": {
+   "snapshot": "https://web.archive.org/web/20261203154229/https://www.gatechain.io/docs/GateLayer/Introduction/",
+   "date": "2026-12-03"
+  },
+  "https://www.gatescan.org/gatelayer": {
+   "snapshot": "https://web.archive.org/web/20261219114734/https://www.gatescan.org/gatelayer",
+   "date": "2026-12-19"
+  },
+  "https://www.getmonero.org/resources/about/": {
+   "snapshot": "https://web.archive.org/web/20261218212124/https://www.getmonero.org/resources/about/",
+   "date": "2026-12-18"
+  },
+  "https://www.getmonero.org/resources/moneropedia/randomx.html": {
+   "snapshot": "https://web.archive.org/web/20261203153950/https://www.getmonero.org/resources/moneropedia/randomx.html",
+   "date": "2026-12-03"
+  },
+  "https://www.getmonero.org/resources/moneropedia/tail-emission.html": {
+   "snapshot": "https://web.archive.org/web/20261220124942/https://www.getmonero.org/resources/moneropedia/tail-emission.html",
+   "date": "2026-12-20"
+  },
+  "https://www.gnosis.io/blog/building-one-ethereum-at-gnosis-chain": {
+   "snapshot": "https://web.archive.org/web/20261221073419/https://www.gnosis.io/blog/building-one-ethereum-at-gnosis-chain",
+   "date": "2026-12-21"
+  },
+  "https://www.halborn.com/audits/qrl-quantum-resistant-ledger/qrl-quantum-resistant-ledger-37d3f1": {
+   "snapshot": "https://web.archive.org/web/20260711145209/https://www.halborn.com/audits/qrl-quantum-resistant-ledger/qrl-quantum-resistant-ledger-37d3f1",
+   "date": "2026-07-11"
+  },
+  "https://www.halborn.com/audits/soqucoin/soqucoin-blockchain-node-a4f1f7": {
+   "snapshot": "https://web.archive.org/web/20260520141109/https://www.halborn.com/audits/soqucoin/soqucoin-blockchain-node-a4f1f7",
+   "date": "2026-05-20"
+  },
+  "https://www.iog.io/news/cardano-vision-2026-the-research-program-securing-cardano": {
+   "snapshot": "https://web.archive.org/web/20261204175630/https://www.iog.io/news/cardano-vision-2026-the-research-program-securing-cardano",
+   "date": "2026-12-04"
+  },
+  "https://www.kcs.foundation/kcs-whitepaper.pdf": {
+   "snapshot": "https://web.archive.org/web/20261123001419/https://www.kcs.foundation/kcs-whitepaper.pdf",
+   "date": "2026-11-23"
+  },
+  "https://www.manilatimes.net/2026/07/04/tmt-newswire/globenewswire/blockchains-first-fully-post-quantum-transaction-just-settled-on-mainnet-here-is-the-hash/2378423": {
+   "snapshot": "https://web.archive.org/web/20261205154422/https://www.manilatimes.net/2026/07/04/tmt-newswire/globenewswire/blockchains-first-fully-post-quantum-transaction-just-settled-on-mainnet-here-is-the-hash/2378423",
+   "date": "2026-12-05"
+  },
+  "https://www.mintscan.io/akash": {
+   "snapshot": "https://web.archive.org/web/20260824015628/https://www.mintscan.io/akash",
+   "date": "2026-08-24"
+  },
+  "https://www.mintscan.io/cosmos": {
+   "snapshot": "https://web.archive.org/web/20261218002911/https://www.mintscan.io/cosmos",
+   "date": "2026-12-18"
+  },
+  "https://www.mintscan.io/fetchai": {
+   "snapshot": "https://web.archive.org/web/20261209045611/https://www.mintscan.io/fetchai",
+   "date": "2026-12-09"
+  },
+  "https://www.mintscan.io/xion": {
+   "snapshot": "https://web.archive.org/web/20261204062907/https://www.mintscan.io/xion",
+   "date": "2026-12-04"
+  },
+  "https://www.monad.xyz/": {
+   "snapshot": "https://web.archive.org/web/20261121145552/https://www.monad.xyz/",
+   "date": "2026-11-21"
+  },
+  "https://www.naox.org/": {
+   "snapshot": "https://web.archive.org/web/20231111032524/https://www.naox.org/",
+   "date": "2023-11-11"
+  },
+  "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines": {
+   "snapshot": "https://web.archive.org/web/20261228115443/https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+   "date": "2026-12-28"
+  },
+  "https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography": {
+   "snapshot": "https://web.archive.org/web/20261218092746/https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography",
+   "date": "2026-12-18"
+  },
+  "https://www.near.org/blog/introducing-top-level-accounts-and-recovery-keys-on-near": {
+   "snapshot": "https://web.archive.org/web/20261029003933/https://www.near.org/blog/introducing-top-level-accounts-and-recovery-keys-on-near",
+   "date": "2026-10-29"
+  },
+  "https://www.near.org/blog/making-near-protocol-post-quantum-safe": {
+   "snapshot": "https://web.archive.org/web/20261105153418/https://www.near.org/blog/making-near-protocol-post-quantum-safe",
+   "date": "2026-11-05"
+  },
+  "https://www.near.org/blog/near-mainnet-is-now-community-operated": {
+   "snapshot": "https://web.archive.org/web/20260306173926/https://www.near.org/blog/near-mainnet-is-now-community-operated",
+   "date": "2026-03-06"
+  },
+  "https://www.near.org/blog/near-quantum-safe-roadmap": {
+   "snapshot": "https://web.archive.org/web/20261221073358/https://www.near.org/blog/near-quantum-safe-roadmap",
+   "date": "2026-12-21"
+  },
+  "https://www.nervos.org/": {
+   "snapshot": "https://web.archive.org/web/20261220072428/https://www.nervos.org/",
+   "date": "2026-12-20"
+  },
+  "https://www.nimiq.com/": {
+   "snapshot": "https://web.archive.org/web/20261008154636/https://www.nimiq.com/",
+   "date": "2026-10-08"
+  },
+  "https://www.nimiq.com/blog/nimiq-proof-of-stake-is-now-live/": {
+   "snapshot": "https://web.archive.org/web/20260812183436/https://www.nimiq.com/blog/nimiq-proof-of-stake-is-now-live/",
+   "date": "2026-08-12"
+  },
+  "https://www.nimiq.com/blog/nimiq-road-to-quantum-resistance-2/": {
+   "snapshot": "https://web.archive.org/web/20260722042028/https://www.nimiq.com/blog/nimiq-road-to-quantum-resistance-2/",
+   "date": "2026-07-22"
+  },
+  "https://www.nimiq.com/blog/nimiq-road-to-quantum-resistance-3": {
+   "snapshot": "https://web.archive.org/web/20260722052349/https://www.nimiq.com/blog/nimiq-road-to-quantum-resistance-3",
+   "date": "2026-07-22"
+  },
+  "https://www.nimiq.com/roadmap/": {
+   "snapshot": "https://web.archive.org/web/20260602081808/https://www.nimiq.com/roadmap/",
+   "date": "2026-06-02"
+  },
+  "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards": {
+   "snapshot": "https://web.archive.org/web/20261223165534/https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards",
+   "date": "2026-12-23"
+  },
+  "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security": {
+   "snapshot": "https://web.archive.org/web/20261221145511/https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security",
+   "date": "2026-12-21"
+  },
+  "https://www.nsa.gov/Cybersecurity/Post-Quantum-Cryptography-Resource-Hub/Article-Display/Article/4616296/post-quantum-cryptography-a-digital-armor/": {
+   "snapshot": "https://web.archive.org/web/20261204095458/https://www.nsa.gov/Cybersecurity/Post-Quantum-Cryptography-Resource-Hub/Article-Display/Article/4616296/post-quantum-cryptography-a-digital-armor/",
+   "date": "2026-12-04"
+  },
+  "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/3148990/nsa-releases-future-quantum-resistant-qr-algorithm-requirements-for-national-se/": {
+   "snapshot": "https://web.archive.org/web/20261212124302/https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/3148990/nsa-releases-future-quantum-resistant-qr-algorithm-requirements-for-national-se/",
+   "date": "2026-12-12"
+  },
+  "https://www.oklink.com/x-layer": {
+   "snapshot": "https://web.archive.org/web/20260521214025/https://www.oklink.com/x-layer",
+   "date": "2026-05-21"
+  },
+  "https://www.okx.com/en-us/help/announcement-on-the-pp-upgrade-of-x-layer-and-optimisation-of-the-okb-gas": {
+   "snapshot": "https://web.archive.org/web/20261203174535/https://www.okx.com/en-us/help/announcement-on-the-pp-upgrade-of-x-layer-and-optimisation-of-the-okb-gas",
+   "date": "2026-12-03"
+  },
+  "https://www.pieverse.io/whitepaper": {
+   "snapshot": "https://web.archive.org/web/20261219091330/https://www.pieverse.io/whitepaper",
+   "date": "2026-12-19"
+  },
+  "https://www.plasma.org/docs/get-started/xpl/mica-whitepaper": {
+   "snapshot": "https://web.archive.org/web/20261011152430/https://www.plasma.org/docs/get-started/xpl/mica-whitepaper",
+   "date": "2026-10-11"
+  },
+  "https://www.plasma.org/docs/get-started/xpl/tokenomics": {
+   "snapshot": "https://web.archive.org/web/20261224065747/https://www.plasma.org/docs/get-started/xpl/tokenomics",
+   "date": "2026-12-24"
+  },
+  "https://www.pqabelian.io/blog/qday-building-the-bridge-to-a-post-quantum-future": {
+   "snapshot": "https://web.archive.org/web/20260818113801/https://www.pqabelian.io/blog/qday-building-the-bridge-to-a-post-quantum-future",
+   "date": "2026-08-18"
+  },
+  "https://www.pqabelian.io/milestones": {
+   "snapshot": "https://web.archive.org/web/20261015195930/https://www.pqabelian.io/milestones",
+   "date": "2026-10-15"
+  },
+  "https://www.quantus.com/": {
+   "snapshot": "https://web.archive.org/web/20261223052840/https://www.quantus.com/",
+   "date": "2026-12-23"
+  },
+  "https://www.quantus.com/blog/weekly-update-11-28-2026/": {
+   "snapshot": "https://web.archive.org/web/20261207200340/https://www.quantus.com/blog/weekly-update-11-28-2026/",
+   "date": "2026-12-07"
+  },
+  "https://www.quantus.com/whitepaper/": {
+   "snapshot": "https://web.archive.org/web/20261208203059/https://www.quantus.com/whitepaper/",
+   "date": "2026-12-08"
+  },
+  "https://www.sei.io/": {
+   "snapshot": "https://web.archive.org/web/20261210160902/https://www.sei.io/",
+   "date": "2026-12-10"
+  },
+  "https://www.soniclabs.com/blog/sonics-post-quantum-roadmap-what-changes-and-when/": {
+   "snapshot": "https://web.archive.org/web/20261219091133/https://www.soniclabs.com/blog/sonics-post-quantum-roadmap-what-changes-and-when/",
+   "date": "2026-12-19"
+  },
+  "https://www.starknet.io/blog/starknet-alpha-now-on-mainnet/": {
+   "snapshot": "https://web.archive.org/web/20261206172042/https://www.starknet.io/blog/starknet-alpha-now-on-mainnet/",
+   "date": "2026-12-06"
+  },
+  "https://www.starknet.io/l1": {
+   "snapshot": "https://web.archive.org/web/20261223173220/https://www.starknet.io/l1",
+   "date": "2026-12-23"
+  },
+  "https://www.sui.io/about": {
+   "snapshot": "https://web.archive.org/web/20261122014824/https://www.sui.io/about",
+   "date": "2026-11-22"
+  },
+  "https://www.sui.io/blog/making-sui-quantum-ready": {
+   "snapshot": "https://web.archive.org/web/20261205113219/https://www.sui.io/blog/making-sui-quantum-ready",
+   "date": "2026-12-05"
+  },
+  "https://www.sui.io/blog/post-quantum-signatures-mainnet": {
+   "snapshot": "https://web.archive.org/web/20261219160153/https://www.sui.io/blog/post-quantum-signatures-mainnet",
+   "date": "2026-12-19"
+  },
+  "https://www.sui.io/post-quantum": {
+   "snapshot": "https://web.archive.org/web/20261224124757/https://www.sui.io/post-quantum",
+   "date": "2026-12-24"
+  },
+  "https://www.theqrl.org/": {
+   "snapshot": "https://web.archive.org/web/20261211023543/https://www.theqrl.org/",
+   "date": "2026-12-11"
+  },
+  "https://www.theqrl.org/2/": {
+   "snapshot": "https://web.archive.org/web/20261223115249/https://www.theqrl.org/2/",
+   "date": "2026-12-23"
+  },
+  "https://www.theqrl.org/blog/last-month-at-qrl-november-2022/": {
+   "snapshot": "https://web.archive.org/web/20260611191107/https://www.theqrl.org/blog/last-month-at-qrl-november-2022/",
+   "date": "2026-06-11"
+  },
+  "https://www.theqrl.org/blog/qrl-20-release-candidate-rc1-imminent/": {
+   "snapshot": "https://web.archive.org/web/20261207212458/https://www.theqrl.org/blog/qrl-20-release-candidate-rc1-imminent/",
+   "date": "2026-12-07"
+  },
+  "https://www.theqrl.org/press/halborn-audit-validates-qrls-postquantum-cryptography-library/": {
+   "snapshot": "https://web.archive.org/web/20260712150338/https://www.theqrl.org/press/halborn-audit-validates-qrls-postquantum-cryptography-library/",
+   "date": "2026-07-12"
+  },
+  "https://www.theqrl.org/press/qrl-announces-trail-of-bits-publication-of-security-assessment-of-its-cryptographic-heart-with-all-findings-resolved/": {
+   "snapshot": "https://web.archive.org/web/20260809162712/https://www.theqrl.org/press/qrl-announces-trail-of-bits-publication-of-security-assessment-of-its-cryptographic-heart-with-all-findings-resolved/",
+   "date": "2026-08-09"
+  },
+  "https://www.theqrl.org/press/qrl-backs-university-of-manchester-cryptographers-to-strengthen-post-quantum-signature-infrastructure/": {
+   "snapshot": "https://web.archive.org/web/20261015204107/https://www.theqrl.org/press/qrl-backs-university-of-manchester-cryptographers-to-strengthen-post-quantum-signature-infrastructure/",
+   "date": "2026-10-15"
+  },
+  "https://www.tradingview.com/news/chainwire:8e885a9bd094b:0-beldex-research-labs-advances-zero-knowledge-age-verification-for-digital-identity-systems/": {
+   "snapshot": "https://web.archive.org/web/20260605221457/https://www.tradingview.com/news/chainwire:8e885a9bd094b:0-beldex-research-labs-advances-zero-knowledge-age-verification-for-digital-identity-systems/",
+   "date": "2026-06-05"
+  },
+  "https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/": {
+   "snapshot": "https://web.archive.org/web/20261222133157/https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/",
+   "date": "2026-12-22"
+  },
+  "https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf": {
+   "snapshot": "https://web.archive.org/web/20261206215804/https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf",
+   "date": "2026-12-06"
+  },
+  "https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf": {
+   "snapshot": "https://web.archive.org/web/20261206105647/https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf",
+   "date": "2026-12-06"
+  },
+  "https://xcoinproject.com/whitepaper": {
+   "snapshot": "https://web.archive.org/web/20261203154018/https://xcoinproject.com/whitepaper",
+   "date": "2026-12-03"
+  },
+  "https://xdc.network/labs/quantum-roadmap/": {
+   "snapshot": "https://web.archive.org/web/20261215002128/https://xdc.network/labs/quantum-roadmap/",
+   "date": "2026-12-15"
+  },
+  "https://xdc.network/quantum-roadmap": {
+   "snapshot": "https://web.archive.org/web/20260718152635/https://xdc.network/quantum-roadmap",
+   "date": "2026-07-18"
+  },
+  "https://xdc.network/quantum/": {
+   "snapshot": "https://web.archive.org/web/20260718144517/https://xdc.network/quantum/",
+   "date": "2026-07-18"
+  },
+  "https://xdc.org/": {
+   "snapshot": "https://web.archive.org/web/20261118201639/https://xdc.org/",
+   "date": "2026-11-18"
+  },
+  "https://xdcscan.com/": {
+   "snapshot": "https://web.archive.org/web/20261219080859/https://xdcscan.com/",
+   "date": "2026-12-19"
+  },
+  "https://xinfin.org/docs/xdc-mica-whitepaper.pdf": {
+   "snapshot": "https://web.archive.org/web/20261119064244/https://xinfin.org/docs/xdc-mica-whitepaper.pdf",
+   "date": "2026-11-19"
+  },
+  "https://xmrchain.net/": {
+   "snapshot": "https://web.archive.org/web/20261208001905/https://xmrchain.net/",
+   "date": "2026-12-08"
+  },
+  "https://xrpl.org/about/history": {
+   "snapshot": "https://web.archive.org/web/20261218235915/https://xrpl.org/about/history",
+   "date": "2026-12-18"
+  },
+  "https://xrpl.org/docs/concepts/accounts/cryptographic-keys": {
+   "snapshot": "https://web.archive.org/web/20261221073413/https://xrpl.org/docs/concepts/accounts/cryptographic-keys",
+   "date": "2026-12-21"
+  },
+  "https://xrpl.org/docs/concepts/consensus-protocol": {
+   "snapshot": "https://web.archive.org/web/20261223022150/https://xrpl.org/docs/concepts/consensus-protocol",
+   "date": "2026-12-23"
+  },
+  "https://xrpl.org/docs/concepts/transactions/transaction-cost": {
+   "snapshot": "https://web.archive.org/web/20261223022150/https://xrpl.org/docs/concepts/transactions/transaction-cost",
+   "date": "2026-12-23"
+  },
+  "https://xrpl.org/docs/introduction/what-is-xrp": {
+   "snapshot": "https://web.archive.org/web/20261205170103/https://xrpl.org/docs/introduction/what-is-xrp",
+   "date": "2026-12-05"
+  },
+  "https://xrplcluster.com": {
+   "snapshot": "https://web.archive.org/web/20261221175548/https://xrplcluster.com",
+   "date": "2026-12-21"
+  },
+  "https://z.cash/about/": {
+   "snapshot": "https://web.archive.org/web/20190502123919/https://z.cash/about/",
+   "date": "2019-05-02"
+  },
+  "https://z.cash/learn/what-is-zcash/": {
+   "snapshot": "https://web.archive.org/web/20261223221551/https://z.cash/learn/what-is-zcash/",
+   "date": "2026-12-23"
+  },
+  "https://zano.org/": {
+   "snapshot": "https://web.archive.org/web/20261019200920/https://zano.org/",
+   "date": "2026-10-19"
+  },
+  "https://zcashexplorer.app/": {
+   "snapshot": "https://web.archive.org/web/20260823090802/https://zcashexplorer.app/",
+   "date": "2026-08-23"
+  },
+  "https://zips.z.cash/zip-0274": {
+   "snapshot": "https://web.archive.org/web/20261215123638/https://zips.z.cash/zip-0274",
+   "date": "2026-12-15"
+  },
+  "https://zips.z.cash/zip-0316": {
+   "snapshot": "https://web.archive.org/web/20261129185332/https://zips.z.cash/zip-0316",
+   "date": "2026-11-29"
   }
  },
  "tried": {
-  "https://129-221-199-191.sslip.io/rest/cosmos/base/tendermint/v1beta1/blocks/1": "2026-12-10",
-  "https://129-221-199-191.sslip.io/rest/cosmos/tx/v1beta1/txs/B81864953E55AC0509392AE78D1D3291D4292F90DC42765B0673030B2D0B2891": "2026-12-10",
-  "https://129-221-199-191.sslip.io/rest/cosmos/tx/v1beta1/txs/C69DB036A01214F6859D8B926F7D687540A0A0F8680DC507F2ED9D496B4F7A04": "2026-12-10",
-  "https://aere.network/press-release-consensus-without-ecdsa.html": "2026-12-27",
-  "https://aere.network/roadmap": "2026-12-27",
-  "https://algorand.co/blog/algorand-new-era-post-quantum-security-for-the-entire-digital-economy": "2026-12-24",
-  "https://algorand.co/blog/is-q-day-the-new-y2k": "2026-12-24",
-  "https://algorand.co/blog/pq-matters-december-2026": "2026-12-16",
-  "https://archive.testnet.aptoslabs.com/v1/blocks/by_version/862297618": "2026-12-26",
-  "https://archive.testnet.aptoslabs.com/v1/blocks/by_version/862330278": "2026-12-26",
-  "https://aztec.network/blog/announcing-the-alpha-network": "2026-12-19",
-  "https://aztec.network/blog/aztec-moving-to-a-zkvm": "2026-12-24",
-  "https://aztec.network/blog/post-quantum-aztec-running-internally": "2026-12-23",
-  "https://beldex.io/blog/can-quantum-computers-break-beldex": "2026-12-25",
-  "https://beldex.io/roadmap": "2026-12-25",
-  "https://bitcoincashresearch.org/t/2732": "2026-12-23",
-  "https://bitcoincashresearch.org/t/2745": "2026-12-25",
-  "https://bitcoincashresearch.org/t/2745/7": "2026-12-25",
-  "https://bitcoincashresearch.org/t/2823": "2026-12-23",
-  "https://blockbook.pearlresearch.ai/tx/1fc2168472af90dfbcd9cd6392b914c40150ce5eedaefa5d0bd60a02fbaa2b53": "2026-12-09",
-  "https://blog.celestia.org/celestias-transition-to-post-quantum-cryptography/": "2026-12-23",
-  "https://blog.frostbit.io/posts/pq1-post-quantum-addresses-without-breaking-0x/": "2026-12-29",
-  "https://blog.iota.org/iota-looking-ahead-2027/": "2026-12-16",
-  "https://blog.kaia.io/how-kaia-becomes-post-quantum-ready-by-q1-2027/": "2026-12-23",
-  "https://blog.thorchain.org/soda-labs-on-thorchains-real-crypto-risk-and-its-post-quantum-path": "2026-12-23",
-  "https://blog.zano.org/zano-monthly-project-update-24-september-october-2026/": "2026-12-24",
-  "https://blog.zano.org/zanos-post-quantum-plan/": "2026-12-25",
-  "https://blog.zano.org/zanos-post-quantum-roadmap/": "2026-12-24",
-  "https://bscscan.com/token/0x444045b0ee1ee319a660a5e3d604ca0ffa35acaa": "2026-12-30",
-  "https://bsvassociation.org/news-and-insights/post-quantum-roadmap/": "2026-12-23",
-  "https://btxscan.io/block/1": "2026-12-24",
-  "https://canton.foundation/accelerating-canton-networks-post-quantum-roadmap-ml-dsa-activation-in-december-2026/": "2026-12-16",
-  "https://cc.ethereumclassic.org/calls/65": "2026-12-29",
-  "https://cellframe.medium.com/ama-with-dmitry-gerasimov-february-26-2026-5816917a7f7e": "2026-12-29",
-  "https://chromewebstore.google.com/detail/retium-wallet/hmhfghjamdacmjiphpkamkdoegpnbbfe": "2026-12-27",
-  "https://classix.dev/pqetc-pathway-proposal": "2026-12-16",
-  "https://committees.docs.intersectmbo.org/intersect-technical-steering-committee/meeting-minutes/2026-tsc-meeting-minutes/meeting-minutes-december-16-2026": "2026-12-25",
-  "https://community.pqabelian.io/en/learn/abel-tokenomics": "2026-12-25",
-  "https://community.pqabelian.io/en/learn/cryptographic-agility": "2026-12-25",
-  "https://community.pqabelian.io/en/learn/post-quantum-cryptography.md": "2026-12-26",
-  "https://community.starknet.io/t/starknet-l1-code-is-now-public/116538": "2026-12-23",
-  "https://community.starknet.io/t/starknet-l1-consensus-and-finality-discussion-and-governance-poll/116585": "2026-12-23",
-  "https://cosmos.network/blog/preparing-cosmos-stack-for-post-quantum-keys": "2026-12-26",
-  "https://cronos-pos.org/explorer/proposal/38": "2026-12-25",
-  "https://crypto-economy.com/okxs-x-layer-brings-quantum-proof-signatures-to-mainnet/": "2026-12-26",
-  "https://delvingbitcoin.org/t/2158": "2026-12-09",
-  "https://developers.stellar.org/docs/build/quantum-readiness/choosing-a-setup": "2026-12-27",
-  "https://developers.stellar.org/docs/networks/audits/stellar-core": "2026-12-25",
   "https://discord.com/channels/799672011265015819/830075335084474390/1587718113036738571": "2026-12-30",
   "https://discord.com/channels/799672011265015819/830075335084474390/1587756142036131851": "2026-12-30",
-  "https://discourse.luncgoblins.com/t/486": "2026-12-23",
-  "https://discourse.luncgoblins.com/t/640": "2026-12-23",
-  "https://discrete.cash/": "2026-12-09",
-  "https://docs.arc.io/arc/concepts/post-quantum-security": "2026-12-25",
-  "https://docs.bnbchain.org/announce/hooke-bsc/": "2026-12-26",
-  "https://docs.bnbchain.org/newl1/core-concepts/post-quantum-accounts/": "2026-12-23",
-  "https://docs.bnbchain.org/newl1/get-started/network-info/": "2026-12-23",
-  "https://docs.canton.network/global-synchronizer/release-notes/canton-releases/3-7-7": "2026-12-16",
-  "https://docs.decred.org/advanced/issuance/": "2026-12-30",
-  "https://docs.iceroot.com/network/status/#announcements": "2026-12-29",
-  "https://docs.kaia.io/llms.txt": "2026-12-09",
-  "https://docs.memecore.com/memecore/token/usdm.md": "2026-12-31",
-  "https://docs.minaprotocol.com/llms-full.txt": "2026-12-31",
-  "https://docs.minima.global/docs/run-a-node/minima-core": "2026-12-27",
-  "https://docs.monad.xyz": "2026-12-09",
-  "https://docs.monad.xyz/developer-essentials/post-quantum": "2026-12-27",
-  "https://docs.plasma.to/docs/plasma-chain/overview/chain-overview": "2026-12-23",
   "https://docs.qanplatform.com/testnet/validation": "2026-12-31",
-  "https://docs.retium.org/developers/changelog": "2026-12-27",
-  "https://docs.stable.xyz/en/reference/mainnet-information": "2026-12-09",
-  "https://docs.stable.xyz/en/reference/tokenomics": "2026-12-09",
-  "https://docs.sui.io/develop/transactions/transaction-auth/post-quantum-signatures": "2026-12-27",
-  "https://docs.syscoin.org/docs/architecture/post-quantum": "2026-12-27",
-  "https://docs.tempo.xyz/docs/concepts/fees": "2026-12-27",
-  "https://docs.thetatoken.org/llms.txt": "2026-12-09",
-  "https://docs.waves.tech/en/ecosystem/waves-explorer/account-balance-top-up-in-the-test-network": "2026-12-28",
-  "https://eips.ethereum.org/EIPS/eip-8425": "2026-12-28",
-  "https://eprint.iacr.org/2025/1893": "2026-12-28",
-  "https://etc.blockscout.com/tx/0x120ca292224e17de96101e2ff3f34966a9e601001cc2519a73219bbbf055c4ad": "2026-12-11",
-  "https://ethereum-magicians.org/t/post-quantum-pq-interop-28-february-25-2026/27768": "2026-12-28",
   "https://exchange.qbitx.org/base": "2026-12-29",
-  "https://explorer.lmeow.org/explorer/tx/71a3c6951afa3e5c654cccacffa1eae91c38e48397bcb7ea04da6d208ee49ee2": "2026-12-28",
   "https://explorer.nexa.org/qc-resilience": "2026-12-28",
   "https://explorer.pqabelian.io/block/300000": "2026-12-28",
   "https://explorer.qbitx.org/block/1": "2026-12-29",
   "https://explorer.qbitx.org/block/230000": "2026-12-11",
   "https://explorer.qbitx.org/block/238938": "2026-12-11",
   "https://explorer.qbitx.org/tx/d069b871a4776aac685ef666b250a5d6bc03cdb928e687014432f0be87cae34f": "2026-12-29",
-  "https://explorer.qbxchain.org/records": "2026-12-20",
-  "https://filecoin.io/blog/filecoins-plan-for-quantum-safety": "2026-12-17",
-  "https://finviz.com/news/432008/figure-provenance-blockchain-publish-post-quantum-migration-plan": "2026-12-28",
-  "https://firo.org/about/roadmap/": "2026-12-28",
   "https://flare.network/news/flares-path-to-post-quantum": "2026-12-17",
   "https://fnet-api.4160.nodely.dev/v2/blocks/27796324": "2026-12-28",
   "https://forum.conflux.fun/t/24813": "2026-12-24",
   "https://forum.cosmos.network/t/17721": "2026-12-19",
-  "https://forum.firo.org/t/firo-post-quantum/2935/15": "2026-12-28",
   "https://forum.firo.org/t/firo-s-future-private-digital-money-in-a-post-quantum-world/4260/12": "2026-12-28",
-  "https://forum.firo.org/t/post-quantum-and-ecc-updates-requiring-community-feedback/4597": "2026-12-28",
   "https://forum.gnosis.io/t/12894": "2026-12-28",
-  "https://forum.nimiq.community/c/nimiq-protocol-roadmap/quantum-resistance/56": "2026-12-20",
-  "https://forum.nimiq.community/t/intro-to-the-nimiq-protocol-roadmap/2628": "2026-12-20",
   "https://forum.polkadot.network/t/13232": "2026-12-29",
   "https://forum.polkadot.network/t/19829": "2026-12-29",
   "https://forum.tezosagora.org/t/7287": "2026-12-17",
-  "https://git.aere.network/aere-network/aere-research/src/commit/521033258f9292fc7128b11ff42e662de253df00/aips/AIP-22.md": "2026-12-19",
   "https://github.com/AztecProtocol/aztec-packages/blob/e999dfc7ded7591a8778c03c6b2dd10a165d28b9/docs/developer_versioned_docs/version-v6.1.0/docs/foundational-topics/accounts/index.md": "2026-12-19",
   "https://github.com/AztecProtocol/governance/blob/a52c43714b0d049a30ae6ff7ced7afcc948e65d9/AZIPs/azip-8.md": "2026-12-20",
   "https://github.com/Conflux-Chain/conflux-rust/commit/8d264dc6795fa26c43df087deb1524df1a21d153": "2026-12-17",
