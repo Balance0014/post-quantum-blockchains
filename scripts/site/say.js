@@ -618,7 +618,7 @@ const PQSay = (() => {
   });
   /* the government deadline: the date, who set it and whom it covers; then where the chains stand against it */
   withPl("of", (f) => ({ h: z(`NIST 定了新期限：${f.y} 年后，NIST 标准不再允许用 256 位曲线签新的。`, `NIST's new date: its standards disallow new 256-bit curve signatures after ${f.y}.`),
-    m: [f.up && f.up.n ? z(`${f.be ? `${f.be.join("、")}现在用的就是这类，` : ""}${f.up.n} 条主流链里 ${f.up.n - f.up.k} 条还在用。管的是照 NIST 标准做的系统，不约束区块链。`, `${f.be ? `${join(f.be)} sign that way now, like` : "Still signing that way:"} ${f.up.n - f.up.k} of ${f.up.n} major chains. This is for systems that follow NIST standards, not blockchains.`)
+    m: [f.up && f.up.n ? z(`${f.be ? `${f.be.join("、")}现在用的就是这类，` : ""}${f.up.n} 条主流链里 ${f.up.n - f.up.k} 条还在用。管的是照 NIST 标准做的系统，不约束区块链。`, `${f.be ? `${join(f.be)} sign that way now, like` : "Still signing that way:"} ${f.up.n - f.up.k} of ${f.up.n} major chains. This does not bind blockchains.`)
       : z(`现在起就不再推荐用它们。管的是照 NIST 标准做的系统，不约束区块链。`, `They are deprecated already. That is for systems that follow NIST standards, not blockchains.`)],
     e: z("你的币是其中之一吗？看看各链走到哪一步了。", "Is your coin one of them? See where each chain stands.") }));
   /* a news item: what just happened, whom it touches, whether they have to do something */
