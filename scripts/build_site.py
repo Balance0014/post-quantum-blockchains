@@ -3589,7 +3589,7 @@ PRIVACY_COINS = 'data/privacy-coins.json'
 MONTHS_LONG = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December')
 FIPS204_URL = 'https://csrc.nist.gov/pubs/fips/204/final'
 IR8547_URL = 'https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf'
-NIST_DEPRECATED = max(m['year'] for j in json.loads((ROOT / 'data/authority-deadlines.json').read_text(encoding='utf-8'))['jurisdictions'] if j['id'] == 'us-nist' for m in j['milestones'] if m['kind'] == 'deprecated')  # the last year NIST recommends any signature a quantum computer could break
+NIST_CURVES_END = min(m['year'] for j in json.loads((ROOT / 'data/authority-deadlines.json').read_text(encoding='utf-8'))['jurisdictions'] if j['id'] == 'us-nist' for m in j['milestones'] if m['kind'] == 'disallow')  # the last year NIST's standards allow a new signature on P-256 or Ed25519
 BIP360_URL = 'https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0360.mediawiki?plain=1#L39'
 
 
@@ -3880,7 +3880,7 @@ def ai_page(views):
                  said('2026-12-30', ('US government (five agencies, NIST among them)', '美国政府（五个部门，含 NIST）'), ('For sensitive information, move quickly off curves such as P-256 and Ed25519. NIST’s new dates: curves smaller than 384 bits are deprecated now and disallowed in its standards after 2027.', '保护敏感信息，要尽快换掉 P-256、Ed25519 这类曲线。NIST 的新日期：小于 384 位的曲线现在起不再推荐，2027 年后它的标准不许用。'), a(AI_US2, 'statement', '声明'), a(NIST_DATES, 'NIST’s dates', 'NIST 时间表'))]}}]},
             {'id': 'bitcoin', 'h': {'en': 'Does it reach Bitcoin and Ethereum signatures?', 'zh': '会影响比特币和以太坊的签名吗？'},
              'body': [{'list': [
-                 item('No official statement on this page names secp256k1, the curve of Bitcoin and Ethereum. It fits the kind the US listed on 30 December (prime-field curves other than P-384 and P-521); Ed25519 is named there.', '这一页引用的官方声明，都没有点名比特币和以太坊用的 secp256k1。它属于美国 12-30 列出的那一类（P-384、P-521 以外的素数域曲线）；Ed25519 被点名了。', a(AI_US2)),
+                 item('No official statement on this page names secp256k1, the curve of Bitcoin and Ethereum. It fits the kind the US listed on 30 December (prime-field curves other than P-384 and P-521); Ed25519 is named there.', '这一页引用的官方声明，都没有点名比特币和以太坊用的 secp256k1。它属于美国 12-30 列出的那一类（P-384、P-521 以外的素数域曲线）；Ed25519 被点名了。', a(AI_US2), a(site + 'official/#coins', 'How NIST places it', 'NIST 怎么归类')),
                  item('ethereum.org, updated 13 December: no publicly known AI technique can break the signatures that protect Ethereum accounts; holders need to do nothing.', '以太坊官网（12-13 更新）：没有公开的 AI 技术能破解保护以太坊账户的签名，持币人不需要做什么。', a(AI_ETH)),
                  item('Bitcoin developers disagree. One cryptographer wants secp256k1 retired first, and also writes that nobody outside knows how bad the attack is.', '比特币开发者看法不一。一位密码学家主张先尽快弃用 secp256k1，同时写明外界并不知道攻击有多严重。', a('https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588'))]}]},
             {'id': 'chains', 'h': {'en': 'What chains are doing about it', 'zh': '各条链在做什么'},
@@ -4650,7 +4650,7 @@ def main():
                                    for f, enc in (('x_weekly.csv', 'text/csv'), ('x_daily.csv', 'text/csv'), ('x_weekly.json', 'application/json'), ('x_daily.json', 'application/json'), ('chart.svg', 'image/svg+xml'))]}
             pages.append((lang, 'attention/', dict(common, page='attention', chains=[], att=page_text(att, lang), origin=ORIGIN),
                           t['att_title'], t['att_desc'], ld))
-        pages.append((lang, 'milestones/', dict(common, page='milestones', chains=home['chains'], months=months, events=events, ahead=dict(STEPS.ahead(views, asof), nist=NIST_DEPRECATED)), t['ms_title_t'], '', None))
+        pages.append((lang, 'milestones/', dict(common, page='milestones', chains=home['chains'], months=months, events=events, ahead=dict(STEPS.ahead(views, asof), nist=NIST_CURVES_END)), t['ms_title_t'], '', None))
         if people:
             uses, apart = designer_uses(views, people)
             pages.append((lang, 'designers/', dict(common, page='designers', chains=[], people=people, uses=uses, apart=apart, scatter=scatter, names=names), t['dz_title_t'], '', None))
