@@ -7055,6 +7055,7 @@ const PLACE = (() => {
     let done = false;
     const stop = () => { done = true; INPUT.forEach((k) => window.removeEventListener(k, stop, true)); };
     INPUT.forEach((k) => window.addEventListener(k, stop, { capture: true, passive: true }));
+    window.addEventListener("hashchange", stop, { once: true }); /* another section asked for meanwhile: the page is not pulled back to the first */
     root.classList.add("pq-cv");
     const go = () => { const el = !done && document.getElementById(id); if (el && el.getClientRects().length && Math.abs(el.getBoundingClientRect().top - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0)) > 2) el.scrollIntoView({ block: "start" }); };
     requestAnimationFrame(() => { go(); requestAnimationFrame(go); });
