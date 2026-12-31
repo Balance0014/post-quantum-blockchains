@@ -3296,3 +3296,5 @@ html.bt .tl .when{white-space:normal}html.bt .mk-seg{display:flex}@media (max-wi
 @media (max-width:640px){.page.att>.att-sec{margin-top:var(--sp-5)}.dhead~.dsec:has(>h2),#d-prog{margin-top:var(--sp-5)}.xmon .upd-day+.upd-day{margin-top:var(--sp-3)}}
 /* 0.7.67: the background sources at the foot of a page, closed until asked for */
 .more-src{margin:var(--sp-5) 0 0;font-size:var(--t-sm);color:var(--ink-2)}.more-src>summary{min-height:44px;display:inline-flex;align-items:center;gap:var(--sp-2);cursor:pointer}.more-src ul{margin:0;padding:0;list-style:none}.more-src li{padding:var(--sp-2) 0;overflow-wrap:anywhere}
+/* 0.7.67: on a phone a closed row of the address check says how that chain is checked, not only when a key shows */
+@media (max-width:760px){html.js .tb-ad.tb-fold tr:not(.on) th>small{display:block;flex:0 0 100%;margin:-12px 0 8px 28px}}

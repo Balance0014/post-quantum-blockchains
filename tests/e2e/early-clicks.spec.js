@@ -49,6 +49,24 @@ test.describe('A tap before app.js is not lost', () => {
     await again.context().close();
   });
 
+  // 0.7.67: what is drawn and pressed like a button is one: a dot of the size chart, the space next to it, a "?" beside a heading
+  for (const [what, near] of [['a dot of the size chart', 0], ['just beside a dot', 1]]) test(`${what} pressed early opens its card when the script is ready`, async ({ page, u }) => {
+    await holdApp(page, 2500);
+    await early(page, u, 'designers/');
+    const at = await page.locator('.sigsz-pt:not(.sigsz-ref)').first().evaluate((g, near) => { g.scrollIntoView({ block: 'center' }); const r = (g.querySelector('.sigsz-dot') || g).getBoundingClientRect(); return [near ? r.right + 6 : r.left + r.width / 2, r.top + r.height / 2]; }, near);
+    await page.waitForTimeout(300);
+    await page.mouse.click(...at);
+    await ready(page);
+    await expect(page.locator('#sigsz-sheet')).toBeVisible();
+  });
+  test('the "?" beside a heading pressed early says what it has to say when the script is ready', async ({ page, u }) => {
+    await holdApp(page, 2500);
+    await early(page, u, 'chains/bitcoin/');
+    await tap(page, '.term.i[role="button"]');
+    await ready(page);
+    await expect(page.locator('#pop')).toBeVisible();
+  });
+
   test('Share pressed early opens its panel when the script is ready', async ({ page, u }) => {
     await holdApp(page, 3000);
     await early(page, u, 'chains/bitcoin/');

@@ -7990,7 +7990,9 @@ if (!PRE) { document.querySelectorAll('input:not([type]), input[type="search"], 
   document.querySelectorAll(".pq-w").forEach((b) => b.classList.remove("pq-w")); /* 0.7.60: a button pressed before this script came looks pressed until now; day and night switched at once (page.html) */
   const c = EARLY; delete window.pqC; /* read at the first line of this file: a button this script itself pressed since (a list opened again on Back) is not the reader's */
   if (c && Date.now() - c[1] < 8000) { const el = c[0].isConnected ? c[0] : [...document.querySelectorAll(c[0].tagName)].find((x) => x.cloneNode(false).outerHTML === c[2]);
-    if (el && c[3]) el.dispatchEvent(new Event("change", { bubbles: true })); else if (el) el.click(); }
+    if (el && c[3]) el.dispatchEvent(new Event("change", { bubbles: true })); else if (el && el instanceof SVGElement) { const d = (el.querySelector(".sigsz-dot") || el).getBoundingClientRect(), at = [d.left + d.width / 2, d.top + d.height / 2]; /* 0.7.67: a dot of the size chart is no button of the browser's, and was not kept; the chart reads where it was pressed */
+      el.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, clientX: at[0], clientY: at[1] })); }
+    else if (el) el.click(); }
   /* the fonts, for the next page (font_css in scripts/build_site.py): fetched once this one has loaded, into the store the service worker answers from */
   const ff = document.getElementById("ff");
   if (ff && ff.media !== "all" && window.caches && !(navigator.connection && navigator.connection.saveData)) { const get = () => setTimeout(async () => { try {
