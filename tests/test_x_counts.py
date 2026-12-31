@@ -186,7 +186,7 @@ class Page(unittest.TestCase):
             return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', (self.site / rel).read_text(encoding='utf-8'))).replace('\xa0', ' ')).replace(' 2026-12-21 。', ' 2026-12-21。')
         en, zh = text('chains/raqcoin/index.html'), text('zh/chains/raqcoin/index.html')
         # 0.7.60: the block counts the posts about the chain and quantum, one bar a day; all posts that name it are one sentence under it
-        self.assertIn('Posts on X about it and quantum', en)
+        self.assertIn('Talk on X about it and quantum', en)
         self.assertRegex(en, r'14\s+posts, 15 Dec to 21 Dec · ↓ 50% vs last week')
         self.assertRegex(en, r'10%\s+of its posts are about quantum')
         self.assertIn('All posts that name it, 15 Dec to 21 Dec: 140.', en)

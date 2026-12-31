@@ -56,6 +56,17 @@ test('Attention: how many people talk and what the project said stand in two fra
   await expect(b.nth(1)).toContainText(lang === 'zh' ? '项目方和核心开发者的帖' : 'Posts by the project and its core developers');
 });
 
+test('Attention: with a month or a topic the chart is not drawn, for its count knows neither; one press brings the coin alone back (0.7.64)', async ({ page, u, lang }) => {
+  const zh = lang === 'zh'; await page.goto(u('attention/?q=' + encodeURIComponent(zh ? 'raq 2026.1 签名' : 'raq 2026.1 signature'))); const r = page.locator('#nw-r');
+  await expect(page.locator('.nw-tag')).toHaveCount(3); await expect(r.locator('.nw-no')).toBeVisible(); await expect(r.locator('.xc-f')).toHaveCount(0);
+  await r.locator('.nw-go [data-nw-q]').last().click(); await expect(page.locator('#nw-q')).toHaveValue(/raqcoin/i); await expect(r.locator('.xc-f svg')).toBeVisible();
+});
+
+test('The pending list, searched: its sentence counts the rows that are shown (0.7.64)', async ({ page, u }) => {
+  await page.goto(u('#chains?q=bitcoin')); const w = page.locator('#watchlist'); await expect(w).toBeVisible(); const n = +(await w.locator('.count').innerText()); expect(n).toBeGreaterThan(0); expect(n).toBeLessThan(await page.evaluate(() => PQ.watch.length));
+  const said = (await w.locator('p.note-small').first().textContent()).replace(/[\s\u2060]+/g, ''); expect(said).toMatch(n === 1 ? /^(这1条|Thisone)/ : new RegExp(`^(这|These)${n}`));
+});
+
 test('The reader picks how far back the chart goes, and the link keeps it (0.7.64)', async ({ page, u }) => {
   await page.goto(u('chains/bitcoin/')); const g = page.locator('#d-x [data-xg]'), bars = g.locator('.xcbar'), pick = g.locator('[data-xcr="7"]'); await g.scrollIntoViewIfNeeded(); const all = await bars.count(); expect(all).toBeGreaterThan(7); const text = await g.locator('.xc-s').innerText();
   await pick.click(); await expect(bars).toHaveCount(7); await expect(pick).toHaveAttribute('aria-pressed', 'true'); await expect(g.locator('.xc-s')).not.toHaveText(text); await expect.poll(() => new URL(page.url()).searchParams.get('xd')).toBe('7'); expect(await noSideScroll(page)).toBe(true);

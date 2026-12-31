@@ -77,6 +77,17 @@ test.describe('A tap before app.js is not lost', () => {
     await expect(page.locator('#tbody tr.row').first()).toContainText(/Bitcoin|比特币/);
   });
 
+  for (const [path, box] of [['changes/', '#nw-q'], ['attention/', '#nw-q'], ['designers/', '#dzq-i']]) {
+    test(`letters typed early into the box of ${path} are kept and answered (0.7.64)`, async ({ page, u }) => {
+      await holdApp(page, 3000);
+      await early(page, u, path);
+      await page.locator(box).fill(path === 'designers/' ? 'Bernstein' : 'bitcoin');
+      await ready(page);
+      await expect(page.locator(box)).toHaveValue(path === 'designers/' ? 'Bernstein' : 'bitcoin');
+      if (path !== 'designers/') await expect(page.locator('#nw-r')).toContainText(/Bitcoin|比特币/);
+    });
+  }
+
   test('a tap is not done when the reader has scrolled away before the script is ready', async ({ page, u }) => {
     await holdApp(page, 3000);
     await early(page, u);
