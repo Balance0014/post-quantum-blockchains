@@ -409,9 +409,9 @@ main{padding-block:var(--sp-8) var(--sp-16)}
 .cum svg:not(.wm-c){position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .cum svg path{fill:none;stroke:var(--accent);stroke-width:2;vector-effect:non-scaling-stroke}
 .cum svg path.area{fill:color-mix(in srgb,var(--accent) 10%,transparent);stroke:none}
-.cum .pt{position:absolute;width:10px;height:10px;margin:0 0 -5px -5px;border-radius:50%;background:var(--sc);box-shadow:0 0 0 2px var(--surface);transition:transform var(--ease),box-shadow var(--ease)}
-.cum .pt.near,a.of-n.near{z-index:3}.cum .pt.s4{box-shadow:0 0 0 2px var(--surface),inset 0 0 0 2px var(--s5)}
-.cum .pt::after{content:"";position:absolute;inset:-7px;border-radius:50%} /* the 10px dot gets a 24px target on a desktop */
+.cum .pt{position:absolute;width:6px;height:6px;margin:0 0 -3px -3px;border-radius:50%;background:var(--sc);box-shadow:0 0 0 1px var(--surface);transition:transform var(--ease),box-shadow var(--ease)}
+.cum .pt.near,a.of-n.near{z-index:3}.cum .pt.s4{box-shadow:0 0 0 1px var(--surface),inset 0 0 0 1px var(--s5)}
+.cum .pt::after{content:"";position:absolute;inset:-9px;border-radius:50%} /* 0.7.67: a dot is no taller than the step from one chain to the next (6.6 px), so two that began days apart (Raqcoin, Mochimo) are two dots; the target stays 24px */
 .cum .pt:focus-visible{transform:scale(1.35);box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink);outline:none;z-index:2}@media (hover:hover){.cum .pt:hover{transform:scale(1.35);box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink);outline:none;z-index:2}}
 @media (min-width:761px){.goal-s{min-width:calc(var(--n)*28px + 4px);box-sizing:border-box}html:not(.bt) .goal-c.past{min-width:76px}html:not(.bt) .goal-c.past .goal-x{white-space:normal;line-height:1.2;font-family:var(--f-body);word-break:keep-all;overflow-wrap:normal}}
 /* the dates ahead, beside the line on a desktop and under it on a phone: a ringed logo per date, in its quarter or year */
@@ -826,7 +826,7 @@ footer.site .brandline{display:flex;align-items:center;gap:var(--sp-2);font-fami
   .fig-h{padding:var(--sp-4) var(--sp-4) 0}.fig-b{padding:var(--sp-4)}.fig-f{padding:10px var(--sp-4)}
   .legend6{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cum .plot,.cum .yax{height:200px}
-  .cum .pt{width:8px;height:8px;margin:0 0 -4px -4px}
+  .cum .pt{width:5px;height:5px;margin:0 0 -2.5px -2.5px}
   .mx span.d3{visibility:hidden}
   .mchart .yax,.mbars{height:140px}
   .groups{gap:10px}
@@ -1500,7 +1500,7 @@ details.dz-g summary .n{font:500 12px/1.5 var(--f-mono);color:var(--ink-3);backg
   .v-k::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
   .ql li > a,.qnames a,.box .row a,.am,.rc,.qrisk{min-height:44px;box-sizing:border-box}
   .ql li > a,.qnames a,.box .row a{display:inline-block;vertical-align:top;padding-block:11px}
-  .cum .pt::after{content:"";position:absolute;inset:-18px;border-radius:50%} /* 8px dot + 2 x 18 = a 44px target (12-16) */
+  .cum .pt::after{content:"";position:absolute;inset:-19.5px;border-radius:50%} /* 5px dot + 2 x 19.5 = a 44px target (12-16) */
   .xc{position:relative}.xc::after{content:"";position:absolute;left:-4px;right:-4px;top:-12px;bottom:-12px} /* a chain name on /x/: 20px line + 2 x 12 */
 }
 @media (max-width:640px){
