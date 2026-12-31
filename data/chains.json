@@ -15284,8 +15284,8 @@
      "name": "QANplatform starts a mainnet it calls Alpha while Hacken's audit is under way. Its explorer dates block 0 at 17:17 UTC. When we looked on 31 December, it showed blocks and no transactions.",
      "zh": "QANplatform 启动主网，自称 Alpha 版，Hacken 的审计还没做完。它的浏览器显示第 0 个区块在 UTC 17:17。12 月 31 日我们去看时，有区块，没有交易。",
      "status": {
-      "en": "Alpha; audit under way; no post-quantum signature seen",
-      "zh": "Alpha 版；审计中；没看到抗量子签名"
+      "en": "Live, per the project; audit under way; no post-quantum signature seen",
+      "zh": "已上线，项目方说法；审计中；没看到抗量子签名"
      },
      "source_url": "https://t.me/QANplatform_ANN/1055",
      "verified": true,
