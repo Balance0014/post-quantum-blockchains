@@ -67,7 +67,10 @@ class AnswerPages(unittest.TestCase):
         if slug == 'quantum-resistant-blockchains':
             return {max(c['last_reviewed'] for c in self.chains if c['stage'] >= 4)}
         ids = set(re.findall(r'href="[^"]*/chains/([a-z0-9-]+)/"', h[h.index('<main'):h.index('</main>')]))
-        return {max(c['last_reviewed'] for c in self.chains if c['id'] in ids)}
+        days = [c['last_reviewed'] for c in self.chains if c['id'] in ids]
+        if slug == 'quantum-threat':  # it lists NIST's dates too, read again on their own day
+            days.append(next(j for j in json.loads((ROOT / 'data/authority-deadlines.json').read_text(encoding='utf-8'))['jurisdictions'] if j['id'] == 'us-nist')['checked_at'])
+        return {max(days)}
 
     def day(self, slug):
         return PC['reviewed'] if slug == 'quantum-resistant-privacy-coins' else self.asof

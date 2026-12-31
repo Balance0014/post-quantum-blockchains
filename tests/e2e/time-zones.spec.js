@@ -1,7 +1,7 @@
 // The same page opened by a reader in Los Angeles, Shanghai or Auckland, with the browser's clock a few minutes either side of their midnight (and of UTC's),
 // shows the same calendar dates as a reader in UTC. The rule in the code: every date on the site is a UTC date (the build's check date, the data's dates); a
 // "N days ago" is counted from today's UTC date (agoDays in scripts/site/app.js), so it changes at UTC midnight, wherever the reader is; the one count that
-// also counted in UTC (the "N years to 2035" line on /official/ used the browser's local year in the script until 12-17; the page itself never re-ran it).
+// also counted in UTC (the "N years to 2032" line on /official/ used the browser's local year in the script until 12-17; the page itself never re-ran it).
 // The browser's clock is fixed with page.clock, so nothing here depends on how long a machine takes.
 const base = require('@playwright/test');
 const { test, expect, ORIGIN } = require('./helpers');
@@ -55,7 +55,7 @@ test.describe('Dates in other time zones', () => {
       for (const [what, at] of moments(tz)) {
         for (const p of PAGES) {
           const [z, ref] = [await text(browser, o, tz, at, u(p)), await text(browser, o, 'UTC', at, u(p))];
-          // (the countdown to 2035 on /official/ goes by the reader's own year: only around 31 December can it differ)
+          // (the countdown to 2032 on /official/ goes by the reader's own year: only around 31 December can it differ)
           expect(diff(z.t, ref.t), `/${u(p)} at ${what} (${at.toISOString()}): lines that differ from UTC`).toEqual([]);
         }
       }
@@ -79,7 +79,7 @@ test.describe('Dates in other time zones', () => {
     expect([...ago(before.t), ...ago(after.t)].every((x) => !/-/.test(x)), 'never a negative count').toBe(true);
   });
 
-  test('/official/: the years to 2035 are the same on both sides of New Year for every reader (counted in UTC)', async ({ browser, u, request }, info) => {
+  test('/official/: the years to 2032 are the same on both sides of New Year for every reader (counted in UTC)', async ({ browser, u, request }, info) => {
     const o = info.project.use, Y = new Date(await checkDay(request)).getUTCFullYear(); // the New Year after the data, so the clock is never before it
     // 23:55 UTC on 31 December is already 1 January in Auckland; 00:05 UTC on 1 January is still 31 December in Los Angeles
     for (const at of [new Date(Date.UTC(Y, 11, 31, 23, 55)), new Date(Date.UTC(Y + 1, 0, 1, 0, 5))]) {
@@ -92,11 +92,11 @@ test.describe('Dates in other time zones', () => {
   });
 
   // 0.7.53: every reader saw the same day, and it was the day the page was written: "Today · 29 December" on 2 January, 9 years to 2035 in 2027
-  test('/official/: "Today", "this year" and the years to 2035 follow the day the page is opened', async ({ page, u, request }) => {
+  test('/official/: "Today", "this year" and the years to 2032 follow the day the page is opened', async ({ page, u, request }) => {
     const Y = new Date(await checkDay(request)).getUTCFullYear() + 1;
     await page.clock.setFixedTime(new Date(Date.UTC(Y, 0, 2, 12)));
     await page.goto(u('official/'));
-    await expect(page.locator('.of-cd b')).toHaveText(String(2035 - Y));
+    await expect(page.locator('.of-cd b')).toHaveText(String(2032 - Y));
     await expect.poll(() => page.locator('.ld-now').textContent()).toContain(String(Y));
     expect(await page.locator('.ld-ty').evaluateAll((es) => es.map((e) => e.closest('.ld-yg').dataset.y))).toEqual((await page.locator(`.ld-yg[data-y="${Y}"]`).count()) ? [String(Y)] : []);
     // the line stands after the last deadline that has passed

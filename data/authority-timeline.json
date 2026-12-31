@@ -395,8 +395,8 @@
    "title": "NIST IR 8547, Transition to Post-Quantum Cryptography Standards",
    "url": "https://csrc.nist.gov/pubs/ir/8547/final",
    "quote": "NIST will deprecate quantum-vulnerable public-key cryptography after 2030 and disallow its use under NIST standards and guidelines after 2035.",
-   "summary_en": "NIST: quantum-vulnerable public-key cryptography (RSA, ECDSA, EdDSA, DH, ECDH) deprecated after 2030 and disallowed after 2035.",
-   "summary_zh": "NIST：易受量子攻击的公钥密码学算法（RSA、ECDSA、EdDSA、DH、ECDH）2030 年后弃用，2035 年后禁用。",
+   "summary_en": "NIST: quantum-vulnerable public-key cryptography (RSA, ECDSA, EdDSA, DH, ECDH) deprecated after 2030 and disallowed after 2035. Replaced on 30 December 2026 by earlier dates.",
+   "summary_zh": "NIST：易受量子攻击的公钥密码学算法（RSA、ECDSA、EdDSA、DH、ECDH）2030 年后弃用，2035 年后禁用。2026-12-30 已被更早的日期取代。",
    "category": "deadline",
    "deadline_years": [
     2030,
@@ -459,7 +459,7 @@
    "summary_zh": "NIST 对自己的抗量子标准仍有信心，要求各机构加快迁移，并说很快会发布修订后更紧的停用时间表。",
    "category": "risk-warning",
    "deadline_years": [],
-   "note": "Read on nist.gov on 2026-12-24; created 3 December 2026. It gives no new year, so the years of IR 8547 stand until the new timeline is out.",
+   "note": "Read on nist.gov on 2026-12-24; created 3 December 2026. It gives no new year; the new timeline came out on 30 December 2026.",
    "quote_words": 25,
    "quote_verified_in_fetched_source": true
   },
@@ -556,6 +556,24 @@
   },
   {
    "date": "2026-12-30",
+   "body": "NIST (U.S. Department of Commerce)",
+   "title": "Cryptographic Algorithm Transitions",
+   "url": "https://csrc.nist.gov/projects/crypto-transitions",
+   "quote": "elliptic-curve cryptography on curves smaller than 384 bits, including P-256 and Ed25519, is deprecated. NIST recommends migrating off these curves now.",
+   "summary_en": "Curves smaller than 384 bits: deprecated now, disallowed after 2027 except to check old signatures or inside a dual signature. RSA and larger curves: deprecated after 2028. All quantum-vulnerable algorithms: planned to be disallowed after 2032. Replaces the dates of IR 8547.",
+   "summary_zh": "小于 384 位的曲线：现在起弃用，2027 年后禁用，查旧签名和双重签名除外。RSA 和更大的曲线：2028 年后弃用。2032 年后计划全部禁用。取代 IR 8547。",
+   "category": "deadline",
+   "deadline_years": [
+    2027,
+    2028,
+    2032
+   ],
+   "note": "Read on csrc.nist.gov on 2026-12-31 (Beijing); the page says it was updated on 30 December 2026 and that its statuses and dates supersede SP 800-131A and IR 8547. It names neither secp256k1 nor blockchains; secp256k1 is a 256-bit curve.",
+   "quote_words": 21,
+   "quote_verified_in_fetched_source": true
+  },
+  {
+   "date": "2026-12-30",
    "body": "UK National Cyber Security Centre (NCSC)",
    "title": "NCSC statement on algorithms requiring post-quantum cryptography migration",
    "url": "https://www.ncsc.gov.uk/news/statement-on-algorithms-requiring-post-quantum-cryptography-migration",
@@ -598,21 +616,30 @@
    "note": "No draft found on csrc.nist.gov."
   },
   {
-   "milestone": "NIST deprecates quantum-vulnerable public-key cryptography",
-   "timing_as_stated": "after 2030",
-   "exact_date": "2030 (year only)",
-   "official_source": "NIST IR 8547",
-   "url": "https://csrc.nist.gov/pubs/ir/8547/final",
-   "quote": "NIST will deprecate quantum-vulnerable public-key cryptography after 2030",
+   "milestone": "NIST disallows elliptic curves smaller than 384 bits, such as P-256 and Ed25519",
+   "timing_as_stated": "after 2027",
+   "exact_date": "2027 (year only)",
+   "official_source": "NIST, Cryptographic Algorithm Transitions",
+   "url": "https://csrc.nist.gov/projects/crypto-transitions",
+   "quote": "those elliptic curves are disallowed. The only exception is legacy use: verifying signatures and recomputing keys for information that is already protected.",
    "note": ""
   },
   {
-   "milestone": "NIST disallows quantum-vulnerable public-key cryptography",
-   "timing_as_stated": "after 2035",
-   "exact_date": "2035 (year only)",
-   "official_source": "NIST IR 8547",
-   "url": "https://csrc.nist.gov/pubs/ir/8547/final",
-   "quote": "disallow its use under NIST standards and guidelines after 2035",
+   "milestone": "NIST deprecates RSA and larger elliptic curves, such as P-384",
+   "timing_as_stated": "after 2028",
+   "exact_date": "2028 (year only)",
+   "official_source": "NIST, Cryptographic Algorithm Transitions",
+   "url": "https://csrc.nist.gov/projects/crypto-transitions",
+   "quote": "other quantum-vulnerable public-key algorithms, such as RSA and elliptic-curve cryptography on P-384 and larger curves, are deprecated.",
+   "note": ""
+  },
+  {
+   "milestone": "NIST generally disallows quantum-vulnerable public-key cryptography (planned)",
+   "timing_as_stated": "after 2032",
+   "exact_date": "2032 (year only)",
+   "official_source": "NIST, Cryptographic Algorithm Transitions",
+   "url": "https://csrc.nist.gov/projects/crypto-transitions",
+   "quote": "quantum-vulnerable public-key algorithms are planned to be generally disallowed.",
    "note": ""
   },
   {
