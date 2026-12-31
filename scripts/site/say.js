@@ -19,6 +19,7 @@ const PQSay = (() => {
   /* one space between Chinese and Latin letters or digits, as the site writes it (the marks above do not count) */
   const cj = (s) => s.replace(/([㐀-鿿])([[*{]*)(?=[A-Za-z0-9])/g, "$1 $2").replace(/([A-Za-z0-9%])([\]*}]*)(?=[㐀-鿿])/g, "$1$2 ").replace(/([㐀-鿿][\]*}]*) (?=[[*{]*[㐀-鿿])/g, "$1");
   const z = (cn, en) => isZh() ? cj(cn) : en;
+  const NIST_WHO = "管的是照 NIST 标准做的系统，不约束区块链"; /* whom NIST's dates bind, in Chinese: one wording for the picture and both texts */
   const join = (a) => a.length < 2 ? a.join("") : a.slice(0, -1).join(isZh() ? "、" : ", ") + (isZh() ? "和" : " and ") + a[a.length - 1];
   const nm = (c) => c.n.replace(/ Protocol$/, "");
   const plain = (s) => s.replace(/[[\]{}*]/g, "").replace(/\n/g, isZh() ? "" : " ");
@@ -526,9 +527,9 @@ const PQSay = (() => {
     board: (f) => ({ tone: "v", h: z("抗量子进度榜", "Post-quantum progress board"), sub: z(`市值最大的 ${f.rows.length} 条链 · 数据截至 ${f.d}`, `The ${f.rows.length} largest blockchains by market cap · data as of ${day(f.d)}`), fig: { k: "board", rows: f.rows.map((r) => (r.cc ? { ...r, c: contractLine(r, true) } : r)), d: f.d },
       t: z(`市值最大的 ${f.rows.length} 条链，抗量子各做到哪一步。`, `How far along the ${f.rows.length} largest blockchains are with quantum resistance.`), q: z("每条链最近一步和下一个日期：", "Each chain's latest step and next date:") }),
     /* 0.7.39: the dates on one time axis; three rising steps read as amounts. y1: the year of the data, where the axis begins */
-    of: (f) => ({ tone: "no", h: z(`NIST 标准：${f.y} 年后\n[不再允许 256 位曲线签新的]`, `NIST standards: new 256-bit curve signatures [disallowed after ${f.y}]`), sub: `${f.be ? z(`${f.be.join("、")}现在用的就是这类。`, `${join(f.be)} use this kind now. `) : ""}${z("管的是照 NIST 标准做的系统，不约束区块链", "For systems that follow NIST standards; it does not bind blockchains")}`,
+    of: (f) => ({ tone: "no", h: z(`NIST 标准：${f.y} 年后\n[不再允许 256 位曲线签新的]`, `NIST standards: new 256-bit curve signatures [disallowed after ${f.y}]`), sub: `${f.be ? z(`${f.be.join("、")}现在用的就是这类。`, `${join(f.be)} use this kind now. `) : ""}${z(NIST_WHO, "For systems that follow NIST standards; it does not bind blockchains")}`,
       fig: { k: "when", y: [Math.min(f.y1 || f.y, f.y), f.y + 1, f.y2 + 1], at: [z("现在", "Now"), z(`${f.y + 1} 年起`, `From ${f.y + 1}`), z(`${f.y2 + 1} 年起`, `From ${f.y2 + 1}`)], l: [z("不推荐", "Deprecated"), z("不再允许", "Disallowed"), z("计划全部不允许", "All, planned")] },
-      t: z(`NIST 定了新期限：${f.y} 年后，NIST 标准不再允许用 P-256、Ed25519 这类 256 位曲线单独签新的。管的是照 NIST 标准做的系统，不约束区块链。`, `NIST has set a new date: new stand-alone signatures on 256-bit curves such as P-256 and Ed25519 are disallowed in NIST standards after ${f.y}. That is for systems that follow NIST standards; it does not bind blockchains.`), q: z("别的国家定在哪一年：", "Which year other governments chose:") }),
+      t: z(`NIST 定了新期限：${f.y} 年后，NIST 标准不再允许用 P-256、Ed25519 这类 256 位曲线单独签新的。${NIST_WHO}。`, `NIST has set a new date: new stand-alone signatures on 256-bit curves such as P-256 and Ed25519 are disallowed in NIST standards after ${f.y}. That is for systems that follow NIST standards; it does not bind blockchains.`), q: z("别的国家定在哪一年：", "Which year other governments chose:") }),
     dzs: (f) => ({ tone: "v", h: z(`[${f.n} 人]设计了\n送 NIST 评选的\n抗量子签名`, `[${f.n} people] designed the quantum-resistant signatures sent to NIST`), sub: z("NIST 是美国定标准的机构", "NIST is the US standards body"), fig: logo(),
       t: z(`${f.n} 人设计了送美国标准局 NIST 评选的抗量子签名，方案一共 ${f.a} 套。`, `${f.n} people designed the ${f.a} quantum-resistant signatures sent to NIST, the US standards body.`), q: z("他们是谁、设计走到了哪一轮：", "Who they are, and how far each design got:") }),
     x: (f) => ({ tone: "v", h: z(`${f.c} 条链的团队\n[在 X 上怎么说]\n抗量子`, `What ${f.c} blockchain teams [say on X] about quantum computers`), sub: z("每条都链到原帖", "Each one links to the original post"), fig: { k: "grid", ids: f.ids || [], all: f.c },
@@ -618,8 +619,8 @@ const PQSay = (() => {
   });
   /* the government deadline: the date, who set it and whom it covers; then where the chains stand against it */
   withPl("of", (f) => ({ h: z(`NIST 定了新期限：${f.y} 年后，NIST 标准不再允许用 256 位曲线签新的。`, `NIST's new date: its standards disallow new 256-bit curve signatures after ${f.y}.`),
-    m: [f.up && f.up.n ? z(`${f.be ? `${f.be.join("、")}现在用的就是这类，` : ""}${f.up.n} 条主流链里 ${f.up.n - f.up.k} 条还在用。管的是照 NIST 标准做的系统，不约束区块链。`, `${f.be ? `${join(f.be)} sign that way now, like` : "Still signing that way:"} ${f.up.n - f.up.k} of ${f.up.n} major chains. This is for systems that follow NIST standards, not blockchains.`)
-      : z(`现在起就不再推荐用它们。管的是照 NIST 标准做的系统，不约束区块链。`, `They are deprecated already. That is for systems that follow NIST standards, not blockchains.`)],
+    m: [f.up && f.up.n ? z(`${f.be ? `${f.be.join("、")}现在用的就是这类，` : ""}${f.up.n} 条主流链里 ${f.up.n - f.up.k} 条还在用。${NIST_WHO}。`, `${f.be ? `${join(f.be)} sign that way now, like` : "Still signing that way:"} ${f.up.n - f.up.k} of ${f.up.n} major chains. This is for systems that follow NIST standards, not blockchains.`)
+      : z(`现在起就不再推荐用它们。${NIST_WHO}。`, `They are deprecated already. That is for systems that follow NIST standards, not blockchains.`)],
     e: z("你的币是其中之一吗？看看各链走到哪一步了。", "Is your coin one of them? See where each chain stands.") }));
   /* a news item: what just happened, whom it touches, whether they have to do something */
   withPl("news", (f, o) => {
