@@ -11197,10 +11197,10 @@
  },
  "en /official/": {
   "chips_card": 0,
-  "ext_links": 82,
-  "long": 108,
+  "ext_links": 85,
+  "long": 110,
   "over": 2,
-  "phrases": 64,
+  "phrases": 66,
   "repeated": 5,
   "src_alone": 0
  },
@@ -19345,7 +19345,7 @@
   "ext_links": 4,
   "long": 5,
   "over": 0,
-  "phrases": 16,
+  "phrases": 17,
   "repeated": 2,
   "src_alone": 0
  },
@@ -21298,7 +21298,7 @@
   "ext_links": 4,
   "long": 5,
   "over": 0,
-  "phrases": 16,
+  "phrases": 17,
   "repeated": 2,
   "src_alone": 0
  },
@@ -21727,10 +21727,10 @@
  },
  "zh /official/": {
   "chips_card": 0,
-  "ext_links": 82,
-  "long": 135,
+  "ext_links": 85,
+  "long": 137,
   "over": 3,
-  "phrases": 55,
+  "phrases": 59,
   "repeated": 7,
   "src_alone": 0
  },

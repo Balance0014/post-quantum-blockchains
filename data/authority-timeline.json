@@ -162,8 +162,8 @@
    "title": "NIST IR 8547 (Initial Public Draft), Transition to Post-Quantum Cryptography Standards",
    "url": "https://csrc.nist.gov/pubs/ir/8547/ipd",
    "quote": "Deprecated after 2030 Disallowed after 2035",
-   "summary_en": "Draft timeline table: 112-bit RSA and ECDSA deprecated after 2030; all quantum-vulnerable signatures disallowed after 2035.",
-   "summary_zh": "草案时间表：112 位强度的 RSA 与 ECDSA 2030 年后弃用，所有易受量子攻击的签名 2035 年后禁用。",
+   "summary_en": "Draft timeline table: 112-bit RSA and ECDSA deprecated after 2030; all quantum-vulnerable signatures disallowed after 2035. Replaced since; NIST’s current dates are those of 30 December 2026.",
+   "summary_zh": "草案时间表：112 位强度的 RSA 与 ECDSA 2030 年后弃用，所有易受量子攻击的签名 2035 年后禁用。已被取代，现行日期以 2026-12-30 的为准。",
    "category": "deadline",
    "deadline_years": [
     2030,
@@ -561,14 +561,14 @@
    "url": "https://csrc.nist.gov/projects/crypto-transitions",
    "quote": "elliptic-curve cryptography on curves smaller than 384 bits, including P-256 and Ed25519, is deprecated. NIST recommends migrating off these curves now.",
    "summary_en": "Curves smaller than 384 bits: deprecated now, disallowed after 2027 except to check old signatures or inside a dual signature. RSA and larger curves: deprecated after 2028. Quantum-vulnerable algorithms: planned to be generally disallowed after 2032. Replaces the dates of IR 8547.",
-   "summary_zh": "小于 384 位的曲线：现在起弃用，2027 年后禁用，查旧签名和双重签名除外。RSA 和更大的曲线：2028 年后弃用。2032 年后计划普遍禁用。取代 IR 8547。",
+   "summary_zh": "小于 384 位的曲线：现在起弃用，2027 年后禁用，查旧签名和双重签名除外。RSA 和更大的曲线：2028 年后弃用。易受量子攻击的算法：计划 2032 年后普遍禁用。取代 IR 8547。",
    "category": "deadline",
    "deadline_years": [
     2027,
     2028,
     2032
    ],
-   "note": "Read on csrc.nist.gov on 2026-12-31 (Beijing); the page says it was updated on 30 December 2026 and that its statuses and dates supersede SP 800-131A and IR 8547. It names neither secp256k1 nor blockchains; secp256k1 is a 256-bit curve.",
+   "note": "Read on csrc.nist.gov on 2026-12-31 (Beijing); the page says it was updated on 30 December 2026 and that its statuses and dates supersede SP 800-131A and IR 8547. It names neither secp256k1 nor blockchains. Its row for P-224 and P-256 gives other curves NIST allows the status of their security strength; SP 800-186, Appendix H.2, allows secp256k1 for blockchain-related applications, at 128 bits.",
    "quote_words": 21,
    "quote_verified_in_fetched_source": true
   },

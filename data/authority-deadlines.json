@@ -577,7 +577,7 @@
   "table_quote": "ECDSA [FIPS186] ≥ 112 bits of classical security strength Deprecated after 2030 Disallowed after 2035",
   "text_quote": "NIST will instead deprecate all quantum-vulnerable digital signature algorithms after 2030 and disallow their use under NIST standards and guidelines after 2035.",
   "split_112_vs_128": "In the FINAL there is no 112/128 split: all rows are deprecated after 2030 and disallowed after 2035. Final says NIST dropped the older plan to disallow 112-bit public-key at 1 Jan 2031. Draft (2024) split by strength; draft text not re-fetched today (only its status page), so the draft's exact split was not re-checked that day.",
-  "secp256k1": "Bitcoin/Ethereum secp256k1 (~128-bit) is ECDSA with ≥112-bit strength: deprecated after 2030, disallowed after 2035 (the '≥' covers 128). Document does not name secp256k1. Bitcoin Taproot Schnorr is not EdDSA but is equally quantum-vulnerable (inference, not in doc).",
+  "secp256k1": "What IR 8547 said, superseded on 30 December 2026: Bitcoin/Ethereum secp256k1 (~128-bit) is ECDSA with ≥112-bit strength: deprecated after 2030, disallowed after 2035 (the '≥' covers 128). Document does not name secp256k1. Bitcoin Taproot Schnorr is not EdDSA but is equally quantum-vulnerable (inference, not in doc).",
   "caveat": "Binds US federal use of NIST standards, not Bitcoin/Ethereum. Federal HVAs must move signatures by 2031-12-31 (EO 14412).",
   "verified": true
  },

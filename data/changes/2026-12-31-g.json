@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-31",
+ "kind": "corrections",
+ "version": "0.7.66",
+ "title": {
+  "en": "NIST replaced its dates; Neo's signature draft drops ML-DSA-65",
+  "zh": "NIST 换了停用日期；Neo 的签名草案拿掉了 ML-DSA-65"
+ },
+ "about": "On 30 December 2026 NIST replaced its dates of 2030 and 2035 (IR 8547): curves smaller than 384 bits are deprecated now and take no new signatures after 2027; RSA and larger curves are deprecated after 2028; quantum-vulnerable algorithms are planned to be generally disallowed after 2032. The deadlines page, the home page, Milestones, the quantum threat page and the share texts say so now; the old dates stay in the history, marked as replaced. The page on AI and Bitcoin takes in the US statement of the same day. No stage changes. Not written by the patrol.",
+ "chains": [
+  {
+   "chain": "neo",
+   "short": {
+    "en": "draft proposals reopened; stage unchanged",
+    "zh": "提案草案重开；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Changed 12 Dec 2026: the drafts were closed and resubmitted under new numbers on 31 December, so the link is new. The signature draft no longer lists ML-DSA-65; it has Falcon, UOV and SQIsign.",
+     "zh": "改 2026-12-12：草案在 12-31 关掉重开，链接换成新的。签名草案不再列 ML-DSA-65，现在是 Falcon、UOV 和 SQIsign。"
+    }
+   ]
+  }
+ ]
+}

@@ -6,7 +6,7 @@
   "en": "Theta moves to stage 1; the date for Ethereum accounts is an aim, not set",
   "zh": "Theta 升到第 1 阶段；以太坊账户升级的日子只是目标，还没定"
  },
- "about": "Read from the projects' announcement channels, blogs, releases and explorers of 30 and 31 December. One stage change: Theta, 0 to 1. Not written by the patrol. The government deadlines changed too: NIST replaced its dates of 2030 and 2035 on 30 December (curves smaller than 384 bits: deprecated now, disallowed after 2027), and the page on AI and Bitcoin takes in the US statement of that day.",
+ "about": "Read from the projects' announcement channels, blogs, releases and explorers of 30 and 31 December. One stage change: Theta, 0 to 1. Not written by the patrol.",
  "chains": [
   {
    "chain": "neural-engine-byte",
