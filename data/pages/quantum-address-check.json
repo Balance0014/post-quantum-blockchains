@@ -998,7 +998,10 @@
   },
   {
    "c": "eth",
-   "many": {"en": "Any 0x… address", "zh": "0x… 开头的都看这里"},
+   "many": {
+    "en": "Any 0x… address",
+    "zh": "0x… 开头的都看这里"
+   },
    "pre": {
     "en": "0x…, an ordinary account",
     "zh": "0x…，普通账户"
@@ -1053,22 +1056,10 @@
     "en": "The same key as on Ethereum",
     "zh": "和以太坊是同一把密钥"
    },
-   "src": [
-    {
-     "href": "https://github.com/ethereum-lists/chains",
-     "text": {
-      "en": "EVM chain list",
-      "zh": "EVM 网络名录"
-     }
-    },
-    {
-     "href": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm",
-     "text": {
-      "en": "HyperEVM docs",
-      "zh": "HyperEVM 文档"
-     }
-    }
-   ]
+   "as": {
+    "en": "As Ethereum",
+    "zh": "同以太坊"
+   }
   },
   {
    "c": "eth",
@@ -1262,13 +1253,6 @@
       "en": "Dogecoin code",
       "zh": "狗狗币源码"
      }
-    },
-    {
-     "href": "https://developer.bitcoin.org/devguide/transactions.html",
-     "text": {
-      "en": "Bitcoin guide",
-      "zh": "比特币指南"
-     }
     }
    ]
   },
@@ -1375,13 +1359,6 @@
       "en": "CIP-19",
       "zh": "CIP-19"
      }
-    },
-    {
-     "href": "https://github.com/IntersectMBO/cardano-ledger/blob/master/eras/conway/impl/cddl/data/conway.cddl",
-     "text": {
-      "en": "ledger rules",
-      "zh": "账本规则"
-     }
     }
    ]
   },
@@ -1402,13 +1379,6 @@
      "text": {
       "en": "Solana docs",
       "zh": "Solana 文档"
-     }
-    },
-    {
-     "href": "https://solana.com/docs/core/pda",
-     "text": {
-      "en": "program addresses",
-      "zh": "程序地址"
      }
     }
    ]
@@ -1932,5 +1902,62 @@
   "bnb-chain",
   "polygon",
   "avalanche"
+ ],
+ "more": [
+  {
+   "href": "https://github.com/ethereum-lists/chains",
+   "text": {
+    "en": "EVM chain list",
+    "zh": "EVM 网络名录"
+   },
+   "for": {
+    "en": "Which networks use 0x… addresses",
+    "zh": "哪些网络用 0x… 地址"
+   }
+  },
+  {
+   "href": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm",
+   "text": {
+    "en": "HyperEVM docs",
+    "zh": "HyperEVM 文档"
+   },
+   "for": {
+    "en": "Accounts on HyperEVM",
+    "zh": "HyperEVM 的账户"
+   }
+  },
+  {
+   "href": "https://developer.bitcoin.org/devguide/transactions.html",
+   "text": {
+    "en": "Bitcoin guide",
+    "zh": "比特币指南"
+   },
+   "for": {
+    "en": "Dogecoin: when a key shows",
+    "zh": "狗狗币：什么时候公开公钥"
+   }
+  },
+  {
+   "href": "https://github.com/IntersectMBO/cardano-ledger/blob/master/eras/conway/impl/cddl/data/conway.cddl",
+   "text": {
+    "en": "ledger rules",
+    "zh": "账本规则"
+   },
+   "for": {
+    "en": "Cardano: what a payment carries",
+    "zh": "Cardano：一笔转账里带着什么"
+   }
+  },
+  {
+   "href": "https://solana.com/docs/core/pda",
+   "text": {
+    "en": "program addresses",
+    "zh": "程序地址"
+   },
+   "for": {
+    "en": "Solana: program addresses",
+    "zh": "Solana：程序地址"
+   }
+  }
  ]
 }

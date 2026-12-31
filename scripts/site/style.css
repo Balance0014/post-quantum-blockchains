@@ -2814,7 +2814,7 @@ html.bt .entries .entry > .en-n{min-width:0}
 @media (max-width:640px){.sigtab :is(th,td):nth-child(n+2){width:5.4em;padding-left:var(--sp-2)}.sigtab td.mono,.sigtab td.mono .nb-w{white-space:normal}} /* with larger text a range of sizes breaks at its dash instead of pushing the table out */
 @media (max-width:360px){.sigtab{font-size:14px}.sigtab .sg-n{overflow-wrap:break-word;letter-spacing:-.01em}.sigtab :is(th,td):nth-child(n+2){width:4.7em;padding-left:4px}} /* the narrowest phone: "leanSPHINCS" stays whole */
 .xcb .xc-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3);max-width:640px;margin:var(--sp-2) 0 var(--sp-3)}.xc-k b{display:block;font:600 24px/1.25 var(--f-display);font-variant-numeric:tabular-nums}.xc-k span{font-size:13px;line-height:1.5385;color:var(--ink-3)}
-.xc-g{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-4);margin:0 0 22px}.xc-g .seg{flex:0 1 auto;order:0}.xc-s{margin:0;font-size:var(--t-sm);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.xc-g{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-4);margin:0 0 22px}.xc-g .seg{flex:0 1 auto;order:0}.xc-s{margin:0;font-size:var(--t-sm);color:var(--ink-2);font-variant-numeric:tabular-nums}.xc-from{flex:1 0 100%;order:2;margin:0}
 .xc-f{margin:0}.xc-f svg{display:block;width:100%;height:150px;border-bottom:1px solid var(--line-2)}.xcbar{fill:var(--accent)}
 .xc-top{position:relative;height:0}.xc-top span{position:absolute;top:0;transform:translateX(-50%);font-size:12px;font-variant-numeric:tabular-nums;color:var(--ink-2)}
 .xc-ax{display:flex;justify-content:space-between;gap:2px var(--sp-3);margin-top:4px;font-size:12px;color:var(--ink-3)}.xc-ax span{white-space:nowrap}@media (max-width:640px){.xc-ax{flex-wrap:wrap}.xc-ax span:nth-child(2){order:1;flex-basis:100%;white-space:normal}}.xc-few{margin:0}
@@ -3294,3 +3294,5 @@ html.bt .tl .when{white-space:normal}html.bt .mk-seg{display:flex}@media (max-wi
 .watch-h:focus-visible{outline-offset:-2px}.watchbox[open]>.watch-h+.note-small{margin-top:var(--sp-2)}
 .nw-t a{white-space:nowrap}
 @media (max-width:640px){.page.att>.att-sec{margin-top:var(--sp-5)}.dhead~.dsec:has(>h2),#d-prog{margin-top:var(--sp-5)}.xmon .upd-day+.upd-day{margin-top:var(--sp-3)}}
+/* 0.7.67: the background sources at the foot of a page, closed until asked for */
+.more-src{margin:var(--sp-5) 0 0;font-size:var(--t-sm);color:var(--ink-2)}.more-src>summary{min-height:44px;display:inline-flex;align-items:center;gap:var(--sp-2);cursor:pointer}.more-src ul{margin:0;padding:0;list-style:none}.more-src li{padding:var(--sp-2) 0;overflow-wrap:anywhere}

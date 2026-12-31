@@ -1864,7 +1864,7 @@ def check_text_doc(doc, where, keys=('nav', 'title', 'desc', 'lede')):
                 if set(b) != {'usage', 'no'} or len(b['usage']) != 2 or not all(b['usage']):
                     sys.exit(f'{where}: section {sec["id"]}: the list of addresses has two groups with a number and the chains without one')
                 continue
-            kinds = set(b) - {'label', 'faq', 'ordered', 'coin'} - ({'fold'} if b.get('fold') is True and 'label' in b and all('chain' in x for x in b.get('list', [{}])) else set())
+            kinds = set(b) - {'label', 'faq', 'ordered', 'coin'} - ({'src'} if 'p' in b else set()) - ({'fold'} if b.get('fold') is True and 'label' in b and all('chain' in x for x in b.get('list', [{}])) else set())
             if len(kinds) != 1 or not kinds <= {'p', 'list', 'note', 'links', 'cards', 'rows', 'table', 'rows_of', 'topics'} or 'coin' in b and 'list' not in b or ('label' in b and not kinds & {'p', 'links', 'list'}) or b.get('faq', True) is not True:
                 sys.exit(f'{where}: section {sec["id"]}: each body block is one of p, links or list (each with an optional label), note, table, cards or rows (the list page); faq can only be true')
             if 'table' in b:
@@ -1877,6 +1877,16 @@ def check_text_doc(doc, where, keys=('nav', 'title', 'desc', 'lede')):
             if any(not ((set(x) == {'en', 'zh'} and x['en'] and x['zh']) or (set(x) - {'chain'} == {'text', 'src'} and x['text'].get('en') and x['text'].get('zh') and x['src']))
                    for x in b.get('list', [])):
                 sys.exit(f'{where}: section {sec["id"]}: each list item is {{en, zh}} or {{text: {{en, zh}}, src: [links]}}, with the chain it is about if it is about one')
+    for a in doc.get('more') or []:  # 0.7.67: the background sources at the foot of the page, each with what it is for
+        if not (str(a.get('href')).startswith('https://') and all((a.get(k) or {}).get(l) for k in ('for', 'text') for l in ('en', 'zh'))):
+            sys.exit(f'{where}: more: each has an https:// href, and `for` and `text` in en and zh')
+    for x in (x for s in doc.get('sections') or [] for b in s['body'] for x in [b, *(b.get('list') or [])] if isinstance(x, dict)):
+        for a in x.get('src') or []:
+            t = x.get('text') or x.get('p') or {}
+            for l in ('en', 'zh'):
+                w = a['text'][l] if a.get('on') else (a.get('after') or {}).get(l)
+                if w and w not in t.get(l, ''):
+                    sys.exit(f'{where}: a source stands after "{w}", which its sentence does not say: {t.get(l, "")[:80]}')
     if not doc.get('sections'):
         sys.exit(f'{where}: no sections')
     if banned_words(json.dumps(doc, ensure_ascii=False)):
@@ -3636,7 +3646,7 @@ def address_page(d, views, lang):
     mk = lambda r: (lambda v: {'t': name(v), 'chain': {'id': v['id'], 'name': name(v), 'icon': v['icon']}})(by[d['chains'][r['c']]['id']])
     tables = {
         'cov': {'cols': cov['cols'], 'group': True, 'mute': [1, 2, 3], 'cls': 'ad', 'fold': 2, 'rows': [[dict(mk(r), sub=cov['how'][d['chains'][r['c']]['how']], **{k: r[k] for k in ('id', 'many') if r.get(k)}), r['pre'], {'t': r.get('w') or cov['when'][r['when']], **({'sub': r['note']} if r.get('note') else {})},
-                                               {'src': r['src']}] for r in ranked(d['rows'])]},
+                                               {'src': r['src']} if r.get('src') else {'t': r['as']}] for r in ranked(d['rows'])]},
         'asks': {'cols': ['Coin' if lang == 'en' else '币', 'Sent to (each name opens its own page)' if lang == 'en' else '发给谁（点名字看它自己的说明）'], 'group': True, 'mute': [1], 'cls': 'as',
                  'rows': [[mk(r), {'t': (r['t'] + ('：' if lang == 'zh' else ': ') if r.get('t') else '') + r['to'], 'by': r['src']}] for r in ranked(d['asks'])]}}
     d = {**d, 'sections': [{**s, 'body': [{'table': tables[b['rows_of']]} if 'rows_of' in b else b for b in s['body']]} for s in d['sections']]}
@@ -3812,7 +3822,7 @@ def layer2_page(views):
             {'id': 'what-to-do', 'h': {'en': 'What the projects and researchers say to users', 'zh': '项目方和研究员对用户怎么说'},
              'body': [{'list': [
                  item('Arbitrum, Base, OP Labs, ZKsync and Linea each write that users need to do nothing today.',
-                      'Arbitrum、Base、OP Labs、ZKsync、Linea 都写明：用户今天不需要做任何事。', arb, base, op, zks, lin),
+                      'Arbitrum、Base、OP Labs、ZKsync、Linea 都写明：用户今天不需要做任何事。', *({**a(u, n, n), 'on': True} for u, n in ((ARB_PQ, 'Arbitrum'), (BASE_PQ, 'Base'), (OP_PQ, 'OP Labs'), (ZKSYNC_PQ, 'ZKsync'), (LINEA_PQ, 'Linea')))),
                  item('OP Labs makes one exception: large wallets should use “bunker mode”, which it does not explain.', 'OP Labs 说大额钱包是例外，要用「bunker mode」，但没解释那是什么。', a(OP_PQ, 'source', '出处')),
                  item('ethereum.org: “Never share your recovery phrase with anyone who says they can make your wallet quantum-safe. That is a scam.”',
                       '以太坊官网提醒：任何人说能让你的钱包抗量子、向你要助记词，都是骗局。', a(ETH_ORG_PQ, 'source', '出处'))]},
@@ -3883,7 +3893,7 @@ def ai_page(views):
              'body': [{'list': [
                  item('No official statement on this page names secp256k1, the curve of Bitcoin and Ethereum. The US list of 30 December: prime-field curves except P-384 and P-521, and Ed25519. NIST rates secp256k1 at 128 bits, the same as P-256.', '这一页引用的官方声明，都没有点名比特币和以太坊用的 secp256k1。美国 12-30 列的是 P-384、P-521 以外的素数域曲线，和 Ed25519。NIST 写 secp256k1 强度 128 位，和 P-256 一样。', a(AI_US2), a(site + 'official/#coins', 'What NIST says of it', 'NIST 怎么写它')),
                  item('ethereum.org, updated 13 December: no publicly known AI technique can break the signatures that protect Ethereum accounts; holders need to do nothing.', '以太坊官网（12-13 更新）：没有公开的 AI 技术能破解保护以太坊账户的签名，持币人不需要做什么。', a(AI_ETH)),
-                 item('Bitcoin developers disagree. One cryptographer wants secp256k1 retired first, and also writes that nobody outside knows how bad the attack is.', '比特币开发者看法不一。一位密码学家主张先尽快弃用 secp256k1，同时写明外界并不知道攻击有多严重。', a('https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588'))]}]},
+                 item('On the Bitcoin developers’ forum, one cryptographer wants secp256k1 retired first, and also writes that nobody outside knows how bad the attack is.', '比特币开发者论坛上，一位密码学家主张先尽快弃用 secp256k1，同时写明外界并不知道攻击有多严重。', a('https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588'))]}]},
             {'id': 'chains', 'h': {'en': 'What chains are doing about it', 'zh': '各条链在做什么'},
              'tl': {'en': 'All of these are drafts, discussions or plans. A larger elliptic curve is not post-quantum: a large enough quantum computer would break it too.',
                     'zh': '下面都还是草案、讨论或计划。换成更大的椭圆曲线不等于抗量子：足够大的量子计算机同样能破解。'},
@@ -4264,13 +4274,14 @@ def answer_pages(views, head, asof, gov=None):
              'body': [privacy_block(c) for c in p_old]},
             {'id': 'built-in', 'h': {'en': 'Privacy coins built on post-quantum cryptography', 'zh': '一开始就用抗量子密码的隐私币'}, 'body': [privacy_block(c) for c in p_new]},
             {'id': 'not-checked', 'h': {'en': 'Not checked', 'zh': '没有查过的'},
-             'body': [{'list': [{'text': {'en': f"Among the ten largest privacy coins on CoinGecko: {join(pc['not_checked'], 'en')}. That says nothing about them.",
-                                          'zh': f"CoinGecko 市值前十的隐私币里，没有查过 {join(pc['not_checked'], 'zh')}。这不代表它们好或不好。"}, 'src': [pc['not_checked_src']]}]},
+             'body': [{'list': [{'en': f"Among the ten largest privacy coins on CoinGecko: {join(pc['not_checked'], 'en')}. That says nothing about them.",
+                                          'zh': f"CoinGecko 市值前十的隐私币里，没有查过 {join(pc['not_checked'], 'zh')}。这不代表它们好或不好。"}]},
                       {'p': {'en': "Breaking classical signatures takes a quantum computer far larger than today's.", 'zh': '传统签名要远比今天强大的量子计算机才破得了。'}},
                       {'p': not_rating},
                       {'links': [{'href': site + 'quantum-resistant-blockchains/', 'text': {'en': 'Every chain with post-quantum signatures', 'zh': '全部能用抗量子签名的链'}},
                                  {'href': site + 'quantum-threat/', 'text': {'en': 'What a quantum computer threatens', 'zh': '量子计算机威胁的是什么'}}]}]},
         ],
+        'more': [*pc['more'], {**pc['not_checked_src'], 'for': {'en': 'The ten largest privacy coins', 'zh': '市值前十的隐私币'}}],
         'qa': {'q': {'en': 'Which privacy coins are quantum resistant?', 'zh': '哪些隐私币用抗量子密码？'}, 'ids': [c['id'] for c in pc['coins']], 'day': pc['reviewed']},
         'sf': {'n': len(pc['coins']), 'b': len(p_new)}, 'sf_ids': [c['id'] for c in pc['coins']],
     })

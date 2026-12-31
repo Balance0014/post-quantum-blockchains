@@ -15,20 +15,28 @@
       "text": {
        "en": "source",
        "zh": "出处"
+      },
+      "after": {
+       "en": "post-quantum.",
+       "zh": "新的 Bonsai 地址用抗量子签名。"
       }
      },
      {
       "href": "https://forum.zcashcommunity.com/t/60414",
       "text": {
-       "en": "the proposal",
-       "zh": "提案"
+       "en": "source",
+       "zh": "出处"
+      },
+      "after": {
+       "en": "on 12 January 2027.",
+       "zh": "还没定案。"
       }
      },
      {
       "href": "https://zakura.com/pq/",
       "text": {
-       "en": "the plan",
-       "zh": "计划"
+       "en": "source",
+       "zh": "出处"
       }
      }
     ]
@@ -42,20 +50,17 @@
       "text": {
        "en": "source",
        "zh": "出处"
-      }
-     },
-     {
-      "href": "https://github.com/zcash/zips/blob/e579a70813331c451cd31e177a5cc3f1fa6c03cc/zips/zip-0273.md",
-      "text": {
-       "en": "ZIP 273",
-       "zh": "ZIP 273"
+      },
+      "after": {
+       "en": "knows the address that was paid.",
+       "zh": "就读得出来。"
       }
      },
      {
       "href": "https://zodl.com/navigating-nu8-with-zodl/",
       "text": {
-       "en": "the wallet guide",
-       "zh": "钱包指南"
+       "en": "source",
+       "zh": "出处"
       }
      }
     ]
@@ -87,13 +92,17 @@
       "text": {
        "en": "source",
        "zh": "出处"
+      },
+      "after": {
+       "en": "could be revealed.",
+       "zh": "可能被查出来。"
       }
      },
      {
       "href": "https://github.com/jeffro256/carrot/blob/c4c30e8b4720556c23e932586d64e396e341d0ff/carrot.md",
       "text": {
-       "en": "next upgrade",
-       "zh": "下次升级"
+       "en": "source",
+       "zh": "出处"
       }
      }
     ]
@@ -154,15 +163,19 @@
      {
       "href": "https://docs.decred.org/privacy/cspp/overview/",
       "text": {
-       "en": "amounts",
-       "zh": "金额"
+       "en": "source",
+       "zh": "出处"
+      },
+      "after": {
+       "en": "public already.",
+       "zh": "本来就公开。"
       }
      },
      {
       "href": "https://github.com/decred/dcrd/releases/tag/release-v2.0.0",
       "text": {
-       "en": "mixing",
-       "zh": "混币"
+       "en": "source",
+       "zh": "出处"
       }
      }
     ]
@@ -331,13 +344,17 @@
       "text": {
        "en": "source",
        "zh": "出处"
+      },
+      "after": {
+       "en": "a post-quantum method.",
+       "zh": "Kyber 加密。"
       }
      },
      {
       "href": "https://github.com/pqabelian/pqringctx/blob/a5290eb8e5b8e6f9e58e53042d63df65874a080e/mlpkeys.go#L24-L39",
       "text": {
-       "en": "address types",
-       "zh": "地址类型"
+       "en": "source",
+       "zh": "出处"
       }
      }
     ]
@@ -356,13 +373,17 @@
       "text": {
        "en": "source",
        "zh": "出处"
+      },
+      "after": {
+       "en": "not elliptic curves.",
+       "zh": "不用椭圆曲线。"
       }
      },
      {
       "href": "https://neptune.cash/articles/critical-vulnerability-disclosure",
       "text": {
-       "en": "the bug",
-       "zh": "漏洞"
+       "en": "source",
+       "zh": "出处"
       }
      }
     ]
@@ -432,5 +453,18 @@
    "en": "CoinGecko, 30 Dec 2026",
    "zh": "CoinGecko，2026-12-30"
   }
- }
+ },
+ "more": [
+  {
+   "href": "https://github.com/zcash/zips/blob/e579a70813331c451cd31e177a5cc3f1fa6c03cc/zips/zip-0273.md",
+   "text": {
+    "en": "ZIP 273",
+    "zh": "ZIP 273"
+   },
+   "for": {
+    "en": "Amounts on Bonsai addresses",
+    "zh": "Bonsai 地址上的金额"
+   }
+  }
+ ]
 }

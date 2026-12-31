@@ -88,29 +88,17 @@
       "en": "No, the exchange does it: it holds the private keys, not you. When depends on the chain offering post-quantum accounts and on the exchange adding support.",
       "zh": "不用，由交易所做：私钥在平台手里，不在你手里。什么时候换，看这条链有没有抗量子账户，再看交易所接不接入。"
      },
-     "faq": true
-    },
-    {
-     "links": [
+     "faq": true,
+     "src": [
       {
        "href": "https://help.coinbase.com/en-ca/coinbase/getting-started/crypto-education/exchanges-self-custody-wallets",
        "text": {
-        "en": "Coinbase on exchanges and self-custody",
-        "zh": "Coinbase 的交易所托管说明"
-       }
-      },
-      {
-       "href": "https://www.coinbase.com/learn/your-crypto/custodial-and-non-custodial-wallets",
-       "text": {
-        "en": "Coinbase on custodial wallets",
-        "zh": "Coinbase 的托管钱包说明"
-       }
-      },
-      {
-       "href": "https://quantum.starkware.co/roadmap",
-       "text": {
-        "en": "StarkWare roadmap",
-        "zh": "StarkWare 路线图"
+        "en": "source",
+        "zh": "出处"
+       },
+       "after": {
+        "en": "it holds the private keys, not you.",
+        "zh": "不在你手里。"
        }
       }
      ]
@@ -136,29 +124,13 @@
       "en": "The exception, stated in BIP-32: with the extended public key (xpub) and one ordinary child private key, every key in that branch can be derived.",
       "zh": "例外（BIP-32 写明）：扩展公钥（xpub）泄露了，再加上其中一个普通子私钥，就能算出这一支的全部密钥。"
      },
-     "faq": true
-    },
-    {
-     "links": [
+     "faq": true,
+     "src": [
       {
        "href": "https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki",
        "text": {
         "en": "BIP-32",
         "zh": "BIP-32"
-       }
-      },
-      {
-       "href": "https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki",
-       "text": {
-        "en": "BIP-39",
-        "zh": "BIP-39"
-       }
-      },
-      {
-       "href": "https://developer.bitcoin.org/devguide/transactions.html",
-       "text": {
-        "en": "Bitcoin developer guide",
-        "zh": "比特币开发者指南"
        }
       }
      ]
@@ -177,29 +149,24 @@
       "en": "Not decided, and no date is set. Draft BIP-361 would first stop payments to quantum-vulnerable address types, then require a rescue method to spend with old signatures. Another draft, evidence-graded settlement, would freeze nothing.",
       "zh": "还没有定，也没有启用日期。草案 BIP-361 提议先禁止往量子计算机能攻破的地址转币，之后用旧签名转出要走救援办法；另一份草案「证据分级结算」主张不冻结任何币。"
      },
-     "faq": true
-    },
-    {
-     "links": [
+     "faq": true,
+     "src": [
       {
        "href": "https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki",
        "text": {
-        "en": "Draft BIP-361",
-        "zh": "BIP-361 草案"
+        "en": "source",
+        "zh": "出处"
+       },
+       "after": {
+        "en": "to spend with old signatures.",
+        "zh": "要走救援办法"
        }
       },
       {
        "href": "https://delvingbitcoin.org/t/evidence-graded-settlement-handling-quantum-vulnerable-coins-without-a-freeze-spec-prototype-second-implementation/3615",
        "text": {
-        "en": "Evidence-graded settlement proposal",
-        "zh": "证据分级结算提案"
-       }
-      },
-      {
-       "href": "https://delvingbitcoin.org/t/unmigrated-coins-getting-the-data-on-the-table/3834",
-       "text": {
-        "en": "Discussion on unmigrated coins",
-        "zh": "未迁移旧币的讨论"
+        "en": "source",
+        "zh": "出处"
        }
       }
      ]
@@ -523,6 +490,63 @@
      ]
     }
    ]
+  }
+ ],
+ "more": [
+  {
+   "href": "https://www.coinbase.com/learn/your-crypto/custodial-and-non-custodial-wallets",
+   "text": {
+    "en": "Coinbase on custodial wallets",
+    "zh": "Coinbase 的托管钱包说明"
+   },
+   "for": {
+    "en": "Coins on an exchange",
+    "zh": "币放在交易所"
+   }
+  },
+  {
+   "href": "https://quantum.starkware.co/roadmap",
+   "text": {
+    "en": "StarkWare roadmap",
+    "zh": "StarkWare 路线图"
+   },
+   "for": {
+    "en": "Post-quantum accounts on Starknet",
+    "zh": "Starknet 的抗量子账户"
+   }
+  },
+  {
+   "href": "https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki",
+   "text": {
+    "en": "BIP-39",
+    "zh": "BIP-39"
+   },
+   "for": {
+    "en": "Recovery phrases",
+    "zh": "助记词"
+   }
+  },
+  {
+   "href": "https://developer.bitcoin.org/devguide/transactions.html",
+   "text": {
+    "en": "Bitcoin developer guide",
+    "zh": "比特币开发者指南"
+   },
+   "for": {
+    "en": "Keys and addresses",
+    "zh": "密钥和地址"
+   }
+  },
+  {
+   "href": "https://delvingbitcoin.org/t/unmigrated-coins-getting-the-data-on-the-table/3834",
+   "text": {
+    "en": "Discussion on unmigrated coins",
+    "zh": "未迁移旧币的讨论"
+   },
+   "for": {
+    "en": "Bitcoin that never moves",
+    "zh": "没迁移的旧比特币"
+   }
   }
  ]
 }
