@@ -296,6 +296,7 @@ test.describe('Home', () => {
      median and slowest click are printed for the trend. */
   test('Speed: every filter click redraws the table within 300 ms', async ({ page, browserName }, info) => {
     test.skip(browserName !== 'chromium', 'CPU slowdown is a Chromium (CDP) feature');
+    test.skip(!!process.env.BASE_URL, 'measured alone, in its own step, on every build; next to other tests it measures the crowding');
     const rate = +process.env.SPEED_CPU_SLOWDOWN || 4;
     const cdp = await page.context().newCDPSession(page);
     if (rate > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate });
