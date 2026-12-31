@@ -46580,7 +46580,6 @@
     "zh": "尚无抗量子账户签名（验证代码已合并但未启用：Falcon-1024 padded、SQIsign-I、UOV-Is-pkc）"
    },
    "algo_chips": [
-    "fips204",
     "falcon"
    ],
    "consensus": {
@@ -46671,21 +46670,22 @@
      "date": "2026-12-12",
      "type": "proposal",
      "grade": "primary",
-     "name": "Neo’s proposal index lists five drafts covering signatures, key encryption, hardware signing, wallet files, and key derivation.",
-     "zh": "Neo 提案索引列出五份草案，涉及签名、密钥加密、硬件签名、钱包文件和密钥派生。",
+     "name": "A core developer opens draft proposals on signatures, keys, hardware signing and wallets. On 31 December 2026 all nine were closed and resubmitted, unmerged. The signature draft now lists Falcon, UOV and SQIsign, no longer ML-DSA-65.",
+     "zh": "核心开发者提交提案草案，涉及签名、密钥、硬件签名和钱包。九份草案 2026-12-31 关掉重开，都没合并。签名那份现在列 Falcon、UOV、SQIsign，不再有 ML-DSA-65。",
      "status": {
-      "en": "Listed as drafts",
-      "zh": "列为草案"
+      "en": "Drafts, not merged",
+      "zh": "草案，未合并"
      },
-     "source_url": "https://github.com/neo-project/proposals/pull/251",
+     "source_url": "https://github.com/neo-project/proposals/pull/264",
      "verified": true,
      "progress": false,
      "pq": "core",
      "news": {
-      "en": "Neo’s proposal index lists five drafts, including one on post-quantum signatures.",
-      "zh": "Neo 提案索引列出五份草案，其中一份涉及抗量子签名。"
+      "en": "A Neo core developer opened draft proposals, one of them on post-quantum signatures.",
+      "zh": "Neo 核心开发者提交一组提案草案，其中一份涉及抗量子签名。"
      },
      "extra_sources": [
+      "https://github.com/neo-project/proposals/pull/251",
       "https://github.com/neo-project/proposals/issues/245"
      ]
     },
@@ -46775,7 +46775,7 @@
    ],
    "sources": [
     "https://github.com/neo-project/neo/pull/4929",
-    "https://github.com/neo-project/proposals/pull/251",
+    "https://github.com/neo-project/proposals/pull/264",
     "https://github.com/neo-project/neo/issues/4239",
     "https://github.com/neo-project/neo/blob/v3.11.6/src/Neo/SmartContract/Native/PolicyContract.cs"
    ],
@@ -46921,26 +46921,6 @@
       "zh": "合约验签方法。"
      },
      "level": null
-    },
-    {
-     "scheme": "ML-DSA",
-     "family": "lattice",
-     "params": "ML-DSA-65 (1952 B, 3309 B)",
-     "param_std": true,
-     "track": "std",
-     "role": "proposed",
-     "since": {
-      "en": "Draft proposal opened 2026-12-12",
-      "zh": "2026-12-12 提交提案草案"
-     },
-     "since_date": "2026-12-12",
-     "source": "https://github.com/neo-project/proposals/pull/251",
-     "note": {
-      "en": "The default in a draft proposal; not merged, and not in the merged code.",
-      "zh": "提案草案里的默认方案；草案没合并，已合并的代码里也没有。"
-     },
-     "level": 3,
-     "level_by": "standard"
     }
    ],
    "x_talk": [

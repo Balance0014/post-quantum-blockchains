@@ -3109,13 +3109,13 @@ def timeline_view(T, lab):
                     'src': {'en': z.get('src_en', u['official_source']), 'zh': src_zh}, 'url': u['url'], 'quote': u['quote']})
     nxt.sort(key=lambda n: n['key'])
     items.sort(key=lambda x: x['date'])
-    # the page's one-line conclusion cites the final NIST IR 8547 (ECDSA-type signatures deprecated after 2030, disallowed after 2035)
-    nist = next((x for x in items if x['url'] == NIST_IR8547), None)
+    # the page's one-line conclusion cites NIST's timetable of 30 December 2026, which replaced the dates of IR 8547 (2030 and 2035)
+    nist = next((x for x in items if x['url'] == NIST_DATES), None)
     return {'items': items, 'next': nxt, 'checked': T['checked_at'],
             'nist': nist and {'date': nist['date'], 'url': nist['url'], 'quote': nist['quote']}, 'ladder': deadline_ladder(load(DEADLINES))}
 
 
-NIST_IR8547 = 'https://csrc.nist.gov/pubs/ir/8547/final'
+NIST_DATES = 'https://csrc.nist.gov/projects/crypto-transitions'
 DEADLINES = 'data/authority-deadlines.json'
 LADDER_KINDS = ('start', 'plan', 'deprecated', 'complete', 'disallow')
 LADDER_FORCE = ('rule', 'guidance', 'advice', 'unstated')
@@ -3589,7 +3589,7 @@ PRIVACY_COINS = 'data/privacy-coins.json'
 MONTHS_LONG = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December')
 FIPS204_URL = 'https://csrc.nist.gov/pubs/fips/204/final'
 IR8547_URL = 'https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf'
-NIST_DEPRECATED = int(re.search(r'Deprecated after (\d{4})', json.loads((ROOT / 'data/authority-deadlines.json').read_text(encoding='utf-8'))['ir8547']['table2_rows'][0]['rule'])[1])  # the last year NIST recommends ECDSA, EdDSA and RSA
+NIST_CURVES_END = min(m['year'] for j in json.loads((ROOT / 'data/authority-deadlines.json').read_text(encoding='utf-8'))['jurisdictions'] if j['id'] == 'us-nist' for m in j['milestones'] if m['kind'] == 'disallow')  # the last year NIST's standards allow a new signature on P-256 or Ed25519
 BIP360_URL = 'https://github.com/bitcoin/bips/blob/1520e170e6a3754924acaf6402bfb400a0f51c7b/bip-0360.mediawiki?plain=1#L39'
 
 
@@ -3826,9 +3826,10 @@ def layer2_page(views):
 
 # /did-ai-break-bitcoin/ (0.7.34): what was disclosed in December 2026 about elliptic curves, each statement read at its own address
 # on AI_CHECKED. A line changes only after that page is read again.
-AI_CHECKED = '2026-12-30'
+AI_CHECKED = '2026-12-31'
 AI_CHAINS = ('bitcoin', 'ethereum', 'monero', 'zcash', 'firo')
 AI_US = 'https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf'
+AI_US2 = 'https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography'
 AI_NIST = 'https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security'
 AI_LABS = 'https://www.anthropic.com/news/joint-statement-cryptography'
 AI_LABS2 = 'https://openai.com/index/joint-statement-recent-advances-cryptography/'
@@ -3862,12 +3863,12 @@ def ai_page(views):
         'desc': {'en': 'No published method breaks the curve behind Bitcoin and Ethereum signatures. What AI labs and governments said in December 2026, with sources.',
                  'zh': '目前没有公开的方法能破解比特币和以太坊签名用的曲线。AI 公司和政府在 2026 年 12 月说了什么，逐条附出处。'},
         'lede': {'en': f"No published method can break them, as of {say_date(AI_CHECKED, 'en')}. "
-                       'Two AI labs found weaknesses in some cryptography in use and told the US government, but published no method and named no curve, so nobody outside can say how far it reaches.',
+                       'Two AI labs found weaknesses in some cryptography but published no method. For sensitive information, the US advises moving quickly off curves like P-256; Bitcoin’s is of that kind, but not named.',
                  'zh': f'目前没有公开的方法能破解（截至 {AI_CHECKED}）。'
-                       '两家 AI 公司在部分现用的密码学算法里找到了弱点，报给了美国政府；方法没公开，也没点名是哪些曲线，外界还判断不了影响有多大。'},
+                       '两家 AI 公司在部分算法里找到弱点，没公开方法。美国建议保护敏感信息时尽快换掉 P-256 这类曲线；比特币用的属于这类，但没点名。'},
         'sections': [
             {'id': 'disclosed', 'h': {'en': 'What was disclosed', 'zh': '公布了什么'},
-             'tl': {'en': 'Only the last entry names Bitcoin’s curve, secp256k1.', 'zh': '只有最后一条点名了比特币用的曲线 secp256k1。'},
+             'tl': {'en': 'Only the second preprint, of 16 December, names Bitcoin’s curve, secp256k1.', 'zh': '只有 12 月 16 日的第二篇预印本点名了比特币用的曲线 secp256k1。'},
              'body': [{'table': {'cols': [{'en': 'Date', 'zh': '日期'}, {'en': 'Who', 'zh': '谁'}, {'en': 'What they said', 'zh': '说了什么'}], 'rows': [
                  said('2026-12-02', ('US government (ONCD, NSA, CISA)', '美国政府（ONCD、NSA、CISA）'), ('AI companies’ discoveries affect some cryptography in use. No immediate, widespread threat; upgrade quickly.', 'AI 公司的发现影响部分现用的密码学算法。目前没有即时、大范围的威胁，要求尽快升级。'), a(AI_US)),
                  said('2026-12-02', ('UK (NCSC)', '英国（NCSC）'), ('Organisations should move to post-quantum cryptography promptly.', '各机构要尽快换成抗量子密码。'), a('https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography')),
@@ -3875,18 +3876,19 @@ def ai_page(views):
                  said('2026-12-03', ('NIST', 'NIST'), ('It keeps its confidence in its post-quantum standards; a tighter timetable for retiring quantum-vulnerable cryptography comes soon.', '对自己的抗量子标准仍有信心；很快为易受量子攻击的算法公布更紧的停用时间表。'), a(AI_NIST)),
                  said('2026-12-05', ('OpenAI and Anthropic', 'OpenAI 和 Anthropic'), ('Each found weaknesses in the mathematics, with unreleased models. NIST’s post-quantum standards are not touched; no immediate threat to the public.', '各自用未发布的模型，在数学本身找到弱点。不影响 NIST 的抗量子标准，对公众没有即时威胁。'), a(AI_LABS, 'Anthropic', 'Anthropic'), a(AI_LABS2, 'OpenAI', 'OpenAI')),
                  said('2026-12-06', ('Ethereum Foundation researchers', '以太坊基金会研究员'), ('Treat BN254, a curve used by some proof systems and by Tornado Cash, as insecure even without a quantum computer. Ordinary wallets are not affected.', 'BN254 应当视为已经不可靠，没有量子计算机也一样；它用在部分证明系统和 Tornado Cash 里。普通钱包不受影响。'), a(AI_BN254)),
-                 said('2026-12-15', ('Two preprints, 15 and 16 December', '两篇预印本，12-15 和 12-16'), ('A faster method in theory. Mostly AI-generated text that no person has checked. The second names secp256k1: impractical for it at present.', '理论上更快的解法。文字主要由 AI 生成，没有人核验过。第二篇点名 secp256k1：目前不实用。'), a(AI_PAPER1, 'first', '第一篇'), a(AI_PAPER2, 'second', '第二篇'))]}}]},
+                 said('2026-12-15', ('Two preprints, 15 and 16 December', '两篇预印本，12-15 和 12-16'), ('A faster method in theory. Mostly AI-generated text that no person has checked. The second names secp256k1: impractical for it at present.', '理论上更快的解法。文字主要由 AI 生成，没有人核验过。第二篇点名 secp256k1：目前不实用。'), a(AI_PAPER1, 'first', '第一篇'), a(AI_PAPER2, 'second', '第二篇')),
+                 said('2026-12-30', ('US government (five agencies, NIST among them)', '美国政府（五个部门，含 NIST）'), ('For sensitive information, move quickly off curves such as P-256 and Ed25519. NIST’s new dates: curves smaller than 384 bits are deprecated now and disallowed in its standards after 2027.', '保护敏感信息，要尽快换掉 P-256、Ed25519 这类曲线。NIST 的新日期：小于 384 位的曲线现在起不再推荐，2027 年后它的标准不许用。'), a(AI_US2, 'statement', '声明'), a(NIST_DATES, 'NIST’s dates', 'NIST 时间表'))]}}]},
             {'id': 'bitcoin', 'h': {'en': 'Does it reach Bitcoin and Ethereum signatures?', 'zh': '会影响比特币和以太坊的签名吗？'},
              'body': [{'list': [
-                 item('No official statement on this page names secp256k1 or Ed25519.', '这一页引用的官方声明，都没有点名 secp256k1 或 Ed25519。'),
-                 item('ethereum.org: no publicly known AI technique can break the signatures that protect Ethereum accounts; holders need to do nothing.', '以太坊官网：没有公开的 AI 技术能破解保护以太坊账户的签名，持币人不需要做什么。', a(AI_ETH)),
+                 item('No official statement on this page names secp256k1, the curve of Bitcoin and Ethereum. The US list of 30 December: prime-field curves except P-384 and P-521, and Ed25519. NIST rates secp256k1 at 128 bits, the same as P-256.', '这一页引用的官方声明，都没有点名比特币和以太坊用的 secp256k1。美国 12-30 列的是 P-384、P-521 以外的素数域曲线，和 Ed25519。NIST 写 secp256k1 强度 128 位，和 P-256 一样。', a(AI_US2), a(site + 'official/#coins', 'What NIST says of it', 'NIST 怎么写它')),
+                 item('ethereum.org, updated 13 December: no publicly known AI technique can break the signatures that protect Ethereum accounts; holders need to do nothing.', '以太坊官网（12-13 更新）：没有公开的 AI 技术能破解保护以太坊账户的签名，持币人不需要做什么。', a(AI_ETH)),
                  item('Bitcoin developers disagree. One cryptographer wants secp256k1 retired first, and also writes that nobody outside knows how bad the attack is.', '比特币开发者看法不一。一位密码学家主张先尽快弃用 secp256k1，同时写明外界并不知道攻击有多严重。', a('https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588'))]}]},
             {'id': 'chains', 'h': {'en': 'What chains are doing about it', 'zh': '各条链在做什么'},
              'tl': {'en': 'All of these are drafts, discussions or plans. A larger elliptic curve is not post-quantum: a large enough quantum computer would break it too.',
                     'zh': '下面都还是草案、讨论或计划。换成更大的椭圆曲线不等于抗量子：足够大的量子计算机同样能破解。'},
              'body': [{'table': {'cols': [{'en': 'Chain', 'zh': '链'}, {'en': 'What is on the table', 'zh': '在做什么'}, {'en': 'How far', 'zh': '到哪一步'}, {'en': 'Source', 'zh': '出处'}], 'rows': [
                  of('bitcoin', ('Waystone, from ten developers: an output that takes a P-521 signature, the hash-based SHRINCS, or both', '十位开发者提出 Waystone：新的输出类型，可用 P-521 签名、哈希签名 SHRINCS，或两者一起'), ('A design, not adopted', '设计稿，没有被采纳'), 'https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789'),
-                 of('zcash', ('Freeze the shielded pools if an attack on their curves becomes imminent', '对所用曲线的攻击迫近时，冻结屏蔽池'), ('A draft held in reserve; nothing changes today', '备用草案，今天什么都不改变'), 'https://github.com/zcash/zips/pull/1540'),
+                 of('zcash', ('Freeze the shielded pools if an attack on their curves becomes imminent', '对所用曲线的攻击迫近时，冻结屏蔽池'), ('A draft held in reserve; no pool is frozen today', '备用草案，今天没有冻结任何池'), 'https://github.com/zcash/zips/pull/1540'),
                  of('monero', ('384-bit curves in the next hard fork', '下一次硬分叉改用 384 位曲线'), ('Under discussion', '研究人员在讨论，没有决定'), 'https://github.com/monero-project/research-lab/issues/170'),
                  of('firo', ('A move to P-384; post-quantum transparent addresses separately', '换成 P-384；抗量子的透明地址另外做'), ('P-384: planned by the end of March 2027', 'P-384：计划 2027 年第一季度末前'), 'https://forum.firo.org/t/post-quantum-and-ecc-updates-requiring-community-feedback/4597')]}}]},
             {'id': 'what-to-do', 'h': {'en': 'What the projects and researchers say to users', 'zh': '项目方和研究员对用户怎么说'},
@@ -4202,7 +4204,7 @@ def answer_pages(views, head, asof, gov=None):
             {'id': 'when', 'h': {'en': 'When', 'zh': '什么时候'},
              'body': [{'p': {'en': 'We do not forecast a year. Governments have set dates for their own systems, not for blockchains:',
                              'zh': '本站不预测年份。各国政府给自己的系统定了期限，不是给区块链定的：'}},
-                      *([{'list': [li for _, li in sorted([(x['year'], {'text': {'en': x['what_en'], 'zh': x['what_zh']}, 'src': [{'href': x['url'], 'text': {'en': 'NIST IR 8547', 'zh': 'NIST IR 8547'}}]}) for x in nist_ms] + eo_li, key=lambda t: t[0])]}] if nist_ms else []),
+                      *([{'list': [li for _, li in sorted([(x['year'], {'text': {'en': x['what_en'], 'zh': x['what_zh']}, 'src': [{'href': x['url'], 'text': {'en': 'NIST, 30 December 2026', 'zh': 'NIST，2026-12-30'}}]}) for x in nist_ms] + eo_li, key=lambda t: t[0])]}] if nist_ms else []),
                       {'links': [{'href': site + 'official/', 'text': {'en': 'Every government deadline', 'zh': '全部政府期限'}}]}]},
             {'id': 'what-to-do', 'h': {'en': 'Where the chains stand', 'zh': '各条链走到哪一步'},
              'body': [{'list': [{'en': f'{use} chains, at stage 4 or 5, have post-quantum signatures on mainnet.', 'zh': f'{use} 条链在阶段 4、5，主网有抗量子签名。'},
@@ -4648,7 +4650,7 @@ def main():
                                    for f, enc in (('x_weekly.csv', 'text/csv'), ('x_daily.csv', 'text/csv'), ('x_weekly.json', 'application/json'), ('x_daily.json', 'application/json'), ('chart.svg', 'image/svg+xml'))]}
             pages.append((lang, 'attention/', dict(common, page='attention', chains=[], att=page_text(att, lang), origin=ORIGIN),
                           t['att_title'], t['att_desc'], ld))
-        pages.append((lang, 'milestones/', dict(common, page='milestones', chains=home['chains'], months=months, events=events, ahead=dict(STEPS.ahead(views, asof), nist=NIST_DEPRECATED)), t['ms_title_t'], '', None))
+        pages.append((lang, 'milestones/', dict(common, page='milestones', chains=home['chains'], months=months, events=events, ahead=dict(STEPS.ahead(views, asof), nist=NIST_CURVES_END)), t['ms_title_t'], '', None))
         if people:
             uses, apart = designer_uses(views, people)
             pages.append((lang, 'designers/', dict(common, page='designers', chains=[], people=people, uses=uses, apart=apart, scatter=scatter, names=names), t['dz_title_t'], '', None))

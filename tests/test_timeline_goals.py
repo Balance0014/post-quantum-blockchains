@@ -50,7 +50,7 @@ class Goals(Built):
                 self.assertEqual(rest, [sum(m)], 'below the dates only what is left')
                 self.assertEqual(len(self.chains), sum(n), 'every listed chain, once')
                 self.assertIn('not a forecast' if lang == 'en' else '不是本站的预测', plain(box))
-                self.assertIn(str(B.NIST_DEPRECATED), plain(re.search(r'<span class="goal-n".*?</span>', fig, re.S)[0]))
+                self.assertIn(str(B.NIST_CURVES_END), plain(re.search(r'<span class="goal-n".*?</span>', fig, re.S)[0]))
                 self.assertIn('id="fig-run"', box, 'the old address of the chart this replaced still leads here')
 
     def test_a_date_that_passes_is_marked(self):

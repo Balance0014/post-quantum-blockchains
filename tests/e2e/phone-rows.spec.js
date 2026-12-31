@@ -4,9 +4,9 @@ const { test, expect } = require('./helpers');
 const open = (page, url) => page.goto(url); // waits until the page says it is ready (helpers.js)
 
 const LONGEST = {
-  'quantum-address-check/': 7, 'ml-dsa/': 9, 'quantum-threat/': 8, 'edge-cases/': 4, 'official/': 5, 'designers/': 8, 'questions/': 9.5,
+  'quantum-address-check/': 7, 'ml-dsa/': 9, 'quantum-threat/': 8, 'edge-cases/': 4, 'official/': 5.7 /* 5 until 0.7.66. The total page agreed on 31 December 2026, 19:48: the content belongs there, the number was too small. NIST's dates of 30 December: under 384 bits deprecated now and not after 2027, the rest after 2032, and what that says of secp256k1 */, 'designers/': 8, 'questions/': 9.5,
   '': 8.5, 'x/': 14, 'attention/': 7, 'milestones/': 6, 'data/': 5.5, 'make/': 4.5, 'topics/': 6, 'quantum-resistant-blockchains/': 13.5, 'quantum-resistant-privacy-coins/': 8.5,
-  'ethereum-layer-2/': 9.5, 'did-ai-break-bitcoin/': 7.5, 'verify/': 4, 'method/': 9, 'listing/': 8, 'about/': 4, 'disclaimer/': 4, 'fix/': 3, 'chains/bitcoin/': 9.5 /* 0.7.63: moving old coins and exposed keys came out of a closed box; 0.7.64: the row of days above the chart of posts */, 'chains/zcash/': 11, 'chains/qrl/': 9.5, 'chains/abelian/': 8.5,
+  'ethereum-layer-2/': 9.5, 'did-ai-break-bitcoin/': 8 /* 7.5 until 0.7.66, agreed the same way: the statement of five US agencies of 30 December, and that it does not name secp256k1 */, 'verify/': 4, 'method/': 9, 'listing/': 8, 'about/': 4, 'disclaimer/': 4, 'fix/': 3, 'chains/bitcoin/': 9.5 /* 0.7.63: moving old coins and exposed keys came out of a closed box; 0.7.64: the row of days above the chart of posts */, 'chains/zcash/': 11, 'chains/qrl/': 9.5, 'chains/abelian/': 8.5,
 };
 const FOLDED = ['quantum-address-check/', 'ml-dsa/', 'quantum-threat/', 'edge-cases/'];
 
