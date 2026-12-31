@@ -53137,6 +53137,22 @@
      },
      "url": "https://x.com/jaredctate/status/2133358402583871868",
      "checked": "2026-12-31"
+    },
+    {
+     "date": "2025-12-15",
+     "who": "Jared Tate",
+     "relation": {
+      "en": "Founder of DigiByte",
+      "zh": "DigiByte 创始人"
+     },
+     "role": "founder_core",
+     "type": "statement",
+     "summary": {
+      "en": "Jared Tate expects quantum computers to threaten the signatures of Bitcoin, Litecoin and DigiByte in 10 to 20 years, and believes all three will have quantum-resistant cryptography by about 2030.",
+      "zh": "Jared Tate 估计量子计算机 10 到 20 年后会威胁比特币、莱特币和 DigiByte 的签名，他相信三条链到 2030 年前后都会加入抗量子密码。"
+     },
+     "url": "https://x.com/jaredctate/status/2000663762626601317",
+     "checked": "2026-12-31"
     }
    ]
   },
@@ -53615,7 +53631,24 @@
      "zh": "Secret Network 计划约 1 月 13 日升级，新建账户可用抗量子密钥；现有账户不能原地换。"
     }
    },
-   "x_talk": [],
+   "x_talk": [
+    {
+     "date": "2026-05-31",
+     "who": "Secret Network",
+     "relation": {
+      "en": "Official Secret Network account",
+      "zh": "Secret Network 官方账号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Secret Network says that another team, Cryptic, is building a post-quantum key management system on its confidential computers.",
+      "zh": "Secret Network 称，另一个团队 Cryptic 正用它的机密计算环境搭一套抗量子的密钥管理系统。"
+     },
+     "url": "https://x.com/SecretNetwork/status/2061115489527660652",
+     "checked": "2026-12-31"
+    }
+   ],
    "checks": [
     {
      "date": "2026-12-26",
