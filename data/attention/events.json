@@ -18,22 +18,6 @@
    "kind": "paper"
   },
   {
-   "week": "2022-04-11",
-   "peak_day": "2022-04-14",
-   "date": "2022-04-08",
-   "what": {
-    "en": "OpenSSH 9.0 made the post-quantum NTRU Prime + X25519 hybrid key exchange the default.",
-    "zh": "OpenSSH 9.0 发布，默认改用抗量子的 NTRU Prime + X25519 混合密钥交换。"
-   },
-   "short": {
-    "en": "OpenSSH 9.0 hybrid key exchange",
-    "zh": "OpenSSH 9.0 默认抗量子密钥交换"
-   },
-   "url": "https://www.openssh.org/txt/release-9.0",
-   "quote": "use the hybrid Streamlined NTRU Prime + x25519 key exchange method by default",
-   "kind": "release notes"
-  },
-  {
    "week": "2022-07-04",
    "peak_day": "2022-07-06",
    "date": "2022-07-05",
@@ -48,22 +32,6 @@
    "url": "https://www.nist.gov/news-events/news/2022/07/nist-announces-first-four-quantum-resistant-cryptographic-algorithms",
    "quote": "",
    "kind": "government"
-  },
-  {
-   "week": "2024-10-14",
-   "peak_day": "2024-10-17",
-   "date": "2024-10-14",
-   "what": {
-    "en": "Mid-October press reports covered a Shanghai University paper (Chinese Journal of Computers, May 2024 issue) on attacking RSA with a D-Wave quantum annealer; the annealer alone factored a 22-bit integer (2,269,753), far below the 2,048-bit keys in real use.",
-    "zh": "10 月中旬多家媒体报道上海大学的一篇论文（《计算机学报》2024 年第 5 期）：用 D-Wave 量子退火机攻击 RSA，纯退火方案分解了 22 位整数 2269753，远小于实际使用的 2048 位密钥。"
-   },
-   "short": {
-    "en": "D-Wave RSA paper in the press",
-    "zh": "D-Wave 攻击 RSA 论文见报"
-   },
-   "url": "http://cjc.ict.ac.cn/online/bfpub/wc-2024131102439.pdf",
-   "quote": "decompose the two million level of integers 2269753 using D-Wave Advantage",
-   "kind": "paper, press coverage"
   },
   {
    "week": "2024-10-14",
@@ -96,22 +64,6 @@
    "url": "https://blog.google/technology/research/google-willow-quantum-chip/",
    "quote": "Our new chip demonstrates error correction and performance that paves the way to a useful, large-scale quantum computer",
    "kind": "company blog"
-  },
-  {
-   "week": "2025-05-26",
-   "peak_day": "2025-05-27",
-   "date": "2025-05-09",
-   "what": {
-    "en": "BlackRock added a quantum-computing risk factor to the iShares Bitcoin Trust (IBIT) filing (filed 9 May, widely reported around 26 May).",
-    "zh": "贝莱德在比特币 ETF（IBIT）的注册文件里加入量子计算风险提示（5 月 9 日提交，5 月 26 日前后被媒体广泛报道）。"
-   },
-   "short": {
-    "en": "BlackRock’s IBIT risk factor",
-    "zh": "贝莱德 IBIT 风险提示"
-   },
-   "url": "https://www.sec.gov/Archives/edgar/data/1980994/000143774925015853/bit20250418_posam.htm",
-   "quote": "quantum computing could result in the cryptography underlying the Bitcoin network becoming ineffective",
-   "kind": "SEC filing"
   },
   {
    "week": "2026-03-30",

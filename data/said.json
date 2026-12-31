@@ -82,8 +82,8 @@
   "solana": {
    "stage": 3,
    "newest": "2026-12-24",
-   "steps": 18,
-   "checked": "2026-12-27",
+   "steps": 17,
+   "checked": "2026-12-31",
    "rows": [
     {
      "said": {
@@ -119,7 +119,7 @@
   "ethereum": {
    "stage": 3,
    "newest": "2026-12-30",
-   "steps": 35,
+   "steps": 34,
    "checked": "2026-12-31",
    "rows": [
     {
@@ -498,8 +498,8 @@
   "polygon": {
    "stage": 1,
    "newest": "2026-12-03",
-   "steps": 3,
-   "checked": "2026-12-29",
+   "steps": 2,
+   "checked": "2026-12-31",
    "rows": [
     {
      "said": {
@@ -512,7 +512,11 @@
       "k": "limit",
       "zh": "这是第三方给团队用的多签；Polygon 自己的账户没有变。",
       "en": "That is a third party's multisig for teams. Polygon's own accounts are unchanged.",
-      "url": "https://blog.aragon.org/post-quantum-multisig/"
+      "url": "https://blog.aragon.org/post-quantum-multisig/",
+      "read": {
+       "date": "2026-12-31",
+       "what": "Aragon's own post on its post-quantum multisig, naming Polygon among the networks"
+      }
      }
     },
     {
