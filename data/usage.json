@@ -1315,8 +1315,8 @@
     "zh": "个账户用 ML-DSA-65 签过交易"
    },
    "how": {
-    "en": "Every transaction since it became possible on 2026-07-20, in Google's public copy of NEAR's data. 783 of the accounts use one shared key, held by the app Intear. Accounts that added a key but never signed with it are left out. Counted once a week.",
-    "zh": "从 2026-07-20 开通起，在谷歌公开的 NEAR 链上数据里查过每一笔交易。其中 783 个账户共用同一把密钥，是 Intear 这个应用的。只加了密钥、没签过的账户不算。每周数一次。"
+    "en": "Found in Google's public copy of NEAR's data, from 2026-07-20 on. 783 of them share one key of the app Intear. Keys never used to sign are left out.",
+    "zh": "从 2026-07-20 起逐笔查谷歌公开的链上数据；783 个共用应用 Intear 的一把密钥，加了密钥没签过的不算。"
    },
    "check": "one",
    "source_shows_count": false,

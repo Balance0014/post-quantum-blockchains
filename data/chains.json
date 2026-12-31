@@ -35283,8 +35283,8 @@
    },
    "latest_step": {
     "date": "2026-12-31",
-    "text": "Vienna B, backed by 44 of 187 validators, goes to the exploration vote, which ends on 14 January 2027. Vienna A had 38 and drops out; support counts by stake. If this round passes, a second vote decides.",
-    "zh": "Vienna B 得到 187 个验证者里 44 个的支持，进入探索投票，2027-01-14 结束；Vienna A 有 38 个，出局；支持按质押量算。这一轮通过后，还要再投一轮才定。",
+    "text": "Vienna B, backed by 44 of 187 validators, goes to the exploration vote, which ends on 14 January 2027. Vienna A, backed by 38, drops out. If this round passes, a second vote decides.",
+    "zh": "Vienna B 得到 187 个验证者里 44 个支持，进入探索投票，2027-01-14 结束；Vienna A 有 38 个，出局。这轮通过后还要再投一轮。",
     "pq": "core",
     "news": {
      "en": "Tezos validators are voting on Vienna B, the upgrade that would let accounts use quantum-resistant keys, until 14 January 2027.",
@@ -35499,8 +35499,8 @@
      "date": "2026-12-18",
      "type": "proposal",
      "grade": "official",
-     "name": "The two are Vienna A and Vienna B. Accounts could add ML-DSA-44 (tz5) or SLH-DSA-SHA2-128s (tz6) keys. Every stateful account must register a tz6 rescue key, unusable until a later protocol upgrade. If adopted, mainnet activation is around 25 February 2027.",
-     "zh": "两个版本是 Vienna A 和 Vienna B：账户可加入 ML-DSA-44（tz5）或 SLH-DSA-SHA2-128s（tz6）密钥。stateful 账户都要登记一把 tz6 救援密钥，但要等以后的协议升级才能用。若通过其中一个，约 2027-02-25 在主网激活。",
+     "name": "Accounts could add ML-DSA-44 (tz5) or SLH-DSA-SHA2-128s (tz6) keys. Stateful accounts must register a tz6 rescue key, unusable until a later upgrade. If adopted, mainnet: around 25 February 2027.",
+     "zh": "账户可加入 ML-DSA-44（tz5）或 SLH-DSA-SHA2-128s（tz6）密钥。stateful 账户都要登记一把 tz6 救援密钥，要等以后的升级才能用。若通过，约 2027-02-25 在主网激活。",
      "status": {
       "en": "Vienna B went on to the next round on 31 December; Vienna A dropped out",
       "zh": "12 月 31 日 Vienna B 进入下一轮，Vienna A 出局"
@@ -35544,8 +35544,8 @@
      "date": "2026-12-31",
      "type": "proposal",
      "grade": "primary",
-     "name": "Vienna B, backed by 44 of 187 validators, goes to the exploration vote, which ends on 14 January 2027. Vienna A had 38 and drops out; support counts by stake. If this round passes, a second vote decides.",
-     "zh": "Vienna B 得到 187 个验证者里 44 个的支持，进入探索投票，2027-01-14 结束；Vienna A 有 38 个，出局；支持按质押量算。这一轮通过后，还要再投一轮才定。",
+     "name": "Vienna B, backed by 44 of 187 validators, goes to the exploration vote, which ends on 14 January 2027. Vienna A, backed by 38, drops out. If this round passes, a second vote decides.",
+     "zh": "Vienna B 得到 187 个验证者里 44 个支持，进入探索投票，2027-01-14 结束；Vienna A 有 38 个，出局。这轮通过后还要再投一轮。",
      "status": {
       "en": "Vote open; mainnet unchanged",
       "zh": "投票中；主网不变"
