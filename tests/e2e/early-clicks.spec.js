@@ -111,3 +111,22 @@ test.describe('app.js that does not come', () => {
     await expect(page).toHaveURL(/\/method\//);
   });
 });
+
+test('A name sent with Enter while the page is still arriving is looked up, not lost to a reload', async ({ page, u }) => {
+  // 0.7.64: what keeps a form on its page stood at the end of the page. Sent before that line had arrived (a slow line: 13 of 40 tries on the published
+  // site), the browser loaded the page again and the name was gone. Here it is sent the moment the form is in the page, before any script after it
+  await page.addInitScript(() => {
+    if (top !== window) return;
+    sessionStorage.loads = +(sessionStorage.loads || 0) + 1;
+    if (sessionStorage.loads !== '1') return;
+    new MutationObserver((_, o) => {
+      const b = document.querySelector('#dzq button[type=submit]');
+      if (!b) return;
+      o.disconnect(); sessionStorage.app = document.documentElement.getAttribute('data-app') || 'none';
+      document.getElementById('dzq-i').value = 'Bernstein'; b.click();
+    }).observe(document, { childList: true, subtree: true });
+  });
+  await page.goto(u('designers/'));
+  await expect(page.locator('#dz-res')).toContainText('Bernstein');
+  expect(await page.evaluate(() => [sessionStorage.app, sessionStorage.loads]), 'sent before the end of the page, and loaded once').toEqual(['none', '1']);
+});
