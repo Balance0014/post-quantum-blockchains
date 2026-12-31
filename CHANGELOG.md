@@ -7,6 +7,7 @@ Each release opens with a short summary; the details follow.
 The search says "none" first and offers a way out, charts reach back to the first day counted, and every chain is measured by one standard. The day's data is in it. No chain's stage changes.
 
 - Updates and Attention: each condition of a search is a tag that comes off with one press. When nothing fits, that is said first, with the nearest day there is one and a button that takes the condition away. `strk 2026.1`, `12.29` and `2026` are dates, and a word that is half typed is no "not found".
+- Searching with Enter while a page is still arriving keeps what was typed; on a slow line the page could load again and lose it.
 - Attention: how many people talk about a coin, and what its project said, stand in two frames.
 - Posts on X: the chart of a chain goes back 7, 30 or 90 days, or to the first day counted. The choice is in the address.
 - The table: a coin's name with more words after it names the coin and leads to its updates.
