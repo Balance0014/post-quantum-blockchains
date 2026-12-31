@@ -11089,8 +11089,8 @@
  },
  "en /did-ai-break-bitcoin/": {
   "chips_card": 0,
-  "ext_links": 19,
-  "long": 9,
+  "ext_links": 22,
+  "long": 10,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -11197,10 +11197,10 @@
  },
  "en /official/": {
   "chips_card": 0,
-  "ext_links": 78,
-  "long": 100,
+  "ext_links": 82,
+  "long": 108,
   "over": 2,
-  "phrases": 62,
+  "phrases": 64,
   "repeated": 5,
   "src_alone": 0
  },
@@ -11233,8 +11233,8 @@
  },
  "en /quantum-threat/": {
   "chips_card": 0,
-  "ext_links": 25,
-  "long": 9,
+  "ext_links": 27,
+  "long": 11,
   "over": 0,
   "phrases": 2,
   "repeated": 1,
@@ -13781,7 +13781,7 @@
  "zh /chains/monad/": {
   "chips_card": 0,
   "ext_links": 36,
-  "long": 8,
+  "long": 9,
   "over": 0,
   "phrases": 8,
   "repeated": 0,
@@ -21619,8 +21619,8 @@
  },
  "zh /did-ai-break-bitcoin/": {
   "chips_card": 0,
-  "ext_links": 19,
-  "long": 5,
+  "ext_links": 22,
+  "long": 6,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -21727,10 +21727,10 @@
  },
  "zh /official/": {
   "chips_card": 0,
-  "ext_links": 78,
-  "long": 129,
+  "ext_links": 82,
+  "long": 135,
   "over": 3,
-  "phrases": 51,
+  "phrases": 55,
   "repeated": 7,
   "src_alone": 0
  },
@@ -21763,10 +21763,10 @@
  },
  "zh /quantum-threat/": {
   "chips_card": 0,
-  "ext_links": 25,
-  "long": 7,
+  "ext_links": 27,
+  "long": 9,
   "over": 0,
-  "phrases": 1,
+  "phrases": 2,
   "repeated": 1,
   "src_alone": 0
  },

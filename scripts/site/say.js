@@ -526,9 +526,9 @@ const PQSay = (() => {
     board: (f) => ({ tone: "v", h: z("抗量子进度榜", "Post-quantum progress board"), sub: z(`市值最大的 ${f.rows.length} 条链 · 数据截至 ${f.d}`, `The ${f.rows.length} largest blockchains by market cap · data as of ${day(f.d)}`), fig: { k: "board", rows: f.rows.map((r) => (r.cc ? { ...r, c: contractLine(r, true) } : r)), d: f.d },
       t: z(`市值最大的 ${f.rows.length} 条链，抗量子各做到哪一步。`, `How far along the ${f.rows.length} largest blockchains are with quantum resistance.`), q: z("每条链最近一步和下一个日期：", "Each chain's latest step and next date:") }),
     /* 0.7.39: the dates on one time axis; three rising steps read as amounts. y1: the year of the data, where the axis begins */
-    of: (f) => ({ tone: "no", h: z(`NIST 标准：${f.y} 年后\n[不再允许 ECDSA 这类签名]`, `NIST standards: ECDSA-type signatures [disallowed after ${f.y}]`), sub: `${f.be ? z(`${f.be.join("、")}现在用的就是这类。`, `${join(f.be)} use this kind now. `) : ""}${z("规定只管美国政府系统，不管区块链", "The rule covers US government systems, not blockchains")}`,
-      fig: { k: "when", y: [f.y1 || f.y0 - 4, f.y0, f.y], at: [z("现在", "Now"), z(`${f.y0} 年后`, `After ${f.y0}`), z(`${f.y} 年后`, `After ${f.y}`)], l: [z("在用", "In use"), z("不推荐", "Deprecated"), z("不再允许", "Disallowed")] },
-      t: z(`NIST 定了期限：${f.y} 年后，NIST 标准不再允许 ECDSA 这类签名。管的是美国政府系统，不是区块链。`, `NIST has set a date: ECDSA-type signatures are disallowed in NIST standards after ${f.y}. The rule covers US government systems, not blockchains.`), q: z("别的国家定在哪一年：", "Which year other governments chose:") }),
+    of: (f) => ({ tone: "no", h: z(`NIST 标准：${f.y} 年后\n[不再允许 256 位曲线签新的]`, `NIST standards: new 256-bit curve signatures [disallowed after ${f.y}]`), sub: `${f.be ? z(`${f.be.join("、")}现在用的就是这类。`, `${join(f.be)} use this kind now. `) : ""}${z("管的是照 NIST 标准做的系统，不约束区块链", "For systems that follow NIST standards; it does not bind blockchains")}`,
+      fig: { k: "when", y: [Math.min(f.y1 || f.y, f.y), f.y + 1, f.y2 + 1], at: [z("现在", "Now"), z(`${f.y + 1} 年起`, `From ${f.y + 1}`), z(`${f.y2 + 1} 年起`, `From ${f.y2 + 1}`)], l: [z("不推荐", "Deprecated"), z("不再允许", "Disallowed"), z("计划全部不允许", "All, planned")] },
+      t: z(`NIST 定了新期限：${f.y} 年后，NIST 标准不再允许用 P-256、Ed25519 这类 256 位曲线单独签新的。管的是照 NIST 标准做的系统，不约束区块链。`, `NIST has set a new date: new stand-alone signatures on 256-bit curves such as P-256 and Ed25519 are disallowed in NIST standards after ${f.y}. That is for systems that follow NIST standards; it does not bind blockchains.`), q: z("别的国家定在哪一年：", "Which year other governments chose:") }),
     dzs: (f) => ({ tone: "v", h: z(`[${f.n} 人]设计了\n送 NIST 评选的\n抗量子签名`, `[${f.n} people] designed the quantum-resistant signatures sent to NIST`), sub: z("NIST 是美国定标准的机构", "NIST is the US standards body"), fig: logo(),
       t: z(`${f.n} 人设计了送美国标准局 NIST 评选的抗量子签名，方案一共 ${f.a} 套。`, `${f.n} people designed the ${f.a} quantum-resistant signatures sent to NIST, the US standards body.`), q: z("他们是谁、设计走到了哪一轮：", "Who they are, and how far each design got:") }),
     x: (f) => ({ tone: "v", h: z(`${f.c} 条链的团队\n[在 X 上怎么说]\n抗量子`, `What ${f.c} blockchain teams [say on X] about quantum computers`), sub: z("每条都链到原帖", "Each one links to the original post"), fig: { k: "grid", ids: f.ids || [], all: f.c },
@@ -554,7 +554,7 @@ const PQSay = (() => {
       q: z("哪些币的公钥已经公开、出处在哪：", "Which coins have exposed public keys, with sources:") }),
     "did-ai-break-bitcoin": () => ({ tone: "no", h: z("AI 攻破比特币的\n[签名了吗？]", "Did AI break\n[Bitcoin's signatures?]"),
       sub: z("没有人公开证明过：方法没有公开", "Not that anyone has shown: no method is published"), fig: logo("?"),
-      t: z("AI 攻破比特币的签名了吗？没有人公开证明过。两家 AI 公司在部分现用的密码学算法里找到弱点，但没有公开方法，也没有点名是哪些曲线。", "Did AI break Bitcoin's signatures? Not that anyone has shown. Two AI labs found weaknesses in some cryptography in use, but published no method and named no curve."),
+      t: z("AI 攻破比特币的签名了吗？没有人公开证明过。两家 AI 公司在部分现用的密码学算法里找到弱点，没有公开方法。美国政府建议业界保护敏感信息时尽快换掉 P-256 这类曲线；比特币用的属于这一类，但没点名。", "Did AI break Bitcoin's signatures? Not that anyone has shown. Two AI labs found weaknesses in some cryptography in use; the method is not public. The US advises industry to move sensitive data quickly off curves like P-256; Bitcoin's is of that kind, but not named."),
       q: z("谁说了什么，逐条附出处：", "Who said what, with sources:") }),
     "ethereum-layer-2": (f) => ({ tone: "no", h: z("以太坊 layer 2\n[抗量子走到哪一步]", "Ethereum layer 2s:\n[how far on quantum resistance]"),
       sub: z(`${cnt(f.n)}条的普通账户仍用 ECDSA 签名${f.s ? "；Starknet 可以自选" : ""}`, `Ordinary accounts on ${cnt(f.n)} still sign with ECDSA${f.s ? "; Starknet has an opt-in" : ""}`), fig: logo("?"),
@@ -617,9 +617,9 @@ const PQSay = (() => {
     return { h: hook, m: f.p == null ? [] : [f.p < 0 ? z(`比前 7 天少 ${Math.abs(f.p)}%。`, `That is ${Math.abs(f.p)}% fewer than the 7 days before.`) : z(`比前 7 天多 ${f.p}%。`, `That is ${f.p}% more than the 7 days before.`)], e: z("每次高峰是什么引起的？看看每一天的走势。", "What set off each peak? See the day-by-day trend.") };
   });
   /* the government deadline: the date, who set it and whom it covers; then where the chains stand against it */
-  withPl("of", (f) => ({ h: z(`NIST 定了期限：${f.y} 年后，NIST 标准不再允许 ECDSA 这类签名。`, `NIST has set a date: ECDSA-type signatures are disallowed in NIST standards after ${f.y}.`),
-    m: [f.up && f.up.n ? z(`${f.be ? `${f.be.join("、")}现在用的就是这类，` : ""}${f.up.n} 条主流链里 ${f.up.n - f.up.k} 条还在用。管的是政府系统，不是区块链。`, `${f.be ? `${join(f.be)} sign that way now, like` : "Still signing that way:"} ${f.up.n - f.up.k} of ${f.up.n} major chains. The rule is for US government systems.`)
-      : z(`${f.y0} 年后就不再推荐用它们。管的是美国政府系统，不是区块链。`, `They are deprecated after ${f.y0}. The rule covers US government systems, not blockchains.`)],
+  withPl("of", (f) => ({ h: z(`NIST 定了新期限：${f.y} 年后，NIST 标准不再允许用 256 位曲线签新的。`, `NIST's new date: its standards disallow new 256-bit curve signatures after ${f.y}.`),
+    m: [f.up && f.up.n ? z(`${f.be ? `${f.be.join("、")}现在用的就是这类，` : ""}${f.up.n} 条主流链里 ${f.up.n - f.up.k} 条还在用。管的是照 NIST 标准做的系统，不约束区块链。`, `${f.be ? `${join(f.be)} sign that way now, like` : "Still signing that way:"} ${f.up.n - f.up.k} of ${f.up.n} major chains. This is for systems that follow NIST standards, not blockchains.`)
+      : z(`现在起就不再推荐用它们。管的是照 NIST 标准做的系统，不约束区块链。`, `They are deprecated already. That is for systems that follow NIST standards, not blockchains.`)],
     e: z("你的币是其中之一吗？看看各链走到哪一步了。", "Is your coin one of them? See where each chain stands.") }));
   /* a news item: what just happened, whom it touches, whether they have to do something */
   withPl("news", (f, o) => {

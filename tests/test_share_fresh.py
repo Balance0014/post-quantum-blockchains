@@ -178,7 +178,7 @@ class Fresh(unittest.TestCase):
                 'native chain': {'t': 'chain', 'c': mini('qrl', lang), 'up': self.up},
                 'home': {'t': 'home', 'maj': 1, 'n': 70, 'can': [S.mini(by['zcash'], lang)]},
                 'compare': {'t': 'cmp', 'cs': [S.mini(by['bitcoin'], lang), S.mini(by['ethereum'], lang)]},
-                'government': {'t': 'of', 'y0': 2030, 'y': 2035, 'up': self.up},
+                'government': {'t': 'of', 'y': 2027, 'y2': 2032, 'up': self.up},
             }
             for name, f in facts.items():
                 p = say(lang, [f])[0]
