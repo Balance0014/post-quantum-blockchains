@@ -4,7 +4,7 @@ Each release opens with a short summary; the details follow.
 
 ## 0.7.64 — December 31, 2026
 
-The search says "none" first and offers a way out, charts reach back to the first day counted, and every chain is measured by one standard. No chain's stage changes.
+The search says "none" first and offers a way out, charts reach back to the first day counted, and every chain is measured by one standard. The day's data is in it. No chain's stage changes.
 
 - Updates and Attention: each condition of a search is a tag that comes off with one press. When nothing fits, that is said first, with the nearest day there is one and a button that takes the condition away. `strk 2026.1`, `12.29` and `2026` are dates, and a word that is half typed is no "not found".
 - Attention: how many people talk about a coin, and what its project said, stand in two frames.
@@ -16,6 +16,10 @@ The search says "none" first and offers a way out, charts reach back to the firs
 - Pending listing: posts on X are counted from the day a project is on the watchlist and shown, with the whole run, from the day it is listed.
 - Data: `x_community_7d` is gone from chains.json (one chain had it); every chain's counts are in data/attention/x_community.json.
 - A new test stops a release when chains differ in what is counted, labelled or sourced and no reason is written down.
+- Ethereum: two experimental contracts on mainnet check ML-DSA-65 and SLH-DSA-SHA2-128s signatures (30 December); ordinary accounts cannot use them.
+- Starknet: OpenZeppelin's release v4.1.0 has a Falcon-512 account. TRON: the draft TIP-899 proposes ML-DSA-44 first. THORChain and Firo: ML-DSA-65 code proposed, not merged. Verona: contracts on its testnet can check ML-DSA-65 and SLH-DSA.
+- Addresses with post-quantum signatures: 4,613 on Sui, 858 on Q-BitX, each counted from the chain.
+- Deadlines: the statement of five United States agencies on which algorithms to replace first.
 
 ## 0.7.63 — December 31, 2026
 
