@@ -14,7 +14,7 @@ Data only: what projects published on 30 and 31 December, and sentences that cou
 - Aptos: 4 accounts have signed with SLH-DSA.
 - Neural Engine Byte: the Android wallet 0.2.0 can upgrade an existing address in place.
 - Government deadlines: the statement of the United Kingdom's NCSC.
-- Sources: archived copies of 747 more.
+- Sources: archived copies of 746 more.
 
 ## 0.7.64 — December 31, 2026
 
