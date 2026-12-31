@@ -58,7 +58,10 @@ jobs:
           cp _preview/robots.txt _preview/post-quantum-blockchains/robots.txt
           find _preview -name '*.html' -print0 | xargs -0 perl -0pi -e 's/<head>/<head><meta name="robots" content="noindex, nofollow">/i'
           printf '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta http-equiv="refresh" content="0; url=/post-quantum-blockchains/"><a href="/post-quantum-blockchains/">Preview</a>\n' > _preview/index.html
+      # a pull request opened by Dependabot gets no secrets either, so nothing can be uploaded; everything above is still checked. By its
+      # opener, not by the missing key: a pull request of ours without the key must stay red
       - name: Deploy to Cloudflare Pages
+        if: github.event.pull_request.user.login != 'dependabot[bot]'
         id: deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -76,7 +79,7 @@ jobs:
           echo "branch_url=https://$alias.$PROJECT.pages.dev/post-quantum-blockchains/" >> "$GITHUB_OUTPUT"
           { echo "### Preview"; echo "This push: $url/post-quantum-blockchains/"; echo "Branch (follows the latest push): https://$alias.$PROJECT.pages.dev/post-quantum-blockchains/"; } >> "$GITHUB_STEP_SUMMARY"
       - name: Write the address into the pull request
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]'
         uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
         env:
           URL: ${{ steps.deploy.outputs.url }}

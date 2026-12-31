@@ -14,6 +14,10 @@ that measures room runs in all eight: in a file of `FOUR` it carries the tag `@f
 file that is mostly about room is not named there. `E2E_ALL=1` runs a file in any project you name. A single test or group in another file that has no words to check
 (a press, Back, Tab) says `test.skip(secondLanguage, …)` and runs in the same four.
 
+Which of the eight a pull request runs follows what it changes (`scripts/browser_plan.py`): code of a page, all of them; only data, texts and
+pictures, all of Chromium and the tests about room in the other two engines; after a finished whole run without a change to a page's code since,
+what was red. The run says what it left out: `gh run view <id>`. All of them by hand: `gh workflow run e2e.yml --ref <branch>`.
+
 One thing is checked once: before adding a test, look for the one that already looks at that page and control, and add to it.
 
 ## Before a push: the touched pages, on all three engines

@@ -4,10 +4,9 @@
 Each file is its own process, as before. One after the other, they took most of the data checks' 49 minutes (12-23).
 Every file runs even when one fails; the output of the failed ones is printed at the end, and the exit status is 1.
 
-  python3 -B scripts/run_tests.py [--jobs N] [--part 1/2]     N defaults to one less than the machine's processors, at least 2 and at most 4
+  python3 -B scripts/run_tests.py [--jobs N] [--part 1/4]     N defaults to one less than the machine's processors, at least 2 and at most 4
 
---part K/N runs every N-th file, from the K-th on: the data checks run the two halves on two machines (0.7.44), and the parts together are
-every file.
+--part K/N runs every N-th file, from the K-th on: the data checks run the quarters on four machines, and the parts together are every file.
 """
 import os
 import subprocess
@@ -20,9 +19,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
-# the files that build whole sites of their own, the slowest first (19, 14, 6, 11 and 7 minutes side by side on one machine, 26 December), so that
-# the two halves share them
-SLOW = ['test_listing_flip.py', 'test_page_dates.py', 'test_changes_page.py', 'test_x_counts.py', 'test_address_check.py']
+# the files that build whole sites of their own, the slowest first (up to 14, 14, 9, 7 and 4 minutes, 28 to 31 December), so that the four
+# machines share them
+SLOW = ['test_listing_flip.py', 'test_page_dates.py', 'test_x_counts.py', 'test_address_check.py', 'test_changes_page.py']
 
 
 def run(path):
