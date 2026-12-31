@@ -2,6 +2,16 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.65 — December 31, 2026
+
+Data only: what the projects published on 30 and 31 December, and sentences that could be misread put right.
+
+- QANplatform: a mainnet the project calls Alpha started on 30 December. It had no transactions when we looked, and its node code is not public.
+- BNB Chain: the 2027 roadmap plans optional post-quantum keys at the same address, without a date.
+- Neural Engine Byte: the Android wallet 0.2.0 can upgrade an existing address in place.
+- Government deadlines: the statement of the United Kingdom's NCSC.
+- Sources: archived copies of 747 more.
+
 ## 0.7.64 — December 31, 2026
 
 The search says "none" first and offers a way out, charts reach back to the first day counted, and every chain is measured by one standard. The day's data is in it. No chain's stage changes.
