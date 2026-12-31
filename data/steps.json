@@ -162,7 +162,7 @@
     {
      "date": "2027-01",
      "due": "mainnet",
-     "zh": "只限合约：到时主网合约可以验抗量子签名，普通账户还不能用它签",
+     "zh": "只限合约：主网合约能验抗量子签名，普通账户还不能用它签",
      "en": "Contracts only: they will be able to check post-quantum signatures; ordinary accounts still cannot sign with them",
      "set_by": "team",
      "url": "https://docs.bnbchain.org/announce/hooke-bsc/",
@@ -1877,7 +1877,7 @@
     {
      "date": "2027-01",
      "due": "mainnet",
-     "zh": "只限合约：到时主网合约可以验抗量子签名，普通账户还不能用它签",
+     "zh": "只限合约：主网合约能验抗量子签名，普通账户还不能用它签",
      "en": "Contracts only: they will be able to check post-quantum signatures; ordinary accounts still cannot sign with them",
      "set_by": "team",
      "url": "https://monad.xyz/post-quantum",
