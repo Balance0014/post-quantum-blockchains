@@ -4261,7 +4261,7 @@ function renderChain() {
   const have = new Set(srcs.flatMap((x) => [x.url, x.arc && x.arc.u])), based = new Set(pv.filter((r) => r.g === "base" && r.en).flatMap((r) => r.u.map((k) => srcs[k].url)));
   const more = () => { const rows = new Map(); UNDER.forEach(({ g, say, u, arc }) => { const r = rows.get(u); if (r) { if (r.g === g && !r.say.includes(say)) r.say.push(say); } else if (g === "base" ? !based.has(u) : !have.has(u)) rows.set(u, { g, u, arc, say: [say] }); }); return [...rows.values()]; };
   const extra = (rows, g) => { const by = new Map(); rows.filter((r) => r.g === g).forEach((r) => { const k = r.say.join(lang === "zh" ? "、" : ", "); by.set(k, [...(by.get(k) || []), r]); }); /* one row a thing said, with every address it stands on */
-    return [...by].map(([k, rs]) => `<li><span class="pv-t">${esc(k)}</span><span class="pv-w">${rs.map((r) => `${rs.length > 1 ? srcLink(r.u, srcShort(r.u, true).replace(/ (?:page|网页)$/, "")) : srcRow(r.u)}${r.arc ? ` <span class="arc-c">${arcLink(r.arc)}</span>` : ""}`).join(" ")}</span></li>`).join(""); };
+    return [...by].map(([k, rs]) => `<li><span class="pv-t">${esc(k)}</span><span class="pv-w">${rs.map((r, i, all) => `${rs.length > 1 ? srcLink(r.u, `${srcShort(r.u, true)}${all.filter((x) => srcShort(x.u, true) === srcShort(r.u, true)).length > 1 ? ` ${all.slice(0, i + 1).filter((x) => srcShort(x.u, true) === srcShort(r.u, true)).length}` : ""}`) /* two pages of one site are numbered; a link never shows a bare address */ : srcRow(r.u)}${r.arc ? ` <span class="arc-c">${arcLink(r.arc)}</span>` : ""}`).join(" ")}</span></li>`).join(""); };
   const srcList = (xs) => srcs.length || xs.length ? ["step", "sig", "next", "news", "use", "base", "rest"].map((g) => { const h = srcRows(g) + extra(xs, g) + (g === "rest" ? bareList : ""); return h ? `<div class="pvs"><h3>${esc(L("pv_g")[g])}</h3><ul class="src">${h}</ul></div>` : ""; }).join("") : "";
   const ap = c.ap || { params: [] };
   const sizes = ap.params.filter((p) => p.pk && p.sig).map((p) => esc(L("size_row")(p.name, p.pk, p.sig)) + (p.ref ? `<br><span class="note-small">${esc(L("size_ref")(p.ref))}</span>` : "")).join("<br>");
@@ -5263,7 +5263,7 @@ const QL_IC = Object.fromEntries(Object.entries({
 /* what a holder does with the coins already held */
 const oldCoins = (v) => { const [k, m, or] = L("ql_old"), one = (i, t) => `<span class="nb-w">${QL_IC[i]}${esc(t)}</span>`; return v === "in_place" ? one("key", k) : v === "new_address" ? one("move", m) : !v ? esc(L("no_rec")) : `${one("key", k)} <i>${esc(or)}</i> ${one("move", m)}`; };
 /* 0.7.67 (the owner, 31 December: a source stands beside what a reader decides by, and only the most direct one): the background ones, at the foot of the page, each with what it is for */
-const moreSrc = (xs) => xs && xs.length ? `<details class="dsc more-src"><summary>${esc(L("ms_h"))}${ICON_CHEV}</summary><ul>${xs.map((x) => `<li>${esc(x.for)}${CO()}<a href="${esc(x.href)}" target="_blank" rel="noopener">${esc(x.text)}\u00a0↗</a></li>`).join("")}</ul></details>` : "";
+const moreSrc = (xs) => xs && xs.length ? `<details class="dsc more-src"><summary>${esc(L("ms_h"))}${ICON_CHEV}</summary><ul>${xs.map((x) => `<li>${esc(x.for)}${CO()}<a href="${esc(x.href)}" target="_blank" rel="noopener">${x.lang ? `<span lang="${x.lang}" translate="no">${esc(x.text)}</span>` : esc(x.text)}\u00a0↗</a></li>`).join("")}</ul></details>` : "";
 function renderProse() {
   const d = D.doc;
   chrome(d.slug);
@@ -5632,7 +5632,7 @@ function renderAttention() {
       <p><b>${esc(L("at_m5h"))}</b>${SEP(L("at_m5h"))}${esc(L("at_m5")(R.peak_ratio, N0(R.peak_min)))}</p>
       ${flagged.length ? `<p><b>${esc(L("at_k_flag"))}</b></p>${xTable(flagged.map((f) => [`fl-${f.week}`, f.week, f.all, f.reason]))}` : ""}
       ${M.limits ? `<p><b>${esc(L("at_m6h"))}</b></p><ul>${M.limits.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
-      <p><b>${esc(L("at_m7h"))}</b>${SEP(L("at_m7h"))}<a href="${D.base}data/attention/query.txt">query.txt</a></p>${A.query_note ? `<p>${esc(A.query_note)}</p>` : ""}</div></details>${A.wiki ? moreSrc(A.wiki.articles.map((a) => ({ for: L("at_wk_src"), href: a.url, text: a.title }))) : ""}</section>
+      <p><b>${esc(L("at_m7h"))}</b>${SEP(L("at_m7h"))}<a href="${D.base}data/attention/query.txt">query.txt</a></p>${A.query_note ? `<p>${esc(A.query_note)}</p>` : ""}</div></details>${A.wiki ? moreSrc(A.wiki.articles.map((a) => ({ for: L("at_wk_src"), href: a.url, text: a.title, lang: a.lang === lang ? "" : a.lang }))) : ""}</section>
   </div>`);
   if (PRE) return;
   initCopy();
