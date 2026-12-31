@@ -92,7 +92,7 @@ def header_date(page, lang):
         days = re.findall(r'[Cc]hecked (\d{1,2} \w{3} \d{4})', top)
         assert len(days) == 1, days
         return datetime.strptime(days[0], '%d %b %Y').strftime('%Y-%m-%d')
-    days = re.findall(r'(\d{4}-\d{2}-\d{2}) 核对', top)
+    days = re.findall(r'内容核对 (\d{4}-\d{2}-\d{2})', top)
     assert len(days) == 1, days
     return days[0]
 

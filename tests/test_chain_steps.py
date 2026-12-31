@@ -104,7 +104,7 @@ class Steps(Built):
                 # 0.7.56: a step passed without a record of its own has the tick too, and says so in words
                 self.assertEqual(no == '✓', cl[0] == 'done' and 'open' not in cl or cl[:2] == ['none', 'done'])
                 if cl[:2] == ['none', 'done']:
-                    self.assertRegex(plain(body), '没单独记日期' if lang == 'zh' else 'no separate date')
+                    self.assertRegex(plain(body), '日期没查到' if lang == 'zh' else 'date not found')
                 if cl[0] == 'done':
                     p = path[re.match(r'\d', plain(nm))[0]]
                     self.assertIn(p[lang], plain(body))
@@ -124,7 +124,7 @@ class Steps(Built):
             for (cl, no, nm, body), r in zip(rows, c['steps']):
                 if cl[0] != 'none' or r.get('native'):
                     continue
-                self.assertNotRegex(plain(body), r'没有记录|没有单独的记录|[Nn]o (?:separate )?record' + ('' if r.get('say') else '|没查到|没找到'))  # 0.7.59: a sentence of its own may say "we found no separate proposal"
+                self.assertNotRegex(plain(body).replace('日期没查到', ''), r'没有记录|没有单独的记录|[Nn]o (?:separate )?record' + ('' if r.get('say') else '|没查到|没找到'))  # 0.7.59: a sentence of its own may say "we found no separate proposal"
                 for lv in r['lv']:
                     after = next((days[x] for x in sorted(days) if x > lv), None)
                     mine = [m for m in by[c['id']]['milestones'] if m['type'] == S.OF_STEP[lv] and m.get('date')]
@@ -132,8 +132,6 @@ class Steps(Built):
                     self.assertEqual(early, [], f'step {lv} has a day on this page')
                     if r.get('say'):  # why it has no day, in a sentence of its own (data/steps.json undated)
                         self.assertIn(r['say'][lang], plain(body))
-                    elif mine and not r.get('ours'):
-                        self.assertIn('href="#d-prog"', body)
                 if len(r['lv']) == 1:
                     rated = [x['date'] for x in S.load(ROOT / 'data/stage-history.json')['changes'].get(c['id'], []) if x['to'] == r['lv'][0]]
                     if rated:

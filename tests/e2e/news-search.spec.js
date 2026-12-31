@@ -2,10 +2,10 @@
 // tests/test_news_search.py; here is what a reader does with the box
 const { test, expect } = require('./helpers');
 const noSideScroll = (page) => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
-const items = (page) => page.locator('#nw-r .nw-i:visible');
+const items = (page) => page.locator('#nw-r :is(.nw-i, .upd):visible') /* the attention page lists rows; Updates shows the cards of its own stream (0.7.67) */;
 
 test('Updates: typed words narrow the page at once, stand in the address, and Back and an empty box bring everything again', async ({ page, u, lang }) => {
-  await page.goto(u('changes/')); const box = page.locator('#nw-q'), all = page.locator('.page > .stream, .page .stream').first();
+  await page.goto(u('changes/')); const box = page.locator('#nw-q'), all = page.locator('#stream');
   await expect(all).toBeVisible();
   await box.click(); await box.pressSequentially(lang === 'zh' ? '审计' : 'audit', { delay: 30 });
   await expect(items(page).first()).toBeVisible(); await expect(all).toBeHidden();
@@ -13,14 +13,21 @@ test('Updates: typed words narrow the page at once, stand in the address, and Ba
   expect(await noSideScroll(page)).toBe(true);
   const n = await items(page).count(); expect(n).toBeGreaterThan(3);
   await page.reload(); await expect(items(page)).toHaveCount(n); await expect(box).toHaveValue(lang === 'zh' ? '审计' : 'audit'); // a sent address opens the same results
-  await items(page).first().locator('.nw-h a').click(); await expect(page).toHaveURL(/\/chains\//);
+  await items(page).first().locator('a[href*="/chains/"]').first().click(); await expect(page).toHaveURL(/\/chains\//);
   await page.goBack(); await expect(items(page)).toHaveCount(n);
   await box.fill(''); await expect(all).toBeVisible(); await expect(page.locator('#nw-r')).toBeHidden();
   await expect.poll(() => new URL(page.url()).search).toBe('');
 });
 
+test('A search changes which entries are shown, not how they look: the same cards, as wide, with the four views still over them (0.7.67)', async ({ page, u, lang }) => {
+  await page.goto(u('changes/')); const look = (sel) => page.locator(sel).first().evaluate((e) => { const c = getComputedStyle(e), r = e.getBoundingClientRect(); return { x: Math.round(r.left), w: Math.round(r.width), tag: e.tagName, k: c.borderTopWidth + c.paddingLeft + c.backgroundColor + c.fontSize, parts: [...e.querySelectorAll('.upd-h, .upd-t, .upd-c')].map((x) => x.className.split(' ')[0]).sort().filter((x, i, a) => a.indexOf(x) === i).join() }; });
+  const was = await look('#stream .upd-p:visible'); await page.locator('#nw-q').fill(lang === 'zh' ? '比特币' : 'bitcoin');
+  await expect(page.locator('#nw-r .upd-p:visible').first()).toBeVisible(); expect(await look('#nw-r .upd-p:visible')).toEqual(was);
+  await expect(page.locator('.upd-tabs a:visible')).toHaveCount(4); const all = await items(page).count(); await page.locator('.upd-tabs a').nth(1).click(); await expect.poll(() => items(page).count()).toBeLessThan(all); await expect(page.locator('#nw-q')).toHaveValue(lang === 'zh' ? '比特币' : 'bitcoin');
+});
+
 test('The same entries for a word of either language; a letter wrong is read as the coin and said so', async ({ page, u, lang }) => {
-  const said = async (q) => { await page.goto(u(`changes/?q=${encodeURIComponent(q)}`)); await expect(items(page).first()).toBeVisible(); return items(page).locator('.nw-t').allTextContents(); };
+  const said = async (q) => { await page.goto(u(`changes/?q=${encodeURIComponent(q)}`)); await expect(items(page).first()).toBeVisible(); return items(page).locator(':is(.nw-t, .upd-t)').allTextContents(); };
   expect([...await said('以太坊 钱包')].sort()).toEqual([...await said('ethereum wallet')].sort());
   await said('bitcion'); await expect(page.locator('#nw-r')).toContainText(lang === 'zh' ? '按「比特币」找的' : 'Showing “Bitcoin”');
 });
@@ -28,7 +35,7 @@ test('The same entries for a word of either language; a letter wrong is read as 
 test('A day as people write it gives that day; until the updates are here the page keeps its list (0.7.63)', async ({ page, u, lang }) => {
   let go; const held = new Promise((r) => { go = r; });
   await page.route('**/news.json*', async (r) => { await held; await r.continue(); });
-  await page.goto(u('changes/')); const box = page.locator('#nw-q'), all = page.locator('.page > .stream, .page .stream').first();
+  await page.goto(u('changes/')); const box = page.locator('#nw-q'), all = page.locator('#stream');
   const day = await all.locator('time[datetime]').first().getAttribute('datetime'), [y, m, d] = day.slice(0, 10).split('-').map(Number);
   await box.click(); await box.pressSequentially(day.slice(5, 10), { delay: 20 });
   await expect(page.locator('#nw-r')).toContainText(lang === 'zh' ? '正在读全部动态' : 'Loading all updates'); await expect(all).toBeVisible();
@@ -39,14 +46,14 @@ test('A day as people write it gives that day; until the updates are here the pa
 
 test('Nothing found: said first, in the first screen, with nothing else under it, and one press leads out (0.7.64)', async ({ page, u }) => {
   await page.goto(u('changes/?q=qwxzvkj')); const no = page.locator('.nw-no'); await expect(no).toContainText('qwxzvkj'); await expect(no).toBeInViewport(); await expect(items(page)).toHaveCount(0);
-  await no.locator('[data-nw-q]').click(); await expect(page.locator('#nw-q')).toHaveValue(''); await expect(page.locator('.page .stream').first()).toBeVisible();
+  await no.locator('[data-nw-q]').click(); await expect(page.locator('#nw-q')).toHaveValue(''); await expect(page.locator('#stream')).toBeVisible();
 });
 
 test('A coin and a month without an update: each condition is a tag, "none" says from when there is one, and the month comes off in one press (0.7.64)', async ({ page, u, lang }) => {
   const zh = lang === 'zh'; await page.goto(u('changes/?q=' + encodeURIComponent('strk 2026.1'))); const tags = page.locator('.nw-tag'), no = page.locator('.nw-no');
   await expect(tags).toHaveCount(2); await expect(tags.nth(1)).toContainText(zh ? '2026 年 1 月' : 'January 2026'); await expect(no).toBeInViewport(); await expect(no).toContainText(zh ? '最早的一条是' : 'The earliest is from'); await expect(items(page)).toHaveCount(0);
   await no.locator('[data-nw-q]').first().click(); await expect(items(page).first()).toBeVisible(); await expect(no).toHaveCount(0); await expect(page.locator('#nw-q')).toHaveValue(/starknet/i); await expect.poll(() => new URL(page.url()).searchParams.get('q')).toMatch(/starknet/i);
-  for (const q of ['strk 2026.12', 'strk 2026-12', zh ? 'strk 2026年12月' : 'strk December 2026']) { await page.locator('#nw-q').fill(q); await expect.poll(() => items(page).locator('time').evaluateAll((L) => [...new Set(L.map((t) => t.getAttribute('datetime').slice(0, 7)))].join()), { message: q }).toBe('2026-12'); }
+  for (const q of ['strk 2026.12', 'strk 2026-12', zh ? 'strk 2026年12月' : 'strk December 2026']) { await page.locator('#nw-q').fill(q); await expect.poll(() => page.locator('#nw-r time[datetime]:visible').evaluateAll((L) => [...new Set(L.map((t) => t.getAttribute('datetime').slice(0, 7)))].join()), { message: q }).toBe('2026-12'); }
 });
 
 test('Attention: how many people talk and what the project said stand in two frames, and "none" is about the second only (0.7.64)', async ({ page, u, lang }) => {
@@ -92,7 +99,7 @@ test('The header\u2019s search finds updates too and leads to all of them', asyn
 
 test('Letters come up while a phone types: no key waits', async ({ page, u, phone }) => {
   test.skip(!phone, 'the slow one is the phone');
-  await page.goto(u('changes/')); const box = page.locator('#nw-q'); await box.click(); await box.fill('a'); await expect(page.locator('.nw-no')).toHaveCount(0); await expect(page.locator('.page .stream').first()).toBeVisible(); await box.fill('ap'); await expect(items(page).first()).toBeVisible();
+  await page.goto(u('changes/')); const box = page.locator('#nw-q'); await box.click(); await box.fill('a'); await expect(page.locator('.nw-no')).toHaveCount(0); await expect(page.locator('#stream')).toBeVisible(); await box.fill('ap'); await expect(items(page).first()).toBeVisible();
   const slow = await page.evaluate(async () => { const e = document.getElementById('nw-q'), out = [];
     for (const w of ['b', 'bi', 'bitcoin', 'bitcoin w', 'bitcoin wallet', '审计', 'privacy coin', 'which chains have wallets']) { let best = Infinity; // the quickest of three: a slow search is slow every time, a crowded test machine is not
       for (let k = 0; k < 3; k++) { e.value = ''; e.dispatchEvent(new Event('input', { bubbles: true })); await new Promise((ok) => setTimeout(ok, 120));
@@ -141,10 +148,10 @@ test('How many addresses: the number of the file, its day, a source and how far 
   const doc = await (await request.get('data/usage.json')).json(), no = (n) => n.toLocaleString('en-US');
   for (const id of ['raqcoin', 'zcash', 'nexus', 'algorand', 'bittensor']) { const x = doc.chains[id]; await page.goto(u(`chains/${id}/`)); const b = page.locator('#ha-use');
     await expect(b.locator('.us-n b'), id).toHaveText(no(x.count)); await expect(b.locator('.us-n')).toContainText(x.what[lang].split(' ')[0]);
-    expect((await b.innerText()).replace(/[\s\u2060]+/g, ''), id).toContain(doc.checks[x.check][lang].replace(/\s+/g, '')); await expect(b.locator(`a[href="${x.source}"]`)).toHaveCount(x.source_shows_count ? 1 : 0); /* a source is linked only where a reader finds the same number on it */
+    expect((await b.evaluate((e) => [...e.querySelectorAll('[data-def]')].map((x) => x.dataset.def).join(' '))).replace(/[\s\u2060]+/g, ''), id).toContain(doc.checks[x.check][lang].replace(/\s+/g, '')); await expect(b.locator(`a[href="${x.source}"]`)).toHaveCount(x.source_shows_count ? 1 : 0); /* a source is linked only where a reader finds the same number on it */
     await expect(b.locator('svg[role=img]')).toHaveCount(x.history.length >= 14 ? 1 : 0); expect(await noSideScroll(page), id).toBe(true); }
   if (doc.chains.midstate.tip) { await page.goto(u('quantum-resistant-blockchains/')); await expect(page.locator('.us-l li', { hasText: 'Midstate' })).toContainText(doc.chains.midstate.tip[lang]); }
-  await page.goto(u('chains/abelian/')); await expect(page.locator('#ha-use')).toContainText(lang === 'zh' ? '隐私链，看不到一共有多少地址' : 'A privacy chain');
+  await page.goto(u('chains/abelian/')); await expect(page.locator('#ha-use')).toContainText(lang === 'zh' ? '隐私链，看不到总数' : 'A privacy chain');
   await page.goto(u('chains/bitcoin/')); await expect(page.locator('#ha-use')).toHaveCount(0);
   await page.goto(u('quantum-resistant-blockchains/#addresses')); for (const l of await page.locator('.us-l').all()) { const n = (await l.locator('b').allTextContents()).map((t) => +t.replace(/,/g, '')); expect(n.length).toBeGreaterThan(3); expect(n).toEqual([...n].sort((a, b) => b - a)); }
 });

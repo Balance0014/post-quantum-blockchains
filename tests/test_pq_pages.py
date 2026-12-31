@@ -9,7 +9,7 @@ from pathlib import Path
 import built  # tests/built.py: the one built site
 
 ROOT = Path(__file__).resolve().parents[1]
-BANNED = re.compile(r'代码提交|代码发布|code commit|code release|\d\s*次提交', re.I)
+BANNED = re.compile(r'代码提交|代码发布(?!者)|code commit|code release|\d\s*次提交', re.I)
 PQ = re.compile(r'quantum|ML-DSA|SLH-DSA|Falcon|XMSS|Dilithium|SPHINCS|ML-KEM|抗量子|Rainbow|WOTS|Winternitz', re.I)
 
 

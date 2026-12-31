@@ -11,7 +11,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 # days between a reading and the day it is late: the days until the next one is due, and three more. "day" is the owner's rule as it stands: three days.
 LATE = {'day': 3, 'two': 5, 'twice': 7, 'week': 10}
-WAIT_MONTH = 45  # the month before is out in the first days of a month
+# address counts read once a week; every other one is read every day
+WEEKLY = ('btx', 'quantumcoin', 'minima', 'sui', 'aptos', 'q-bitx')  # the rest are read every day
 
 
 def days(a, b):
@@ -24,7 +25,6 @@ def late(kind, day, today):
 
 def readings(root=ROOT):
     """(what, how often it is read, the day of the last reading) for every number the site shows and a program reads."""
-    from usage import WEEKLY
     load = lambda p: json.loads((root / 'data' / p).read_text(encoding='utf-8'))
     for i, c in load('usage.json')['chains'].items():
         if c.get('count') is not None and c.get('as_of'):

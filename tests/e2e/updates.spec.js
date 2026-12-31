@@ -26,7 +26,8 @@ test.describe('Updates in the menu', () => {
     await page.goto(u('attention/'));
     await expect(page.locator('main .upd-tabs, main [role="tab"]')).toHaveCount(0);
     await page.goto(u('x/'));
-    await expect(page.locator('.upd-tabs a[aria-current="page"]')).toHaveAttribute('data-v', 'x');
+    await expect(page.locator('.upd-tabs')).toHaveCount(0); // 0.7.67: the page of its own has a way back, not the four views; those stand on Updates
+    await expect(page.locator('.crumb a[href$="/changes/"]').first()).toBeVisible();
     await expect(page.locator('#xlist .upd-x').first()).toBeVisible();
     await expect(page.locator('#xlist .upd-p')).toHaveCount(0);
   });
@@ -64,8 +65,22 @@ test.describe('The stream', () => {
     await expect(on).toHaveAttribute('data-v', '');
     await page.goto(u('changes/#progress'));
     expect(await kinds()).toEqual(['p']);
-    await tabs.nth(3).click();
-    await page.waitForURL(`**/${u('x/')}`);
+    await tabs.nth(3).click(); // 0.7.67: the posts come in the same place, with their own filters
+    await expect(page).toHaveURL(/#posts$/);
+    await expect(on).toHaveAttribute('data-v', 'x');
+    await expect(page.locator('#xlist .upd-x:visible').first()).toBeVisible();
+  });
+
+  test('Each of the four views opens in place: the row of buttons does not move on the screen (0.7.67)', async ({ page, u }) => {
+    await page.goto(u('changes/')); const row = page.locator('.upd-tabs'), tabs = row.locator('a'), top = () => row.evaluate((e) => Math.round(e.getBoundingClientRect().top));
+    for (const from of [0, 300]) {
+      await page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), from);
+      for (const i of [1, 2, 3, 0]) {
+        const was = await top(); await tabs.nth(i).evaluate((e) => e.click()); await expect(tabs.nth(i)).toHaveAttribute('aria-current', 'page');
+        if (i === 3) await expect(page.locator('#xlist .upd-x:visible').first()).toBeVisible();
+        expect(Math.abs(await top() - was), `view ${i} from ${from}`).toBeLessThanOrEqual(1);
+      }
+    }
   });
 
   // 0.7.33: a reader who comes for "did anything move" gets it first: the changes of the last seven days of the data, each marked once in the stream

@@ -48,8 +48,7 @@ import covers as CV
 import parts as PARTS
 import steps as STEPS
 import again as AGAIN
-from usage import WEEKLY
-from stale import LATE
+from stale import LATE, WEEKLY
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent

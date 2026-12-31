@@ -2012,7 +2012,7 @@ main:focus{outline:none}
 .xroles-h{margin:var(--sp-4) 0 var(--sp-2);font-size:var(--t-sm);color:var(--ink-2)}
 .tl-src{font-size:var(--t-sm);word-break:keep-all}
 /* D4: hidden separators between chips (copy and screen readers); the hero's "Proposed: …" algorithm line */
-.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.vh,.nw-s.nw-one{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .chips > *{min-width:0;max-width:100%} /* a chip inside its hover wrapper may shrink to the line and end in an ellipsis */
 .fig-h > *,.fig-t > *{min-width:0} /* a long range control scrolls inside the caption instead of widening the page */
 .term:has(> .chip){min-width:0;max-width:100%} /* any chip in its hover wrapper, in any flex row (hero facts too), may shrink to the line */
@@ -3303,7 +3303,7 @@ html.bt .tl .when{white-space:normal}html.bt .mk-seg{display:flex}@media (max-wi
 @media (max-width:360px){.ev-b .pvs ul.src li,.ev-b .pvs ul.src li.pv-b{grid-template-columns:minmax(0,1fr);gap:0}.pv-w{max-width:none;text-align:left}} /* the narrowest phones: the source under its line, or the two columns cut words in half */
 @media (max-width:640px){.row-btns:has(>a.btn:nth-of-type(5)){display:grid;grid-template-columns:minmax(0,1fr)}} /* 0.7.67: five links or more are a list on a phone, one a row, not a scatter of pills */
 /* 0.7.67: the four counts above the chart stand across the frame on a computer: in one narrow column they left the rest of it empty */
-@media (min-width:981px){html:not(.bt) .cum-t{display:block;width:100%;max-width:none}html:not(.bt) .cum-t thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}html:not(.bt) .cum-t tbody{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-4)}html:not(.bt) .cum-t tr{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:2px;border-top:1px solid var(--line);padding-top:var(--sp-2)}html:not(.bt) .cum-t tbody :is(th,td):is(:first-child,:last-child):is(*,.x){display:block;padding:0;border:0;text-align:left}html:not(.bt) .cum-t td{font-size:var(--t-lg)}}
+@media (min-width:981px){html:not(.bt) .cum-t{display:block;width:100%;max-width:none}html:not(.bt) .cum-t thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}html:not(.bt) .cum-t tbody{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-4)}html:not(.bt) .cum-t tr{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:4px;border-top:1px solid var(--line);padding-top:var(--sp-2)}html:not(.bt) .cum-t tbody :is(th,td):is(:first-child,:last-child):is(*,.x){display:block;padding:0;border:0;text-align:left}html:not(.bt) .cum-t td{font-size:var(--t-lg)}}
 /* 0.7.67: how often a number is read, and its day: the same small line everywhere */
-.ev-l{margin:var(--sp-2) 0 0;font-size:var(--t-sm);line-height:1.5;color:var(--ink-3)}span.ev-l{margin:0}.fig>.ev-l{margin:0;padding:0 var(--sp-4) var(--sp-3)}.mf:not(.open)>.ev-l{display:none}.talk .ev-l{display:block}.xt-tag{display:flex;align-items:center;gap:var(--sp-2);margin:0 0 var(--sp-2)}
+/* fit: a label */.ev-l{margin:var(--sp-2) 0 0;font-size:var(--t-sm);line-height:1.5;color:var(--ink-3)}/* end fit */span.ev-l{margin:0}.fig>.ev-l{margin:0;padding:0 var(--sp-4) var(--sp-3)}.mf:not(.open)>.ev-l{display:none}.talk .ev-l{display:block}.xt-tag{display:flex;align-items:center;gap:var(--sp-2);margin:0 0 var(--sp-2)}
 .ev-old{color:var(--warn,var(--ink-2));font-weight:500}.mf-l{stroke:var(--ink-3);stroke-width:1;stroke-dasharray:4 4;vector-effect:non-scaling-stroke}

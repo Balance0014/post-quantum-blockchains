@@ -571,7 +571,6 @@ test.describe('Discussion on X', () => {
   test('X page: links to our pages open, outside links open a new tab, the rule links to the method', async ({ page, u, request }) => {
     await page.goto(u('x/'));
     await expect(page.locator('.xrule a[href$="method/#xtalk"]')).toHaveCount(1);
-    await expect(page.locator(`.upd-tabs a[href$="/${u('x/')}"]`)).toHaveAttribute('aria-current', 'page'); // 0.7.31 (P205): one of the three views of Updates, not a menu entry
     await ownLinks(page, request);
     await outsideLinks(page);
   });

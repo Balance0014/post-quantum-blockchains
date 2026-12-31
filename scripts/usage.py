@@ -436,7 +436,6 @@ NONE = {
     'counting': {'word': {'en': 'Being counted', 'zh': '还在数'}, 'en': 'Every transaction has to be read first. The number goes here when that is done.', 'zh': '每一笔都要读过才准，读完就放上来。'},
     'none': {'word': {'en': 'Not available', 'zh': '暂无数据'}, 'en': 'No public total yet', 'zh': '暂无公开总数'},
 }
-WEEKLY = ('btx', 'quantumcoin', 'minima', 'sui', 'aptos', 'q-bitx')  # the rest are read every day
 COUNTING = ()  # leaves this list the day its number is in
 PRIVATE = ('abelian', 'neptune-cash', 'neptune-privacy', 'discrete')
 C = {  # id: (kind, reader, a page where a reader finds the same number, what is counted, how, how far checked)
