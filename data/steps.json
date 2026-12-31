@@ -2653,7 +2653,7 @@
    "audit": {
     "value": "none_found",
     "en": "No audit report of the SLH-DSA check was found in the Arc node repository or documentation.",
-    "zh": "在 Arc 节点仓库和文档里没有找到这项 SLH-DSA 验签的审计报告。",
+    "zh": "Arc 节点仓库和文档里没查到这项 SLH-DSA 验签的审计报告。",
     "source_url": "https://github.com/circlefin/arc-node"
    },
    "path": {

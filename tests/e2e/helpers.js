@@ -8,6 +8,11 @@ const base = require('@playwright/test');
 const ORIGIN = process.env.BASE_URL ? new URL(process.env.BASE_URL).origin : `http://127.0.0.1:${+process.env.E2E_PORT || 8090}`;
 const SITE = `${ORIGIN}/post-quantum-blockchains/`;
 
+/* The built site on disk, for a test that reads its files. The published site has none (live-smoke.yml, job "fresh": 12 such tests were red after
+   0.7.63 with nothing wrong on the site), so there the test is skipped and says why; every build runs it before it can be released. Call it inside a test. */
+const NO_COPY = 'reads or changes the built copy; run on every build before a release, the published site has no such copy';
+const builtDir = () => { base.test.skip(!!process.env.BASE_URL, NO_COPY); return require('path').resolve(__dirname, process.env.SERVE_DIR || '../../_serve', 'post-quantum-blockchains'); };
+
 // Off CI the web fonts are answered with DejaVu (tests/e2e/fonts, Latin subset, its license beside it), the font that Firefox
 // and WebKit on Linux, the CI machines, fall back to when Google Fonts are blocked. A run on a Mac then lays text out as wide
 // as CI does: in 0.7.5 the 16:9 comparisons fit with the Mac's fallback (Helvetica) and not with CI's, which only CI found.
@@ -225,4 +230,4 @@ const settle = async (page) => { await page.waitForTimeout(300); await page.eval
   const end = performance.now() + 5000, at = () => [...document.querySelectorAll('#fsheet, .dd-pop, .dd-top, .menu-pop, .share-pop, .sp-top, #fd-l, main')].map((e) => { const r = e.getBoundingClientRect(); return `${Math.round(r.x)},${Math.round(r.y)},${Math.round(r.height)}`; }).join();
   let was = '', n = 0; const look = () => { const x = at(); n = x === was ? n + 1 : 0; was = x; if (n >= 8 || performance.now() > end) ok(); else requestAnimationFrame(look); }; look(); })); };
 
-module.exports = { onPageClock, settle, SORTS, pickSort, flipTheme, brokenPage, test, expect, ORIGIN, SITE, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks, visibleText, openEverything };
+module.exports = { onPageClock, settle, SORTS, pickSort, flipTheme, brokenPage, test, expect, ORIGIN, SITE, NO_COPY, builtDir, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks, visibleText, openEverything };

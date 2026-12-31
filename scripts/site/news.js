@@ -6,7 +6,8 @@
    - words that ask rather than name (什么时候, 怎么样, when, which) are left out;
    - the rest must all be in the entry, in either language: an entry that has the words as typed comes first (newest first), then those that have another word
      for the same thing, under a heading that says which word it was;
-   - a day, a month, "yesterday" or "this week", as people write them (2026-12-29, 12-29, 12/29, 12月29日, Dec 29, December 2026), keeps the entries of that time (0.7.63);
+   - a day, a month, "yesterday" or "this week", as people write them (2026-12-29, 12-29, 12/29, 12月29日, Dec 29, December 2026; since 0.7.64 also 2026.12, 12.29, 2026), keeps the entries of that time (0.7.63);
+   - nothing fits all of it: `drop` says what each condition alone keeps out, so that the page can offer to take it away (0.7.64);
    - a Latin word nothing has, one or two letters from a word the entries do have, is read as that word, and the page says so. */
 (function (root) {
   "use strict";
@@ -77,31 +78,59 @@
   function when(q, now) {
     var two = function (n) { return (n < 10 ? "0" : "") + +n; }, iso = function (d) { return d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate()); }, back = function (n) { var d = new Date(now || Date.now()); d.setDate(d.getDate() - n); return iso(d); };
     var B = "(^|[\\s,，])", E = "(?=$|[\\s,，]|[㐀-鿿])", mm = function (w) { return MON.indexOf(w.slice(0, 3)) + 1; };
-    var day = function (y, m, d) { if (m > 12 && d <= 12) { var x = m; m = d; d = x; } return m >= 1 && m <= 12 && d >= 1 && d <= 31 ? function (e) { return y ? e === y + "-" + two(m) + "-" + two(d) : e.slice(4) === "-" + two(m) + "-" + two(d); } : null; };
-    var month = function (y, m) { return m >= 1 && m <= 12 ? function (e) { return y ? e.slice(0, 7) === y + "-" + two(m) : e.slice(4, 7) === "-" + two(m); } : null; };
+    var is = function (f, k) { f.k = k; return f; }; /* what the page writes on the tag: a day, a month, a year; "this week" keeps the words typed */
+    var day = function (y, m, d) { if (m > 12 && d <= 12) { var x = m; m = d; d = x; } return m >= 1 && m <= 12 && d >= 1 && d <= 31 ? is(function (e) { return y ? e === y + "-" + two(m) + "-" + two(d) : e.slice(4) === "-" + two(m) + "-" + two(d); }, { y: +y, m: m, d: d }) : null; };
+    var month = function (y, m) { return m >= 1 && m <= 12 ? is(function (e) { return y ? e.slice(0, 7) === y + "-" + two(m) : e.slice(4, 7) === "-" + two(m); }, { y: +y, m: m }) : null; };
     var P = [
       [B + "(20\\d\\d)\\s*[-/.年]\\s*(\\d{1,2})\\s*[-/.月]\\s*(\\d{1,2})\\s*[日号]?" + E, function (m) { return day(m[2], +m[3], +m[4]); }],
-      [B + "(20\\d\\d)\\s*[-/年]\\s*(\\d{1,2})\\s*月?份?" + E, function (m) { return month(m[2], +m[3]); }],
+      [B + "(20\\d\\d)\\s*[-/.年]\\s*(\\d{1,2})\\s*月?份?" + E, function (m) { return month(m[2], +m[3]); }],
       ["(^|[^\\d])(\\d{1,2})\\s*月\\s*(\\d{1,2})\\s*[日号]?" + E, function (m) { return day("", +m[2], +m[3]); }],
       ["(^|[^\\d])(\\d{1,2})\\s*月份?" + E, function (m) { return month("", +m[2]); }],
-      [B + "(\\d{1,2})[-/](\\d{1,2})" + E, function (m) { return day("", +m[2], +m[3]); }],
+      [B + "(\\d{1,2})[-/](\\d{1,2})" + E, function (m) { return day("", +m[2], +m[3]); }], [B + "(\\d{1,2})\\.(\\d{2})" + E, function (m) { return day("", +m[2], +m[3]); }], /* 12.29 is a day, 8.1 a version */
       [B + ME + "\\s*(\\d{1,2})(?:st|nd|rd|th)?(?:,?\\s*(20\\d\\d))?" + E, function (m) { return day(m[4] || "", mm(m[2]), +m[3]); }],
       [B + "(\\d{1,2})(?:st|nd|rd|th)?\\s*" + ME + "(?:,?\\s*(20\\d\\d))?" + E, function (m) { return day(m[4] || "", mm(m[3]), +m[2]); }],
       [B + ME + ",?\\s*(20\\d\\d)" + E, function (m) { return month(m[3], mm(m[2])); }],
       [B + "(january|february|april|june|july|august|september|october|november|december)" + E, function (m) { return month("", mm(m[2])); }],
       ["(今天|\\btoday\\b)", function () { var d = back(0); return function (e) { return e === d; }; }], ["(昨天|\\byesterday\\b)", function () { var d = back(1); return function (e) { return e === d; }; }],
       ["(这周|本周|这一周|\\bthis week\\b)", function () { var d = back((new Date(back(0) + "T00:00:00Z").getUTCDay() + 6) % 7); return function (e) { return e >= d; }; }], /* a week starts on Monday here */
-      ["(近一周|最近一周|过去一周|\\bpast week\\b|\\blast 7 days\\b)", function () { var d = back(6); return function (e) { return e >= d; }; }], ["(这个月|本月|\\bthis month\\b)", function () { return month(back(0).slice(0, 4), +back(0).slice(5, 7)); }]];
-    for (var i = 0; i < P.length; i++) { var m = q.match(new RegExp(P[i][0])), t = m && P[i][1](m); if (t) return { t: t, rest: q.replace(m[0], " ") }; }
+      ["(近一周|最近一周|过去一周|\\bpast week\\b|\\blast 7 days\\b)", function () { var d = back(6); return function (e) { return e >= d; }; }], ["(这个月|本月|\\bthis month\\b)", function () { return month(back(0).slice(0, 4), +back(0).slice(5, 7)); }],
+      [B + "(20[12]\\d)\\s*年?" + E, function (m) { return is(function (e) { return e.slice(0, 4) === m[2]; }, { y: +m[2] }); }]];
+    for (var i = 0; i < P.length; i++) { var m = q.match(new RegExp(P[i][0])), t = m && P[i][1](m); if (t) return { t: t, k: t.k || null, raw: m[0].trim(), rest: q.replace(m[0], " ") }; }
     return null;
   }
 
   /* find(index, text, {lang, chains}) → {lit: [entry], near: [entry], via: [word], fix: [[typed, read as]], coins: [chain], terms: [word], none: bool}
      index: [{c: [chain ids], d: day, s: everything it says, in both languages, folded, …}], newest first */
   function find(index, text, opt) {
+    var r = look(index, text, opt); if (!r.none || r.empty) return r;
+    if (opt.open) { var half = typing(index, text, opt); if (half) return half; }
+    /* without the time; without the words; without the coin: how many there are, and the first and the last day of them */
+    var try1 = function (what) { var o = {}, k; for (k in opt) o[k] = opt[k]; o.no = what; var x = look(index, text, o); if (x.empty) return null; var es = x.lit.concat(x.near); return es.length ? { what: what, n: es.length, last: es[0].d, first: es.reduce(function (m, e) { return e.d < m ? e.d : m; }, es[0].d) } : null; };
+    var parts = (r.wh ? 1 : 0) + (r.asked.length ? 1 : 0) + (r.coins.length ? 1 : 0);
+    r.drop = parts > 1 ? [r.wh && try1("when"), r.asked.length && try1("terms"), r.coins.length && try1("coins")].filter(Boolean) : [];
+    if (parts > 2 && !r.drop.length && r.coins.length) { var o = {}, k; for (k in opt) o[k] = opt[k]; o.no = "rest"; var x = look(index, text, o); if (x.lit.length) r.drop = [{ what: "rest", n: x.lit.length, last: x.lit[0].d, first: x.lit[x.lit.length - 1].d }]; }
+    return r;
+  }
+  /* a word that is still being typed: "ap" is the beginning of Aptos, "strk 202" of a year. Until Enter is pressed it stands for what begins with it,
+     and half a number for nothing yet: every coin's name went through "not found" on its way (0.7.64) */
+  function typing(index, text, opt) {
+    var m = String(text).match(/^([^]*?)([A-Za-z0-9.\/-]+)$/); if (!m) return null;
+    var w = fold(m[2]), head = m[1].trim(), r = null;
+    if (/^[a-z][a-z0-9-]*$/.test(w)) {
+      var ids = opt.chains.filter(function (c) { return [c.name, c.ticker].concat(c.aliases || []).some(function (n) { return n && fold(n).indexOf(w) === 0; }); }).map(function (c) { return c.id; }), rx = new RegExp("(^|[^a-z0-9])" + esc(w));
+      var es = index.filter(function (e) { return rx.test(e.s) || e.c.some(function (x) { return ids.indexOf(x) >= 0; }); });
+      r = head ? look(es, head, opt) : { lit: es, near: [], also: [], via: [], fix: [], coins: [], terms: [w], asked: [], wh: null, none: !es.length };
+      if (!r.none) r.asked = (r.asked || []).concat(m[2]);
+    } else if (/^\d{1,3}$/.test(w) && head) r = look(index, head, opt);
+    else if (/^20\d\d[.\/-]$/.test(w)) r = look(index, head + " " + w.slice(0, 4), opt);
+    return r && !r.none ? r : null;
+  }
+  function look(index, text, opt) {
     var none = { lit: [], near: [], via: [], fix: [], coins: [], terms: [], none: true, empty: true };
     group("");
-    var wh = when(fold(text), opt.now), r = read(opt.chains, wh ? wh.rest : text, opt); if (!r.coins.length && !r.terms.length && !wh) return none;
+    var wh = when(fold(text), opt.now), r = read(opt.chains, wh ? wh.rest : text, opt), asked = r.terms.slice();
+    if (opt.no === "when" || opt.no === "rest") wh = null; if (opt.no === "terms" || opt.no === "rest") r.terms = []; if (opt.no === "coins") r.coins = [];
+    if (!r.coins.length && !r.terms.length && !wh) return none;
     var inCoin = function (e) { return !r.coins.length || r.coins.some(function (c) { return e.c.indexOf(c.id) >= 0; }); };
     var said = r.coins.map(function (c) { return [c.name, c.zh_name].filter(Boolean).map(fold).filter(function (n) { return CJK.test(n) || n.length > 3; }); });
     /* a word no entry has, in any form: a coin with a letter wrong, else the word it is nearest to */
@@ -115,7 +144,7 @@
       }
       lost.push(w);
     });
-    if (lost.length) return { lit: [], near: [], via: [], fix: r.fix, coins: r.coins, terms: r.terms, none: true };
+    if (lost.length) return { lit: [], near: [], also: [], via: [], fix: r.fix, coins: r.coins, terms: r.terms, asked: asked, wh: wh, none: true };
     var lit = [], near = [], via = [], also = [];
     index.forEach(function (e) {
       if (wh && !wh.t(e.d)) return;
@@ -127,12 +156,12 @@
       if (!ok) return;
       if (by) also.push(e); else if (w.length) { near.push(e); w.forEach(function (x) { if (x && via.indexOf(x) < 0) via.push(x); }); } else lit.push(e);
     });
-    return { lit: lit, near: near, also: also, via: via, fix: r.fix, coins: r.coins, terms: terms.map(function (t) { return t[0]; }), none: !lit.length && !near.length && !also.length };
+    return { lit: lit, near: near, also: also, via: via, fix: r.fix, coins: r.coins, terms: terms.map(function (t) { return t[0]; }), asked: asked, wh: wh, none: !lit.length && !near.length && !also.length };
   }
   var VOC = null, VOF = null;
   function vocab(index) { if (VOF !== index) { VOF = index; VOC = {}; index.forEach(function (e) { (e.s.match(/[a-z][a-z0-9+-]{3,}/g) || []).forEach(function (w) { VOC[w] = (VOC[w] || 0) + 1; }); }); } return VOC; }
 
-  var api = { find: find, fold: fold, G: G };
+  var api = { find: find, read: function (chains, text, opt) { group(""); var wh = when(fold(text), opt.now), r = read(chains, wh ? wh.rest : text, opt); r.wh = wh; return r; }, fold: fold, G: G };
   if (typeof module === "object" && module.exports) module.exports = api;
   root.PQNews = api;
 })(globalThis);

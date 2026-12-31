@@ -674,16 +674,14 @@ def validate_chains():
         require([t['date'] for t in talk]==sorted((t['date'] for t in talk),reverse=True),f'x_talk is newest first: {cid}')
         # how many ordinary users asked is an estimate that cannot be checked, and its links would name them: kept off the data
         require('x_asks' not in c,f'x_asks is not published: {cid}')
-        # a project with no company or foundation and no named developer on X: its X block shows a note instead of posts,
-        # plus, when counted, how many community posts there were in 7 days (a number only; the posts are never published)
+        # a chain with no company, foundation or publicly known developer. 0.7.64: its posts are taken by the same rule as every other chain's (until then
+        # it could list none, and one chain was the only one marked)
         require(c.get('no_team',False) in (True,False),f'no_team is true or false: {cid}')
         if c.get('no_team'):
             bilingual(c.get('no_team_note'),f'{cid}.no_team_note')
-            require(not talk,f'a chain with no_team lists no posts on X: {cid}')
         else:
-            require('no_team_note' not in c and 'x_community_7d' not in c and 'x_community_7d_window' not in c,f'no_team_note and x_community_7d go with no_team: {cid}')
-        n7=c.get('x_community_7d')
-        require(n7 is None or (type(n7) is int and n7>=0),f'x_community_7d is null or a count: {cid}')
+            require('no_team_note' not in c,f'no_team_note goes with no_team: {cid}')
+        require('x_community_7d' not in c and 'x_community_7d_window' not in c,f'posts on X are counted in data/attention/x_community.json, the same way for every chain: {cid}')
         for k,lab in (c.get('scheme_label') or {}).items():
             require(k in ('mldsa','falcon','slhdsa','xmss','wots','rainbow','uov','sqisign','other'),f'scheme_label key is a scheme (mldsa, falcon, slhdsa, xmss, wots, rainbow, uov, sqisign, other): {cid}')
             bilingual(lab,f'{cid}.scheme_label.{k}')
@@ -746,9 +744,6 @@ def validate_chains():
             require(c.get('algo_label') is not None and c['stage']<4,f'avail_note goes with an algo_label, below stage 4: {cid}')
         if (c.get('exposure') or {}).get('explain') is not None:
             bilingual(c['exposure']['explain'],f'{cid}.exposure.explain')
-        w7=c.get('x_community_7d_window')
-        require(w7 is None or (n7 is not None and re.match(r'\d{4}-\d{2}-\d{2}',str(w7.get('start',''))) and re.match(r'\d{4}-\d{2}-\d{2}',str(w7.get('end',''))) and w7.get('source')),
-                f'x_community_7d_window goes with a count and has start, end (ISO dates) and source: {cid}')
     # each X post is listed under the UTC day it was made, read from its status ID (never from x.com)
     bad=x_date_errors(chains)
     require(not bad,'X post date differs from the UTC date in its status ID:\n'+'\n'.join(f'  {cid}: {url} stored {stored}, status ID says {derived}' for cid,url,stored,derived in bad))

@@ -1,6 +1,6 @@
 // 12-16 second walk, small things: every line of a chain's evidence list is a row under a rule (0.7.60; it was a bullet, and a flex list item lost it); /official/ says
 // when the deadlines were last checked, from the data's own date; /v/ and a version page do not scroll sideways with the text at 200%.
-const { test, expect } = require('./helpers');
+const { test, expect, SITE } = require('./helpers');
 
 test.describe('Second walk: small things', () => {
   test('a chain page\'s evidence list: every line is a row with its rule above it', async ({ page, u }) => {
@@ -11,7 +11,7 @@ test.describe('Second walk: small things', () => {
   });
 
   test('/official/ says when the deadlines were checked, the date in the data', async ({ page, u, lang, request }) => {
-    const data = await (await request.get(`http://127.0.0.1:${process.env.E2E_PORT || 8090}/post-quantum-blockchains/data/authority-deadlines.json`)).json();
+    const data = await (await request.get(`${SITE}data/authority-deadlines.json`)).json();
     await page.goto(u('official/'));
     const line = page.locator('.of-chk');
     await expect(line).toHaveCount(1);

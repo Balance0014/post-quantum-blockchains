@@ -1,5 +1,5 @@
 // no rendered table cell or key-value is a bare dash: "no value" says which kind (None yet, Not stated) (12-18)
-const { test, expect } = require('./helpers');
+const { test, expect, builtDir } = require('./helpers');
 
 const PAGES = ['', 'chains/bitcoin/', 'chains/ethereum/', 'chains/raqcoin/', 'chains/solana/', 'compare/bitcoin-vs-ethereum/', 'method/', 'milestones/'];
 for (const p of PAGES) {
@@ -41,7 +41,7 @@ test('every listed chain has exactly one crypto-agility value, the filter row su
   expect(Object.values(r.per).reduce((a, b) => a + b, 0)).toBe(r.total);
   // 0.7.45: it stands in the fold with the signature details. On every page once, and with the chain's own value (the built HTML on disk)
   const fs = require('fs'), path = require('path'), SAY = lang === 'zh' ? { yes: '已具备', fork: '需协议升级', unknown: '未说明' } : { yes: 'Supported', fork: 'Requires a protocol upgrade', unknown: 'Not stated' }, bad = [];
-  const root = path.join(process.env.SERVE_DIR || path.join(__dirname, '../../_serve'), 'post-quantum-blockchains', lang === 'zh' ? 'zh' : '', 'chains'), word = lang === 'zh' ? '密码敏捷性' : 'Crypto-agility';
+  const root = path.join(builtDir(), lang === 'zh' ? 'zh' : '', 'chains'), word = lang === 'zh' ? '密码敏捷性' : 'Crypto-agility';
   for (const [id, v] of await page.evaluate(() => PQ.chains.map((c) => [c.id, c.agility || 'unknown']))) {
     const t = fs.readFileSync(path.join(root, id, 'index.html'), 'utf8').replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;|\u00a0/g, ' ').replace(/\s+/g, ' ');
     const at = t.split(word).slice(1), ok = at.filter((x) => Object.values(SAY).some((w) => x.trim().startsWith(w))); // (a post quoted on the page may use the word too)

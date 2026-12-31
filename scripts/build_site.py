@@ -1075,9 +1075,12 @@ _XC_DOC = {}
 
 
 def x_community_doc():
-    k = str(XC.path())
+    """The counts of the chains in the table. Who is pending listing is read from the same chains.json as every other place (load), so that a chain gets
+    its row, its counts and their whole run on one and the same day (0.7.64)."""
+    wait = frozenset(c['id'] for c in load('data/chains.json')['chains'] if LST.is_watch(c))
+    k = (str(XC.path()), wait)
     if k not in _XC_DOC:
-        _XC_DOC[k] = XC.load()
+        _XC_DOC[k] = XC.load(wait)
     return _XC_DOC[k]
 
 
@@ -3382,8 +3385,6 @@ def page_lastmod(v, checked):
     return max([checked, v['reviewed']] + [t['checked'] for t in v['x_talk']] + ([v['econ']['checked']] if v.get('econ') else []))
 
 
-# one constant in one place: scripts/site/say.js (FEATURED_NATIVE), which every client renderer uses
-FEATURED_NATIVE = tuple(json.loads(re.search(r'FEATURED_NATIVE = (\[[^\]]*\])', (ROOT / 'scripts/site/say.js').read_text(encoding='utf-8')).group(1)))
 
 
 PQ_WORD = re.compile(r'quantum-resistant|post-quantum|ML-DSA|SLH-DSA|Falcon|FN-DSA|Dilithium|SPHINCS|XMSS|WOTS|LMS\b|Rainbow|\bUOV\b|lattice', re.I)
@@ -3419,12 +3420,6 @@ def native_activity(views, checked, n=8):
         out.append({'id': v['id'], 'en': v['name'], 'zh': v['zh_name'] or v['name'], 'date': d, 'fact': fact, 'live': (v['net'] or {}).get('status') in ('ok', 'quiet')})
     out = sorted(out, key=lambda x: (x['date'], x['id']), reverse=True)
     shown = out[:n]
-    for f in FEATURED_NATIVE:  # the owner's rule: a featured chain is always among the shown ones, in place of the least recent (never QRL)
-        row = next((r for r in out if r['id'] == f), None)
-        if row and row not in shown:
-            j = max((i for i, r in enumerate(shown) if r['id'] not in FEATURED_NATIVE and r['id'] != 'qrl'), default=None)
-            if j is not None:
-                shown[j] = row
     return sorted(shown, key=lambda x: (x['date'], x['id']), reverse=True)
 
 
