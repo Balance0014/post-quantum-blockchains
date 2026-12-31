@@ -3162,6 +3162,18 @@
     "date": "2026-12-30",
     "url": "https://blog.thetatoken.org/theta-2027-roadmap-overview/"
    }
+  },
+  "adi": {
+   "need": {
+    "en": "A written proposal that names the scheme, or public code",
+    "zh": "写明用哪种签名的提案，或公开代码"
+   },
+   "code": {
+    "state": "no_record"
+   },
+   "plan": {
+    "url": "https://x.com/ADIChain_/status/2129213909190299861"
+   }
   }
  }
 }

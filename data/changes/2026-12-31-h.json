@@ -283,6 +283,35 @@
      "zh": "路线图写的是 2027 年上半年「定出」迁移计划，我们原来写成「公布」。"
     }
    ]
+  },
+  {
+   "chain": "adi",
+   "short": {
+    "en": "stage 0 to 1: a plan on its official account",
+    "zh": "阶段 0 升到 1：官方账号公布计划"
+   },
+   "items": [
+    {
+     "field": "stage",
+     "en": "Stage 0 to 1: a plan published on the official account counts for stage 1 and no higher. Holders cannot use post-quantum signatures yet.",
+     "zh": "阶段 0 升到 1：在官方账号公布计划够阶段 1，不能更高。持币人还用不上抗量子签名。"
+    },
+    {
+     "field": "timeline",
+     "en": "New: on 5 December ADI Chain said it is developing post-quantum signatures at the protocol level.",
+     "zh": "新增 2026-12-05：ADI Chain 称正在开发协议层的抗量子签名。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 5 Dec 2026.",
+     "zh": "现为 2026-12-05。"
+    },
+    {
+     "field": "note",
+     "en": "Changed: the page had said there was no plan for the chain itself. There is one, without a scheme or a date.",
+     "zh": "更正：原来写没有针对这条链本身的计划；现在有，但没说方案和日期。"
+    }
+   ]
   }
  ]
 }
