@@ -6,7 +6,7 @@
   "en": "Jetsam: how block subsidies are split; Raqcoin: old addresses keep their old keys",
   "zh": "Jetsam 写明区块补贴怎么分；Raqcoin 旧地址的币转走前仍用旧密钥"
  },
- "about": "Read from Jetsam's consensus code and the signature tables of Pearl and Abelian. No stage changes. Not written by the patrol.",
+ "about": "Read from Jetsam's consensus code and the signature tables of Pearl, Abelian, TON and Bitcoin Cash. No stage changes. Not written by the patrol.",
  "chains": [
   {
    "chain": "jetsam",
@@ -66,6 +66,34 @@
      "field": "data",
      "en": "Marked as a scheme of the project's own, no longer as a variant of a standard.",
      "zh": "标为项目自己的方案，不再标为标准的变体。"
+    }
+   ]
+  },
+  {
+   "chain": "ton",
+   "short": {
+    "en": "a third party's test is an experiment; stage unchanged",
+    "zh": "第三方的演示标为实验；阶段不变"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "XMSS: marked as an experiment. It is a third party's demo wallet on the test network, not something the chain's testnet supports.",
+     "zh": "XMSS：改标为实验。这是第三方钱包在测试网上的演示，不是测试网已经支持。"
+    }
+   ]
+  },
+  {
+   "chain": "bitcoin-cash",
+   "short": {
+    "en": "a third party's test is an experiment; stage unchanged",
+    "zh": "第三方的演示标为实验；阶段不变"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "LM-OTS: marked as an experiment. It is a third party's demo vault on the test network, not something the chain's testnet supports.",
+     "zh": "LM-OTS：改标为实验。这是第三方金库在测试网上的演示，不是测试网已经支持。"
     }
    ]
   }

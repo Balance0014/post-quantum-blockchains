@@ -20,6 +20,8 @@ Seven long pages read well on a phone, and every block stands under the heading 
 - Old links to a section still land on the row they were about.
 - Every hour: a source that gives no block times is watched for ten block times before it counts as not read, and an issue stays open until a person has put the page right.
 - After each release, the browser tests that the version changed run against the published site.
+- TON and Bitcoin Cash: a third party's wallet or vault on a test network is marked as an experiment, not as the chain's testnet.
+- Daily patrol: the link check's later rounds end after three minutes each, so one site that never answers no longer leaves every link unreported.
 
 ## 0.7.62 — December 31, 2026
 
