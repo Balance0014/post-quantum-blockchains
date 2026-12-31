@@ -652,22 +652,6 @@
      "checked": "2026-12-13"
     },
     {
-     "date": "2026-12-09",
-     "who": "Adam Back",
-     "relation": {
-      "en": "Co-founder and CEO of Blockstream",
-      "zh": "Blockstream 联合创始人兼 CEO"
-     },
-     "role": "researcher",
-     "type": "statement",
-     "summary": {
-      "zh": "称比特币的抗量子研发已持续 18 个月，SHRINCS 已在比特币二层上运行九个月。",
-      "en": "Says Bitcoin's post-quantum research drive has run for 18 months and that SHRINCS has been live on a Bitcoin layer 2 for nine months."
-     },
-     "url": "https://x.com/adam3us/status/2130595727034179690",
-     "checked": "2026-12-11"
-    },
-    {
      "date": "2026-12-07",
      "who": "Michael Ford (fanquake)",
      "relation": {
@@ -746,22 +730,6 @@
      },
      "url": "https://x.com/Blockstream/status/2124662424296968468",
      "checked": "2026-12-02"
-    },
-    {
-     "date": "2026-11-04",
-     "who": "Adam Back",
-     "relation": {
-      "zh": "Blockstream 联合创始人兼 CEO",
-      "en": "Co-founder and CEO of Blockstream"
-     },
-     "role": "researcher",
-     "type": "statement",
-     "summary": {
-      "zh": "回应「比特币找不到量子方案就会被超越」：已经有基于哈希的签名方案 SHRINCS，也有一份 BIP 草案。",
-      "en": "Replying to a claim that Bitcoin will be overtaken without a quantum answer, points to hash-based signatures, SHRINCS and an existing draft BIP."
-     },
-     "url": "https://x.com/adam3us/status/2117891287139447263",
-     "checked": "2026-11-28"
     },
     {
      "date": "2026-10-29",
@@ -3007,22 +2975,6 @@
      "checked": "2026-12-24"
     },
     {
-     "date": "2026-12-23",
-     "who": "BNB Chain",
-     "relation": {
-      "zh": "BNB Chain 官方账号",
-      "en": "Official BNB Chain account"
-     },
-     "role": "official",
-     "type": "release",
-     "summary": {
-      "en": "BNB Chain says developers can now test post-quantum wallet transfers on BSC Testnet with two NIST-standardized signature schemes.",
-      "zh": "BNB Chain 称开发者现在可以在 BSC 测试网上用两种 NIST 标准签名测试抗量子钱包转账。"
-     },
-     "url": "https://x.com/BNBCHAIN/status/2135616438677193073",
-     "checked": "2026-12-24"
-    },
-    {
      "date": "2026-12-21",
      "who": "BNB Chain",
      "relation": {
@@ -4325,70 +4277,6 @@
    ],
    "unverified": [],
    "x_talk": [
-    {
-     "date": "2026-12-29",
-     "who": "Solana",
-     "relation": {
-      "en": "Official Solana account",
-      "zh": "Solana 官方号"
-     },
-     "role": "official",
-     "type": "plan",
-     "summary": {
-      "en": "Solana says post-quantum transactions already run on testnet and points to its roadmap for post-quantum security on mainnet by February 2027.",
-      "zh": "Solana 称抗量子交易已在测试网上跑，并介绍 2027 年 2 月前让主网抗量子的路线图。"
-     },
-     "url": "https://x.com/solana/status/2137977124237492612",
-     "checked": "2026-12-30"
-    },
-    {
-     "date": "2026-12-26",
-     "who": "andrescorreia",
-     "relation": {
-      "en": "Works on developer education at the Solana Foundation",
-      "zh": "Solana 基金会，负责开发者教育"
-     },
-     "role": "official",
-     "type": "release",
-     "summary": {
-      "en": "andrescorreia, who works on developer education at the Solana Foundation, says a token swap on Solana's Edgenet carried two post-quantum ML-DSA-44 signatures in one transaction; the validator checks them, so the program has no post-quantum code.",
-      "zh": "Solana 基金会的 andrescorreia 称在 Edgenet 上完成一笔代币互换，一笔交易里有两个抗量子签名 ML-DSA-44；由验证节点验签，程序里没有抗量子代码。"
-     },
-     "url": "https://x.com/andrescorreia/status/2136644062585425930",
-     "checked": "2026-12-26"
-    },
-    {
-     "date": "2026-12-23",
-     "who": "brimigs",
-     "relation": {
-      "en": "Developer at the Solana Foundation",
-      "zh": "Solana 基金会开发者"
-     },
-     "role": "official",
-     "type": "statement",
-     "summary": {
-      "en": "brimigs, a developer at the Solana Foundation, says Solana's public post-quantum testnet saw over 430,000 such transactions in its first 48 hours, 8 KB ones confirming in 120 to 150 ms, plus post-quantum swaps, browser wallets and 2-of-3 multisigs.",
-      "zh": "Solana 基金会开发者 brimigs 称公开的抗量子测试网上线不到 48 小时就超过 430,000 笔抗量子交易，8KB 的在 120–150 毫秒内确认，还有抗量子兑换、浏览器钱包和 2/3 多签。"
-     },
-     "url": "https://x.com/brimigs/status/2135874647790878912",
-     "checked": "2026-12-24"
-    },
-    {
-     "date": "2026-12-23",
-     "who": "Solana",
-     "relation": {
-      "en": "Official Solana account",
-      "zh": "Solana 官方号"
-     },
-     "role": "official",
-     "type": "plan",
-     "summary": {
-      "en": "Solana says it will be post-quantum in February 2027.",
-      "zh": "Solana 称将在 2027 年 2 月实现抗量子。"
-     },
-     "url": "https://x.com/solana/status/2135564675127591303",
-     "checked": "2026-12-24"
-    },
     {
      "date": "2026-12-22",
      "who": "Solana Developers",
@@ -6200,38 +6088,6 @@
      "checked": "2026-12-30"
     },
     {
-     "date": "2026-12-23",
-     "who": "Zcash",
-     "relation": {
-      "zh": "Zcash 官方账号",
-      "en": "Official Zcash account"
-     },
-     "role": "official",
-     "type": "plan",
-     "summary": {
-      "en": "Zcash says its next major milestone is post-quantum soundness and privacy for Ironwood.",
-      "zh": "Zcash 称下一个重要里程碑是 Ironwood 的抗量子可靠性和隐私。"
-     },
-     "url": "https://x.com/Zcash/status/2135792362400202950",
-     "checked": "2026-12-24"
-    },
-    {
-     "date": "2026-12-23",
-     "who": "ZODL",
-     "relation": {
-      "en": "Account of Zcash Open Development Lab (ZODL), which builds Zcash software",
-      "zh": "Zcash Open Development Lab（ZODL）账号，开发 Zcash 软件"
-     },
-     "role": "official",
-     "type": "plan",
-     "summary": {
-      "en": "ZODL's Jack Grigg discusses the plan for shielded-pool post-quantum soundness early in the new year.",
-      "zh": "ZODL 的 Jack Grigg 谈新年初实现屏蔽池抗量子可靠性的计划。"
-     },
-     "url": "https://x.com/zodl_co/status/2135800877122289958",
-     "checked": "2026-12-24"
-    },
-    {
      "date": "2026-12-21",
      "who": "Zcash",
      "relation": {
@@ -6278,22 +6134,6 @@
      },
      "url": "https://x.com/jswihart/status/2133443946571550783",
      "checked": "2026-12-18"
-    },
-    {
-     "date": "2026-12-14",
-     "who": "ZODL",
-     "relation": {
-      "en": "Account of Zcash Open Development Lab (ZODL), which builds Zcash software",
-      "zh": "Zcash Open Development Lab（ZODL）账号，开发 Zcash 软件"
-     },
-     "role": "founder_core",
-     "type": "research",
-     "summary": {
-      "zh": "指向《Post-Quantum Zcash Book》，由 ZODL 的 Daira-Emma Hopwood 发起、其他 Zcash 团队参与，用于跟进抗量子进展。",
-      "en": "Points to The Post-Quantum Zcash Book, initiated by ZODL's Daira-Emma Hopwood with contributions from other Zcash teams, for the latest post-quantum developments."
-     },
-     "url": "https://x.com/zodl_co/status/2132525078508196168",
-     "checked": "2026-12-16"
     },
     {
      "date": "2026-12-14",
@@ -7114,22 +6954,6 @@
       "zh": "Ed Tubbs 称，狗狗币主网现在能写入 Falcon-512、Dilithium2 或 Raccoon 签名的承诺，不改共识。由共识来查验抗量子签名，还在为第二阶段探索。"
      },
      "url": "https://x.com/EdTubbs/status/2128511273000464408",
-     "checked": "2026-12-31"
-    },
-    {
-     "date": "2026-12-03",
-     "who": "Ed Tubbs",
-     "relation": {
-      "en": "Dogecoin Foundation engineer who maintains libdogecoin",
-      "zh": "狗狗币基金会工程师，维护 libdogecoin"
-     },
-     "role": "founder_core",
-     "type": "statement",
-     "summary": {
-      "en": "Ed Tubbs says that in phase 1 ECDSA still authorizes every spend; phase 2 is to add native post-quantum checks.",
-      "zh": "Ed Tubbs 说，第一阶段花币仍由 ECDSA 授权；第二阶段才加入链上自带的抗量子查验。"
-     },
-     "url": "https://x.com/EdTubbs/status/2128604743312564723",
      "checked": "2026-12-31"
     }
    ]
@@ -8310,38 +8134,6 @@
      "checked": "2026-12-22"
     },
     {
-     "date": "2026-12-17",
-     "who": "Starknet",
-     "relation": {
-      "en": "Official Starknet account",
-      "zh": "Starknet 官方号"
-     },
-     "role": "official",
-     "type": "release",
-     "summary": {
-      "zh": "Starknet 官方称 Bramble 上已有抗量子保护；账户自己决定如何验证签名，所以改用抗量子签名是升级而不是迁移，地址不变。",
-      "en": "Starknet says quantum protection is live on Bramble. Because a Starknet account decides how it verifies signatures, it says going post-quantum is an upgrade, not a migration: same address, new signature scheme."
-     },
-     "url": "https://x.com/Starknet/status/2133540325910266114",
-     "checked": "2026-12-18"
-    },
-    {
-     "date": "2026-12-15",
-     "who": "Starknet",
-     "relation": {
-      "en": "Official Starknet account",
-      "zh": "Starknet 官方号"
-     },
-     "role": "official",
-     "type": "plan",
-     "summary": {
-      "zh": "附一篇 X 文章链接，文章称 Starknet 正在接入新的抗量子基础层，其结算层只使用基于哈希的密码学来抵抗量子攻击。",
-      "en": "Links an X Article saying Starknet is integrating a new post-quantum base layer, with a settlement layer built exclusively on hash-based cryptography for quantum resistance."
-     },
-     "url": "https://x.com/Starknet/status/2132875684133384560",
-     "checked": "2026-12-16"
-    },
-    {
      "date": "2026-11-27",
      "who": "Starknet",
      "relation": {
@@ -9053,22 +8845,6 @@
    "unverified": [],
    "x_talk": [
     {
-     "date": "2026-12-30",
-     "who": "Algorand",
-     "relation": {
-      "en": "Official Algorand account",
-      "zh": "Algorand 官方号"
-     },
-     "role": "official",
-     "type": "statement",
-     "summary": {
-      "en": "Algorand says its mainnet has carried more than 6 million post-quantum transactions.",
-      "zh": "Algorand 称，主网上的抗量子交易已超过 600 万笔。"
-     },
-     "url": "https://x.com/Algorand/status/2138337621420179759",
-     "checked": "2026-12-31"
-    },
-    {
      "date": "2026-12-24",
      "who": "Algorand",
      "relation": {
@@ -9082,22 +8858,6 @@
       "zh": "Algorand 预览计划 1 月推出的内容：预览网络 FNet 现已支持 9 种原生签名方式，包括抗量子的 Falcon-512 和 ML-DSA。"
      },
      "url": "https://x.com/Algorand/status/2136056134327054371",
-     "checked": "2026-12-25"
-    },
-    {
-     "date": "2026-12-24",
-     "who": "D13",
-     "relation": {
-      "en": "Head of Engineering at Algorand",
-      "zh": "Algorand 工程负责人"
-     },
-     "role": "founder_core",
-     "type": "release",
-     "summary": {
-      "en": "Algorand's Head of Engineering shows accounts on FNet signing with ML-DSA at three levels and with Falcon-512.",
-      "zh": "Algorand 工程负责人展示 FNet 上用三种 ML-DSA 和 Falcon-512 签名的账户。"
-     },
-     "url": "https://x.com/d13_co/status/2136049853192937983",
      "checked": "2026-12-25"
     },
     {
@@ -9713,22 +9473,6 @@
      },
      "url": "https://x.com/NervosNetwork/status/2133053592546459897",
      "checked": "2026-12-17"
-    },
-    {
-     "date": "2026-11-15",
-     "who": "Nervos India",
-     "relation": {
-      "zh": "Nervos 印度社区官方号",
-      "en": "Official Nervos India community account"
-     },
-     "role": "community",
-     "type": "statement",
-     "summary": {
-      "zh": "称 CKB 无需分叉就已上线 SPHINCS+ 锁定脚本。",
-      "en": "Says CKB already has a SPHINCS+ lock script live without a protocol fork."
-     },
-     "url": "https://x.com/Nervos_India/status/2121972423641969087",
-     "checked": "2026-11-28"
     }
    ],
    "network": {
@@ -12997,25 +12741,7 @@
     "en": "Node update fixes two startup crashes on 32-bit ARM devices.",
     "zh": "节点更新修复了 32 位 ARM 设备上的两处启动崩溃。",
     "url": "https://github.com/demlabs-cellframe/cellframe-node/commit/0afe9fbcca225c01c7c046218395e93f8fbf714b"
-   },
-   "x_talk": [
-    {
-     "date": "2026-12-19",
-     "who": "Dmitriy Gerasimov",
-     "relation": {
-      "en": "CEO of Cellframe Network",
-      "zh": "Cellframe Network 首席执行官"
-     },
-     "role": "founder_core",
-     "type": "plan",
-     "summary": {
-      "en": "Dmitriy Gerasimov says Cellframe uses ML-DSA-44 today and plans a near-term move to ML-DSA-65, whose keys and signatures are larger. No date is given.",
-      "zh": "Dmitriy Gerasimov 称 Cellframe 现在用 ML-DSA-44，计划近期换成密钥和签名更大的 ML-DSA-65，没有给日期。"
-     },
-     "url": "https://x.com/naeper/status/2134341242884612565",
-     "checked": "2026-12-31"
-    }
-   ]
+   }
   },
   {
    "id": "quantumcoin",
@@ -13116,22 +12842,6 @@
    ],
    "unverified": [],
    "x_talk": [
-    {
-     "date": "2026-12-01",
-     "who": "QuantumCoin",
-     "relation": {
-      "zh": "QuantumCoin 官方号",
-      "en": "Official QuantumCoin account"
-     },
-     "role": "official",
-     "type": "statement",
-     "summary": {
-      "zh": "介绍 QuantumCoin 的混合策略：抗量子签名与传统签名并用，其中一层被削弱时另一层仍然起作用。",
-      "en": "Describes QuantumCoin's hybrid strategy: post-quantum and classical signatures are used together, so if one layer is weakened the other still holds."
-     },
-     "url": "https://x.com/TheQuantumCoin/status/2127660039179809062",
-     "checked": "2026-12-02"
-    },
     {
      "date": "2026-12-01",
      "who": "QuantumCoin",
@@ -17966,25 +17676,7 @@
     "en": "The roadmap plans a hard fork; no migration design is published.",
     "zh": "路线图计划硬分叉；还没有公布迁移设计。"
    },
-   "nothing_public": null,
-   "x_talk": [
-    {
-     "date": "2026-12-30",
-     "who": "Afanddy B. Hushni",
-     "relation": {
-      "en": "Chairman and CEO of Beldex",
-      "zh": "Beldex 董事长兼首席执行官"
-     },
-     "role": "founder_core",
-     "type": "plan",
-     "summary": {
-      "en": "Afanddy B. Hushni says Beldex is exploring SLH-DSA for the chain and a hybrid approach with ML-KEM for its messenger BChat. It wants to get there as soon as possible, but to get it right. No date is given.",
-      "zh": "Afanddy B. Hushni 称 Beldex 正在为链探索抗量子签名 SLH-DSA，为聊天工具 BChat 探索混合 ML-KEM 的办法；想尽快，但要做对，没有给日期。"
-     },
-     "url": "https://x.com/AHushni/status/2138211204103360719",
-     "checked": "2026-12-31"
-    }
-   ]
+   "nothing_public": null
   },
   {
    "id": "cardano",
@@ -19121,38 +18813,6 @@
      },
      "url": "https://x.com/NEARProtocol/status/2137669938508882048",
      "checked": "2026-12-29"
-    },
-    {
-     "date": "2026-12-16",
-     "who": "NEAR Protocol",
-     "relation": {
-      "en": "Official NEAR account",
-      "zh": "NEAR 官方号"
-     },
-     "role": "official",
-     "type": "release",
-     "summary": {
-      "zh": "NEAR 官方称，NEAR 账户现在可以使用 ML-DSA 抗量子密钥，一键即可切换。",
-      "en": "NEAR says ML-DSA post-quantum keys are available for NEAR accounts today and that switching takes one click."
-     },
-     "url": "https://x.com/NEARProtocol/status/2133238222604169646",
-     "checked": "2026-12-17"
-    },
-    {
-     "date": "2026-12-10",
-     "who": "NEAR Protocol",
-     "relation": {
-      "en": "Official NEAR account",
-      "zh": "NEAR 官方号"
-     },
-     "role": "official",
-     "type": "statement",
-     "summary": {
-      "zh": "引述联合创始人 Illia Polosukhin：NEAR 正让用户现在就做好抗量子准备，Meteor Wallet 里有一键轮换密钥的按钮，并介绍长期抗量子路线图。",
-      "en": "Quotes co-founder Illia Polosukhin saying NEAR is focusing on getting users post-quantum ready now, with a button in Meteor Wallet to rotate keys, and describing the long-term post-quantum roadmap."
-     },
-     "url": "https://x.com/NEARProtocol/status/2131147660232896711",
-     "checked": "2026-12-11"
     },
     {
      "date": "2026-10-07",
@@ -22001,24 +21661,6 @@
    "intro_sources": [
     "https://docs.ton.org/",
     "https://ton.foundation/"
-   ],
-   "x_talk": [
-    {
-     "date": "2026-12-03",
-     "who": "Anatoly Makosov",
-     "relation": {
-      "en": "Co-founder of TON Core",
-      "zh": "TON Core 联合创始人"
-     },
-     "role": "founder_core",
-     "type": "statement",
-     "summary": {
-      "en": "Anatoly Makosov says TON Core is evaluating post-quantum algorithms. Wallets on TON are contracts, so new versions can use them. Users need to do nothing now, and scammers may exploit the news.",
-      "zh": "Anatoly Makosov 称 TON Core 正在评估抗量子算法；TON 的钱包本身是合约，可以出新版本来用。用户现在什么都不用做，要提防有人借新闻行骗。"
-     },
-     "url": "https://x.com/anatoly_makosov/status/2128450112527503639",
-     "checked": "2026-12-31"
-    }
    ]
   },
   {
@@ -22987,22 +22629,6 @@
      },
      "url": "https://x.com/hedera/status/2131021827510071299",
      "checked": "2026-12-11"
-    },
-    {
-     "date": "2026-12-01",
-     "who": "Hedera",
-     "relation": {
-      "zh": "Hedera 官方号",
-      "en": "Official Hedera account"
-     },
-     "role": "official",
-     "type": "statement",
-     "summary": {
-      "zh": "转述 Leemon Baird：DeRec 开放标准从一开始就按抗量子设计。",
-      "en": "Relays Leemon Baird on the DeRec open standard, which he says was designed to be post-quantum from the beginning."
-     },
-     "url": "https://x.com/hedera/status/2127781686675128550",
-     "checked": "2026-12-02"
     },
     {
      "date": "2026-11-19",
@@ -26122,8 +25748,8 @@
      "role": "official",
      "type": "plan",
      "summary": {
-      "zh": "称团队正在研发向抗量子的过渡。",
-      "en": "Says the team is engineering a post-quantum transition."
+      "zh": "Injective 官方说账户和共识要换成 ML-DSA-65 签名，并写明上主网前要做什么。",
+      "en": "Injective said accounts and consensus will move to ML-DSA-65 signatures, and what must happen before mainnet."
      },
      "url": "https://x.com/injective/status/2128854796216226150",
      "checked": "2026-12-16"
@@ -28214,24 +27840,6 @@
     {
      "label": "Official wallet: a new address is P2TR",
      "url": "https://github.com/pearl-research-labs/pearl/blob/83d191d76dbbc73e088b71b0e6fc548e3a418b6c/wallet/rpc/jsonrpc/methods.go#L681-L690"
-    }
-   ],
-   "x_talk": [
-    {
-     "date": "2026-12-03",
-     "who": "Ilan Komargodski",
-     "relation": {
-      "en": "Co-founder of Pearl, cryptographer",
-      "zh": "Pearl 联合创始人、密码学家"
-     },
-     "role": "founder_core",
-     "type": "statement",
-     "summary": {
-      "en": "Ilan Komargodski says Pearl has had a post-quantum way to spend from the start: Pay-to-Merkle-Root with XMSS signatures. Pearl's default Taproot spends still use Schnorr.",
-      "zh": "Ilan Komargodski 称 Pearl 从一开始就有抗量子的花费方式：P2MR 地址配 XMSS 签名；默认的 Taproot 花费仍用 Schnorr。"
-     },
-     "url": "https://x.com/komargodski/status/2128563704589422768",
-     "checked": "2026-12-31"
     }
    ]
   },
@@ -32996,22 +32604,6 @@
    },
    "x_talk": [
     {
-     "date": "2026-12-30",
-     "who": "Aptos",
-     "relation": {
-      "en": "Official Aptos account",
-      "zh": "Aptos 官方号"
-     },
-     "role": "official",
-     "type": "statement",
-     "summary": {
-      "en": "Aptos says AIP-137, live on mainnet, lets an account add a post-quantum signature in one transaction and keep its address and assets.",
-      "zh": "Aptos 称已在主网上线的 AIP-137 让账户用一笔交易加上抗量子签名，地址和资产都不变。"
-     },
-     "url": "https://x.com/Aptos/status/2138092721227346279",
-     "checked": "2026-12-30"
-    },
-    {
      "date": "2026-12-24",
      "who": "Aptos Labs",
      "relation": {
@@ -33041,22 +32633,6 @@
       "zh": "Aptos Labs CEO Avery Ching 称 SLH-DSA 已在 Aptos 主网上线，ML-DSA 在路上。"
      },
      "url": "https://x.com/AveryChing/status/2135656194052436441",
-     "checked": "2026-12-24"
-    },
-    {
-     "date": "2026-12-23",
-     "who": "Sherry Xiao",
-     "relation": {
-      "zh": "Aptos Labs 工程师",
-      "en": "Engineer at Aptos Labs"
-     },
-     "role": "founder_core",
-     "type": "release",
-     "summary": {
-      "en": "An Aptos Labs engineer says ML-DSA-44 is live on Aptos devnet.",
-      "zh": "Aptos Labs 工程师称 ML-DSA-44 已在 Aptos 开发网上线。"
-     },
-     "url": "https://x.com/sherryxiao/status/2135824300729049442",
      "checked": "2026-12-24"
     },
     {
@@ -33108,22 +32684,6 @@
      "checked": "2026-12-21"
     },
     {
-     "date": "2026-12-19",
-     "who": "Aptos",
-     "relation": {
-      "en": "Official Aptos account",
-      "zh": "Aptos 官方号"
-     },
-     "role": "official",
-     "type": "proposal",
-     "summary": {
-      "en": "Says that under AIP-137, Aptos accounts can already add post-quantum signatures on testnet, and that the governance vote to bring them to mainnet is open.",
-      "zh": "称按 AIP-137，Aptos 账户已可在测试网加上抗量子签名，把该功能带到主网的治理投票现已开放。"
-     },
-     "url": "https://x.com/Aptos/status/2134332941195248014",
-     "checked": "2026-12-20"
-    },
-    {
      "date": "2026-12-18",
      "who": "Aptos",
      "relation": {
@@ -33154,22 +32714,6 @@
      },
      "url": "https://x.com/Aptos/status/2133608676636397664",
      "checked": "2026-12-26"
-    },
-    {
-     "date": "2026-12-11",
-     "who": "Aptos Labs",
-     "relation": {
-      "en": "Official account of Aptos Labs, the company behind Aptos",
-      "zh": "Aptos Labs 官方号，Aptos 背后的公司"
-     },
-     "role": "official",
-     "type": "plan",
-     "summary": {
-      "zh": "称新账户、现有账户和共识的抗量子工作并行推进，共识分三阶段：格基密码学、基于哈希的检查点层，最后是无签名协议。",
-      "en": "Says post-quantum work on new accounts, existing accounts and consensus runs in parallel, with consensus planned in three stages: lattice-based cryptography, a hash-based checkpoint layer, then a signatureless protocol."
-     },
-     "url": "https://x.com/AptosLabs/status/2131479955360076226",
-     "checked": "2026-12-12"
     },
     {
      "date": "2026-12-11",
@@ -39895,22 +39439,6 @@
    "last_reviewed": "2026-12-31",
    "x_talk": [
     {
-     "date": "2026-09-15",
-     "who": "Theta Network",
-     "relation": {
-      "zh": "Theta Network 官方号",
-      "en": "Official Theta Network account"
-     },
-     "role": "official",
-     "type": "research",
-     "summary": {
-      "zh": "采访其首席技术官，请他解读自己牵头的论文：伪造比特币、以太坊签名所需的量子硬件估算减少一半以上，以及这对后续迁移的意义。",
-      "en": "Interviews its CTO about the paper he led that more than halved the estimated quantum hardware needed to forge Bitcoin and Ethereum signatures, and what it means for migration."
-     },
-     "url": "https://x.com/Theta_Network/status/2099934064027238595",
-     "checked": "2026-12-02"
-    },
-    {
      "date": "2026-09-10",
      "who": "Theta Network",
      "relation": {
@@ -43742,24 +43270,6 @@
     "2026-12-19: v34.0.1 is a rebuild of v34.0.0 with the same Go code and no state change. v35.0.1 is the build for proposal 70, still in voting, upgrade height 27,328,000; mainnet node reports v34.0.0-sec at height 27,152,089; current_plan is empty",
     "Not checked: whether any mainnet account already uses an ML-DSA-65 key, and which wallets can create one",
     "2026-12-23: applied_plan v35 = height 27,328,000 (block time 2026-12-22 17:46 UTC); proposal 70 PASSED (no votes against); node reports v35.0.1; v35.0.1 release notes: JWK ML-DSA-65 audience keys and DKIM changes, no account-signature change; auth parameters unchanged, sig_verify_cost_mldsa65 = 750"
-   ],
-   "x_talk": [
-    {
-     "date": "2026-12-17",
-     "who": "Verona developers",
-     "relation": {
-      "en": "Official Verona developer account",
-      "zh": "Verona 开发者官方号"
-     },
-     "role": "official",
-     "type": "plan",
-     "summary": {
-      "zh": "Verona 发布所有账户类型转向抗量子签名的路线图：第一步 Fermi 自 10 月起在主网使用 ML-DSA-65，后续还有四次升级，称将在未来几周内陆续推出。",
-      "en": "Verona publishes a roadmap to post-quantum signatures for every account type. Step one, Fermi, has run on mainnet since October with ML-DSA-65; four more upgrades follow, which it says will come in rapid succession over the coming weeks."
-     },
-     "url": "https://x.com/verona_dev/status/2133593385697194401",
-     "checked": "2026-12-18"
-    }
    ],
    "sig_sets": [
     {
@@ -51440,24 +50950,6 @@
      "zh": "Nexa 路线图列出抗量子签名先测试网后主网。"
     }
    },
-   "x_talk": [
-    {
-     "date": "2026-12-17",
-     "who": "Nexa",
-     "relation": {
-      "en": "Official Nexa account",
-      "zh": "Nexa 官方号"
-     },
-     "role": "official",
-     "type": "research",
-     "summary": {
-      "en": "Presents chief scientist Peter Rizun's wallet signer for post-quantum SHRINCS signatures on a 5-dollar-class FPGA chip. It was made for Bitcoin.",
-      "zh": "介绍首席科学家 Peter Rizun 做的抗量子签名器：在 5 美元级别的 FPGA 芯片上做 SHRINCS 签名。它是给比特币做的。"
-     },
-     "url": "https://x.com/NexaMoney/status/2133653541969690800",
-     "checked": "2026-12-26"
-    }
-   ],
    "exposure": {
     "figure": "47.1% of NEX",
     "figure_zh": "47.1% 的 NEX",
@@ -54600,25 +54092,7 @@
     "zh": "在项目的代码库、文档和博客里没有找到外部审计。",
     "source_url": "https://github.com/commonstate-labs/frostbit",
     "grade": "primary"
-   },
-   "x_talk": [
-    {
-     "date": "2026-12-28",
-     "who": "_No_Fork",
-     "relation": {
-      "en": "FrostBit developer",
-      "zh": "FrostBit 开发者"
-     },
-     "role": "founder_core",
-     "type": "release",
-     "summary": {
-      "en": "_No_Fork says in a reply on X that FrostBit recently turned on native post-quantum ML-DSA-65 at block 200,000 of its mainnet.",
-      "zh": "_No_Fork 在一条回复里称，FrostBit 前不久在主网第 200,000 个区块启用了原生的抗量子签名 ML-DSA-65。"
-     },
-     "url": "https://x.com/_No_Fork/status/2137698128644165793",
-     "checked": "2026-12-31"
-    }
-   ]
+   }
   },
   {
    "id": "nostra",
