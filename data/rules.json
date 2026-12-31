@@ -206,6 +206,10 @@
    "en": "A project that fails one of the three tests but meets no rule for rejection goes to the Pending listing block. Its page stays up, marked \"Pending listing\", with what is missing.",
    "zh": "没碰到拒绝条款、但没通过某项检验的项目，进待收录名单。它的页面保留，标「待收录」，写清缺哪一项。"
   },
+  "pending-material": {
+   "en": "If we cannot read the network at all, through an explorer or a public node, a new project waits for material first and has no page yet.",
+   "zh": "区块浏览器和公开节点都打不开、现在读不到网络的，新项目先等材料，还不建页面。"
+  },
   "not-counted": {
    "en": "It is not counted in the table, the charts or any total.",
    "zh": "它不计入主表、图表和任何总数。"

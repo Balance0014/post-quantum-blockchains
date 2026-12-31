@@ -275,6 +275,12 @@
     },
     {
      "p": {
+      "en": "{{pending-material}}",
+      "zh": "{{pending-material}}"
+     }
+    },
+    {
+     "p": {
       "en": "{{pending-after}}",
       "zh": "{{pending-after}}"
      }
