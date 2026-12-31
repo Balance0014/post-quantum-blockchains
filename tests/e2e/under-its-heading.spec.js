@@ -48,5 +48,7 @@ test('an address handed out earlier still lands on what it was about', async ({ 
     await expect(at, `${p}#${id}`).toHaveCount(1);
     expect(await at.evaluate((e) => (e.closest('tr, .kv, li, section') || e).innerText), `${p}#${id}`).toMatch(word);
     await expect.poll(() => at.evaluate((e) => { const r = (e.closest('tr, .kv') || e).getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }), { message: `${p}#${id} is on the screen` }).toBe(true);
+    await page.waitForTimeout(400); // and it stays: the page went on holding the place it was opened at, and pulled the reader back to it
+    expect(await at.evaluate((e) => { const r = (e.closest('tr, .kv') || e).getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }), `${p}#${id} stays on the screen`).toBe(true);
   }
 });

@@ -7051,7 +7051,7 @@ const PLACE = (() => {
      section. The sections are drawn at their real height for a moment and the section is brought to the top again as the
      page settles, until the reader scrolls, touches or types */
   if (!P.pending && /^#[A-Za-z][\w-]*$/.test(location.hash) && (!nav || nav.type === "navigate")) {
-    const id = location.hash.slice(1), root = document.documentElement, INPUT = ["wheel", "touchstart", "keydown", "pointerdown"];
+    const id = location.hash.slice(1), root = document.documentElement, INPUT = ["wheel", "touchstart", "keydown", "pointerdown", "hashchange"]; /* 0.7.63: hashchange: the address went to another place, and the page was pulled back to the first */
     let done = false;
     const stop = () => { done = true; INPUT.forEach((k) => window.removeEventListener(k, stop, true)); };
     INPUT.forEach((k) => window.addEventListener(k, stop, { capture: true, passive: true }));
