@@ -15366,11 +15366,7 @@
      "news": {
       "en": "QANplatform started an early mainnet; we have not seen a quantum-resistant signature on it yet.",
       "zh": "QANplatform 启动了早期主网；我们还没在上面看到抗量子签名。"
-     },
-     "extra_sources": [
-      "https://mainnet-alpha.qanscan.com/txs",
-      "https://mainnet-alpha.qanscan.com/block/0"
-     ]
+     }
     }
    ],
    "unverified": [],
@@ -15542,9 +15538,7 @@
     "https://learn.qanplatform.com/audits/qan-xlink-audit",
     "https://t.me/QANplatform_ANN/1041",
     "https://t.me/QANplatform_ANN/1053",
-    "https://t.me/QANplatform_ANN/1055",
-    "https://mainnet-alpha.qanscan.com/block/0",
-    "https://mainnet-alpha.qanscan.com/txs"
+    "https://t.me/QANplatform_ANN/1055"
    ],
    "avail_note": {
     "en": "Not confirmed by us",
