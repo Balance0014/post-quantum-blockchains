@@ -18,7 +18,7 @@
  },
  "lede": {
   "en": "Outside the top {{top_n}}: first the reasons we decline, then three tests. Pass all three to be listed; short of one, you wait in Pending listing. Free, and not for sale; not a recommendation or a rating.",
-  "zh": "前 {{top_n}} 名以外：没碰到直接拒绝的几条，三项检验全过，就收；差一项先进待收录。收录不收钱，也不代表推荐或评级。"
+  "zh": "前 {{top_n}} 名以外：不在直接拒绝之列，三项全过就收；差一项先进待收录。不收钱，也不代表推荐或评级。"
  },
  "sections": [
   {

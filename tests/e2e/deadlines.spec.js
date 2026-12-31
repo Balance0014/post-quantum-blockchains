@@ -11,7 +11,7 @@ for (const p of ['official/', 'zh/official/']) {
     expect(shown.length).toBeGreaterThan(5);
     const n = shown.reduce((s, x) => s + x.ms.length, 0);
     if (phone) {
-      const rows = await page.locator('.ld-it').evaluateAll((a) => a.map((e) => e.querySelector('summary').innerText));
+      const rows = await page.locator('.ld-it').evaluateAll((a) => a.map((e) => { e.open = true; return e.querySelector('summary').innerText; })); // 0.7.63: a phone shows one line a date, for whom stands in the opened line
       expect(rows.length).toBe(n);
       for (const { ms } of shown) for (const m of ms) if (m.force) expect(rows.some((r) => r.includes(m[`force_${k}`]) && r.includes(m[`who_${k}`])), `${m.year} ${m[`who_${k}`]}`).toBe(true);
     } else {

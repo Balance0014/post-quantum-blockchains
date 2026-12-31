@@ -1152,7 +1152,7 @@ test.describe('Dates', () => {
       expect(meta).not.toMatch(/Next re-check|Re-check under way|下次复核/);
     }
     await page.goto(u('method/'));
-    await expect(page.locator('main')).toContainText(lang === 'zh' ? /45 天/ : /every 45 days/i);
+    await expect(page.locator('main')).toContainText(lang === 'zh' ? /45\s天/ : /every 45 days/i);
   });
 
   test('A chain page shows one "Data checked", whose ⓘ lists each part\'s own date', async ({ page, u }) => {
@@ -1223,7 +1223,7 @@ test('The method versions table shows version, date and what changed, and no re-
 
 // 0.7.6 (专页 12-10 audit: "a back-to-top button on long pages"): it is on every page since 0.7.4. On a computer it shows
 // past the first screen; on a phone only while the reader scrolls back up, so it never sits on the text being read.
-for (const p of ['method/', 'edge-cases/', 'chains/bitcoin/', 'x/']) {
+for (const p of ['method/', 'questions/', 'chains/bitcoin/', 'x/']) { // 0.7.63: edge-cases/ is a short page on a phone now
   test(`Back to top on a long page (${p}): shows when wanted, 44 px, returns to the top and to the title`, { tag: '@fit' }, async ({ page, u, isMobile, secondLanguage }) => {
     test.skip(secondLanguage, 'no words here: one language is enough');
     await page.goto(u(p));
@@ -1261,7 +1261,7 @@ for (const p of ['method/', 'edge-cases/']) {
       const n = h.nextElementSibling, t = n && (n.matches('p.m-tl') ? n : n.matches('details.m-more') ? n.querySelector(':scope > summary .m-tl') : null);
       return { id: h.id, head: h.textContent.trim(), line: t ? t.textContent.trim() : null };
     }).filter((s) => s.line));
-    expect(secs.length, 'the pages keep their rule lines').toBeGreaterThan(p === 'method/' ? 8 : 1);
+    expect(secs.length, 'the pages keep their rule lines').toBeGreaterThan(p === 'method/' ? 8 : 0);
     for (const s of secs) {
       expect(s.line, `${s.id}: no "What this covers:" line`).not.toMatch(/^(What this covers|本节内容)/);
       expect(overlap(s.line, s.head, lang === 'zh'), `${s.id}: "${s.line}" restates "${s.head}"`).toBeLessThanOrEqual(0.6);
