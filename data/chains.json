@@ -1929,7 +1929,7 @@
      "type": "proposal",
      "summary": {
       "en": "Vitalik Buterin says the plan for post-quantum accounts, built around the draft EIP-8141, changed a lot in the past month. One aim is a standard post-quantum account with the same security and functions as today’s ordinary accounts.",
-      "zh": "Vitalik Buterin 称，以草案 EIP-8141 为基础的抗量子账户方案过去一个月改动很大；目标之一是做出抗量子的标准账户，安全性质和功能与现在的普通账户相同。"
+      "zh": "Vitalik Buterin 称，以草案 EIP-8141 为基础的抗量子账户方案过去一个月改动很大；目标之一是做出抗量子的标准账户，防护和功能与现在的普通账户相同。"
      },
      "url": "https://x.com/VitalikButerin/status/2138304053960679587",
      "checked": "2026-12-31"
