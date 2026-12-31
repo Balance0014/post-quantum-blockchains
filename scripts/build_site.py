@@ -3773,9 +3773,6 @@ def layer2_page(views):
         who, what, far = name or (n, n), {'en': what[0], 'zh': what[1]}, {'en': far[0], 'zh': far[1]}
         return [{'t': {'en': who[0], 'zh': who[1]}, 'chain': dict(of({'text': {'en': n}})['chain'], own=False)}, what, far, {'src': list(src)}]
     can = by.get('starknet', {}).get('stage', 0) >= 4  # the one layer 2 here with post-quantum signatures on mainnet
-    arb, base = a(ARB_PQ, 'Arbitrum, 17 December', 'Arbitrum，12-17'), a(BASE_PQ, 'Base, 4 December', 'Base，12-04')
-    op, zks = a(OP_PQ, 'OP Labs, 16 December', 'OP Labs，12-16'), a(ZKSYNC_PQ, 'ZKsync, 8 December', 'ZKsync，12-08')
-    lin = a(LINEA_PQ, 'Linea, 17 December', 'Linea，12-17')
     can_l, old_l, aim_l, base_aim = ('Opt in today', '现在能自己选用'), ('Still classical signatures', '还是传统签名'), ('Earliest target', '最早的目标日'), ('Base, the first quarter of 2027', 'Base，2027 年第一季度')
     return {
         'slug': 'ethereum-layer-2', 'group': 'research', 'foot': 'data', 'menu': False,
