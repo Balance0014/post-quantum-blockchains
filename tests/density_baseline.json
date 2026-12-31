@@ -1630,7 +1630,7 @@
  },
  "en /chains/arc/": {
   "chips_card": 0,
-  "ext_links": 25,
+  "ext_links": 26,
   "long": 8,
   "over": 0,
   "phrases": 0,
@@ -3322,7 +3322,7 @@
  },
  "en /chains/naoris/": {
   "chips_card": 0,
-  "ext_links": 16,
+  "ext_links": 17,
   "long": 7,
   "over": 1,
   "phrases": 2,
@@ -3826,7 +3826,7 @@
  },
  "en /chains/qanplatform/": {
   "chips_card": 0,
-  "ext_links": 26,
+  "ext_links": 27,
   "long": 8,
   "over": 0,
   "phrases": 1,
@@ -3988,7 +3988,7 @@
  },
  "en /chains/quantum-bitcoin/": {
   "chips_card": 0,
-  "ext_links": 20,
+  "ext_links": 21,
   "long": 5,
   "over": 0,
   "phrases": 3,
@@ -4438,7 +4438,7 @@
  },
  "en /chains/stellar/": {
   "chips_card": 0,
-  "ext_links": 35,
+  "ext_links": 36,
   "long": 10,
   "over": 1,
   "phrases": 2,
@@ -12160,7 +12160,7 @@
  },
  "zh /chains/arc/": {
   "chips_card": 0,
-  "ext_links": 25,
+  "ext_links": 26,
   "long": 5,
   "over": 0,
   "phrases": 5,
@@ -13852,7 +13852,7 @@
  },
  "zh /chains/naoris/": {
   "chips_card": 0,
-  "ext_links": 16,
+  "ext_links": 17,
   "long": 7,
   "over": 0,
   "phrases": 7,
@@ -14356,7 +14356,7 @@
  },
  "zh /chains/qanplatform/": {
   "chips_card": 0,
-  "ext_links": 26,
+  "ext_links": 27,
   "long": 7,
   "over": 0,
   "phrases": 6,
@@ -14518,7 +14518,7 @@
  },
  "zh /chains/quantum-bitcoin/": {
   "chips_card": 0,
-  "ext_links": 20,
+  "ext_links": 21,
   "long": 5,
   "over": 0,
   "phrases": 4,
@@ -14968,7 +14968,7 @@
  },
  "zh /chains/stellar/": {
   "chips_card": 0,
-  "ext_links": 35,
+  "ext_links": 36,
   "long": 11,
   "over": 0,
   "phrases": 10,
