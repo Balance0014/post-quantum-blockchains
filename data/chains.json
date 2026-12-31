@@ -6003,8 +6003,8 @@
      "date": "2026-12-09",
      "type": "proposal",
      "grade": "primary",
-     "name": "ZIP 273 Post-Quantum Transparent Protocol",
-     "zh": "抗量子透明协议（ZIP 273）",
+     "name": "ZIP 273 Post-Quantum Transparent Protocol. Payments to the same address can be linked, as with older transparent addresses.",
+     "zh": "抗量子透明协议（ZIP 273）。重复使用同一个地址，链上的收款可以被关联，和旧的透明地址一样。",
      "status": {
       "en": "Merged as a Draft by pull request #1518; Final since 29 Dec 2026",
       "zh": "以草案通过 PR #1518 合并；2026-12-29 定稿"
@@ -6117,8 +6117,8 @@
      "date": "2026-12-17",
      "type": "mainnet",
      "grade": "primary",
-     "name": "NU8 activated on mainnet at block 3,685,000 (03:33 UTC): post-quantum transparent payments (ZIP 273) signed with Bonsai (ZIP 274).",
-     "zh": "NU8 在主网第 3,685,000 个区块激活（UTC 03:33）：抗量子透明支付（ZIP 273），用 Bonsai 签名（ZIP 274）。",
+     "name": "NU8 activated on mainnet at block 3,685,000 (03:33 UTC): post-quantum transparent payments (ZIP 273) signed with Bonsai (ZIP 274). The matching zcashd release says it was tested on regtest only.",
+     "zh": "NU8 在主网第 3,685,000 个区块激活（UTC 03:33）：抗量子透明支付（ZIP 273），用 Bonsai 签名（ZIP 274）。配套的 zcashd 版本写明，只在本地测试网测过。",
      "news": {
       "en": "Zcash turned on quantum-resistant signatures for payments from new transparent addresses.",
       "zh": "Zcash 主网为新的透明地址启用了抗量子签名。"
@@ -6131,7 +6131,8 @@
      "extra_sources": [
       "https://zecblock.com/block/3685000",
       "https://github.com/zcash/zips/blob/770ef5430d617ad78e7fca80e83a396a0445bc5f/zips/zip-0280.md",
-      "https://github.com/ZcashFoundation/zebra/releases/tag/v8.0.0"
+      "https://github.com/ZcashFoundation/zebra/releases/tag/v8.0.0",
+      "https://github.com/ZcashFoundation/zcashd/releases/tag/zebra-compat-v1.4.0"
      ],
      "verified": true,
      "checked": false,
