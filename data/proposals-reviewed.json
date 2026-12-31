@@ -231,6 +231,10 @@
   "https://github.com/dashpay/platform/pull/8135": "2026-12-31: merged 30 December; a restored wallet finds all its post-quantum Platform addresses; no new scheme, no new network (the row of 24 December describes the addresses).",
   "https://github.com/dashpay/platform/pull/8136": "2026-12-31: merged 30 December; a restored wallet finds all its post-quantum Platform addresses; no new scheme, no new network (the row of 24 December describes the addresses).",
   "https://github.com/dashpay/platform/pull/8139": "2026-12-31: merged 30 December; a restored wallet finds all its post-quantum Platform addresses; no new scheme, no new network (the row of 24 December describes the addresses).",
-  "https://github.com/aztec-labs-eng/aztec-node/pull/1104": "2026-12-31: merged 30 December into the branch v6; definitions and documentation of post-quantum secrets for encrypting messages; adds no signature code, so pq_code stays none."
+  "https://github.com/aztec-labs-eng/aztec-node/pull/1104": "2026-12-31: merged 30 December into the branch v6; definitions and documentation of post-quantum secrets for encrypting messages; adds no signature code, so pq_code stays none.",
+  "https://github.com/ethereum/eth-xmss-vrf/pull/102": "2026-12-31: merged 30 December; the saved cache follows the level ERC-8519 sets; same scheme, same parameters.",
+  "https://github.com/ethereum/eth-xmss-vrf/pull/103": "2026-12-31: merged 31 December; faster signing from a cache in memory; no scheme change.",
+  "https://github.com/ethereum/eth-xmss-vrf/pull/105": "2026-12-31: merged 31 December; faster signing from a cache in memory; no scheme change.",
+  "https://github.com/ethereum/eth-xmss-vrf/pull/107": "2026-12-31: merged 31 December; faster signing from a cache in memory; no scheme change."
  }
 }

@@ -13439,7 +13439,8 @@
     "2026-12-24: releases read: v2.0.82 (8 December), v2.0.83 and v2.0.84 (13 December); the proposal repository quantumcoinproject/qcip (QCIP-1 to 12) has no newer post-quantum entry",
     "2026-12-29: crypto/cryptobase/cryptobase.go read at a8952bb8 (the same file in v2.0.86): IsSignatureTypeAllowedForTxn accepts scheme IDs 1, 3, 4 and 5 from block 3,426,263 and ID 1 alone before it; ID 2 is never accepted for a transaction. It was the full signature of block proposals before that block (consensus/proofofstake/blockverifier.go)",
     "2026-12-29: 9,000 mainnet blocks up to 5,330,849 read through public.rpc.quantumcoinapi.com: 32 of 36 transactions carry a signature whose first byte is scheme ID 1 (2,558 bytes), 4 carry ID 3; the newest with ID 1 is in block 5,328,339 (0xb23b8379), executed with status 1. So mainnet still accepts ID 1",
-    "2026-12-30: every block from 5,314,741 to 5,331,180 read through public.rpc.quantumcoinapi.com: 38 transactions, 33 with scheme ID 1 (19 addresses), 5 with scheme ID 3 (3 addresses), no address with both. quantum-coin-js-sdk ab339a28 (2.1.1): newWallet makes key type 3 by default, and such a key signs with scheme ID 3. The node program: new accounts get the same key type, and the signing mode in defaults/config.go is 1 unless set otherwise"
+    "2026-12-30: every block from 5,314,741 to 5,331,180 read through public.rpc.quantumcoinapi.com: 38 transactions, 33 with scheme ID 1 (19 addresses), 5 with scheme ID 3 (3 addresses), no address with both. quantum-coin-js-sdk ab339a28 (2.1.1): newWallet makes key type 3 by default, and such a key signs with scheme ID 3. The node program: new accounts get the same key type, and the signing mode in defaults/config.go is 1 unless set otherwise",
+    "2026-12-31: v2.0.87 and v2.0.88 (30 and 31 December) compared with v2.0.86: a second emergency switch, for validators' messages only (defaults/config.go, SetValidatorBreakglassBlock), would make them carry the full hybrid with SLH-DSA from a chosen block. It is off unless a node operator sets a block; what transfers accept has not changed (crypto/cryptobase/cryptobase.go), so no milestone and no stage change"
    ],
    "basis_parts": [
     {
@@ -56197,6 +56198,18 @@
    "name": "lium",
    "symbol": "SN51",
    "reason": "app"
+  },
+  {
+   "coingecko_id": "magma-finance",
+   "name": "Magma Finance",
+   "symbol": "MAGMA",
+   "reason": "app"
+  },
+  {
+   "coingecko_id": "fidelity-digital-interest-token",
+   "name": "Fidelity Digital Interest Token",
+   "symbol": "FDIT",
+   "reason": "fund"
   }
  ]
 }
