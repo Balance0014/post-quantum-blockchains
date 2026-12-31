@@ -74,6 +74,25 @@ class Signature(unittest.TestCase):
         self.assertEqual(PD.lastmod('p/', h, {}, '2026-12-22'), '2026-12-22')
 
 
+MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
+
+
+def calendar(w):
+    """A piece of text with each day written one way, without its year, and without the month a title names."""
+    w = re.sub(r'[(（](?:[A-Z][a-z]{2} \d{4}|\d{4} 年 \d{1,2} 月)[)）]', '', w)
+    w = re.sub(r'\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*(?: \d{4})?\b', lambda m: f'{MON.index(m[2]) + 1:02}-{int(m[1]):02}', w)
+    w = re.sub(r'(?:\d{4} 年 )?(\d{1,2}) 月 (\d{1,2}) 日', lambda m: f'{int(m[1]):02}-{int(m[2]):02}', w)
+    return re.sub(r'\b\d{4}-(\d{2}-\d{2})\b', r'\1', w)
+
+
+class Calendar(unittest.TestCase):
+    def test_only_the_calendar_is_set_aside(self):
+        same = [('24 December', '24 December 2026'), ('30 Dec', '30 Dec 2026'), ('12 月 24 日', '2026-12-24'), ('The list (Dec 2026)', 'The list (Jan 2027)'), ('名单（2026 年 12 月）', '名单（2027 年 1 月）')]
+        self.assertEqual([x for x in same if calendar(x[0]) != calendar(x[1])], [])
+        other = [('24 December', '25 December 2026'), ('12 月 24 日', '2026-11-24'), ('12 on mainnet (Dec 2026)', '13 on mainnet (Jan 2027)'), ('Testnet', 'Mainnet')]
+        self.assertEqual([x for x in other if calendar(x[0]) == calendar(x[1])], [])
+
+
 class Sitemap(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -170,7 +189,13 @@ class Sitemap(unittest.TestCase):
         ends = {str(x['id'] if isinstance(x, dict) and 'id' in x else k) for box in steps.values() if isinstance(box, dict) for k, x in box.items() if isinstance(x, dict)
                 for t in x.get('targets', []) if min(oldest, recorded) <= t.get('date', '') < nxt and len(t['date']) == 10}
         due = {f'{lang}chains/{c}/' for c in ends for lang in ('', 'zh/')}
-        self.assertEqual({p: (a[p], moved.get(p)) for p in a if moved.get(p) != a[p] and p not in {'', 'zh/', 'changes/', 'zh/changes/'} | due}, {})
+        # 0.7.63: on the first of a month the titles that name the month change, on the first of January a day of last year gains its year; a "New" mark
+        # ends on a day of its own. Those pages do say something else that day; any other difference is still an error
+        def differs(p):
+            was, now = ({calendar(w) for w in PD.words((x / p / 'index.html').read_text(encoding='utf-8'))} for x in (self.site, b))
+            return sorted((was ^ now) - {'New', '新收录'})
+        turn = {x + p for x in ('', 'zh/') for p in ('milestones/', 'official/')} if nxt[:4] != max(day, recorded)[:4] else set()  # years as columns, "this year", years left
+        self.assertEqual({p: differs(p)[:6] for p in a if moved.get(p) != a[p] and p not in {'', 'zh/', 'changes/', 'zh/changes/'} | due | turn and (p not in moved or differs(p))}, {})
         # one chain's sentence changes: only pages that show it move
         h = root / 'data/holders.json'
         d = json.loads(h.read_text(encoding='utf-8'))
