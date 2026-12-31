@@ -1855,8 +1855,8 @@
      "progress": true,
      "pq": "core",
      "news": {
-      "en": "Ethereum split its next quantum-resistance upgrade: validators go first, and accounts follow at the end of Q1 or early Q2 2027 as planned.",
-      "zh": "以太坊把抗量子升级拆开：验证者先换，账户仍按原计划在 2027 年 Q1 末到 Q2 初。"
+      "en": "Ethereum split its next quantum-resistance upgrade: validators go first. Accounts come later; developers still aim for late Q1 or early Q2 2027, with no date set.",
+      "zh": "以太坊把抗量子升级拆开：验证者先换。账户在后面，开发者的目标仍是 2027 年 Q1 末到 Q2 初，日期没定。"
      }
     },
     {
@@ -8779,7 +8779,7 @@
    "stage_label": "Mainnet opt-in",
    "stage_basis": {
     "en": "Since consensus version 42, mainnet accepts native Falcon-1024 accounts: a holder can rekey to a Falcon address and sign with Falcon, while ordinary Ed25519 accounts remain the default.",
-    "zh": "自共识版本 42 起，主网接受原生 Falcon-1024 账户：持币人可以把账户换绑到 Falcon 地址并用 Falcon 签名，普通 Ed25519 账户仍是默认。"
+    "zh": "自共识版本 42 起，主网接受原生 Falcon-1024 账户，持币人可以把账户换绑到 Falcon 地址并用 Falcon 签名，普通 Ed25519 账户仍是默认。"
    },
    "pq_mainnet_since": {
     "date": "2026-08-22",
@@ -9546,7 +9546,7 @@
    "basis_parts": [
     {
      "en": "Since consensus version 42, mainnet accepts native Falcon-1024 accounts:",
-     "zh": "自共识版本 42 起，主网接受原生 Falcon-1024 账户：",
+     "zh": "自共识版本 42 起，主网接受原生 Falcon-1024 账户，",
      "url": "https://lora.algokit.io/mainnet/block/64318659",
      "label": {
       "en": "Mainnet block 64,318,659",
@@ -15394,6 +15394,7 @@
      "code",
      "mainnet_90d"
     ],
+    "eligible_on": "2027-03-30",
     "source": "https://qanplatform.com",
     "note": {
      "en": "A mainnet called Alpha started on 30 December 2026, so its 90 days have just begun. The public repositories hold SDKs and the token contract, not the node.",
@@ -35129,8 +35130,8 @@
    },
    "latest_step": {
     "date": "2026-12-18",
-    "text": "Two public test networks for the proposed Vienna upgrade open, Vnet (Vienna A) and Viennanet (Vienna B). Accounts can add ML-DSA-44 (tz5) and SLH-DSA-SHA2-128s (tz6) keys; both networks have public endpoints and faucets.",
-    "zh": "提议中的 Vienna 升级开放两个公开测试网：Vnet（Vienna A）和 Viennanet（Vienna B）。账户可以加 ML-DSA-44（tz5）和 SLH-DSA-SHA2-128s（tz6）密钥；两个网络都有公开接口和水龙头。",
+    "text": "Two public test networks for the proposed Vienna upgrade open, Vnet and Viennanet, both running Vienna B. Accounts can add ML-DSA-44 (tz5) and SLH-DSA-SHA2-128s (tz6) keys; both networks have public endpoints and faucets.",
+    "zh": "提议中的 Vienna 升级开放两个公开测试网：Vnet 和 Viennanet，跑的都是 Vienna B。账户可以加 ML-DSA-44（tz5）和 SLH-DSA-SHA2-128s（tz6）密钥；两个网络都有公开接口和水龙头。",
     "pq": "core",
     "news": {
      "en": "Two public Tezos testnets accept quantum-resistant ML-DSA-44 and SLH-DSA account keys.",
@@ -35344,8 +35345,8 @@
      "date": "2026-12-18",
      "type": "proposal",
      "grade": "official",
-     "name": "The two are Vienna A and Vienna B: accounts can add ML-DSA-44 (tz5) or SLH-DSA-SHA2-128s (tz6) keys, with a tz6 rescue key for every upgraded account. If one is adopted, it activates on mainnet around 25 February 2027.",
-     "zh": "两个版本是 Vienna A 和 Vienna B：可加入 ML-DSA-44（tz5）或 SLH-DSA-SHA2-128s（tz6）密钥，每个升级后的账户都要登记一把 tz6 救援密钥。若通过其中一个，约 2027-02-25 在主网激活。",
+     "name": "The two are Vienna A and Vienna B. Accounts could add ML-DSA-44 (tz5) or SLH-DSA-SHA2-128s (tz6) keys. Every stateful account must register a tz6 rescue key, unusable until a later protocol upgrade. If adopted, mainnet activation is around 25 February 2027.",
+     "zh": "两个版本是 Vienna A 和 Vienna B：账户可加入 ML-DSA-44（tz5）或 SLH-DSA-SHA2-128s（tz6）密钥。stateful 账户都要登记一把 tz6 救援密钥，但要等以后的协议升级才能用。若通过其中一个，约 2027-02-25 在主网激活。",
      "status": {
       "en": "Submitted; governance decides",
       "zh": "已提交；由治理决定"
@@ -35354,7 +35355,8 @@
      "verified": true,
      "pq": "core",
      "extra_sources": [
-      "https://forum.tezosagora.org/t/7301"
+      "https://forum.tezosagora.org/t/7301",
+      "https://spotlight.tezos.com/vienna-a-or-vienna-b-breaking-down-tezos-22nd-protocol-upgrade-proposals/"
      ],
      "news": {
       "en": "Two Tezos upgrade proposals would let accounts keep their address and use quantum-resistant ML-DSA-44 or SLH-DSA keys; governance decides.",
@@ -35365,8 +35367,8 @@
      "date": "2026-12-18",
      "type": "testnet",
      "grade": "primary",
-     "name": "Two public test networks for the proposed Vienna upgrade open, Vnet (Vienna A) and Viennanet (Vienna B). Accounts can add ML-DSA-44 (tz5) and SLH-DSA-SHA2-128s (tz6) keys; both networks have public endpoints and faucets.",
-     "zh": "提议中的 Vienna 升级开放两个公开测试网：Vnet（Vienna A）和 Viennanet（Vienna B）。账户可以加 ML-DSA-44（tz5）和 SLH-DSA-SHA2-128s（tz6）密钥；两个网络都有公开接口和水龙头。",
+     "name": "Two public test networks for the proposed Vienna upgrade open, Vnet and Viennanet, both running Vienna B. Accounts can add ML-DSA-44 (tz5) and SLH-DSA-SHA2-128s (tz6) keys; both networks have public endpoints and faucets.",
+     "zh": "提议中的 Vienna 升级开放两个公开测试网：Vnet 和 Viennanet，跑的都是 Vienna B。账户可以加 ML-DSA-44（tz5）和 SLH-DSA-SHA2-128s（tz6）密钥；两个网络都有公开接口和水龙头。",
      "status": {
       "en": "Testnets open; mainnet unchanged",
       "zh": "测试网已开放；主网不变"
@@ -35701,8 +35703,8 @@
      "since_date": "2026-12-18",
      "source": "https://research-development.nomadic-labs.com/vienna-announcement.html",
      "note": {
-      "en": "tz6 keys, also the rescue key that every upgraded account must register. Part of the Vienna proposal, not in the mainnet protocol.",
-      "zh": "tz6 密钥；每个升级后的账户都要登记的救援密钥也用它。属于 Vienna 提案，主网协议里还没有。"
+      "en": "tz6 keys, also the rescue key every stateful account must register; it cannot be used until a later protocol upgrade. Part of the Vienna proposal, not in the mainnet protocol.",
+      "zh": "tz6 密钥，也是每个 stateful 账户都要登记的救援密钥；要等以后的协议升级才能用。属于 Vienna 提案，主网协议里还没有。"
      },
      "level": 1,
      "level_by": "standard",
@@ -39966,11 +39968,11 @@
    "layer": "L1",
    "coingecko_id": "theta-token",
    "mcap_rank": null,
-   "stage": 0,
-   "stage_label": "No public work",
+   "stage": 1,
+   "stage_label": "Research",
    "stage_basis": {
-    "en": "Theta has published no post-quantum plan of its own. Its 2027 roadmap aims for one in the first half; its CTO led a paper on attack costs.",
-    "zh": "Theta 还没有公布自己的抗量子计划。2027 年路线图的目标是上半年写出来；首席技术官牵头的论文只研究攻击成本。"
+    "en": "Theta Labs' 2027 roadmap targets a post-quantum migration plan and technical report in the first half, then a phased approach. The plan isn't published yet and no algorithm is named.",
+    "zh": "Theta Labs 的 2027 年路线图定了目标：上半年写出抗量子迁移计划和技术报告，下半年分阶段推进。计划本身还没公布，也没说用哪种算法。"
    },
    "algo": {
     "en": "No post-quantum account signatures yet",
@@ -39989,8 +39991,8 @@
    },
    "agility": "unknown",
    "note": {
-    "en": "Theta's CTO led a paper (September 2026) on what a quantum attack on Bitcoin and Ethereum would cost; it does not cover a defense for Theta.",
-    "zh": "首席技术官牵头的论文（2026 年 9 月）估算了攻击比特币和以太坊的成本，不涉及 Theta 的防护。"
+    "en": "The roadmap says Theta will prepare \"without rushing into an implementation\". For H2 2027 it lists a phased approach; it gives no date for a testnet or for post-quantum accounts.",
+    "zh": "路线图写明不急着实施。2027 年下半年写的是分阶段推进，没给测试网或抗量子账户的日期。"
    },
    "latest_step": {
     "date": "2026-12-30",
@@ -39998,7 +40000,7 @@
     "zh": "Theta Labs 的 2027 年路线图：上半年定出抗量子迁移计划、发技术报告，下半年分阶段推进，但不急着实施。没写用哪种算法。",
     "pq": "core",
     "news": {
-     "en": "Theta aims to publish a plan for quantum-resistant signatures in the first half of 2027.",
+     "en": "Theta aims to publish a quantum-resistance migration plan in the first half of 2027.",
      "zh": "Theta 的目标是 2027 年上半年公布抗量子迁移计划。"
     }
    },
@@ -40058,14 +40060,14 @@
      "name": "Theta Labs' 2027 roadmap aims for a post-quantum migration plan and a technical report in the first half, and a phased approach in the second, \"without rushing into an implementation\". It names no algorithm.",
      "zh": "Theta Labs 的 2027 年路线图：上半年定出抗量子迁移计划、发技术报告，下半年分阶段推进，但不急着实施。没写用哪种算法。",
      "status": {
-      "en": "Targets for 2027; the plan itself is not written yet",
-      "zh": "2027 年的目标；计划本身还没写出来"
+      "en": "Targets for 2027; the plan itself is not published yet",
+      "zh": "2027 年的目标；计划本身还没公布"
      },
      "source_url": "https://blog.thetatoken.org/theta-2027-roadmap-overview/",
      "verified": true,
      "pq": "core",
      "news": {
-      "en": "Theta aims to publish a plan for quantum-resistant signatures in the first half of 2027.",
+      "en": "Theta aims to publish a quantum-resistance migration plan in the first half of 2027.",
       "zh": "Theta 的目标是 2027 年上半年公布抗量子迁移计划。"
      },
      "progress": false
@@ -40077,7 +40079,8 @@
     "github.com/thetatoken issue/PR search 'quantum': 0; no separate proposal repository found",
     "docs.thetatoken.org llms-full.txt (80 KB) searched for 'quantum': 0 hits",
     "thetatoken GitHub organization, all repositories (code, issues and pull requests, 2026-12-16): quantum, post-quantum, PQC, ML-DSA, Dilithium, Falcon, FN-DSA, SLH-DSA, SPHINCS, ML-KEM, Kyber — 0 hits; theta-protocol-ledger latest commit 2026-09-17, latest release v4.1.3",
-    "blog.thetatoken.org (posts to 2026-12-15, 2026-12-16): two posts on quantum attacks, 2026-09-10 (the paper led by its CTO) and 2026-09-12 (his commentary); no Theta plan"
+    "blog.thetatoken.org (posts to 2026-12-15, 2026-12-16): two posts on quantum attacks, 2026-09-10 (the paper led by its CTO) and 2026-09-12 (his commentary); no Theta plan",
+    "thetatoken/theta-protocol-ledger (shallow clone 2026-12-31, commit f60ce0c): the same words, plus ML-KEM and Kyber: 0 hits; no branch named for it; docs index llms.txt: 0 hits. Roadmap of 2026-12-30 read in full"
    ],
    "sources": [
     "https://docs.thetatoken.org/llms.txt",
@@ -40171,6 +40174,19 @@
      },
      "source_url": "https://blog.thetatoken.org/",
      "nothing_found": true
+    },
+    {
+     "date": "2026-12-31",
+     "type": "code",
+     "grade": "primary",
+     "name": "theta-protocol-ledger node repository: no post-quantum code; the main branch is still at its commit of 17 September 2026",
+     "zh": "theta-protocol-ledger 节点代码库：没有抗量子代码；主分支最新提交仍是 2026-09-17",
+     "status": {
+      "en": "No code found",
+      "zh": "未找到代码"
+     },
+     "source_url": "https://github.com/thetatoken/theta-protocol-ledger",
+     "nothing_found": true
     }
    ],
    "extra_sources": [
@@ -40186,7 +40202,15 @@
    "intro_sources": [
     "https://github.com/thetatoken/theta-protocol-ledger/blob/master/README.md",
     "https://docs.thetatoken.org/docs/what-is-theta-network"
-   ]
+   ],
+   "basis_cite": {
+    "url": "https://blog.thetatoken.org/theta-2027-roadmap-overview/",
+    "label": {
+     "en": "Theta 2027 roadmap, 30 December 2026",
+     "zh": "Theta 2027 年路线图，2026-12-30"
+    },
+    "supports": "\"H1 2027: Establish quantum resistance migration plan; Technical report and evaluation of best approaches\"; \"H2 2027: Implement a phased approach to long-term quantum resilience.\" Read in full on 2026-12-31. No algorithm is named."
+   }
   },
   {
    "id": "genoryn",

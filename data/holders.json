@@ -92,8 +92,8 @@
    "zh": "secp256k1"
   },
   "when": {
-   "en": "Favoured by the Foundation: Q1 2027. Ethlabs target: H1 2027. Core developers: no date.",
-   "zh": "基金会倾向 2027 Q1，Ethlabs 目标 2027 H1，核心开发者未定。"
+   "en": "No date set. Targets: late Q1 or early Q2 2027 (core developers), H1 2027 (Ethlabs).",
+   "zh": "日期没定。目标：核心开发者 2027 Q1 末到 Q2 初，Ethlabs 2027 H1。"
   },
   "classic": {
    "default": {
@@ -3456,7 +3456,7 @@
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
   },
-  "stage": 0,
+  "stage": 1,
   "answer": {
    "en": "Accounts use elliptic-curve signatures; Theta aims to publish a post-quantum plan in the first half of 2027.",
    "zh": "账户用椭圆曲线签名；Theta 的目标是 2027 年上半年公布抗量子计划。"
@@ -3470,6 +3470,10 @@
     "zh": "ECDSA（secp256k1）",
     "en": "ECDSA (secp256k1)"
    }
+  },
+  "when": {
+   "en": "Target: a migration plan in the first half of 2027.",
+   "zh": "目标：2027 年上半年写出迁移计划。"
   }
  },
  "genoryn": {
