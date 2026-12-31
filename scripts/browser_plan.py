@@ -41,7 +41,7 @@ GROUPS = {
 }
 ROOM = {'webkit zh-iphone': ('webkit', ['webkit-zh-iphone'], 3)}  # WebKit's half of the tests about room
 TEXT = ['chromium en-desktop', 'chromium zh-phone', 'chromium en-phone and zh-desktop', 'webkit zh-iphone', 'firefox en-desktop']
-FINER = {'chromium en-desktop': 5, 'chromium zh-phone': 3}  # outside the whole matrix: these two take 25 minutes, and there are machines to spare
+FINER = {'chromium en-desktop': 5, 'chromium zh-phone': 3, 'chromium en-phone and zh-desktop': 4, 'firefox en-desktop': 2}  # outside the whole matrix there are machines to spare: 18 minutes for the longest of these on 31 December
 LEAST = ['chromium zh-phone']  # no push goes without a browser
 EXTRA = {('chromium en-desktop', 2): {'speed': True}, ('chromium en-phone and zh-desktop', 1): {'html': True}}  # what else a job does
 JUDGE = {'.github/workflows/e2e.yml', 'scripts/browser_plan.py', 'scripts/browser_scope.py'}  # a change of the rule itself is not judged by the rule
