@@ -421,7 +421,7 @@
      "date": "2026-12-17",
      "type": "proposal",
      "grade": "primary",
-     "name": "The ten developers' design is revised and renamed Waystone: a P2MR output that accepts secp521r1 (a larger classical curve), hash-based SHRINCS, or both. The rule that could switch the curve off (Tripwire) is dropped, so a SHRINCS branch becomes optional.",
+     "name": "The ten developers' revised design, Waystone: a P2MR output that accepts secp521r1 (a larger classical curve), hash-based SHRINCS, or both. Tripwire, the rule that could switch the curve off, is dropped; SHRINCS becomes optional.",
      "zh": "十位开发者的设计改版为 Waystone，P2MR 输出可用 secp521r1（更大的传统曲线）、SHRINCS，或两者一起。能停用该曲线的规则（Tripwire）拿掉，SHRINCS 分支从必须变成可选。",
      "status": {
       "en": "Proposal on a forum; no BIP yet",
@@ -5311,8 +5311,8 @@
      "date": "2026-12-24",
      "type": "code",
      "grade": "primary",
-     "name": "The official example code adds HyperEVM on testnet. By that code, once an address has an SLH-DSA key, each such transaction must carry both signatures. The documentation still says HyperEVM does not support SLH-DSA. The documentation says CoreWriter is not supported either.",
-     "zh": "官方示例代码加入了 HyperEVM（只在测试网）。按示例，地址一旦加了 SLH-DSA 的公钥，每笔这样的交易都要带两个签名。文档仍写 HyperEVM 不支持 SLH-DSA。文档写 CoreWriter 也不支持。",
+     "name": "The official example code adds HyperEVM: by that code, once an address has an SLH-DSA key, each such transaction must carry both signatures. The documentation still says HyperEVM and CoreWriter do not support SLH-DSA.",
+     "zh": "官方示例代码加入了 HyperEVM。按示例，地址一旦加了 SLH-DSA 的公钥，每笔这样的交易都要带两个签名。文档仍写 HyperEVM 和 CoreWriter 不支持 SLH-DSA。",
      "status": {
       "en": "Testnet only; node code not public",
       "zh": "只在测试网；节点代码没有公开"
@@ -15329,8 +15329,8 @@
      "date": "2026-12-04",
      "type": "research",
      "grade": "primary",
-     "name": "CHIP-2026-12_PQKM, a way to move coins from today's keys to post-quantum ones, is posted for discussion: commit, reveal, wait, then allow a challenge. It sets no deadline for unmoved coins. Its author warns users not to make real commitments yet.",
-     "zh": "把币从现有密钥转到抗量子密钥的办法 CHIP-2026-12_PQKM 贴出来讨论：先提交承诺，再揭示，等一段时间，期间可以质疑。没转的币不设期限。作者提醒用户现在不要做真的承诺。",
+     "name": "CHIP-2026-12_PQKM would move coins from today's keys to post-quantum ones: commit, reveal, wait, allow a challenge. No deadline for unmoved coins. Its author warns against real commitments yet.",
+     "zh": "CHIP-2026-12_PQKM：把币从现有密钥转到抗量子密钥，先提交承诺，再揭示，等待期内可以质疑。没转的币不设期限。作者提醒现在不要做真的承诺。",
      "status": {
       "en": "Active research; not yet a draft CHIP",
       "zh": "仍在研究；还不是 CHIP 草案"
@@ -19171,11 +19171,11 @@
      "date": "2026-12-17",
      "type": "testnet",
      "grade": "official",
-     "name": "Quill lets an existing multisig account of the “Safe” wallet add an ML-DSA signer, on a dedicated Avalanche testnet L1. Ava Labs says the C-Chain would need an ACP and a validator vote, after an external audit. The audit is planned for early 2027; if it passes, Quill aims for the C-Chain mainnet in Q1 2027.",
-     "zh": "Quill 让现有的「Safe」多签账户加一个 ML-DSA 签名人，在一条专用的 Avalanche 测试 L1 上试用。Ava Labs 说，要用到 C 链上，得先做外部审计，再走 ACP 和验证者投票。审计排在 2027 年初，通过的话，Quill 的目标是 2027 年第一季度上 C 链主网。",
+     "name": "Quill lets an existing “Safe” multisig account add an ML-DSA signer. The C-Chain needs an external audit (early 2027), an ACP and a validator vote; if the audit passes, Quill aims for Q1 2027.",
+     "zh": "Quill 让现有的「Safe」多签账户加一个 ML-DSA 签名人。上 C 链要先过外部审计（排在 2027 年初），再走 ACP 和验证者投票；审计通过的话，Quill 的目标是 2027 年第一季度上主网。",
      "status": {
-      "en": "On a dedicated testnet only; not on the C-Chain",
-      "zh": "只在专用测试网上；C 链还没有"
+      "en": "Dedicated testnet only",
+      "zh": "只在专用测试网"
      },
      "source_url": "https://www.avalanche.com/about/blog/introducing-quill-quantum-resistance-on-avalanche",
      "verified": true,
@@ -23652,8 +23652,8 @@
    },
    "latest_step": {
     "date": "2026-12-30",
-    "text": "Blocks came again from 09:50 UTC, at first almost empty; holders' transactions got in again from block 9,836,159 (17:32 UTC). Runtime 606 turned off switching keys with a proof. Runtime 607 undid the six attachments, so the accounts' old keys sign again.",
-    "zh": "09:50（UTC）起又出块，起初区块几乎是空的；从第 9,836,159 个区块（17:32）起，持币人的交易又能进区块。运行时 606 关掉了凭证明换密钥的路；607 撤销了那六次登记，旧密钥又能签名。",
+    "text": "Blocks came again from 09:50 UTC, and holders' transactions from 17:32. Runtime 606 turned off switching keys with a proof; 607 undid the six attachments, so the old keys sign again.",
+    "zh": "09:50（UTC）起又出块；17:32 起，持币人的交易又能进区块。运行时 606 关掉了凭证明换密钥的路，607 撤销了那六次登记，旧密钥又能签名。",
     "pq": "core",
     "news": {
      "en": "Bittensor undid six invalid quantum-resistant key attachments on mainnet.",
@@ -23837,11 +23837,11 @@
      "date": "2026-12-30",
      "type": "mainnet",
      "grade": "primary",
-     "name": "Blocks came again from 09:50 UTC, at first almost empty; holders' transactions got in again from block 9,836,159 (17:32 UTC). Runtime 606 turned off switching keys with a proof. Runtime 607 undid the six attachments, so the accounts' old keys sign again.",
-     "zh": "09:50（UTC）起又出块，起初区块几乎是空的；从第 9,836,159 个区块（17:32）起，持币人的交易又能进区块。运行时 606 关掉了凭证明换密钥的路；607 撤销了那六次登记，旧密钥又能签名。",
+     "name": "Blocks came again from 09:50 UTC, and holders' transactions from 17:32. Runtime 606 turned off switching keys with a proof; 607 undid the six attachments, so the old keys sign again.",
+     "zh": "09:50（UTC）起又出块；17:32 起，持币人的交易又能进区块。运行时 606 关掉了凭证明换密钥的路，607 撤销了那六次登记，旧密钥又能签名。",
      "status": {
-      "en": "Read from the chain: runtime 606 since block 9,834,082, runtime 607 since block 9,834,222",
-      "zh": "从链上读到：运行时 606 从第 9,834,082 个区块起，607 从第 9,834,222 个区块起"
+      "en": "Read from the chain",
+      "zh": "从链上读到"
      },
      "source_url": "https://github.com/RaoFoundation/subtensor/pull/3606",
      "extra_sources": [
@@ -23863,15 +23863,16 @@
      "date": "2026-12-30",
      "type": "research",
      "grade": "official",
-     "name": "The team said it had halted block production to look into unusual transfers. It said it had found the problem and was working on a fix.",
-     "zh": "团队称已暂停出块，调查异常转账。团队说问题已经找到，正在修。",
+     "name": "The team said it paused over unusual transfers. The same key was attached to six accounts with a proof; co-founder Jacob Steeves says evidence strongly points to a published flaw in proof software RISC Zero (Unchained).",
+     "zh": "团队称暂停出块，调查异常转账。六个账户的同一把密钥是凭证明挂上的；联合创始人 Jacob Steeves 说，证据强烈指向证明软件 RISC Zero 已公布的漏洞（据 Unchained）。",
      "status": {
       "en": "Over: mainnet resumed later that day",
       "zh": "已结束：主网当天恢复"
      },
      "source_url": "https://discord.com/channels/799672011265015819/830075335084474390/1587718113036738571",
      "extra_sources": [
-      "https://discord.com/channels/799672011265015819/830075335084474390/1587756142036131851"
+      "https://discord.com/channels/799672011265015819/830075335084474390/1587756142036131851",
+      "https://unchainedcrypto.com/suspected-exploit-prompts-bittensor-to-halt-its-blockchain/"
      ],
      "verified": true,
      "checked": false,
@@ -23885,8 +23886,8 @@
      "date": "2026-12-30",
      "type": "mainnet",
      "grade": "primary",
-     "name": "Mainnet stopped at block 9,833,943 (06:22 UTC). Earlier, calls with no account signature attached one ML-DSA-65 key to six accounts. One of them had 108,063 TAO before and about 0 after. The key was attached with a proof; the proof software, RISC Zero, had a published flaw that let false proofs pass; co-founder Jacob Steeves says the evidence strongly points to it (quoted by Unchained).",
-     "zh": "主网停在第 9,833,943 个区块（06:22 UTC）。此前六个账户被挂上同一把 ML-DSA-65 密钥，没用到账户签名；其中一个由 108,063 TAO 变成约 0。这把密钥是凭一份证明挂上的，生成证明的软件 RISC Zero 公布过一个能让假证明通过的漏洞；联合创始人 Jacob Steeves 说，证据强烈指向它（据 Unchained 引用）。",
+     "name": "Mainnet stopped at block 9,833,943 (06:22 UTC). Earlier, one ML-DSA-65 key was attached to six accounts with no account signature; one went from 108,063 TAO to about 0.",
+     "zh": "主网停在第 9,833,943 个区块（06:22 UTC）。此前六个账户没用账户签名就被挂上同一把 ML-DSA-65 密钥，其中一个由 108,063 TAO 变成约 0。",
      "status": {
       "en": "Read from the chain; over since later that day",
       "zh": "从链上读到；当天已恢复"
@@ -23899,8 +23900,7 @@
       "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9833666",
       "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9833678",
       "https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Farchive.chain.opentensor.ai%3A443#/explorer/query/9833777",
-      "https://github.com/RaoFoundation/subtensor/blob/c8bd005c7df37d4144a8d11881c51f6cfd2392d1/pallets/pq-keys/src/lib.rs#L725-L763",
-      "https://unchainedcrypto.com/suspected-exploit-prompts-bittensor-to-halt-its-blockchain/"
+      "https://github.com/RaoFoundation/subtensor/blob/c8bd005c7df37d4144a8d11881c51f6cfd2392d1/pallets/pq-keys/src/lib.rs#L725-L763"
      ],
      "verified": true,
      "checked": false,
@@ -31142,11 +31142,11 @@
      "date": "2026-12-23",
      "type": "code",
      "grade": "primary",
-     "name": "In the flaw rated critical, a node trusted the block’s own record of which blocks were final; it now counts only validators’ votes it has checked. The release brings together the fixes merged since 15 December. Fixes that change the network's rules wait until the operators set a start height.",
-     "zh": "评为「严重」的一处：节点直接相信区块自己写的「已敲定」；改后只认自己核过的验证者投票。这一版合并了 12 月 15 日以来的修复。会改动网络规则的修复，要等运营方设定启用高度才生效。",
+     "name": "In the flaw rated critical, a node trusted the block’s own record of which blocks were final; it now counts only validators’ votes it has checked. Fixes that change network rules take effect once operators set a start height.",
+     "zh": "评为「严重」的一处：节点直接相信区块自己写的「已敲定」，改后只认自己核过的验证者投票。会改动网络规则的修复，要等运营方设定启用高度才生效。",
      "status": {
-      "en": "Released; rule changes wait for a start height",
-      "zh": "已发布；规则改动待设定启用高度"
+      "en": "Released",
+      "zh": "已发布"
      },
      "source_url": "https://github.com/Quantaureum/qau/releases/tag/ghsa-security-fixes-2026-12-23",
      "verified": true,
@@ -31162,11 +31162,11 @@
      "date": "2026-12-25",
      "type": "code",
      "grade": "primary",
-     "name": "Before the fix, a node checking a block trusted the number of signatures the transaction itself asked for. In the developers' test, one signature passed for a wallet that needs three of five.",
-     "zh": "修之前，节点检查区块时信的是交易自己写的「需要几个签名」。开发者的测试里，一个 5 人中要 3 人签的钱包，只有 1 个签名也能过。",
+     "name": "Before the fix, a node trusted the number of signatures the transaction itself asked for. In the developers' test, one signature passed for a wallet that needs three of five.",
+     "zh": "修之前，节点检查区块时信的是交易自己写的「需要几个签名」。开发者的测试里，5 人中要 3 人签的钱包，1 个签名也能过。",
      "status": {
-      "en": "Released on 31 December 2026; we could not confirm that mainnet runs it",
-      "zh": "2026-12-31 已随版本发布；主网有没有换上，还没核实到"
+      "en": "Released 31 December; not confirmed on mainnet",
+      "zh": "12-31 已发布；主网换没换上未核实"
      },
      "source_url": "https://github.com/Quantaureum/qau/commit/0cc35ee77bf75b0291aa67fc8dbba062ee04d45e",
      "verified": true,
