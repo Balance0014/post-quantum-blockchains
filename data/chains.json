@@ -1129,8 +1129,8 @@
    },
    "latest_step": {
     "date": "2026-12-30",
-    "text": "Two contracts that check post-quantum signatures are on mainnet: one for ML-DSA-65, one for SLH-DSA-SHA2-128s. The code is in the Ethereum organization's repository. A smart contract wallet could call them; ordinary accounts still sign with ECDSA.",
-    "zh": "主网上有了两个检查抗量子签名的合约：一个查 ML-DSA-65，一个查 SLH-DSA-SHA2-128s，代码在以太坊官方的 GitHub 组织下。合约钱包可以调用它们；普通账户仍用 ECDSA 签名。",
+    "text": "Two contracts that check post-quantum signatures are on mainnet, one for ML-DSA-65 and one for SLH-DSA-SHA2-128s. Smart contract wallets could call them; ordinary accounts still sign with ECDSA.",
+    "zh": "主网上有两个查验抗量子签名的合约：ML-DSA-65 和 SLH-DSA-SHA2-128s 各一个。合约钱包可以调用；普通账户仍用 ECDSA 签名。",
     "pq": "core",
     "news": {
      "en": "Ethereum mainnet now has two contracts that check quantum-resistant signatures; they are experimental and ordinary accounts do not use them.",
@@ -1863,8 +1863,8 @@
      "date": "2026-12-30",
      "type": "code",
      "grade": "primary",
-     "name": "Two contracts that check post-quantum signatures are on mainnet: one for ML-DSA-65, one for SLH-DSA-SHA2-128s. The code is in the Ethereum organization's repository. A smart contract wallet could call them; ordinary accounts still sign with ECDSA.",
-     "zh": "主网上有了两个检查抗量子签名的合约：一个查 ML-DSA-65，一个查 SLH-DSA-SHA2-128s，代码在以太坊官方的 GitHub 组织下。合约钱包可以调用它们；普通账户仍用 ECDSA 签名。",
+     "name": "Two contracts that check post-quantum signatures are on mainnet, one for ML-DSA-65 and one for SLH-DSA-SHA2-128s. Smart contract wallets could call them; ordinary accounts still sign with ECDSA.",
+     "zh": "主网上有两个查验抗量子签名的合约：ML-DSA-65 和 SLH-DSA-SHA2-128s 各一个。合约钱包可以调用；普通账户仍用 ECDSA 签名。",
      "status": {
       "en": "On mainnet; no formal audit, marked experimental",
       "zh": "已在主网；没有正式审计，标明是实验性的"
@@ -1886,6 +1886,70 @@
    ],
    "unverified": [],
    "x_talk": [
+    {
+     "date": "2026-12-30",
+     "who": "ethereum.org",
+     "relation": {
+      "en": "Official ethereum.org account",
+      "zh": "ethereum.org 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "ethereum.org says core developers decided on 22 December that validators will pay no fee to register post-quantum keys.",
+      "zh": "ethereum.org 称，核心开发者 12 月 22 日决定，验证者登记抗量子密钥不收费。"
+     },
+     "url": "https://x.com/ethdotorg/status/2138349405728337929",
+     "checked": "2026-12-31"
+    },
+    {
+     "date": "2026-12-30",
+     "who": "Vitalik Buterin",
+     "relation": {
+      "en": "Co-founder of Ethereum",
+      "zh": "以太坊联合创始人"
+     },
+     "role": "founder_core",
+     "type": "research",
+     "summary": {
+      "en": "Vitalik Buterin shares early contracts that check post-quantum signatures and says verification is still ongoing. He calls them a short-term step and hopes EIP-8288 makes such checks much cheaper within six months.",
+      "zh": "Vitalik Buterin 分享了验证抗量子签名的早期合约，称核验还在进行。他说这只是短期办法，希望六个月内 EIP-8288 能让验签便宜很多。"
+     },
+     "url": "https://x.com/VitalikButerin/status/2138306835966754872",
+     "checked": "2026-12-31"
+    },
+    {
+     "date": "2026-12-30",
+     "who": "Vitalik Buterin",
+     "relation": {
+      "en": "Co-founder of Ethereum",
+      "zh": "以太坊联合创始人"
+     },
+     "role": "founder_core",
+     "type": "proposal",
+     "summary": {
+      "en": "Vitalik Buterin says the plan for post-quantum accounts, built around the draft EIP-8141, changed a lot in the past month. One aim is a standard post-quantum account with the same security and functions as today’s ordinary accounts.",
+      "zh": "Vitalik Buterin 称，以草案 EIP-8141 为基础的抗量子账户方案过去一个月改动很大；目标之一是做出抗量子的标准账户，安全性质和功能与现在的普通账户相同。"
+     },
+     "url": "https://x.com/VitalikButerin/status/2138304053960679587",
+     "checked": "2026-12-31"
+    },
+    {
+     "date": "2026-12-30",
+     "who": "ethereum.org",
+     "relation": {
+      "en": "Official ethereum.org account",
+      "zh": "ethereum.org 官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "ethereum.org says the post-quantum plan now spans three upgrades: Heze for validator key registration, Izar for post-quantum consensus and Bogotá for opt-in post-quantum accounts. None has a confirmed mainnet date.",
+      "zh": "ethereum.org 称抗量子计划现在分三次升级：Heze 让验证者登记密钥，Izar 换成抗量子共识，Bogotá 让账户自愿选用抗量子签名。三次都还没有确定的主网日期。"
+     },
+     "url": "https://x.com/ethdotorg/status/2138253494029074861",
+     "checked": "2026-12-31"
+    },
     {
      "date": "2026-12-20",
      "who": "ethereum.org",
@@ -9039,6 +9103,22 @@
    ],
    "unverified": [],
    "x_talk": [
+    {
+     "date": "2026-12-30",
+     "who": "Algorand",
+     "relation": {
+      "en": "Official Algorand account",
+      "zh": "Algorand 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Algorand says its mainnet has carried more than 6 million post-quantum transactions.",
+      "zh": "Algorand 称，主网上的抗量子交易已超过 600 万笔。"
+     },
+     "url": "https://x.com/Algorand/status/2138337621420179759",
+     "checked": "2026-12-31"
+    },
     {
      "date": "2026-12-24",
      "who": "Algorand",
@@ -26141,6 +26221,22 @@
    "unverified": [],
    "x_talk": [
     {
+     "date": "2026-12-30",
+     "who": "Injective",
+     "relation": {
+      "en": "Official Injective account",
+      "zh": "Injective 官方号"
+     },
+     "role": "official",
+     "type": "release",
+     "summary": {
+      "en": "Injective says anyone can now create an ML-DSA-65 account on its Frontier testnet and sign with it, and that existing accounts there can switch to post-quantum keys without changing address.",
+      "zh": "Injective 称，现在任何人都能在 Frontier 测试网上建 ML-DSA-65 账户并签名；那里的现有账户也可以换成抗量子密钥，地址不变。"
+     },
+     "url": "https://x.com/injective/status/2138210237681385855",
+     "checked": "2026-12-31"
+    },
+    {
      "date": "2026-12-29",
      "who": "Injective",
      "relation": {
@@ -30406,6 +30502,22 @@
     "supports": "AIP-20: \"Live on chain 2800 since block 19,900,000 (2026-09-23)\", the first such transaction in block 19,900,028, opt-in."
    },
    "x_talk": [
+    {
+     "date": "2026-12-30",
+     "who": "Aere Network",
+     "relation": {
+      "en": "Official Aere Network account",
+      "zh": "Aere Network 官方号"
+     },
+     "role": "official",
+     "type": "release",
+     "summary": {
+      "en": "Aere publishes three sample projects for its testnet: contracts that act only on a post-quantum signature, and an account whose only key is post-quantum.",
+      "zh": "Aere 给测试网发布三个示例项目：只认抗量子签名的合约，以及只有一把抗量子密钥的账户。"
+     },
+     "url": "https://x.com/Aerenetwork/status/2138301448714650013",
+     "checked": "2026-12-31"
+    },
     {
      "date": "2026-12-17",
      "who": "Aere Network",
@@ -37526,8 +37638,8 @@
    },
    "latest_step": {
     "date": "2026-12-30",
-    "text": "Merge request !5545: a contract that would hold a vault's coins on Ethereum-type chains and pay out only when two thirds of the nodes sign. It could later be switched, for good, to need ML-DSA-65 signatures from two thirds of the nodes as well.",
-    "zh": "第 5545 号合并请求：用一个合约保管金库在以太坊类链上的币，三分之二的节点签名才付款；以后可以切换成还要三分之二节点的 ML-DSA-65 签名，切换后不能改回。",
+    "text": "Merge request !5545: a contract to hold a vault's coins on Ethereum-type chains, paying only when two thirds of the nodes sign. Their ML-DSA-65 signatures could be required too once such a chain can check them; its author says none can yet.",
+    "zh": "第 5545 号合并请求：用合约保管金库在以太坊类链上的币，三分之二的节点签名才付款。等这类链能验 ML-DSA-65，才能要求再加这种签名；提交者说现在都还不能。",
     "pq": "core",
     "news": {
      "en": "THORChain opened code for vaults that could ask nodes for quantum-resistant ML-DSA-65 signatures; not merged.",
@@ -37604,8 +37716,8 @@
      "date": "2026-12-29",
      "type": "code",
      "grade": "primary",
-     "name": "A node can register its ML-DSA-65 key on chain, with a proof that it holds the key (merge request !5518). The commands for operators (!5519) and a check that the registered key is the node's own (!5520) were merged by 31 December.",
-     "zh": "节点可以把自己的 ML-DSA-65 密钥登记上链，并证明密钥在自己手里（第 5518 号合并请求）。给运营者用的命令（第 5519 号）和核对登记的密钥是不是自己那把（第 5520 号），到 12-31 也已合入。",
+     "name": "Once switched on, a node can register its ML-DSA-65 key on chain, with a proof that it holds the key (!5518). Commands for operators (!5519) and a check that the key is the node's own (!5520) were merged by 31 December.",
+     "zh": "开关打开后，节点可以把 ML-DSA-65 密钥登记上链，并证明密钥在自己手里（第 5518 号）。操作命令（第 5519 号）和密钥归属核对（第 5520 号）到 12-31 也已合入。",
      "status": {
       "en": "Merged into develop; off by default",
       "zh": "已合入开发分支；默认关闭"
@@ -37626,8 +37738,8 @@
      "date": "2026-12-30",
      "type": "code",
      "grade": "primary",
-     "name": "Merge request !5545: a contract that would hold a vault's coins on Ethereum-type chains and pay out only when two thirds of the nodes sign. It could later be switched, for good, to need ML-DSA-65 signatures from two thirds of the nodes as well.",
-     "zh": "第 5545 号合并请求：用一个合约保管金库在以太坊类链上的币，三分之二的节点签名才付款；以后可以切换成还要三分之二节点的 ML-DSA-65 签名，切换后不能改回。",
+     "name": "Merge request !5545: a contract to hold a vault's coins on Ethereum-type chains, paying only when two thirds of the nodes sign. Their ML-DSA-65 signatures could be required too once such a chain can check them; its author says none can yet.",
+     "zh": "第 5545 号合并请求：用合约保管金库在以太坊类链上的币，三分之二的节点签名才付款。等这类链能验 ML-DSA-65，才能要求再加这种签名；提交者说现在都还不能。",
      "status": {
       "en": "Open; nothing uses it yet",
       "zh": "未合并；还没有地方使用"
@@ -43401,8 +43513,8 @@
    },
    "latest_step": {
     "date": "2026-12-30",
-    "text": "The public testnet xion-testnet-2 upgraded to v36.0.0-rc4 at height 22,544,000 (16:49 UTC). Contracts there can check ML-DSA-65 and SLH-DSA signatures. Smart accounts cannot pay with ML-DSA-65 yet: the node only compares results, and the account contract still decides. Mainnet runs v35.",
-    "zh": "公开测试网 xion-testnet-2 在高度 22,544,000（16:49 UTC）升级到 v36.0.0-rc4，合约可以查验 ML-DSA-65 和 SLH-DSA 签名。智能账户还不能靠 ML-DSA-65 付款：节点只做比对，算不算数仍由账户合约定。主网是 v35。",
+    "text": "The public testnet xion-testnet-2 upgraded to v36.0.0-rc4 at height 22,544,000 (16:49 UTC). Contracts there can check ML-DSA-65 and SLH-DSA signatures. Smart accounts cannot pay with ML-DSA-65 yet: the account contract still decides. Mainnet runs v35.",
+    "zh": "公开测试网 xion-testnet-2 在高度 22,544,000（16:49 UTC）升级到 v36.0.0-rc4，合约可以查验 ML-DSA-65 和 SLH-DSA 签名。智能账户还不能靠 ML-DSA-65 付款，仍由账户合约决定。主网是 v35。",
     "pq": "core",
     "news": {
      "en": "Contracts on Verona's testnet can now check quantum-resistant signatures; mainnet cannot yet.",
@@ -43609,8 +43721,8 @@
      "date": "2026-12-30",
      "type": "testnet",
      "grade": "primary",
-     "name": "The public testnet xion-testnet-2 upgraded to v36.0.0-rc4 at height 22,544,000 (16:49 UTC). Contracts there can check ML-DSA-65 and SLH-DSA signatures. Smart accounts cannot pay with ML-DSA-65 yet: the node only compares results, and the account contract still decides. Mainnet runs v35.",
-     "zh": "公开测试网 xion-testnet-2 在高度 22,544,000（16:49 UTC）升级到 v36.0.0-rc4，合约可以查验 ML-DSA-65 和 SLH-DSA 签名。智能账户还不能靠 ML-DSA-65 付款：节点只做比对，算不算数仍由账户合约定。主网是 v35。",
+     "name": "The public testnet xion-testnet-2 upgraded to v36.0.0-rc4 at height 22,544,000 (16:49 UTC). Contracts there can check ML-DSA-65 and SLH-DSA signatures. Smart accounts cannot pay with ML-DSA-65 yet: the account contract still decides. Mainnet runs v35.",
+     "zh": "公开测试网 xion-testnet-2 在高度 22,544,000（16:49 UTC）升级到 v36.0.0-rc4，合约可以查验 ML-DSA-65 和 SLH-DSA 签名。智能账户还不能靠 ML-DSA-65 付款，仍由账户合约决定。主网是 v35。",
      "status": {
       "en": "Live on testnet; not on mainnet",
       "zh": "测试网已启用；主网还没有"
@@ -43619,7 +43731,8 @@
      "extra_sources": [
       "https://rpc.xion-testnet-2.burnt.com/block?height=22544000",
       "https://github.com/burnt-labs/xion/releases/tag/v36.0.0-rc4",
-      "https://github.com/burnt-labs/xion-testnet-2/blob/main/release_notes/v36.md"
+      "https://github.com/burnt-labs/xion-testnet-2/blob/main/release_notes/v36.md",
+      "https://github.com/burnt-labs/xion/pull/786"
      ],
      "verified": true,
      "pq": "core",
