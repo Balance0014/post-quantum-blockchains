@@ -877,6 +877,17 @@
     "zh": "由 1 升为 3：Waves 测试网 12 月 30 日启用了账户脚本的 ML-DSA 验签。我们还没读到这样签的转账。",
     "source_url": "https://nodes-testnet.wavesnodes.com/activation/status"
    }
+  ],
+  "theta": [
+   {
+    "date": "2026-12-30",
+    "from": 0,
+    "to": 1,
+    "chain_step": true,
+    "en": "Raised from 0 to 1: Theta Labs published a 2027 roadmap that lists a post-quantum migration plan for the first half and a phased approach for the second. The plan is not published yet and no algorithm is named.",
+    "zh": "由 0 升为 1：Theta Labs 公布 2027 年路线图，上半年写抗量子迁移计划，下半年分阶段推进。计划还没公布，也没说用哪种算法。",
+    "source_url": "https://blog.thetatoken.org/theta-2027-roadmap-overview/"
+   }
   ]
  }
 }

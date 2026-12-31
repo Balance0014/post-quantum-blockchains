@@ -92,16 +92,20 @@
    },
    "targets": [
     {
-     "date": "2027-Q1",
+     "date": "2027-H1",
      "due": "mainnet",
-     "zh": "Bogotá 升级上主网，账户可用抗量子签名（EIP-8141；12 月 29 日前叫 Hegotá；仍需核心开发者定日期及测试网演练）",
-     "en": "Bogotá upgrade on mainnet, with post-quantum signatures for accounts (EIP-8141; planned as Hegotá until 29 December; no date set; testnet rehearsals still ahead)",
-     "set_by": "foundation",
-     "url": "https://blog.ethereum.org/en/2026/12/08/pqai-2",
+     "zh": "Bogotá 升级上主网，账户可用抗量子签名（EIP-8141；12 月 29 日前属于 Hegotá；测试网演练还没做）",
+     "en": "Bogotá upgrade on mainnet, with post-quantum signatures for accounts (EIP-8141; part of Hegotá until 29 December; testnet rehearsals still ahead)",
+     "set_by": "team",
+     "url": "https://github.com/ethereum/forkcast/blob/main/public/artifacts/acde/2026-12-29_252/tldr.json",
      "checked": true,
      "by": {
-      "zh": "以太坊基金会倾向；核心开发者的目标是 Q1 末到 Q2 初",
-      "en": "favoured by the Ethereum Foundation; core developers aim for the end of Q1 or early Q2"
+      "en": "an aim of core developers, no date set",
+      "zh": "核心开发者的目标，日期还没定"
+     },
+     "say": {
+      "en": "Late Q1 or early Q2 2027",
+      "zh": "2027 年第一季度末到第二季度初"
      }
     },
     {
@@ -158,8 +162,8 @@
     {
      "date": "2027-01",
      "due": "mainnet",
-     "zh": "主网合约可验抗量子签名，账户还不能用它签",
-     "en": "Contracts check post-quantum signatures on mainnet; accounts still cannot sign with them",
+     "zh": "只限合约：到时主网合约可以验抗量子签名。普通账户什么时候能换成抗量子密钥，没写日期",
+     "en": "Contracts only: they will be able to check post-quantum signatures on mainnet. Ordinary accounts still sign with ECDSA; no date is given for moving them to post-quantum keys",
      "set_by": "team",
      "url": "https://docs.bnbchain.org/announce/hooke-bsc/",
      "checked": true,
@@ -1873,8 +1877,8 @@
     {
      "date": "2027-01",
      "due": "mainnet",
-     "zh": "主网合约可验抗量子签名，账户还不能用它签",
-     "en": "Contracts on mainnet can check post-quantum signatures; accounts still cannot sign with them",
+     "zh": "只限合约：到时主网合约可以验抗量子签名，账户还不能用它签",
+     "en": "Contracts only: they will be able to check post-quantum signatures on mainnet; accounts still cannot sign with them",
      "set_by": "team",
      "url": "https://monad.xyz/post-quantum",
      "checked": true
@@ -3125,6 +3129,38 @@
      "en": "The project published node code for ML-DSA-65 addresses.",
      "zh": "项目公布 ML-DSA-65 地址的节点代码。"
     }
+   }
+  },
+  "theta": {
+   "need": {
+    "zh": "公布抗量子签名的规范，或把提案收进官方代码库",
+    "en": "A published specification for post-quantum signatures, or a proposal merged in its official repository"
+   },
+   "targets": [
+    {
+     "date": "2027-H1",
+     "due": "roadmap",
+     "zh": "迁移计划和技术报告",
+     "en": "Migration plan and technical report",
+     "set_by": "team",
+     "url": "https://blog.thetatoken.org/theta-2027-roadmap-overview/",
+     "checked": true,
+     "say": {
+      "en": "First half of 2027",
+      "zh": "2027 年上半年"
+     }
+    }
+   ],
+   "code": {
+    "state": "no_record"
+   },
+   "proposal": {
+    "kind": "plan",
+    "url": "https://blog.thetatoken.org/theta-2027-roadmap-overview/"
+   },
+   "now": {
+    "date": "2026-12-30",
+    "url": "https://blog.thetatoken.org/theta-2027-roadmap-overview/"
    }
   }
  }

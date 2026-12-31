@@ -1,12 +1,12 @@
 {
- "date": "2027-01-01",
+ "date": "2026-12-31",
  "kind": "corrections",
  "version": "0.7.65",
  "title": {
-  "en": "Neural Engine Byte's Android wallet upgrades an address in place; QANplatform starts an early mainnet",
-  "zh": "Neural Engine Byte 的安卓钱包能原地升级地址；QANplatform 启动早期主网"
+  "en": "Theta moves to stage 1; the date for Ethereum accounts is an aim, not set",
+  "zh": "Theta 升到第 1 阶段；以太坊账户升级的日子只是目标，还没定"
  },
- "about": "Read from the projects' announcement channels, blogs, releases and explorers of 30 and 31 December. No stage changes. Not written by the patrol.",
+ "about": "Read from the projects' announcement channels, blogs, releases and explorers of 30 and 31 December. One stage change: Theta, 0 to 1. Not written by the patrol.",
  "chains": [
   {
    "chain": "neural-engine-byte",
@@ -68,10 +68,15 @@
   {
    "chain": "theta",
    "short": {
-    "en": "aims for a plan in the first half of 2027; stage unchanged",
-    "zh": "目标是 2027 年上半年写出计划；阶段不变"
+    "en": "stage 0 → 1",
+    "zh": "阶段 0 → 1"
    },
    "items": [
+    {
+     "field": "stage",
+     "en": "0 → 1: Theta Labs published a dated 2027 roadmap that includes post-quantum work. The plan itself is not published yet, no algorithm is named, and holders have nothing to use.",
+     "zh": "0 → 1：Theta Labs 公布了带日期的 2027 年路线图，里面有抗量子这一项。计划本身还没公布，没说用哪种算法，持币人还没有能用的东西。"
+    },
     {
      "field": "timeline",
      "en": "Added 30 Dec 2026: the 2027 roadmap aims for a post-quantum migration plan in the first half of the year.",
@@ -95,6 +100,34 @@
      "field": "timeline",
      "en": "Added 30 Sep 2026: from block 20,836,228 validators are identified by post-quantum keys, the project says. We had missed this step.",
      "zh": "新增 2026-09-30：项目称，从第 20,836,228 个区块起，验证者的身份由抗量子密钥认定。这一步我们之前漏了。"
+    }
+   ]
+  },
+  {
+   "chain": "ethereum",
+   "short": {
+    "en": "the target for accounts is an aim, with no date set",
+    "zh": "账户升级只有目标，日期没定"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Corrected: late Q1 or early Q2 2027 is core developers' aim for Bogotá. The Ethereum Foundation's preference for Q1, given on 8 December, was for Hegotá before it was split.",
+     "zh": "更正：2027 年 Q1 末到 Q2 初是核心开发者给 Bogotá 的目标。以太坊基金会 12 月 8 日倾向的 Q1，说的是拆分前的 Hegotá。"
+    }
+   ]
+  },
+  {
+   "chain": "tezos",
+   "short": {
+    "en": "the rescue key cannot be used yet",
+    "zh": "救援密钥登记了也还不能用"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added: under Vienna the rescue key is only registered; using it needs a later protocol upgrade. Corrected: both test networks run Vienna B; we had written that Vnet runs Vienna A.",
+     "zh": "补充：按 Vienna，救援密钥只是先登记，要等以后的协议升级才能用。更正：两个测试网跑的都是 Vienna B，我们原来写成 Vnet 跑 Vienna A。"
     }
    ]
   }

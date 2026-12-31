@@ -1302,6 +1302,29 @@
    "check": "chain",
    "source_shows_count": false
   },
+  "aptos": {
+   "kind": "optin",
+   "count": 4,
+   "history": [
+    [
+     "2026-12-31",
+     4
+    ]
+   ],
+   "as_of": "2026-12-31",
+   "height": 8723852971,
+   "source": "https://explorer.aptoslabs.com/txn/8597399447?network=mainnet",
+   "what": {
+    "en": "accounts have signed with SLH-DSA",
+    "zh": "个账户用 SLH-DSA 签过交易"
+   },
+   "how": {
+    "en": "Every transaction since it became possible on 2026-12-21, in the official index of signatures. Counted once a week.",
+    "zh": "从 2026-12-21 开通起，在官方的签名索引里查过每一笔交易。每周数一次。"
+   },
+   "check": "one",
+   "source_shows_count": false
+  },
   "q-bitx": {
    "kind": "native",
    "count": 858,
@@ -1326,7 +1349,7 @@
    "source_shows_count": false
   }
  },
- "checked_at_utc": "2026-12-31T03:30:48Z",
+ "checked_at_utc": "2026-12-31T07:15:42Z",
  "checks": {
   "two": {
    "en": "Two sources agree.",
@@ -1377,7 +1400,5 @@
   "neptune-privacy",
   "discrete"
  ],
- "counting": [
-  "aptos"
- ]
+ "counting": []
 }
