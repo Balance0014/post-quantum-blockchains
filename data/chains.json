@@ -43400,15 +43400,14 @@
     "zh": "没有核实哪些钱包能建抗量子账户。从开通到 2026-12-30，主网上还没有账户用 ML-DSA-65 签过交易。阶段只看持币人账户的签名；主网验证者的共识密钥仍是 Ed25519。Verona 原名 XION。"
    },
    "latest_step": {
-    "date": "2026-12-24",
-    "text": "Draft pull request #900 for release/v37: a regular account can register an ML-DSA-65 or ML-DSA-87 key and sign with it at the same address. The account's old key keeps working unless the network switches classical signatures off.",
-    "zh": "面向 release/v37 的草案 PR #900：普通账户可以登记一把 ML-DSA-65 或 ML-DSA-87 密钥，用它签名，地址不变。账户原来的密钥仍然有效，除非全网关掉传统签名。",
+    "date": "2026-12-30",
+    "text": "The public testnet xion-testnet-2 upgraded to v36.0.0-rc4 at height 22,544,000 (16:49 UTC). Contracts there can check ML-DSA-65 and SLH-DSA signatures. Smart accounts cannot pay with ML-DSA-65 yet: the node only compares results, and the account contract still decides. Mainnet runs v35.",
+    "zh": "公开测试网 xion-testnet-2 在高度 22,544,000（16:49 UTC）升级到 v36.0.0-rc4，合约可以查验 ML-DSA-65 和 SLH-DSA 签名。智能账户还不能靠 ML-DSA-65 付款：节点只做比对，算不算数仍由账户合约定。主网是 v35。",
     "pq": "core",
     "news": {
-     "en": "A Verona draft would let regular accounts sign with quantum-resistant ML-DSA keys at the same address.",
-     "zh": "Verona 的一份草案让普通账户用抗量子 ML-DSA 密钥签名，地址不变。"
-    },
-    "is_check_date": false
+     "en": "Contracts on Verona's testnet can now check quantum-resistant signatures; mainnet cannot yet.",
+     "zh": "Verona 测试网的合约可以查验抗量子签名了，主网还不行。"
+    }
    },
    "milestones": [
     {
@@ -43478,8 +43477,8 @@
      "name": "Four pull requests for release/v36 were opened on 15 and 16 December: a guard for moving validators to ML-DSA-65 keys (#779), a signature-check query for contracts (#780), a switch to refuse classical signatures (#782) and ML-DSA-65 for smart accounts (#786).",
      "zh": "12 月 15、16 日提交了面向 release/v36 的四个 PR：验证者换用 ML-DSA-65 密钥时的保护（#779）、供合约调用的验签查询（#780）、可拒收传统签名的开关（#782）、智能账户支持 ML-DSA-65（#786）。",
      "status": {
-      "en": "Merged on 22 Dec 2026; in release candidate tag v36.0.0-rc2, in no final release",
-      "zh": "2026-12-22 合并；在候选版标签 v36.0.0-rc2 里，还没有正式版"
+      "en": "Merged on 22 Dec 2026; on the testnet since 30 Dec 2026, in no final release",
+      "zh": "2026-12-22 合并；2026-12-30 起在测试网，还没有正式版"
      },
      "source_url": "https://github.com/burnt-labs/xion/pull/786",
      "verified": true,
@@ -43565,11 +43564,11 @@
      "date": "2026-12-22",
      "type": "code",
      "grade": "primary",
-     "name": "Smart accounts get ML-DSA-65; contracts can check ML-DSA-65, SLH-DSA-SHA2-128s and SLH-DSA-SHAKE-128s; a switch can refuse classical signatures, shipped set to allow them. There is also a guard for validator key types: mainnet's software already supports ML-DSA-65 validator keys, once governance allows them (#779, #780, #782, #786, #890).",
-     "zh": "智能账户支持 ML-DSA-65；合约可验 ML-DSA-65、SLH-DSA-SHA2-128s、SLH-DSA-SHAKE-128s；还有可拒收传统签名的开关，默认仍接受。另有验证者密钥类型保护：主网软件已支持 ML-DSA-65 验证者密钥，要治理放行（PR #779、#780、#782、#786、#890）。",
+     "name": "The node gets an ML-DSA-65 check for smart accounts, for comparison only; contracts can check ML-DSA-65, SLH-DSA-SHA2-128s and SLH-DSA-SHAKE-128s; a switch can refuse classical signatures, shipped set to allow them. There is also a guard for validator key types: mainnet's software already supports ML-DSA-65 validator keys, once governance allows them (#779, #780, #782, #786, #890).",
+     "zh": "节点加了智能账户的 ML-DSA-65 验证，目前只做比对；合约可验 ML-DSA-65、SLH-DSA-SHA2-128s、SLH-DSA-SHAKE-128s；还有可拒收传统签名的开关，默认仍接受。另有验证者密钥类型保护：主网软件已支持 ML-DSA-65 验证者密钥，要治理放行（PR #779、#780、#782、#786、#890）。",
      "status": {
-      "en": "Merged; in release candidate tag v36.0.0-rc2, not on mainnet",
-      "zh": "已合并；在候选版标签 v36.0.0-rc2 里，主网还没有"
+      "en": "Merged; on the testnet since 30 Dec 2026, not on mainnet",
+      "zh": "已合并；2026-12-30 起在测试网，主网还没有"
      },
      "source_url": "https://github.com/burnt-labs/xion/pull/786",
      "extra_sources": [
@@ -43582,8 +43581,8 @@
      "verified": true,
      "pq": "core",
      "news": {
-      "en": "Verona merged quantum-resistant options for smart accounts and contracts into its next version; mainnet does not have them yet.",
-      "zh": "Verona 把智能账户和合约用的抗量子功能合并进下一版本，主网还没有。"
+      "en": "Verona merged checks for quantum-resistant signatures in contracts into its next version; mainnet does not have them yet.",
+      "zh": "Verona 把合约查验抗量子签名的功能合并进下一版本，主网还没有。"
      }
     },
     {
@@ -43605,6 +43604,29 @@
       "zh": "Verona 的一份草案让普通账户用抗量子 ML-DSA 密钥签名，地址不变。"
      },
      "checked": false
+    },
+    {
+     "date": "2026-12-30",
+     "type": "testnet",
+     "grade": "primary",
+     "name": "The public testnet xion-testnet-2 upgraded to v36.0.0-rc4 at height 22,544,000 (16:49 UTC). Contracts there can check ML-DSA-65 and SLH-DSA signatures. Smart accounts cannot pay with ML-DSA-65 yet: the node only compares results, and the account contract still decides. Mainnet runs v35.",
+     "zh": "公开测试网 xion-testnet-2 在高度 22,544,000（16:49 UTC）升级到 v36.0.0-rc4，合约可以查验 ML-DSA-65 和 SLH-DSA 签名。智能账户还不能靠 ML-DSA-65 付款：节点只做比对，算不算数仍由账户合约定。主网是 v35。",
+     "status": {
+      "en": "Live on testnet; not on mainnet",
+      "zh": "测试网已启用；主网还没有"
+     },
+     "source_url": "https://api.xion-testnet-2.burnt.com/cosmos/gov/v1/proposals/75",
+     "extra_sources": [
+      "https://rpc.xion-testnet-2.burnt.com/block?height=22544000",
+      "https://github.com/burnt-labs/xion/releases/tag/v36.0.0-rc4",
+      "https://github.com/burnt-labs/xion-testnet-2/blob/main/release_notes/v36.md"
+     ],
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Contracts on Verona's testnet can now check quantum-resistant signatures; mainnet cannot yet.",
+      "zh": "Verona 测试网的合约可以查验抗量子签名了，主网还不行。"
+     }
     }
    ],
    "unverified": [],
@@ -43767,8 +43789,8 @@
      },
      "source": "https://github.com/burnt-labs/cosmos-sdk/blob/857f96de442faaf57145c50f6d4b8d229d9998cb/crypto/codec/cmt.go#L35-L38",
      "note": {
-      "en": "Validator keys, not enabled: mainnet allows only Ed25519 now, and every active validator uses it. The software mainnet runs, with CometBFT v0.40.1 and Cosmos SDK v0.55, can already use them once governance allows the key type. #779, in release candidate v36.0.0-rc2, adds a guard for that change.",
-      "zh": "验证者密钥，还没启用：主网现在只允许 Ed25519，活跃验证者全用它。主网在跑的软件（CometBFT v0.40.1、Cosmos SDK v0.55）已经能用，要治理放行这种密钥。候选版 v36.0.0-rc2 里的 #779 给这个切换加了一道保护。"
+      "en": "Validator keys, not enabled: mainnet allows only Ed25519 now, and every active validator uses it. The software mainnet runs, with CometBFT v0.40.1 and Cosmos SDK v0.55, can already use them once governance allows the key type. #779, on the testnet since 30 December, adds a guard for that change.",
+      "zh": "验证者密钥，还没启用：主网现在只允许 Ed25519，活跃验证者全用它。主网在跑的软件（CometBFT v0.40.1、Cosmos SDK v0.55）已经能用，要治理放行这种密钥。12-30 起在测试网的 #779 给这个切换加了一道保护。"
      },
      "since_source": "https://github.com/burnt-labs/xion/pull/779",
      "level": 3,
@@ -43788,8 +43810,8 @@
      "since_date": "2026-12-16",
      "source": "https://github.com/burnt-labs/xion/blob/6c8f653c093690513d91ca4d767527ce8ec93430/x/abstractaccount/authenticator/mldsa65.go#L78-L83",
      "note": {
-      "en": "Smart-account authenticator and a contract-callable check (#780). In release candidate v36.0.0-rc2, in no final release.",
-      "zh": "智能账户验证器，以及合约可调用的验签查询（#780）。在候选版 v36.0.0-rc2 里，还没有正式版包含。"
+      "en": "Contract-callable check (#780). For smart accounts (#786) the node only compares results; the account contract still decides. On the testnet since 30 December 2026, in no final release.",
+      "zh": "合约可调用的验签查询（#780）。智能账户那部分（#786）节点只做比对，仍由账户合约定。2026-12-30 起在测试网，还没有正式版包含。"
      },
      "level": 3,
      "level_by": "standard"
@@ -43809,8 +43831,8 @@
      "since_date": "2026-12-15",
      "source": "https://github.com/burnt-labs/xion/blob/7527d0d20985542e562f912a7c5c05aecc14f8f8/internal/pqverify/pqverify.go#L182-L186",
      "note": {
-      "en": "Contract-callable check only, not an account signature. In release candidate v36.0.0-rc2, in no final release.",
-      "zh": "只是合约可调用的验签查询，不是账户签名。在候选版 v36.0.0-rc2 里，还没有正式版包含。"
+      "en": "Contract-callable check only, not an account signature. On the testnet since 30 December 2026, in no final release.",
+      "zh": "只是合约可调用的验签查询，不是账户签名。2026-12-30 起在测试网，还没有正式版包含。"
      },
      "level": 1,
      "level_by": "standard",
@@ -43831,8 +43853,8 @@
      "since_date": "2026-12-22",
      "source": "https://github.com/burnt-labs/xion/blob/7527d0d20985542e562f912a7c5c05aecc14f8f8/internal/pqverify/pqverify.go#L182-L186",
      "note": {
-      "en": "Contract-callable check only, not an account signature. In release candidate v36.0.0-rc2, in no final release.",
-      "zh": "只是合约可调用的验签查询，不是账户签名。在候选版 v36.0.0-rc2 里，还没有正式版包含。"
+      "en": "Contract-callable check only, not an account signature. On the testnet since 30 December 2026, in no final release.",
+      "zh": "只是合约可调用的验签查询，不是账户签名。2026-12-30 起在测试网，还没有正式版包含。"
      },
      "level": 1,
      "level_by": "standard",

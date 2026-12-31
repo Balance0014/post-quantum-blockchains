@@ -116,6 +116,30 @@
      "zh": "新增：官网自己写明，200 万 QTC 的国库由谁管，没有找到公开说明；也请读者不要以为它锁了仓。"
     }
    ]
+  },
+  {
+   "chain": "verona",
+   "short": {
+    "en": "testnet contracts can check quantum-resistant signatures; stage unchanged",
+    "zh": "测试网的合约能查验抗量子签名；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 30 Dec 2026: the testnet upgraded to v36.0.0-rc4, and contracts there can check ML-DSA-65 and SLH-DSA. Mainnet is unchanged.",
+     "zh": "新增 2026-12-30：测试网升级到 v36.0.0-rc4，合约能查验 ML-DSA-65 和 SLH-DSA。主网不变。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 30 Dec 2026.",
+     "zh": "现为 2026-12-30。"
+    },
+    {
+     "field": "timeline",
+     "en": "Corrected 22 Dec 2026: we wrote that smart accounts get ML-DSA-65. The node only compares results for now; the account contract still decides.",
+     "zh": "更正 2026-12-22：原来写「智能账户支持 ML-DSA-65」。节点目前只做比对，仍由账户合约决定。"
+    }
+   ]
   }
  ]
 }
