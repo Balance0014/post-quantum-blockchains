@@ -560,8 +560,8 @@
    "title": "Cryptographic Algorithm Transitions",
    "url": "https://csrc.nist.gov/projects/crypto-transitions",
    "quote": "elliptic-curve cryptography on curves smaller than 384 bits, including P-256 and Ed25519, is deprecated. NIST recommends migrating off these curves now.",
-   "summary_en": "Curves smaller than 384 bits: deprecated now, disallowed after 2027 except to check old signatures or inside a dual signature. RSA and larger curves: deprecated after 2028. All quantum-vulnerable algorithms: planned to be disallowed after 2032. Replaces the dates of IR 8547.",
-   "summary_zh": "小于 384 位的曲线：现在起弃用，2027 年后禁用，查旧签名和双重签名除外。RSA 和更大的曲线：2028 年后弃用。2032 年后计划全部禁用。取代 IR 8547。",
+   "summary_en": "Curves smaller than 384 bits: deprecated now, disallowed after 2027 except to check old signatures or inside a dual signature. RSA and larger curves: deprecated after 2028. Quantum-vulnerable algorithms: planned to be generally disallowed after 2032. Replaces the dates of IR 8547.",
+   "summary_zh": "小于 384 位的曲线：现在起弃用，2027 年后禁用，查旧签名和双重签名除外。RSA 和更大的曲线：2028 年后弃用。2032 年后计划普遍禁用。取代 IR 8547。",
    "category": "deadline",
    "deadline_years": [
     2027,
