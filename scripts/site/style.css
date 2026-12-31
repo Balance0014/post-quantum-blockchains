@@ -3301,3 +3301,4 @@ html.bt .tl .when{white-space:normal}html.bt .mk-seg{display:flex}@media (max-wi
 /* 0.7.67: two sources of one line, or one that takes two lines, stood 22px apart and lay over each other: each has a row of its own, 28px for a pointer, 44px for a finger */
 .ev-b .pvs .pv-w{margin-block:-3px}.ev-b .pvs li .pv-w a{padding-block:3px;margin-block:0}
 @media (max-width:760px){.ev-b .pvs .pv-w{margin-block:-11px}.ev-b .pvs li .pv-w a{padding-block:11px}}
+@media (max-width:360px){.ev-b .pvs ul.src li,.ev-b .pvs ul.src li.pv-b{grid-template-columns:minmax(0,1fr);gap:0}.pv-w{max-width:none;text-align:left}} /* the narrowest phones: the source under its line, or the two columns cut words in half */
