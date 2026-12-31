@@ -93,12 +93,13 @@ test.describe('The reader\'s place never flashes', () => {
 
   // 0.7.42: after one second the page is shown whether or not all of it has arrived. On a slow line that was its top, then a jump; now it is the reader's
   // place, when that part has come. Here all but the end of the page comes at once and the end 1.4 s later; and a page that never ends is shown all the same
-  for (const [wait, name] of [[1400, 'a slow line: the switch to the other language does not show the top'], [6000, 'a page that stops half way is shown all the same']]) test(name, async ({ page, u, lang }) => {
+  // 0.7.67 (P375, seen once on a very slow machine): where the reader's part itself has not come after that second, the page waits for it, three seconds in all
+  for (const [wait, half, name] of [[1400, 0, 'a slow line: the switch to the other language does not show the top'], [1400, 1, 'a slower line: the reader\'s part comes after a second, and the top is not shown before it'], [6000, 1, 'a page that stops half way is shown all the same']]) test(name, async ({ page, u, lang }) => {
     const http = require('http'), from = new URL(test.info().project.use.baseURL);
     const srv = http.createServer((q, r) => http.get({ host: from.hostname, port: from.port, path: q.url, headers: { ...q.headers, host: from.host, 'accept-encoding': 'identity' } }, (x) => {
       const all = []; x.on('data', (d) => all.push(d)); x.on('end', () => { const b = Buffer.concat(all), h = { ...x.headers }; delete h['content-length']; delete h['transfer-encoding']; r.writeHead(x.statusCode, h);
         if (!srv.slow || !/html/.test(h['content-type'] || '')) return r.end(b);
-        const cut = wait > 3000 ? b.length >> 1 : b.indexOf('id="pq-end"') - 200; r.write(b.subarray(0, cut)); setTimeout(() => r.end(b.subarray(cut)), wait); }); }));
+        const cut = half ? (wait > 3000 ? b.length >> 1 : b.indexOf('<main') + 400) : b.indexOf('id="pq-end"') - 200; r.write(b.subarray(0, cut)); setTimeout(() => r.end(b.subarray(cut)), wait); }); }));
     await new Promise((ok) => srv.listen(0, '127.0.0.1', ok));
     await page.context().route((url) => url.port === String(srv.address().port), (r) => r.continue()); // helpers.js answers every other host itself
     try {
