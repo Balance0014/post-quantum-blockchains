@@ -1,5 +1,5 @@
 // the per-chain "Signature algorithms" table (sig_sets): Raqcoin's six configurations plus legacy and mixed, no sideways page scroll
-const { test, expect, openEverything } = require('./helpers');
+const { test, expect, openEverything, builtDir } = require('./helpers');
 
 test.describe('Signature algorithms', () => {
   test('Raqcoin lists every configuration and the page does not scroll sideways', async ({ page, u, lang }) => {
@@ -77,7 +77,7 @@ test('every chain with sig_sets shows its table (or the one line when the list i
   // the built HTML on disk, no browser: 96 pages in a browser ran past 90 s on a phone engine
   test.setTimeout(240_000);
   const fs = require('fs'), path = require('path');
-  const root = path.join(process.env.SERVE_DIR || path.join(__dirname, '../../_serve'), 'post-quantum-blockchains', lang === 'zh' ? 'zh' : '', 'chains');
+  const root = path.join(builtDir(), lang === 'zh' ? 'zh' : '', 'chains');
   const text = (h) => h.replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
   const ids = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../../data/chains.json'), 'utf8')).chains.filter((c) => Array.isArray(c.sig_sets)).map((c) => [c.id, c.sig_sets.length, c.sig_sets.length > 0 && c.sig_sets.every((r) => ['proposed', 'experimental', 'testnet'].includes(r.role))]);
   // a project says its main network uses them and we could not confirm it (Canton Network, 0.7.42): the page says so, not "not enabled"
@@ -118,7 +118,7 @@ expect(html.includes('id="d-sigs"'), id).toBe(true);
 test('no rendered chain page says "204/205": each standard is named on its own', async ({ lang }) => {
   // the built HTML on disk, no browser: 96 chains in one language take a moment
   const fs = require('fs'), path = require('path');
-  const root = path.join(process.env.SERVE_DIR || path.join(__dirname, '../../_serve'), 'post-quantum-blockchains', lang === 'zh' ? 'zh' : '', 'chains');
+  const root = path.join(builtDir(), lang === 'zh' ? 'zh' : '', 'chains');
   const ids = JSON.parse(fs.readFileSync(path.join(__dirname, '../../data/chains.json'), 'utf8')).chains.map((c) => c.id);
   expect(ids.length).toBeGreaterThan(90);
   for (const id of ids) expect(fs.readFileSync(path.join(root, id, 'index.html'), 'utf8').includes('204/205'), `${id}: 204/205 on the page`).toBe(false);

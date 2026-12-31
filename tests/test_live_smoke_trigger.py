@@ -58,6 +58,14 @@ class Trigger(unittest.TestCase):
         self.assertEqual(READ['live-smoke.yml'].count('- cron:'), 2)
         self.assertIn('workflow_dispatch:', READ['live-smoke.yml'])
 
+    def test_a_test_reads_the_site_it_is_pointed_at(self):
+        # 0.7.63: twelve tests were red against the published site only because they read the built copy or the local server by themselves.
+        # helpers.js knows both (SITE, builtDir) and proxy.js skips there; a test names neither itself
+        e2e = WF.parent.parent / 'tests' / 'e2e'
+        own = [p.name for p in sorted(e2e.glob('*.spec.js')) if re.search(r'_serve|SERVE_DIR|E2E_PORT', p.read_text(encoding='utf-8')) and "require('./proxy')" not in p.read_text(encoding='utf-8')]
+        self.assertEqual(own, [], 'use SITE or builtDir() of helpers.js')
+        self.assertIn('skip(!!process.env.BASE_URL', (e2e / 'proxy.js').read_text(encoding='utf-8'))
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

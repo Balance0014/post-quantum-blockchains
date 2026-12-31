@@ -1,11 +1,11 @@
 // /changes/ (Updates): the stream comes first and shows the newest days, the rest behind "Show all" with every entry still in the
 // page; the ready-made images are folded below it. On a phone the page is a few screens, not twenty-five.
 // 0.7.31 (P216): the stream of progress and posts took the place of the table of progress rows; what it shows is tested in updates.spec.js
-const { test, expect } = require('./helpers');
+const { test, expect, SITE, ORIGIN } = require('./helpers');
 
 test.describe('/changes/: the stream first, the rest folded', () => {
   test('order, newest days, show all, folded images, every entry in the HTML', async ({ page, u, phone, request }) => {
-    const html = await (await request.get(`http://127.0.0.1:${process.env.E2E_PORT || 8090}/post-quantum-blockchains/${u('changes/')}`)).text();
+    const html = await (await request.get(`${SITE}${u('changes/')}`)).text();
     await page.goto(u('changes/'));
     const total = +(await page.locator('#st-more').getAttribute('data-n'));
     expect(total).toBeGreaterThan(15);
@@ -14,7 +14,7 @@ test.describe('/changes/: the stream first, the rest folded', () => {
     // every entry is in the HTML of the month pages, which plain links reach without any script
     const months = [...html.matchAll(/<nav class="st-months"[\s\S]*?<\/nav>/g)][0][0].match(/href="[^"]*changes\/\d{4}-\d{2}\/"/g).map((h) => h.slice(6, -1));
     const ids = [];
-    for (const m of months) ids.push(...[...(await (await request.get(`http://127.0.0.1:${process.env.E2E_PORT || 8090}${m}`)).text()).matchAll(/<li class="upd [^"]*" id="(u-[^"]+)"/g)].map((x) => x[1]));
+    for (const m of months) ids.push(...[...(await (await request.get(`${ORIGIN}${m}`)).text()).matchAll(/<li class="upd [^"]*" id="(u-[^"]+)"/g)].map((x) => x[1]));
     // the month pages keep every month; this page shows the last 90 days of them
     const since = await page.evaluate(() => D.since.slice(0, 7)), here = ids.filter((id) => /-(\d{4}-\d{2})(?:-\d{2})?(?:-x)?(?:-\d+)?$/.exec(id)[1] >= since);
     expect(here.length, 'every entry is on a month page').toBe(total);

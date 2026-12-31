@@ -1,11 +1,10 @@
 // 0.7.57: no page is wider than a phone in any frame, from the first one drawn. The other width tests look at a page that has settled; on an iPhone the page to
 // make an image could be pushed 304 px to the side for its first second, until the site's own list had taken the place of a plain <select>.
-const { test, expect } = require('./helpers');
+const { test, expect, builtDir } = require('./helpers');
 const fs = require('fs'), path = require('path');
 
-const SITE = path.resolve(__dirname, process.env.SERVE_DIR || '../../_serve', 'post-quantum-blockchains');
 const PARTS = 3;
-const pages = () => ['', ...fs.readdirSync(SITE).filter((d) => d !== 'zh' && d !== '_' && fs.existsSync(`${SITE}/${d}/index.html`)).map((d) => `${d}/`),
+const pages = (SITE = builtDir()) => ['', ...fs.readdirSync(SITE).filter((d) => d !== 'zh' && d !== '_' && fs.existsSync(`${SITE}/${d}/index.html`)).map((d) => `${d}/`),
   'changes/2026-12/', 'compare/bitcoin-vs-ethereum/', 'compare/?c=bitcoin,ethereum,solana,zcash', 'view/sgn-both/', 'view/?stage=4', 'make/?k=board', 'chains/bitcoin/', 'chains/ethereum/', 'chains/starknet/', 'chains/nostra/'];
 
 for (let part = 0; part < PARTS; part++) {
@@ -23,7 +22,7 @@ for (let part = 0; part < PARTS; part++) {
     const list = pages().filter((_, i) => i % PARTS === part), bad = [];
     expect(list.length).toBeGreaterThan(8);
     for (const p of list) {
-      if (!p.includes('?') && !fs.existsSync(`${SITE}/${u(p)}index.html`)) continue; // a page made in one language
+      if (!p.includes('?') && !fs.existsSync(`${builtDir()}/${u(p)}index.html`)) continue; // a page made in one language
       await page.goto(u(p));
       await page.waitForTimeout(400); await expect.poll(() => page.evaluate(() => window.__wide.n), `/${u(p)}: frames drawn`).toBeGreaterThan(3);
       const w = await page.evaluate(() => window.__wide);
