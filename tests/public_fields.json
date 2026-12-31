@@ -636,11 +636,6 @@
    ".chains[].watch[].pattern",
    ".chains[].watch[].repo",
    ".chains[].watch[].type",
-   ".chains[].x_community_7d",
-   ".chains[].x_community_7d_window",
-   ".chains[].x_community_7d_window.end",
-   ".chains[].x_community_7d_window.source",
-   ".chains[].x_community_7d_window.start",
    ".chains[].x_talk",
    ".chains[].x_talk[].checked",
    ".chains[].x_talk[].date",
@@ -1720,5 +1715,13 @@
    "column posts_quantum"
   ]
  },
- "no_record_now": {}
+ "no_record_now": {
+  "chains.json": {
+   ".chains[].x_community_7d": "One chain only had it (December 2026). The posts of every chain are counted the same way in data/attention/x_community.json.",
+   ".chains[].x_community_7d_window": "One chain only had it (December 2026). The posts of every chain are counted the same way in data/attention/x_community.json.",
+   ".chains[].x_community_7d_window.end": "One chain only had it (December 2026). The posts of every chain are counted the same way in data/attention/x_community.json.",
+   ".chains[].x_community_7d_window.source": "One chain only had it (December 2026). The posts of every chain are counted the same way in data/attention/x_community.json.",
+   ".chains[].x_community_7d_window.start": "One chain only had it (December 2026). The posts of every chain are counted the same way in data/attention/x_community.json."
+  }
+ }
 }

@@ -83,7 +83,8 @@ class Sentence(unittest.TestCase):
         # no mainnet: the line says nothing of one (Retium, 0.7.45: "Mainnet: ML-DSA-44 in the SDK")
         none = {'classic': None, 'signs': {'en': 'ML-DSA-44 in the SDK; no mainnet', 'zh': 'SDK 用 ML-DSA-44；没有主网'}}
         two = {**c, 'stage': 2, 'kind': 'native', 'network_status': 'testnet', 'sig_sets': [{'scheme': 'ML-DSA', 'params': 'ML-DSA-44', 'role': 'testnet'}]}
-        self.assertEqual(SGL.items(two, none, 'zh'), [('抗量子账户签名', '主网还没有'), ('测试网', 'ML-DSA-44')])
+        self.assertEqual(SGL.items(two, none, 'zh'), [('抗量子账户签名', '主网还没有'), ('测试网，还没核实', 'ML-DSA-44')])
+        self.assertEqual(SGL.items({**two, 'stage': 3}, none, 'zh')[1:], [('测试网', 'ML-DSA-44')])  # one we checked is stage 3
         self.assertEqual(SGL.errors(two, none, None), [])
 
     def test_a_scheme_missing_from_the_sentence_is_red(self):

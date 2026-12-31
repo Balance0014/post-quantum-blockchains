@@ -4334,7 +4334,7 @@
       "en": "Works on developer education at the Solana Foundation",
       "zh": "Solana 基金会，负责开发者教育"
      },
-     "role": "community",
+     "role": "official",
      "type": "release",
      "summary": {
       "en": "andrescorreia, who works on developer education at the Solana Foundation, says a token swap on Solana's Edgenet carried two post-quantum ML-DSA-44 signatures in one transaction; the validator checks them, so the program has no post-quantum code.",
@@ -4350,7 +4350,7 @@
       "en": "Developer at the Solana Foundation",
       "zh": "Solana 基金会开发者"
      },
-     "role": "community",
+     "role": "official",
      "type": "statement",
      "summary": {
       "en": "brimigs, a developer at the Solana Foundation, says Solana's public post-quantum testnet saw over 430,000 such transactions in its first 48 hours, 8 KB ones confirming in 120 to 150 ms, plus post-quantum swaps, browser wallets and 2-of-3 multisigs.",
@@ -7407,7 +7407,7 @@
       "en": "Monero project's main X account",
       "zh": "Monero 项目主账号"
      },
-     "role": "community",
+     "role": "official",
      "type": "plan",
      "summary": {
       "zh": "称开发者讨论了加速升级：用 FCMP++ 加 384 位椭圆曲线，暂定 2027 年 3 月，作为过渡方案；完全抗量子的门罗币仍是首要工作。",
@@ -7423,7 +7423,7 @@
       "zh": "Monero 项目主账号",
       "en": "Monero project's main X account"
      },
-     "role": "community",
+     "role": "official",
      "type": "proposal",
      "summary": {
       "zh": "称 Jamtis-PQ 是拟议中的门罗币地址协议升级，用于抗量子加密。",
@@ -7439,7 +7439,7 @@
       "zh": "Monero 项目主账号",
       "en": "Monero project's main X account"
      },
-     "role": "community",
+     "role": "official",
      "type": "research",
      "summary": {
       "zh": "称 FCMP++ 的前向保密可抵御量子计算机这类攻击者；实验室还在研究其他部分的抗量子加密。",
@@ -7455,7 +7455,7 @@
       "zh": "Monero 项目主账号",
       "en": "Monero project's main X account"
      },
-     "role": "community",
+     "role": "official",
      "type": "research",
      "summary": {
       "zh": "称研究实验室在研究抗量子加密；Jamtis 旨在抵御具备量子能力的对手。",
@@ -10224,12 +10224,6 @@
    "no_team_note": {
     "en": "No company, foundation or public-identity developer. Tracked from code and chain data.",
     "zh": "没有公司、基金会和公开身份的开发者；进展来自代码库和链上数据。"
-   },
-   "x_community_7d": 127,
-   "x_community_7d_window": {
-    "start": "2026-11-25T10:03:15Z",
-    "end": "2026-12-02T10:03:15Z",
-    "source": "X API recent counts via Grok, query (raqcoin OR \"RAQ coin\" OR #raqcoin) -is:retweet"
    },
    "sig_sets": [
     {

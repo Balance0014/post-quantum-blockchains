@@ -343,11 +343,8 @@ const PQSay = (() => {
      ECO_KEYS, `pre` the ones whose mainnet is not live */
   const ECO_KEYS = ["def", "opt", "test", "prop", "res", "none"];
   const ECO_BOX = () => Object.fromEntries(ECO_KEYS.map((k, i) => [k, STEPS()[5 - i]]));
-  /* The owner's standing rule: wherever a selection of chains is shown as logos or names with a "+N" overflow, these are always among
-     the shown ones while they are listed (build_site.py reads this line too). They take the place of the least-known shown chain,
-     never QRL (KEEP). Every renderer that cuts a list calls shownIds. */
-  const FEATURED_NATIVE = ["raqcoin"], KEEP = ["qrl"];
-  const shownIds = (ids, n) => { const out = ids.slice(0, Math.max(0, n)); if (ids.length <= n) return out; for (const f of FEATURED_NATIVE) if (ids.includes(f) && !out.includes(f)) { let j = out.length - 1; while (j >= 0 && (FEATURED_NATIVE.includes(out[j]) || KEEP.includes(out[j]))) j--; if (j >= 0) out[j] = f; } return out; };
+  /* 0.7.64: a list that is cut shows its first n in the page's own order; no chain has a place of its own (tests/e2e/featured.spec.js) */
+  const shownIds = (ids, n) => ids.slice(0, Math.max(0, n));
   function eco(f) {
     const { n, k, a } = f, b = k - a, W = ECO_BOX();
     const h = k === 0 ? z(`${n} 条区块链里\n[没有一条]的主网支持抗量子签名`, `[None of ${n}] blockchains supports quantum-resistant signatures on mainnet`)
@@ -747,5 +744,5 @@ const PQSay = (() => {
   /* the words on the picture follow the same rule as the post: a state is "now", not "today" */
   const nowAll = (v) => (typeof v === "string" ? now(v) : Array.isArray(v) ? v.map(nowAll) : v);
   const of = (f) => { const o = PAGE[f.t](f); const fr = f.lt && o.pl ? freshOf(f.lt) : ""; if (fr) o.pl = { ...o.pl, n: fr, na: 1 }; /* a list's numbers come first and the news after them: "the other 7" keeps what it refers to */ return { ...o, ...(o.asis ? {} : { h: nowAll(o.h), sub: nowAll(o.sub) }), post: post(o) }; }; /* asis: a headline that names our steps as the staircase under it does */
-  return { of, desFacts, ECO_KEYS, FEATURED_NATIVE, shownIds, dzTop, faults, onSteps, chart: (id, o) => { const c = CHART[id](o), ts = sents(c.t), end = typeof CHART_END[id] === "function" ? CHART_END[id](o) : CHART_END[id]; return post({ ...c, pl: { h: ts[0] || c.t, m: [...ts.slice(1), ...(CHART_MID[id] ? CHART_MID[id](o) : [])], e: z(end[0], end[1]) } }); }, post, xlen, X_MAX, X_LINK, JARGON, STEPS, contractLine, moreOf, plain, viewOf, can, half };
+  return { of, desFacts, ECO_KEYS, shownIds, dzTop, faults, onSteps, chart: (id, o) => { const c = CHART[id](o), ts = sents(c.t), end = typeof CHART_END[id] === "function" ? CHART_END[id](o) : CHART_END[id]; return post({ ...c, pl: { h: ts[0] || c.t, m: [...ts.slice(1), ...(CHART_MID[id] ? CHART_MID[id](o) : [])], e: z(end[0], end[1]) } }); }, post, xlen, X_MAX, X_LINK, JARGON, STEPS, contractLine, moreOf, plain, viewOf, can, half };
 })();

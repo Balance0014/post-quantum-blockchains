@@ -549,7 +549,6 @@
     },
     bubble(x, B, f, tone, fl) {
       const ids = [...(f.ids || [])];
-      if (ids.includes("raqcoin")) { ids.splice(ids.indexOf("raqcoin"), 1); ids.unshift("raqcoin"); }
       return FIG.grid(x, B, { ids, all: ids.length }, tone);
     },
   };

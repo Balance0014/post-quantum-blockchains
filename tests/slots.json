@@ -38,7 +38,7 @@
  "row | ha-sig | Post-quantum accounts": "Contract accounts on mainnet can take a post-quantum signature.",
  "row | ha-sig | Post-quantum signature": "Early chains: says in one line that none is chosen or what is being looked at.",
  "row | ha-sig | Candidate": "A scheme is named or drafted for a chain that has no formal proposal yet (stage 1).",
-"row | ha-sig | Proposed": "A scheme is written into a proposal that is not in force.",
+ "row | ha-sig | Proposed": "A scheme is written into a proposal that is not in force.",
  "row | ha-sig | Public audit": "Post-quantum code runs, so a reader asks whether anyone audited it.",
  "row | ha-sig | Scheduled, not active yet": "The upgrade has a date; the signature works from then on.",
  "row | ha-sig | Standard and attacks": "A scheme is named: is it a standard, and is there a published attack.",
@@ -58,5 +58,9 @@
  "small heading | d-ev | Where it stands": "Sources of the stage reached.",
  "small heading | d-prog | No date found": "An event is known but its day is not; it stands apart from the dated ones.",
  "small heading | d-prog | Posts by the team and researchers": "People with a known role in the chain posted about quantum.",
- "small heading | d-prog | Proposals closed without being merged": "A proposal was closed; without the line it would look still open."
+ "small heading | d-prog | Proposals closed without being merged": "A proposal was closed; without the line it would look still open.",
+ "button | d-x | All": "Only where there is a chart: every day counted so far, not the last 7 alone.",
+ "button | d-x | N days": "Only where there is a chart, and only the lengths it has days for.",
+ "heading | d-x | Posts on X that mention it": "QuantumCoin only: \"quantum\" is in its name, so posts about it and quantum cannot be told apart; the count is of all posts that name it.",
+ "row | ha-sig | Testnet, not verified": "Only where the project says so and we have not seen a signature there; one we have seen is stage 3 and reads \"Testnet\"."
 }
