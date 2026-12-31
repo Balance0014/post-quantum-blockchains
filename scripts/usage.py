@@ -421,7 +421,7 @@ def pearl():
     return scan('pearl', 56313, js(u)['blockbook']['bestHeight'] - 10, 25, read)
 
 
-UNSEEN = ('sui', 'q-bitx', 'btx', 'pearl', 'minima', 'quantumcoin', 'quantaureum', 'verona', 'bittensor')
+UNSEEN = ('sui', 'aptos', 'q-bitx', 'btx', 'pearl', 'minima', 'quantumcoin', 'quantaureum', 'verona', 'bittensor')
 # How far a number was checked. Fixed words, one per chain, shown with the number.
 TIP = {'midstate': {'en': 'each address is used once', 'zh': '地址用一次就换'}}  # shown under the name in the list, where `how` is not
 CHECK = {
@@ -436,7 +436,7 @@ NONE = {
     'counting': {'word': {'en': 'Being counted', 'zh': '还在数'}, 'en': 'Every transaction has to be read first. The number goes here when that is done.', 'zh': '每一笔都要读过才准，读完就放上来。'},
     'none': {'word': {'en': 'Not available', 'zh': '暂无数据'}, 'en': 'No public total can be found, and we have not been able to count one yet.', 'zh': '没有查得到的公开总数，我们也还没数出来。'},
 }
-COUNTING = ('aptos',)  # leaves this list the day its number is in
+COUNTING = ()  # leaves this list the day its number is in
 PRIVATE = ('abelian', 'neptune-cash', 'neptune-privacy', 'discrete')
 C = {  # id: (kind, reader, a page where a reader finds the same number, what is counted, how, how far checked)
     'raqcoin': ('native', raqcoin, 'https://explorer.raqscan.top/holders', HOLD, {'en': 'As stated by a block explorer.', 'zh': '区块链浏览器上写的数。'}, 'two'),
@@ -463,6 +463,7 @@ C = {  # id: (kind, reader, a page where a reader finds the same number, what is
     'starknet': ('optin', starknet, 'https://voyager.online/class/0xa60c75061c9650d7f15e11e1bb687917da5bddf23a36eeddee24b2611d6754', {'en': 'accounts run a post-quantum account contract', 'zh': '个账户用的是抗量子账户合约'}, {'en': 'New and upgraded accounts are found by their events, then each is asked which contract it runs. Not checked: how many hold coins or are developer tests.', 'zh': '从链上事件找出新开和换过合约的账户，再逐个问它现在用哪份合约。没核有多少里面有币、多少是开发者测试用的。'}, 'chain'),
     'pearl': ('optin', pearl, 'https://blockbook.pearlresearch.ai/block/56313', {'en': 'addresses have signed with XMSS', 'zh': '个地址用 XMSS 签过交易'}, {'en': 'Every payment from a P2MR address since the first with XMSS on 2026-05-19.', 'zh': '从 2026-05-19 第一笔 XMSS 付款起，每一笔从 P2MR 地址付出的都读过。'}, 'chain'),
     'sui': ('optin', None, 'https://www.sui.io/post-quantum', {'en': 'addresses have signed with ML-DSA', 'zh': '个地址用 ML-DSA 签过交易'}, {'en': 'Every transaction since it became possible on 2026-12-09; for the busiest automatic senders only a sample. Counted once a week.', 'zh': '从 2026-12-09 开通起，每一笔交易都读过；发得最多的几个自动程序只抽查。每周数一次。'}, 'chain'),
+    'aptos': ('optin', None, 'https://explorer.aptoslabs.com/txn/8597399447?network=mainnet', {'en': 'accounts have signed with SLH-DSA', 'zh': '个账户用 SLH-DSA 签过交易'}, {'en': 'Every transaction since it became possible on 2026-12-21, in the official index of signatures. Counted once a week.', 'zh': '从 2026-12-21 开通起，在官方的签名索引里查过每一笔交易。每周数一次。'}, 'one'),
     'q-bitx': ('native', None, 'https://explorer.qbitx.org/', HOLD, {'en': 'Every transaction since the first block read. Counted once a week.', 'zh': '从第一个区块起，每一笔交易都读过。每周数一次。'}, 'chain'),
     'bittensor': ('optin', bittensor, 'https://archive.chain.opentensor.ai', REG, {'en': 'The on-chain registry, at the newest final block.', 'zh': '最新确认区块里的链上登记表。'}, 'chain'),
 }

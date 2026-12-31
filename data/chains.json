@@ -1855,8 +1855,8 @@
      "progress": true,
      "pq": "core",
      "news": {
-      "en": "Ethereum split its next quantum-resistance upgrade: validators go first, and accounts follow at the end of Q1 or early Q2 2027 as planned.",
-      "zh": "以太坊把抗量子升级拆开：验证者先换，账户仍按原计划在 2027 年 Q1 末到 Q2 初。"
+      "en": "Ethereum split its next quantum-resistance upgrade: validators go first. Accounts come later; developers still aim for late Q1 or early Q2 2027, with no date set.",
+      "zh": "以太坊把抗量子升级拆开：验证者先换。账户在后面，开发者的目标仍是 2027 年 Q1 末到 Q2 初，日期没定。"
      }
     },
     {
@@ -2606,18 +2606,17 @@
    },
    "agility": "fork",
    "note": {
-    "en": "BSC mainnet does not have post-quantum signatures yet; the documentation targets mid to late January 2027, exact time to be announced. New L1 is a separate chain, and its progress does not change BSC. Accounts on its developer network can add a post-quantum key; we have not seen a transaction signed with one. Its next milestone is a public testnet, after Devnet-4. BEP-575 (Falcon) was closed without merging on 2026-12-14. The migration study does not say whether its tests ran on a private testbed or a public network.",
-    "zh": "BSC 主网现在还用不上抗量子签名；官方文档的目标是 2027 年 1 月中下旬，具体时间还没公布。New L1 是另一条链，它的进展不改变 BSC。它的开发网支持账户加抗量子密钥，还没看到用这种密钥签名的交易。它的下一个里程碑是公共测试网，排在 Devnet-4 之后。BEP-575（Falcon）2026-12-14 关闭，没有合并。迁移研究没有说明测试是在私有环境还是公共网络上做的。"
+    "en": "BSC mainnet does not have post-quantum signatures yet; the documentation targets mid to late January 2027, exact time to be announced. New L1 is a separate chain, and its progress does not change BSC. Accounts on its developer network can add a post-quantum key; we have not seen a transaction signed with one. It aims for a public testnet in the first quarter of 2027, after Devnet-4. BEP-575 (Falcon) was closed without merging on 2026-12-14. The migration study does not say whether its tests ran on a private testbed or a public network.",
+    "zh": "BSC 主网现在还用不上抗量子签名；官方文档的目标是 2027 年 1 月中下旬，具体时间还没公布。New L1 是另一条链，它的进展不改变 BSC。它的开发网支持账户加抗量子密钥，还没看到用这种密钥签名的交易。它的目标是 2027 年第一季度开公共测试网，排在 Devnet-4 之后。BEP-575（Falcon）2026-12-14 关闭，没有合并。迁移研究没有说明测试是在私有环境还是公共网络上做的。"
    },
    "latest_step": {
-    "date": "2026-12-24",
-    "text": "BNB Chain publishes what it learned from post-quantum transactions on the Chapel testnet. It estimates about 700 transactions a second with ML-DSA-65 and about 500 with SLH-DSA-SHA2-128s, against about 8,000 with ECDSA, and says it will not rush to mainnet.",
-    "zh": "官方博客公布测试网跑抗量子交易的心得：估算每秒笔数，ML-DSA-65 约 700，SLH-DSA-SHA2-128s 约 500，ECDSA 约 8,000；并说不会急着上主网。",
-    "is_check_date": false,
+    "date": "2026-12-30",
+    "text": "BNB Chain's 2027 roadmap: letting users move to post-quantum keys and keep their address is one of four BSC stages, with no date. Middleware tests come in the first half. New L1 aims for a public testnet in Q1 and a mainnet in the second half.",
+    "zh": "BNB Chain 的 2027 年路线图：BSC 分四个阶段，其中一步是让用户自选换成抗量子密钥、地址不变，没写日期。上半年测试中间件。New L1 目标是第一季度开公共测试网，下半年上主网。",
     "pq": "core",
     "news": {
-     "en": "BNB Chain says quantum-resistant signatures work on its testnet but would cut capacity sharply.",
-     "zh": "BNB Chain 测试网跑通抗量子签名，估算处理能力会大幅下降。"
+     "en": "BNB Chain's 2027 roadmap plans optional quantum-resistant keys at the same address, with no date yet.",
+     "zh": "BNB Chain 的 2027 年路线图计划让用户自选抗量子密钥、地址不变；还没有日期。"
     }
    },
    "milestones": [
@@ -2909,6 +2908,25 @@
       "en": "BNB Chain says quantum-resistant signatures work on its testnet but would cut capacity sharply.",
       "zh": "BNB Chain 测试网跑通抗量子签名，估算处理能力会大幅下降。"
      }
+    },
+    {
+     "date": "2026-12-30",
+     "type": "research",
+     "grade": "official",
+     "name": "BNB Chain's 2027 roadmap: letting users move to post-quantum keys and keep their address is one of four BSC stages, with no date. Middleware tests come in the first half. New L1 aims for a public testnet in Q1 and a mainnet in the second half.",
+     "zh": "BNB Chain 的 2027 年路线图：BSC 分四个阶段，其中一步是让用户自选换成抗量子密钥、地址不变，没写日期。上半年测试中间件。New L1 目标是第一季度开公共测试网，下半年上主网。",
+     "status": {
+      "en": "Roadmap; no date for accounts",
+      "zh": "路线图；账户没有日期"
+     },
+     "source_url": "https://www.bnbchain.org/en/blog/bnb-chain-tech-roadmap-2027",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "BNB Chain's 2027 roadmap plans optional quantum-resistant keys at the same address, with no date yet.",
+      "zh": "BNB Chain 的 2027 年路线图计划让用户自选抗量子密钥、地址不变；还没有日期。"
+     },
+     "progress": false
     }
    ],
    "unverified": [],
@@ -2922,7 +2940,8 @@
     "https://github.com/bnb-chain/bsc/pull/3927",
     "https://github.com/bnb-chain/BEPs/pull/743",
     "https://github.com/bnb-chain/erc4337-pqc-wallet-demo",
-    "https://www.bnbchain.org/en/blog/new-l1-devnet-3-is-coming-whats-new-and-migration-guidance"
+    "https://www.bnbchain.org/en/blog/new-l1-devnet-3-is-coming-whats-new-and-migration-guidance",
+    "https://www.bnbchain.org/en/blog/bnb-chain-tech-roadmap-2027"
    ],
    "network": {
     "probe": {
@@ -2951,7 +2970,7 @@
      "label": "BEP-736"
     }
    ],
-   "last_reviewed": "2026-12-27",
+   "last_reviewed": "2026-12-31",
    "x_talk": [
     {
      "date": "2026-12-27",
@@ -8760,7 +8779,7 @@
    "stage_label": "Mainnet opt-in",
    "stage_basis": {
     "en": "Since consensus version 42, mainnet accepts native Falcon-1024 accounts: a holder can rekey to a Falcon address and sign with Falcon, while ordinary Ed25519 accounts remain the default.",
-    "zh": "自共识版本 42 起，主网接受原生 Falcon-1024 账户：持币人可以把账户换绑到 Falcon 地址并用 Falcon 签名，普通 Ed25519 账户仍是默认。"
+    "zh": "自共识版本 42 起，主网接受原生 Falcon-1024 账户，持币人可以把账户换绑到 Falcon 地址并用 Falcon 签名，普通 Ed25519 账户仍是默认。"
    },
    "pq_mainnet_since": {
     "date": "2026-08-22",
@@ -9527,7 +9546,7 @@
    "basis_parts": [
     {
      "en": "Since consensus version 42, mainnet accepts native Falcon-1024 accounts:",
-     "zh": "自共识版本 42 起，主网接受原生 Falcon-1024 账户：",
+     "zh": "自共识版本 42 起，主网接受原生 Falcon-1024 账户，",
      "url": "https://lora.algokit.io/mainnet/block/64318659",
      "label": {
       "en": "Mainnet block 64,318,659",
@@ -13439,7 +13458,8 @@
     "2026-12-24: releases read: v2.0.82 (8 December), v2.0.83 and v2.0.84 (13 December); the proposal repository quantumcoinproject/qcip (QCIP-1 to 12) has no newer post-quantum entry",
     "2026-12-29: crypto/cryptobase/cryptobase.go read at a8952bb8 (the same file in v2.0.86): IsSignatureTypeAllowedForTxn accepts scheme IDs 1, 3, 4 and 5 from block 3,426,263 and ID 1 alone before it; ID 2 is never accepted for a transaction. It was the full signature of block proposals before that block (consensus/proofofstake/blockverifier.go)",
     "2026-12-29: 9,000 mainnet blocks up to 5,330,849 read through public.rpc.quantumcoinapi.com: 32 of 36 transactions carry a signature whose first byte is scheme ID 1 (2,558 bytes), 4 carry ID 3; the newest with ID 1 is in block 5,328,339 (0xb23b8379), executed with status 1. So mainnet still accepts ID 1",
-    "2026-12-30: every block from 5,314,741 to 5,331,180 read through public.rpc.quantumcoinapi.com: 38 transactions, 33 with scheme ID 1 (19 addresses), 5 with scheme ID 3 (3 addresses), no address with both. quantum-coin-js-sdk ab339a28 (2.1.1): newWallet makes key type 3 by default, and such a key signs with scheme ID 3. The node program: new accounts get the same key type, and the signing mode in defaults/config.go is 1 unless set otherwise"
+    "2026-12-30: every block from 5,314,741 to 5,331,180 read through public.rpc.quantumcoinapi.com: 38 transactions, 33 with scheme ID 1 (19 addresses), 5 with scheme ID 3 (3 addresses), no address with both. quantum-coin-js-sdk ab339a28 (2.1.1): newWallet makes key type 3 by default, and such a key signs with scheme ID 3. The node program: new accounts get the same key type, and the signing mode in defaults/config.go is 1 unless set otherwise",
+    "2026-12-31: v2.0.87 and v2.0.88 (30 and 31 December) compared with v2.0.86: a second emergency switch, for validators' messages only (defaults/config.go, SetValidatorBreakglassBlock), would make them carry the full hybrid with SLH-DSA from a chosen block. It is off unless a node operator sets a block; what transfers accept has not changed (crypto/cryptobase/cryptobase.go), so no milestone and no stage change"
    ],
    "basis_parts": [
     {
@@ -15096,22 +15116,22 @@
     "zh": "权威证明（PoA）"
    },
    "holder_can_use_today": {
-    "en": "There is no post-quantum option on mainnet. The project documents ML-DSA-65 pairing with secp256k1 (XLINK) on its testnet only, and said on 22 December 2026 that the testnet becomes read-only.",
-    "zh": "主网没有抗量子选项。项目文档写的 ML-DSA-65 与 secp256k1 配对（XLINK）只在测试网上；项目 2026-12-22 说测试网转为只读。"
+    "en": "Nothing to use yet. A mainnet the project calls Alpha started on 30 December 2026 and had no transactions when we looked the next day. The project says its key-pairing tool XLINK, with ML-DSA-87, comes later.",
+    "zh": "现在还用不上。项目自称 Alpha 版的主网 2026-12-30 启动，第二天我们去看时一笔交易都没有。配对密钥的工具 XLINK 还要等，据项目说会用 ML-DSA-87。"
    },
    "agility": "fork",
    "note": {
-    "en": "QANX trading on exchanges does not establish a live native post-quantum mainnet. The parameters are stated two ways: on 2026-12-11 the project announced ML-DSA-87, while the documentation still says ML-DSA-65. The original 2024 announcement used the Dilithium name; today's parameters say nothing about what was announced then. The consensus shown is the one documented for the testnet.",
-    "zh": "QANX 代币已在交易所交易，不代表原生抗量子主网已上线。用哪组参数说法不一：2026-12-11 项目宣布采用 ML-DSA-87，文档仍写 ML-DSA-65。2024 年最初的公告用的是 Dilithium 这个名字，现在的参数不能说明当时的情况。这里列的共识，是文档里写的测试网共识。"
+    "en": "The parameters are stated two ways: the project announced ML-DSA-87 on 2026-12-11, while the documentation still says ML-DSA-65. The node code is not public, so we cannot tell how the new mainnet checks signatures. The consensus shown is the one documented for the testnet.",
+    "zh": "用哪组参数说法不一：项目 2026-12-11 宣布采用 ML-DSA-87，文档仍写 ML-DSA-65。节点代码没有公开，所以看不出新主网怎么验签。这里列的共识，是文档里写的测试网共识。"
    },
    "latest_step": {
-    "date": "2026-12-22",
-    "text": "QANplatform puts its testnet into maintenance and says it becomes read-only, so that developers can move to a new version.",
-    "zh": "QANplatform 对测试网做维护，称它将转为只读，方便开发者迁到新版本。",
+    "date": "2026-12-30",
+    "text": "QANplatform starts a mainnet it calls Alpha while Hacken's audit is under way. Its explorer dates block 0 at 17:17 UTC. When we looked on 31 December, it showed blocks and no transactions.",
+    "zh": "QANplatform 启动主网，自称 Alpha 版，Hacken 的审计还没做完。它的浏览器显示第 0 个区块在 UTC 17:17。12 月 31 日我们去看时，有区块，没有交易。",
     "pq": "core",
     "news": {
-     "en": "QANplatform is making its testnet, documented as quantum-resistant, read-only before a new version.",
-     "zh": "QANplatform 将把文档称抗量子的测试网转为只读，准备换新版本。"
+     "en": "QANplatform started an early mainnet; we have not seen a quantum-resistant signature on it yet.",
+     "zh": "QANplatform 启动了早期主网；我们还没在上面看到抗量子签名。"
     }
    },
    "milestones": [
@@ -15256,6 +15276,27 @@
       "en": "QANplatform is making its testnet, documented as quantum-resistant, read-only before a new version.",
       "zh": "QANplatform 将把文档称抗量子的测试网转为只读，准备换新版本。"
      }
+    },
+    {
+     "date": "2026-12-30",
+     "type": "mainnet",
+     "grade": "official",
+     "name": "QANplatform starts a mainnet it calls Alpha while Hacken's audit is under way. Its explorer dates block 0 at 17:17 UTC. When we looked on 31 December, it showed blocks and no transactions.",
+     "zh": "QANplatform 启动主网，自称 Alpha 版，Hacken 的审计还没做完。它的浏览器显示第 0 个区块在 UTC 17:17。12 月 31 日我们去看时，有区块，没有交易。",
+     "status": {
+      "en": "Live, per the project; audit under way; no post-quantum signature seen",
+      "zh": "已上线，项目方说法；审计中；没看到抗量子签名"
+     },
+     "source_url": "https://t.me/QANplatform_ANN/1055",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "QANplatform started an early mainnet; we have not seen a quantum-resistant signature on it yet.",
+      "zh": "QANplatform 启动了早期主网；我们还没在上面看到抗量子签名。"
+     },
+     "extra_sources": [
+      "https://mainnet-alpha.qanscan.com/block/0"
+     ]
     }
    ],
    "unverified": [],
@@ -15308,7 +15349,7 @@
      "zh": "未找到公开的节点代码库"
     }
    },
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2026-12-31",
    "migration": {
     "value": "unknown",
     "en": "QAN documents ML-DSA pairing with secp256k1 on its testnet only; no mainnet migration mechanism could be confirmed from primary sources.",
@@ -15355,8 +15396,8 @@
     ],
     "source": "https://qanplatform.com",
     "note": {
-     "en": "The site describes the public network as a testnet; the public repositories hold SDKs and the token contract, not the node.",
-     "zh": "官网显示公开网络仍是测试网；公开仓库只有 SDK 和代币合约，没有节点代码。"
+     "en": "A mainnet called Alpha started on 30 December 2026, so its 90 days have just begun. The public repositories hold SDKs and the token contract, not the node.",
+     "zh": "自称 Alpha 版的主网 2026-12-30 才启动，90 天刚开始算。公开仓库只有 SDK 和代币合约，没有节点代码。"
     }
    },
    "sig_sets": [
@@ -15411,21 +15452,24 @@
     }
    ],
    "agility_note": {
-    "en": "Not live: the project has only a testnet, and the ML-DSA-87 move is announced only.",
-    "zh": "尚未启用：项目只有测试网，升级到 ML-DSA-87 也只是宣布。"
+    "en": "Not shown on the new mainnet: the project says XLINK with ML-DSA-87 is still to be released there.",
+    "zh": "新主网上还看不到：项目说用 ML-DSA-87 的 XLINK 还没在那里发布。"
    },
    "intro": {
-    "en": "QANplatform is a smart-contract platform compatible with Ethereum tools, with contracts in several programming languages. It currently runs a public testnet; the site does not announce a native mainnet.",
-    "zh": "QANplatform 是兼容以太坊工具的智能合约平台，合约可用多种编程语言编写。目前运行公开测试网，官网未宣布原生主网。"
+    "en": "QANplatform is a smart-contract platform compatible with Ethereum tools, with contracts in several programming languages. A mainnet it calls Alpha started on 30 December 2026.",
+    "zh": "QANplatform 是兼容以太坊工具的智能合约平台，合约可用多种编程语言编写。自称 Alpha 版的主网 2026-12-30 启动。"
    },
    "intro_sources": [
     "https://www.qanplatform.com",
-    "https://testnet.qanscan.com/block/4148845"
+    "https://testnet.qanscan.com/block/4148845",
+    "https://t.me/QANplatform_ANN/1055"
    ],
    "sources": [
     "https://learn.qanplatform.com/audits/qan-xlink-audit",
     "https://t.me/QANplatform_ANN/1041",
-    "https://t.me/QANplatform_ANN/1053"
+    "https://t.me/QANplatform_ANN/1053",
+    "https://t.me/QANplatform_ANN/1055",
+    "https://mainnet-alpha.qanscan.com/block/0"
    ]
   },
   {
@@ -30313,6 +30357,25 @@
      ]
     },
     {
+     "date": "2026-09-30",
+     "type": "mainnet",
+     "grade": "official",
+     "name": "From block 20,836,228, validators are identified by post-quantum keys (validator layer), the project says.",
+     "zh": "项目称，从第 20,836,228 个区块起，验证者的身份由抗量子密钥认定（验证者层）。",
+     "status": {
+      "en": "Live (validator layer), per the project",
+      "zh": "已上线（验证者层），项目方说法"
+     },
+     "source_url": "https://aere.network/blog-2026-in-six-blocks.html",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Aere Network says its validators are now identified by quantum-resistant keys; validator layer.",
+      "zh": "Aere Network 称验证者的身份改由抗量子密钥认定；验证者层。"
+     }
+    },
+    {
      "date": "2026-10-25",
      "type": "mainnet",
      "grade": "official",
@@ -30449,7 +30512,8 @@
     "https://aere.network/press-release-post-quantum-identity.html",
     "https://git.aere.network/aere-network/aere-research/src/commit/6e0f7d6363bfde59f4703c371648aa1bbcd58949/aips/AIP-20.md",
     "https://explorer.aere.network/block/19900028",
-    "https://aere.network/docs/network/forks"
+    "https://aere.network/docs/network/forks",
+    "https://aere.network/blog-2026-in-six-blocks.html"
    ],
    "network": {
     "probe": {
@@ -35065,8 +35129,8 @@
    },
    "latest_step": {
     "date": "2026-12-18",
-    "text": "Two public test networks for the proposed Vienna upgrade open, Vnet (Vienna A) and Viennanet (Vienna B). Accounts can add ML-DSA-44 (tz5) and SLH-DSA-SHA2-128s (tz6) keys; both networks have public endpoints and faucets.",
-    "zh": "提议中的 Vienna 升级开放两个公开测试网：Vnet（Vienna A）和 Viennanet（Vienna B）。账户可以加 ML-DSA-44（tz5）和 SLH-DSA-SHA2-128s（tz6）密钥；两个网络都有公开接口和水龙头。",
+    "text": "Two public test networks for the proposed Vienna upgrade open, Vnet and Viennanet, both running Vienna B. Accounts can add ML-DSA-44 (tz5) and SLH-DSA-SHA2-128s (tz6) keys; both networks have public endpoints and faucets.",
+    "zh": "提议中的 Vienna 升级开放两个公开测试网：Vnet 和 Viennanet，跑的都是 Vienna B。账户可以加 ML-DSA-44（tz5）和 SLH-DSA-SHA2-128s（tz6）密钥；两个网络都有公开接口和水龙头。",
     "pq": "core",
     "news": {
      "en": "Two public Tezos testnets accept quantum-resistant ML-DSA-44 and SLH-DSA account keys.",
@@ -35280,8 +35344,8 @@
      "date": "2026-12-18",
      "type": "proposal",
      "grade": "official",
-     "name": "The two are Vienna A and Vienna B: accounts can add ML-DSA-44 (tz5) or SLH-DSA-SHA2-128s (tz6) keys, with a tz6 rescue key for every upgraded account. If one is adopted, it activates on mainnet around 25 February 2027.",
-     "zh": "两个版本是 Vienna A 和 Vienna B：可加入 ML-DSA-44（tz5）或 SLH-DSA-SHA2-128s（tz6）密钥，每个升级后的账户都要登记一把 tz6 救援密钥。若通过其中一个，约 2027-02-25 在主网激活。",
+     "name": "The two are Vienna A and Vienna B. Accounts could add ML-DSA-44 (tz5) or SLH-DSA-SHA2-128s (tz6) keys. Every stateful account must register a tz6 rescue key, unusable until a later protocol upgrade. If adopted, mainnet activation is around 25 February 2027.",
+     "zh": "两个版本是 Vienna A 和 Vienna B：账户可加入 ML-DSA-44（tz5）或 SLH-DSA-SHA2-128s（tz6）密钥。stateful 账户都要登记一把 tz6 救援密钥，但要等以后的协议升级才能用。若通过其中一个，约 2027-02-25 在主网激活。",
      "status": {
       "en": "Submitted; governance decides",
       "zh": "已提交；由治理决定"
@@ -35290,7 +35354,8 @@
      "verified": true,
      "pq": "core",
      "extra_sources": [
-      "https://forum.tezosagora.org/t/7301"
+      "https://forum.tezosagora.org/t/7301",
+      "https://spotlight.tezos.com/vienna-a-or-vienna-b-breaking-down-tezos-22nd-protocol-upgrade-proposals/"
      ],
      "news": {
       "en": "Two Tezos upgrade proposals would let accounts keep their address and use quantum-resistant ML-DSA-44 or SLH-DSA keys; governance decides.",
@@ -35301,8 +35366,8 @@
      "date": "2026-12-18",
      "type": "testnet",
      "grade": "primary",
-     "name": "Two public test networks for the proposed Vienna upgrade open, Vnet (Vienna A) and Viennanet (Vienna B). Accounts can add ML-DSA-44 (tz5) and SLH-DSA-SHA2-128s (tz6) keys; both networks have public endpoints and faucets.",
-     "zh": "提议中的 Vienna 升级开放两个公开测试网：Vnet（Vienna A）和 Viennanet（Vienna B）。账户可以加 ML-DSA-44（tz5）和 SLH-DSA-SHA2-128s（tz6）密钥；两个网络都有公开接口和水龙头。",
+     "name": "Two public test networks for the proposed Vienna upgrade open, Vnet and Viennanet, both running Vienna B. Accounts can add ML-DSA-44 (tz5) and SLH-DSA-SHA2-128s (tz6) keys; both networks have public endpoints and faucets.",
+     "zh": "提议中的 Vienna 升级开放两个公开测试网：Vnet 和 Viennanet，跑的都是 Vienna B。账户可以加 ML-DSA-44（tz5）和 SLH-DSA-SHA2-128s（tz6）密钥；两个网络都有公开接口和水龙头。",
      "status": {
       "en": "Testnets open; mainnet unchanged",
       "zh": "测试网已开放；主网不变"
@@ -35637,8 +35702,8 @@
      "since_date": "2026-12-18",
      "source": "https://research-development.nomadic-labs.com/vienna-announcement.html",
      "note": {
-      "en": "tz6 keys, also the rescue key that every upgraded account must register. Part of the Vienna proposal, not in the mainnet protocol.",
-      "zh": "tz6 密钥；每个升级后的账户都要登记的救援密钥也用它。属于 Vienna 提案，主网协议里还没有。"
+      "en": "tz6 keys, also the rescue key every stateful account must register; it cannot be used until a later protocol upgrade. Part of the Vienna proposal, not in the mainnet protocol.",
+      "zh": "tz6 密钥，也是每个 stateful 账户都要登记的救援密钥；要等以后的协议升级才能用。属于 Vienna 提案，主网协议里还没有。"
      },
      "level": 1,
      "level_by": "standard",
@@ -36112,7 +36177,7 @@
     "https://rest.sei-apis.com/cosmos/gov/v1beta1/proposals/132",
     "https://github.com/sei-protocol/sips/blob/1e5d7f03ca29bd8b88c5323bde813b5e8ea12705/sips/sip-5.md",
     "https://github.com/sei-protocol/sips/pull/24",
-    "https://github.com/sei-protocol/sips/blob/544adcc9720aa07d83d042e8c8c6d3fdf0e6ccd9/sips/sip-5.md",
+    "https://github.com/sei-protocol/sips/blob/212165a87b7bed50d1e3b369fd3cab6f54da7abb/sips/sip-0005.md",
     "https://github.com/sei-protocol/sei-chain/pull/5189",
     "https://github.com/sei-protocol/sei-chain/pull/5190",
     "https://github.com/sei-protocol/sei-chain/pull/5191",
@@ -36120,7 +36185,8 @@
     "https://github.com/sei-protocol/sei-chain/pull/5193",
     "https://github.com/sei-protocol/sei-chain/pull/5194",
     "https://github.com/sei-protocol/axion/pull/370",
-    "https://github.com/sei-protocol/sips/blob/212165a87b7bed50d1e3b369fd3cab6f54da7abb/sips/sip-0008.md"
+    "https://github.com/sei-protocol/sips/blob/212165a87b7bed50d1e3b369fd3cab6f54da7abb/sips/sip-0008.md",
+    "https://github.com/sei-protocol/sips/blob/212165a87b7bed50d1e3b369fd3cab6f54da7abb/sips/sip-0009.md"
    ],
    "network": {
     "probe": {
@@ -36279,7 +36345,7 @@
     }
    ],
    "basis_cite": {
-    "url": "https://github.com/sei-protocol/sips/blob/544adcc9720aa07d83d042e8c8c6d3fdf0e6ccd9/sips/sip-5.md",
+    "url": "https://github.com/sei-protocol/sips/blob/212165a87b7bed50d1e3b369fd3cab6f54da7abb/sips/sip-0005.md",
     "label": {
      "en": "SIP-5 text",
      "zh": "SIP-5 正文"
@@ -36395,7 +36461,7 @@
     {
      "en": "SIP-5 (ML-DSA-44) is Final in the official SIP repository.",
      "zh": "SIP-5（ML-DSA-44）已在官方 SIP 库定为终稿。",
-     "url": "https://github.com/sei-protocol/sips/blob/544adcc9720aa07d83d042e8c8c6d3fdf0e6ccd9/sips/sip-5.md",
+     "url": "https://github.com/sei-protocol/sips/blob/212165a87b7bed50d1e3b369fd3cab6f54da7abb/sips/sip-0005.md",
      "label": {
       "en": "SIP-5 text",
       "zh": "SIP-5 正文"
@@ -39901,11 +39967,11 @@
    "layer": "L1",
    "coingecko_id": "theta-token",
    "mcap_rank": null,
-   "stage": 0,
-   "stage_label": "No public work",
+   "stage": 1,
+   "stage_label": "Research",
    "stage_basis": {
-    "en": "No post-quantum plan for Theta itself in its docs, repositories or blog. Theta Labs pledged a roadmap; its CTO led a paper on attack costs, not a plan for Theta.",
-    "zh": "Theta 的官方文档、代码库和官方博客里都没有针对 Theta 自身的抗量子计划。Theta Labs 承诺发布路线图；它的首席技术官牵头的论文只研究攻击成本，不是 Theta 的抗量子方案。"
+    "en": "Theta Labs' 2027 roadmap targets a post-quantum migration plan and technical report in the first half, then a phased approach. The plan isn't published yet and no algorithm is named.",
+    "zh": "Theta Labs 的 2027 年路线图定了目标：上半年写出抗量子迁移计划和技术报告，下半年分阶段推进。计划本身还没公布，也没说用哪种算法。"
    },
    "algo": {
     "en": "No post-quantum account signatures yet",
@@ -39924,18 +39990,17 @@
    },
    "agility": "unknown",
    "note": {
-    "en": "Theta's CTO led a paper (September 2026) on what a quantum attack on Bitcoin and Ethereum would cost; it does not cover a defense for Theta.",
-    "zh": "首席技术官牵头的论文（2026 年 9 月）估算了攻击比特币和以太坊的成本，不涉及 Theta 的防护。"
+    "en": "The roadmap says Theta will prepare \"without rushing into an implementation\". For H2 2027 it lists a phased approach; it gives no date for a testnet or for post-quantum accounts.",
+    "zh": "路线图写明不急着实施。2027 年下半年写的是分阶段推进，没给测试网或抗量子账户的日期。"
    },
    "latest_step": {
-    "date": "2026-12-09",
-    "text": "Theta Labs signed the Blockchain Association's joint letter of 2026-12-09, pledging to publish a post-quantum roadmap. As of 2026-12-16 no roadmap, proposal or code is public.",
-    "zh": "Theta Labs 签署了 Blockchain Association 2026-12-09 的联名信，承诺公开发布抗量子路线图。截至 2026-12-16，没有公开的路线图、提案或代码。",
-    "is_check_date": false,
+    "date": "2026-12-30",
+    "text": "Theta Labs' 2027 roadmap aims for a post-quantum migration plan and a technical report in the first half, and a phased approach in the second, \"without rushing into an implementation\". It names no algorithm.",
+    "zh": "Theta Labs 的 2027 年路线图：上半年定出抗量子迁移计划、发技术报告，下半年分阶段推进，但不急着实施。没写用哪种算法。",
     "pq": "core",
     "news": {
-     "en": "Theta Labs pledged to build on NIST's quantum-resistant standards and publish roadmaps; a pledge only.",
-     "zh": "Theta Labs 承诺基于 NIST 抗量子标准开发并公布路线图；仅是承诺。"
+     "en": "Theta aims to publish a quantum-resistance migration plan in the first half of 2027.",
+     "zh": "Theta 的目标是 2027 年上半年公布抗量子迁移计划。"
     }
    },
    "milestones": [
@@ -39986,6 +40051,25 @@
       "en": "Theta Labs pledged to build on NIST's quantum-resistant standards and publish roadmaps; a pledge only.",
       "zh": "Theta Labs 承诺基于 NIST 抗量子标准开发并公布路线图；仅是承诺。"
      }
+    },
+    {
+     "date": "2026-12-30",
+     "type": "research",
+     "grade": "official",
+     "name": "Theta Labs' 2027 roadmap aims for a post-quantum migration plan and a technical report in the first half, and a phased approach in the second, \"without rushing into an implementation\". It names no algorithm.",
+     "zh": "Theta Labs 的 2027 年路线图：上半年定出抗量子迁移计划、发技术报告，下半年分阶段推进，但不急着实施。没写用哪种算法。",
+     "status": {
+      "en": "Targets for 2027; the plan itself is not published yet",
+      "zh": "2027 年的目标；计划本身还没公布"
+     },
+     "source_url": "https://blog.thetatoken.org/theta-2027-roadmap-overview/",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Theta aims to publish a quantum-resistance migration plan in the first half of 2027.",
+      "zh": "Theta 的目标是 2027 年上半年公布抗量子迁移计划。"
+     },
+     "progress": false
     }
    ],
    "unverified": [],
@@ -39994,11 +40078,13 @@
     "github.com/thetatoken issue/PR search 'quantum': 0; no separate proposal repository found",
     "docs.thetatoken.org llms-full.txt (80 KB) searched for 'quantum': 0 hits",
     "thetatoken GitHub organization, all repositories (code, issues and pull requests, 2026-12-16): quantum, post-quantum, PQC, ML-DSA, Dilithium, Falcon, FN-DSA, SLH-DSA, SPHINCS, ML-KEM, Kyber — 0 hits; theta-protocol-ledger latest commit 2026-09-17, latest release v4.1.3",
-    "blog.thetatoken.org (posts to 2026-12-15, 2026-12-16): two posts on quantum attacks, 2026-09-10 (the paper led by its CTO) and 2026-09-12 (his commentary); no Theta plan"
+    "blog.thetatoken.org (posts to 2026-12-15, 2026-12-16): two posts on quantum attacks, 2026-09-10 (the paper led by its CTO) and 2026-09-12 (his commentary); no Theta plan",
+    "thetatoken/theta-protocol-ledger (shallow clone 2026-12-31, commit f60ce0c): the same words, plus ML-KEM and Kyber: 0 hits; no branch named for it; docs index llms.txt: 0 hits. Roadmap of 2026-12-30 read in full"
    ],
    "sources": [
     "https://docs.thetatoken.org/llms.txt",
-    "https://github.com/thetatoken/theta-protocol-ledger"
+    "https://github.com/thetatoken/theta-protocol-ledger",
+    "https://blog.thetatoken.org/theta-2027-roadmap-overview/"
    ],
    "network": {
     "probe": {
@@ -40013,7 +40099,7 @@
    "code": {
     "repo": "thetatoken/theta-protocol-ledger"
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-31",
    "x_talk": [
     {
      "date": "2026-09-15",
@@ -40087,6 +40173,19 @@
      },
      "source_url": "https://blog.thetatoken.org/",
      "nothing_found": true
+    },
+    {
+     "date": "2026-12-31",
+     "type": "code",
+     "grade": "primary",
+     "name": "theta-protocol-ledger node repository: no post-quantum code; the main branch is still at its commit of 17 September 2026",
+     "zh": "theta-protocol-ledger 节点代码库：没有抗量子代码；主分支最新提交仍是 2026-09-17",
+     "status": {
+      "en": "No code found",
+      "zh": "未找到代码"
+     },
+     "source_url": "https://github.com/thetatoken/theta-protocol-ledger",
+     "nothing_found": true
     }
    ],
    "extra_sources": [
@@ -40102,7 +40201,15 @@
    "intro_sources": [
     "https://github.com/thetatoken/theta-protocol-ledger/blob/master/README.md",
     "https://docs.thetatoken.org/docs/what-is-theta-network"
-   ]
+   ],
+   "basis_cite": {
+    "url": "https://blog.thetatoken.org/theta-2027-roadmap-overview/",
+    "label": {
+     "en": "Theta 2027 roadmap, 30 December 2026",
+     "zh": "Theta 2027 年路线图，2026-12-30"
+    },
+    "supports": "\"H1 2027: Establish quantum resistance migration plan; Technical report and evaluation of best approaches\"; \"H2 2027: Implement a phased approach to long-term quantum resilience.\" Read in full on 2026-12-31. No algorithm is named."
+   }
   },
   {
    "id": "genoryn",
@@ -45836,8 +45943,8 @@
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
-    "en": "Opt-in only. The project's desktop wallet can show a receiving address that needs an ML-DSA-65 and an Ed25519 signature. Ordinary addresses still spend with Ed25519 alone.",
-    "zh": "需自己启用。项目的桌面钱包可以显示一个要 ML-DSA-65 和 Ed25519 两个签名的收款地址。普通地址仍只用 Ed25519 花费。"
+    "en": "Opt-in only. The Android wallet can upgrade your address in place; the desktop wallet can show a second address. Both then need an ML-DSA-65 and an Ed25519 signature. Ordinary addresses still spend with Ed25519 alone.",
+    "zh": "需自己启用。安卓钱包能把现有地址直接升级，桌面钱包能显示第二个收款地址；两种都要 ML-DSA-65 和 Ed25519 两个签名。普通地址仍只用 Ed25519 花费。"
    },
    "agility": "yes",
    "agility_note": {
@@ -45943,16 +46050,34 @@
       "https://github.com/SilasEigen/neb/blob/9ee2cdc19d1665cdfcb6b55f4e2ec24766d75c63/node/crates/neb-node/src/mainnet.rs#L52",
       "https://neuralenginebyte.org/#/explorer/block/41940"
      ]
+    },
+    {
+     "date": "2026-12-30",
+     "type": "code",
+     "grade": "primary",
+     "name": "The Android wallet 0.2.0 can upgrade an existing address, which then needs an ML-DSA-65 and an Ed25519 signature. It takes two steps, 100 blocks apart (about 1 hour 40 minutes), and cannot be undone.",
+     "zh": "安卓钱包 0.2.0 能把现有地址升级，之后花币要 ML-DSA-65 和 Ed25519 两个签名。分两步做，中间等 100 个区块（约 1 小时 40 分钟），做了不能撤回。",
+     "status": {
+      "en": "Released; opt-in",
+      "zh": "已发布；自选"
+     },
+     "source_url": "https://github.com/SilasEigen/neb-wallet-android/releases/tag/v0.2.0",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Neural Engine Byte's Android wallet can now make an existing address quantum-resistant without changing it.",
+      "zh": "Neural Engine Byte 的安卓钱包现在能把现有地址升级成抗量子，地址不变。"
+     }
     }
    ],
    "latest_step": {
-    "date": "2026-12-17",
-    "text": "Lock type 3 (SLH-DSA-SHA2-128s, or Ed25519 plus ML-DSA-65) switched on at mainnet block 41,940 with release v1.2.0.",
-    "zh": "v1.2.0 在主网第 41,940 个区块启用 3 型锁（SLH-DSA-SHA2-128s，或 Ed25519 加 ML-DSA-65）。",
+    "date": "2026-12-30",
+    "text": "The Android wallet 0.2.0 can upgrade an existing address, which then needs an ML-DSA-65 and an Ed25519 signature. It takes two steps, 100 blocks apart (about 1 hour 40 minutes), and cannot be undone.",
+    "zh": "安卓钱包 0.2.0 能把现有地址升级，之后花币要 ML-DSA-65 和 Ed25519 两个签名。分两步做，中间等 100 个区块（约 1 小时 40 分钟），做了不能撤回。",
     "pq": "core",
     "news": {
-     "en": "Neural Engine Byte holders can now choose quantum-resistant locks on mainnet; ordinary addresses are unchanged.",
-     "zh": "Neural Engine Byte 持币人现在可以在主网上自选抗量子锁；普通地址不变。"
+     "en": "Neural Engine Byte's Android wallet can now make an existing address quantum-resistant without changing it.",
+     "zh": "Neural Engine Byte 的安卓钱包现在能把现有地址升级成抗量子，地址不变。"
     }
    },
    "checks": [
@@ -45986,7 +46111,8 @@
     "https://github.com/SilasEigen/neb-wallet-desktop/releases/tag/v0.2.0",
     "https://github.com/SilasEigen/neb-wallet-android/releases/tag/v0.1.1",
     "https://github.com/SilasEigen/neb/blob/main/docs/mainnet.md",
-    "https://github.com/SilasEigen/neb/blob/main/docs/testnet.md"
+    "https://github.com/SilasEigen/neb/blob/main/docs/testnet.md",
+    "https://github.com/SilasEigen/neb-wallet-android/releases/tag/v0.2.0"
    ],
    "extra_sources": [
     {
@@ -46125,7 +46251,7 @@
     "https://github.com/SilasEigen/neb/blob/9ee2cdc19d1665cdfcb6b55f4e2ec24766d75c63/README.md",
     "https://github.com/SilasEigen/neb/blob/9ee2cdc19d1665cdfcb6b55f4e2ec24766d75c63/spec/pq-locks.md"
    ],
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-31",
    "pq_tool": {
     "name": "the project's desktop wallet (v0.2.0)",
     "use": "command",
@@ -56197,6 +56323,18 @@
    "name": "lium",
    "symbol": "SN51",
    "reason": "app"
+  },
+  {
+   "coingecko_id": "magma-finance",
+   "name": "Magma Finance",
+   "symbol": "MAGMA",
+   "reason": "app"
+  },
+  {
+   "coingecko_id": "fidelity-digital-interest-token",
+   "name": "Fidelity Digital Interest Token",
+   "symbol": "FDIT",
+   "reason": "fund"
   }
  ]
 }

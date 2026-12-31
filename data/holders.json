@@ -92,8 +92,8 @@
    "zh": "secp256k1"
   },
   "when": {
-   "en": "Favoured by the Foundation: Q1 2027. Ethlabs target: H1 2027. Core developers: no date.",
-   "zh": "基金会倾向 2027 Q1，Ethlabs 目标 2027 H1，核心开发者未定。"
+   "en": "No date set. Targets: late Q1 or early Q2 2027 (core developers), H1 2027 (Ethlabs).",
+   "zh": "日期没定。目标：核心开发者 2027 Q1 末到 Q2 初，Ethlabs 2027 H1。"
   },
   "classic": {
    "default": {
@@ -1066,12 +1066,12 @@
  },
  "qanplatform": {
   "today": {
-   "en": "There is no post-quantum option on mainnet. The project documents ML-DSA-65 pairing with secp256k1 (XLINK) on its testnet only, and said on 22 December 2026 that the testnet becomes read-only.",
-   "zh": "主网没有抗量子选项。项目文档写的 ML-DSA-65 与 secp256k1 配对（XLINK）只在测试网上；项目 2026-12-22 说测试网转为只读。"
+   "en": "Nothing to use yet. A mainnet the project calls Alpha started on 30 December 2026 and had no transactions when we looked the next day. The project says its key-pairing tool XLINK, with ML-DSA-87, comes later.",
+   "zh": "现在还用不上。项目自称 Alpha 版的主网 2026-12-30 启动，第二天我们去看时一笔交易都没有。配对密钥的工具 XLINK 还要等，据项目说会用 ML-DSA-87。"
   },
   "signal": {
-   "en": "Primary evidence of XLINK on the testnet, such as code or a checked transaction, the audit report, and then a mainnet launch.",
-   "zh": "出现 XLINK 在测试网上的原始证据（代码或核对过的交易）、审计报告，以及主网上线。"
+   "en": "A checked transaction with a post-quantum signature on the new mainnet, the public release of XLINK with ML-DSA-87, and the audit report.",
+   "zh": "新主网上出现核对过的抗量子签名交易、用 ML-DSA-87 的 XLINK 公开发布，以及审计报告。"
   },
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
@@ -1079,8 +1079,8 @@
   },
   "stage": 2,
   "answer": {
-   "en": "Mainnet has no post-quantum option; ML-DSA-65 is documented for its testnet only.",
-   "zh": "主网没有抗量子选项；ML-DSA-65 只在测试网文档里。"
+   "en": "An early mainnet has started, but we have not seen a post-quantum signature on it.",
+   "zh": "早期主网已启动，但还没在上面看到抗量子签名。"
   },
   "signs": {
    "en": "secp256k1; ML-DSA-65 pairing documented for testnet only",
@@ -3449,17 +3449,17 @@
    "zh": "EVM 式账户，用传统的椭圆曲线签名。"
   },
   "signal": {
-   "en": "Watch for a Theta Network proposal or release that mentions post-quantum signatures.",
-   "zh": "关注 Theta Network 提到抗量子签名的提案或新版本。"
+   "en": "The migration plan and technical report Theta aims to publish in the first half of 2027.",
+   "zh": "Theta 打算 2027 年上半年公布的迁移计划和技术报告。"
   },
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
   },
-  "stage": 0,
+  "stage": 1,
   "answer": {
-   "en": "Accounts use elliptic-curve signatures; Theta has published no plan of its own to move to post-quantum ones.",
-   "zh": "账户用椭圆曲线签名，Theta 还没有公布换成抗量子签名的计划。"
+   "en": "Accounts use elliptic-curve signatures; Theta aims to publish a post-quantum plan in the first half of 2027.",
+   "zh": "账户用椭圆曲线签名；Theta 的目标是 2027 年上半年公布抗量子计划。"
   },
   "signs": {
    "en": "ECDSA (secp256k1)",
@@ -3470,6 +3470,10 @@
     "zh": "ECDSA（secp256k1）",
     "en": "ECDSA (secp256k1)"
    }
+  },
+  "when": {
+   "en": "Target: a migration plan in the first half of 2027.",
+   "zh": "目标：2027 年上半年写出迁移计划。"
   }
  },
  "genoryn": {
@@ -4017,8 +4021,8 @@
  },
  "neural-engine-byte": {
   "today": {
-   "en": "Opt-in only. The project's desktop wallet can show a receiving address that needs an ML-DSA-65 and an Ed25519 signature. Ordinary addresses still spend with Ed25519 alone.",
-   "zh": "需自己启用。项目的桌面钱包可以显示一个要 ML-DSA-65 和 Ed25519 两个签名的收款地址。普通地址仍只用 Ed25519 花费。"
+   "en": "Opt-in only. The Android wallet can upgrade your address in place; the desktop wallet can show a second address. Both then need an ML-DSA-65 and an Ed25519 signature. Ordinary addresses still spend with Ed25519 alone.",
+   "zh": "需自己启用。安卓钱包能把现有地址直接升级，桌面钱包能显示第二个收款地址；两种都要 ML-DSA-65 和 Ed25519 两个签名。普通地址仍只用 Ed25519 花费。"
   },
   "signs": {
    "en": "Ed25519 by default; SLH-DSA or ML-DSA-65 locks by choice",
@@ -4029,13 +4033,13 @@
    "zh": "关注是否出现外部审计、第三方浏览器，以及 Ed25519 是否定下停用高度。"
   },
   "action": {
-   "en": "Opting in means moving coins to the second receiving address in the desktop wallet, which starts with neb1q; the code is unaudited. Only wallets from release 1.2.0 on can pay such an address. Keep a copy of the wallet file and its password: nobody can recover either. Never run the attach command on a test network with a key that holds mainnet coins: it publishes that Ed25519 signing key.",
-   "zh": "启用方式是把币转到桌面钱包的第二个收款地址（以 neb1q 开头）；代码未经审计。只有 1.2.0 及以后版本的钱包能往这种地址付款。钱包文件和密码都要留好，丢了没人能找回。装着主网币的密钥，别拿到测试网上用「attach」命令：它会公开这把 Ed25519 签名密钥。"
+   "en": "On Android, press \"Upgrade my address\", wait about 1 hour 40 minutes, then finish; you cannot send in between, and it cannot be undone. On a computer, move coins to the second address (neb1q). The code is unaudited. Keep the wallet file and password: nobody can recover them. Don't upgrade a key you also use elsewhere: the last step publishes the old Ed25519 key.",
+   "zh": "安卓：点「Upgrade my address」，等约 1 小时 40 分钟再回来完成；中间不能转出，做了不能撤回。电脑：把币转到第二个地址（neb1q 开头）。代码未经审计。钱包文件和密码要留好，丢了没人能找回。别处也在用的密钥不要升级：最后一步会公开旧的 Ed25519 密钥。"
   },
   "stage": 4,
   "answer": {
-   "en": "You can opt in with its desktop wallet; ordinary addresses still use Ed25519.",
-   "zh": "可以用它的桌面钱包启用；普通地址仍用 Ed25519。"
+   "en": "You can opt in with its Android or desktop wallet; ordinary addresses still use Ed25519.",
+   "zh": "可以用它的安卓或桌面钱包启用；普通地址仍用 Ed25519。"
   },
   "classic": {
    "default": {
@@ -4044,9 +4048,13 @@
    }
   },
   "where": {
-   "en": "The project's desktop wallet, v0.2.0",
-   "zh": "项目的 v0.2.0 桌面钱包",
+   "en": "The project's Android wallet, v0.2.0, and desktop wallet, v0.2.0",
+   "zh": "项目的 v0.2.0 安卓钱包和 v0.2.0 桌面钱包",
    "src": [
+    {
+     "n": "",
+     "url": "https://github.com/SilasEigen/neb-wallet-android/releases/tag/v0.2.0"
+    },
     {
      "n": "",
      "url": "https://github.com/SilasEigen/neb-wallet-desktop/releases/tag/v0.2.0"

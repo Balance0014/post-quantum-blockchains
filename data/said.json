@@ -44,9 +44,9 @@
   },
   "bnb-chain": {
    "stage": 2,
-   "newest": "2026-12-24",
-   "steps": 14,
-   "checked": "2026-12-26",
+   "newest": "2026-12-30",
+   "steps": 15,
+   "checked": "2026-12-31",
    "rows": [
     {
      "said": {
@@ -142,7 +142,7 @@
       "date": "2026-12-08",
       "zh": "基金会倾向 2027 年第一季度让 Hegotá 升级上主网。",
       "en": "The Ethereum Foundation favours Q1 2027 for the Hegotá upgrade on mainnet.",
-      "url": "https://blog.ethereum.org/en/2026/12/08/pqai-2"
+      "url": "https://blog.ethereum.org/2026/12/08/pqai-2"
      },
      "found": {
       "k": "plan",
