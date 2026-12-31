@@ -87,20 +87,6 @@
    "quote_verified_in_fetched_source": true
   },
   {
-   "date": "2022-12-21",
-   "body": "U.S. Congress",
-   "title": "Quantum Computing Cybersecurity Preparedness Act (Public Law 117-260)",
-   "url": "https://www.congress.gov/117/plaws/publ260/PLAW-117publ260.pdf",
-   "quote": "adversaries of the United States to steal sensitive encrypted data today using classical computers, and wait until sufficiently powerful quantum systems are available to decrypt it",
-   "summary_en": "Congress finds that adversaries may steal encrypted data now and decrypt it once powerful quantum systems exist.",
-   "summary_zh": "国会在法案中指出：对手可能现在窃取加密数据，等量子系统足够强大后再解密。",
-   "category": "risk-warning",
-   "deadline_years": [],
-   "note": "Statute text (Congress, not the White House).",
-   "quote_words": 26,
-   "quote_verified_in_fetched_source": true
-  },
-  {
    "date": "2024-08-13",
    "body": "NIST (U.S. Department of Commerce)",
    "title": "FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard",
@@ -238,20 +224,6 @@
    ],
    "note": "The 2030 deadline is the same page's next sentence: 'no later than by the end of 2030'. Roadmap page: https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography . The 2035 milestone is in the roadmap document itself (PQC Workstream, Part 1 v1.1), listed as its own entry.",
    "quote_words": 14,
-   "quote_verified_in_fetched_source": true
-  },
-  {
-   "date": "2025-09",
-   "body": "Federal Reserve Board (staff working paper, with the Federal Reserve Bank of Chicago)",
-   "title": "“Harvest Now Decrypt Later”: Examining Post-Quantum Cryptography and the Data Privacy Risks for Distributed Ledger Networks (FEDS 2025-093)",
-   "url": "https://www.federalreserve.gov/econres/feds/harvest-now-decrypt-later-examining-post-quantum-cryptography-and-the-data-privacy-risks-for-distributed-ledger-networks.htm",
-   "quote": "we highlight a present, active, and in some circumstances unavoidable data privacy risk posed by future-state quantum computers",
-   "summary_en": "Fed staff paper says harvest-now-decrypt-later is a present data-privacy risk for distributed ledger networks such as Bitcoin.",
-   "summary_zh": "美联储工作人员论文称，「先收集、后解密」是分布式账本网络（以比特币为例）当下就存在的数据隐私风险。",
-   "category": "risk-warning",
-   "deadline_years": [],
-   "note": "Official page and PDF give only 'September 2025' (no day). Staff working paper: the paper states the views are the authors' own, not the Board's. PDF: https://www.federalreserve.gov/econres/feds/files/2025093pap.pdf",
-   "quote_words": 18,
    "quote_verified_in_fetched_source": true
   },
   {
@@ -409,20 +381,6 @@
   },
   {
    "date": "2026-12-02",
-   "body": "Office of the National Cyber Director (ONCD), National Security Agency (NSA) and Cybersecurity and Infrastructure Security Agency (CISA)",
-   "title": "Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities",
-   "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
-   "quote": "Our current assessment, in consultation with these technology companies, is that recent SI advances do not present an immediate and widespread threat to that cryptography.",
-   "summary_en": "The three agencies say recent advances in what they call Super Intelligence (SI) affect some cryptography in use but are not an immediate and widespread threat, and cite Executive Order 14412 as the basis for speeding up the move to post-quantum cryptography readiness.",
-   "summary_zh": "三家机构称，其所说「超级智能」（SI）的近期进展影响了部分在用的密码技术，但目前不构成迫在眉睫的普遍威胁，并引用第 14412 号行政令，作为加快迁移到抗量子密码就绪状态的依据。",
-   "category": "risk-warning",
-   "deadline_years": [],
-   "note": "Also on whitehouse.gov (https://www.whitehouse.gov/briefings-statements/2026/12/joint-statement-on-recent-advances-in-cryptographic-and-cybersecurity-capabilities/, PDF text read there). It sets no deadline and names post-quantum cryptography only through Executive Order 14412; 'SI' is the statement's own abbreviation. Quote checked word for word against the CISA page on 2026-12-16.",
-   "quote_words": 25,
-   "quote_verified_in_fetched_source": true
-  },
-  {
-   "date": "2026-12-02",
    "body": "UK National Cyber Security Centre (NCSC)",
    "title": "NCSC advises urgent action on migration to post-quantum cryptography",
    "url": "https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography",
@@ -450,34 +408,6 @@
    "quote_verified_in_fetched_source": true
   },
   {
-   "date": "2026-12-03",
-   "body": "NIST (U.S. Department of Commerce)",
-   "title": "NIST Statement on Implications of Recent Research on Cryptographic Security",
-   "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security",
-   "quote": "NIST is assessing the adequacy of current quantum-vulnerable encryption standards and will soon release a revised and more aggressive deprecation timeline that emphasizes PQC deployment.",
-   "summary_en": "NIST keeps its confidence in its post-quantum standards, asks organizations to speed up the move to them, and says it will soon release a revised, more aggressive timeline for retiring quantum-vulnerable cryptography.",
-   "summary_zh": "NIST 对自己的抗量子标准仍有信心，要求各机构加快迁移，并说很快会发布修订后更紧的停用时间表。",
-   "category": "risk-warning",
-   "deadline_years": [],
-   "note": "Read on nist.gov on 2026-12-24; created 3 December 2026. It gives no new year; the new timeline came out on 30 December 2026.",
-   "quote_words": 25,
-   "quote_verified_in_fetched_source": true
-  },
-  {
-   "date": "2026-12-03",
-   "body": "German Federal Office for Information Security (BSI)",
-   "title": "BSI rät zu zügigem und konsequentem Umstieg auf quantensichere Kryptografie",
-   "url": "https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261203_Umstieg_quantensichere_Kryptografie.html",
-   "quote": "den Umstieg auf quantensichere Kryptografie zügig und konsequent voranzutreiben",
-   "summary_en": "In German: move to post-quantum cryptography promptly; it sees no immediate, large-scale danger.",
-   "summary_zh": "德文：建议尽快换成抗量子密码；目前没有即时、大范围的危险。",
-   "category": "risk-warning",
-   "deadline_years": [],
-   "note": "Read on bsi.bund.de on 2026-12-25; no English version found that day. It gives no new year. It adds that timelines may have to be shortened a lot if AI makes further major progress.",
-   "quote_words": 9,
-   "quote_verified_in_fetched_source": true
-  },
-  {
    "date": "2026-12-09",
    "body": "Reserve Bank of India (RBI)",
    "title": "“Q-SAFE” Committee Report: Framework for a Quantum Secure and Adaptive Financial Ecosystem",
@@ -496,20 +426,6 @@
    "quote_verified_in_fetched_source": true
   },
   {
-   "date": "2026-12-22",
-   "body": "US House Financial Services and Intelligence committees",
-   "title": "Letter to Financial Services Leaders",
-   "url": "https://financialservices.house.gov/uploadedfiles/2026_12_22_house_letter_to_financial_services_leaders.pdf",
-   "quote": "We urge you to do so with speed",
-   "summary_en": "Urges financial firms to go post-quantum at once. No deadline, no legal force.",
-   "summary_zh": "敦促金融机构立即改用抗量子密码；没有期限，也没有强制力。",
-   "category": "risk-warning",
-   "deadline_years": [],
-   "note": "Read in full on 2026-12-29 (Beijing). The letter has no title of its own; the title here is its salutation. It is signed by the chairs and ranking members of both committees. Its text does not mention crypto; the copy list includes the Blockchain Association, the Crypto Council for Innovation and The Digital Chamber.",
-   "quote_words": 8,
-   "quote_verified_in_fetched_source": true
-  },
-  {
    "date": "2026-12-28",
    "body": "Financial Services Commission of South Korea (FSC)",
    "title": "다가오는 양자시대, 질서 있는 양자내성암호(PQC) 전환을 통해 새로운 보안체계를 수립하겠습니다.",
@@ -524,20 +440,6 @@
    ],
    "note": "Read on fsc.go.kr on 2026-12-29 (Beijing): attachment 3, on digital assets, in the site's own viewer. Self-regulation through the industry body DAXA, not a law. The attachment gives the second half of 2027 for the listing code on page 3 and the fourth quarter in its closing plan. The dates are marked as proposed. The cold-wallet rule was read on the press release page itself on 2026-12-29: it is the third of three main points marked as a draft, it speaks of the providers' own wallets and of digital assets in general, not of customers' coins only, and it also asks for holdings to be split up to limit any loss.",
    "quote_words": 7,
-   "quote_verified_in_fetched_source": true
-  },
-  {
-   "date": "2026-12-28",
-   "body": "Reserve Bank of India (RBI)",
-   "title": "Report on Trend and Progress of Banking in India 2025-26",
-   "url": "https://rbidocs.rbi.org.in/rdocs/Publications/PDFs/RTP28122026FL57078AE9E02048F9AB3BCB6845175643.PDF",
-   "quote": "would require the financial sector to pre-emptively adopt quantum resistant cryptography",
-   "summary_en": "The central bank's yearly report says dealing with quantum risk would require the financial sector to adopt quantum-resistant cryptography ahead of time. It is a warning: it sets no date and binds nobody.",
-   "summary_zh": "印度央行的年度报告说，要应对量子风险，金融业需要提前采用抗量子密码。只是提醒，没定日子，也不强制。",
-   "category": "risk-warning",
-   "deadline_years": [],
-   "note": "Chapter II, paragraph II.20, printed page 16, page 38 of the PDF. The whole PDF was read on 2026-12-29 (Beijing) in the Internet Archive's copy of 2026-12-28, because the official file timed out. LiveMint quotes the same sentence. The report also names the bank's Q-SAFE committee, whose report of 9 December 2026 has its own entry.",
-   "quote_words": 12,
    "quote_verified_in_fetched_source": true
   },
   {
