@@ -3293,8 +3293,8 @@
     }
    ],
    "agility_note": {
-    "en": "Needs a hard fork set by a BEP (BEP-736, Hooke fork). New L1, a separate chain, aims for a public testnet in the first quarter of 2027, after Devnet-4. BNB Chain's migration study does not say whether its tests ran on a private testbed or a public network.",
-    "zh": "需通过 BEP 硬分叉启用（BEP-736，Hooke 分叉）。New L1 的目标是 2027 年第一季度开公共测试网，排在 Devnet-4 之后。BNB Chain 的迁移研究没有说明测试是在私有环境还是公共网络上做的。"
+    "en": "Needs a hard fork set by a BEP (BEP-736, Hooke fork).",
+    "zh": "需通过 BEP 硬分叉启用（BEP-736，Hooke 分叉）。"
    },
    "checks": [
     {
@@ -4753,8 +4753,8 @@
     }
    ],
    "agility_note": {
-    "en": "Needs a SIMD proposal and a feature gate. SIMD-0759 is still marked Idea in the repository, and its feature gate for the public networks is to be determined. Anza also tests Falcon-512 and a hash-based scheme on a private prototype cluster.",
-    "zh": "需通过 SIMD 提案和功能开关（feature gate）启用。SIMD-0759 在提案库里仍标为 Idea，公开网络用的功能开关还没定。Anza 另在私有原型集群上测试 Falcon-512 和一种哈希签名方案。"
+    "en": "Needs a SIMD proposal and a feature gate. SIMD-0759 is still marked Idea in the repository, and its feature gate for the public networks is to be determined.",
+    "zh": "需通过 SIMD 提案和功能开关（feature gate）启用。SIMD-0759 在提案库里仍标为 Idea，公开网络用的功能开关还没定。"
    },
    "migration": {
     "value": "testnet",
@@ -5836,8 +5836,8 @@
    },
    "agility": "yes",
    "agility_note": {
-    "en": "A scheme ID in the output selects the algorithm; Bonsai is the only post-quantum one defined so far. Reusing the same post-quantum transparent address can link its incoming payments. ZIP 274 says an external audit of Bonsai was in progress while it was a draft. The Zebra-compatible zcashd release that adds post-quantum transparent addresses says it was tested on regtest only. The roadmap Zodl describes adds, later, post-quantum encryption and a new shielded pool, with no dates.",
-    "zh": "输出里的方案编号选择算法；目前定义的抗量子算法只有 Bonsai。重复使用同一个抗量子透明地址，链上的收款可以被关联。ZIP 274 写明，它还是草案时 Bonsai 的外部审计正在进行。加入抗量子透明地址的 zcashd 兼容版，写明只在本地测试网测过。按 Zodl 介绍的路线，抗量子加密和新的屏蔽池要以后才加，没有给日期。"
+    "en": "A scheme ID in the output selects the algorithm; Bonsai is the only post-quantum one defined so far.",
+    "zh": "输出里的方案编号选择算法；目前定义的抗量子算法只有 Bonsai。"
    },
    "note": {
     "en": "Before you move coins to a post-quantum address, check that the receiver supports it: Zodl's maker says support varies across wallets, hardware wallets and exchanges. Spending from one costs more: under ZIP 317 an input signed by one key counts as about 10 fee actions, and a 2-of-3 multisig input as 20. The planned recovery may not cover keys exported from early zcashd wallets, or keys not derived from a seed phrase you still hold, the proposal says.",
@@ -6047,8 +6047,8 @@
      "date": "2026-12-09",
      "type": "research",
      "grade": "official",
-     "name": "Zcash Foundation and Zcash Open Development Lab signed the Blockchain Association's joint letter, pledging to support open research, build on NIST's post-quantum standards as applicable, and publish post-quantum roadmaps for what it operates. A pledge, not a roadmap.",
-     "zh": "Zcash Foundation 和 Zcash Open Development Lab 签署了 Blockchain Association 的联名信，承诺支持开放研究、按适用情况采用 NIST 抗量子标准，并公开发布所运营产品和基础设施的抗量子路线图。这是承诺，不是路线图。",
+     "name": "Zcash Foundation and Zcash Open Development Lab signed the Blockchain Association's joint letter, pledging to support open research, build on NIST's post-quantum standards as applicable, and publish post-quantum roadmaps for what it operates.",
+     "zh": "Zcash Foundation 和 Zcash Open Development Lab 签署了 Blockchain Association 的联名信，承诺支持开放研究、按适用情况采用 NIST 抗量子标准，并公开发布所运营产品和基础设施的抗量子路线图。",
      "status": {
       "en": "Pledge; not a roadmap",
       "zh": "承诺；不是路线图"
@@ -6691,8 +6691,8 @@
    },
    "audit": {
     "value": "none_found",
-    "en": "No published audit report of Bonsai was found.",
-    "zh": "没有找到已发布的 Bonsai 审计报告。",
+    "en": "No published audit report of Bonsai was found. While ZIP 274 was a draft, it said an external audit was in progress.",
+    "zh": "没有找到已发布的 Bonsai 审计报告。ZIP 274 还是草案时写明，外部审计正在进行。",
     "source_url": "https://zips.z.cash/zip-0274",
     "grade": "primary"
    },
@@ -7962,8 +7962,8 @@
    },
    "agility": "yes",
    "agility_note": {
-    "en": "Every account is a contract, so an account can replace its verification logic; the base protocol's own keys are unchanged. Decisions needed for the mainnet of Starknet's own new base layer still go to governance votes; the polls of October and December were non-binding. The code of the new base layer, public since 9 December, is unaudited and runs only on development networks.",
-    "zh": "每个账户都是合约，账户可以替换自己的验证逻辑；基础协议自身的密钥不变。Starknet 自建的新底层链要上主网，要做的决定还要治理投票；10 月和 12 月两次投票都不具约束力。新底层链的代码 12 月 9 日公开，未经审计，只在开发网络上运行。"
+    "en": "Every account is a contract, so an account can replace its verification logic; the base protocol's own keys are unchanged.",
+    "zh": "每个账户都是合约，账户可以替换自己的验证逻辑；基础协议自身的密钥不变。"
    },
    "note": {
     "zh": "抗量子账户现在能选用，但都是预发布版或实验性的，没有公开的审计报告。手续费远高于 ECDSA 账户，现有账户要逐个迁移过去。Starknet 在建自己的底层链，只用哈希签名：目标 2027 年 1 月中开放公开测试，第一季度上主网（12 月 28 日的路线图）。",
@@ -10286,8 +10286,8 @@
    },
    "agility": "yes",
    "agility_note": {
-    "en": "Per-key configuration selects the algorithm; existing keys do not change automatically. The code labels configuration 274 Security Level 1.",
-    "zh": "由密钥的配置选择算法；已有的密钥不会自动更换。代码把配置 274 标注为「Security Level 1」。"
+    "en": "Per-key configuration selects the algorithm; existing keys do not change automatically.",
+    "zh": "由密钥的配置选择算法；已有的密钥不会自动更换。"
    },
    "note": {
     "zh": "第 267,120 个区块之前用 Rainbow(16,32,32,32) 生成的旧密钥仍被接受，但私钥可以用已公开的经典攻击恢复。新密钥默认用配置 274，即 Rainbow(16,72,8,48)；它不是 NIST 的参数集，没有找到对它的公开分析。网站 raqcoin.top（项目 2026-12-05 起链接）说每笔交易都用 UOV 签名；节点代码里默认仍是 Rainbow，UOV 是可选项。",
@@ -12657,8 +12657,8 @@
    },
    "agility": "yes",
    "agility_note": {
-    "en": "The signature type is chosen per wallet: Dilithium, Falcon or SPHINCS+. All three schemes are earlier revisions of published designs, not the project's own variants. Picnic is an old scheme, deprecated, and current wallets cannot choose it.",
-    "zh": "签名类型按钱包选择：Dilithium、Falcon 或 SPHINCS+。三种签名方案都是已发表方案的旧版本，不是项目自己的变体。Picnic 是以前的方案，已弃用，现在的钱包不能选。"
+    "en": "The signature type is chosen per wallet: Dilithium, Falcon or SPHINCS+. Picnic is an old scheme, deprecated, and current wallets cannot choose it.",
+    "zh": "签名类型按钱包选择：Dilithium、Falcon 或 SPHINCS+。Picnic 是以前的方案，已弃用，现在的钱包不能选。"
    },
    "note": {
     "zh": "项目的公开节点从 2026-12-25 起连不上，最后读到的是 12 月 24 日的第 650,982 个区块。没有找到别的公开来源，所以说不准链现在还出不出块。dap-sdk 代码里仍有 Fireblocks 公布过的 Shipovnik 验签漏洞；从构建文件看，当前节点没有编译 Shipovnik；Fireblocks 的文章没有点名 Cellframe。",
@@ -13167,8 +13167,8 @@
    },
    "agility": "yes",
    "agility_note": {
-    "en": "A scheme ID in each signature selects the algorithm set. ML-KEM node handshakes are not transaction signatures.",
-    "zh": "每个签名里的方案编号选择算法组合。节点间的 ML-KEM 握手不是交易签名。"
+    "en": "A scheme ID in each signature selects the algorithm set.",
+    "zh": "每个签名里的方案编号选择算法组合。"
    },
    "note": {
     "zh": "除了抗量子签名，Ed25519 也必须验证通过，所以要两种签名都攻破才能伪造。签名组合随协议阶段变过：第 3,426,263 个区块之前，转账只收旧的方案编号 1。它用的是同样的 ML-DSA-44 和 SLH-DSA-SHAKE-256f 软件包，只是紧凑模式的构造不同（40 字节随机数加 SHA3-512 混合哈希）。",
@@ -15149,8 +15149,8 @@
     "url": "https://github.com/soqucoin/soqucoin/releases/tag/v2.7.0"
    },
    "agility_note": {
-    "en": "The project says a soft fork can raise the signature level. None is scheduled. The SOQ-TEC test bridge documentation lists a mobile implementation of XMSS-Lite.",
-    "zh": "项目称可以用软分叉提高签名级别。目前没有排期。SOQ-TEC 测试桥的项目说明列有 XMSS-Lite 的移动端实现。"
+    "en": "The project says a soft fork can raise the signature level. None is scheduled.",
+    "zh": "项目称可以用软分叉提高签名级别。目前没有排期。"
    },
    "sources": [
     "https://soqu.org/security",
@@ -21905,8 +21905,8 @@
     "https://stellar.org/foundation"
    ],
    "agility_note": {
-    "en": "An account is separate from its keys, so signers can change while the address stays. Adding a post-quantum signer to an ordinary account needs a protocol upgrade, the second step of Stellar's plan. The Stellar Development Foundation also lists the platforms Utila and Volta Circuit as supporting post-quantum signatures (not verified).",
-    "zh": "账户和密钥是分开的，换签名密钥时地址不变。普通账户要加抗量子密钥，需要协议升级，也就是 Stellar 计划的第二步。Stellar 发展基金会还列出 Utila 和 Volta Circuit 两个平台支持抗量子签名（未核实）。"
+    "en": "An account is separate from its keys, so signers can change while the address stays. Adding a post-quantum signer to an ordinary account needs a protocol upgrade, the second step of Stellar's plan.",
+    "zh": "账户和密钥是分开的，换签名密钥时地址不变。普通账户要加抗量子密钥，需要协议升级，也就是 Stellar 计划的第二步。"
    },
    "extra_sources": [
     {
@@ -24936,8 +24936,8 @@
     }
    ],
    "agility_note": {
-    "en": "Accounts opt in per key: an ML-DSA-44, ML-DSA-65 or SLH-DSA-SHAKE-128s key can be bound to an existing address, and the default key types stay valid. At block 9,836,365 four accounts had a post-quantum key on record: three ML-DSA-44, one ML-DSA-65. A fifth had recorded only the hash of an ML-DSA-65 key.",
-    "zh": "账户按密钥自行选用：ML-DSA-44、ML-DSA-65 或 SLH-DSA-SHAKE-128s 密钥可以绑定到现有地址，默认密钥类型仍然有效。到第 9,836,365 个区块，有四个账户登记了抗量子密钥：三个是 ML-DSA-44，一个是 ML-DSA-65；第五个账户只登记了 ML-DSA-65 公钥的哈希。"
+    "en": "Accounts opt in per key: an ML-DSA-44, ML-DSA-65 or SLH-DSA-SHAKE-128s key can be bound to an existing address, and the default key types stay valid.",
+    "zh": "账户按密钥自行选用：ML-DSA-44、ML-DSA-65 或 SLH-DSA-SHAKE-128s 密钥可以绑定到现有地址，默认密钥类型仍然有效。"
    },
    "intro": {
     "en": "Bittensor is an open network where independent subnets produce digital goods such as compute and predictions, rewarded in its coin TAO. Its chain code is kept by the Rao Foundation.",
@@ -38186,8 +38186,8 @@
     }
    ],
    "agility_note": {
-    "en": "Needs the related merge requests merged and governance (Mimir) switches turned on. Code for a node's own ML-DSA-65 key is merged (!5515, !5517); registering it on chain (!5518) stays off until two thirds of the nodes vote for it. In merged, unreleased code, node connections prefer a hybrid ML-KEM key exchange (!5443), which protects traffic and is not a signature. Two of the seven merge requests of 3 December were closed (!5444, !5445). Their author has had more than 500 merge requests merged in over six years.",
-    "zh": "需先合并相关的合并请求，再靠治理（Mimir）开关启用。节点自己的 ML-DSA-65 密钥已合入（第 5515、5517 号）；登记上链（第 5518 号）默认关着，要三分之二节点投票才打开。已合入、未发版的代码让节点连接优先用混合 ML-KEM 密钥交换（第 5443 号），它保护通信，不是签名。12 月 3 日的七个合并请求里，有两个已关闭（第 5444、5445 号）。这七个请求的作者，六年多来有 500 多个合并请求被合入。"
+    "en": "Needs the related merge requests merged and governance (Mimir) switches turned on. Code for a node's own ML-DSA-65 key is merged (!5515, !5517); registering it on chain (!5518) stays off until two thirds of the nodes vote for it.",
+    "zh": "需先合并相关的合并请求，再靠治理（Mimir）开关启用。节点自己的 ML-DSA-65 密钥已合入（第 5515、5517 号）；登记上链（第 5518 号）默认关着，要三分之二节点投票才打开。"
    },
    "closed_unmerged": [
     {
@@ -44738,8 +44738,8 @@
     "https://github.com/pospos191-alt/zetaphy/blob/main/docs/ZETAPHY-MAINNET-NOTICE.md"
    ],
    "agility_note": {
-    "en": "An account picks its key type, secp256k1 (the default) or ML-DSA-44, and can be locked to an ML-DSA-44 key. Coins returning over the bridges from BNB Chain and Base also need one ML-DSA-44 approval; the outgoing side is not verified. Validator consensus keys are Ed25519; validators that register a vote key also sign their votes with ML-DSA-44.",
-    "zh": "账户可以自选密钥类型：secp256k1（默认）或 ML-DSA-44，也可以锁定到一把 ML-DSA-44 密钥。从 BNB Chain 和 Base 跨链转回的币还要一道 ML-DSA-44 批准；转出方向未核实。验证者共识密钥是 Ed25519；登记了投票密钥的验证者，投票时另加 ML-DSA-44 签名。"
+    "en": "An account picks its key type, secp256k1 (the default) or ML-DSA-44, and can be locked to an ML-DSA-44 key.",
+    "zh": "账户可以自选密钥类型：secp256k1（默认）或 ML-DSA-44，也可以锁定到一把 ML-DSA-44 密钥。"
    },
    "basis_parts": [
     {
@@ -50571,8 +50571,8 @@
    },
    "agility": "fork",
    "agility_note": {
-    "en": "The drafts say each change needs a mainnet hard fork. Node software built with Go 1.26 can use a hybrid key exchange, X25519MLKEM768, when both nodes support it; that does not protect accounts.",
-    "zh": "草案写明每项改动都需要主网硬分叉。用 Go 1.26 编译的节点软件，两边都支持时可用混合密钥交换 X25519MLKEM768；这不保护账户。"
+    "en": "The drafts say each change needs a mainnet hard fork.",
+    "zh": "草案写明每项改动都需要主网硬分叉。"
    },
    "four": {
     "today": {
