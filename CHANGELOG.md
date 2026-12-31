@@ -6,7 +6,7 @@ Each release opens with a short summary; the details follow.
 
 NIST replaced its dates on 30 December. The site gives the new ones, and says which are plans. No chain's stage changes.
 
-- Government deadlines: elliptic curves smaller than 384 bits, P-256 and Ed25519 among them, are deprecated now and disallowed in NIST standards after 2027, except to check old signatures or as one part of a dual signature. RSA and larger curves are deprecated after 2028. NIST plans to disallow all quantum-vulnerable signatures after 2032. The dates of IR 8547 (2030 and 2035) stay in the list of documents, marked as replaced.
+- Government deadlines: elliptic curves smaller than 384 bits, P-256 and Ed25519 among them, are deprecated now and disallowed in NIST standards after 2027, except to check old signatures or as one part of a dual signature. RSA and larger curves are deprecated after 2028. NIST plans to disallow quantum-vulnerable signatures generally after 2032. The dates of IR 8547 (2030 and 2035) stay in the list of documents, marked as replaced.
 - The same dates on the home page, on the timeline of target dates, on the page about the quantum threat, and in the text and the picture people share.
 - Did AI break Bitcoin's signatures: the United States' statement of 30 December. It names P-256 and Ed25519; it does not name secp256k1, the curve of Bitcoin and Ethereum, which is of the listed kind.
 
