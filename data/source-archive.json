@@ -461,6 +461,22 @@
    "snapshot": "https://web.archive.org/web/20261204115636/https://docs.gokite.ai/llms-full.txt",
    "date": "2026-12-04"
   },
+  "https://docs.hedera.com/evm/differences/tooling-compatibility": {
+   "snapshot": "https://web.archive.org/web/20261229164003/https://docs.hedera.com/evm/differences/tooling-compatibility",
+   "date": "2026-12-29"
+  },
+  "https://docs.hedera.com/learn/core-concepts/hashgraph": {
+   "snapshot": "https://web.archive.org/web/20261001123251/https://docs.hedera.com/learn/core-concepts/hashgraph",
+   "date": "2026-10-01"
+  },
+  "https://docs.hedera.com/learn/core-concepts/staking": {
+   "snapshot": "https://web.archive.org/web/20261229164327/https://docs.hedera.com/learn/core-concepts/staking",
+   "date": "2026-12-29"
+  },
+  "https://docs.iceroot.com/network/fees-and-rewards/": {
+   "snapshot": "https://web.archive.org/web/20261231033130/https://docs.iceroot.com/network/fees-and-rewards/",
+   "date": "2026-12-31"
+  },
   "https://docs.iceroot.com/network/status/": {
    "snapshot": "https://web.archive.org/web/20261226105844/https://docs.iceroot.com/network/status/",
    "date": "2026-12-26"
@@ -469,17 +485,149 @@
    "snapshot": "https://web.archive.org/web/20261213200253/https://docs.iceroot.com/reference/whitepaper/",
    "date": "2026-12-13"
   },
+  "https://docs.injective.network/about": {
+   "snapshot": "https://web.archive.org/web/20261113180247/https://docs.injective.network/about",
+   "date": "2026-11-13"
+  },
+  "https://docs.injective.network/defi/staking": {
+   "snapshot": "https://web.archive.org/web/20261113180250/https://docs.injective.network/defi/staking",
+   "date": "2026-11-13"
+  },
+  "https://docs.injective.network/developers-native/injective/auction/": {
+   "snapshot": "https://web.archive.org/web/20261203154229/https://docs.injective.network/developers-native/injective/auction/",
+   "date": "2026-12-03"
+  },
+  "https://docs.internetcomputer.org/concepts/network-economics.md": {
+   "snapshot": "https://web.archive.org/web/20261203154048/https://docs.internetcomputer.org/concepts/network-economics.md",
+   "date": "2026-12-03"
+  },
+  "https://docs.internetcomputer.org/concepts/protocol/consensus.md": {
+   "snapshot": "https://web.archive.org/web/20261203154048/https://docs.internetcomputer.org/concepts/protocol/consensus.md",
+   "date": "2026-12-03"
+  },
+  "https://docs.iota.org/llms-full-about.txt": {
+   "snapshot": "https://web.archive.org/web/20261203154154/https://docs.iota.org/llms-full-about.txt",
+   "date": "2026-12-03"
+  },
+  "https://docs.kaia.io/learn/consensus-mechanism/": {
+   "snapshot": "https://web.archive.org/web/20261215102313/https://docs.kaia.io/learn/consensus-mechanism/",
+   "date": "2026-12-15"
+  },
+  "https://docs.kaia.io/learn/governance/": {
+   "snapshot": "https://web.archive.org/web/20261216071053/https://docs.kaia.io/learn/governance/",
+   "date": "2026-12-16"
+  },
+  "https://docs.kaia.io/learn/token-economics/token-economy/": {
+   "snapshot": "https://web.archive.org/web/20261203154153/https://docs.kaia.io/learn/token-economics/token-economy/",
+   "date": "2026-12-03"
+  },
+  "https://docs.kcc.io/overview/consensus-engine.md": {
+   "snapshot": "https://web.archive.org/web/20260719004755/https://docs.kcc.io/overview/consensus-engine.md",
+   "date": "2026-07-19"
+  },
+  "https://docs.mantle.xyz/governance/parameters/tokenomics.md": {
+   "snapshot": "https://web.archive.org/web/20261003100938/https://docs.mantle.xyz/governance/parameters/tokenomics.md",
+   "date": "2026-10-03"
+  },
+  "https://docs.mantle.xyz/network/system-information/architecture.md": {
+   "snapshot": "https://web.archive.org/web/20261203154051/https://docs.mantle.xyz/network/system-information/architecture.md",
+   "date": "2026-12-03"
+  },
+  "https://docs.mantle.xyz/network/system-information/fee-mechanism/eip-1559-support": {
+   "snapshot": "https://web.archive.org/web/20250120041820/https://docs.mantle.xyz/network/system-information/fee-mechanism/eip-1559-support",
+   "date": "2025-01-20"
+  },
+  "https://docs.mantrachain.io/mantra-token-background": {
+   "snapshot": "https://web.archive.org/web/20261023181728/https://docs.mantrachain.io/mantra-token-background",
+   "date": "2026-10-23"
+  },
+  "https://docs.memecore.com/guides/consensus.md": {
+   "snapshot": "https://web.archive.org/web/20261229170755/https://docs.memecore.com/guides/consensus.md",
+   "date": "2026-12-29"
+  },
   "https://docs.memecore.com/llms.txt": {
    "snapshot": "https://web.archive.org/web/20261204115432/https://docs.memecore.com/llms.txt",
    "date": "2026-12-04"
+  },
+  "https://docs.memecore.com/memecore/proof-of-meme-pom.md": {
+   "snapshot": "https://web.archive.org/web/20261229171002/https://docs.memecore.com/memecore/proof-of-meme-pom.md",
+   "date": "2026-12-29"
+  },
+  "https://docs.memecore.com/memecore/transaction-fees-and-burn.md": {
+   "snapshot": "https://web.archive.org/web/20261229171351/https://docs.memecore.com/memecore/transaction-fees-and-burn.md",
+   "date": "2026-12-29"
+  },
+  "https://docs.minaprotocol.com/mina-protocol/proof-of-stake": {
+   "snapshot": "https://web.archive.org/web/20261229171840/https://docs.minaprotocol.com/mina-protocol/proof-of-stake",
+   "date": "2026-12-29"
+  },
+  "https://docs.monad.xyz/introduction/monad-for-users": {
+   "snapshot": "https://web.archive.org/web/20261229172139/https://docs.monad.xyz/introduction/monad-for-users",
+   "date": "2026-12-29"
+  },
+  "https://docs.monad.xyz/monad-arch/consensus/staking.md": {
+   "snapshot": "https://web.archive.org/web/20261229172319/https://docs.monad.xyz/monad-arch/consensus/staking.md",
+   "date": "2026-12-29"
   },
   "https://docs.multiversx.com/learn/consensus": {
    "snapshot": "https://web.archive.org/web/20261122070436/https://docs.multiversx.com/learn/consensus",
    "date": "2026-11-22"
   },
+  "https://docs.multiversx.com/welcome/terminology": {
+   "snapshot": "https://web.archive.org/web/20261229172414/https://docs.multiversx.com/welcome/terminology",
+   "date": "2026-12-29"
+  },
+  "https://docs.near.org/protocol/network/validators": {
+   "snapshot": "https://web.archive.org/web/20261228094140/https://docs.near.org/protocol/network/validators",
+   "date": "2026-12-28"
+  },
+  "https://docs.neptune.cash/consensus/mining.html": {
+   "snapshot": "https://web.archive.org/web/20261203154017/https://docs.neptune.cash/consensus/mining.html",
+   "date": "2026-12-03"
+  },
   "https://docs.neptune.cash/print.html": {
    "snapshot": "https://web.archive.org/web/20250619125531/https://docs.neptune.cash/print.html",
    "date": "2025-06-19"
+  },
+  "https://docs.nervos.org/docs/ckb-features/extreme-decentralization": {
+   "snapshot": "https://web.archive.org/web/20261229172638/https://docs.nervos.org/docs/ckb-features/extreme-decentralization",
+   "date": "2026-12-29"
+  },
+  "https://docs.nervos.org/docs/tech-explanation/economics": {
+   "snapshot": "https://web.archive.org/web/20251215173423/https://docs.nervos.org/docs/tech-explanation/economics",
+   "date": "2025-12-15"
+  },
+  "https://docs.onbeam.com/": {
+   "snapshot": "https://web.archive.org/web/20261229173227/https://docs.onbeam.com/",
+   "date": "2026-12-29"
+  },
+  "https://docs.onbeam.com/token/distribution": {
+   "snapshot": "https://web.archive.org/web/20261229173551/https://docs.onbeam.com/token/distribution",
+   "date": "2026-12-29"
+  },
+  "https://docs.plasma.to/docs/get-started/xpl/tokenomics": {
+   "snapshot": "https://web.archive.org/web/20251107094656/https://docs.plasma.to/docs/get-started/xpl/tokenomics",
+   "date": "2025-11-07"
+  },
+  "https://docs.polygon.technology/pos/architecture/overview.md": {
+   "snapshot": "https://web.archive.org/web/20261203154051/https://docs.polygon.technology/pos/architecture/overview.md",
+   "date": "2026-12-03"
+  },
+  "https://docs.polygon.technology/pos/concepts/tokens/pol.md": {
+   "snapshot": "https://web.archive.org/web/20261203154051/https://docs.polygon.technology/pos/concepts/tokens/pol.md",
+   "date": "2026-12-03"
+  },
+  "https://docs.polygon.technology/pos/concepts/transactions/eip-1559.md": {
+   "snapshot": "https://web.archive.org/web/20261203154052/https://docs.polygon.technology/pos/concepts/transactions/eip-1559.md",
+   "date": "2026-12-03"
+  },
+  "https://docs.qubic.org/learn/tokenomics": {
+   "snapshot": "https://web.archive.org/web/20261203174707/https://docs.qubic.org/learn/tokenomics",
+   "date": "2026-12-03"
+  },
+  "https://docs.qubic.org/overview/consensus": {
+   "snapshot": "https://web.archive.org/web/20261229174926/https://docs.qubic.org/overview/consensus",
+   "date": "2026-12-29"
   },
   "https://docs.retium.org/whitepaper": {
    "snapshot": "https://web.archive.org/web/20261204115009/https://docs.retium.org/whitepaper",
@@ -1336,10 +1484,13 @@
   "https://docs.decred.org/advanced/issuance/": "2026-12-30",
   "https://docs.iceroot.com/network/status/#announcements": "2026-12-29",
   "https://docs.kaia.io/llms.txt": "2026-12-09",
+  "https://docs.memecore.com/memecore/token/usdm.md": "2026-12-31",
+  "https://docs.minaprotocol.com/llms-full.txt": "2026-12-31",
   "https://docs.minima.global/docs/run-a-node/minima-core": "2026-12-27",
   "https://docs.monad.xyz": "2026-12-09",
   "https://docs.monad.xyz/developer-essentials/post-quantum": "2026-12-27",
   "https://docs.plasma.to/docs/plasma-chain/overview/chain-overview": "2026-12-23",
+  "https://docs.qanplatform.com/testnet/validation": "2026-12-31",
   "https://docs.retium.org/developers/changelog": "2026-12-27",
   "https://docs.stable.xyz/en/reference/mainnet-information": "2026-12-09",
   "https://docs.stable.xyz/en/reference/tokenomics": "2026-12-09",
