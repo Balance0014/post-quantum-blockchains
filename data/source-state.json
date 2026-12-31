@@ -31,6 +31,7 @@
   "https://github.com/MystenLabs/sui/pull/28980": "merged|ready|Add CLI commands to make and register an Ed25519 + FN-DSA-512 worker key",
   "https://github.com/MystenLabs/sui/pull/28993": "merged|ready|Register validator post-quantum keys at genesis and sign consensus blocks with FN-DSA-512 on devnet",
   "https://github.com/OpenZeppelin/cairo-contracts/pull/1801": "merged|ready|docs(presets): note that the Falcon key persists across upgrades (Zellic 3.3)",
+  "https://github.com/OpenZeppelin/cairo-contracts/releases/tag/v4.1.0": "2026-12-30T15:48:43Z|published|release|v4.1.0",
   "https://github.com/OpenZeppelin/cairo-contracts/releases/tag/v4.1.0-rc.0": "2026-11-16T20:30:29Z|published|pre-release|v4.1.0-rc.0",
   "https://github.com/Qbit-Org/qbit/releases/tag/v0.1.0-testnet4": "2026-06-18T16:23:06Z|published|release|v0.1.0-testnet4",
   "https://github.com/Qbit-Org/qbit/releases/tag/v1.0.0": "2026-07-16T00:31:52Z|published|release|v1.0.0",
@@ -48,6 +49,7 @@
   "https://github.com/RaoFoundation/subtensor/pull/3607": "open|ready|Upgrade PQ migration proofs to RISC Zero 3.2",
   "https://github.com/RaoFoundation/subtensor/releases/tag/v488": "2026-11-05T21:07:55Z|published|release|Runtime 488",
   "https://github.com/ScottDog-dev/falcon-pl-releases/releases/tag/v2.9.63": "2026-10-09T23:53:45Z|published|release|v2.9.63",
+  "https://github.com/SilasEigen/neb-wallet-android/releases/tag/v0.2.0": "2026-12-30T18:06:36Z|published|release|NEB Wallet for Android 0.2.0",
   "https://github.com/SilasEigen/neb-wallet-desktop/releases/tag/v0.2.0": "2026-12-11T14:55:14Z|published|release|NEB desktop wallet 0.2.0",
   "https://github.com/SilasEigen/neb/releases/tag/v1.2.0": "2026-12-11T10:48:20Z|published|release|NEB 1.2.0, network upgrade at block 41940",
   "https://github.com/Splendor-Protocol/splendor-quantum-blockchain/releases/tag/v1.5.0": "2026-12-04T10:12:50Z|published|release|v1.5.0",
@@ -221,6 +223,7 @@
   "https://github.com/filecoin-project/FIPs/pull/1339": "open|ready|f5 pq addresses",
   "https://github.com/firedancer-io/firedancer/pull/13189": "merged|ready|tls: X25519MLKEM768 support",
   "https://github.com/firedancer-io/firedancer/pull/13202": "open|ready|firedancer: txn v2 + typed transaction signers",
+  "https://github.com/firoorg/firo/pull/2064": "open|ready|Add ML-DSA-65 library for securing new spork mechanism",
   "https://github.com/hiero-ledger/hiero-cryptography/pull/820": "merged|ready|feat: mldsa-native",
   "https://github.com/hiero-ledger/hiero-cryptography/releases/tag/v3.30.0": "2026-12-22T17:54:18Z|published|release|v3.30.0",
   "https://github.com/hiero-ledger/hiero-improvement-proposals/pull/1594": "open|ready|HIP-1594: Post-Quantum Keys for Accounts, Tokens and Topics",
@@ -287,7 +290,7 @@
   "https://github.com/neo-project/neo/pull/4929": "merged|ready|Add post-quantum signature verification to CryptoLib",
   "https://github.com/neo-project/neo/pull/4950": "merged|ready|Widen script and storage limits for post-quantum keys and signatures",
   "https://github.com/neo-project/neo/pull/5000": "open|ready|Add native SmartAccount with two-script verification at Iara",
-  "https://github.com/neo-project/proposals/pull/251": "open|draft|Draft NEP: Post-Quantum Signature Algorithms for Neo N3",
+  "https://github.com/neo-project/proposals/pull/251": "closed|ready|Draft NEP: Post-Quantum Signature Algorithms for Neo N3",
   "https://github.com/neptuneprivacy/xnt-core/releases/tag/v0.2.0": "2026-01-21T18:53:34Z|published|release|xnt-core-cli 0.2.0 - Security hotfix and Triton upgrade",
   "https://github.com/neptuneprivacy/xnt-core/releases/tag/v0.3.0": "2026-10-23T21:13:27Z|published|release|v0.3.0 - Mandatory upgrade prior to block 97000",
   "https://github.com/nervosnetwork/ckb-cli/pull/699": "open|ready|feat: add quantum resistant lock script",
@@ -418,7 +421,6 @@
   "https://flarescan.com/": "2026-12-29",
   "https://gatechain.io/docs/GateLayer/Introduction/": "2026-12-31",
   "https://iotexscan.io/": "2026-12-24",
-  "https://leviathandev.neptune.io/docs/build/clients/rust-client/cli/": "2026-12-31",
   "https://monadscan.com/": "2026-12-17",
   "https://noidexplorer.org/": "2026-12-31",
   "https://plasmascan.to/": "2026-12-17",
@@ -427,7 +429,6 @@
   "https://scan.cellframe.net/": "2026-12-25",
   "https://stablescan.xyz/": "2026-12-17",
   "https://tronscan.org/": "2026-12-17",
-  "https://voyager.online/": "2026-12-31",
   "https://www.oklink.com/x-layer": "2026-12-17"
  }
 }
