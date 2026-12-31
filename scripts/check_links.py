@@ -391,6 +391,9 @@ def fetch(url):
 # refused connections at web.archive.org) is not a broken link. Only these get the second round; a 404, a certificate or
 # DNS error is judged at once, and a link that fails the same way twice is still broken.
 RECHECK_WAIT = 45
+# 12-31: the second and third round had no end of their own: one site held them until the step's 40 minutes were up, and no link was reported at all.
+# 28 + 2 x (45 s + 3 min) stays under those 40 minutes (tests/test_check_links_retry.py)
+RECHECK_LIMIT = 3 * 60
 RECHECK_ROUNDS = 2  # a one-off timeout is asked up to twice more before it is judged (12-22: a red main for one pqch.org timeout)
 
 
@@ -402,7 +405,19 @@ def is_transient(status, note):
     return status == 0 and (any(t in n for t in TRANSIENT) or note.startswith(('TimeoutError', 'timeout')))
 
 
-def recheck_timeouts(results, fetch_one=None, wait=RECHECK_WAIT, rounds=RECHECK_ROUNDS):
+def ask(urls, fetch_one, workers, limit):
+    """{url: answer} of what answered within limit seconds; the threads that still wait are left behind (os._exit at the end of the run)."""
+    pool = ThreadPoolExecutor(max_workers=workers)
+    jobs = {pool.submit(fetch_one, u): u for u in urls}
+    done, late = wait_for(jobs, timeout=limit)
+    pool.shutdown(wait=False, cancel_futures=True)
+    begun = [jobs[j] for j in late if not j.cancelled()]
+    if begun:
+        print(f'time was up after {limit} s; still waiting for: ' + ', '.join(sorted(begun)[:20]), flush=True)
+    return {jobs[j]: j.result() for j in done}
+
+
+def recheck_timeouts(results, fetch_one=None, wait=RECHECK_WAIT, rounds=RECHECK_ROUNDS, limit=None):
     """Ask the links whose answer was a timeout or a refused or reset connection again, up to `rounds` more times, after wait seconds
     each; a link that answers stops being asked. Returns the URLs asked again (at least once). A 404 or a certificate error is
     never asked again."""
@@ -412,8 +427,7 @@ def recheck_timeouts(results, fetch_one=None, wait=RECHECK_WAIT, rounds=RECHECK_
         if not again:
             break
         time.sleep(wait)
-        with ThreadPoolExecutor(max_workers=8) as pool:
-            results.update(zip(again, pool.map(fetch_one or fetch, again)))
+        results.update(ask(again, fetch_one or fetch, 8, RECHECK_LIMIT if limit is None else limit))  # no answer in time: the first answer stays
         asked += [u for u in again if u not in asked]
     return asked
 
@@ -423,15 +437,11 @@ SEEN_DAYS = 14
 
 # 12-30: one site kept a connection open and sent next to nothing; the 20 s limit starts again with every byte, so the whole run stood still
 # for over two hours. What has no answer when the time is up is listed as not judged; the others keep their answer.
-LIMIT = 30 * 60
+LIMIT = 28 * 60
 
 
 def fetch_all(links, fetch_one=None, limit=None):
-    pool = ThreadPoolExecutor(max_workers=16)
-    jobs = {pool.submit(fetch_one or fetch, u): u for u in links}
-    done, _ = wait_for(jobs, timeout=LIMIT if limit is None else limit)
-    pool.shutdown(wait=False, cancel_futures=True)
-    got = {jobs[j]: j.result() for j in done}
+    got = ask(links, fetch_one or fetch, 16, LIMIT if limit is None else limit)
     return {u: got.get(u, (0, 'no answer when the run\'s time was up')) for u in links}
 
 
