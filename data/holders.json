@@ -3449,8 +3449,8 @@
    "zh": "EVM 式账户，用传统的椭圆曲线签名。"
   },
   "signal": {
-   "en": "The migration plan and technical report Theta aims to publish in the first half of 2027.",
-   "zh": "Theta 打算 2027 年上半年公布的迁移计划和技术报告。"
+   "en": "The migration plan and technical report Theta aims for in the first half of 2027.",
+   "zh": "Theta 打算 2027 年上半年做出的迁移计划和技术报告。"
   },
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
@@ -3458,8 +3458,8 @@
   },
   "stage": 1,
   "answer": {
-   "en": "Accounts use elliptic-curve signatures; Theta aims to publish a post-quantum plan in the first half of 2027.",
-   "zh": "账户用椭圆曲线签名；Theta 的目标是 2027 年上半年公布抗量子计划。"
+   "en": "Accounts use elliptic-curve signatures; Theta aims to set a post-quantum plan in the first half of 2027.",
+   "zh": "账户用椭圆曲线签名；Theta 的目标是 2027 年上半年定出抗量子计划。"
   },
   "signs": {
    "en": "ECDSA (secp256k1)",
@@ -3878,17 +3878,17 @@
    "zh": "主网上目前无法使用抗量子签名；ADI 账户是 EVM 账户，用 ECDSA 签名。"
   },
   "signal": {
-   "en": "Watch for a post-quantum PR in ADI-Foundation-Labs, or a roadmap on ADI's own site or docs.",
-   "zh": "关注 ADI-Foundation-Labs 里的抗量子 PR，或 ADI 官网、文档上的路线图。"
+   "en": "A named scheme, a date or public code from ADI Chain.",
+   "zh": "ADI Chain 说出用哪种签名、哪天上线，或公开代码。"
   },
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
    "zh": "主网上尚无可切换的抗量子方案，目前没有可做的抗量子操作。"
   },
-  "stage": 0,
+  "stage": 1,
   "answer": {
-   "en": "Accounts are signed with ECDSA. We found no post-quantum plan for the chain itself.",
-   "zh": "账户用 ECDSA 签名，没找到针对这条链本身的抗量子计划。"
+   "en": "Accounts are signed with ECDSA. Post-quantum signatures are planned; no date is given.",
+   "zh": "账户用 ECDSA 签名；抗量子签名在计划中，没有日期。"
   },
   "signs": {
    "en": "ECDSA",
