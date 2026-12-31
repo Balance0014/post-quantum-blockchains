@@ -2534,7 +2534,7 @@ const openFold = (t, a) => { const d = t && (t.matches("section.dsec") ? t.query
 /* 0.7.63: a phone's row of a long table opens under itself (renderProse, `fold`); an address that names a row opens it */
 const foldRow = (tr, on) => { if (tr && !tr.closest(".tb-fold")) { const b = tr.querySelector(".tb-x"); b.setAttribute("aria-expanded", tr.classList.toggle("on", on == null ? undefined : on)); return; } while (tr && tr.classList.contains("tb-c")) tr = tr.previousElementSibling; const b = tr && tr.querySelector(".tb-x"); if (!b) return; if (on == null) on = !tr.classList.contains("on"); b.setAttribute("aria-expanded", on); do { tr.classList.toggle("on", on); tr = tr.nextElementSibling; } while (tr && tr.classList.contains("tb-c")); };
 if (!PRE) {
-  const to = () => { const t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t && t.closest(".tb-fold")) foldRow(t.closest("tr"), true); };
+  const to = () => { const t = location.hash.length > 1 && document.getElementById(decHash(location.hash.slice(1))); if (t && t.closest(".tb-fold")) foldRow(t.closest("tr"), true); };
   document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest(".tb-x"); if (b) foldRow(b.closest("tr,.dz-fo")); });
   addEventListener("hashchange", to); addEventListener("DOMContentLoaded", to);
 }
