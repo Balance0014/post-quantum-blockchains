@@ -193,3 +193,25 @@ test('axe finds nothing on one page of each kind', async ({ page, u }, info) => 
   }
   expect(bad, 'axe violations').toEqual([]);
 });
+
+// 0.7.67: the page of one coin was looked at for all of them, and on 91 of 146 two sources of one line lay over each other
+test('on every chain page a link is big enough and clear of the next one, also in what opens', async ({ page, u }, info) => {
+  test.skip(!['en-desktop', 'zh-phone'].includes(info.project.name), 'one run on a desktop, one on a phone');
+  test.setTimeout(400_000);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript({ path: require.resolve('axe-core/axe.min.js') });
+  await page.goto(u('chains/bitcoin/'));
+  const ids = await page.evaluate(async (at) => (await (await fetch(at)).json()).chains.map((c) => c.id), '/post-quantum-blockchains/data/chains.json');
+  expect(ids.length).toBeGreaterThan(100);
+  const bad = [];
+  for (const id of ids) {
+    await page.goto(u(`chains/${id}/`));
+    const found = await page.evaluate(async () => {
+      document.querySelectorAll('details').forEach((d) => { d.open = true; }); window.scrollTo(0, 0);
+      const r = await window.axe.run(document.querySelector('main'), { preload: false, resultTypes: ['violations'], runOnly: { type: 'rule', values: ['target-size'] }, rules: { 'target-size': { enabled: true } } });
+      return r.violations.flatMap((v) => v.nodes.map((n) => n.target.join(' ')));
+    });
+    for (const f of found) bad.push(`${id}: ${f}`);
+  }
+  expect(bad).toEqual([]);
+});

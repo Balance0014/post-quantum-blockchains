@@ -46,7 +46,6 @@
  "row | ha-sig | Validators": "Validators sign with another scheme than holders do.",
  "row | ha-sig | Where it works": "The signature works in some wallets or contracts only, not everywhere.",
  "row | ha-sig | Which coin": "Several coins carry this name; says which one is meant.",
- "small heading | d-ev | Basics": "Sources of the facts under Basics, where there are any.",
  "small heading | d-ev | Claims we could not verify": "The project says things that no source shows; they are kept apart.",
  "small heading | d-ev | No post-quantum plan from the team in any of these places": "Chains with nothing public: the places a reader can look at too.",
  "small heading | d-ev | Other sources": "Links that belong to the chain but to no single sentence.",
@@ -58,7 +57,7 @@
  "small heading | d-prog | No date found": "An event is known but its day is not; it stands apart from the dated ones.",
  "small heading | d-prog | Posts by the team and researchers": "People with a known role in the chain posted about quantum.",
  "small heading | d-prog | Proposals closed without being merged": "A proposal was closed; without the line it would look still open.",
- "button | d-x | All N days": "Only where there is a chart: every day counted so far, not the last 7 alone.",
+ "button | d-x | Since N Dec": "Only where there is a chart: every day counted so far, not the last 7 alone.",
  "button | d-x | N days": "Only where there is a chart, and only the lengths it has days for.",
  "heading | d-x | Talk on X that mentions it": "QuantumCoin only: \"quantum\" is in its name, so posts about it and quantum cannot be told apart; the count is of all posts that name it.",
  "row | ha-sig | Testnet, not verified": "Only where the project says so and we have not seen a signature there; one we have seen is stage 3 and reads \"Testnet\"."
