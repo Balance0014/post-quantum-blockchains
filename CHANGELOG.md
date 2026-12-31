@@ -2,6 +2,21 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.64 — December 31, 2026
+
+The search says "none" first and offers a way out, charts reach back to the first day counted, and every chain is measured by one standard. No chain's stage changes.
+
+- Updates and Attention: each condition of a search is a tag that comes off with one press. When nothing fits, that is said first, with the nearest day there is one and a button that takes the condition away. `strk 2026.1`, `12.29` and `2026` are dates, and a word that is half typed is no "not found".
+- Attention: how many people talk about a coin, and what its project said, stand in two frames.
+- Posts on X: the chart of a chain goes back 7, 30 or 90 days, or to the first day counted. The choice is in the address.
+- The table: a coin's name with more words after it names the coin and leads to its updates.
+- Phones: on Topics a picture and its words share a frame, and headings stand nearer to what they head than to what came before.
+- One standard: no program gives one chain a fixed place in lists and pictures any more, any chain may list posts, and accounts of the same kind have the same label (Monero, Solana). A signature on a testnet that we have not checked says so (Canton Network, QANplatform, Asentum, Retium).
+- QuantumCoin: its count on X is of all posts that name it, and the heading says that.
+- Pending listing: posts on X are counted from the day a project is on the watchlist and shown, with the whole run, from the day it is listed.
+- Data: `x_community_7d` is gone from chains.json (one chain had it); every chain's counts are in data/attention/x_community.json.
+- A new test stops a release when chains differ in what is counted, labelled or sourced and no reason is written down.
+
 ## 0.7.63 — December 31, 2026
 
 Seven long pages read well on a phone, and every block stands under the heading it belongs to. No chain's stage changes.
