@@ -3032,7 +3032,7 @@ function goalsChart() {
     const card = cardAttr({ ci: g.id, t: name(c), d: when, evh: L("gz_evh"), ev: [{ t: T(g), w: T(g.by), url: g.url }] });
     return `<a class="goal-d${g.due === "mainnet" ? "" : " pre"}" href="${chainURL(c.id)}" aria-label="${esc(label)}"${card}>${chainIcon(c, 16)}</a>`;
   };
-  return `<div class="goal"><div class="goal-p">${cols.map((c, i) => `<div class="goal-c${c.y === D.ahead.nist ? " nist" : c.q === "" ? " past" : ""}" style="flex-grow:${nOf(c)}"><div class="goal-s" style="--n:${nOf(c)}">${c.g.map(mark).join("")}</div><span class="goal-x">${c.q ? `Q${c.q}` : c.y}${c.q && (c.q === 1 || i === cols.findIndex((x) => x.q)) ? `<small>${c.y}</small>` : ""}</span></div>`).join("")}<span class="goal-n">${esc(L("gz_nist")(D.ahead.nist))}</span></div></div>`;
+  return `<div class="goal"><div class="goal-p">${cols.map((c, i) => `<div class="goal-c${c.y === D.ahead.nist && (cols[i + 1] || {}).y !== c.y /* the year after this one has four columns: the line stands at its end */ ? " nist" : c.q === "" ? " past" : ""}" style="flex-grow:${nOf(c)}"><div class="goal-s" style="--n:${nOf(c)}">${c.g.map(mark).join("")}</div><span class="goal-x">${c.q ? `Q${c.q}` : c.y}${c.q && (c.q === 1 || i === cols.findIndex((x) => x.q)) ? `<small>${c.y}</small>` : ""}</span></div>`).join("")}<span class="goal-n">${esc(L("gz_nist")(D.ahead.nist))}</span></div></div>`;
 }
 const GOAL_N = 8;
 function goalsList() {
