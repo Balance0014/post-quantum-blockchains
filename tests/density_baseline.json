@@ -2425,7 +2425,7 @@
   "ext_links": 50,
   "long": 12,
   "over": 2,
-  "phrases": 1,
+  "phrases": 2,
   "repeated": 0,
   "src_alone": 2
  },
@@ -2513,7 +2513,7 @@
  "en /chains/firo/": {
   "chips_card": 0,
   "ext_links": 16,
-  "long": 8,
+  "long": 9,
   "over": 0,
   "phrases": 1,
   "repeated": 0,
@@ -3800,7 +3800,7 @@
  "en /chains/q-bitx/": {
   "chips_card": 0,
   "ext_links": 29,
-  "long": 7,
+  "long": 8,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -3934,7 +3934,7 @@
  },
  "en /chains/qtcchain/": {
   "chips_card": 0,
-  "ext_links": 26,
+  "ext_links": 27,
   "long": 5,
   "over": 0,
   "phrases": 1,
@@ -4466,7 +4466,7 @@
  "en /chains/sui/": {
   "chips_card": 0,
   "ext_links": 42,
-  "long": 9,
+  "long": 10,
   "over": 1,
   "phrases": 1,
   "repeated": 0,
@@ -4610,8 +4610,8 @@
  "en /chains/thorchain/": {
   "chips_card": 0,
   "ext_links": 26,
-  "long": 5,
-  "over": 0,
+  "long": 6,
+  "over": 1,
   "phrases": 2,
   "repeated": 1,
   "src_alone": 4
@@ -4693,7 +4693,7 @@
   "ext_links": 33,
   "long": 12,
   "over": 1,
-  "phrases": 2,
+  "phrases": 3,
   "repeated": 0,
   "src_alone": 2
  },
@@ -11197,8 +11197,8 @@
  },
  "en /official/": {
   "chips_card": 0,
-  "ext_links": 76,
-  "long": 97,
+  "ext_links": 77,
+  "long": 99,
   "over": 2,
   "phrases": 61,
   "repeated": 5,
@@ -12955,7 +12955,7 @@
   "ext_links": 50,
   "long": 15,
   "over": 1,
-  "phrases": 7,
+  "phrases": 10,
   "repeated": 0,
   "src_alone": 2
  },
@@ -13043,7 +13043,7 @@
  "zh /chains/firo/": {
   "chips_card": 0,
   "ext_links": 16,
-  "long": 6,
+  "long": 7,
   "over": 0,
   "phrases": 4,
   "repeated": 0,
@@ -13252,7 +13252,7 @@
   "ext_links": 23,
   "long": 7,
   "over": 0,
-  "phrases": 7,
+  "phrases": 8,
   "repeated": 0,
   "src_alone": 2
  },
@@ -14330,7 +14330,7 @@
  "zh /chains/q-bitx/": {
   "chips_card": 0,
   "ext_links": 32,
-  "long": 6,
+  "long": 7,
   "over": 0,
   "phrases": 1,
   "repeated": 0,
@@ -14464,7 +14464,7 @@
  },
  "zh /chains/qtcchain/": {
   "chips_card": 0,
-  "ext_links": 26,
+  "ext_links": 27,
   "long": 6,
   "over": 0,
   "phrases": 2,
@@ -14944,7 +14944,7 @@
   "ext_links": 47,
   "long": 11,
   "over": 1,
-  "phrases": 5,
+  "phrases": 7,
   "repeated": 0,
   "src_alone": 2
  },
@@ -14996,7 +14996,7 @@
  "zh /chains/sui/": {
   "chips_card": 0,
   "ext_links": 42,
-  "long": 11,
+  "long": 12,
   "over": 0,
   "phrases": 6,
   "repeated": 0,
@@ -15141,8 +15141,8 @@
   "chips_card": 0,
   "ext_links": 26,
   "long": 6,
-  "over": 0,
-  "phrases": 5,
+  "over": 1,
+  "phrases": 6,
   "repeated": 0,
   "src_alone": 4
  },
@@ -21727,8 +21727,8 @@
  },
  "zh /official/": {
   "chips_card": 0,
-  "ext_links": 76,
-  "long": 122,
+  "ext_links": 77,
+  "long": 126,
   "over": 3,
   "phrases": 50,
   "repeated": 7,
@@ -21748,7 +21748,7 @@
   "ext_links": 14,
   "long": 4,
   "over": 1,
-  "phrases": 6,
+  "phrases": 7,
   "repeated": 2,
   "src_alone": 0
  },
