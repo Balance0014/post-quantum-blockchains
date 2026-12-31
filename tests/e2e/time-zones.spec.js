@@ -4,7 +4,7 @@
 // also counted in UTC (the "N years to 2032" line on /official/ used the browser's local year in the script until 12-17; the page itself never re-ran it).
 // The browser's clock is fixed with page.clock, so nothing here depends on how long a machine takes.
 const base = require('@playwright/test');
-const { test, expect, ORIGIN } = require('./helpers');
+const { NO_FADE, test, expect, ORIGIN } = require('./helpers');
 
 const PAGES = ['', 'changes/', 'milestones/', 'attention/', 'official/', 'chains/bitcoin/'];
 // a local wall-clock moment as an instant: Date.UTC for the wall clock minus the zone's offset on that day (no daylight change on these days)
@@ -28,7 +28,7 @@ async function text(browser, o, tz, at, path) {
   await ctx.route(/\/assets\/fonts\//, (r) => r.abort());
   const page = await ctx.newPage();
   const errors = [];
-  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('pageerror', (e) => { if (!NO_FADE.test(e.message)) errors.push(e.message); });
   await page.clock.setFixedTime(at);
   await page.goto(ORIGIN + '/post-quantum-blockchains/' + path);
   await page.locator('html:not([data-app="wait"])').waitFor({ state: 'attached', timeout: 30000 });

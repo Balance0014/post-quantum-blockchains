@@ -106,6 +106,7 @@ test.describe('Theme: the chosen one is kept, with no flash of the other', () =>
     const shows = async (what) => {
       await expect(page.locator('html'), what).toHaveAttribute('data-theme', 'light');
       const seen = await page.evaluate(() => ({ themes: window.__themes, bg: window.__bg }));
+      if (seen.themes[0] === null) seen.themes.shift(); // the bare page before its first line has run (Firefox 162 lets the test in that early); the colours below say what was painted
       expect(seen.themes.filter((t) => t !== 'light'), `${what}: the dark theme showed while loading`).toEqual([]);
       expect(seen.bg.filter((b) => b && !/light/.test(b)), `${what}: the page was dark at a first frame`).toEqual([]);
     };

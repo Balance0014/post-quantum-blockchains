@@ -3,6 +3,7 @@
 // answers. Opening a chain while offline gives the worker's small page with "Try again" and "Home" (never the browser's dinosaur); when the connection is
 // back, "Try again" loads the page and the first page works as before.
 const { expect } = require('@playwright/test');
+const { NO_FADE } = require('./helpers');
 const { test, BASE } = require('./proxy');
 
 test.use({ serviceWorkers: 'allow' });
@@ -14,7 +15,7 @@ test.describe('Offline', () => {
 
   // a script error the reader would not see but a press that does nothing: caught as an error of the page
   const watch = (page) => { const e = []; // (a chain's logo that was never loaded fails to load offline: WebKit reports that as an error of the page; it is the picture missing, not a fault)
-  page.on('pageerror', (x) => { if (!/assets\/icons\//.test(x.stack || x.message)) e.push(x.message); }); return e; };
+  page.on('pageerror', (x) => { if (!NO_FADE.test(x.message) && !/assets\/icons\//.test(x.stack || x.message)) e.push(x.message); }); return e; };
 
   test('home: filters, search and share work offline; a chain opened offline shows the way on; back online everything loads', async ({ page, context, site, u, lang, browserName }) => {
     const errors = watch(page);

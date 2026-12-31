@@ -6,6 +6,7 @@
 // the old release and this one the new (run once by hand before a release: python3 scripts/build_site.py --out <dir>/post-quantum-blockchains
 // from an older checkout, python3 scripts/serve_site.py <dir> <port>).
 const { expect } = require('@playwright/test');
+const { NO_FADE } = require('./helpers');
 const { test, BASE } = require('./proxy');
 
 test.use({ serviceWorkers: 'allow' });
@@ -52,7 +53,7 @@ for (const mode of MODES) {
 
     test(`lazy file, link, Back and reload: nothing breaks, one reload shows the new version`, async ({ page, site, u }) => {
       const errors = [];
-      page.on('pageerror', (e) => { if (!leftFont(e.message)) errors.push(`script error: ${e.message}`); });
+      page.on('pageerror', (e) => { if (!leftFont(e.message) && !NO_FADE.test(e.message)) errors.push(`script error: ${e.message}`); });
       page.on('console', (m) => { if (m.type() === 'error' && ours(m.text()) && !/status of 404|Failed to load resource/.test(m.text())) errors.push(`console: ${m.text()}`); });
       page.on('response', (r) => { if (r.url().startsWith(site.origin) && r.status() >= 400 && ours(r.url()) && r.request().resourceType() !== 'document') errors.push(`${r.status()} ${r.url()}`); });
       const rel = await setup(site, u, mode);
@@ -111,7 +112,7 @@ for (const mode of MODES) {
     test(`the old page's script arrives after the release: the page still comes up`, async ({ page, site, u }) => {
       // the page's HTML is the old one; app.js is asked for after the first paint and the release lands before it arrives
       const errors = [];
-      page.on('pageerror', (e) => { if (!leftFont(e.message)) errors.push(`script error: ${e.message}`); });
+      page.on('pageerror', (e) => { if (!leftFont(e.message) && !NO_FADE.test(e.message)) errors.push(`script error: ${e.message}`); });
       page.on('console', (m) => { if (m.type() === 'error' && ours(m.text()) && !/status of 404|Failed to load resource/.test(m.text())) errors.push(`console: ${m.text()}`); });
       const rel = await setup(site, u, mode);
       site.rules.delay.push({ match: 'assets/app.js', ms: 2500 });

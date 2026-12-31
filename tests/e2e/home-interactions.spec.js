@@ -1,4 +1,4 @@
-const { test, expect, onPageClock, settle } = require('./helpers');
+const { test, expect, onPageClock, settle, pressAt } = require('./helpers');
 
 const frames = (page) => page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
 
@@ -18,7 +18,7 @@ test('language switch keeps the same filtered row within half its height', async
   await place();
   const before = await at.boundingBox();
   expect(before.y).toBeGreaterThan(0);
-  await page.locator('#lang').click();
+  await pressAt(page, '#lang');
   await page.waitForURL((url) => url.pathname.endsWith(lang === 'en' ? '/zh/' : '/post-quantum-blockchains/'));
   expect(new URLSearchParams(new URL(page.url()).hash.slice(8)).get('stage')).toBe('0');
   await expect(page.locator('#showall button')).toHaveAttribute('aria-expanded', 'true');

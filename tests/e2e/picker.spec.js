@@ -178,7 +178,7 @@ test.describe('Phones: labels and placeholders that fit', () => {
     const r = await page.locator('#q').evaluate((i) => {
       const c = document.createElement('canvas').getContext('2d'), cs = getComputedStyle(i);
       c.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-      return { text: c.measureText(i.placeholder).width, room: i.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), ph: i.placeholder };
+      return { text: c.measureText(i.placeholder).width, room: i.offsetWidth - parseFloat(cs.borderLeftWidth) - parseFloat(cs.borderRightWidth) - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), ph: i.placeholder };
     });
     expect(r.text, `"${r.ph}" fits in ${r.room}px`).toBeLessThanOrEqual(r.room);
   });

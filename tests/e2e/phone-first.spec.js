@@ -55,7 +55,7 @@ test.describe('Enlarged to 150% on a phone', () => {
       await page.setViewportSize({ width, height: 560 });
       await page.goto(u(''));
       const got = () => page.evaluate(() => { const i = document.querySelector('#check-q'), s = getComputedStyle(i), c = document.createElement('canvas').getContext('2d'); c.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
-        return { hint: i.placeholder, over: c.measureText(i.placeholder).width - (i.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight)),
+        return { hint: i.placeholder, over: c.measureText(i.placeholder).width - (i.offsetWidth - parseFloat(s.borderLeftWidth) - parseFloat(s.borderRightWidth) - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight)),
           heads: [...document.querySelectorAll('#chartsb .fig-t')].filter((e) => e.getClientRects().length).map((e) => { const h = e.querySelector('h2,h3').getBoundingClientRect(), w = e.getBoundingClientRect(); return h.width / w.width; }) }; });
       await expect.poll(async () => (await got()).over, { message: 'the hint fits its field' }).toBeLessThanOrEqual(0);
       const g = await got();

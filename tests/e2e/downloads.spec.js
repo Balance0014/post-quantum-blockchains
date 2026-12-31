@@ -5,7 +5,7 @@
 //    text so it can be copied by hand; either way the reader gets the text.
 // Added after the /attention/ PNG button saved nothing in Chrome (12-03): the saved SVG carried a font list with double
 // quotes inside a style attribute, so it was not valid XML and the PNG step failed without an error.
-const { test, expect } = require('./helpers');
+const { NO_FADE, test, expect } = require('./helpers');
 const fs = require('fs');
 
 const PAGES = ['attention/', '', 'milestones/', 'data/', 'changes/', 'chains/bitcoin/'];
@@ -184,7 +184,7 @@ test.describe('On an iPhone a picture goes to the share sheet, from the press it
     expect(sent[0][1], 'asked for in the press itself, not after a wait').toBe(true); expect(sent[0][2], 'the picture alone').toBe(''); expect(down, 'and nothing was downloaded').toBe(0);
   });
   for (const [how, falls] of [['AbortError', false], ['NotAllowedError', true], ['no files', true]]) test(`The sheet ${how === 'AbortError' ? 'closed again: nothing more happens' : `cannot be used (${how}): the picture is downloaded as before`}`, async ({ page, u }) => {
-    const errs = []; page.on('pageerror', (e) => errs.push(e.message)); let down = 0; page.on('download', () => { down++; });
+    const errs = []; page.on('pageerror', (e) => { if (!NO_FADE.test(e.message)) errs.push(e.message); }); let down = 0; page.on('download', () => { down++; });
     for (const place of [PLACES[0], PLACES[4], PLACES[5], PLACES[7]]) { down = 0; const b = await at(page, u, place, how); await b.click(); await page.waitForTimeout(900); expect(down, place[0]).toBe(falls ? 1 : 0); }
     expect(errs).toEqual([]);
   });

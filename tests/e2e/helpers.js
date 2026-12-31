@@ -60,9 +60,9 @@ const test = base.test.extend({
     let leaving = false; page.on('framenavigated', (f) => { if (f === page.mainFrame()) leaving = false; });
     // (0.7.44: and the same words for each font file kept from the page above, whichever port the test serves it on; own-fonts.spec.js keeps the real files)
     // (0.7.45: WebKit answers a request to the page's own store with "Context is stopped" when the reader is already leaving; nobody can catch it, and the page it speaks of is gone)
-    page.on('pageerror', (e) => { if (browserName === 'webkit' && /^(InvalidStateError: )?Context is stopped\.?$/.test(e.message)) return; if (!page.ownFonts && browserName === 'webkit' && /\/assets\/fonts\/[^/]+\.woff2 due to access control checks/.test(e.message)) return; if (!(leaving && browserName === 'webkit' && / due to access control checks/.test(e.message) && e.message.includes(new URL(ORIGIN).host))) errors.push(`script error: ${e.message}`); });
+    page.on('pageerror', (e) => { if (NO_FADE.test(e.message)) return; if (browserName === 'webkit' && /^(InvalidStateError: )?Context is stopped\.?$/.test(e.message)) return; if (!page.ownFonts && browserName === 'webkit' && /\/assets\/fonts\/[^/]+\.woff2 due to access control checks/.test(e.message)) return; if (!(leaving && browserName === 'webkit' && / due to access control checks/.test(e.message) && e.message.includes(new URL(ORIGIN).host))) errors.push(`script error: ${e.message}`); });
     // (Firefox reports a stand-in font download it abandons when a test moves on, and each of the site's font files kept from it above)
-    page.on('console', (m) => { if (m.type() === 'error' && !/status of 404|Failed to load resource|CORS request did not succeed/.test(m.text()) && !(!page.ownFonts && /downloadable font: download failed[^]*\/assets\/fonts\//.test(m.text())) && !(FB && m.text().includes(`${FB_HOST}${FB_DIR}`))) errors.push(`console: ${m.text()}`); });
+    page.on('console', (m) => { if (m.type() === 'error' && !NO_FADE.test(m.text()) && !/status of 404|Failed to load resource|CORS request did not succeed/.test(m.text()) && !(!page.ownFonts && /downloadable font: download failed[^]*\/assets\/fonts\//.test(m.text())) && !(FB && m.text().includes(`${FB_HOST}${FB_DIR}`))) errors.push(`console: ${m.text()}`); });
     page.on('response', (r) => {
       const t = r.request().resourceType();
       if (process.env.E2E_NO_IMAGES && /\/(og|charts|flash|board)\/.*\.(png|svg)$/.test(r.url())) return; // a local build without the images that only the cloud draws
@@ -222,7 +222,11 @@ const SORTS = ':is(#sortdd .dd-list:not([hidden]), .dd-pop.dd-sheet:not([hidden]
 async function pickSort(page, opt) { await page.locator('#sortdd .dd-btn').click(); await page.locator(`${SORTS} [role=option]${opt}`).first().click(); }
 
 // the theme switch: a button of the header, on a phone too (0.7.60)
-async function flipTheme(page) { await page.locator('#theme').click(); }
+/* a press where the button stands: from Playwright 1.66 its own click() first scrolls the page by the height of the top bar, which no reader's press does */
+async function pressAt(page, sel) { const r = await page.locator(sel).boundingBox(); await page.mouse.click(r.x + r.width / 2, r.y + r.height / 2); }
+async function flipTheme(page) { await pressAt(page, '#theme'); }
+/* the words a browser writes when it leaves out the fade between two pages (the tab is hidden, or the next page has none): nothing a reader sees */
+const NO_FADE = /ViewTransition/;
 
 /* long enough for what a press starts, then until every panel has stood where it is for 8 frames in a row (5 s at most): on a busy cloud machine a sheet
    had not begun to slide 300 ms after the press, so "no slide is running" was true too early (27 December). Everything that measures a panel waits with this */
@@ -230,4 +234,4 @@ const settle = async (page) => { await page.waitForTimeout(300); await page.eval
   const end = performance.now() + 5000, at = () => [...document.querySelectorAll('#fsheet, .dd-pop, .dd-top, .menu-pop, .share-pop, .sp-top, #fd-l, main')].map((e) => { const r = e.getBoundingClientRect(); return `${Math.round(r.x)},${Math.round(r.y)},${Math.round(r.height)}`; }).join();
   let was = '', n = 0; const look = () => { const x = at(); n = x === was ? n + 1 : 0; was = x; if (n >= 8 || performance.now() > end) ok(); else requestAnimationFrame(look); }; look(); })); };
 
-module.exports = { onPageClock, settle, SORTS, pickSort, flipTheme, brokenPage, test, expect, ORIGIN, SITE, NO_COPY, builtDir, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks, visibleText, openEverything };
+module.exports = { NO_FADE, pressAt, onPageClock, settle, SORTS, pickSort, flipTheme, brokenPage, test, expect, ORIGIN, SITE, NO_COPY, builtDir, pathOf, tagFocusable, tabThrough, outsideLinks, ownLinks, visibleText, openEverything };
