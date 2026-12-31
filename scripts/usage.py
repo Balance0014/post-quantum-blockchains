@@ -421,9 +421,9 @@ def pearl():
     return scan('pearl', 56313, js(u)['blockbook']['bestHeight'] - 10, 25, read)
 
 
-UNSEEN = ('sui', 'aptos', 'q-bitx', 'btx', 'pearl', 'minima', 'quantumcoin', 'quantaureum', 'verona', 'bittensor')
+UNSEEN = ('sui', 'aptos', 'near', 'q-bitx', 'btx', 'pearl', 'minima', 'quantumcoin', 'quantaureum', 'verona', 'bittensor')
 # How far a number was checked. Fixed words, one per chain, shown with the number.
-TIP = {'midstate': {'en': 'each address is used once', 'zh': '地址用一次就换'}}  # shown under the name in the list, where `how` is not
+TIP = {'midstate': {'en': 'each address is used once', 'zh': '地址用一次就换'}, 'near': {'en': '783 of them use one shared key', 'zh': '其中 783 个共用一把密钥'}}  # shown under the name in the list, where `how` is not
 CHECK = {
     'two': {'en': 'Two sources agree.', 'zh': '两个来源对得上。'},
     'sum': {'en': 'The balances listed add up to the supply.', 'zh': '名单里的余额加起来等于发行量。'},
@@ -464,6 +464,7 @@ C = {  # id: (kind, reader, a page where a reader finds the same number, what is
     'pearl': ('optin', pearl, 'https://blockbook.pearlresearch.ai/block/56313', {'en': 'addresses have signed with XMSS', 'zh': '个地址用 XMSS 签过交易'}, {'en': 'Every payment from a P2MR address since the first with XMSS on 2026-05-19.', 'zh': '从 2026-05-19 第一笔 XMSS 付款起，每一笔从 P2MR 地址付出的都读过。'}, 'chain'),
     'sui': ('optin', None, 'https://www.sui.io/post-quantum', {'en': 'addresses have signed with ML-DSA', 'zh': '个地址用 ML-DSA 签过交易'}, {'en': 'Every transaction since it became possible on 2026-12-09; for the busiest automatic senders only a sample. Counted once a week.', 'zh': '从 2026-12-09 开通起，每一笔交易都读过；发得最多的几个自动程序只抽查。每周数一次。'}, 'chain'),
     'aptos': ('optin', None, 'https://explorer.aptoslabs.com/txn/8597399447?network=mainnet', {'en': 'accounts have signed with SLH-DSA', 'zh': '个账户用 SLH-DSA 签过交易'}, {'en': 'Every transaction since it became possible on 2026-12-21, in the official index of signatures. Counted once a week.', 'zh': '从 2026-12-21 开通起，在官方的签名索引里查过每一笔交易。每周数一次。'}, 'one'),
+    'near': ('optin', None, 'https://docs.near.org/data-infrastructure/big-query', {'en': 'accounts have signed with ML-DSA-65', 'zh': '个账户用 ML-DSA-65 签过交易'}, {'en': "Every transaction since it became possible on 2026-07-20, in Google's public copy of NEAR's data. 783 of the accounts use one shared key, held by the app Intear. Accounts that added a key but never signed with it are left out. Counted once a week.", 'zh': '从 2026-07-20 开通起，在谷歌公开的 NEAR 链上数据里查过每一笔交易。其中 783 个账户共用同一把密钥，是 Intear 这个应用的。只加了密钥、没签过的账户不算。每周数一次。'}, 'one'),
     'q-bitx': ('native', None, 'https://explorer.qbitx.org/', HOLD, {'en': 'Every transaction since the first block read. Counted once a week.', 'zh': '从第一个区块起，每一笔交易都读过。每周数一次。'}, 'chain'),
     'bittensor': ('optin', bittensor, 'https://archive.chain.opentensor.ai', REG, {'en': 'The on-chain registry, at the newest final block.', 'zh': '最新确认区块里的链上登记表。'}, 'chain'),
 }

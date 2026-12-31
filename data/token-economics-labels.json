@@ -132,6 +132,14 @@
   "digibyte": {
    "en": "The README and digibyte.org say supply is capped at 21 billion DGB. The reward schedule in the code adds up to about 22.39 billion, and we found no check that stops it at 21 billion.",
    "zh": "README 和 digibyte.org 说总量上限是 210 亿 DGB。代码里的奖励规则加起来约 223.9 亿，没有找到到 210 亿就停的检查。"
+  },
+  "multiversx": {
+   "en": "MultiversX's documentation gives a maximum theoretical supply of 31,415,926 EGLD; the mainnet settings turn on tail inflation with no end date.",
+   "zh": "MultiversX 文档写理论最大供应量 31,415,926 EGLD；主网设置里开着没有截止日期的尾部增发。"
+  },
+  "tidecoin": {
+   "en": "Tidecoin's README says about 21,000,000 TDC; the reward schedule in its code adds up to about 21.02 million.",
+   "zh": "Tidecoin 的说明文件写约 21,000,000 TDC；按代码里的奖励表加起来约 2,102 万。"
   }
  }
 }

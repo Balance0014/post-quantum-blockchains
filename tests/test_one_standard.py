@@ -62,11 +62,11 @@ class OneStandard(unittest.TestCase):
             self.assertEqual(sorted(ids & set(re.findall(r"""['"]([a-z0-9-]{3,})['"]""", text))), [], p)
 
     def test_a_value_has_a_source_of_its_own(self):
-        """Consensus, issuance, cap and burning: a new value comes with its source. The ones that have none yet are on a list that only gets shorter."""
+        """Consensus, issuance, cap and burning: a new value comes with its source, and "Not verified" with the pages we looked in. The ones that have none yet are on a list that only gets shorter."""
         econ, old = data('data/token-economics.json'), data('tests/no_source_yet.json')
         econ = econ.get('chains', econ)
         for f in ('consensus', 'issuance', 'supply_cap', 'burn'):
-            now = {c['id'] for c in CHAINS if (e := econ.get(c['id'])) and e.get(f) not in (None, '') and not any(x.get('field') == f for x in e.get('evidence') or [])}
+            now = {c['id'] for c in CHAINS if (e := econ.get(c['id'])) and e.get(f) not in (None, '') and not any(x.get('field') == f for x in (e.get('evidence') or []) + (e.get('searched') or [] if e[f] == 'unverified' else []))}
             self.assertEqual(sorted(now - set(old[f])), [], f'{f}: no source')
             self.assertEqual(sorted(set(old[f]) - now), [], f'{f}: has a source now, take it off tests/no_source_yet.json')
 

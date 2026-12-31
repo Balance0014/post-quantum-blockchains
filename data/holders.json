@@ -2950,8 +2950,8 @@
    "zh": "在公开测试网上，账户可以用 ML-DSA-44（tz5）签名：Quantumnet，以及 12 月 18 日起的 Vnet 和 Viennanet，后两个还支持 SLH-DSA（tz6）密钥。主网的 tz5_account_enable 开关是关闭的。"
   },
   "signal": {
-   "en": "Watch the governance vote on Vienna A and Vienna B, the two upgrade proposals of 18 December 2026. The proposal period ends on 31 December 2026.",
-   "zh": "关注治理对 Vienna A 和 Vienna B 的投票，这是 2026-12-18 提交的两个升级提案。提案期到 2026-12-31 结束。"
+   "en": "Watch the governance vote on Vienna B, the upgrade that would bring post-quantum keys to mainnet. This round ends on 14 January 2027.",
+   "zh": "关注治理对 Vienna B 的投票，通过并激活后，主网账户才能用抗量子密钥。这一轮到 2027-01-14 结束。"
   },
   "action": {
    "en": "There is no post-quantum step to take on mainnet now; accounts with post-quantum keys work only on test networks.",

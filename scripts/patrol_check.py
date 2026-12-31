@@ -108,6 +108,10 @@ def check_block(where, reading, probe, previous, started):
     elapsed = max(0.0, (queried - stamp(reading['time_utc'])).total_seconds() / 60)
     require(type(age) in (int, float) and math.isfinite(age) and abs(elapsed - age) <= 0.07,
             where, 'block age disagrees with timestamps')
+    rose = reading.get('rose_from')
+    if rose is not None:
+        require(set(rose) == {'height', 'queried_at_utc'} and natural(rose['height']) and rose['height'] < height and
+                started <= stamp(rose['queried_at_utc']) < queried, where, 'the earlier read does not show that the height rose')
     if previous.get('ok') and previous['source'] == source:
         require(height >= previous['height'], where, f'block height went back from {previous["height"]} to {height}')
 

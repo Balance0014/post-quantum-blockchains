@@ -1,0 +1,218 @@
+{
+ "date": "2026-12-31",
+ "kind": "corrections",
+ "version": "0.7.67",
+ "title": {
+  "en": "Shorter notes on 51 chains; more of the coin data has its source",
+  "zh": "51 条链的「要留意的」改短；更多币的数据补上出处"
+ },
+ "about": "The \"Good to know\" text of 51 chains is at most three sentences now: what the page already said elsewhere is gone, and what stood only there moved to Basics or to how the chain changes signatures. Values about consensus, issuance, supply cap and burning that had no source of their own were looked up again one by one; where no first-hand page settles one, the data say which pages were read. No stage changes. Not written by the patrol.",
+ "chains": [
+  {
+   "chain": "aere-network",
+   "short": {
+    "en": "what is burned, corrected; stage unchanged",
+    "zh": "更正销毁的是什么；阶段不变"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Changed, per the project: the base fee of every transaction is burned, and a contract burns 37.5% of the priority fees a validator sends to it. We had written 37.5% of validator rewards.",
+     "zh": "改（项目称）：每笔交易的基础费全部销毁，验证者送进合约的优先费再销毁 37.5%。原来写成了验证者奖励的 37.5%。"
+    }
+   ]
+  },
+  {
+   "chain": "solana",
+   "short": {
+    "en": "Edgenet was restarted on 23 December; stage unchanged",
+    "zh": "Edgenet 是 12-23 重启；阶段不变"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "Changed: the test cluster Edgenet was restarted on 23 December. The note had said it was created that day; it first started on 17 December.",
+     "zh": "改：测试集群 Edgenet 12-23 是重启。原来写成当天创建，它 12-17 就已启动。"
+    }
+   ]
+  },
+  {
+   "chain": "nexa",
+   "short": {
+    "en": "whether coins are burned: now checked; stage unchanged",
+    "zh": "核实了销毁不销毁；阶段不变"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Changed from not verified to no burn: the node code pays all transaction fees to the miner of the block.",
+     "zh": "从「未核实」改为「不销毁」：节点代码把手续费全部付给出块的矿工。"
+    }
+   ]
+  },
+  {
+   "chain": "nervos-ckb",
+   "short": {
+    "en": "how new coins are issued, corrected; stage unchanged",
+    "zh": "更正发行方式；阶段不变"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Changed: the secondary issuance of 1.344 billion CKB a year runs alongside the base issuance. We had written that it starts afterwards.",
+     "zh": "改：每年 13.44 亿 CKB 的二级发行和基础发行同时进行。原来写成了基础发行结束后才开始。"
+    }
+   ]
+  },
+  {
+   "chain": "lmeow",
+   "short": {
+    "en": "the full block reward starts at block 20,159; stage unchanged",
+    "zh": "全额区块奖励从第 20,159 块起；阶段不变"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added: the reward of 9,999 LMEOW per block is reached at block 20,159, after a slow start.",
+     "zh": "补：每块 9,999 LMEOW 的奖励要到第 20,159 块才给足，之前逐块增加。"
+    }
+   ]
+  },
+  {
+   "chain": "arc",
+   "short": {
+    "en": "how ARC will be issued, corrected; stage unchanged",
+    "zh": "更正 ARC 怎么发行；阶段不变"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Changed: the whitepaper plans new ARC every year, about 2% to 3% at first and falling over time, and states no maximum. We had written that it leaves this to later governance.",
+     "zh": "改：白皮书计划每年增发 ARC，起初约 2% 到 3%，以后逐步下降，没有写上限。原来写成了留给以后的治理决定。"
+    }
+   ]
+  },
+  {
+   "chain": "kcc",
+   "short": {
+    "en": "whether coins are burned, corrected; stage unchanged",
+    "zh": "更正销毁不销毁；阶段不变"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Changed from burns coins to no burn: the chain shares its fees among voters. The burning of KCS is done by the KuCoin exchange with coins it buys back, not by a rule of the chain.",
+     "zh": "从「有销毁」改为「不销毁」：链上的手续费分给投票人。KCS 的销毁是 KuCoin 交易所回购后做的，不是链上的规则。"
+    }
+   ]
+  },
+  {
+   "chain": "stable",
+   "short": {
+    "en": "whether coins are burned: now checked; stage unchanged",
+    "zh": "核实了销毁不销毁；阶段不变"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Changed from not verified to no burn: the documentation says burning the STABLE token is prohibited, and fees are paid in USDT0.",
+     "zh": "从「未核实」改为「不销毁」：文档写明禁止销毁 STABLE，手续费用 USDT0 付。"
+    }
+   ]
+  },
+  {
+   "chain": "syscoin",
+   "short": {
+    "en": "issuance and burning, corrected; stage unchanged",
+    "zh": "更正发行和销毁；阶段不变"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Changed to ongoing issuance with no maximum: NEVM, the smart contract layer, adds 10.55 SYS to every block with no end in the code. We had counted only the base chain, whose subsidy ends.",
+     "zh": "改为「持续增发」、没有上限：智能合约层 NEVM 每个区块另发 10.55 SYS，代码里没有终点。原来只算了底层那条链，它的补贴会停。"
+    },
+    {
+     "field": "data",
+     "en": "Changed from not verified to burns coins: on NEVM the node code destroys the base fee and pays only the tip.",
+     "zh": "从「未核实」改为「有销毁」：NEVM 上节点代码销毁基础费，出块方只拿小费。"
+    }
+   ]
+  },
+  {
+   "chain": "tidecoin",
+   "short": {
+    "en": "total supply is about 21 million; stage unchanged",
+    "zh": "总量约 2,100 万；阶段不变"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Changed: total supply is about 21 million TDC. We had written at most 21 million; the reward schedule adds up to slightly more.",
+     "zh": "改：总量约 2,100 万 TDC。原来写的是「最多」，按奖励表加起来会略多一点。"
+    }
+   ]
+  },
+  {
+   "chain": "qorechain",
+   "short": {
+    "en": "how blocks are made, corrected; stage unchanged",
+    "zh": "更正怎么出块；阶段不变"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Changed: blocks are made by ordinary stake-weighted proof of stake today. The Triple-Pool design we named is not used for that yet.",
+     "zh": "改：现在出块用的是普通的按质押权重的权益证明。我们原来写的三池设计还没用在出块上。"
+    }
+   ]
+  },
+  {
+   "chain": "soon",
+   "short": {
+    "en": "no maximum supply; stage unchanged",
+    "zh": "没有供应上限；阶段不变"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Changed from not verified to no maximum: the tokenomics page states 3% inflation every year.",
+     "zh": "从「未核实」改为「没有上限」：代币经济页写明每年增发 3%。"
+    }
+   ]
+  },
+  {
+   "chain": "tezos",
+   "short": {
+    "en": "Vienna B went to the vote; stage unchanged",
+    "zh": "Vienna B 进入投票；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "New: Vienna B went to the exploration vote on 31 December, which ends on 14 January 2027; Vienna A dropped out.",
+     "zh": "新增 2026-12-31：Vienna B 进入探索投票，到 2027-01-14 结束；Vienna A 出局。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 31 Dec 2026.",
+     "zh": "现为 2026-12-31。"
+    }
+   ]
+  },
+  {
+   "chain": "near",
+   "short": {
+    "en": "1,527 accounts have signed with ML-DSA-65; stage unchanged",
+    "zh": "1,527 个账户用 ML-DSA-65 签过；阶段不变"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "New: 1,527 accounts have signed with ML-DSA-65 on mainnet by 31 December; 783 of them use one shared key.",
+     "zh": "新增：到 12-31，主网上 1,527 个账户用 ML-DSA-65 签过交易；其中 783 个共用一把密钥。"
+    }
+   ]
+  }
+ ]
+}

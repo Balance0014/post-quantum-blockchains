@@ -36,7 +36,7 @@ def watched(chains):
 def says_old(entry):
     """What the page says now: the newest block it has was already past the limit when it was read."""
     b = entry.get('block') or {}
-    return bool(b.get('ok')) and b['age_minutes'] > entry['threshold_min']
+    return bool(b.get('ok')) and patrol.old_block(b, entry['threshold_min'])
 
 
 def read_all(chains, read=patrol.read_probe):
