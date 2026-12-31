@@ -98,7 +98,7 @@ Every chain is in one of three categories, decided by two facts and nothing else
 |---|---|---|
 | **Chains that need upgrading** (`needs_upgrade`) | A mainnet that launched with classical signatures (ECDSA, EdDSA and the like) | 0 to 4; stage 5, marked “Upgrade complete”, once post-quantum signatures become the default for new wallets; the chain stays in this category |
 | **Post-quantum native** (`native`) | A mainnet whose new wallets have used post-quantum signatures by default since its genesis | Always 5 |
-| **Pre-mainnet** (`pre_mainnet`) | No mainnet yet, only a testnet or devnet, designed for post-quantum signatures from the start. Pending listing: on a page of its own, not counted in any total, table or chart | 0 to 3 |
+| **Pre-mainnet** (`pre_mainnet`) | Designed for post-quantum signatures from the start, but none seen on a mainnet yet: only a testnet or devnet, or a mainnet still without them. Pending listing: on a page of its own, not counted in any total, table or chart | 0 to 3 |
 
 The category is worked out from `kind` and `network_status` in `data/chains.json`, not stored; the API carries it as `category`, and the older `group` field stays for existing users.
 

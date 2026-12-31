@@ -15094,7 +15094,7 @@
    "pinyin": [],
    "ticker": "QANX",
    "kind": "native",
-   "network_status": "testnet",
+   "network_status": "mainnet",
    "layer": "L1",
    "projects_id": "qanplatform",
    "stage": 2,

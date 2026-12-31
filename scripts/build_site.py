@@ -964,14 +964,15 @@ CATEGORIES = ('needs_upgrade', 'native', 'pre_mainnet')
 
 
 def category_of(c):
-    if c['network_status'] != 'mainnet':
+    # 0.7.67: a network that calls itself mainnet and is built for post-quantum signatures, but on which none has been seen, is not "native by default" yet (QANplatform)
+    if c['network_status'] != 'mainnet' or (c['kind'] == 'native' and c['stage'] < 5):
         return 'pre_mainnet'
     return 'native' if c['kind'] == 'native' else 'needs_upgrade'
 
 
 def group_of(c, rank):
     """Legacy field kept in the API and CSV for existing users (use category): top, optin, native or early."""
-    if c['network_status'] != 'mainnet':
+    if category_of(c) == 'pre_mainnet':
         return 'early'
     if c['kind'] == 'native':
         return 'native'

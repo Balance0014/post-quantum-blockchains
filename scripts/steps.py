@@ -33,7 +33,7 @@ SET_BY = {'team': {'en': 'set by the team', 'zh': '项目团队定的'}, 'founda
 # what a holder turns it on with, in the order the list page shows them; `wallet3` is a wallet from somebody other than the project
 TOOLS = ('wallet', 'cli', 'sdk', 'wallet3', 'none')
 OLD_COINS = ('in_place', 'new_address', 'both')
-DUE = ('roadmap', 'proposal', 'testnet', 'mainnet', 'default')
+DUE = ('roadmap', 'proposal', 'contracts', 'testnet', 'mainnet', 'default')  # contracts: mainnet contracts will check the signatures, accounts still cannot sign with them (0.7.67: no mainnet opt-in, docs/stages.md)
 DATE = re.compile(r'^(\d{4})(?:-(?:(\d{2})(?:-(\d{2}))?|Q([1-4])|H([12])))?$')
 
 
@@ -60,7 +60,7 @@ def span(d):
 
 
 # 0.7.39: a date for a paper is not a date for a launch (Bitcoin's stood in the row of the testnet step)
-ONLY = {'proposal': {'en': 'not a launch', 'zh': '不是上线'}, 'roadmap': {'en': 'not a launch', 'zh': '不是上线'}}
+ONLY = {'contracts': {'en': 'not the opt-in step', 'zh': '不算主网可选'}, 'proposal': {'en': 'not a launch', 'zh': '不是上线'}, 'roadmap': {'en': 'not a launch', 'zh': '不是上线'}}
 
 
 def say_target(d, lang):
@@ -84,7 +84,7 @@ def targets_of(rec, today):
     return sorted(out, key=lambda t: (t['to'], t['from']))
 
 
-LEVEL = {'roadmap': 1, 'proposal': 2, 'testnet': 3, 'mainnet': 4, 'default': 5}
+LEVEL = {'roadmap': 1, 'proposal': 2, 'contracts': 2, 'testnet': 3, 'mainnet': 4, 'default': 5}
 
 
 def step_of_target(due, stage):

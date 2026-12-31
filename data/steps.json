@@ -161,7 +161,7 @@
    "targets": [
     {
      "date": "2027-01",
-     "due": "mainnet",
+     "due": "contracts",
      "zh": "只限合约：主网合约能验抗量子签名，普通账户还不能用它签",
      "en": "Contracts only: they will be able to check post-quantum signatures; ordinary accounts still cannot sign with them",
      "set_by": "team",
@@ -1876,7 +1876,7 @@
     },
     {
      "date": "2027-01",
-     "due": "mainnet",
+     "due": "contracts",
      "zh": "只限合约：主网合约能验抗量子签名，普通账户还不能用它签",
      "en": "Contracts only: they will be able to check post-quantum signatures; ordinary accounts still cannot sign with them",
      "set_by": "team",
