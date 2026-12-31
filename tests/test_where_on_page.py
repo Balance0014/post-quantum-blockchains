@@ -58,8 +58,12 @@ class WhereOnPage(unittest.TestCase):
                 self.assertTrue(w.get(lang), f"{c['id']}: stage 4 without `where` ({lang})")
                 words, raw = self.page(c['id'], lang)
                 self.assertIn(flat(w[lang]), words, f"{c['id']}.{lang}: where it works is in the data and not on the page")
+                # 0.7.67: one source stands beside the words, the others are in the list at the foot of the page
+                foot = html.unescape(((self.site / ('zh' if lang == 'zh' else '') / 'chains' / c['id'] / 'index.html').read_text(encoding='utf-8')).split('id="d-ev"')[-1])
+                if w['src']:
+                    self.assertTrue(any(s['url'] in raw for s in w['src']), f"{c['id']}.{lang}: no source beside it")
                 for s in w['src']:
-                    self.assertIn(s['url'], raw, f"{c['id']}.{lang}: its source is not on the page")
+                    self.assertTrue(s['url'] in raw or s['url'] in foot, f"{c['id']}.{lang}: its source is not on the page")
                 n += 1
         self.assertGreater(n, 20)
 

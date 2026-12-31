@@ -164,7 +164,7 @@ class Steps(Built):
     def test_a_date_stands_on_the_step_it_is_for(self):
         """0.7.41: BNB Chain's "contracts on mainnet in January" stood under step 3, Testnet, and 31 other chains' mainnet dates under a step before
         mainnet. The step of a date is its `due`, never the row that happens to come next; one for a step already reached stands on the next one."""
-        at = {'roadmap': 1, 'proposal': 2, 'testnet': 3, 'mainnet': 4, 'default': 5}
+        at = {'roadmap': 1, 'proposal': 2, 'contracts': 2, 'testnet': 3, 'mainnet': 4, 'default': 5}  # 0.7.67: contracts alone are no step to an account's signature
         for c, lang, h, head, rows in self.pages():
             for x in DOC['chains'].get(c['id'], {}).get('targets') or []:
                 want = f"{(x.get('say') or {lang: S.say_target(x['date'], lang)})[lang]}{'：' if lang == 'zh' else ': '}{x[lang]}"

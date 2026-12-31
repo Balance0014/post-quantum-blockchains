@@ -2,6 +2,19 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.67 — December 31, 2026
+
+One source beside each sentence a reader would act on, the rest at the foot of the page. "On mainnet" and "usable on mainnet" are told apart.
+
+- Chain pages and the other pages: a key sentence is followed by the one source it rests on; the other sources stand together at the end. Three archived copies left out of the last version are back.
+- "Good to know" on 51 chains is at most three sentences; more values on consensus, issuance and supply have a source of their own.
+- A target for contracts only is no longer listed as a step to "usable on mainnet".
+- Posts on X: the chart says from which day a chain is counted; earlier posts were not counted.
+- Quantum address check on a phone: a closed row says how that chain is checked.
+- A dot of the size chart or a "?" pressed before the page has finished loading is answered once it has.
+- Switching the language on a slow connection no longer shows the top of the page before the reader's place.
+- Timeline: chains that began days apart are separate dots. Chain pages: neighbouring source links no longer overlap.
+
 ## 0.7.66 — December 31, 2026
 
 NIST replaced its dates on 30 December. The site gives the new ones, and says which are plans. No chain's stage changes.

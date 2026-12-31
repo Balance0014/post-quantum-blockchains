@@ -4286,7 +4286,7 @@ function renderChain() {
   /* 0.7.28 (老板 12-21: "证据…不是所有人都会用到的…占据了很多画面"): the evidence is one closed row, "Evidence 7", that opens to a
      tight list; the † key stays in view, and only on a page that has a † mark */
   /* 0.7.60: the number is the sources there are. Claims not confirmed were in it: Mantle said 5 and had 3; those have a heading of their own inside */
-  const evSec = () => { const xs = more(), evN = new Set([...srcs.map((x) => x.url), ...xs.map((x) => x.u)]).size + lk.length, evAny = evN || (c.unverified || []).length; return evAny ? `<section class="dsec" id="d-ev" aria-labelledby="d-ev-h"><details class="dsc ev-d"><summary><h2 id="d-ev-h">${esc(L("d_ev_h"))}</h2>${evN ? `<span class="ev-n">${esc(L("ev_n")(evN))}</span>` : ""}${ICON_CHEV}</summary><div class="ev-b">${looked}${srcList(xs)}${unv}<!--dgkey--></div></details></section>`
+  const evSec = () => { const xs = more(), evN = new Set([...srcs.map((x) => x.url), ...xs.map((x) => x.u), ...lk.map((x) => x.url)]).size /* 0.7.67: a place looked in that is a source too is one source */, evAny = evN || (c.unverified || []).length; return evAny ? `<section class="dsec" id="d-ev" aria-labelledby="d-ev-h"><details class="dsc ev-d"><summary><h2 id="d-ev-h">${esc(L("d_ev_h"))}</h2>${evN ? `<span class="ev-n">${esc(L("ev_n")(evN))}</span>` : ""}${ICON_CHEV}</summary><div class="ev-b">${looked}${srcList(xs)}${unv}<!--dgkey--></div></details></section>`
     : dsec("d-ev", L("d_ev_h"), `${unv}<!--dgkey-->`); };
   const dgKey = (h) => h.replace("<!--dgkey-->", () => h.includes(' class="dg"') ? `<p class="note-small">${esc(L("dagger_key"))}</p>` : "");
   const b = c.net;

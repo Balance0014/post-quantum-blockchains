@@ -25,6 +25,7 @@ def texts(o, lang):
 
 
 def lost(doc, page, lang):
+    page = re.sub(r'(<wbr>)?<span class="nb-[wl]">[\[〔]<a [^>]*>(source|出处)</a>[\]〕]</span>', '', page)  # 0.7.67: the word "source" may stand between two sentences of one text
     have = flat(re.sub(r'<[^>]+>', '', re.sub(r'<(script|style)\b.*?</\1>', '', page, flags=re.S)))
     out = []
     for t in texts(doc.get('sections') or [], lang):

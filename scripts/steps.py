@@ -60,7 +60,7 @@ def span(d):
 
 
 # 0.7.39: a date for a paper is not a date for a launch (Bitcoin's stood in the row of the testnet step)
-ONLY = {'contracts': {'en': 'not the opt-in step', 'zh': '不算主网可选'}, 'proposal': {'en': 'not a launch', 'zh': '不是上线'}, 'roadmap': {'en': 'not a launch', 'zh': '不是上线'}}
+ONLY = {'contracts': {'en': 'not usable on mainnet yet', 'zh': '不算主网能用'}, 'proposal': {'en': 'not a launch', 'zh': '不是上线'}, 'roadmap': {'en': 'not a launch', 'zh': '不是上线'}}
 
 
 def say_target(d, lang):
