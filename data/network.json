@@ -3891,14 +3891,14 @@
    "threshold_min": 10,
    "block": {
     "ok": true,
-    "height": 3969702,
-    "time_utc": "2026-12-30T22:23:30Z",
-    "queried_at_utc": "2026-12-30T22:47:19Z",
-    "age_minutes": 23.8,
+    "height": 3969913,
+    "time_utc": "2026-12-31T02:43:48Z",
+    "queried_at_utc": "2026-12-31T02:50:09Z",
+    "age_minutes": 6.4,
     "source": "https://explorer.zano.org/api/get_info/4294967295",
-    "reads": 2,
+    "reads": 1,
     "heights_seen": [
-     3969702
+     3969913
     ]
    },
    "code": {
@@ -3912,10 +3912,7 @@
     "queried_at_utc": "2026-12-30T22:19:51Z",
     "last_commit": "2026-12-30"
    },
-   "status": "unknown",
-   "unread": {
-    "block": "2026-12-30"
-   }
+   "status": "ok"
   },
   "mina": {
    "threshold_min": 29,
