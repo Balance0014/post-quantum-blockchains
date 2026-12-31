@@ -3449,8 +3449,8 @@
    "zh": "EVM 式账户，用传统的椭圆曲线签名。"
   },
   "signal": {
-   "en": "The migration plan and technical report Theta aims to publish in the first half of 2027.",
-   "zh": "Theta 打算 2027 年上半年公布的迁移计划和技术报告。"
+   "en": "The migration plan and technical report Theta aims for in the first half of 2027.",
+   "zh": "Theta 打算 2027 年上半年做出的迁移计划和技术报告。"
   },
   "action": {
    "en": "There is nothing to switch to on mainnet yet, so there is no post-quantum step to take now.",
@@ -3458,8 +3458,8 @@
   },
   "stage": 1,
   "answer": {
-   "en": "Accounts use elliptic-curve signatures; Theta aims to publish a post-quantum plan in the first half of 2027.",
-   "zh": "账户用椭圆曲线签名；Theta 的目标是 2027 年上半年公布抗量子计划。"
+   "en": "Accounts use elliptic-curve signatures; Theta aims to set a post-quantum plan in the first half of 2027.",
+   "zh": "账户用椭圆曲线签名；Theta 的目标是 2027 年上半年定出抗量子计划。"
   },
   "signs": {
    "en": "ECDSA (secp256k1)",

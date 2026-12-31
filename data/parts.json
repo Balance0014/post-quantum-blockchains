@@ -1366,7 +1366,7 @@
     "state": "testnet",
     "en": "Contracts on the testnet can check ML-DSA-65 and SLH-DSA; mainnet cannot yet.",
     "zh": "测试网的合约能查验 ML-DSA-65 和 SLH-DSA，主网还不行。",
-    "url": "https://api.xion-testnet-2.burnt.com/cosmos/gov/v1/proposals/75",
+    "url": "https://api.xion-testnet-2.burnt.com/cosmos/upgrade/v1beta1/applied_plan/v36",
     "checked": "2026-12-31"
    }
   ],

@@ -2712,11 +2712,12 @@
       "en": "Draft, merged with ML-DSA-44 and SLH-DSA; changed to ML-DSA-65 on 2026-12-17",
       "zh": "草案，合并时写的是 ML-DSA-44 和 SLH-DSA；2026-12-17 改为 ML-DSA-65"
      },
-     "source_url": "https://github.com/bnb-chain/BEPs/pull/736",
+     "source_url": "https://github.com/bnb-chain/BEPs/blob/be0d859d041aa05cbb94d803bd1f0fcfa753598f/BEPs/BEP-736.md",
      "verified": true,
      "checked": false,
      "pq": "core",
      "extra_sources": [
+      "https://github.com/bnb-chain/BEPs/pull/736",
       "https://github.com/bnb-chain/BEPs/blob/49c3369326be966d988cdd63801e858f45c3bacb/BEPs/BEP-736.md"
      ]
     },
@@ -2934,6 +2935,7 @@
     "https://www.bnbchain.org/en/blog/bsc-post-quantum-cryptography-migration-report",
     "https://github.com/bnb-chain/BEPs/pull/713",
     "https://github.com/bnb-chain/BEPs/pull/736",
+    "https://github.com/bnb-chain/BEPs/blob/be0d859d041aa05cbb94d803bd1f0fcfa753598f/BEPs/BEP-736.md",
     "https://github.com/bnb-chain/BEPs/blob/49c3369326be966d988cdd63801e858f45c3bacb/BEPs/BEP-736.md",
     "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
     "https://github.com/bnb-chain/bsc/pull/3917",
@@ -15295,6 +15297,7 @@
       "zh": "QANplatform 启动了早期主网；我们还没在上面看到抗量子签名。"
      },
      "extra_sources": [
+      "https://mainnet-alpha.qanscan.com/txs",
       "https://mainnet-alpha.qanscan.com/block/0"
      ]
     }
@@ -15469,8 +15472,17 @@
     "https://t.me/QANplatform_ANN/1041",
     "https://t.me/QANplatform_ANN/1053",
     "https://t.me/QANplatform_ANN/1055",
-    "https://mainnet-alpha.qanscan.com/block/0"
-   ]
+    "https://mainnet-alpha.qanscan.com/block/0",
+    "https://mainnet-alpha.qanscan.com/txs"
+   ],
+   "avail_note": {
+    "en": "Not confirmed by us",
+    "zh": "我们尚未核实"
+   },
+   "algo_label": {
+    "en": "ML-DSA-65 (testnet, per its documents; not confirmed by us)",
+    "zh": "ML-DSA-65（文档写测试网已用，我们未核实）"
+   }
   },
   {
    "id": "bitcoin-cash",
@@ -24222,8 +24234,8 @@
     "zh": "09:50（UTC）起又出块，起初区块几乎是空的；从第 9,836,159 个区块（17:32）起，持币人的交易又能进区块。运行时 606 关掉了凭证明换密钥的路；607 撤销了那六次登记，旧密钥又能签名。",
     "pq": "core",
     "news": {
-     "en": "Bittensor mainnet resumed, and six quantum-resistant key attachments were undone.",
-     "zh": "Bittensor 主网恢复；六次抗量子密钥登记已撤销。"
+     "en": "Bittensor undid six invalid quantum-resistant key attachments on mainnet.",
+     "zh": "Bittensor 主网撤销了六次无效的抗量子密钥登记。"
     },
     "is_check_date": false
    },
@@ -24421,8 +24433,8 @@
      "checked": false,
      "pq": "core",
      "news": {
-      "en": "Bittensor mainnet resumed, and six quantum-resistant key attachments were undone.",
-      "zh": "Bittensor 主网恢复；六次抗量子密钥登记已撤销。"
+      "en": "Bittensor undid six invalid quantum-resistant key attachments on mainnet.",
+      "zh": "Bittensor 主网撤销了六次无效的抗量子密钥登记。"
      }
     },
     {
@@ -40020,11 +40032,11 @@
    "latest_step": {
     "date": "2026-12-30",
     "text": "Theta Labs' 2027 roadmap aims for a post-quantum migration plan and a technical report in the first half, and a phased approach in the second, \"without rushing into an implementation\". It names no algorithm.",
-    "zh": "Theta Labs 的 2027 年路线图：上半年定出抗量子迁移计划、发技术报告，下半年分阶段推进，但不急着实施。没写用哪种算法。",
+    "zh": "Theta Labs 的 2027 年路线图：上半年定出抗量子迁移计划、写出技术报告，下半年分阶段推进，但不急着实施。没写用哪种算法。",
     "pq": "core",
     "news": {
-     "en": "Theta aims to publish a quantum-resistance migration plan in the first half of 2027.",
-     "zh": "Theta 的目标是 2027 年上半年公布抗量子迁移计划。"
+     "en": "Theta aims to set a quantum-resistance migration plan in the first half of 2027.",
+     "zh": "Theta 的目标是 2027 年上半年定出抗量子迁移计划。"
     }
    },
    "milestones": [
@@ -40081,7 +40093,7 @@
      "type": "research",
      "grade": "official",
      "name": "Theta Labs' 2027 roadmap aims for a post-quantum migration plan and a technical report in the first half, and a phased approach in the second, \"without rushing into an implementation\". It names no algorithm.",
-     "zh": "Theta Labs 的 2027 年路线图：上半年定出抗量子迁移计划、发技术报告，下半年分阶段推进，但不急着实施。没写用哪种算法。",
+     "zh": "Theta Labs 的 2027 年路线图：上半年定出抗量子迁移计划、写出技术报告，下半年分阶段推进，但不急着实施。没写用哪种算法。",
      "status": {
       "en": "Targets for 2027; the plan itself is not published yet",
       "zh": "2027 年的目标；计划本身还没公布"
@@ -40090,8 +40102,8 @@
      "verified": true,
      "pq": "core",
      "news": {
-      "en": "Theta aims to publish a quantum-resistance migration plan in the first half of 2027.",
-      "zh": "Theta 的目标是 2027 年上半年公布抗量子迁移计划。"
+      "en": "Theta aims to set a quantum-resistance migration plan in the first half of 2027.",
+      "zh": "Theta 的目标是 2027 年上半年定出抗量子迁移计划。"
      },
      "progress": false
     }
@@ -43852,9 +43864,10 @@
       "en": "Live on testnet; not on mainnet",
       "zh": "测试网已启用；主网还没有"
      },
-     "source_url": "https://api.xion-testnet-2.burnt.com/cosmos/gov/v1/proposals/75",
+     "source_url": "https://api.xion-testnet-2.burnt.com/cosmos/upgrade/v1beta1/applied_plan/v36",
      "extra_sources": [
       "https://rpc.xion-testnet-2.burnt.com/block?height=22544000",
+      "https://api.xion-testnet-2.burnt.com/cosmos/gov/v1/proposals/75",
       "https://github.com/burnt-labs/xion/releases/tag/v36.0.0-rc4",
       "https://github.com/burnt-labs/xion-testnet-2/blob/main/release_notes/v36.md",
       "https://github.com/burnt-labs/xion/pull/786"

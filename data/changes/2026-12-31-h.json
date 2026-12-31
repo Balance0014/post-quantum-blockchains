@@ -213,6 +213,76 @@
      "zh": "新增：到 12-31，主网上 1,527 个账户用 ML-DSA-65 签过交易；其中 783 个共用一把密钥。"
     }
    ]
+  },
+  {
+   "chain": "bittensor",
+   "short": {
+    "en": "The newest entry names only what its source shows",
+    "zh": "最新一条只写出处里看得到的"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "30 December: the headline now says that six invalid key attachments were undone; the return of blocks is in the text, with its own source.",
+     "zh": "12-30：标题只写撤销了六次无效的密钥登记；恢复出块写在正文里，另有出处。"
+    }
+   ]
+  },
+  {
+   "chain": "verona",
+   "short": {
+    "en": "Source replaced",
+    "zh": "换了出处"
+   },
+   "items": [
+    {
+     "field": "source",
+     "en": "30 December: the source is now the testnet node, which gives the height at which v36 started (22,544,000).",
+     "zh": "12-30：出处换成测试网节点，它给出 v36 启用的高度（22,544,000）。"
+    }
+   ]
+  },
+  {
+   "chain": "bnb-chain",
+   "short": {
+    "en": "Source replaced",
+    "zh": "换了出处"
+   },
+   "items": [
+    {
+     "field": "source",
+     "en": "BEP-736: the source is now the text that names ML-DSA-65, not the pull request, which names ML-DSA-44.",
+     "zh": "BEP-736：出处换成写着 ML-DSA-65 的定稿，原来的 PR 正文还写 ML-DSA-44。"
+    }
+   ]
+  },
+  {
+   "chain": "qanplatform",
+   "short": {
+    "en": "Not confirmed on mainnet, in both languages",
+    "zh": "主网能不能用：中英文都写还没核实到"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "\"None on mainnet\" now reads \"Not confirmed on mainnet\". The page that counts transactions was added.",
+     "zh": "「主网还没有」改成「还没核实到」；补上能看到交易总数的那一页。"
+    }
+   ]
+  },
+  {
+   "chain": "theta",
+   "short": {
+    "en": "Wording follows the roadmap",
+    "zh": "照路线图原话写"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The roadmap says \"establish\" a migration plan in the first half of 2027. We had written \"publish\".",
+     "zh": "路线图写的是 2027 年上半年「定出」迁移计划，我们原来写成「公布」。"
+    }
+   ]
   }
  ]
 }

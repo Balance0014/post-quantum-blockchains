@@ -147,7 +147,7 @@
    },
    "now": {
     "date": "2026-12-03",
-    "url": "https://github.com/bnb-chain/BEPs/pull/736",
+    "url": "https://github.com/bnb-chain/BEPs/blob/be0d859d041aa05cbb94d803bd1f0fcfa753598f/BEPs/BEP-736.md",
     "en": "BEP-736 was merged as a Draft. Since 21 December 2026, contracts on the Chapel testnet can check ML-DSA-65 and SLH-DSA-SHA2-128s signatures. Mainnet aims for mid to late January 2027, also for contracts only; ordinary accounts keep ECDSA.",
     "zh": "BEP-736 以草案状态合并。2026-12-21 起，Chapel 测试网的合约可以验证 ML-DSA-65 和 SLH-DSA-SHA2-128s 签名。主网目标是 2027 年 1 月中下旬，也只限合约；普通账户仍用 ECDSA 签名。",
     "src": [
