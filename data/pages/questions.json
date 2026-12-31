@@ -30,12 +30,6 @@
      }
     },
     {
-     "p": {
-      "en": "Look the coin up: its page shows the stage, the signatures in use, the next step and what happened recently.",
-      "zh": "查一下这个币：页面写着阶段、签名、下一步和最近动态。"
-     }
-    },
-    {
      "links": [
       {
        "href": "https://balance0014.github.io/post-quantum-blockchains/",

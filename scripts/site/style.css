@@ -2723,7 +2723,7 @@ table.cmp [data-c].cmp-out{opacity:0;transition:opacity 100ms ease}
 .att-ctl .att-reset{margin-inline-start:2px}
 .att-menu{position:relative}.att-menu>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px}.att-menu>summary::-webkit-details-marker{display:none}
 .att-menu[open]>summary .chev{transform:rotate(180deg)}
-.att-menu-b{width:max-content}.att-menu-b .btn.sm{min-width:44px;padding-inline:14px;justify-content:center} /* 0.7.41: 25 px wide, the words against the border */
+.xc-r button{gap:0}.att-menu-b{width:max-content}.att-menu-b .btn.sm{min-width:44px;padding-inline:14px;justify-content:center} /* 0.7.41: 25 px wide, the words against the border */
 .att-menu-b{position:absolute;z-index:6;top:calc(100% + 4px);inset-inline-start:0;display:grid;gap:4px;padding:var(--sp-2);border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);box-shadow:var(--sh-pop)}
 .att-nav{position:relative;height:64px;margin-top:2px;user-select:none;-webkit-user-select:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
 .att-nav .nv-tr{position:absolute;inset:0 45px}
@@ -2781,7 +2781,7 @@ table.cmp [data-c].cmp-out{opacity:0;transition:opacity 100ms ease}
 @media (max-width:600px){.grp i{display:block;margin:2px 0 0;white-space:normal}.grp i::before{content:none}}
 /* 0.7.15 fixes: the strip's handles sit outside the window in a gutter of their own (never over each other, never over the window), the presets fit one row, the download row lines up with the rest */
 .att-ctl .btn{min-width:0}.dcb-credit .btn{flex:none}
-@media (max-width:640px){.att-ctl{flex-wrap:nowrap;gap:4px}.att-g{gap:4px}.att-ctl .btn.sm{padding-inline:9px}.att-menu>summary .att-sc,.att-menu>summary .att-co{display:none}.att-ctl .att-reset{margin-inline-start:0}}
+@media (max-width:640px){.att-ctl{flex-wrap:nowrap;gap:4px}.att-g{gap:4px}.att-ctl .btn.sm{padding-inline:9px}.att-menu>summary .att-sc,.att-menu>summary .att-co{display:none}.att-ctl .att-reset{margin-inline-start:0}.att-menu-b{inset-inline:auto 0}}@media (max-width:380px){.att-ctl .btn.sm{padding-inline:7px}} /* "Since 2018" is longer than "All" was */
 .att-fig > .fig-f.att-f{padding-inline:0;border-top:0;margin-top:0}
 /* 12-17 large text (a browser's minimum font size, a raised root size): app.js sets html.bt then, so none of this touches a page at normal size.
    The header wraps to a second line, chips and buttons wrap their label, long labels break instead of widening the page (tests/e2e/big-text.spec.js) */
@@ -2819,7 +2819,7 @@ html.bt .entries .entry > .en-n{min-width:0}
 .xc-top{position:relative;height:0}.xc-top span{position:absolute;top:0;transform:translateX(-50%);font-size:12px;font-variant-numeric:tabular-nums;color:var(--ink-2)}
 .xc-ax{display:flex;justify-content:space-between;gap:2px var(--sp-3);margin-top:4px;font-size:12px;color:var(--ink-3)}.xc-ax span{white-space:nowrap}@media (max-width:640px){.xc-ax{flex-wrap:wrap}.xc-ax span:nth-child(2){order:1;flex-basis:100%;white-space:normal}}.xc-few{margin:0}
 .pvs h3{margin:var(--sp-3) 0 0;font-size:13px;font-weight:600;color:var(--ink-3)}.ev-b .pvs ul.src{display:block;padding:0;list-style:none;font-size:15px}.ev-b .pvs ul.src li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-3);padding:10px 0;border-top:1px solid var(--line);line-height:1.4667}
-.ev-b .pvs li a{white-space:nowrap}.pv-w{text-align:right;max-width:11em}.ev-b .pvs ul.src li.pv-b{grid-template-columns:8.5em minmax(0,1fr)}.pvs .pv-t{max-width:var(--read)}.pv-b .pv-t{color:var(--ink-3)}.pv-b .pv-w{max-width:none;text-align:left}.ev-b .pvs li.pv-b a{white-space:normal;margin-right:10px}
+.ev-b .pvs li a{white-space:nowrap}.pv-w{text-align:right;max-width:12em}.ev-b .pvs ul.src li.pv-b{grid-template-columns:8.5em minmax(0,1fr)}.pvs .pv-t{max-width:var(--read)}.pv-b .pv-t{color:var(--ink-3)}.pv-b .pv-w{max-width:none;text-align:left}.ev-b .pvs li.pv-b a{white-space:normal;margin-right:10px}
 .xt-hh{margin:var(--sp-4) 0 var(--sp-2);font-size:var(--t-md)}
 .nwf{margin:0 0 var(--sp-4)}.nwf .search{position:relative;display:block;max-width:560px}.nwf .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--ink-3);pointer-events:none}
 .nwf input{width:100%;height:48px;padding:0 14px 0 42px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);color:var(--ink);font:400 16px/1.4 var(--f-body)}
@@ -3299,6 +3299,7 @@ html.bt .tl .when{white-space:normal}html.bt .mk-seg{display:flex}@media (max-wi
 /* 0.7.67: on a phone a closed row of the address check says how that chain is checked, not only when a key shows */
 @media (max-width:760px){html.js .tb-ad.tb-fold tr:not(.on) th>small{display:block;flex:0 0 100%;margin:-12px 0 4px 24px;white-space:nowrap;line-height:18px}html.js .tb-ad.tb-fold tr:not(.on):has(th>small) .tb-a{align-self:start;line-height:48px}}
 /* 0.7.67: two sources of one line, or one that takes two lines, stood 22px apart and lay over each other: each has a row of its own, 28px for a pointer, 44px for a finger */
-.ev-b .pvs .pv-w{margin-block:-3px}.ev-b .pvs li .pv-w a{padding-block:3px;margin-block:0}
-@media (max-width:760px){.ev-b .pvs .pv-w{margin-block:-11px}.ev-b .pvs li .pv-w a{padding-block:11px}}
+.ev-b .pvs .pv-w{margin-block:-3px}.ev-b .pvs li .pv-w a{padding-block:3px;margin-block:0;max-width:100%;white-space:normal;overflow-wrap:break-word} /* a long file name goes to its own line, and breaks before it leaves the page */
+@media (max-width:760px){.ev-b .pvs .pv-w{margin-block:-11px}.ev-b .pvs li .pv-w a{padding-block:11px;min-height:44px}}
 @media (max-width:360px){.ev-b .pvs ul.src li,.ev-b .pvs ul.src li.pv-b{grid-template-columns:minmax(0,1fr);gap:0}.pv-w{max-width:none;text-align:left}} /* the narrowest phones: the source under its line, or the two columns cut words in half */
+@media (max-width:640px){.row-btns:has(>a.btn:nth-of-type(5)){display:grid;grid-template-columns:minmax(0,1fr)}} /* 0.7.67: five links or more are a list on a phone, one a row, not a scatter of pills */

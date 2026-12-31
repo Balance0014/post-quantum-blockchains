@@ -736,7 +736,8 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     await page.goto(u('chains/bitcoin/'));
     const cap = page.locator('.kv:has(.v .mono)').filter({ hasText: '21,000,000 BTC' });
     test.skip(!(await cap.count()), 'data/token-economics.json not published yet');
-    await expect(cap.locator('a[href^="https://"]')).toHaveCount(1);
+    /* 0.7.67: background (supply, issuance, consensus) has its source at the foot, under "About the project", not beside the figure */
+    const at = await page.locator('.pvs li').filter({ hasText: /supply cap|最大供应量|供应上限/i }).locator('a[href^="https://"]').count(); expect(at).toBeGreaterThan(0);
     // a row with no value ('not verified') is not shown (G4), except the supply cap, which always has its row (O3, 12-03)
     await page.goto(u('chains/kaia/')); // Hyperliquid's cap was found on 2026-12-24
     const unv = page.locator('.kv').filter({ has: page.locator('.v', { hasText: /^(Not verified|未核实)$/ }) });
@@ -746,7 +747,7 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     await page.goto(u('chains/verona/'));
     const none = page.locator('.kv').filter({ has: page.locator('.v', { hasText: /^(No maximum|无上限)/ }) });
     await expect(none).toHaveCount(1);
-    await expect(none.locator('a[href^="https://"]')).toHaveCount(1);
+    expect(await page.locator('.pvs li').filter({ hasText: /supply cap|最大供应量|供应上限/i }).locator('a[href^="https://"]').count()).toBeGreaterThan(0); // at the foot (0.7.67)
   });
 });
 
@@ -918,8 +919,7 @@ test.describe('Sharing and citing', () => {
     const c = chains.find((x) => (x.milestones || []).some((m) => arc[m.source_url]));
     test.skip(!c, 'no snapshot recorded yet');
     await page.goto(u(`chains/${c.id}/`));
-    const fold = page.locator('#d-prog [data-fold][aria-expanded="false"]'); if (await fold.count()) await fold.first().click();
-    const a = page.locator('#d-prog a.arc').first();
+    const a = page.locator('.pvs a.arc').first(); /* 0.7.67: the copies stand in the list of sources at the foot */
     await expect(a).toHaveText(/^(Archived|存档)\s↗$/);
     await expect(a).toHaveAttribute('href', /^https:\/\/web\.archive\.org\/web\/\d{14}\//);
     await expect(a).toHaveAttribute('title', /\d{4}-\d\d-\d\d|\d{1,2} [A-Z][a-z]{2} \d{4}/);
