@@ -248,15 +248,15 @@ var fresh=1,late=0,all=function(){clearTimeout(late);late=0;i.select()};i.addEve
 /* a key pressed before that has run (a slow phone) selects first; later, it would have replaced the first letters typed */
 i.addEventListener("keydown",function(){if(late)all()});
 f.addEventListener("submit",function(e){e.preventDefault();var q=i.value.trim(),n=norm(q);r.textContent="";
-if(PQSearch.isAddr(q)){r.appendChild(el("b",null,T.nf_addr));r.appendChild(document.createTextNode(" "));var ad=el("a",null,T.ac_go+" →");ad.href=home+"quantum-address-check/";r.appendChild(ad);return}
+if(PQSearch.isAddr(q)){r.appendChild(el("b",null,T.nf_addr));r.appendChild(document.createTextNode(" "));var ad=el("a",null,T.ac_go+"\u00a0→");ad.href=home+"quantum-address-check/";r.appendChild(ad);return}
 if(!n){location.href=home+"#chains";return}
 var res=find(q);if(res.go){location.href=home+"chains/"+res.go.id+"/";return}
 if(res.hits.length&&!res.token){location.href=home+"#chains?q="+encodeURIComponent(q.slice(0,80));return}
-function rules(){var a=el("a","nf-rules",T.nf_rules+" →");a.href=home+"listing/";r.appendChild(document.createTextNode(" "));r.appendChild(a)}
+function rules(){var a=el("a","nf-rules",T.nf_rules+"\u00a0→");a.href=home+"listing/";r.appendChild(document.createTextNode(" "));r.appendChild(a)}
 if(res.token){var tt=res.token,w4=tt[4],nm=zh&&tt[1]?tt[1]:tt[0],sy=tt[2]?(zh?"（"+tt[2]+"）":" ("+tt[2]+")"):(zh&&/[A-Za-z0-9]$/.test(nm)?" ":"");
 r.appendChild(el("b",null,(w4?T.nf_closed.replace("{note}",w4[zh?1:0]):T.nf_token.replace("{r}",zh?R[tt[3]][1]:R[tt[3]][0].charAt(0).toLowerCase()+R[tt[3]][0].slice(1))).replace("{n}",nm).replace("{s}",sy)))}
 else{var idea=PQ.test(q);r.appendChild(el("b",null,(idea?T.nf_none:T.nf_no).replace("{q}",q.slice(0,40))));r.appendChild(document.createTextNode(" "));
-if(idea){var s=el("span","dym"),a=el("a",null,T.nf_native+" →");a.href=home+"#chains?cat=native";s.appendChild(a);r.appendChild(s)}else{dym(r,suggest(q));r.appendChild(document.createTextNode(" "+T.nf_why));rules()}
+if(idea){var s=el("span","dym"),a=el("a",null,T.nf_native+"\u00a0→");a.href=home+"#chains?cat=native";s.appendChild(a);r.appendChild(s)}else{dym(r,suggest(q));r.appendChild(document.createTextNode(" "+T.nf_why));rules()}
 r.appendChild(document.createTextNode(" "+T.nf_hint))}
 /* tokens on another chain follow that chain */
 var tk=el("span","tok"),U=["tron","ethereum","bnb-chain","solana"];T.nf_tok.forEach(function(w,i){if(i%2){var a=el("a",null,w);a.href=home+"chains/"+U[(i-1)/2]+"/";tk.appendChild(a)}
@@ -489,16 +489,31 @@ SS_FILTER = STATUSES
 SCHEME_FAM = {'mldsa': 'lattice', 'falcon': 'lattice', 'slhdsa': 'hash', 'xmss': 'hash', 'wots': 'hash', 'rainbow': 'multivariate', 'uov': 'multivariate', 'sqisign': 'isogeny'}
 
 
+def row_status(c, s):
+    """The standard status of one row of the signature table, in the filter's words. Falcon before FIPS 206 counts with FIPS 206, as its tag
+    always has, unless the chain runs a variant of it; Dilithium and SPHINCS+ before the standards, and a round 3 candidate or an XMSS with
+    parameters of its own, are "non-standard parameters"."""
+    t, name = s['track'], (s['scheme'] + ' ' + (s.get('params') or '')).lower()
+    if t in ('pre2', 'pre3'):
+        return 'sel' if ('falcon' in name or 'fn-dsa' in name) and 'falcon' not in (c.get('scheme_label') or {}) else 'var'
+    return 'var' if t in ('round3', 'hash') and not s.get('param_std') else t
+
+
 def ss_filter(c):
-    live = live_families(c)  # a chain at stage 4 or 5 filters by the schemes it runs on mainnet, as sig_families does
-    sts = {st for k, st in schemes(c) if live is None or SCHEME_FAM.get(k) in live or k not in SCHEME_FAM}
+    """Every standard status of the chain, read from its signature table (0.7.63). It came from the tags, which are kept by hand: Bitcoin and
+    Ethereum Classic, each with a numbered proposal that names its scheme, stood under "No post-quantum signature scheme", and QRL's XMSS,
+    older than SP 800-208, under that standard. A chain at stage 4 or 5 counts by what it runs on mainnet, as sig_families does."""
+    live, rows = live_families(c), [s for s in c.get('sig_sets') or [] if s.get('track') and s['role'] != 'legacy']
+    if rows:
+        sts = {row_status(c, s) for s in rows if live is None or s['role'] in LIVE_ROLES}
+    else:
+        sts = {st for k, st in schemes(c) if live is None or SCHEME_FAM.get(k) in live or k not in SCHEME_FAM}
     return [k for k in SS_FILTER if k in sts]
 
 
 def standard_status(c):
     """The chain's best standard status, used where one value is needed (the security level, the sort order)."""
-    sts = {st for _, st in schemes(c)}
-    return next(st for st in STATUSES if st in sts)
+    return ss_filter(c)[0]
 
 
 # Parameter sets named in the algorithm text, with their NIST security category (FIPS 204 and 205, the Falcon
@@ -638,8 +653,15 @@ LOGO_BARS = ''.join(f'<rect x="{6 + i * 3.4:.1f}" y="{25 - (i + 1) * 3}" width="
 LOGO_SVG = f'<svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#1c1630"/>{LOGO_BARS}</svg>'
 
 
+# a native chain with old addresses whose coins the holder still moves; validate.py wants this or "no classical-key coins to move" in every native record
+MOVE_PART = r'ha(?:ve|s) to be moved|must be moved|until they are moved'
 STAGE_NAMES = {'en': ['No public work', 'Research', 'Proposal', 'Testnet', 'Mainnet opt-in', 'Mainnet default'],
                'zh': ['暂无公开进展', '研究', '提案', '测试网', '主网可选', '主网默认']}
+
+
+def stage_list(lang):
+    return ('，' if lang == 'zh' else ', ').join(f'{i} {n.lower()}' for i, n in enumerate(STAGE_NAMES[lang]))
+
 
 KIND_ZH = {
     'algorithm specification or reference implementation': '算法规范或参考实现', 'attack reproduction': '攻击复现',
@@ -1040,17 +1062,6 @@ def holder_lines(c, holders):
     return out
 
 
-def recent_work(c, checked):
-    """What the chain's team shipped or is working on lately (data field recent_work: date, en, zh, url): shown for 45 days, then not at all."""
-    r = c.get('recent_work')
-    if not r or not r.get('date'):
-        return None
-    if (date.fromisoformat(checked) - date.fromisoformat(r['date'])).days > RECENT_WORK_DAYS:
-        return None
-    return {'date': r['date'], 'en': r['en'], 'zh': r['zh'], 'url': r['url']}
-
-
-RECENT_WORK_DAYS = 45
 def limits_text(v, lang):
     """A chain's `note` for a static page. English pages write "25 Dec 2026", as app.js does (ISO_DAY there), never 2026-12-25."""
     t = (v.get('note') or {}).get(lang) or ''
@@ -1176,8 +1187,8 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         # 0.7.31: the way from stage to stage, as the steps on the chain page, the timeline and the comparison show it (scripts/steps.py)
         'tags': SIG.sig_tags(c, STEPS.load()['chains'].get(c['id'], {}).get('planned')),
         # 0.7.39: a native chain whose own record says the start could not be read (Quantaureum) is not said to sign so "since genesis"
-        **({'mig_part': True} if (c.get('migration') or {}).get('value') == 'native' and re.search(r'ha(?:ve|s) to be moved|must be moved', c['migration'].get('en') or '') else {}),
-        **({'gen_open': True} if category_of(c) == 'native' and re.search(r'from genesis could not be checked', (c.get('migration') or {}).get('en') or '') else {}),
+        **({'mig_part': True} if (c.get('migration') or {}).get('value') == 'native' and re.search(MOVE_PART, c['migration'].get('en') or '') else {}),
+        **({'gen_open': True} if category_of(c) == 'native' and re.search(r'from genesis could not be checked|before that was not checked', (c.get('migration') or {}).get('en') or '') else {}),
         'steps': STEPS.rows_of(c, STEPS.load()['chains'].get(c['id'], {}), category_of(c) == 'native', bsrc, checked), 'way': STEPS.way(c, STEPS.load()['chains'].get(c['id'], {})),
         'status': standard_status(c), 'schemes': schemes(c), 'slab': scheme_labels(c), 'snote': c.get('status_note'), 'alab': c.get('algo_label'), 'tnet': c.get('test_network'), 'pqc': 'library' if c.get('pq_code') == 'merged' and scode == 'merged_library_only' else c.get('pq_code'), **({'unv': True} if scode == 'running_mainnet_not_verified' and c['stage'] < 4 else {}), 'sig_sets': c.get('sig_sets'), **({'par_zh': pz} if (pz := {r['params']: z for r in c.get('sig_sets') or [] if (z := SIG.params_zh(r['params'])) != r['params']}) else {}), 'nist': nist_map(c), 'ap': algo_params(c, sizes),
         'cov': c.get('avail') or COVERAGE.get(c['stage'], 'none'), 'agility': c['agility'], 'agility_note': c.get('agility_note'), 'mig': field(c, 'migration'), 'audit': field({'audit': STEPS.audit_of(c, STEPS.load()['chains'].get(c['id'], {}))}, 'audit'), 'expo': field(c, 'exposure'),
@@ -1207,7 +1218,6 @@ def chain_view(c, net, ranks, projects, sources, sizes, checked, hist=None, hold
         'flags': evidence_flags(c, schemes(c), block, xchk, rank),
         'supply': c.get('supply'),
         'intro': c.get('intro'), 'intro_sources': c.get('intro_sources') or [],
-        'recent': recent_work(c, checked),
         'algo_note': c.get('algo_note'),
         'history': stage_history(c, hist) if hist else [],
         # added after the first release: the date it was first listed (drives the NEW badge for 14 days); None for the first release's chains
@@ -1357,6 +1367,13 @@ def css_in(css, lang):
     return ''.join(out)
 
 
+def unwhole(x):
+    """HTML without the spans that only keep a number, a day or a range of days on one line; the last holds two days, each in a span of its own"""
+    for _ in range(2):
+        x = re.sub(r'<span class="nb-w(?: dy)?">([^<]*)</span>', r'\1', x)
+    return x
+
+
 def shown_text(fragment):
     """A piece of a rendered page as the reader sees it: tags dropped (an inline tag adds no space: "<b>No.</b> There"),
     the (i) note buttons left out, entities decoded and runs of whitespace made one space."""
@@ -1430,8 +1447,8 @@ META_TAILS = {  # page type -> (English, Chinese) sentences; {d} is the data dat
     'changes/*': ('Each row names the chain and the change.', '每行写明是哪条链、改了什么。'),
     'compare/': ('Pick chains to compare their stage, whether holders can use post-quantum signatures today, and the scheme.',
                  '选链对比阶段、持币人今天能不能用抗量子签名，以及用的什么方案。'),
-    'edge-cases/': ('Cases include which category a chain falls in and who counts as a core developer.',
-                    '例如一条链归哪一类，谁算核心开发者。'),
+    'edge-cases/': ('Kaspa, Solana, Starknet and others: the stage each is at and what is still missing.',
+                    'Kaspa、Solana、Starknet 等链：现在在第几阶段，还差什么。'),
     'fix/': ('Use it to correct a fact or report a missing one on any chain page.', '用这张表单更正某条链上的错误，或补上缺漏的事实。'),
     'listing/': ('The three tests, what is declined, and what happens after you submit.', '三项检验怎么算过、哪些直接拒绝、提交之后怎样，都写在这页。'),
     'method/': ('Stages run from 0, no public work, to 5, mainnet default, each tied to a source.',
@@ -1550,9 +1567,11 @@ def chain_card(app_html, where):
     stop = lambda x: x + ('' if re.search(r'[.!?。！？]$', x) else '。' if zh else '.')
     # the day stands before its sentence as a mark of its own; read as one text it needs a colon
     colon = lambda x: re.sub(r'<span class="wy-d">(?:<span class="term[^>]*>)?([^<]*)(?:</span>)?</span>(?=\s*[^\s<])', lambda m: m[1] + ('：' if zh else ':'),
-                             re.sub(r'<span class="nb-w">([^<]*)</span>', r'\1', x), count=1)
+                             unwhole(x), count=1)
     lines = lambda x: ('' if zh else ' ').join(stop(clean(y)) for y in re.findall(r'<p class="wy-t">(.*?)</p>', x, re.S) or [x])  # two target days, two sentences
     tidy = lambda x: re.sub(r'：\s+', '：', x)
+    # a cell of several lines is several sentences; its line of sources is links (0.7.63: "No audit found The project's page says ..." was one)
+    cell = lambda x: ('' if zh else ' ').join(stop(t) for t in (clean(y) for y in re.sub(r'<span class="note-small">.*?</span>', '', x, flags=re.S).split('<br>')) if t)
     rows = {}
     for sid, body in re.findall(r'<section class="(?:steps|hs)" id="([^"]*)">(.*?)</section>', app_html, re.S):
         out = []
@@ -1560,7 +1579,7 @@ def chain_card(app_html, where):
             now = stop(tidy(clean(colon(part(r'<li class="wy-s now[^>]*>.*?<div class="wy-b">(.*?)</div></li>', body)))))
             out.append(now[:1].upper() + now[1:])
         out += [stop(clean(x)) for x in re.findall(r'<p class="hs-k">(.*?)</p>', body, re.S)]
-        out += [f"{shown_text(k)}{'：' if zh else ': '}{stop(clean(x))}" for k, x in re.findall(r'<div><dt>(.*?)</dt><dd>(.*?)</dd></div>', part(r'<dl class="hs-f">(.*?)</dl>', body), re.S)]
+        out += [f"{shown_text(k)}{'：' if zh else ': '}{cell(x)}" for k, x in re.findall(r'<div><dt>(.*?)</dt><dd>(.*?)</dd></div>', part(r'<dl class="hs-f">(.*?)</dl>', body), re.S)]
         out += [f"{shown_text(k)}{'：' if zh else ': '}{stop(clean(x))}" for k, x in re.findall(r'<tr><th scope="row">(.*?)</th><td>(.*?)</td></tr>', part(r'<table class="pt-t">(.*?)</table>', body), re.S)]
         out += [stop(tidy(clean(colon(x)))) for x in re.findall(r'<li>(.*?)</li>', part(r'<ul class="calls">(.*?)</ul>', body), re.S)]
         out += [f"{shown_text(k)}{'：' if zh else ': '}{lines(x)}" for k, x in re.findall(r'<dt>(.*?)</dt><dd>(.*?)</dd>', part(r'<ol class="wys">(.*?)</ol>', body), re.S)] if sid == 'ha-next' else []
@@ -1579,7 +1598,7 @@ def chain_ld(v, nm, lang, card, url, home):
         {'@type': 'ListItem', 'position': 2, 'name': nm, 'item': url}]}
     one = lambda a: a.replace('\n', '' if lang == 'zh' else ' ')
     ask = {'ha-plan': (f'What stage is {nm} at?', '抗量子走到第几阶段？'), 'ha-sig': (f'Which signatures does {nm} use?', '用什么签名？'),
-           'ha-parts': (f'Which parts of {nm} are post-quantum?', '哪些部位换成了抗量子？'),
+           'ha-parts': (f'Which parts of {nm} are post-quantum?', '哪些部位用了抗量子方案？'),
            'ha-next': (f'What comes next for {nm}?', '下一步是什么，官方给了什么日期？')}
     q = lambda sid: ask[sid][0] if lang == 'en' else f"{nm}{' ' if nm[-1].isascii() else ''}{ask[sid][1]}"
     qa = [(q(sid), one(f"{stage_line(v, lang)}\n{a}" if sid == 'ha-plan' else a), v['basis_src'] if sid == 'ha-plan' else None) for sid, (h, a) in card['rows'].items() if a]
@@ -1812,7 +1831,7 @@ def check_table(t, where):
     lead), chain (the mark before them), src (sources after them), sub ({en, zh}, a second line), two ([[heading, words], [heading, words]]: two short lists beside
     each other under them) and id (an anchor for the row; in its first cell)."""
     two = lambda x: isinstance(x, dict) and set(x) == {'en', 'zh'} and x['en'] and x['zh']
-    if not {'cols', 'rows'} <= set(t) <= {'cols', 'rows', 'group', 'mute', 'cls'} or not t['rows'] or not all(map(two, t['cols'])):
+    if not {'cols', 'rows'} <= set(t) <= {'cols', 'rows', 'group', 'mute', 'cls', 'fold'} or not t['rows'] or not all(map(two, t['cols'])):
         sys.exit(f'{where}: a table needs cols and rows, each heading in en and zh')
     # 0.7.56: a column that says the same in every row belongs in the sentence above; one that is nearly all "—" is not a column
     for i, h in enumerate(t['cols']):
@@ -2463,9 +2482,9 @@ def llms_answers(views, head, asof, base, lang):
     lines.append('- ' + (f'{name(a)}和{name(b)}对比？{name(a)}处于阶段 {a["stage"]}（{STAGE_NAMES["zh"][a["stage"]]}），{name(b)}处于阶段 {b["stage"]}（{STAGE_NAMES["zh"][b["stage"]]}）。[{name(a)} 对比 {name(b)}]({o}compare/{a["id"]}-vs-{b["id"]}/)'
                  if zh else f'How do {name(a)} and {name(b)} compare? {name(a)} is at stage {a["stage"]} ({STAGE_NAMES["en"][a["stage"]]}) and {name(b)} at stage {b["stage"]} ({STAGE_NAMES["en"][b["stage"]]}). '
                             f'[{name(a)} vs {name(b)}]({o}compare/{a["id"]}-vs-{b["id"]}/)'))
-    lines.append('- ' + ('阶段怎么定？0 暂无公开进展，1 研究，2 提案，3 仅限测试网，4 主网可选，5 主网默认使用抗量子签名；只看已经上线的内容。'
+    lines.append('- ' + ('阶段怎么定？' + stage_list('zh') + '；只看已经上线的内容。'
                          f'[方法说明]({o}method/)' if zh else
-                         'What do the stages mean? 0 no public work, 1 research, 2 proposal, 3 testnet, 4 mainnet opt-in, 5 mainnet default; only what is already live counts. '
+                         'What do the stages mean? ' + stage_list('en') + '; only what is already live counts. '
                          f'[Method]({o}method/)'))
     return lines + ['']
 
@@ -2477,7 +2496,7 @@ def write_llms_zh(out, views, checked, release, base, asof, extra=(), watch=()):
     head = headline(views, checked)
     t = TEXT['zh']
     lines = [f'# {t["brand"]}', '',
-             f'> 开放、逐条核对出处的区块链抗量子签名进度表。{len(views)} 条链，每条按 0 到 5 分阶段评定，依据原始出处（0 暂无公开进展，1 研究，2 提案，3 仅限测试网，4 主网可选，5 主网默认使用抗量子签名）。'
+             f'> 开放、逐条核对出处的区块链抗量子签名进度表。{len(views)} 条链，每条按 0 到 5 分阶段评定，依据原始出处（{stage_list("zh")}）。'
              f'数据截至 {asof}，版本 {release["version"]}。只评已经上线的内容，不预测现有密码学何时被破解，也不涉及价格。英文版：{o}llms.txt', '',
              *llms_answers(views, head, asof, base, 'zh'),
              f'需要升级、在自己网络上运行的链，CoinGecko 市值前 {TOP_N} 名的都收录。{LST.RULE["zh"]}收录规则：{oz}listing/', '',
@@ -2547,8 +2566,7 @@ def write_data_files(out, views, checked, release, base, has_changes, tpages=(),
     by_stage = lambda vs: ', '.join(f'stage {s}: {sum(1 for v in vs if v["stage"] == s)}' for s in range(6))
     lines = [f'# {TEXT["en"]["brand"]}', '',
              f'> An open, source-checked tracker of post-quantum signatures on blockchains. {len(views)} chains, each rated on '
-             f'a 0 to 5 scale from primary sources (0 no public work, 1 research, 2 proposal, 3 testnet, 4 mainnet opt-in, '
-             f'5 post-quantum by default). Data as of {asof}; version {release["version"]}. It rates only what is '
+             f'a 0 to 5 scale from primary sources ({stage_list("en")}). Data as of {asof}; version {release["version"]}. It rates only what is '
              f'already live, does not predict when current cryptography might be broken and says nothing about prices. '
              f'Chinese version of this file: {ORIGIN + base}zh/llms.txt', '',
              *llms_answers(views, headline(views, checked), asof, base, 'en'),
@@ -2930,6 +2948,13 @@ def people_view(P, lab):
     algos.sort(key=lambda a: (order.index(a['step']), a['name'].lower()))
     orig = sum(1 for a in P['algorithms'] if a['call'] == 'original' and 1 in a['rounds_listed'] and a['id'] not in lab['kem_with_signature'])
     add = sum(1 for a in P['algorithms'] if a['call'] == 'additional' and 1 in a['rounds_listed'])
+    # 0.7.63: "No draft yet (checked 9 Dec 2026)" stood for three weeks while the daily patrol read NIST's publication list every day: the date is
+    # the patrol's, as long as it could read the list and nothing on it names that standard (scripts/official_watch.py)
+    seen = json.loads((ROOT / 'data' / 'authority-candidates.json').read_text(encoding='utf-8'))
+    if str(seen['sources'].get('CSRC publication search')).startswith('read '):
+        for a in algos:
+            if a['std'] and a['std']['status'] == 'in_development' and not any(a['std']['fips'] in c['title'] for c in seen['candidates']):
+                a['std'] = {**a['std'], 'checked': max(a['std']['checked'], seen['checked_at'])}
     for a in algos:  # §6.2 (12-09): each standard's status and date as NIST states them
         if a['std'] and (a['std'].get('status') not in ('final', 'in_development') or not (a['std'].get('date') or a['std'].get('checked'))
                          or not a['std'].get('url', '').startswith('https://csrc.nist.gov/')):
@@ -3019,6 +3044,9 @@ def designer_uses(views, people):
             aids = [a for a in aids if a[0] != 'crystals-dilithium']
             apart.setdefault('crystals-dilithium', []).append(mini(v))
         aids += [(MAP_SUBMISSION.get(m['scheme']), m['var']) for m in v['nist']]
+        # 0.7.63: a standard's card names only what is that standard, or says so: QRL's XMSS is older than SP 800-208, Algorand's Falcon is its own
+        own = lambda aid: {row_status({'scheme_label': v['slab']}, r) for r in sets if r.get('track') and r['role'] != 'legacy' and KEY.get(aid, 'xmss') in scheme_best_roles(dict(v, sig_sets=[r]))} == {'var'}
+        aids = [(aid, var or bool(aid) and aid in ('falcon', 'sphincs-plus', *(o['id'] for o in people['more_std'])) and own(aid)) for aid, var in aids]
         for aid, var in aids:
             if aid and not any(u['id'] == v['id'] for u in uses.setdefault(aid, [])):
                 uses[aid].append(dict(mini(v), at=where(v, aid), **({'var': True} if var else {})))
@@ -3080,7 +3108,7 @@ def timeline_view(T, lab):
     items.sort(key=lambda x: x['date'])
     # the page's one-line conclusion cites the final NIST IR 8547 (ECDSA-type signatures deprecated after 2030, disallowed after 2035)
     nist = next((x for x in items if x['url'] == NIST_IR8547), None)
-    return {'items': items, 'next': nxt, 'checked': T['checked_at'], 'headline': lab['headline'], 'scope': lab['scope'],
+    return {'items': items, 'next': nxt, 'checked': T['checked_at'],
             'nist': nist and {'date': nist['date'], 'url': nist['url'], 'quote': nist['quote']}, 'ladder': deadline_ladder(load(DEADLINES))}
 
 
@@ -3611,7 +3639,7 @@ def address_page(d, views, lang):
     ranked = lambda rs: sorted((r for r in rs if r['c'] in d['chains']), key=lambda r: pos[d['chains'][r['c']]['id']])
     mk = lambda r: (lambda v: {'t': name(v), 'chain': {'id': v['id'], 'name': name(v), 'icon': v['icon']}})(by[d['chains'][r['c']]['id']])
     tables = {
-        'cov': {'cols': cov['cols'], 'group': True, 'mute': [1, 2, 3], 'cls': 'ad', 'rows': [[dict(mk(r), sub=cov['how'][d['chains'][r['c']]['how']], **({'id': r['id']} if r.get('id') else {})), r['pre'], {'t': r.get('w') or cov['when'][r['when']], **({'sub': r['note']} if r.get('note') else {})},
+        'cov': {'cols': cov['cols'], 'group': True, 'mute': [1, 2, 3], 'cls': 'ad', 'fold': 2, 'rows': [[dict(mk(r), sub=cov['how'][d['chains'][r['c']]['how']], **{k: r[k] for k in ('id', 'many') if r.get(k)}), r['pre'], {'t': r.get('w') or cov['when'][r['when']], **({'sub': r['note']} if r.get('note') else {})},
                                                {'src': r['src']}] for r in ranked(d['rows'])]},
         'asks': {'cols': ['Coin' if lang == 'en' else '币', 'Sent to (each name opens its own page)' if lang == 'en' else '发给谁（点名字看它自己的说明）'], 'group': True, 'mute': [1], 'cls': 'as',
                  'rows': [[mk(r), {'t': (r['t'] + ('：' if lang == 'zh' else ': ') if r.get('t') else '') + r['to'], 'by': r['src']}] for r in ranked(d['asks'])]}}
@@ -4109,15 +4137,15 @@ def answer_pages(views, head, asof, gov=None):
                        'ML-DSA 是 NIST 的 FIPS 204 标准，前身是 CRYSTALS-Dilithium。'},
         'sections': [
             {'id': 'mainnet', 'h': {'en': f'ML-DSA signatures live on mainnet: {len(ml_live)} chains', 'zh': f'主网上已能用 ML-DSA 签名：{len(ml_live)} 条'},
-             'body': [{'table': {'cols': ML_COLS, 'group': True, 'mute': [1, 2, 3, 4], 'cls': 'ml', 'rows': [r for v in ml_live for r in ml_rows(v)]}}]},
+             'body': [{'table': {'cols': ML_COLS, 'group': True, 'mute': [1, 2, 3, 4], 'cls': 'ml', 'fold': 1, 'rows': [r for v in ml_live for r in ml_rows(v)]}}]},
             *([{'id': 'testnet', 'h': {'en': f'ML-DSA on a test network only: {len(ml_test)} chains', 'zh': f'ML-DSA 只在测试网上：{len(ml_test)} 条'},
-                'body': [{'table': {'cols': ML_NOT, 'group': True, 'mute': [1, 2, 3, 4], 'cls': 'ml', 'rows': [r for v in ml_test for r in ml_rows(v)]}}]}] if ml_test else []),
+                'body': [{'table': {'cols': ML_NOT, 'group': True, 'mute': [1, 2, 3, 4], 'cls': 'ml', 'fold': 1, 'rows': [r for v in ml_test for r in ml_rows(v)]}}]}] if ml_test else []),
             {'id': 'proposals', 'h': {'en': f'ML-DSA proposed, in research or verification only: {len(ml_plan)} chains', 'zh': f'ML-DSA 在提案、研究中或只做验证：{len(ml_plan)} 条'},
-             'body': [{'table': {'cols': ML_NOT, 'group': True, 'mute': [1, 2, 3, 4], 'cls': 'ml', 'rows': [r for v in ml_plan for r in ml_rows(v)]}},
+             'body': [{'table': {'cols': ML_NOT, 'group': True, 'mute': [1, 2, 3, 4], 'cls': 'ml', 'fold': 1, 'rows': [r for v in ml_plan for r in ml_rows(v)]}},
                       *([{'p': {'en': '“Verification only”: mainnet checks ML-DSA signatures, in contracts or from other chains; accounts do not sign with it.',
                                 'zh': '「只做验证」指主网能验证 ML-DSA 签名（合约里的或其他链的），账户本身不用它签名。'}}] if any(is_ml(r) and r['role'] == 'verify' for v in ml_plan for r in v['sig_sets']) else [])]},
             *([{'id': 'dilithium-family', 'h': {'en': f'Dilithium-family signatures on mainnet, not shown to be FIPS 204 ML-DSA: {len(ml_pre)} chains', 'zh': f'主网用 Dilithium 系签名，但没有证据表明是 FIPS 204 ML-DSA：{len(ml_pre)} 条'},
-                'body': [{'table': {'cols': ML_COLS, 'group': True, 'mute': [1, 2, 3, 4], 'cls': 'ml', 'rows': [r for v in ml_pre for r in ml_rows(v)]}}]}] if ml_pre else []),
+                'body': [{'table': {'cols': ML_COLS, 'group': True, 'mute': [1, 2, 3, 4], 'cls': 'ml', 'fold': 1, 'rows': [r for v in ml_pre for r in ml_rows(v)]}}]}] if ml_pre else []),
             {'id': 'about-ml-dsa', 'h': {'en': 'What ML-DSA is', 'zh': 'ML-DSA 是什么'},
              'body': [{'p': {'en': 'ML-DSA is a lattice-based signature that NIST published as FIPS 204 in August 2024, in three parameter sets: ML-DSA-44, ML-DSA-65 and ML-DSA-87.',
                              'zh': 'ML-DSA 是基于格的签名，NIST 于 2024 年 8 月发布为 FIPS 204，有三组参数：ML-DSA-44、ML-DSA-65 和 ML-DSA-87。'}},
@@ -4173,7 +4201,7 @@ def answer_pages(views, head, asof, gov=None):
             {'id': 'exposed', 'h': {'en': 'Coins with a public key already on chain', 'zh': '公钥已经公开在链上的币'},
              'tl': {'en': 'Some addresses show their public key only once coins are sent from them; others show it from the start.',
                     'zh': '有些地址转出时才公开公钥，有些从一开始就公开。'},
-             'body': [{'table': {'cols': [{'en': 'Chain', 'zh': '链'}, {'en': 'Coins with a public key on chain', 'zh': '公钥已公开的币'}, {'en': 'Who counted', 'zh': '谁统计的'}, {'en': 'Date', 'zh': '日期'}], 'rows': [exp_row(v) for v in expo]}},
+             'body': [{'table': {'fold': 1, 'cols': [{'en': 'Chain', 'zh': '链'}, {'en': 'Coins with a public key on chain', 'zh': '公钥已公开的币'}, {'en': 'Who counted', 'zh': '谁统计的'}, {'en': 'Date', 'zh': '日期'}], 'rows': [exp_row(v) for v in expo]}},
                       {'p': {'en': 'In the week to 6 December 2026, 341,000 BTC moved off exposed addresses, the largest weekly drop since 2011, mostly exchanges moving cold wallets.', 'zh': '截至 2026-12-06 的一周，34.1 万枚 BTC 从已暴露的地址转走，是 2011 年以来最大的单周降幅，多数是交易所转移冷钱包。'}},
                       {'links': [{'href': 'https://research.glassnode.com/the-week-onchain-week-49-2026/', 'text': {'en': 'Glassnode, week 49', 'zh': 'Glassnode 第 49 周'}}]}]},
             {'id': 'when', 'h': {'en': 'When', 'zh': '什么时候'},
@@ -4510,7 +4538,7 @@ def main():
         hv = {v['id']: home_view(v, lang) for v in views}
         stp = STEPS.load()['chains']
         side = {v['id']: {'lad': STEPS.ladder(v['steps'], lambda r, v=v: S.reached(v, r)), 'goal': STEPS.goal_of(stp.get(v['id'], {}), lang, asof), 'sgn': v['sgt'][lang], 'old': (stp.get(v['id'], {}).get('old_coins') or {}).get('value')} for v in views}  # the comparison's own rows (0.7.31)
-        cv = {v['id']: dict(hv[v['id']], card=S.card_of(v, lang, asof), listed=v.get('listed')) for v in views}  # listed: the image's "Newly listed" tag
+        cv = {v['id']: dict(hv[v['id']], card=S.card_of(v, lang, asof), listed=v.get('listed'), **{k: True for k in ('mig_part', 'gen_open') if v.get(k)}) for v in views}  # listed: the image's "Newly listed" tag
         if vindex is None:  # which filter values have chains: app.js's own filters decide (viewIndex), run once
             vindex = prerender([dict(home, page='views')])[0]['views']
         # a filter that leaves one chain shares that chain's facts, as /view/<filter>/ says them (the home list has no card data of its own)
@@ -4581,6 +4609,10 @@ def main():
                 if sec.get('marks'):
                     sec['marks'] = [{'id': v['id'], 'name': v['name'], 'icon': v['icon']} for i in sec['marks'] for v in views if v['id'] == i]
                 for blk in sec['body']:
+                    if blk.get('table'):  # a row about a chain that has left the table (taken out, or pending again) goes with it
+                        blk['table']['rows'] = [row for row in blk['table']['rows'] if all(x['chain'] in by_id for x in row if isinstance(x, dict) and isinstance(x.get('chain'), str))]
+                    for x in (x for row in (blk.get('table') or {}).get('rows', []) for x in row if isinstance(x, dict) and isinstance(x.get('chain'), str)):  # a chain of ours named by its id: its mark, its name, its page
+                        x['chain'] = {'id': x['chain'], 'name': local(by_id[x['chain']]), 'icon': by_id[x['chain']]['icon'], 'own': True}
                     if isinstance(blk.get('list'), list):
                         blk['list'] = [{'text': x, 'src': [], 'chain': {k: lead_chain(x)[k] for k in ('id', 'name', 'icon')}} if lead_chain(x) else x for x in blk['list']]
                         # 0.7.43: a row's mark and name lead to the chain's page wherever it has one here (a layer 2 network without a page has none)

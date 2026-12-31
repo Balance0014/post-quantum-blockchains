@@ -628,7 +628,7 @@
   {
    "id": "types",
    "h": {
-    "en": "Addresses it can check: {chains} chains. The rule only: {rules} more",
+    "en": "Checks addresses on {chains} chains, explains the rule for {rules} more",
     "zh": "能查 {chains} 条链的地址，另有 {rules} 条只说明规则"
    },
    "faq": false,
@@ -998,6 +998,7 @@
   },
   {
    "c": "eth",
+   "many": {"en": "Any 0x… address", "zh": "0x… 开头的都看这里"},
    "pre": {
     "en": "0x…, an ordinary account",
     "zh": "0x…，普通账户"

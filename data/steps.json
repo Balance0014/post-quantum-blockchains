@@ -365,8 +365,8 @@
     "url": "https://github.com/zodl-inc/zodl-android/releases/tag/3.23.0-4446"
    },
    "now": {
-    "en": "Since NU8 (2026-12-17), holders can move ZEC to a new post-quantum transparent address, where amounts are public. ZEC that is not moved still uses classical signatures. A proposal, not decided, would stop ZEC leaving the old Sapling pool for a time from 12 January 2027.",
-    "zh": "自 NU8（2026-12-17）起，可以把 ZEC 转到新的抗量子透明地址，转过去后金额公开；不转的还是传统签名。有提案要在 2027-01-12 暂停从旧 Sapling 池转出，还没有定案。",
+    "en": "Since the NU8 upgrade, holders can move ZEC to a new post-quantum transparent address, where amounts are public. ZEC that is not moved still uses classical signatures. A proposal, not decided, would stop ZEC leaving the old Sapling pool for a time from 12 January 2027.",
+    "zh": "NU8 升级后，可以把 ZEC 转到新的抗量子透明地址，转过去后金额公开；不转的还是传统签名。有提案要在 2027-01-12 暂停从旧 Sapling 池转出，还没有定案。",
     "src": [
      {
       "url": "https://forum.zcashcommunity.com/t/proposal-to-disable-sapling-withdrawals-on-jan-12th-until-quantum-recovery-goes-live/60414",
@@ -1058,8 +1058,8 @@
     {
      "date": "2027-01",
      "due": "default",
-     "zh": "Slush 钱包正式版，新钱包默认用抗量子地址",
-     "en": "Slush wallet release, post-quantum by default for new wallets",
+     "zh": "Slush 钱包正式版，支持的新钱包类型默认用抗量子地址",
+     "en": "Slush wallet release, post-quantum by default for new wallets of the supported types",
      "set_by": "team",
      "url": "https://www.sui.io/post-quantum",
      "checked": true

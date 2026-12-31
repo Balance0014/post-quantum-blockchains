@@ -18,21 +18,16 @@ test.describe('Compare: the steps, the marked differences and the moving columns
     r.forEach((x, i) => { expect(x.n).toBe(5); expect(x.now, x.id).toBe(stages[i]); expect(x.colour, x.id).toBe(x.badge); });
     const heads = await page.locator('table.cmp').first().locator('tbody th').allTextContents();
     expect(heads.join('|')).not.toMatch(/Use today|Next to watch|今天能用|下一步看什么/);
-    const ROWS = [/^(Stage|阶段)/, /^(Target date|目标日期)/, /^(Signatures|签名)$/, /^(Signatures per payment|一笔转账要几种签名)/, /^(Coins you already hold|原来的币怎么办)/, /^(Outside audit|这部分代码的外部审计)/, /^(Exposure data|公钥暴露数据)/];
+    const ROWS = [/^(Stage|阶段)/, /^(Target date|目标日期)/, /^(Signatures|签名)$/, /^(Signatures per payment|一笔转账要几种签名)/, /^(Coins you already hold|原来的币怎么办)/, /^(Outside audit|这部分代码的外部审计)/, /^(Coins with exposed public keys|公钥已暴露的币)/];
     expect(heads.map((h) => ROWS.findIndex((r) => r.test(h.trim())))).toEqual(ROWS.map((_, i) => i)); // 0.7.52: named, not counted
     for (const id of ['near', 'algorand']) await expect(page.locator(`table.cmp td[data-c="${id}"] svg`).first(), `${id}: how the coins already held move`).toBeVisible();
   });
 
-  test('A row that says the same for all is dimmed; in the others the cells that differ are marked', async ({ page, u, phone, lang }) => {
+  test('A row that says the same for all is dimmed; no cell has a ground of its own that nothing explains', async ({ page, u, phone, lang }) => {
     await page.goto(u('compare/?c=bitcoin,near,algorand'));
-    const rows = await page.locator('table.cmp').first().locator('tbody tr').evaluateAll((trs) => trs.map((tr) => ({ eq: tr.classList.contains('eq'), t: tr.querySelector('th').textContent, v: [...tr.querySelectorAll('td')].map((td) => [td.textContent.trim(), td.classList.contains('df')]) })));
-    for (const r of rows.slice(1, -1)) {
-      const vs = r.v.map((x) => x[0]), same = new Set(vs).size === 1;
-      expect(r.eq, r.t).toBe(same);
-      const cnt = (t) => vs.filter((x) => x === t).length, most = Math.max(...vs.map(cnt)), tie = new Set(vs.filter((t) => cnt(t) === most)).size > 1;
-      r.v.forEach(([t, df]) => expect(df, `${r.t}: ${t}`).toBe(!same && (tie || cnt(t) < most)));
-    }
-    expect(rows[0].v.map((x) => x[1]), 'one at stage 2, two at stage 4').toEqual([true, false, false]);
+    const rows = await page.locator('table.cmp').first().locator('tbody tr').evaluateAll((trs) => trs.map((tr) => ({ eq: tr.classList.contains('eq'), t: tr.querySelector('th').textContent, v: [...tr.querySelectorAll('td')].map((td) => td.textContent.trim()), bg: [...new Set([...tr.querySelectorAll('td')].map((td) => getComputedStyle(td).backgroundColor))] })));
+    for (const r of rows.slice(1, -1)) expect(r.eq, r.t).toBe(new Set(r.v).size === 1);
+    for (const r of rows) expect(r.bg.length, r.t).toBe(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), 'no sideways scroll').toBe(true);
     expect(await page.locator('table.cmp').first().evaluate((t) => t.scrollWidth <= t.parentElement.clientWidth + 1)).toBe(true);
     if (phone) { const [a, b] = await page.locator('table.cmp').first().locator('tbody tr').first().locator('td').evaluateAll((ts) => ts.map((t) => t.getBoundingClientRect().top)); expect(Math.abs(a - b), 'two chains side by side on a phone').toBeLessThan(2); }

@@ -19,7 +19,7 @@ import answer as ANS
 import attention
 import steps as STEPS
 from sig_scatter import proof_only
-from sigline import DISPLAY_ROLES
+from sigline import DISPLAY_ROLES, early
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -125,7 +125,8 @@ def card_of(v, lang, asof):
         'today': _one(hold.get('today'), lang) or _one(four.get('today'), lang) or _one(v.get('holder'), lang),
         'next': _one(hold.get('signal'), lang) or _one(four.get('next'), lang),
         'watch': _one(four.get('watch'), lang),
-        'expo': ex and expo_of(v, lang) and {'fig': (ex.get('figure_zh') if lang == 'zh' and ex.get('figure_zh') else ex.get('figure')),
+        # 0.7.63: every published figure, as on the chain's page; a picture prints only the ones expo_of can read (x)
+        'expo': ex and ex.get('figure') and {'fig': (ex.get('figure_zh') if lang == 'zh' and ex.get('figure_zh') else ex.get('figure')),
                         'what': _first_sentence(_one(ex, lang), lang), 'url': ex.get('source_url'),
                         'pub': (ex.get('publisher_zh') if lang == 'zh' and ex.get('publisher_zh') else ex.get('publisher'))},
         'tool': (v.get('tool') or {}).get('url') if ANS.has_tool(v.get('tool')) else None, 'src': v.get('basis_src'), 'up30': up30(v, asof), 'u': use_of(v), 'x': expo_of(v, lang), **({'tk': test_kind(v, lang)} if test_kind(v, lang) else {}),
@@ -655,9 +656,9 @@ GRID_MAX = 20  # icons on a card's grid (say.js and cards.js draw no more than f
 
 ROLE = {
     'en': {'default': 'Default for new keys', 'selectable': 'Selectable', 'legacy': 'Legacy, still accepted', 'testnet': 'Testnet',
-           'proposed': 'Proposal', 'experimental': 'Experimental, not enabled', 'validators': 'Validators only', 'verify': 'Verification only'},
+           'proposed': 'Proposal', 'candidate': 'Candidate', 'experimental': 'Experimental, not enabled', 'validators': 'Validators only', 'verify': 'Verification only'},
     'zh': {'default': '新密钥默认', 'selectable': '可选用', 'legacy': '仍被接受', 'testnet': '测试网',
-           'proposed': '提案', 'experimental': '实验版本，未启用', 'validators': '仅验证者', 'verify': '只能验证，账户不能用它签'},
+           'proposed': '提案', 'candidate': '候选', 'experimental': '实验版本，未启用', 'validators': '仅验证者', 'verify': '只能验证，账户不能用它签'},
 }
 
 
@@ -750,7 +751,7 @@ def sigs_rows(v, lang):
     out = []
     for r in rows:
         role = r.get('role')
-        label = DISPLAY_ROLES[role][lang == 'en'] if role in DISPLAY_ROLES else ROLE[lang].get(role, role or '')
+        label = DISPLAY_ROLES[role][lang == 'en'] if role in DISPLAY_ROLES else ROLE[lang].get(early(v, role), role or '')
         if r.get('accepted_in') == 'code':  # only the code was read (scripts/sigline.py still)
             label = 'Legacy, still accepted by the node code' if lang == 'en' else '节点代码仍接受'
         bits = [label]

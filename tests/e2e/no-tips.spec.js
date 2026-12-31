@@ -29,7 +29,7 @@ test('A filter says what its options mean behind its "?", and an option with no 
   test.skip(phone, 'a finger does not hover');
   await page.goto(u('#chains'));
   const q = (k) => page.locator(`#fsheet .frow:has(.fbtn[data-k="${k}"]) .lab .term[data-def]`).first();
-  await expect(q('stage')).toHaveAttribute('data-def', lang === 'zh' ? /4–5 · / : /4–5 · /);
+  await expect(q('stage')).toHaveAttribute('data-def', lang === 'zh' ? /4\+5 · / : /4\+5 · /);
   await expect(q('cat')).toHaveAttribute('data-def', /CoinGecko/);
   await expect(q('cons')).toHaveAttribute('data-def', /[Rr]ollup/);
   await expect(page.locator('.fbtn[data-tip], .fbtn[title]')).toHaveCount(0);

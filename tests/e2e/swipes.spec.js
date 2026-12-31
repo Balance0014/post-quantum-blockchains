@@ -174,7 +174,7 @@ test.describe('one touch, one thing', () => {
       const off = await page.evaluate(() => [...document.querySelectorAll('.prose :is(ul,ol) img.cic, .qa-coin img.cic')].filter((i) => !(i.closest('a') || { getAttribute: () => '' }).getAttribute('href').includes('/chains/')).map((i) => i.closest('li, .qa-coin').textContent.trim().slice(0, 50)));
       expect(off, p).toEqual([]);
     }
-    await page.goto(u('ml-dsa/')); const a = page.locator('.prose .tb-ml tbody th a').first(), to = await a.getAttribute('href'); await a.locator('img').tap(); await page.waitForURL((x) => x.pathname === to);
+    await page.goto(u('ml-dsa/')); const a = page.locator('.prose .tb-ml tbody th a').first(), to = await a.getAttribute('href'), more = page.locator('.prose .tb-ml tbody .tb-x').first(); if (await more.isVisible()) { await more.tap(); await expect(more).toHaveAttribute('aria-expanded', 'true'); } /* 0.7.63: on a phone the first touch opens the line, then the name is a link */ await a.locator('img').tap(); await page.waitForURL((x) => x.pathname === to);
     expect((await page.goBack(), await page.locator('.prose .tb-ml tbody th a').count())).toBeGreaterThan(40);
     await expect(page.locator('.prose .tb-ml tbody tr').first().locator('a')).toHaveCount(2); // the source link beside it stays a link of its own
   });

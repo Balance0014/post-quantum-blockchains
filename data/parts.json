@@ -680,8 +680,8 @@
    {
     "part": "block",
     "state": "unknown",
-    "en": "Proof of stake since 11 October; the code of the running nodes is not public.",
-    "zh": "10 月 11 日起改用权益证明；现行节点的代码没有公开。",
+    "en": "The code of the nodes running now is not public, so how they sign blocks cannot be read.",
+    "zh": "现在运行的节点没有公开代码，看不到出块用哪种签名。",
     "url": "https://medium.com/mochimo-official/mochimo-the-post-quantum-blockchain-has-moved-to-proof-of-stake-29ce0433d43d",
     "checked": "2026-12-30"
    }

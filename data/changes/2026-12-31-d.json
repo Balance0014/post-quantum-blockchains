@@ -1,0 +1,101 @@
+{
+ "date": "2026-12-31",
+ "kind": "corrections",
+ "version": "0.7.63",
+ "title": {
+  "en": "Jetsam: how block subsidies are split; Raqcoin: old addresses keep their old keys",
+  "zh": "Jetsam 写明区块补贴怎么分；Raqcoin 旧地址的币转走前仍用旧密钥"
+ },
+ "about": "Read from Jetsam's consensus code and the signature tables of Pearl, Abelian, TON and Bitcoin Cash. No stage changes. Not written by the patrol.",
+ "chains": [
+  {
+   "chain": "jetsam",
+   "short": {
+    "en": "block subsidies in a row of their own; stage unchanged",
+    "zh": "区块补贴单列一行；阶段不变"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added: up to block 369,600, block subsidies go 90% to miners, up to 5% to the Network Fund and up to 5% to the Lab Fund.",
+     "zh": "新增：到第 369,600 个区块为止，区块补贴 90% 给矿工，网络基金和开发方的 Lab 基金各得至多 5%。"
+    },
+    {
+     "field": "data",
+     "en": "The sentence on block rewards has left the note on the algorithm.",
+     "zh": "关于区块奖励的那句从算法说明里拿出。"
+    }
+   ]
+  },
+  {
+   "chain": "raqcoin",
+   "short": {
+    "en": "old addresses keep their old keys; stage unchanged",
+    "zh": "旧地址的币转走前仍用旧密钥；阶段不变"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Coins at addresses from before 1 February 2023 keep their old keys until they are moved to a new address. It said that these coins have to be moved.",
+     "zh": "2023-02-01 升级前的旧地址，里面的币转到新地址后才换成新密钥。原来写的是要转到新地址。"
+    }
+   ]
+  },
+  {
+   "chain": "pearl",
+   "short": {
+    "en": "its XMSS parameters are its own; stage unchanged",
+    "zh": "XMSS 用的是项目自己的参数；阶段不变"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "XMSS: marked as a parameter set of the project's own, not the one in the standard.",
+     "zh": "XMSS：标为项目自己的参数，不是标准里的那一组。"
+    }
+   ]
+  },
+  {
+   "chain": "abelian",
+   "short": {
+    "en": "its signature is its own construction; stage unchanged",
+    "zh": "签名是项目自己的构造；阶段不变"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Marked as a scheme of the project's own, no longer as a variant of a standard.",
+     "zh": "标为项目自己的方案，不再标为标准的变体。"
+    }
+   ]
+  },
+  {
+   "chain": "ton",
+   "short": {
+    "en": "a third party's test is an experiment; stage unchanged",
+    "zh": "第三方的演示标为实验；阶段不变"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "XMSS: marked as an experiment. It is a third party's demo wallet on the test network, not something the chain's testnet supports.",
+     "zh": "XMSS：改标为实验。这是第三方钱包在测试网上的演示，不是测试网已经支持。"
+    }
+   ]
+  },
+  {
+   "chain": "bitcoin-cash",
+   "short": {
+    "en": "a third party's test is an experiment; stage unchanged",
+    "zh": "第三方的演示标为实验；阶段不变"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "LM-OTS: marked as an experiment. It is a third party's demo vault on the test network, not something the chain's testnet supports.",
+     "zh": "LM-OTS：改标为实验。这是第三方金库在测试网上的演示，不是测试网已经支持。"
+    }
+   ]
+  }
+ ]
+}

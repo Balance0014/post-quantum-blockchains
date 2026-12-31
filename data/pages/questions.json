@@ -64,6 +64,13 @@
         "en": "Ethereum layer 2s",
         "zh": "以太坊 layer 2"
        }
+      },
+      {
+       "href": "https://balance0014.github.io/post-quantum-blockchains/quantum-resistant-privacy-coins/",
+       "text": {
+        "en": "Privacy coins",
+        "zh": "隐私币"
+       }
       }
      ]
     }
@@ -290,13 +297,6 @@
        }
       },
       {
-       "href": "https://balance0014.github.io/post-quantum-blockchains/quantum-resistant-privacy-coins/",
-       "text": {
-        "en": "Privacy coins",
-        "zh": "隐私币"
-       }
-      },
-      {
        "href": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki",
        "text": {
         "en": "BIP-360, draft",
@@ -380,8 +380,8 @@
     },
     {
      "p": {
-      "en": "Every month, we check each row again against its sources.",
-      "zh": "每月按出处逐行复核。"
+      "en": "A chain with something new is checked against its sources that day; every other row at least every 45 days.",
+      "zh": "链上有新动作的，当天对着出处核；没有新动作的，最长 45 天重核一遍。"
      }
     },
     {

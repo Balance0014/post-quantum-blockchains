@@ -1,7 +1,10 @@
 """check_links asks a link that timed out, or whose connection was refused or reset, once more at the end of the run, and only then judges it (12-10: two PRs went red
 on one-off timeouts at web.archive.org and xmrchain.net). Other failures are judged at once; two timeouts are still broken."""
 import os
+import re
 import sys
+import threading
+import time
 import unittest
 from pathlib import Path
 
@@ -72,6 +75,30 @@ class RecheckTimeouts(unittest.TestCase):
         results, again, asked = self.run_with(first, {})
         self.assertEqual((again, asked), ([], []))
         self.assertEqual(results, first)
+
+    def test_a_site_that_never_ends_holds_no_round(self):
+        # 12-31: the patrol's step ran into its 40 minutes in the second round, and not one link was reported
+        go = threading.Event()
+        def fetch(u):
+            if 'drip' in u:
+                go.wait(30)
+            return (200, '')
+        drip, good = 'https://drip.example/', 'https://good.example/'
+        try:
+            t = time.monotonic()
+            results = {drip: TIMEOUT, good: TIMEOUT}
+            C.recheck_timeouts(results, fetch_one=fetch, wait=0, limit=0.3)
+            self.assertEqual(results, {drip: TIMEOUT, good: (200, '')})
+            got = C.fetch_all([drip, good], fetch_one=fetch, limit=0.3)
+            self.assertEqual((got[good][0], got[drip][0]), (200, 0))
+            self.assertLess(time.monotonic() - t, 10)
+        finally:
+            go.set()
+
+    def test_all_rounds_fit_in_the_step_of_the_patrol(self):
+        yml = (ROOT / '.github/workflows/patrol.yml').read_text(encoding='utf-8')
+        step = int(re.search(r'timeout-minutes: (\d+)\n(?:(?! *- name).*\n)*?.*check_links\.py', yml)[1])
+        self.assertLess(C.LIMIT + C.RECHECK_ROUNDS * (C.RECHECK_WAIT + C.RECHECK_LIMIT), (step - 3) * 60)
 
     def test_main_runs_the_second_round(self):
         src = (ROOT / 'scripts/check_links.py').read_text(encoding='utf-8')

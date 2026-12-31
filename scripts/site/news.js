@@ -6,6 +6,7 @@
    - words that ask rather than name (什么时候, 怎么样, when, which) are left out;
    - the rest must all be in the entry, in either language: an entry that has the words as typed comes first (newest first), then those that have another word
      for the same thing, under a heading that says which word it was;
+   - a day, a month, "yesterday" or "this week", as people write them (2026-12-29, 12-29, 12/29, 12月29日, Dec 29, December 2026), keeps the entries of that time (0.7.63);
    - a Latin word nothing has, one or two letters from a word the entries do have, is read as that word, and the page says so. */
 (function (root) {
   "use strict";
@@ -71,12 +72,36 @@
     return { coins: coins, terms: terms, fix: fix, coin: coin };
   }
 
+  /* the time a text names: {t: does this day belong, rest: the other words}, or null. A day without a year is that day of any year; 29/12 is read as 12/29 */
+  var MON = "jan feb mar apr may jun jul aug sep oct nov dec".split(" "), ME = "(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\\.?";
+  function when(q, now) {
+    var two = function (n) { return (n < 10 ? "0" : "") + +n; }, iso = function (d) { return d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate()); }, back = function (n) { var d = new Date(now || Date.now()); d.setDate(d.getDate() - n); return iso(d); };
+    var B = "(^|[\\s,，])", E = "(?=$|[\\s,，]|[㐀-鿿])", mm = function (w) { return MON.indexOf(w.slice(0, 3)) + 1; };
+    var day = function (y, m, d) { if (m > 12 && d <= 12) { var x = m; m = d; d = x; } return m >= 1 && m <= 12 && d >= 1 && d <= 31 ? function (e) { return y ? e === y + "-" + two(m) + "-" + two(d) : e.slice(4) === "-" + two(m) + "-" + two(d); } : null; };
+    var month = function (y, m) { return m >= 1 && m <= 12 ? function (e) { return y ? e.slice(0, 7) === y + "-" + two(m) : e.slice(4, 7) === "-" + two(m); } : null; };
+    var P = [
+      [B + "(20\\d\\d)\\s*[-/.年]\\s*(\\d{1,2})\\s*[-/.月]\\s*(\\d{1,2})\\s*[日号]?" + E, function (m) { return day(m[2], +m[3], +m[4]); }],
+      [B + "(20\\d\\d)\\s*[-/年]\\s*(\\d{1,2})\\s*月?份?" + E, function (m) { return month(m[2], +m[3]); }],
+      ["(^|[^\\d])(\\d{1,2})\\s*月\\s*(\\d{1,2})\\s*[日号]?" + E, function (m) { return day("", +m[2], +m[3]); }],
+      ["(^|[^\\d])(\\d{1,2})\\s*月份?" + E, function (m) { return month("", +m[2]); }],
+      [B + "(\\d{1,2})[-/](\\d{1,2})" + E, function (m) { return day("", +m[2], +m[3]); }],
+      [B + ME + "\\s*(\\d{1,2})(?:st|nd|rd|th)?(?:,?\\s*(20\\d\\d))?" + E, function (m) { return day(m[4] || "", mm(m[2]), +m[3]); }],
+      [B + "(\\d{1,2})(?:st|nd|rd|th)?\\s*" + ME + "(?:,?\\s*(20\\d\\d))?" + E, function (m) { return day(m[4] || "", mm(m[3]), +m[2]); }],
+      [B + ME + ",?\\s*(20\\d\\d)" + E, function (m) { return month(m[3], mm(m[2])); }],
+      [B + "(january|february|april|june|july|august|september|october|november|december)" + E, function (m) { return month("", mm(m[2])); }],
+      ["(今天|\\btoday\\b)", function () { var d = back(0); return function (e) { return e === d; }; }], ["(昨天|\\byesterday\\b)", function () { var d = back(1); return function (e) { return e === d; }; }],
+      ["(这周|本周|这一周|\\bthis week\\b)", function () { var d = back((new Date(back(0) + "T00:00:00Z").getUTCDay() + 6) % 7); return function (e) { return e >= d; }; }], /* a week starts on Monday here */
+      ["(近一周|最近一周|过去一周|\\bpast week\\b|\\blast 7 days\\b)", function () { var d = back(6); return function (e) { return e >= d; }; }], ["(这个月|本月|\\bthis month\\b)", function () { return month(back(0).slice(0, 4), +back(0).slice(5, 7)); }]];
+    for (var i = 0; i < P.length; i++) { var m = q.match(new RegExp(P[i][0])), t = m && P[i][1](m); if (t) return { t: t, rest: q.replace(m[0], " ") }; }
+    return null;
+  }
+
   /* find(index, text, {lang, chains}) → {lit: [entry], near: [entry], via: [word], fix: [[typed, read as]], coins: [chain], terms: [word], none: bool}
      index: [{c: [chain ids], d: day, s: everything it says, in both languages, folded, …}], newest first */
   function find(index, text, opt) {
     var none = { lit: [], near: [], via: [], fix: [], coins: [], terms: [], none: true, empty: true };
     group("");
-    var r = read(opt.chains, text, opt); if (!r.coins.length && !r.terms.length) return none;
+    var wh = when(fold(text), opt.now), r = read(opt.chains, wh ? wh.rest : text, opt); if (!r.coins.length && !r.terms.length && !wh) return none;
     var inCoin = function (e) { return !r.coins.length || r.coins.some(function (c) { return e.c.indexOf(c.id) >= 0; }); };
     var said = r.coins.map(function (c) { return [c.name, c.zh_name].filter(Boolean).map(fold).filter(function (n) { return CJK.test(n) || n.length > 3; }); });
     /* a word no entry has, in any form: a coin with a letter wrong, else the word it is nearest to */
@@ -93,6 +118,7 @@
     if (lost.length) return { lit: [], near: [], via: [], fix: r.fix, coins: r.coins, terms: r.terms, none: true };
     var lit = [], near = [], via = [], also = [];
     index.forEach(function (e) {
+      if (wh && !wh.t(e.d)) return;
       var own = inCoin(e), by = !own && terms.length === 0 && said.some(function (ns) { return ns.some(function (n) { return has(e.s, n); }); });
       if (!own && !by) return;
       var w = [], ok = terms.every(function (t) { if (has(e.s, t[0])) return true; var a = t[1].filter(function (x) { return has(e.s, x); }), zh = opt.lang === "zh"; if (!a.length) return false;

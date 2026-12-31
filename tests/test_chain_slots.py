@@ -46,7 +46,7 @@ SLOTS = [
 # the small labels a header may carry, each by a rule that holds for any chain: first listed in the last 14 days, pending listing,
 # the day it was checked, and since 0.7.33 the stage badge beside the name (its number is the chain's stage)
 LABELS = {'chk', 'newb', 'wtag', 'pend', 'badge', 'plain', 's0', 's1', 's2', 's3', 's4', 's5'}
-PLAIN = {'catm', 'mono', 'nb', 'nb-w', 'term', 'vh'}
+PLAIN = {'catm', 'dy', 'mono', 'nb', 'nb-w', 'term', 'vh'}
 
 
 class Tree(HTMLParser):

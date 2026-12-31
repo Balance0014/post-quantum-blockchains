@@ -238,7 +238,7 @@ class AnswerPages(unittest.TestCase):
                 chains = lambda t: set(re.findall(r'/chains/([a-z0-9-]+)/" translate="no">', t))
                 self.assertEqual(chains(card), want['mainnet'] | want['testnet'] | want['proposals'])
                 # 0.7.56: the card counts the same three groups as the page (BNB Chain stood under "proposed" here and on a test network there)
-                groups = [chains(x) for x in card.split('class="dz-use"')[1:]]
+                groups = [chains(x) for x in re.split(r'class="dz-use(?: dz-fo)?"', card)[1:]]
                 self.assertEqual(groups, [want['mainnet'], want['testnet'], want['proposals']])
                 self.assertNotIn('q-bitx', chains(odd))
                 self.assertLessEqual(chains(odd), want['dilithium-family'])

@@ -10,6 +10,7 @@ from html import unescape
 from test_chain_slots import Built, LANGS
 import listing as LST
 import sig_scatter as SIG
+import sigline as SGL
 import steps as STEPS
 
 
@@ -31,10 +32,43 @@ class SigTags(Built):
                 names = [t['n']['en'] for t in g['t'] if t['n']]
                 self.assertEqual(len(names), len(set(names)))
                 if sets:
-                    rank = SIG.ROLE_ORDER.index
+                    rank = lambda r: SIG.ROLE_ORDER.index({'candidate': 'proposed', 'contracts': 'testnet'}.get(r, r))
                     self.assertEqual(rank(g['t'][0]['r']), min(rank(r['role']) for r in sets), 'the furthest along comes first')
                 if c['stage'] >= 4:
                     self.assertIn(g['t'][0]['r'], ('default', 'selectable'))
+
+    def test_a_proposal_only_from_stage_2_on(self):
+        """"Proposal" is the name of stage 2. Below it no page calls a scheme that (0.7.63: 23 chains, Flare and Dogecoin among them)."""
+        word = {'': SGL.LABEL['proposed'][1], 'zh/': SGL.LABEL['proposed'][0]}
+        low = [c for c in self.listed if c['stage'] < 2 and any(r['role'] == 'proposed' for r in SIG.current_sets(c) or [])]
+        self.assertGreater(len(low), 10)
+        for c in low:
+            self.assertNotIn('proposed', [t['r'] for t in self.tags[c['id']]['t']], c['id'])
+            for pre in word:
+                h = self.html(f"{pre}chains/{c['id']}/index.html")
+                sig = h[h.index('id="ha-sig"'):]
+                heads = [plain(x) for x in re.findall(r'<dt[^>]*>(.*?)</dt>', sig[:sig.index('id="ha-', 20)], re.S)]
+                self.assertTrue(heads, c['id'])
+                self.assertNotRegex(h, r'已提出，未启用|Proposed, not enabled', (pre, c['id']))
+                self.assertNotRegex(plain(sig[:sig.index('</section>')] if '</section>' in sig else sig), r'(?<![a-z] )Proposed: |(?<![\u4e00-\u9fff])提出：', (pre, c['id']))
+                self.assertNotIn(word[pre], heads, (pre, c['id']))
+        for c in self.listed:  # and from stage 2 on it keeps the name
+            if c['stage'] == 2:
+                self.assertNotIn('candidate', [t['r'] for t in self.tags[c['id']]['t']], c['id'])
+
+    def test_a_testnet_only_where_an_account_signs_there(self):
+        """0.7.63: BNB Chain's testnet lets contracts check the signature and TON's row was somebody else's wallet; both read "testnet" in the table."""
+        some = [c for c in self.listed if any(r.get('contracts_on') for r in c.get('sig_sets') or [])]
+        self.assertTrue(some)
+        for c in some:
+            names = SIG.short_names([r for r in c['sig_sets'] if r.get('contracts_on')])
+            for t in self.tags[c['id']]['t']:
+                if t['n'] in names:
+                    self.assertEqual(t['r'], 'contracts', c['id'])
+        for c in self.listed:
+            for r in c.get('sig_sets') or []:
+                if r['role'] == 'testnet':
+                    self.assertNotRegex(r['since']['en'] + ' ' + ((r.get('note') or {}).get('en') or '').split('. ')[0], r'(?i)third[- ]party', (c['id'], 'a third party trying it is an experiment, not the chain\'s testnet'))
 
     def test_the_tables(self):
         for lang, pre in LANGS.items():

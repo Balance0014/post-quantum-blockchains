@@ -33,7 +33,7 @@ LANGS = (('en', ''), ('zh', 'zh/'))
 
 def text_of(html):
     html = re.sub(r'<(script|style|svg|template)\b.*?</\1>', '', html, flags=re.S)
-    return re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'<span class="nb-w">([^<]*)</span>', r'\1', html)))).strip()
+    return re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', ' ', B.unwhole(html)))).strip()
 
 
 # what the site never says about a chain: a verdict or advice

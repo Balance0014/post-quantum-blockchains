@@ -1,4 +1,5 @@
 // 0.7.56: no English word is cut in its middle at the end of a line ("Decemb|er 2026" in a table), on any kind of page, at six widths.
+// 0.7.63: nor a day: "2026-12-" stood over "27" in all thirteen rows of a table, on a desktop; "29 Dec" over "2026" beside every step of an English chain page.
 // A break after a slash, a hyphen or a space is fine; the letters of an address, of code and of text that only a screen reader gets are left out.
 const { test, expect } = require('./helpers');
 const fs = require('fs'), path = require('path');
@@ -13,8 +14,8 @@ const cut = () => {
   const unseen = (e) => { for (let a = e; a && a !== document.body; a = a.parentElement) { const s = getComputedStyle(a), b = a.getBoundingClientRect(); if (s.position === 'absolute' && (b.width <= 2 || b.height <= 2 || s.clipPath !== 'none' || (s.clip && s.clip !== 'auto'))) return true; } return false; };
   for (let t; (t = w.nextNode());) {
     const e = t.parentElement;
-    if (!/[A-Za-z]{4}/.test(t.data) || !e || e.closest('script,style,code,pre,textarea,svg') || !e.checkVisibility({ contentVisibilityAuto: false, visibilityProperty: true })) continue;
-    for (const m of t.data.matchAll(/[A-Za-z]{4,}/g)) {
+    if (!/[A-Za-z]{4}|\d{4}-\d\d-\d\d|^\s*\d{1,2} [A-Z][a-z]{2} \d{4}\s*$/.test(t.data) || !e || e.closest('script,style,code,pre,textarea,svg') || !e.checkVisibility({ contentVisibilityAuto: false, visibilityProperty: true })) continue;
+    for (const m of t.data.matchAll(/[A-Za-z]{4,}|(?<![\w/-])\d{4}-\d\d-\d\d(?![\w/-])|^\s*\d{1,2} [A-Z][a-z]{2} \d{4}\s*$/g)) {
       const from = t.data.slice(0, m.index).search(/\S*$/), token = t.data.slice(from).match(/^\S*/)[0];
       if (/:\/\/|\.(?:io|com|org)\b/.test(token)) continue;
       const r = document.createRange(); r.setStart(t, m.index); r.setEnd(t, m.index + m[0].length);

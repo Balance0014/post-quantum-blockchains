@@ -35,7 +35,6 @@ W = {
     'econ': ('Consensus, issuance and supply', '共识、发行和供应'),
     'net': ('The network is running', '网络在运行'),
     'closed': ('A proposal that was closed', '关掉没采用的提案'),
-    'recent': ('Recent work', '最近在做的'),
     'unv': ('A claim we could not confirm', '还没核实的说法'),
     'read': ('Read from the network, the code or the docs', '从网络、代码或文档里读到的'),
 }
@@ -101,7 +100,7 @@ def facts(c, hold, step, econ):
     out += [('use', say('live'), _urls(c.get('pq_mainnet_since') or {})), ('use', say('mig'), _urls(c.get('migration') or {})), ('use', say('audit'), _urls(c.get('audit') or {})),
             ('use', say('tool'), _urls(c.get('pq_tool') or {})), ('use', say('expo'), _urls(c.get('exposure') or {})),
             ('use', say('where'), _urls((hold or {}).get('where') or {}) + _urls((hold or {}).get('limit') or {})), ('use', say('ask'), _urls((hold or {}).get('asks') or [])),
-            ('news', say('recent'), _urls(c.get('recent_work') or {})), ('next', say('closed'), _urls(c.get('closed_unmerged') or [])),
+            ('news', say('closed'), _urls(c.get('closed_unmerged') or [])),
             ('base', say('intro'), _urls(c.get('intro_sources') or [])), ('base', say('econ'), _urls((econ or {}).get('evidence') or []) + _urls((econ or {}).get('sources') or []))]
     n = c.get('network') or {}
     out.append(('base', say('net'), [u for u in (n.get('view_url'), n.get('block_interval_source'), (n.get('probe') or {}).get('url'), *_urls((c.get('listing') or {}))) if u]))

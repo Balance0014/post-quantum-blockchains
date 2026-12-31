@@ -190,10 +190,10 @@ test.describe('One selected look; nothing said twice', () => {
     expect(bg).toBe(chip);
   });
 
-  test('/official/ says "they bind government systems, not blockchains" once, without a lone number', async ({ page, u, lang }) => {
+  test('/official/ says whom a deadline binds in the rows, not again above them, and has no lone number', async ({ page, u, lang }) => {
     await page.goto(u('official/'));
     const n = await page.evaluate((zh) => (document.querySelector('#app').textContent.match(zh ? /约束的?是?政府系统/g : /bind government systems/g) || []).length, lang === 'zh');
-    expect(n).toBe(1);
+    expect(n).toBe(0); // 0.7.63: the paragraph repeated the table; each row says for whom (deadlines.spec.js)
     await expect(page.locator('.of-mean')).toHaveCount(0);
   });
 });

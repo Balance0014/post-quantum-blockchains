@@ -14,6 +14,8 @@ const MODES = ['copy'].concat(OLD_PORT ? ['older build'] : []);
 const NEWV = 'e2e0new0v1';
 const EXTRA = 'Zzzquantumcoin';
 
+// Safari's words for a font still loading when the page is left; a font that is missing answers 404 and is caught by its answer
+const leftFont = (m) => /assets\/fonts\/\S+ due to access control checks/.test(m);
 const ready = (page) => page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
 const vOf = (html) => (html.match(/assets\/app\.js\?v=([0-9a-f]+)/) || [])[1];
 const ours = (e) => !/\/og\/|fonts\.g/.test(e);
@@ -50,7 +52,7 @@ for (const mode of MODES) {
 
     test(`lazy file, link, Back and reload: nothing breaks, one reload shows the new version`, async ({ page, site, u }) => {
       const errors = [];
-      page.on('pageerror', (e) => errors.push(`script error: ${e.message}`));
+      page.on('pageerror', (e) => { if (!leftFont(e.message)) errors.push(`script error: ${e.message}`); });
       page.on('console', (m) => { if (m.type() === 'error' && ours(m.text()) && !/status of 404|Failed to load resource/.test(m.text())) errors.push(`console: ${m.text()}`); });
       page.on('response', (r) => { if (r.url().startsWith(site.origin) && r.status() >= 400 && ours(r.url()) && r.request().resourceType() !== 'document') errors.push(`${r.status()} ${r.url()}`); });
       const rel = await setup(site, u, mode);
@@ -109,7 +111,7 @@ for (const mode of MODES) {
     test(`the old page's script arrives after the release: the page still comes up`, async ({ page, site, u }) => {
       // the page's HTML is the old one; app.js is asked for after the first paint and the release lands before it arrives
       const errors = [];
-      page.on('pageerror', (e) => errors.push(`script error: ${e.message}`));
+      page.on('pageerror', (e) => { if (!leftFont(e.message)) errors.push(`script error: ${e.message}`); });
       page.on('console', (m) => { if (m.type() === 'error' && ours(m.text()) && !/status of 404|Failed to load resource/.test(m.text())) errors.push(`console: ${m.text()}`); });
       const rel = await setup(site, u, mode);
       site.rules.delay.push({ match: 'assets/app.js', ms: 2500 });

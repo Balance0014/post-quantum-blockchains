@@ -1153,6 +1153,29 @@
    "check": "chain",
    "source_shows_count": true
   },
+  "pearl": {
+   "kind": "optin",
+   "count": 13,
+   "history": [
+    [
+     "2026-12-30",
+     13
+    ]
+   ],
+   "as_of": "2026-12-30",
+   "height": 164261,
+   "source": "https://blockbook.pearlresearch.ai/block/56313",
+   "what": {
+    "en": "addresses have signed with XMSS",
+    "zh": "个地址用 XMSS 签过交易"
+   },
+   "how": {
+    "en": "Every payment from a P2MR address since the first with XMSS on 2026-05-19.",
+    "zh": "从 2026-05-19 第一笔 XMSS 付款起，每一笔从 P2MR 地址付出的都读过。"
+   },
+   "check": "chain",
+   "source_shows_count": false
+  },
   "bittensor": {
    "kind": "optin",
    "count": 4,
@@ -1231,7 +1254,6 @@
  "counting": [
   "q-bitx",
   "sui",
-  "aptos",
-  "pearl"
+  "aptos"
  ]
 }

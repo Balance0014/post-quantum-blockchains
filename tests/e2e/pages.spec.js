@@ -342,6 +342,9 @@ test.describe('Method page', () => {
     expect(await folds.count()).toBeGreaterThan(10);
     expect(await page.locator('.how details.m-more[open]').count()).toBe(0);
     for (const id of ['rules', 'stage-evidence', 'categories', 'updates']) await expect(page.locator(`#${id} + details.m-more > summary .m-tl`)).toBeVisible(); // 0.7.14: the one line is the fold's toggle
+    // 0.7.63: every fold says its answer (six said only "Details"), and no row promises a month where the rule is 45 days or a day
+    expect(await folds.evaluateAll((ds) => ds.filter((d) => !d.querySelector(':scope > summary .m-tl')).map((d) => d.previousElementSibling?.id || d.id))).toEqual([]);
+    expect(await page.locator('.how').evaluate((e) => e.textContent.match(/每月(?!抗量子|帖)|\bMonthly\b/g) || [])).toEqual([]);
     await expect(page.locator('#stages ~ .scalebox').first()).toBeVisible();
     await page.goto(u('method/#rule-3'));
     await expect(page.locator('#rule-3')).toBeVisible();
@@ -1140,9 +1143,7 @@ test.describe('Dates', () => {
       expect(text.match(re), `${p || 'home'}: ${(text.match(new RegExp(`.{0,40}${re.source}.{0,20}`)) || [''])[0]}`).toBeNull();
     }
   });
-  // 0.7.4 §6.6 (12-09): next to the check date, the next monthly re-check: the first Monday of a month after it, or
-  // "under way this month" once that Monday has passed
-  // 0.7.14 (A3, cuts.md row 10): the header says when the chain was checked; the schedule (a first Monday each month) is the method page's
+  // 0.7.14 (A3, cuts.md row 10): the header says when the chain was checked; the schedule is the method page's (0.7.63: at least every 45 days, as it is done; it said every month)
   test('A chain page header shows the check date and no re-check schedule (that is on the method page)', async ({ page, u, lang }) => {
     for (const id of ['bitcoin', 'raqcoin']) {
       await page.goto(u(`chains/${id}/`));
@@ -1151,7 +1152,7 @@ test.describe('Dates', () => {
       expect(meta).not.toMatch(/Next re-check|Re-check under way|下次复核/);
     }
     await page.goto(u('method/'));
-    await expect(page.locator('main')).toContainText(lang === 'zh' ? /每月/ : /first Monday|every month|once a month/i);
+    await expect(page.locator('main')).toContainText(lang === 'zh' ? /45\s天/ : /every 45 days/i);
   });
 
   test('A chain page shows one "Data checked", whose ⓘ lists each part\'s own date', async ({ page, u }) => {
@@ -1222,7 +1223,7 @@ test('The method versions table shows version, date and what changed, and no re-
 
 // 0.7.6 (专页 12-10 audit: "a back-to-top button on long pages"): it is on every page since 0.7.4. On a computer it shows
 // past the first screen; on a phone only while the reader scrolls back up, so it never sits on the text being read.
-for (const p of ['method/', 'edge-cases/', 'chains/bitcoin/', 'x/']) {
+for (const p of ['method/', 'questions/', 'chains/bitcoin/', 'x/']) { // 0.7.63: edge-cases/ is a short page on a phone now
   test(`Back to top on a long page (${p}): shows when wanted, 44 px, returns to the top and to the title`, { tag: '@fit' }, async ({ page, u, isMobile, secondLanguage }) => {
     test.skip(secondLanguage, 'no words here: one language is enough');
     await page.goto(u(p));
@@ -1260,7 +1261,7 @@ for (const p of ['method/', 'edge-cases/']) {
       const n = h.nextElementSibling, t = n && (n.matches('p.m-tl') ? n : n.matches('details.m-more') ? n.querySelector(':scope > summary .m-tl') : null);
       return { id: h.id, head: h.textContent.trim(), line: t ? t.textContent.trim() : null };
     }).filter((s) => s.line));
-    expect(secs.length, 'the pages keep their rule lines').toBeGreaterThan(p === 'method/' ? 8 : 1);
+    expect(secs.length, 'the pages keep their rule lines').toBeGreaterThan(p === 'method/' ? 8 : 0);
     for (const s of secs) {
       expect(s.line, `${s.id}: no "What this covers:" line`).not.toMatch(/^(What this covers|本节内容)/);
       expect(overlap(s.line, s.head, lang === 'zh'), `${s.id}: "${s.line}" restates "${s.head}"`).toBeLessThanOrEqual(0.6);

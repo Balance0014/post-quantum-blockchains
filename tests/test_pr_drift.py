@@ -34,6 +34,7 @@ class Read(unittest.TestCase):
         self.assertEqual(P.stored_state(m('Open pull request, "DRAFT" in its title; not merged')), ('open', False))
         self.assertEqual(P.stored_state(m('Open draft; not merged', 'bsc pull request #3917 (draft): precompiles')), ('open', True))
         self.assertEqual(P.stored_state(m('Open (draft)'))[1], True)
+        self.assertEqual(P.stored_state(m('Open pull request; not merged', 'Coins go only to a registered destination (draft DIP, dogecoin/dips).')), ('open', False))
 
     def test_drift(self):
         ready = P.github_state({'state': 'open', 'merged_at': None, 'draft': False})

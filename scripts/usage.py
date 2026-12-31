@@ -373,7 +373,55 @@ def starknet():
 HOLD = {'en': 'addresses with a balance', 'zh': '个地址有余额'}
 REG = {'en': 'accounts have registered a post-quantum key', 'zh': '个账户登记了抗量子密钥'}
 # These sources answer a program, but no page of theirs shows a reader this number, so the page says how we count and links no source.
-UNSEEN = ('btx', 'minima', 'quantumcoin', 'quantaureum', 'verona', 'bittensor')
+def pearl():
+    """Pearl's P2MR addresses (prl1z…) hold two kinds of lock: an ordinary signature shows 64 bytes when it is spent, XMSS-SHAKE256_5_256 shows
+    2,340 (4 + 32 + 67 × 32 + 5 × 32), cut into pieces. The first XMSS payment is in block 56,313."""
+    u = 'https://blockbook.pearlresearch.ai/api/v2'
+
+    def witness(raw):  # the length of every witness item of every input; None for a transaction without witnesses
+        b, i = bytes.fromhex(raw), 6
+        if b[4]:
+            return None
+
+        def n():
+            nonlocal i
+            v, i = b[i], i + 1
+            if v > 252:
+                k = {253: 2, 254: 4, 255: 8}[v]
+                v, i = int.from_bytes(b[i:i + k], 'little'), i + k
+            return v
+
+        def skip(more):
+            nonlocal i
+            k = n()
+            i += k + more
+            return k
+        ins = n()
+        for _ in range(ins):
+            i += 36
+            skip(4)
+        for _ in range(n()):
+            i += 8
+            skip(0)
+        return [[skip(0) for _ in range(n())] for _ in range(ins)]
+
+    def read(a, b):
+        got = []
+        for h in range(a, b + 1):
+            d = js(f'{u}/block/{h}')
+            txs = list(d.get('txs') or [])
+            for p in range(2, d.get('totalPages', 1) + 1):
+                txs += js(f'{u}/block/{h}?page={p}')['txs']
+            for t in txs:
+                if any(x.startswith('prl1z') for v in t.get('vin', []) for x in v.get('addresses') or []):
+                    x = js(f"{u}/tx/{t['txid']}")
+                    w = witness(x['hex'])
+                    got += [y for k, v in enumerate(x['vin']) for y in v.get('addresses') or [] if y.startswith('prl1z') and w and sum(w[k][:-2]) == 2340]
+        return got
+    return scan('pearl', 56313, js(u)['blockbook']['bestHeight'] - 10, 25, read)
+
+
+UNSEEN = ('btx', 'pearl', 'minima', 'quantumcoin', 'quantaureum', 'verona', 'bittensor')
 # How far a number was checked. Fixed words, one per chain, shown with the number.
 TIP = {'midstate': {'en': 'each address is used once', 'zh': '地址用一次就换'}}  # shown under the name in the list, where `how` is not
 CHECK = {
@@ -388,7 +436,7 @@ NONE = {
     'counting': {'word': {'en': 'Being counted', 'zh': '还在数'}, 'en': 'Every transaction has to be read first. The number goes here when that is done.', 'zh': '每一笔都要读过才准，读完就放上来。'},
     'none': {'word': {'en': 'Not available', 'zh': '暂无数据'}, 'en': 'No public total can be found, and we have not been able to count one yet.', 'zh': '没有查得到的公开总数，我们也还没数出来。'},
 }
-COUNTING = ('q-bitx', 'sui', 'aptos', 'pearl')  # leaves this list the day its number is in
+COUNTING = ('q-bitx', 'sui', 'aptos')  # leaves this list the day its number is in
 PRIVATE = ('abelian', 'neptune-cash', 'neptune-privacy', 'discrete')
 C = {  # id: (kind, reader, a page where a reader finds the same number, what is counted, how, how far checked)
     'raqcoin': ('native', raqcoin, 'https://explorer.raqscan.top/holders', HOLD, {'en': 'As stated by a block explorer.', 'zh': '区块链浏览器上写的数。'}, 'two'),
@@ -413,6 +461,7 @@ C = {  # id: (kind, reader, a page where a reader finds the same number, what is
     'aere-network': ('optin', aere, 'https://explorer.aere.network/block/19900028', {'en': 'addresses have signed with ML-DSA', 'zh': '个地址用 ML-DSA 签过交易'}, {'en': 'Every transaction since it became possible on 2026-09-23.', 'zh': '从 2026-09-23 开通起，每一笔交易都读过。'}, 'chain'),
     'verona': ('optin', verona, 'https://api.xion-mainnet-1.burnt.com/cosmos/base/tendermint/v1beta1/blocks/latest', {'en': 'accounts have signed with ML-DSA-65', 'zh': '个账户用 ML-DSA-65 签过交易'}, {'en': 'Every transaction since it became possible on 2026-10-28.', 'zh': '从 2026-10-28 开通起，每一笔交易都读过。'}, 'chain'),
     'starknet': ('optin', starknet, 'https://voyager.online/class/0xa60c75061c9650d7f15e11e1bb687917da5bddf23a36eeddee24b2611d6754', {'en': 'accounts run a post-quantum account contract', 'zh': '个账户用的是抗量子账户合约'}, {'en': 'New and upgraded accounts are found by their events, then each is asked which contract it runs. Not checked: how many hold coins or are developer tests.', 'zh': '从链上事件找出新开和换过合约的账户，再逐个问它现在用哪份合约。没核有多少里面有币、多少是开发者测试用的。'}, 'chain'),
+    'pearl': ('optin', pearl, 'https://blockbook.pearlresearch.ai/block/56313', {'en': 'addresses have signed with XMSS', 'zh': '个地址用 XMSS 签过交易'}, {'en': 'Every payment from a P2MR address since the first with XMSS on 2026-05-19.', 'zh': '从 2026-05-19 第一笔 XMSS 付款起，每一笔从 P2MR 地址付出的都读过。'}, 'chain'),
     'bittensor': ('optin', bittensor, 'https://archive.chain.opentensor.ai', REG, {'en': 'The on-chain registry, at the newest final block.', 'zh': '最新确认区块里的链上登记表。'}, 'chain'),
 }
 

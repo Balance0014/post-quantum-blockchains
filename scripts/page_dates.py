@@ -43,7 +43,7 @@ SKIP_ID = {'cite'}  # the citation block of the data page
 SKIP_REF = {'bg_rank'}  # a chain's market-cap rank
 # an element marked data-live in scripts/site/app.js holds what a machine reads every day (block height and time, market cap)
 DATE = r'(?:\d{4}-\d{2}-\d{2}|\d{1,2} [A-Z][a-z]{2} \d{4})'
-AS_OF = re.compile(rf'(?:[Aa]s of|days to|months to|market caps from|截至|市值取自)\s*{DATE}|\s?[(（](?:#|市值第 )\d+[)）]')  # and a rank in brackets after a name
+AS_OF = re.compile(rf'(?:[Aa]s of|days to|months to|market caps from|截至|市值取自)\s*{DATE}|\s?[(（](?:checked\s*{DATE}|{DATE}\s*核对)[)）]|\s?[(（](?:#|市值第 )\d+[)）]')  # and a rank in brackets after a name
 
 
 class Words(HTMLParser):
@@ -57,11 +57,11 @@ class Words(HTMLParser):
         if tag == 'wbr':
             return
         a = dict(attrs)
-        self.on = self.on and tag == 'span' and a.get('class') in ('nb-w', 'nb-l')
+        self.on = self.on and tag == 'span' and a.get('class') in ('nb-w', 'nb-w dy', 'nb-l')
         if tag in VOID:
             return
         off = tag in NOT_TEXT or bool(SKIP & set((a.get('class') or '').split())) or a.get('data-ref') in SKIP_REF or a.get('id') in SKIP_ID or 'data-live' in a
-        self.stack.append((tag, off, tag == 'span' and a.get('class') in ('nb-w', 'nb-l')))
+        self.stack.append((tag, off, tag == 'span' and a.get('class') in ('nb-w', 'nb-w dy', 'nb-l')))
         self.off += off
         self.main += tag == 'main'
 

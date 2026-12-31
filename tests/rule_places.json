@@ -15,7 +15,6 @@
   "scripts/site/app.js ccae1f665585"
  ],
  "what-a-stage-counts": [
-  "data/pages/edge-cases.json 50946895a30d",
   "data/rules.json 5c6b2c4e1ae0",
   "docs/stages.md 20b4c7ba4711",
   "scripts/site/app.js 33acab8b215f",
@@ -34,12 +33,11 @@
   "scripts/site/app.js f35557a86b9f"
  ],
  "contract-accounts": [
-  "data/pages/edge-cases.json 03cb9bcbed1f",
-  "data/pages/edge-cases.json 783991523889",
   "data/rules.json 2a386476738d",
   "data/rules.json dc7e32db1b11",
   "data/rules.json e3d1a4a11bcc",
   "data/rules.json eb3c0a587d26",
+  "docs/stages.md ffa19c90956b",
   "scripts/site/app.js 836afe61eb9d"
  ],
  "three-tests": [
@@ -67,8 +65,6 @@
   ".github/ISSUE_TEMPLATE/new-project-zh.yml b426f1b8f2c3",
   "README.md 24333a39e599",
   "README.zh-CN.md 4bbbd8ef891d",
-  "data/pages/edge-cases.json 43942bd1b20f",
-  "data/pages/edge-cases.json 44434da868a2",
   "docs/methodology.md 956f075d99c3",
   "docs/stages.md 3b75068eaddd",
   "docs/stages.md 4525aa3a03f9",

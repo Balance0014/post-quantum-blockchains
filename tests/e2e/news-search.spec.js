@@ -25,6 +25,18 @@ test('The same entries for a word of either language; a letter wrong is read as 
   await said('bitcion'); await expect(page.locator('#nw-r')).toContainText(lang === 'zh' ? '按「比特币」找的' : 'Showing “Bitcoin”');
 });
 
+test('A day as people write it gives that day; until the updates are here the page keeps its list (0.7.63)', async ({ page, u, lang }) => {
+  let go; const held = new Promise((r) => { go = r; });
+  await page.route('**/news.json*', async (r) => { await held; await r.continue(); });
+  await page.goto(u('changes/')); const box = page.locator('#nw-q'), all = page.locator('.page > .stream, .page .stream').first();
+  const day = await all.locator('time[datetime]').first().getAttribute('datetime'), [y, m, d] = day.slice(0, 10).split('-').map(Number);
+  await box.click(); await box.pressSequentially(day.slice(5, 10), { delay: 20 });
+  await expect(page.locator('#nw-r')).toContainText(lang === 'zh' ? '正在读全部动态' : 'Loading all updates'); await expect(all).toBeVisible();
+  go(); await expect(items(page).first()).toBeVisible(); await expect(all).toBeHidden();
+  const n = await items(page).count(), mon = new Date(Date.UTC(y, m - 1, d)).toLocaleString('en', { month: 'short', timeZone: 'UTC' });
+  for (const q of [day.slice(0, 10), `${m}月${d}日`, `${mon} ${d}`]) { await box.fill(q); await expect(items(page), q).toHaveCount(n); }
+});
+
 test('Nothing found: it says so and gives the newest updates', async ({ page, u, lang }) => {
   await page.goto(u('changes/?q=qwxzvkj')); await expect(page.locator('.nw-no')).toContainText('qwxzvkj'); await expect(items(page).first()).toBeVisible();
   await expect(page.locator('#nw-r h2').last()).toHaveText(lang === 'zh' ? '最新动态' : 'The newest updates');

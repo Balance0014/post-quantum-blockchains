@@ -313,9 +313,9 @@ const zhLines = () => {
         if (prev && q.top > prev.top + prev.h * 0.6) {
           const at = `"${prev.c}${sp ? ' ' : ''}⏎${n.data[i]}" in "${c.textContent.replace(/\s+/g, ' ').trim().slice(0, 40)}"`;
           if (NOSTART.test(n.data[i]) && !n.parentElement.closest('pre, code')) out.push(`a line starts with punctuation: ${at}`);
-          if ((/[\d%％]/.test(prev.c) && CJK.test(n.data[i])) || (CJK.test(prev.c) && /\d/.test(n.data[i]))) out.push(`a number is split from its word: ${at}`);
+          if ((/[\d%％]/.test(prev.c) && CJK.test(n.data[i]) && !prev.day) || (CJK.test(prev.c) && /\d/.test(n.data[i]))) out.push(`a number is split from its word: ${at}`);
         }
-        prev = { c: n.data[i], top: q.top, h: q.height }; sp = false;
+        prev = { c: n.data[i], top: q.top, h: q.height, day: !!n.parentElement.closest('.dy') }; sp = false; // 0.7.63: a whole day (12-27) is a word of its own, a line may end after it
       }
     }
   }

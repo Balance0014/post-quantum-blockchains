@@ -77,6 +77,10 @@ test.describe('/compare/: an example when nothing is picked', () => {
     await expect(cell('qrl').filter({ hasText: none }).first()).toBeVisible();
     await expect(cell('q-bitx').filter({ hasText: none })).toHaveCount(0);
     await expect(cell('q-bitx').filter({ hasText: lang === 'zh' ? '传统地址里的币要转' : 'coins at classical ones need moving' }).first()).toBeVisible();
+    // 0.7.63: the page's data left out what the row asks for, so Raqcoin had nothing to move here and one old address type to move on its own page
+    await page.goto(u('compare/?c=raqcoin,qrl'));
+    await expect(cell('raqcoin').filter({ hasText: none })).toHaveCount(0);
+    await expect(cell('raqcoin').filter({ hasText: lang === 'zh' ? '大多不用动，有一种旧地址要转' : 'Most coins need no move; one old address type does' }).first()).toBeVisible();
   });
 });
 
@@ -101,4 +105,15 @@ test('The comparison names both of a chain’s signatures, however long the name
   await expect(page.locator('td[data-c="conflux"] .tags').first()).toBeVisible();
   const r = await page.evaluate(() => ['ethereum', 'conflux'].map((id) => ({ names: D.chains.find((c) => c.id === id).tags.t.map((t) => t[0]), text: document.querySelector(`td[data-c="${id}"] .tags`).textContent })));
   for (const { names, text } of r) for (const n of names) expect(text).toContain(n);
+});
+
+// 0.7.63: "By the end of January 2027" alone read as the day of Bitcoin's launch; it is the day of draft proposals. BNB Chain's is for contracts only
+test('The target date in the comparison says what happens on that day', async ({ page, u, lang }) => {
+  await page.goto(u('compare/?c=bitcoin,bnb-chain,ethereum,solana'));
+  const cells = await page.locator('table.cmp').last().locator('td').evaluateAll((l) => l.filter((d) => d.querySelector('.cmp-w')).map((d) => [d.dataset.c, d.querySelector('b').textContent, d.querySelector('.cmp-w').textContent]));
+  expect(cells.map((x) => x[0]), 'every chain with a date set says what it is for').toEqual(['bitcoin', 'bnb-chain', 'ethereum', 'solana']);
+  const of = Object.fromEntries(cells.map(([c, , w]) => [c, w])), zh = lang === 'zh';
+  expect(of.bitcoin).toContain(zh ? '不是上线' : 'not a launch');
+  expect(of['bnb-chain']).toContain(zh ? '合约' : 'Contracts');
+  for (const [c, day, w] of cells) expect(w.trim().length, `${c}: ${day}`).toBeGreaterThan(3);
 });

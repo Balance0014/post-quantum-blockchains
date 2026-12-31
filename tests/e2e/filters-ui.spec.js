@@ -37,6 +37,21 @@ test.describe('Home filters: look, place and behaviour', () => {
     expect(new Set(xs).size, `chips start at ${xs}`).toBe(1);
   });
 
+  /* 2026-12-31: the FIPS 206 choice ran off a phone's screen with its number, and the status dots touched their words */
+  test('every choice of the open filters is whole on the screen, its mark clear of its words', async ({ page, phone }) => {
+    if (phone) await page.locator('#fopen').click();
+    const box = page.locator(phone ? '#fsheet' : '#chains .moref');
+    await box.locator(phone ? '.moref > summary' : 'summary').first().click();
+    await expect(box.locator('.fbtn[data-k="net"]').first()).toBeVisible();
+    const bad = await box.evaluate((s) => { const o = [];
+      for (const b of s.querySelectorAll('.fbtn')) { const r = b.getBoundingClientRect(), n = b.querySelector('.n'); if (!r.width) continue;
+        if (r.right > innerWidth - 4 || n && n.getBoundingClientRect().right > r.right) o.push('cut: ' + b.textContent.trim());
+        for (const d of b.querySelectorAll('.dot, i')) { const g = document.createRange(); if (!d.nextSibling || d.nextSibling.nodeName === 'I') continue; g.selectNodeContents(d.nextSibling.nodeType === 3 ? b : d.nextSibling); if (d.nextSibling.nodeType === 3) g.selectNode(d.nextSibling);
+          if (g.getClientRects()[0].left - d.getBoundingClientRect().right < 3) o.push('touches: ' + b.textContent.trim()); } }
+      return o; });
+    expect(bad).toEqual([]);
+  });
+
   test('desktop: "More filters" opens over the table without moving it; its summary names what is set; Escape or a press outside closes it', async ({ page, phone }) => {
     test.skip(phone, 'on a phone it is a section of the filter sheet');
     const d = page.locator('#chains .moref'), sum = d.locator('summary'), tb = page.locator('.tablebox');
@@ -108,20 +123,20 @@ test.describe('Home filters: look, place and behaviour', () => {
     expect(c.text).toBe(c.want);
   });
 
-  test('0.7.25 filter choices: no availability row, no option that repeats another row, "Other / L2", old links still open the same chains', async ({ page, u, lang }) => {
+  test('filter choices: no availability row, every row the full set (0.7.63), "Other / L2", old links still open the same chains', async ({ page, u, lang }) => {
     await expect(page.locator('.fbtn[data-k="cov"]')).toHaveCount(0);
-    for (const [k, v] of [['mig', 'native'], ['mig', 'testnet'], ['audit', 'na'], ['ss', 'none']]) await expect(page.locator(`.fbtn[data-k="${k}"][data-v="${v}"]`), `${k}=${v}`).toHaveCount(0);
+    for (const [k, v] of [['mig', 'native'], ['mig', 'testnet'], ['audit', 'na'], ['ss', 'none']]) await expect(page.locator(`.fbtn[data-k="${k}"][data-v="${v}"]`), `${k}=${v}`).toHaveCount(1);
     const other = page.locator('#fsheet .fbtn[data-k="cons"][data-v="other"]');
     await expect(other).toContainText(lang === 'zh' ? '其他 / 二层' : 'Other / L2');
     const [tip, l2] = await Promise.all([page.locator('#fsheet .frow:has(.fbtn[data-k="cons"]) .lab .term[data-def]').getAttribute('data-def'), page.evaluate(() => evLab('consensus', 'Rollup'))]);
     expect(tip).toContain(l2);
     await expect(page.locator('#count')).not.toContainText(lang === 'zh' ? '待收录' : 'pending');
-    for (const [hash, k, v] of [['#chains?mig=native', 'cat', 'native'], ['#chains?mig=testnet', 'stage', 3], ['#chains?cov=testnet', 'stage', 3], ['#chains?cov=default', 'stage', 5], ['#chains?ss=none', 'fam', 'none']]) {
+    for (const [hash, k, v] of [['#chains?mig=native', 'mig', 'native'], ['#chains?mig=testnet', 'mig', 'testnet'], ['#chains?audit=na', 'audit', 'na'], ['#chains?ss=none', 'ss', 'none'], ['#chains?cov=testnet', 'stage', 3], ['#chains?cov=default', 'stage', 5]]) {
       await page.goto(u('') + hash);
       expect(await page.evaluate(([k]) => state[k], [k]), hash).toBe(v);
-      expect(await page.evaluate(() => [state.mig, state.ss, state.cov]), hash).toEqual([null, null, undefined]);
+      expect(await page.evaluate(() => state.cov), hash).toBe(undefined);
     }
-    for (const hash of ['#chains?audit=na', '#chains?cov=optin']) { // nothing says the same: read without it, no error
+    for (const hash of ['#chains?cov=optin']) { // nothing says the same: read without it, no error
       await page.goto(u('') + hash);
       await expect.poll(() => page.evaluate(() => isDefault()), hash).toBe(true);
     }
