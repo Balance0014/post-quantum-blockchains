@@ -50,3 +50,11 @@ test('an address handed out earlier still lands on what it was about', async ({ 
     await expect.poll(() => at.evaluate((e) => { const r = (e.closest('tr, .kv') || e).getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }), { message: `${p}#${id} is on the screen` }).toBe(true);
   }
 });
+
+test('a second address asked for while the page still settles is where the page stays', async ({ page, u }) => { // 0.7.63: for 2.5 s the page was pulled back to the first one
+  await page.goto(u('chains/zcash/#d-cov'), { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('html')).toHaveAttribute('data-app', 'ready');
+  await page.goto(u('chains/zcash/#d-hist'));
+  await page.evaluate(() => new Promise((r) => { setTimeout(r, 2700); }));
+  expect(await page.locator('#d-hist').evaluate((e) => { const r = e.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; })).toBe(true);
+});
