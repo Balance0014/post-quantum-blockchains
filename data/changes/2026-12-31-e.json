@@ -1,0 +1,121 @@
+{
+ "date": "2026-12-31",
+ "kind": "corrections",
+ "version": "0.7.64",
+ "title": {
+  "en": "Ethereum: two contracts that check post-quantum signatures are on mainnet; US agencies name what to replace first",
+  "zh": "以太坊主网有了两个检查抗量子签名的合约；美国五家机构点名要先换掉的算法"
+ },
+ "about": "Read from the repositories, merge requests and releases of 30 and 31 December, the Ethereum chain itself and nist.gov. No stage changes. Not written by the patrol.",
+ "chains": [
+  {
+   "chain": "ethereum",
+   "short": {
+    "en": "two verifier contracts on mainnet; stage unchanged",
+    "zh": "主网有了两个验签合约；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 30 Dec 2026: contracts on mainnet that check ML-DSA-65 and SLH-DSA-SHA2-128s signatures. They are experimental, and ordinary accounts do not use them.",
+     "zh": "新增 2026-12-30：主网上有了检查 ML-DSA-65 和 SLH-DSA-SHA2-128s 签名的合约。还是实验性的，普通账户用不上。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 30 Dec 2026.",
+     "zh": "现为 2026-12-30。"
+    }
+   ]
+  },
+  {
+   "chain": "starknet",
+   "short": {
+    "en": "stable release with Falcon-512 accounts; stage unchanged",
+    "zh": "正式版收入 Falcon-512 账户；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 30 Dec 2026: OpenZeppelin's stable release v4.1.0 includes Falcon-512 accounts; no audit report for this version is published.",
+     "zh": "新增 2026-12-30：OpenZeppelin 正式版 v4.1.0 收入 Falcon-512 账户；这一版没有公开的审计报告。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 30 Dec 2026.",
+     "zh": "现为 2026-12-30。"
+    }
+   ]
+  },
+  {
+   "chain": "tron",
+   "short": {
+    "en": "draft now recommends ML-DSA-44 first; stage unchanged",
+    "zh": "草案建议主网先用 ML-DSA-44；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 30 Dec 2026: TIP-899, still a draft, recommends ML-DSA-44 for a first mainnet rollout.",
+     "zh": "新增 2026-12-30：TIP-899 仍是草案，建议主网先用 ML-DSA-44。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 30 Dec 2026.",
+     "zh": "现为 2026-12-30。"
+    }
+   ]
+  },
+  {
+   "chain": "thorchain",
+   "short": {
+    "en": "code for new vaults opened; stage unchanged",
+    "zh": "提交了新金库的代码；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 30 Dec 2026: an open merge request for a vault contract that could ask nodes for ML-DSA-65 signatures.",
+     "zh": "新增 2026-12-30：一份还没合并的金库合约代码，以后可要求节点加上 ML-DSA-65 签名。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 30 Dec 2026.",
+     "zh": "现为 2026-12-30。"
+    }
+   ]
+  },
+  {
+   "chain": "firo",
+   "short": {
+    "en": "ML-DSA-65 code opened for network switches; stage unchanged",
+    "zh": "提交了 ML-DSA-65 代码，给网络开关用；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 30 Dec 2026: an open pull request with ML-DSA-65 code for the team's network switches.",
+     "zh": "新增 2026-12-30：一份还没合并的 ML-DSA-65 代码，给团队的网络开关用。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 30 Dec 2026.",
+     "zh": "现为 2026-12-30。"
+    }
+   ]
+  },
+  {
+   "chain": "qtcchain",
+   "short": {
+    "en": "no public word on who controls the treasury; still pending listing",
+    "zh": "国库由谁管没有公开；仍是待收录"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Added: the project's site says it found no public statement of who controls the treasury of 2,000,000 QTC, and tells readers not to assume it is locked.",
+     "zh": "新增：官网自己写明，200 万 QTC 的国库由谁管，没有找到公开说明；也请读者不要以为它锁了仓。"
+    }
+   ]
+  }
+ ]
+}

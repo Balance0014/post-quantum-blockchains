@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-29",
+ "checked_at": "2026-12-31",
  "scope_note": "Every quote was machine-checked as a verbatim substring of the text fetched from the listed official source (field quote_verified_in_fetched_source). Where an official file could not be opened, an archived copy was used, and the entry's note says so. Entries are sorted by date. The NSA CNSA 2.0 year-by-year table was read from the advisory PDF (Ver. 1.0, Sep 2022) and checked verbatim.",
  "entries": [
   {
@@ -538,6 +538,20 @@
    "deadline_years": [],
    "note": "Chapter II, paragraph II.20, printed page 16, page 38 of the PDF. The whole PDF was read on 2026-12-29 (Beijing) in the Internet Archive's copy of 2026-12-28, because the official file timed out. LiveMint quotes the same sentence. The report also names the bank's Q-SAFE committee, whose report of 9 December 2026 has its own entry.",
    "quote_words": 12,
+   "quote_verified_in_fetched_source": true
+  },
+  {
+   "date": "2026-12-30",
+   "body": "Five US agencies (ODNI, ONCD, NSA, CISA and NIST)",
+   "title": "USG Follow-Up Joint Statement on Post Quantum Cryptography",
+   "url": "https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography",
+   "quote": "this call for accelerated Post Quantum Cryptographic (PQC) migration should be treated with an increased sense of urgency and prioritization",
+   "summary_en": "Names what to replace first where sensitive data is protected: DSA, old Diffie-Hellman groups and pairing-based cryptography at once, then prime-field elliptic curves other than P-384 and P-521. P-256 and Ed25519 are given as examples. No deadline; blockchains are not mentioned.",
+   "summary_zh": "点名保护敏感信息时要先换掉的算法：DSA、旧的 Diffie-Hellman 组和基于配对的密码要立即处理；P-384、P-521 以外的素数域椭圆曲线也要尽快换，举的例子有 P-256 和 Ed25519。没有期限，也没有提到区块链。",
+   "category": "risk-warning",
+   "deadline_years": [],
+   "note": "Read in full on nist.gov on 2026-12-31 (Beijing). It follows the statement of 2 December. secp256k1, the curve Bitcoin and Ethereum use, is a prime field curve other than P-384 and P-521, so it fits the wording, but the statement does not name it. As an interim step it accepts algorithms that NIST's revised guidelines still approve.",
+   "quote_words": 20,
    "quote_verified_in_fetched_source": true
   }
  ],

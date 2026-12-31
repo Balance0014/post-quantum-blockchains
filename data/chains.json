@@ -1128,15 +1128,15 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-29",
-    "text": "Core developers split Hegotá (call ACDE #252). Heze lets validators register post-quantum keys (EIP-8483); Izar then moves them to post-quantum signatures. Bogotá, with the frame transactions meant to let accounts use such signatures (EIP-8141), keeps its target: end of Q1 or early Q2 2027.",
-    "zh": "核心开发者把 Hegotá 拆开（ACDE 第 252 次会议）：Heze 先让验证者登记抗量子密钥（EIP-8483），Izar 再让他们换用抗量子签名。账户要靠的帧交易（EIP-8141）留在 Bogotá，目标不变：2027 年 Q1 末到 Q2 初。",
-    "is_check_date": false,
+    "date": "2026-12-30",
+    "text": "Two contracts that check post-quantum signatures are on mainnet: one for ML-DSA-65, one for SLH-DSA-SHA2-128s. The code is in the Ethereum organization's repository. A smart contract wallet could call them; ordinary accounts still sign with ECDSA.",
+    "zh": "主网上有了两个检查抗量子签名的合约：一个查 ML-DSA-65，一个查 SLH-DSA-SHA2-128s，代码在以太坊官方的 GitHub 组织下。合约钱包可以调用它们；普通账户仍用 ECDSA 签名。",
     "pq": "core",
     "news": {
-     "en": "Ethereum split its next quantum-resistance upgrade: validators go first, and accounts follow at the end of Q1 or early Q2 2027 as planned.",
-     "zh": "以太坊把抗量子升级拆开：验证者先换，账户仍按原计划在 2027 年 Q1 末到 Q2 初。"
-    }
+     "en": "Ethereum mainnet now has two contracts that check quantum-resistant signatures; they are experimental and ordinary accounts do not use them.",
+     "zh": "以太坊主网上有了两个检查抗量子签名的合约；还是实验性的，普通账户用不上。"
+    },
+    "is_check_date": false
    },
    "milestones": [
     {
@@ -1858,6 +1858,30 @@
       "en": "Ethereum split its next quantum-resistance upgrade: validators go first, and accounts follow at the end of Q1 or early Q2 2027 as planned.",
       "zh": "以太坊把抗量子升级拆开：验证者先换，账户仍按原计划在 2027 年 Q1 末到 Q2 初。"
      }
+    },
+    {
+     "date": "2026-12-30",
+     "type": "code",
+     "grade": "primary",
+     "name": "Two contracts that check post-quantum signatures are on mainnet: one for ML-DSA-65, one for SLH-DSA-SHA2-128s. The code is in the Ethereum organization's repository. A smart contract wallet could call them; ordinary accounts still sign with ECDSA.",
+     "zh": "主网上有了两个检查抗量子签名的合约：一个查 ML-DSA-65，一个查 SLH-DSA-SHA2-128s，代码在以太坊官方的 GitHub 组织下。合约钱包可以调用它们；普通账户仍用 ECDSA 签名。",
+     "status": {
+      "en": "On mainnet; no formal audit, marked experimental",
+      "zh": "已在主网；没有正式审计，标明是实验性的"
+     },
+     "source_url": "https://github.com/ethereum/evm-pq-verifiers",
+     "extra_sources": [
+      "https://etherscan.io/address/0x999f5435c4d9f9c09208520fdfe51a60654ac5da",
+      "https://etherscan.io/address/0x404425e154b6e2ad9502a1bb03df2e27d12313de"
+     ],
+     "verified": true,
+     "pq": "core",
+     "progress": false,
+     "news": {
+      "en": "Ethereum mainnet now has two contracts that check quantum-resistant signatures; they are experimental and ordinary accounts do not use them.",
+      "zh": "以太坊主网上有了两个检查抗量子签名的合约；还是实验性的，普通账户用不上。"
+     },
+     "checked": false
     }
    ],
    "unverified": [],
@@ -4791,13 +4815,13 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-24",
-    "text": "The TIP-899 author writes of leaning to ML-DSA-44 as the first option for mainnet, because its formats are already standardized, and would keep testing Falcon-512 on Nile. Nothing is decided.",
-    "zh": "TIP-899 作者表示：主网首选倾向 ML-DSA-44，因为它的格式已有标准；Falcon-512 继续在 Nile 测试。还没有决定。",
+    "date": "2026-12-30",
+    "text": "TIP-899 now recommends ML-DSA-44 as the main scheme for a first, opt-in mainnet rollout. It adds ML-DSA-65 and sets how post-quantum addresses are made. Mainnet still needs test results, a security review and a vote.",
+    "zh": "TIP-899 改版：主网第一次开放、由用户自选时，建议以 ML-DSA-44 为主。草案还加入 ML-DSA-65，并定下抗量子地址怎么生成。上主网还要看测试结果、审查和投票。",
     "pq": "core",
     "news": {
-     "en": "The author of TRON's quantum-resistant proposal leans to ML-DSA-44 first on mainnet and Falcon-512 staying on testnet; not decided.",
-     "zh": "波场抗量子提案的作者倾向主网先上 ML-DSA-44，Falcon-512 留在测试网继续测；还没有决定。"
+     "en": "TRON's quantum-resistant proposal now recommends ML-DSA-44 for a first mainnet rollout; it is a draft with no date.",
+     "zh": "波场的抗量子提案现在建议主网先用 ML-DSA-44；还是草案，没有日期。"
     }
    },
    "milestones": [
@@ -4991,6 +5015,25 @@
      "news": {
       "en": "The author of TRON's quantum-resistant proposal leans to ML-DSA-44 first on mainnet and Falcon-512 staying on testnet; not decided.",
       "zh": "波场抗量子提案的作者倾向主网先上 ML-DSA-44，Falcon-512 留在测试网继续测；还没有决定。"
+     }
+    },
+    {
+     "date": "2026-12-30",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "TIP-899 now recommends ML-DSA-44 as the main scheme for a first, opt-in mainnet rollout. It adds ML-DSA-65 and sets how post-quantum addresses are made. Mainnet still needs test results, a security review and a vote.",
+     "zh": "TIP-899 改版：主网第一次开放、由用户自选时，建议以 ML-DSA-44 为主。草案还加入 ML-DSA-65，并定下抗量子地址怎么生成。上主网还要看测试结果、审查和投票。",
+     "status": {
+      "en": "Draft; no mainnet date",
+      "zh": "草案；没有主网日期"
+     },
+     "source_url": "https://github.com/tronprotocol/tips/issues/899",
+     "verified": true,
+     "pq": "core",
+     "progress": false,
+     "news": {
+      "en": "TRON's quantum-resistant proposal now recommends ML-DSA-44 for a first mainnet rollout; it is a draft with no date.",
+      "zh": "波场的抗量子提案现在建议主网先用 ML-DSA-44；还是草案，没有日期。"
      }
     }
    ],
@@ -7808,13 +7851,13 @@
     "zh": "抗量子账户现在能选用，但都是预发布版或实验性的，没有公开的审计报告。手续费远高于 ECDSA 账户，现有账户要逐个迁移过去。StarkWare 的目标是 2027 年全部改为抗量子；结算、跨链桥和消息仍依赖以太坊。Starknet 在建自己的底层链，只用哈希签名：目标 2027 年 1 月中开放公开测试，第一季度上主网（12 月 28 日的路线图）。上主网要做的决定还要治理投票；10 月和 12 月两次投票都不具约束力。新底层链的代码 12 月 9 日公开，未经审计，只在开发网络上运行。这些账户都不是协议自带的；其中一个来自 Bramble 钱包，它的官网写着 \"Built by the Starknet Foundation.\"。"
    },
    "latest_step": {
-    "date": "2026-12-29",
-    "text": "In a non-binding Snapshot poll, 94.08% of the STRK voting power cast backed the consensus and finality design of the planned Starknet L1, a separate base layer: proof of work, merge-mined with Bitcoin. Decisions needed for mainnet still go to governance votes.",
-    "zh": "在一次不具约束力的 Snapshot 投票中，投出的 STRK 投票权有 94.08% 支持计划中的 Starknet L1（一条独立的底层链）的共识与最终性设计：采用工作量证明，与比特币合并挖矿。上主网要做的决定还要治理投票。",
+    "date": "2026-12-30",
+    "text": "OpenZeppelin Contracts for Cairo v4.1.0, a stable release, includes the Falcon-512 accounts that were in the pre-release. The two OpenZeppelin account classes on mainnet still come from that pre-release.",
+    "zh": "OpenZeppelin Contracts for Cairo 发布正式版 v4.1.0，收入了预发布版里的 Falcon-512 账户。主网上那两个 OpenZeppelin 账户类仍来自预发布版。",
     "pq": "core",
     "news": {
-     "en": "Starknet's planned quantum-resistant base layer won a non-binding poll on its consensus and finality design, with most of the STRK voting power cast in favor.",
-     "zh": "在一次不具约束力的投票中，投出的 STRK 投票权大多支持 Starknet 计划中的抗量子底层链的共识与最终性设计。"
+     "en": "OpenZeppelin's stable release for Starknet now includes quantum-resistant Falcon-512 accounts; no audit report is published for it.",
+     "zh": "OpenZeppelin 给 Starknet 的正式版收入抗量子 Falcon-512 账户；这一版没有公开的审计报告。"
     }
    },
    "milestones": [
@@ -8114,6 +8157,28 @@
      "news": {
       "en": "Starknet's planned quantum-resistant base layer won a non-binding poll on its consensus and finality design, with most of the STRK voting power cast in favor.",
       "zh": "在一次不具约束力的投票中，投出的 STRK 投票权大多支持 Starknet 计划中的抗量子底层链的共识与最终性设计。"
+     }
+    },
+    {
+     "date": "2026-12-30",
+     "type": "code",
+     "grade": "primary",
+     "name": "OpenZeppelin Contracts for Cairo v4.1.0, a stable release, includes the Falcon-512 accounts that were in the pre-release. The two OpenZeppelin account classes on mainnet still come from that pre-release.",
+     "zh": "OpenZeppelin Contracts for Cairo 发布正式版 v4.1.0，收入了预发布版里的 Falcon-512 账户。主网上那两个 OpenZeppelin 账户类仍来自预发布版。",
+     "status": {
+      "en": "Released; no audit report for this version published",
+      "zh": "已发布；这一版没有公开的审计报告"
+     },
+     "source_url": "https://github.com/OpenZeppelin/cairo-contracts/releases/tag/v4.1.0",
+     "extra_sources": [
+      "https://github.com/OpenZeppelin/cairo-contracts/blob/v4.1.0/audits/README.md"
+     ],
+     "verified": true,
+     "pq": "core",
+     "progress": false,
+     "news": {
+      "en": "OpenZeppelin's stable release for Starknet now includes quantum-resistant Falcon-512 accounts; no audit report is published for it.",
+      "zh": "OpenZeppelin 给 Starknet 的正式版收入抗量子 Falcon-512 账户；这一版没有公开的审计报告。"
      }
     }
    ],
@@ -14394,8 +14459,8 @@
    },
    "agility": "yes",
    "note": {
-    "en": "Falcon is reserved in the reviewed specification. qtcchain is unrelated to Quantus despite the shared QTC ticker. The repository records a v2 treasury allocation; inclusion is not a fair-launch endorsement.",
-    "zh": "Falcon 在规范中仅为预留。与 Quantus 无关。代码库记录了 v2 国库分配；收录不代表我们认为其发行公平。"
+    "en": "The project's own site says it found no public statement of who controls the treasury of 2,000,000 QTC, and tells readers not to assume it is locked. Falcon is reserved in the reviewed specification. qtcchain is unrelated to Quantus despite the shared QTC ticker.",
+    "zh": "官网自己写明：200 万 QTC 的国库由谁管，没有找到公开说明；也请读者不要以为它锁了仓。Falcon 在规范中仅为预留。qtcchain 和 Quantus 代号都是 QTC，但两者无关。"
    },
    "latest_step": {
     "date": "2026-10-05",
@@ -14460,7 +14525,7 @@
    "code": {
     "repo": "qtcchain/qtc"
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2026-12-31",
    "migration": {
     "value": "native",
     "en": "qtcchain v2 mainnet has signed with ML-DSA-44 by default since its October 2026 genesis, so there are no classical-key coins to move.",
@@ -14498,6 +14563,10 @@
     {
      "label": "Wallet code: a new address has an ML-DSA leaf and an SLH-DSA backup",
      "url": "https://github.com/qtcchain/qtc/blob/5adbc7d5c2ac252804fd3c61fce3b9bbc3ad9c24/src/wallet/walletutil.cpp#L152-L153"
+    },
+    {
+     "label": "The project's transparency page: who controls the treasury and any lock are not disclosed",
+     "url": "https://qtc.dev/transparency/"
     }
    ],
    "sources": [
@@ -14514,9 +14583,9 @@
     "supports": "Signature spec: \"Active primary signature algorithm: ML-DSA-44\", with SLH-DSA reserved as the fallback."
    },
    "searched": [
-    "2026-12-16: qtc.events/blocks: block 11,016 at 2026-12-16 12:33 UTC, average gap 452 s over the last 50 blocks; block 0 unchanged (2026-10-05 06:00 UTC)",
-    "qtcchain/qtc: releases (newest v0.2.5, 20 Oct 2026), commits (default branch last changed 20 Oct 2026), all pull requests and issues read; open since the last review: #44 and #43 (docs on QTC-EVM and a base fee, not merged), #45 (mining report), #46 and #47 (dependency and CI fixes)",
-    "doc/qtc-pqc-spec.md and README.md re-read: ML-DSA-44 is still the active primary algorithm, Falcon-512 still reserved, total supply and treasury allocation unchanged",
+    "2026-12-31: qtc.events API: all 13,028 blocks from genesis (2026-10-05 06:00 UTC) to block 13,027 (2026-12-31 01:56 UTC) read; no height missing, longest gap 3.2 hours (22 November)",
+    "qtcchain/qtc: default branch last changed 20 Oct 2026 (v0.2.5); chainparams.cpp and interpreter.cpp read again: 2,000,000 QTC to the treasury in block 1, ML-DSA-44 and SLH-DSA from genesis",
+    "qtc.dev, qtc.markets and keys.qtc.gold read page by page: no referral rewards, no promised returns, no trading open; the transparency page says treasury custody and any lock are not disclosed",
     "No independent audit or security advisory found"
    ],
    "listing": {
@@ -37456,14 +37525,15 @@
     "zh": "持币人现在用不上抗量子签名：已合入的代码只管节点，还没有版本包含。难点在金库：约 19 个节点共同签名，合作方 Soda Labs 说它见过的抗量子版本最多约 6 方（2026-12-10 的文章）。文中列的办法目前都只是设想；THORChain 还要看比特币等链采用什么。节点自己的 ML-DSA-65 密钥已合入（第 5515、5517 号）；登记上链（第 5518 号）默认关着，要三分之二节点投票才打开。已合入、未发版的代码让节点连接优先用混合 ML-KEM 密钥交换（第 5443 号），它保护通信，不是签名。12 月 3 日的七个合并请求里，有两个已关闭（第 5444、5445 号）。这七个请求的作者，六年多来有 500 多个合并请求被合入。主网从 2026-12-11 起跑 3.22 版，源码没有公开，发布说明写的是以后会公开。"
    },
    "latest_step": {
-    "date": "2026-12-29",
-    "text": "A node can register its ML-DSA-65 key on chain, with a proof that it holds the key (merge request !5518).",
-    "zh": "节点可以把自己的 ML-DSA-65 密钥登记上链，并证明密钥在自己手里（第 5518 号合并请求）。",
+    "date": "2026-12-30",
+    "text": "Merge request !5545: a contract that would hold a vault's coins on Ethereum-type chains and pay out only when two thirds of the nodes sign. It could later be switched, for good, to need ML-DSA-65 signatures from two thirds of the nodes as well.",
+    "zh": "第 5545 号合并请求：用一个合约保管金库在以太坊类链上的币，三分之二的节点签名才付款；以后可以切换成还要三分之二节点的 ML-DSA-65 签名，切换后不能改回。",
     "pq": "core",
     "news": {
-     "en": "THORChain merged code to register nodes' quantum-resistant ML-DSA-65 keys on chain; off by default.",
-     "zh": "THORChain 合入代码，让节点把抗量子的 ML-DSA-65 密钥登记上链；默认关闭。"
-    }
+     "en": "THORChain opened code for vaults that could ask nodes for quantum-resistant ML-DSA-65 signatures; not merged.",
+     "zh": "THORChain 提交了金库合约代码，以后可要求节点加上抗量子的 ML-DSA-65 签名；尚未合并。"
+    },
+    "is_check_date": false
    },
    "milestones": [
     {
@@ -37534,8 +37604,8 @@
      "date": "2026-12-29",
      "type": "code",
      "grade": "primary",
-     "name": "A node can register its ML-DSA-65 key on chain, with a proof that it holds the key (merge request !5518).",
-     "zh": "节点可以把自己的 ML-DSA-65 密钥登记上链，并证明密钥在自己手里（第 5518 号合并请求）。",
+     "name": "A node can register its ML-DSA-65 key on chain, with a proof that it holds the key (merge request !5518). The commands for operators (!5519) and a check that the registered key is the node's own (!5520) were merged by 31 December.",
+     "zh": "节点可以把自己的 ML-DSA-65 密钥登记上链，并证明密钥在自己手里（第 5518 号合并请求）。给运营者用的命令（第 5519 号）和核对登记的密钥是不是自己那把（第 5520 号），到 12-31 也已合入。",
      "status": {
       "en": "Merged into develop; off by default",
       "zh": "已合入开发分支；默认关闭"
@@ -37546,7 +37616,31 @@
      "news": {
       "en": "THORChain merged code to register nodes' quantum-resistant ML-DSA-65 keys on chain; off by default.",
       "zh": "THORChain 合入代码，让节点把抗量子的 ML-DSA-65 密钥登记上链；默认关闭。"
-     }
+     },
+     "extra_sources": [
+      "https://gitlab.com/thorchain/thornode/-/merge_requests/5519",
+      "https://gitlab.com/thorchain/thornode/-/merge_requests/5520"
+     ]
+    },
+    {
+     "date": "2026-12-30",
+     "type": "code",
+     "grade": "primary",
+     "name": "Merge request !5545: a contract that would hold a vault's coins on Ethereum-type chains and pay out only when two thirds of the nodes sign. It could later be switched, for good, to need ML-DSA-65 signatures from two thirds of the nodes as well.",
+     "zh": "第 5545 号合并请求：用一个合约保管金库在以太坊类链上的币，三分之二的节点签名才付款；以后可以切换成还要三分之二节点的 ML-DSA-65 签名，切换后不能改回。",
+     "status": {
+      "en": "Open; nothing uses it yet",
+      "zh": "未合并；还没有地方使用"
+     },
+     "source_url": "https://gitlab.com/thorchain/thornode/-/merge_requests/5545",
+     "verified": true,
+     "pq": "core",
+     "progress": false,
+     "news": {
+      "en": "THORChain opened code for vaults that could ask nodes for quantum-resistant ML-DSA-65 signatures; not merged.",
+      "zh": "THORChain 提交了金库合约代码，以后可要求节点加上抗量子的 ML-DSA-65 签名；尚未合并。"
+     },
+     "checked": false
     }
    ],
    "unverified": [],
@@ -50756,7 +50850,7 @@
    "algo_chips": [
     "none"
    ],
-   "pq_code": "none",
+   "pq_code": "unmerged",
    "consensus": {
     "en": "Proof of Work (PoW) · FiroPoW with masternode ChainLocks",
     "zh": "工作量证明（PoW）· FiroPoW 加主节点 ChainLocks"
@@ -50878,6 +50972,25 @@
       "en": "Firo's team estimates quantum-resistant transparent addresses in 3 to 4 months and a quantum-resistant Spark by the end of 2027.",
       "zh": "Firo 团队估计 3 至 4 个月内做出抗量子透明地址，2027 年底前换上抗量子版 Spark。"
      }
+    },
+    {
+     "date": "2026-12-30",
+     "type": "code",
+     "grade": "primary",
+     "name": "Pull request #2064 would add ML-DSA-65 signing code, ported from Dash, for a new version of spork, the team's network switch. Nothing calls the code yet, and the request does not mention coins.",
+     "zh": "PR #2064 要加入 ML-DSA-65 签名代码（移植自达世币），准备给新版 spork 用，那是团队控制网络功能的开关。现在还没有地方调用它，里面也没提到持币人的币。",
+     "status": {
+      "en": "Open; not merged",
+      "zh": "未合并"
+     },
+     "source_url": "https://github.com/firoorg/firo/pull/2064",
+     "verified": true,
+     "pq": "core",
+     "progress": false,
+     "news": {
+      "en": "Firo opened code that adds quantum-resistant ML-DSA-65 signatures for its network switches; it is not merged and does not mention coins.",
+      "zh": "Firo 提交了抗量子 ML-DSA-65 签名代码，给网络开关用，没提到持币人的币；尚未合并。"
+     }
     }
    ],
    "checks": [
@@ -50956,13 +51069,13 @@
    },
    "stage_label": "Research",
    "latest_step": {
-    "date": "2026-12-21",
-    "text": "Firo's team lists its next steps: a move to the P-384 curve by the end of the first quarter of 2027 (not post-quantum), post-quantum transparent addresses within 3 to 4 months or sooner, and a lattice-based successor to Spark by the end of 2027. The dates are its estimates.",
-    "zh": "Firo 团队列出下一步：2027 年第一季度末前换到 P-384 曲线（不抗量子），3 至 4 个月内或更早做出抗量子透明地址，2027 年底前迁到格基的 Spark 后继协议。日期都是它的估计。",
+    "date": "2026-12-30",
+    "text": "Pull request #2064 would add ML-DSA-65 signing code, ported from Dash, for a new version of spork, the team's network switch. Nothing calls the code yet, and the request does not mention coins.",
+    "zh": "PR #2064 要加入 ML-DSA-65 签名代码（移植自达世币），准备给新版 spork 用，那是团队控制网络功能的开关。现在还没有地方调用它，里面也没提到持币人的币。",
     "pq": "core",
     "news": {
-     "en": "Firo's team estimates quantum-resistant transparent addresses in 3 to 4 months and a quantum-resistant Spark by the end of 2027.",
-     "zh": "Firo 团队估计 3 至 4 个月内做出抗量子透明地址，2027 年底前换上抗量子版 Spark。"
+     "en": "Firo opened code that adds quantum-resistant ML-DSA-65 signatures for its network switches; it is not merged and does not mention coins.",
+     "zh": "Firo 提交了抗量子 ML-DSA-65 签名代码，给网络开关用，没提到持币人的币；尚未合并。"
     }
    },
    "x_talk": [
