@@ -31159,8 +31159,8 @@
      "name": "Before the fix, a node checking a block trusted the number of signatures the transaction itself asked for. In the developers' test, one signature passed for a wallet that needs three of five.",
      "zh": "修之前，节点检查区块时信的是交易自己写的「需要几个签名」。开发者的测试里，一个 5 人中要 3 人签的钱包，只有 1 个签名也能过。",
      "status": {
-      "en": "Merged; not in a release yet",
-      "zh": "已合并；还没随版本发布"
+      "en": "Released on 31 December 2026; we could not confirm that mainnet runs it",
+      "zh": "2026-12-31 已随版本发布；主网有没有换上，还没核实到"
      },
      "source_url": "https://github.com/Quantaureum/qau/commit/0cc35ee77bf75b0291aa67fc8dbba062ee04d45e",
      "verified": true,
@@ -31170,7 +31170,10 @@
      "news": {
       "en": "Quantaureum, a quantum-resistant chain, merged more security fixes, one for wallets shared by several signers.",
       "zh": "抗量子链 Quantaureum 又合并一批漏洞修复，其中一处涉及多签钱包。"
-     }
+     },
+     "extra_sources": [
+      "https://github.com/Quantaureum/qau/releases/tag/ghsa-security-fixes-2026-12-31"
+     ]
     }
    ],
    "unverified": [

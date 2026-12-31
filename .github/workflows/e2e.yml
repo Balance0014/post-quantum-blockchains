@@ -8,38 +8,53 @@ name: Browser tests
 on:
   pull_request:
   workflow_dispatch:
+    inputs:
+      tier:
+        description: 'full: the whole matrix. text: what a change of texts and data runs'
+        type: choice
+        options: [full, text]
+        default: full
 concurrency:  # a newer push cancels the older run of the same branch
   group: e2e-${{ github.head_ref || github.ref }}
   cancel-in-progress: true
 permissions:
   contents: read
+  actions: read  # the earlier runs of this pull request: what was red there, and which files they tested
 jobs:
   # The site, its link-preview cards and the same-day build are made ONCE here and handed to every test job as one file;
   # before 0.7.11 each of the ten test jobs made them again (about 6 of its 15 minutes: build 1.4, cards 3.0, same-day build
   # 1.3), 60 job-minutes a run.
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 70  # 20 for the build; the small-change path runs a phone's tests here too
+    timeout-minutes: 30
     outputs:
-      scope: ${{ steps.scope.outputs.scope }}
+      matrix: ${{ steps.scope.outputs.matrix }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 2
-      - name: Classify the changes in the checked-out PR merge
+      - name: Which browsers this change needs (scripts/browser_plan.py; the answer stands on this page and as a notice)
         id: scope
         env:
+          GH_TOKEN: ${{ github.token }}
           PR_BASE: ${{ github.event.pull_request.base.sha }}
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          BRANCH: ${{ github.head_ref }}
+          TIER: ${{ inputs.tier || 'full' }}
         run: |
-          scope=full
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
-            scope=$(python3 -B scripts/browser_scope.py "$PR_BASE" "$PR_HEAD") || scope=full
+            python3 -B scripts/browser_plan.py --base "$PR_BASE" --head "$PR_HEAD" --repo "$GITHUB_REPOSITORY" --branch "$BRANCH" --run "$GITHUB_RUN_ID" --tree-out tree.json
+          else
+            python3 -B scripts/browser_plan.py --tier "$TIER" --tree-out tree.json
           fi
-          echo "scope=$scope" >> "$GITHUB_OUTPUT"
-          if [ "$scope" = small ]; then
-            echo "Small prose or page-date edit: one phone browser instead of the whole matrix." >> "$GITHUB_STEP_SUMMARY"
-          fi
+      # what this run tests: a later push of the same pull request is compared with it, and only what changed since is tested again
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: browser-tests-tree
+          path: tree.json
+          overwrite: true
+          retention-days: 7
+      - run: rm tree.json
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.12'
@@ -54,65 +69,26 @@ jobs:
         run: |
           sudo apt-get install -y --no-install-recommends pngquant
           python3 -B scripts/og_cards.py "$RUNNER_TEMP/serve/post-quantum-blockchains"
-      - name: "W3C's HTML checker on the small-change path"
-        if: steps.scope.outputs.scope == 'small'
-        run: |
-          npm install --no-audit --no-fund --no-save --prefix "$RUNNER_TEMP/vnu" vnu-jar@26.12.22
-          python3 -B scripts/html_check.py "$RUNNER_TEMP/serve/post-quantum-blockchains" "$RUNNER_TEMP/vnu/node_modules/vnu-jar/build/dist/vnu.jar"
-      # a word can become a key of the page (the glossary's terms), so even a small change is read once in a phone's browser (0.7.50)
-      - name: One phone browser on the small-change path
-        if: steps.scope.outputs.scope == 'small'
-        working-directory: tests/e2e
-        env:
-          SERVE_DIR: ${{ runner.temp }}/serve
-        run: |
-          npm install --no-audit --no-fund
-          npx playwright install --with-deps chromium
-          npx playwright test --grep-invert "Speed:" --project=zh-phone
       - name: Pack the built site for the test jobs
-        if: steps.scope.outputs.scope != 'small'
         # 0.7.36: 1.8 GB went to each of 19 machines (2 min 45 s, and once it arrived cut short). Compressed
         run: tar --zstd -cf "$RUNNER_TEMP/site.tar.zst" -C "$RUNNER_TEMP" serve && ls -l "$RUNNER_TEMP/site.tar.zst"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        if: steps.scope.outputs.scope != 'small'
         with:
           name: built-site-for-browser-tests
           overwrite: true
           path: ${{ runner.temp }}/site.tar.zst
           compression-level: 0
           retention-days: 1
-  # Side by side (18 jobs; GitHub runs 20 at once for the whole account, and this change's other checks take one or two); each job installs only
-  # its own browser. The shares follow the minutes measured on 26 December (four workers a job), about 8 to 15 each: a file named in FOUR in
-  # tests/e2e/playwright.config.js runs in en-desktop, zh-phone, firefox-zh-desktop and webkit-en-iphone only, so those four are the
-  # long ones. WebKit's two projects stay in one group: its Back tests fail when they are split apart (16 December).
+  # Side by side (at most 18 jobs; GitHub runs 20 at once for the whole account, and this change's other checks take one or two); each job
+  # installs only its own browser. Which jobs, and how they share the tests: scripts/browser_plan.py.
   e2e:
     name: e2e (${{ matrix.id }})
     needs: build
-    if: needs.build.outputs.scope != 'small'
     runs-on: ubuntu-24.04
     timeout-minutes: 75  # (26 Dec: 45 left no room for a cloud machine at half speed) the Chinese desktop job takes 26 to 28 minutes and was cut off at 30 on a slow machine (22 December)
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - { id: chromium en-desktop 1/3, engine: chromium, args: '--project=en-desktop --shard=1/3' }
-          - { id: chromium en-desktop 2/3, engine: chromium, args: '--project=en-desktop --shard=2/3', speed: true }
-          - { id: chromium en-desktop 3/3, engine: chromium, args: '--project=en-desktop --shard=3/3' }
-          - { id: chromium zh-phone 1/2, engine: chromium, args: '--project=zh-phone --shard=1/2' }
-          - { id: chromium zh-phone 2/2, engine: chromium, args: '--project=zh-phone --shard=2/2' }
-          - { id: chromium en-phone and zh-desktop 1/2, engine: chromium, args: '--project=en-phone --project=zh-desktop --shard=1/2', html: true }
-          - { id: chromium en-phone and zh-desktop 2/2, engine: chromium, args: '--project=en-phone --project=zh-desktop --shard=2/2' }
-          - { id: webkit 1/7, engine: webkit, args: '--project=webkit-en-iphone --project=webkit-zh-iphone --shard=1/7' }
-          - { id: webkit 2/7, engine: webkit, args: '--project=webkit-en-iphone --project=webkit-zh-iphone --shard=2/7' }
-          - { id: webkit 3/7, engine: webkit, args: '--project=webkit-en-iphone --project=webkit-zh-iphone --shard=3/7' }
-          - { id: webkit 4/7, engine: webkit, args: '--project=webkit-en-iphone --project=webkit-zh-iphone --shard=4/7' }
-          - { id: webkit 5/7, engine: webkit, args: '--project=webkit-en-iphone --project=webkit-zh-iphone --shard=5/7' }
-          - { id: webkit 6/7, engine: webkit, args: '--project=webkit-en-iphone --project=webkit-zh-iphone --shard=6/7' }
-          - { id: webkit 7/7, engine: webkit, args: '--project=webkit-en-iphone --project=webkit-zh-iphone --shard=7/7' }
-          - { id: firefox en-desktop, engine: firefox, args: '--project=firefox-en-desktop' }
-          - { id: firefox zh-desktop 1/3, engine: firefox, args: '--project=firefox-zh-desktop --shard=1/3' }
-          - { id: firefox zh-desktop 2/3, engine: firefox, args: '--project=firefox-zh-desktop --shard=2/3' }
-          - { id: firefox zh-desktop 3/3, engine: firefox, args: '--project=firefox-zh-desktop --shard=3/3' }
+      matrix: ${{ fromJSON(needs.build.outputs.matrix) }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
