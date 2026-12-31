@@ -212,7 +212,7 @@
   "en": "Removed 1,414 posts that matched only because of the AWS \"Quantum Ledger Database\" product name (Nov 2018–Jan 2019, measured per day). Removed 2,701 posts that matched only the query's AI clause and contain no quantum term at all (measured per day from 1 Oct 2026; earlier, a few dozen a month, not removed). Three weeks of Japanese-language investment-promotion spam in 2020, and the week of 2021-11-01 (no matching news found), are kept but flagged and excluded from the baseline and rank."
  },
  "query_note": {
-  "zh": "查询 v3，一条查询用于全部历史，2026-12-02 从 2018 年起整段重拉（X 接口 counts/all，按天）。排除 \"quantum ai\" 等词，是因为同名的交易机器人和骗局品牌会刷屏。删掉的帖不再计数，旧数会随时间略降。",
-  "en": "Query v3: one query for the whole history, re-pulled from 2018 on 2 Dec 2026 (X API counts/all, per day). \"quantum ai\" and similar names are excluded because trading-bot and scam brands with those names flood results. Deleted posts drop out of the counts, so older numbers can fall slightly over time."
+  "zh": "查询 v3，一条查询用于全部日期，2026-12-02 从 2018 年起整段重拉（X 接口 counts/all，按天）。排除 \"quantum ai\" 等词，是因为同名的交易机器人和骗局品牌会刷屏。删掉的帖不再计数，旧数会随时间略降。",
+  "en": "Query v3: one query for every day, re-pulled from 2018 on 2 Dec 2026 (X API counts/all, per day). \"quantum ai\" and similar names are excluded because trading-bot and scam brands with those names flood results. Deleted posts drop out of the counts, so older numbers can fall slightly over time."
  }
 }
