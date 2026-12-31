@@ -5840,8 +5840,8 @@
     "zh": "输出里的方案编号选择算法；目前定义的抗量子算法只有 Bonsai。重复使用同一个抗量子透明地址，链上的收款可以被关联。ZIP 274 写明，它还是草案时 Bonsai 的外部审计正在进行。加入抗量子透明地址的 zcashd 兼容版，写明只在本地测试网测过。按 Zodl 介绍的路线，抗量子加密和新的屏蔽池要以后才加，没有给日期。"
    },
    "note": {
-    "zh": "转去抗量子地址前先确认对方支持：Zodl 的开发方说，各钱包、硬件钱包和交易所的支持情况不一样。从抗量子地址花钱，手续费更高：按 ZIP 317，单密钥的每笔输入约算 10 个计费单位，三签二的算 20 个。早期 zcashd 导出的密钥，或不是从你手里助记词推导的密钥，提案写明计划中的恢复办法可能不包括；没有人需要你的助记词才能帮你转，提案这样提醒。",
-    "en": "Check that the receiver supports post-quantum addresses first: Zodl's maker says support varies across wallets, hardware wallets and exchanges. Spending from one costs more: under ZIP 317 an input signed by one key counts as about 10 fee actions, and a 2-of-3 multisig input as 20. Keys exported from early zcashd wallets, or not derived from a seed phrase you still hold, may not be covered by the planned recovery, the proposal says; nobody needs your seed phrase to help you move, the proposal warns."
+    "en": "Before you move coins to a post-quantum address, check that the receiver supports it: Zodl's maker says support varies across wallets, hardware wallets and exchanges. Spending from one costs more: under ZIP 317 an input signed by one key counts as about 10 fee actions, and a 2-of-3 multisig input as 20. The planned recovery may not cover keys exported from early zcashd wallets, or keys not derived from a seed phrase you still hold, the proposal says.",
+    "zh": "转去抗量子地址前先确认对方支持：Zodl 的开发方说，各钱包、硬件钱包和交易所情况不一样。从抗量子地址花钱，手续费更高：按 ZIP 317，单密钥的每笔输入约算 10 个计费单位，三签二的算 20 个。提案写明，早期 zcashd 导出的密钥，或不是从你手里助记词推导的密钥，计划中的恢复办法可能不包括。"
    },
    "latest_step": {
     "date": "2026-12-29",
@@ -6667,8 +6667,8 @@
      "zh": "NU8 之后协议已支持，能不能用看钱包：Zkool 的发布说明列出可收、可花抗量子币；Zodl 从 3.23.0（12 月 18 日）起，安卓版和 iPhone 版都有抗量子透明地址。"
     },
     "watch": {
-     "zh": "转去抗量子地址前先确认对方支持：Zodl 的开发方说，各钱包、硬件钱包和交易所的支持情况不一样。从抗量子地址花钱，手续费更高：按 ZIP 317，单密钥的每笔输入约算 10 个计费单位，三签二的算 20 个。早期 zcashd 导出的密钥，或不是从你手里助记词推导的密钥，提案写明计划中的恢复办法可能不包括；没有人需要你的助记词才能帮你转，提案这样提醒。",
-     "en": "Check that the receiver supports post-quantum addresses first: Zodl's maker says support varies across wallets, hardware wallets and exchanges. Spending from one costs more: under ZIP 317 an input signed by one key counts as about 10 fee actions, and a 2-of-3 multisig input as 20. Keys exported from early zcashd wallets, or not derived from a seed phrase you still hold, may not be covered by the planned recovery, the proposal says; nobody needs your seed phrase to help you move, the proposal warns."
+     "en": "Before you move coins to a post-quantum address, check that the receiver supports it: Zodl's maker says support varies across wallets, hardware wallets and exchanges. Spending from one costs more: under ZIP 317 an input signed by one key counts as about 10 fee actions, and a 2-of-3 multisig input as 20. The planned recovery may not cover keys exported from early zcashd wallets, or keys not derived from a seed phrase you still hold, the proposal says.",
+     "zh": "转去抗量子地址前先确认对方支持：Zodl 的开发方说，各钱包、硬件钱包和交易所情况不一样。从抗量子地址花钱，手续费更高：按 ZIP 317，单密钥的每笔输入约算 10 个计费单位，三签二的算 20 个。提案写明，早期 zcashd 导出的密钥，或不是从你手里助记词推导的密钥，计划中的恢复办法可能不包括。"
     },
     "can": {
      "en": "If you hold ZEC in the old Sapling pool or in a FROST multisig, their developers ask you to move it out now; a pause of Sapling withdrawals is proposed for 12 January 2027, or sooner if attacks improve, so do not leave it to the last day. For the rest, the Zodl wallet's maker recommends the newer Ironwood pool or a post-quantum transparent address, whose amounts and balances are public.",
