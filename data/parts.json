@@ -1363,11 +1363,11 @@
    },
    {
     "part": "contract",
-    "state": "code",
-    "en": "The contract checks are in a release candidate, not on mainnet.",
-    "zh": "合约查验在候选版里，主网还没有。",
-    "url": "https://github.com/burnt-labs/xion/pull/780",
-    "checked": "2026-12-30"
+    "state": "testnet",
+    "en": "Contracts on the testnet can check ML-DSA-65 and SLH-DSA; mainnet cannot yet.",
+    "zh": "测试网的合约能查验 ML-DSA-65 和 SLH-DSA，主网还不行。",
+    "url": "https://api.xion-testnet-2.burnt.com/cosmos/gov/v1/proposals/75",
+    "checked": "2026-12-31"
    }
   ],
   "whitechain": [

@@ -50,7 +50,8 @@ function startProxy() {
 const test = base.extend({
   lang: async ({}, use, info) => use(info.project.metadata.lang),
   u: async ({ lang }, use) => use((p = '') => (lang === 'zh' ? 'zh/' : '') + p),
-  site: async ({ context, page }, use) => {
+  site: async ({ context, page }, use, info) => {
+    info.skip(!!process.env.BASE_URL, require('./helpers').NO_COPY);
     const p = await startProxy();
     // nothing outside reaches the internet: the stylesheet of the drawn images' fonts answers (empty) at once
     await context.route((url) => url.origin !== p.origin, async (route) => {

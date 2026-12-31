@@ -13,7 +13,7 @@
  "card | watch-note | card wnote": "Only for chains pending listing: says what they still have to show.",
  "heading | d-note | Good to know": "There is a limit or a risk a holder of this coin should know; four chains have none.",
  "heading | d-prog | What happened recently": "Something about post-quantum signatures has happened on this chain.",
- "heading | d-x | Posts on X about it and quantum": "For chains with a coin people name on X; the count needs a ticker that can be searched.",
+ "heading | d-x | Talk on X about it and quantum": "For chains with a coin people name on X; the count needs a ticker that can be searched.",
  "heading | ha-next | What comes next, with dates": "The chain has a next step; where post-quantum is the default since genesis there is none.",
  "heading | ha-use | How many addresses": "Only where holders can use post-quantum addresses on mainnet.",
  "row | d-bg | Burning": "Only where the rule for burning coins was found in the code or documents.",
@@ -38,7 +38,7 @@
  "row | ha-sig | Post-quantum accounts": "Contract accounts on mainnet can take a post-quantum signature.",
  "row | ha-sig | Post-quantum signature": "Early chains: says in one line that none is chosen or what is being looked at.",
  "row | ha-sig | Candidate": "A scheme is named or drafted for a chain that has no formal proposal yet (stage 1).",
-"row | ha-sig | Proposed": "A scheme is written into a proposal that is not in force.",
+ "row | ha-sig | Proposed": "A scheme is written into a proposal that is not in force.",
  "row | ha-sig | Public audit": "Post-quantum code runs, so a reader asks whether anyone audited it.",
  "row | ha-sig | Scheduled, not active yet": "The upgrade has a date; the signature works from then on.",
  "row | ha-sig | Standard and attacks": "A scheme is named: is it a standard, and is there a published attack.",
@@ -58,5 +58,9 @@
  "small heading | d-ev | Where it stands": "Sources of the stage reached.",
  "small heading | d-prog | No date found": "An event is known but its day is not; it stands apart from the dated ones.",
  "small heading | d-prog | Posts by the team and researchers": "People with a known role in the chain posted about quantum.",
- "small heading | d-prog | Proposals closed without being merged": "A proposal was closed; without the line it would look still open."
+ "small heading | d-prog | Proposals closed without being merged": "A proposal was closed; without the line it would look still open.",
+ "button | d-x | All N days": "Only where there is a chart: every day counted so far, not the last 7 alone.",
+ "button | d-x | N days": "Only where there is a chart, and only the lengths it has days for.",
+ "heading | d-x | Talk on X that mentions it": "QuantumCoin only: \"quantum\" is in its name, so posts about it and quantum cannot be told apart; the count is of all posts that name it.",
+ "row | ha-sig | Testnet, not verified": "Only where the project says so and we have not seen a signature there; one we have seen is stage 3 and reads \"Testnet\"."
 }

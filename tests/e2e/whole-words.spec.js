@@ -1,13 +1,12 @@
 // 0.7.56: no English word is cut in its middle at the end of a line ("Decemb|er 2026" in a table), on any kind of page, at six widths.
 // 0.7.63: nor a day: "2026-12-" stood over "27" in all thirteen rows of a table, on a desktop; "29 Dec" over "2026" beside every step of an English chain page.
 // A break after a slash, a hyphen or a space is fine; the letters of an address, of code and of text that only a screen reader gets are left out.
-const { test, expect } = require('./helpers');
+const { test, expect, builtDir } = require('./helpers');
 const fs = require('fs'), path = require('path');
 
-const SITE = path.resolve(__dirname, process.env.SERVE_DIR || '../../_serve', 'post-quantum-blockchains');
 const CHAINS = ['bitcoin', 'ethereum', 'quantumcoin', 'qorechain', 'dash', 'raqcoin', 'zcash', 'starknet', 'nostra', 'cardano', 'cellframe', 'aptos'].map((c) => `chains/${c}/`);
 const WIDTHS = [1440, 1280, 1024, 820, 390, 320], PARTS = 4;
-const pages = () => ['', ...fs.readdirSync(SITE).filter((d) => d !== 'zh' && d !== '_' && fs.existsSync(`${SITE}/${d}/index.html`)).map((d) => `${d}/`), 'changes/2026-12/', 'compare/bitcoin-vs-ethereum/', ...CHAINS];
+const pages = (SITE = builtDir()) => ['', ...fs.readdirSync(SITE).filter((d) => d !== 'zh' && d !== '_' && fs.existsSync(`${SITE}/${d}/index.html`)).map((d) => `${d}/`), 'changes/2026-12/', 'compare/bitcoin-vs-ethereum/', ...CHAINS];
 
 const cut = () => {
   const out = [], w = document.createTreeWalker(document.querySelector('main') || document.body, NodeFilter.SHOW_TEXT);
@@ -33,7 +32,7 @@ test.describe('English words stay whole', () => {
       const list = pages().filter((_, i) => i % PARTS === part), bad = [];
       expect(list.length).toBeGreaterThan(8);
       for (const p of list) {
-        if (!fs.existsSync(`${SITE}/${u(p)}index.html`)) continue; // a page made in one language
+        if (!fs.existsSync(`${builtDir()}/${u(p)}index.html`)) continue; // a page made in one language
         await page.setViewportSize({ width: WIDTHS[0], height: 900 });
         await page.goto(u(p));
         await page.evaluate(() => { document.querySelectorAll('main details').forEach((d) => { d.open = true; }); return document.fonts.ready; }); // what a reader folds out is read as well

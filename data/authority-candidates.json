@@ -7,16 +7,6 @@
   "NIST news RSS": "read 2 items",
   "NIST post-quantum page": "read 1 items"
  },
- "candidates": [
-  {
-   "date": "2026-12-30",
-   "title": "USG Follow-Up Joint Statement on Post Quantum Cryptography",
-   "url": "https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography",
-   "agency": "NIST",
-   "kind": "news",
-   "source": "NIST news RSS",
-   "found": "2026-12-30"
-  }
- ],
+ "candidates": [],
  "dismissed": []
 }

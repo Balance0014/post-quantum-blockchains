@@ -98,6 +98,7 @@ def rows(c, *roles):
 
 LABEL = {'default': ('默认', 'Default'), 'also': ('也接受', 'Also accepted'), 'selectable': ('可选', 'Optional'), 'validators': ('验证者', 'Validators'),
          'legacy': ('旧密钥', 'Old keys'), 'classic': ('主网', 'Mainnet'), 'said': ('项目称', 'The project says'), 'verify': ('合约能验证', 'Contracts can check'), 'peers': ('能验证，不能用来签', 'Checks, cannot sign'), 'testnet': ('测试网', 'Testnet'),
+         'testnet_said': ('测试网，还没核实', 'Testnet, not verified'),
          'experimental': ('实验代码', 'Experimental code'), 'proposed': ('提案', 'Proposed'), 'candidate': ('候选', 'Candidate'),
          'pq_not_live': ('抗量子账户签名', 'Post-quantum accounts')}
 
@@ -199,7 +200,8 @@ def items(c, h, lang):
                 by_net.setdefault(r['contracts_on'], []).append(r)
         out += [('verify', f'{J(rs)}，在 {n} 测试网' if zh else f'{J(rs)} on the {n} testnet') for n, rs in by_net.items()]
         if any(not r.get('contracts_on') for r in tn):
-            out.append(('testnet', J([r for r in tn if not r.get('contracts_on')])))
+            # one that we checked makes stage 3; below that the project says so (0.7.64: four chains said "Testnet" beside a stage that says it is not verified)
+            out.append(('testnet' if c['stage'] >= 3 else 'testnet_said', J([r for r in tn if not r.get('contracts_on')])))
         if rows(c, 'dedicated_testnet'):
             out.append(('dedicated_testnet', on_nets(rows(c, 'dedicated_testnet'), lang)))
         days = {}  # one line for each day
@@ -224,7 +226,7 @@ def card(c, h, lang):
     i, gs = 0 if lang == 'zh' else 1, SB.groups(c, bool(classic(h, lang)[0]))
     drop = gs[0][0] == 'mainnet' and not (c.get('avail_note') and c['stage'] < 3)
     rows_ = [(k, re.sub(r'(?<=[A-Za-z0-9+])和 ', ' 和 ', PAIR.sub('', t))) for k, t in items(c, h, lang) if not (drop and k == LABEL['pq_not_live'][i])]
-    use = {LABEL[x][i] for x in ('default', 'also', 'selectable', 'classic', 'testnet', 'dedicated_testnet')}
+    use = {LABEL[x][i] for x in ('default', 'also', 'selectable', 'classic', 'testnet', 'testnet_said', 'dedicated_testnet')}
     at = max([n + 1 for n, (k, _) in enumerate(rows_) if k in use] or [0])
     return rows_[:at] + [(SB.LABEL[i], SB.say(gs, lang))] + rows_[at:]
 

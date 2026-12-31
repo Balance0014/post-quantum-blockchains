@@ -130,6 +130,7 @@ def sizes(d, views, lang):
     old, new, unit = rows['Ed25519'], rows['ML-DSA-44'], '字节' if lang == 'zh' else 'bytes'
     s = round(260 * math.sqrt(old / new), 1)
     return (f'<rect x="276" y="50" width="260" height="260" rx="8" fill="var(--s3)"/><rect x="104" y="{310 - s:g}" width="{s:g}" height="{s:g}" rx="4" fill="var(--ink-3)"/>'
+            + ''.join(text(104, 72 + 24 * i, 17, w, 'var(--ink-2)', face='body', weight=400) for i, w in enumerate(['公钥 + 签名'] if lang == 'zh' else ['Public key', '+ signature']))
             + text(104, 216, 24, 'Ed25519') + text(104, 243, 17, f'{old:,} {unit}', 'var(--ink-3)', face='body', weight=400)
             + text(300, 98, 26, 'ML-DSA-44', 'var(--s3-ink)') + text(300, 127, 17, f'{new:,} {unit}', 'var(--s3-ink)', face='body', weight=400))
 

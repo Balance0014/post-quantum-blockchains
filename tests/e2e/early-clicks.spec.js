@@ -77,6 +77,17 @@ test.describe('A tap before app.js is not lost', () => {
     await expect(page.locator('#tbody tr.row').first()).toContainText(/Bitcoin|比特币/);
   });
 
+  for (const [path, box] of [['changes/', '#nw-q'], ['attention/', '#nw-q'], ['designers/', '#dzq-i']]) {
+    test(`letters typed early into the box of ${path} are kept and answered (0.7.64)`, async ({ page, u }) => {
+      await holdApp(page, 3000);
+      await early(page, u, path);
+      await page.locator(box).fill(path === 'designers/' ? 'Bernstein' : 'bitcoin');
+      await ready(page);
+      await expect(page.locator(box)).toHaveValue(path === 'designers/' ? 'Bernstein' : 'bitcoin');
+      if (path !== 'designers/') await expect(page.locator('#nw-r')).toContainText(/Bitcoin|比特币/);
+    });
+  }
+
   test('a tap is not done when the reader has scrolled away before the script is ready', async ({ page, u }) => {
     await holdApp(page, 3000);
     await early(page, u);
@@ -110,4 +121,23 @@ test.describe('app.js that does not come', () => {
     await page.locator('a[href*="/method/"]').first().evaluate((a) => a.click());
     await expect(page).toHaveURL(/\/method\//);
   });
+});
+
+test('A name sent with Enter while the page is still arriving is looked up, not lost to a reload', async ({ page, u }) => {
+  // 0.7.64: what keeps a form on its page stood at the end of the page. Sent before that line had arrived (a slow line: 13 of 40 tries on the published
+  // site), the browser loaded the page again and the name was gone. Here it is sent the moment the form is in the page, before any script after it
+  await page.addInitScript(() => {
+    if (top !== window) return;
+    sessionStorage.loads = +(sessionStorage.loads || 0) + 1;
+    if (sessionStorage.loads !== '1') return;
+    new MutationObserver((_, o) => {
+      const b = document.querySelector('#dzq button[type=submit]');
+      if (!b) return;
+      o.disconnect(); sessionStorage.app = document.documentElement.getAttribute('data-app') || 'none';
+      document.getElementById('dzq-i').value = 'Bernstein'; b.click();
+    }).observe(document, { childList: true, subtree: true });
+  });
+  await page.goto(u('designers/'));
+  await expect(page.locator('#dz-res')).toContainText('Bernstein');
+  expect(await page.evaluate(() => [sessionStorage.app, sessionStorage.loads]), 'sent before the end of the page, and loaded once').toEqual(['none', '1']);
 });

@@ -2,7 +2,7 @@
 // default order of the lists (first 20 entries) and the same filter options; only the layout differs (a table on a desktop,
 // cards on a phone, the filters in a "Filter" sheet on a phone). Each page is read at 390 px and at 1280 px, English and
 // Chinese (the en-desktop and zh-desktop projects), and the two readings must match.
-const { test, expect } = require('./helpers');
+const { test, expect, builtDir } = require('./helpers');
 const DATA = require('../../data/chains.json').chains;
 
 const PAGES = ['', 'chains/bitcoin/', 'milestones/', 'x/', 'attention/', 'method/'];
@@ -119,7 +119,7 @@ test('No signature cell of the home table is over two lines', async ({ page, u }
 test('Every signature line of a chain page names only schemes of its role, and leaves out none that mainnet uses', async ({ lang }) => {
   test.setTimeout(240_000); // the built HTML on disk, no browser
   const fs = require('fs'), path = require('path'), bad = [], text = (h) => h.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
-  const root = path.join(process.env.SERVE_DIR || path.join(__dirname, '../../_serve'), 'post-quantum-blockchains', lang === 'zh' ? 'zh' : '', 'chains');
+  const root = path.join(builtDir(), lang === 'zh' ? 'zh' : '', 'chains');
   const ROLE = lang === 'zh' ? { 默认: 'default', 可选: 'selectable', 验证者: 'validators', 测试网: 'testnet' } : { Default: 'default', Optional: 'selectable', Validators: 'validators', Testnet: 'testnet' };
   let seen = 0;
   for (const c of RATED) {

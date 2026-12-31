@@ -1278,6 +1278,52 @@
    },
    "check": "chain",
    "source_shows_count": false
+  },
+  "sui": {
+   "kind": "optin",
+   "count": 4613,
+   "history": [
+    [
+     "2026-12-30",
+     4613
+    ]
+   ],
+   "as_of": "2026-12-30",
+   "height": 361690517,
+   "source": "https://www.sui.io/post-quantum",
+   "what": {
+    "en": "addresses have signed with ML-DSA",
+    "zh": "个地址用 ML-DSA 签过交易"
+   },
+   "how": {
+    "en": "Every transaction since it became possible on 2026-12-09; for the busiest automatic senders only a sample. Counted once a week.",
+    "zh": "从 2026-12-09 开通起，每一笔交易都读过；发得最多的几个自动程序只抽查。每周数一次。"
+   },
+   "check": "chain",
+   "source_shows_count": false
+  },
+  "q-bitx": {
+   "kind": "native",
+   "count": 858,
+   "history": [
+    [
+     "2026-12-31",
+     858
+    ]
+   ],
+   "as_of": "2026-12-31",
+   "height": 272585,
+   "source": "https://explorer.qbitx.org/",
+   "what": {
+    "en": "addresses with a balance",
+    "zh": "个地址有余额"
+   },
+   "how": {
+    "en": "Every transaction since the first block read. Counted once a week.",
+    "zh": "从第一个区块起，每一笔交易都读过。每周数一次。"
+   },
+   "check": "chain",
+   "source_shows_count": false
   }
  },
  "checked_at_utc": "2026-12-31T03:30:48Z",
@@ -1332,8 +1378,6 @@
   "discrete"
  ],
  "counting": [
-  "q-bitx",
-  "sui",
   "aptos"
  ]
 }

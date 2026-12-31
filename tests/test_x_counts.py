@@ -53,6 +53,18 @@ class Maths(unittest.TestCase):
         self.assertEqual((r['n'], r['days'], r['prev'], r['month'], r['q']), (21, 7, None, None, None))  # nothing before it: no comparison, never 0
         self.assertIsNone(X.of_chain(part, 'zzz'))
 
+    def test_every_day_on_file_can_be_shown_and_a_missing_one_is_a_gap(self):
+        """0.7.64: the chart stopped at four weeks, and older days were on file only. A day that was not counted is None, never 0."""
+        end = '2026-12-21'; q = days(end, [3] * 60); gone = q.pop(20)
+        r = X.of_chain({'chains': {'a': {'days': days(end, [9] * 60), 'quantum_days': q}}}, 'a')['q']
+        self.assertEqual((len(r['bars']), r['first'], r['bars'].count(None)), (60, q[0]['date'], 1))
+        self.assertIsNone(r['bars'][(dt.date.fromisoformat(gone['date']) - dt.date.fromisoformat(r['first'])).days])
+
+    def test_a_chain_pending_listing_is_counted_but_not_shown(self):
+        import listing as LS
+        wait = {c['id'] for c in json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains'] if LS.is_watch(c)}
+        self.assertTrue(wait); self.assertEqual(wait & set(X.load()['chains']), set())
+
     def test_a_few_chains_with_a_later_day_do_not_empty_the_others(self):
         """0.7.36 live, 25 Dec 2026: 8 new chains had a count for the 24th, 97 only to the 23rd, and those 97 pages lost the block."""
         old = {f'o{i}': {'days': days('2026-12-23', [2] * 8)} for i in range(97)}
@@ -174,7 +186,7 @@ class Page(unittest.TestCase):
             return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', (self.site / rel).read_text(encoding='utf-8'))).replace('\xa0', ' ')).replace(' 2026-12-21 。', ' 2026-12-21。')
         en, zh = text('chains/raqcoin/index.html'), text('zh/chains/raqcoin/index.html')
         # 0.7.60: the block counts the posts about the chain and quantum, one bar a day; all posts that name it are one sentence under it
-        self.assertIn('Posts on X about it and quantum', en)
+        self.assertIn('Talk on X about it and quantum', en)
         self.assertRegex(en, r'14\s+posts, 15 Dec to 21 Dec · ↓ 50% vs last week')
         self.assertRegex(en, r'10%\s+of its posts are about quantum')
         self.assertIn('All posts that name it, 15 Dec to 21 Dec: 140.', en)

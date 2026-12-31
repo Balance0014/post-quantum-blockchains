@@ -21,7 +21,7 @@ const {n, chains, qs, now} = JSON.parse(require("fs").readFileSync(0, "utf8"));
 n.forEach((e) => { e.c = [].concat(e.i); e.s = N.fold([e.en, e.zh, e.w, e.s].filter(Boolean).join(" | ")); });
 N.find(n, "warm", {lang: "en", chains});
 console.log(JSON.stringify(qs.map((q) => { const t = process.hrtime.bigint(), r = N.find(n, q, {lang: /[\u3400-\u9fff]/.test(q) ? "zh" : "en", chains, now: now || undefined});
-  const k = (e) => [e.c, e.s, e.d]; return {q, ms: Number(process.hrtime.bigint() - t) / 1e6, lit: r.lit.map(k), near: r.near.map(k), also: (r.also || []).map(k), via: r.via, fix: r.fix, coins: r.coins.map((c) => c.id), none: r.none}; })));
+  const k = (e) => [e.c, e.s, e.d]; return {q, ms: Number(process.hrtime.bigint() - t) / 1e6, lit: r.lit.map(k), near: r.near.map(k), also: (r.also || []).map(k), wh: r.wh ? r.wh.k : null, drop: r.drop || [], via: r.via, fix: r.fix, coins: r.coins.map((c) => c.id), none: r.none}; })));
 """
 AUDIT, TEST, FALCON, MLDSA, SLH = r'审计|审核|audit', r'测试网|testnet|devnet|test network', r'falcon|fn-?dsa|猎鹰', r'ml-?dsa|dilithium|fips.?204', r'slh-?dsa|sphincs|fips.?205'
 WALLET, FORK, UP, VOTE, HALT = r'钱包|wallet', r'分叉|fork', r'升级|upgrade', r'投票|表决|vot(?:e|ing)', r'停|halt|outage|paus|宕'
@@ -90,6 +90,19 @@ class NewsSearch(unittest.TestCase):
         for q, r in self.r.items():
             if not re.search(r'[㐀-鿿]', q):
                 self.assertEqual([x for x in r['via'] if re.search(r'[㐀-鿿]', x)], [], q)
+
+    def test_dots_a_year_alone_and_what_stands_in_the_way(self):
+        """0.7.64: "strk 2026.1" said "nothing found" in small print. A date with dots is a date; when nothing fits, the search says what each condition keeps out."""
+        day = max(e['d'] for e in self.n if len(e['d']) == 10); y, m, d = day.split('-')
+        r = {x['q']: x for x in ask(self.n, self.chains, [day, f'{y}.{m}.{d}', f'{int(m)}.{d}', f'{y}-{m}', f'{y}.{int(m)}', y, 'strk 2026.1', 'aptos 8.1', 'strk 账户 2025', 'qwxzvkj', 'qwxzvkj 2026.1'])}
+        got = lambda q: [(e[2], e[1]) for e in r[q]['lit']]
+        self.assertTrue(got(day)); self.assertEqual(got(day), got(f'{y}.{m}.{d}')); self.assertEqual(got(f'{y}-{m}'), got(f'{y}.{int(m)}'))
+        self.assertTrue(set(got(day)) <= set(got(f'{int(m)}.{d}'))); self.assertTrue(got(y)); self.assertTrue(all(e[0].startswith(y) for e in got(y)))
+        s = r['strk 2026.1']; self.assertTrue(s['none']); self.assertEqual(s['wh'], {'y': 2026, 'm': 1}); self.assertEqual([x['what'] for x in s['drop']], ['when'])
+        mine = [e['d'] for e in self.n if 'starknet' in ([e['i']] if isinstance(e['i'], str) else e['i'])]
+        self.assertEqual((s['drop'][0]['first'], s['drop'][0]['last']), (min(mine), max(mine)))
+        self.assertIsNone(r['aptos 8.1']['wh'], 'a version number is no day')
+        self.assertEqual((r['qwxzvkj']['none'], r['qwxzvkj']['drop']), (True, [])); self.assertTrue(all(x['n'] for q in r for x in r[q]['drop']))
 
     def test_a_time_as_people_write_it_keeps_that_time_s_entries(self):
         """0.7.63: "12-29" found nothing. Every way to write a day gives the entries of that day; with a word or a coin beside it, those of them that have it."""

@@ -228,7 +228,7 @@ test.describe('Chain pages', () => {
 
   test('"X discussion" stays out of the page when nothing is recorded', async ({ page, u, request }) => {
     const all = await (await request.get('data/chains.json')).json();
-    const quiet = all.chains.find((c) => !(c.x_talk || []).length && !c.no_team && !c.x_community_7d);
+    const quiet = all.chains.find((c) => !(c.x_talk || []).length);
     await page.goto(u(`chains/${quiet.id}/`));
     await expect(page.locator('.xtalk')).toHaveCount(0);
     await expect(page.locator('.xtalk .xl li')).toHaveCount(0);
@@ -236,8 +236,8 @@ test.describe('Chain pages', () => {
 
   test('A chain with no posts on X has no X block, whoever is behind it; what is known of that stands in its introduction', async ({ page, u, request, lang }) => {
     const all = await (await request.get('data/chains.json')).json();
-    const c = all.chains.find((x) => x.no_team);
-    test.skip(!c, 'no chain is marked no_team');
+    const c = all.chains.find((x) => x.no_team && !(x.x_talk || []).length);
+    test.skip(!c, 'no chain without a known team is without posts');
     await page.goto(u(`chains/${c.id}/`));
     await expect(page.locator('.xtalk')).toHaveCount(0);
     await openEverything(page);

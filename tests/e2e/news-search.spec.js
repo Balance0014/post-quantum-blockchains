@@ -37,9 +37,44 @@ test('A day as people write it gives that day; until the updates are here the pa
   for (const q of [day.slice(0, 10), `${m}月${d}日`, `${mon} ${d}`]) { await box.fill(q); await expect(items(page), q).toHaveCount(n); }
 });
 
-test('Nothing found: it says so and gives the newest updates', async ({ page, u, lang }) => {
-  await page.goto(u('changes/?q=qwxzvkj')); await expect(page.locator('.nw-no')).toContainText('qwxzvkj'); await expect(items(page).first()).toBeVisible();
-  await expect(page.locator('#nw-r h2').last()).toHaveText(lang === 'zh' ? '最新动态' : 'The newest updates');
+test('Nothing found: said first, in the first screen, with nothing else under it, and one press leads out (0.7.64)', async ({ page, u }) => {
+  await page.goto(u('changes/?q=qwxzvkj')); const no = page.locator('.nw-no'); await expect(no).toContainText('qwxzvkj'); await expect(no).toBeInViewport(); await expect(items(page)).toHaveCount(0);
+  await no.locator('[data-nw-q]').click(); await expect(page.locator('#nw-q')).toHaveValue(''); await expect(page.locator('.page .stream').first()).toBeVisible();
+});
+
+test('A coin and a month without an update: each condition is a tag, "none" says from when there is one, and the month comes off in one press (0.7.64)', async ({ page, u, lang }) => {
+  const zh = lang === 'zh'; await page.goto(u('changes/?q=' + encodeURIComponent('strk 2026.1'))); const tags = page.locator('.nw-tag'), no = page.locator('.nw-no');
+  await expect(tags).toHaveCount(2); await expect(tags.nth(1)).toContainText(zh ? '2026 年 1 月' : 'January 2026'); await expect(no).toBeInViewport(); await expect(no).toContainText(zh ? '最早的一条是' : 'The earliest is from'); await expect(items(page)).toHaveCount(0);
+  await no.locator('[data-nw-q]').first().click(); await expect(items(page).first()).toBeVisible(); await expect(no).toHaveCount(0); await expect(page.locator('#nw-q')).toHaveValue(/starknet/i); await expect.poll(() => new URL(page.url()).searchParams.get('q')).toMatch(/starknet/i);
+  for (const q of ['strk 2026.12', 'strk 2026-12', zh ? 'strk 2026年12月' : 'strk December 2026']) { await page.locator('#nw-q').fill(q); await expect.poll(() => items(page).locator('time').evaluateAll((L) => [...new Set(L.map((t) => t.getAttribute('datetime').slice(0, 7)))].join()), { message: q }).toBe('2026-12'); }
+});
+
+test('Attention: how many people talk and what the project said stand in two frames, and "none" is about the second only (0.7.64)', async ({ page, u, lang }) => {
+  await page.goto(u('attention/')); const doc = await page.evaluate(async () => (await fetch(PQ.base.replace(/\/?$/, '/') + 'assets/news.json')).json()), id = Object.keys(doc.x).find((c) => doc.x[c].q.n >= 5 && !doc.n.some((e) => e.x && [].concat(e.i).includes(c)));
+  test.skip(!id, 'every chain that is talked about has posts of its own people');
+  await page.goto(u(`attention/?q=${id}`)); const b = page.locator('#nw-r .nw-b'); await expect(b).toHaveCount(2); await expect(b.nth(0).locator('.xc-f svg')).toBeVisible(); await expect(b.nth(1).locator('.nw-no')).toBeVisible(); await expect(b.nth(0).locator('.nw-no')).toHaveCount(0);
+  await expect(b.nth(1)).toContainText(lang === 'zh' ? '项目方和核心开发者的帖' : 'Posts by the project and its core developers');
+});
+
+test('Attention: with a month or a topic the chart is not drawn, for its count knows neither; one press brings the coin alone back (0.7.64)', async ({ page, u, lang }) => {
+  const zh = lang === 'zh'; await page.goto(u('attention/?q=' + encodeURIComponent(zh ? 'raq 2026.1 签名' : 'raq 2026.1 signature'))); const r = page.locator('#nw-r');
+  await expect(page.locator('.nw-tag')).toHaveCount(3); await expect(r.locator('.nw-no')).toBeVisible(); await expect(r.locator('.xc-f')).toHaveCount(0);
+  await r.locator('.nw-go [data-nw-q]').last().click(); await expect(page.locator('#nw-q')).toHaveValue(/raqcoin/i); await expect(r.locator('.xc-f svg')).toBeVisible();
+});
+
+test('The pending list, searched: its sentence counts the rows that are shown (0.7.64)', async ({ page, u }) => {
+  await page.goto(u('#chains?q=bitcoin')); const w = page.locator('#watchlist'); await expect(w).toBeVisible(); const n = +(await w.locator('.count').innerText()); expect(n).toBeGreaterThan(0); expect(n).toBeLessThan(await page.evaluate(() => PQ.watch.length));
+  const said = (await w.locator('p.note-small').first().textContent()).replace(/[\s\u2060]+/g, ''); expect(said).toMatch(n === 1 ? /^(这1条|Thisone)/ : new RegExp(`^(这|These)${n}`));
+});
+
+test('The reader picks how far back the chart goes, and the link keeps it (0.7.64)', async ({ page, u }) => {
+  await page.goto(u('chains/bitcoin/')); const g = page.locator('#d-x [data-xg]'), bars = g.locator('.xcbar'), pick = g.locator('[data-xcr="7"]'); await g.scrollIntoViewIfNeeded(); const all = await bars.count(); expect(all).toBeGreaterThan(7); const text = await g.locator('.xc-s').innerText();
+  await pick.click(); await expect(bars).toHaveCount(7); await expect(pick).toHaveAttribute('aria-pressed', 'true'); await expect(g.locator('.xc-s')).not.toHaveText(text); await expect.poll(() => new URL(page.url()).searchParams.get('xd')).toBe('7'); expect(await noSideScroll(page)).toBe(true);
+  await page.reload(); await expect(bars).toHaveCount(7); await g.locator('[data-xcr="0"]').click(); await expect(bars).toHaveCount(all);
+});
+
+test('The table does not say that a listed chain is missing when more words are typed with its name (0.7.64)', async ({ page, u, lang }) => {
+  await page.goto(u('#chains?q=' + encodeURIComponent('strk 2026.12'))); await expect(page.locator('#chains')).toContainText(lang === 'zh' ? '这张表按币名找' : 'The table is searched by name'); await expect(page.locator('#chains .hid a[href$="chains/starknet/"]')).toBeVisible(); await expect(page.locator('#chains a[href*="changes/?q=strk"]')).toBeVisible();
 });
 
 test('Attention: a coin gives its own chart and its posts', async ({ page, u, lang }) => {
@@ -57,18 +92,24 @@ test('The header\u2019s search finds updates too and leads to all of them', asyn
 
 test('Letters come up while a phone types: no key waits', async ({ page, u, phone }) => {
   test.skip(!phone, 'the slow one is the phone');
-  await page.goto(u('changes/')); const box = page.locator('#nw-q'); await box.click(); await box.fill('a'); await expect(items(page).first()).toBeVisible();
+  await page.goto(u('changes/')); const box = page.locator('#nw-q'); await box.click(); await box.fill('a'); await expect(page.locator('.nw-no')).toHaveCount(0); await expect(page.locator('.page .stream').first()).toBeVisible(); await box.fill('ap'); await expect(items(page).first()).toBeVisible();
   const slow = await page.evaluate(async () => { const e = document.getElementById('nw-q'), out = [];
     for (const w of ['b', 'bi', 'bitcoin', 'bitcoin w', 'bitcoin wallet', '审计', 'privacy coin', 'which chains have wallets']) { const t = performance.now(); e.value = w; e.dispatchEvent(new Event('input', { bubbles: true })); await new Promise((ok) => setTimeout(ok, 85)); document.body.offsetHeight; await new Promise((ok) => requestAnimationFrame(ok)); out.push(Math.round(performance.now() - t - 85)); }
     return Math.max(...out); });
   expect(slow).toBeLessThan(400);
 });
 
+test('No "not found" on the way to a word: half a name, half a year; after Enter the text is taken as it stands (0.7.64)', async ({ page, u }) => {
+  await page.goto(u('changes/')); const box = page.locator('#nw-q'), no = page.locator('.nw-no'); await box.click(); await box.fill('apt'); await expect(items(page).first()).toBeVisible();
+  for (const q of ['ap', 'bi', 'strk 2', 'strk 20', 'strk 202', 'strk 2026.', 'starknet wal']) { await box.fill(q); await page.waitForTimeout(160); await expect(no, q).toHaveCount(0); await expect(items(page).first(), q).toBeVisible(); }
+  await box.fill('strk 202'); await box.press('Enter'); await expect(no).toBeVisible();
+});
+
 /* 0.7.60: the chain page's X block, and the theme switch on the narrowest phone */
 test('A coin few talk about gets one sentence, not an empty chart; one with posts gets a bar for each day', async ({ page, u, request }) => {
   const ids = ((await (await request.get('data/chains.json')).json()).chains).map((c) => c.id); let few = 0, many = 0;
   for (const id of ids) { const h = await (await request.get(`${u(`chains/${id}/`)}`)).text(), i = h.indexOf('id="d-x"'); if (i < 0) continue;
-    const b = h.slice(i, h.indexOf('</section>', i)); if (b.includes('xc-few')) { few++; expect(b, id).not.toContain('<svg viewBox="0 0 6'); } else { many++; expect((b.match(/class="xcbar/g) || []).length, id).toBeGreaterThan(4); } }
+    const b = h.slice(i, h.indexOf('</section>', i)); if (b.includes('xc-few')) { few++; expect(b, id).not.toContain('<svg viewBox="0 0 6'); } else { many++; expect((b.match(/<g data-tip=/g) || []).length, id).toBeGreaterThan(4); } }
   expect(few).toBeGreaterThan(5); expect(many).toBeGreaterThan(20);
 });
 test('The day and night switch stands in the header of the narrowest phone, nothing over anything', async ({ page, u, phone }) => {

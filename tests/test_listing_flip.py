@@ -3,7 +3,7 @@
 
 The site is built three times in this process, each from the real data with one change made in memory (nothing on disk is touched):
 
-  1. ZETAPHY, which the data has pending listing, is made listed;
+  1. a chain that the data has pending listing, and that is counted on X already, is made listed;
   2. Solana, a top-20 chain, is made watch (this reaches the comparison pages, the picker and the charts, which a small chain does not);
   3. Solana is moved out for good (data/removed.json).
 
@@ -33,6 +33,8 @@ BASE = '/post-quantum-blockchains/'
 REAL = json.loads((ROOT / 'data' / 'chains.json').read_text(encoding='utf-8'))['chains']
 LISTED_NOW = len(LST.listed(REAL))
 WATCH_NOW = {c['id'] for c in REAL if LST.is_watch(c)}  # the projects already pending listing in the data
+COUNTED = json.loads((ROOT / 'data/attention/x_community.json').read_text(encoding='utf-8'))['chains']
+NEW = min(WATCH_NOW & set(COUNTED), default='zetaphy')  # one pending listing that is counted on X already, where there is one
 WATCH = {'status': 'watch', 'since': '2026-12-17', 'missing': ['mainnet_90d'],
          'note': {'en': 'Test note: nothing outside the project yet.', 'zh': '测试说明：还没有项目方以外的证明。'}}
 
@@ -152,6 +154,14 @@ class Flip(unittest.TestCase):
         self.assertEqual(len(pq(site, 'compare/')['chains']), n)
         self.assertEqual(x in ids(pq(site, 'milestones/')['chains']), state == 'listed', 'milestones')
         self.assertEqual(x in (site / 'data/chart-mainnet-since.csv').read_text(encoding='utf-8').replace(',', ' ').split(), state == 'listed' and x in SINCE, 'chart file')
+        # 0.7.64: how many people talk about it on X: counted from the day it is pending, shown from the day it is listed, and then the whole run, in every place at once
+        with open(site / 'data/x-posts-daily.csv', encoding='utf-8') as f:
+            run = [r for r in csv.DictReader(f) if r['chain_id'] == x]
+        shown = state == 'listed' and x in COUNTED
+        self.assertEqual({r['date']: r['posts'] for r in run if r['posts']}, {d['date']: str(d['count']) for d in COUNTED[x]['days']} if shown else {}, 'the daily X counts')
+        self.assertEqual(x in json.loads((site / 'assets/news.json').read_text(encoding='utf-8'))['x'], shown and any(d['count'] for d in COUNTED[x].get('quantum_days', [])), 'the counts in the search on Attention')
+        if state != 'removed':
+            self.assertEqual('id="d-x"' in page(site, f'chains/{x}'), shown, 'the block on the chain page')
         # the chain's own page
         if state == 'removed':
             html = page(site, f'chains/{x}')
@@ -174,10 +184,10 @@ class Flip(unittest.TestCase):
     def test_1_watch_chain_made_listed(self):
         def change(chains):
             for c in chains:
-                if c['id'] == 'zetaphy':
+                if c['id'] == NEW:
                     c.pop('listing')
         site, readme = self.built(change)
-        self.agree(site, readme, 'zetaphy', LISTED_NOW + 1, 'listed')
+        self.agree(site, readme, NEW, LISTED_NOW + 1, 'listed')
 
     def test_2_listed_chain_made_watch(self):
         def change(chains):

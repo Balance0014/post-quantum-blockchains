@@ -7,12 +7,16 @@ import datetime as dt
 import json
 import os
 import statistics
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import listing as LS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 MOST = 0.8  # share of the chains on file that must have a count for a date before a window may end there
 MIN_DAYS = 5  # a run shorter than this is not shown
-BARS = 28  # the bars a chain page shows: four weeks at most
+KEEP = 366  # the days a chain page can show (0.7.64: the reader picks the range; until then the chart stopped at four weeks and older days were on file only)
 MIN_BASE = 5  # last week needs at least this many posts before a percentage is shown
 
 
@@ -20,9 +24,14 @@ def path():
     return Path(os.environ.get('PQB_X_COMMUNITY') or ROOT / 'data/attention/x_community.json')
 
 
-def load():
+def load(wait=None):
+    """The counts of the chains in the table. A chain pending listing is counted too (X gives the last 7 days only, so a count begun on the day it is
+    listed would start with nothing); it is left out here until that day, and then comes with its whole run (0.7.64)."""
     p = path()
-    return json.loads(p.read_text(encoding='utf-8')) if p.exists() else {'chains': {}}
+    doc = json.loads(p.read_text(encoding='utf-8')) if p.exists() else {'chains': {}}
+    if wait is None:
+        wait = {c['id'] for c in json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains'] if LS.is_watch(c)}
+    return dict(doc, chains={k: v for k, v in doc.get('chains', {}).items() if k not in wait})
 
 
 def newest(doc):
@@ -91,10 +100,10 @@ def of_chain(doc, cid, end=None):
     q = series(c.get('quantum_days', []), end)
     if q:
         m = {x['date']: x['count'] for x in c['quantum_days']}
-        back = [(dt.date.fromisoformat(end) - dt.timedelta(days=i)).isoformat() for i in range(BARS)]
-        run = next((i for i, d in enumerate(back) if d not in m), BARS)  # the days on file without a gap, up to four weeks
-        q['bars'] = [m[d] for d in reversed(back[:run])]
-        q['first'] = back[run - 1]
+        first = max(min(m), (dt.date.fromisoformat(end) - dt.timedelta(days=KEEP - 1)).isoformat())
+        n = (dt.date.fromisoformat(end) - dt.date.fromisoformat(first)).days + 1
+        q['bars'] = [m.get((dt.date.fromisoformat(first) + dt.timedelta(days=i)).isoformat()) for i in range(n)]  # a day that was not counted is None, never 0
+        q['first'] = first
         q.update(standing(doc, end).get(cid) or {})
     return dict(s, end=end, q=q)
 
