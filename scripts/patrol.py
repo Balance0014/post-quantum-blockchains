@@ -384,6 +384,9 @@ def read_again(chains, entries, wait=time.sleep, read=None, last=lambda cid, slo
             print(f'{i:<22} read again: {str(e)[:120]}', flush=True)
             continue
         if b.get('ok'):
+            first = entries[i].get('block') or {}
+            if first.get('ok') and first.get('source') == b.get('source') and b.get('height', 0) > first.get('height', 0):
+                b = {**b, 'rose_from': {'height': first['height'], 'queried_at_utc': first['queried_at_utc']}}
             entries[i]['block'] = b
             before = entries[i]['status']
             entries[i]['status'] = status(entries[i])
@@ -393,13 +396,19 @@ def read_again(chains, entries, wait=time.sleep, read=None, last=lambda cid, slo
     return fixed
 
 
+def old_block(read, limit):
+    """Is the newest block too old for a running chain? Not when the height rose between the two reads of one patrol: blocks are being added, whatever time their
+    makers wrote into them. 31 December: Zano's newest block said it was over the limit, was called not checked, and had 131 more blocks two hours later."""
+    return read['age_minutes'] > limit and not read.get('rose_from')
+
+
 def status(entry):
     """Running when any source shows a recent block. Stopped only when the chain's endpoint and an independent explorer
     (network.check) both show an old block; one source alone is never enough to call a chain stopped."""
     reads = [r for r in (entry.get('block') or {}, entry.get('check') or {}) if r.get('ok')]
     if not reads:
         return 'unknown'
-    if all(r['age_minutes'] > entry['threshold_min'] for r in reads):
+    if all(old_block(r, entry['threshold_min']) for r in reads):
         return 'stalled' if len(reads) == 2 else 'unknown'
     code = entry.get('code') or {}
     if code.get('commits_90d') == 0:

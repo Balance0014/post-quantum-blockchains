@@ -7,7 +7,6 @@
  "button |  | Quantum address check →": "Only where an address of this chain can be checked for a public key.",
  "button |  | Quantum-resistant blockchains: the list →": "For rated chains: leads to the list this chain is measured in.",
  "button |  | What a quantum computer threatens →": "Only where a published count of coins with exposed keys exists: explains what that count means.",
- "button | d-note | Show N more": "The list is longer than three lines; the rest opens in place.",
  "button | d-prog | Show N earlier": "The timeline is long; older dates open in place.",
  "button | d-prog | Show N more": "The list of posts is long; the rest opens in place.",
  "card | watch-note | card wnote": "Only for chains pending listing: says what they still have to show.",

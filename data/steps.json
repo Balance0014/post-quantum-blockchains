@@ -1800,15 +1800,15 @@
     "en": "Accounts can authorize transfers with ML-DSA-44 on Quantumnet and, since 18 December, on Vnet and Viennanet, all public test networks. Switched off on mainnet."
    },
    "need": {
-    "zh": "Vienna 升级提案经治理通过，并在主网激活",
-    "en": "Governance adopts a Vienna upgrade proposal and it activates on mainnet"
+    "zh": "Vienna B 升级提案经治理通过，并在主网激活",
+    "en": "Governance adopts the Vienna B upgrade proposal and it activates on mainnet"
    },
    "targets": [
     {
      "date": "2027-02-25",
      "due": "mainnet",
-     "zh": "Vienna 升级在主网启用（前提是 Vienna A 或 Vienna B 提案通过 Tezos 链上治理投票）",
-     "en": "The Vienna upgrade activates on mainnet (if Vienna A or Vienna B passes Tezos's on-chain governance vote)",
+     "zh": "Vienna 升级在主网启用（前提是 Vienna B 提案通过 Tezos 链上治理投票）",
+     "en": "The Vienna upgrade activates on mainnet (if Vienna B passes Tezos's on-chain governance vote)",
      "set_by": "draft",
      "url": "https://research-development.nomadic-labs.com/vienna-announcement.html",
      "checked": true,

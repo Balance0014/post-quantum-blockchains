@@ -1252,33 +1252,6 @@
    "check": "chain",
    "source_shows_count": false
   },
-  "bittensor": {
-   "kind": "optin",
-   "count": 4,
-   "history": [
-    [
-     "2026-12-30",
-     4
-    ],
-    [
-     "2026-12-31",
-     4
-    ]
-   ],
-   "as_of": "2026-12-31",
-   "height": 9839143,
-   "source": "https://archive.chain.opentensor.ai",
-   "what": {
-    "en": "accounts have registered a post-quantum key",
-    "zh": "个账户登记了抗量子密钥"
-   },
-   "how": {
-    "en": "The on-chain registry, at the newest final block.",
-    "zh": "最新确认区块里的链上登记表。"
-   },
-   "check": "chain",
-   "source_shows_count": false
-  },
   "sui": {
    "kind": "optin",
    "count": 4613,
@@ -1325,6 +1298,33 @@
    "check": "one",
    "source_shows_count": false
   },
+  "near": {
+   "kind": "optin",
+   "count": 1527,
+   "history": [
+    [
+     "2026-12-31",
+     1527
+    ]
+   ],
+   "as_of": "2026-12-31",
+   "height": 231495241,
+   "source": "https://docs.near.org/data-infrastructure/big-query",
+   "what": {
+    "en": "accounts have signed with ML-DSA-65",
+    "zh": "个账户用 ML-DSA-65 签过交易"
+   },
+   "how": {
+    "en": "Every transaction since it became possible on 2026-07-20, in Google's public copy of NEAR's data. 783 of the accounts use one shared key, held by the app Intear. Accounts that added a key but never signed with it are left out. Counted once a week.",
+    "zh": "从 2026-07-20 开通起，在谷歌公开的 NEAR 链上数据里查过每一笔交易。其中 783 个账户共用同一把密钥，是 Intear 这个应用的。只加了密钥、没签过的账户不算。每周数一次。"
+   },
+   "check": "one",
+   "source_shows_count": false,
+   "tip": {
+    "en": "783 of them use one shared key",
+    "zh": "其中 783 个共用一把密钥"
+   }
+  },
   "q-bitx": {
    "kind": "native",
    "count": 858,
@@ -1344,6 +1344,33 @@
    "how": {
     "en": "Every transaction since the first block read. Counted once a week.",
     "zh": "从第一个区块起，每一笔交易都读过。每周数一次。"
+   },
+   "check": "chain",
+   "source_shows_count": false
+  },
+  "bittensor": {
+   "kind": "optin",
+   "count": 4,
+   "history": [
+    [
+     "2026-12-30",
+     4
+    ],
+    [
+     "2026-12-31",
+     4
+    ]
+   ],
+   "as_of": "2026-12-31",
+   "height": 9839143,
+   "source": "https://archive.chain.opentensor.ai",
+   "what": {
+    "en": "accounts have registered a post-quantum key",
+    "zh": "个账户登记了抗量子密钥"
+   },
+   "how": {
+    "en": "The on-chain registry, at the newest final block.",
+    "zh": "最新确认区块里的链上登记表。"
    },
    "check": "chain",
    "source_shows_count": false

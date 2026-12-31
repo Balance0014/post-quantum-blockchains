@@ -34,8 +34,8 @@
     ]
    },
    "past": {
-    "en": "Readable if the attacker knows the address that was paid. Payments to a Bonsai address are public anyway.",
-    "zh": "攻击者知道收款地址，就读得出来。付到 Bonsai 地址的款，本来就是公开的。",
+    "en": "Readable if the attacker knows the address that was paid. Hidden coins can be moved to a Bonsai address now, but their amount becomes public.",
+    "zh": "攻击者知道收款地址，就读得出来。隐私池里的币现在就能转到 Bonsai 地址，但转过去后金额公开。",
     "src": [
      {
       "href": "https://github.com/zcash/zips/blob/13b8af0ef39562f030c1f3c258bf6a604c97273d/zips/zip-2005.md",
@@ -49,6 +49,13 @@
       "text": {
        "en": "ZIP 273",
        "zh": "ZIP 273"
+      }
+     },
+     {
+      "href": "https://zodl.com/navigating-nu8-with-zodl/",
+      "text": {
+       "en": "the wallet guide",
+       "zh": "钱包指南"
       }
      }
     ]
