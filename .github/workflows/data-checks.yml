@@ -34,13 +34,6 @@ jobs:
       - name: The built website (scripts/checks.py site)
         if: ${{ !cancelled() }}
         run: python3 -B scripts/checks.py site --site _site
-      - name: Pillow, for the tests that shrink pictures (they are skipped where it is missing)
-        if: ${{ !cancelled() && matrix.python-version == '3.12' }}
-        run: pip install --quiet Pillow==12.3.0
-      # once, on 3.12: on 3.9 (the Python of older Macs) every script above still runs, the whole build among them (0.7.31)
-      - name: Every unit test in tests/, the first half (a new test file runs without being listed here; the other half runs beside this job)
-        if: ${{ !cancelled() && matrix.python-version == '3.12' }}
-        run: python3 -B scripts/checks.py tests --part 1/2
       - name: Keep the built website for review (download "website-preview" from the run page)
         if: matrix.python-version == '3.12'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -52,17 +45,39 @@ jobs:
         run: |
           git status --short
           test -z "$(git status --porcelain)"
-  tests:
-    # the other half of the unit tests, on a machine of its own (0.7.44: all of them on one took 21 of the data checks' 26 minutes)
+  unit:
+    # every unit test in tests/ (a new test file runs without being listed here), on machines of their own: all of them on one took 21 of the
+    # data checks' 26 minutes (0.7.44), and one half beside the build still took 24 (31 December). Once, on 3.12: on 3.9 (the Python of older
+    # Macs) every script above still runs, the whole build among them (0.7.31)
+    name: unit tests (${{ matrix.part }})
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1/4, 2/4, 3/4, 4/4]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.12'
-      - run: pip install --quiet Pillow==12.3.0
-      - run: python3 -B scripts/checks.py tests --part 2/2
+      - name: Pillow, for the tests that shrink pictures (they are skipped where it is missing)
+        run: pip install --quiet Pillow==12.3.0
+      - run: python3 -B scripts/checks.py tests --part ${{ matrix.part }}
+      - name: No test left a changed or a new file behind
+        if: ${{ !cancelled() }}
+        run: |
+          git status --short
+          test -z "$(git status --porcelain)"
+  tests:  # one name for the four above, for whoever asks whether the unit tests passed
+    needs: unit
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - run: test "$RESULT" = success
+        env:
+          RESULT: ${{ needs.unit.result }}
   links:
     # Every source link must open (200-399), on a pull request those it adds or changes; links to X are never requested (see scripts/check_links.py).
     # Hosts that block automated requests are in data/link-allowlist.json
