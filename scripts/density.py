@@ -306,6 +306,17 @@ def raised(base, counts):
     return up
 
 
+def allowed(base, key):
+    """What a page may hold. A pair of coins that leaves the top 20 keeps its address as a forwarding page, recorded with nothing on it; the day the
+    pair is back it is a page like the others of its folder, so it is held to the fullest of them, not to nothing (12-31: a new pair turned the patrol red every day)."""
+    own = base[key]
+    lang, rel = key.split(' ', 1)
+    kin = [v for k, v in base.items() if rel.strip('/').count('/') and k.startswith(f'{lang} /{rel.strip("/").split("/")[0]}/')]
+    if not kin or any(own.get(k) for k in KINDS):
+        return own
+    return {k: max(v.get(k, 0) for v in kin) for k in own}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--site', default='_site', help='the built site (the folder that holds index.html and zh/)')
@@ -385,8 +396,8 @@ def main():
         print(f'FAILED: {len(post_bad)} text(s) over a hard limit (XPOST_LIMIT, ANSWER_LIMIT, PARA); shorten them')
         return 1
     if base is not None:
-        worse = [f'{k}: {kind} {v[kind]} > {base[k][kind]}' for k, v in counts.items() if k in base
-                 for kind in KINDS if v[kind] > base[k].get(kind, v[kind])]
+        worse = [f'{k}: {kind} {v[kind]} > {b[kind]}' for k, v in counts.items() if k in base for b in [allowed(base, k)]
+                 for kind in KINDS if v[kind] > b.get(kind, v[kind])]
         for w in worse:
             print('MORE THAN THE BASELINE ' + w)
             k, kind = w.split(': ')[0], w.split(': ')[1].split(' ')[0]

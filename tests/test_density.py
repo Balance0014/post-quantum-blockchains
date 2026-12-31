@@ -127,6 +127,15 @@ class Phrases(unittest.TestCase):
             page.write_text('<main><p>Akash Network 有了抗量子升级的正式提案</p><p>上月：Akash Network 有了抗量子升级的正式提案</p></main>', encoding='utf-8')
             self.assertEqual(len(density.check_page(page, 'zh')['phrases']), 1)
 
+    # 12-31: Dogecoin and Monero, back in the top 20 together, had been a forwarding address recorded with nothing on it
+    def test_a_forwarding_address_that_is_a_page_again_is_held_to_its_kind(self):
+        none = {k: 0 for k in density.KINDS}
+        base = {'en /compare/a-vs-b/': dict(none), 'en /compare/c-vs-d/': {**none, 'long': 2, 'ext_links': 5}, 'zh /compare/c-vs-d/': {**none, 'long': 9}, 'en /fix/': dict(none), 'en /': dict(none)}
+        self.assertEqual({k: v for k, v in density.allowed(base, 'en /compare/a-vs-b/').items() if v}, {'long': 2, 'ext_links': 5})
+        self.assertEqual(density.allowed(base, 'en /compare/c-vs-d/'), base['en /compare/c-vs-d/'], 'a page that has a record of its own is held to it')
+        for k in ('en /fix/', 'en /'):
+            self.assertFalse(any(density.allowed(base, k).values()), 'a page that is one of a kind keeps its nought')
+
     def test_baseline_fails_a_denser_page(self):
         with tempfile.TemporaryDirectory() as d:
             site = Path(d)

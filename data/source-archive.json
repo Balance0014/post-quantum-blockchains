@@ -757,10 +757,6 @@
    "snapshot": "https://web.archive.org/web/20261229153643/https://decrypt.co/378374/circle-launches-arc-mainnet-with-blackrock-dtcc-and-visa-as-validators",
    "date": "2026-12-29"
   },
-  "https://delvingbitcoin.org/t/2158": {
-   "snapshot": "https://web.archive.org/web/20261229153755/https://delvingbitcoin.org/t/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/2158",
-   "date": "2026-12-29"
-  },
   "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338": {
    "snapshot": "https://web.archive.org/web/20261208195249/https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338",
    "date": "2026-12-08"
@@ -3037,10 +3033,6 @@
    "snapshot": "https://web.archive.org/web/20261123154751/https://lora.algokit.io/mainnet",
    "date": "2026-11-23"
   },
-  "https://lora.algokit.io/mainnet/block/64318659": {
-   "snapshot": "https://web.archive.org/web/20261203153953/https://lora.algokit.io/mainnet/block/64318659",
-   "date": "2026-12-03"
-  },
   "https://lora.algokit.io/mainnet/transaction/7LLFUXNQUPYVWLJK3AVFPUM3BBTF3IQ2URIHHXYM7KOZNSL2CDXQ": {
    "snapshot": "https://web.archive.org/web/20261214204728/https://lora.algokit.io/mainnet/transaction/7LLFUXNQUPYVWLJK3AVFPUM3BBTF3IQ2URIHHXYM7KOZNSL2CDXQ",
    "date": "2026-12-14"
@@ -3512,10 +3504,6 @@
   "https://research-development.nomadic-labs.com/vienna-heads-up.html": {
    "snapshot": "https://web.archive.org/web/20261221081804/https://research-development.nomadic-labs.com/vienna-heads-up.html",
    "date": "2026-12-21"
-  },
-  "https://research.glassnode.com/measuring-bitcoins-quantum-exposed-supply/": {
-   "snapshot": "https://web.archive.org/web/20261207134348/https://research.glassnode.com/measuring-bitcoins-quantum-exposed-supply/",
-   "date": "2026-12-07"
   },
   "https://research.kas.pa/t/kip-22-pay-to-public-key-hash-via-p2sh/545": {
    "snapshot": "https://web.archive.org/web/20261206030444/https://research.kas.pa/t/kip-22-pay-to-public-key-hash-via-p2sh/545",
