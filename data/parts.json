@@ -14,8 +14,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://pqabelian.io",
     "checked": "2026-12-30"
    },
@@ -126,8 +126,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://bitcoin.org/en/how-it-works",
     "checked": "2026-12-30"
    }
@@ -144,8 +144,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://github.com/bitcoin-cash-node/bitcoin-cash-node/blob/master/src/chainparams.cpp#L97",
     "checked": "2026-12-30"
    },
@@ -188,8 +188,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://raw.githubusercontent.com/cannergtfo-commits/blazar-bot-chain/main/README.md",
     "checked": "2026-12-30"
    },
@@ -248,8 +248,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://raw.githubusercontent.com/btxchain/btx/main/README.md",
     "checked": "2026-12-30"
    }
@@ -372,8 +372,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://raw.githubusercontent.com/dogecoin/dogecoin/master/README.md",
     "checked": "2026-12-30"
    }
@@ -442,8 +442,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://raw.githubusercontent.com/genoryn/genoryn/main/README.md",
     "checked": "2026-12-30"
    },
@@ -504,8 +504,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://jetsamchain.com/",
     "checked": "2026-12-30"
    },
@@ -538,8 +538,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://raw.githubusercontent.com/Kvanta-Organization/Kvanta5-Core/main/README.md",
     "checked": "2026-12-30"
    }
@@ -556,8 +556,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://raw.githubusercontent.com/lataris-network/lataris/main/README.md",
     "checked": "2026-12-30"
    }
@@ -574,8 +574,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://raw.githubusercontent.com/litecoin-project/litecoin/master/src/chainparams.cpp",
     "checked": "2026-12-30"
    }
@@ -610,8 +610,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://raw.githubusercontent.com/Mercatura-Official/Mercatura-Core/main/README.md",
     "checked": "2026-12-30"
    },
@@ -636,8 +636,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://raw.githubusercontent.com/ciphernom/midstate/main/README.md",
     "checked": "2026-12-30"
    },
@@ -662,8 +662,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://github.com/minima-global/Minima/blob/master/src/org/minima/system/commands/whitepaper.java",
     "checked": "2026-12-30"
    }
@@ -698,8 +698,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://www.getmonero.org/resources/about/",
     "checked": "2026-12-30"
    },
@@ -750,8 +750,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://github.com/Neptune-Crypto/neptune-core/blob/HEAD/neptune-consensus/src/block/block_header.rs",
     "checked": "2026-12-30"
    },
@@ -776,8 +776,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://github.com/neptuneprivacy/xnt-core/blob/master/xnt-core/src/protocol/consensus/block/mod.rs",
     "checked": "2026-12-30"
    },
@@ -802,8 +802,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://docs.nervos.org/docs/getting-started/how-ckb-works",
     "checked": "2026-12-30"
    }
@@ -820,8 +820,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://raw.githubusercontent.com/SilasEigen/neb/main/README.md",
     "checked": "2026-12-30"
    }
@@ -856,8 +856,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://raw.githubusercontent.com/NostraPQ/nostra-chain/main/README.md",
     "checked": "2026-12-30"
    }
@@ -874,8 +874,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://raw.githubusercontent.com/ignotusnemo/parano1d/main/README.md",
     "checked": "2026-12-30"
    },
@@ -900,8 +900,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://raw.githubusercontent.com/pearl-research-labs/pearl/master/README.md",
     "checked": "2026-12-30"
    }
@@ -918,8 +918,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://pqch.org",
     "checked": "2026-12-30"
    }
@@ -936,8 +936,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://raw.githubusercontent.com/q-bitx/Source-/main/README.md",
     "checked": "2026-12-30"
    }
@@ -954,8 +954,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://qbit.org",
     "checked": "2026-12-30"
    }
@@ -998,8 +998,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://raw.githubusercontent.com/theQRL/QRL/master/README.md",
     "checked": "2026-12-30"
    },
@@ -1032,8 +1032,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://raw.githubusercontent.com/qtcchain/qtc/main/README.md",
     "checked": "2026-12-30"
    }
@@ -1086,8 +1086,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://www.quantus.com/",
     "checked": "2026-12-30"
    }
@@ -1104,8 +1104,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://github.com/RAQ-coin/Raqcoin/blob/HEAD/src/main.cpp#L1106",
     "checked": "2026-12-30"
    }
@@ -1122,8 +1122,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://scruple.money/",
     "checked": "2026-12-30"
    }
@@ -1174,8 +1174,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://raw.githubusercontent.com/soqucoin/soqucoin/main/README.md",
     "checked": "2026-12-30"
    },
@@ -1296,8 +1296,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://raw.githubusercontent.com/tidecoin/tidecoin/master/README.md",
     "checked": "2026-12-30"
    },
@@ -1400,8 +1400,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://raw.githubusercontent.com/SystemThreat/xCoin/main/README.md",
     "checked": "2026-12-30"
    },
@@ -1452,8 +1452,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://raw.githubusercontent.com/zcash/zips/main/protocol/protocol.tex",
     "checked": "2026-12-30"
    },
@@ -1526,8 +1526,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://github.com/etclabscore/core-geth/blob/0db48683b98fb7136b70a51ded4813dfc852ed82/consensus/ethash/consensus.go#L541-L544",
     "checked": "2026-12-30"
    }
@@ -1570,8 +1570,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://github.com/kaspanet/rusty-kaspa/blob/2607c4629fe3eddad4e957247c6955358fc96e04/consensus/pow/src/lib.rs#L50-L55",
     "checked": "2026-12-30"
    }
@@ -2124,8 +2124,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://github.com/bitcoin-sv/bitcoin-sv/blob/6504a3aff65ba97c0f6c80962b033e35ecbfed4b/src/validation.cpp#L5739-L5744",
     "checked": "2026-12-30"
    },
@@ -2704,8 +2704,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://github.com/Rezamoradifar/Quantum-Bitcoin/blob/31647c780b240afcf2cfd0828c1d3b6a836abaa3/devnet/lab/NETWORK-RULES.md#L54",
     "checked": "2026-12-30"
    }
@@ -2740,8 +2740,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://github.com/rime-network/rime/blob/111ed04c4168aa49f3b0b36fbccb98f07c0c6fc1/crates/rime-chain/src/pow.rs#L1-L2",
     "checked": "2026-12-30"
    },
@@ -3114,8 +3114,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://gitlab.com/nexa/nexa/-/blob/d0a5202cf02cc1a2b8da49462dde6442ada16db9/src/pow.cpp#L71-99",
     "checked": "2026-12-30"
    }
@@ -3186,8 +3186,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://github.com/DigiByte-Core/digibyte/blob/c5449487c59e09171847255213d2d7b90122207b/src/validation.cpp#L5152-L5155",
     "checked": "2026-12-30"
    }
@@ -3204,8 +3204,8 @@
    {
     "part": "block",
     "state": "no_signature",
-    "en": "Blocks are made with computing power, not signatures.",
-    "zh": "靠算力，不用签名。",
+    "en": "Proof of work · no signatures",
+    "zh": "靠算力 · 不用签名",
     "url": "https://github.com/ergoplatform/ergo/blob/cf631e4c6abc6a50a559964272ee7e603cc2b12b/ergo-core/src/main/scala/org/ergoplatform/mining/AutolykosPowScheme.scala#L119-L123",
     "checked": "2026-12-30"
    },

@@ -127,7 +127,7 @@ class AnswerPages(unittest.TestCase):
                     rest = rest[:rest.index('<h2')]
                     pd = re.search(r'<p class="pg-date">(.*?)</p>', rest, re.S)
                     self.assertIsNotNone(pd, 'a dated checked line under the answer')
-                    says = tuple('Last checked ' + say(d, 'en') if lang == 'en' else '最近核对 ' + d for d in self.checked(slug, h))
+                    says = tuple('Checked ' + say(d, 'en') if lang == 'en' else '核对于 ' + d for d in self.checked(slug, h))
                     self.assertTrue(text_of(pd.group(1)).startswith(says), f'{says}: {pd.group(1)}')
                     self.assertNotRegex(self.lede(h), r'(?i)\b(safe|secure)\b|安全', 'the answer states facts, never a safety verdict')
 

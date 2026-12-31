@@ -1401,8 +1401,8 @@
     "en": "Not public",
     "zh": "不公开"
    },
-   "en": "A privacy chain: nobody outside can see how many addresses it has.",
-   "zh": "隐私链，看不到一共有多少地址。"
+   "en": "A privacy chain: no total can be seen",
+   "zh": "隐私链，看不到总数"
   },
   "counting": {
    "word": {
@@ -1417,8 +1417,8 @@
     "en": "Not available",
     "zh": "暂无数据"
    },
-   "en": "No public total can be found, and we have not been able to count one yet.",
-   "zh": "没有查得到的公开总数，我们也还没数出来。"
+   "en": "No public total yet",
+   "zh": "暂无公开总数"
   }
  },
  "private": [

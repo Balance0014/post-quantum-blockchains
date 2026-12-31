@@ -265,6 +265,11 @@ jobs:
           fi
           { echo "Checked $(date -u +%F)."; echo ""; cat "$f"; echo ""; echo "$run"; } > "$RUNNER_TEMP/unread-issue.md"
           if [ -n "$n" ]; then gh issue edit "$n" --body-file "$RUNNER_TEMP/unread-issue.md"; else gh issue create --title "$title" --body-file "$RUNNER_TEMP/unread-issue.md"; fi
+      - name: Every number has a reading of the last three days (scripts/stale.py; one that has none is listed, and the day's run turns red)
+        id: stale
+        if: always()
+        continue-on-error: true
+        run: python3 -B scripts/stale.py > "$RUNNER_TEMP/stale.md"
       - name: List the steps that did not finish (scripts/patrol_unfinished.py; they stand first in the day's issue, and the last step turns the run red)
         if: always()
         env:
@@ -281,6 +286,7 @@ jobs:
           # 12-22: what may change a stage comes first, upkeep after, so a stage signal is not buried under link and rank lines
           stage="$r/stage.md"; : > "$stage"
           [ -s "$r/unfinished.md" ] && { cat "$r/unfinished.md"; echo ""; } >> "$stage"
+          grep -q '^- ' "$r/stale.md" && { echo "## Numbers with no reading for three days"; echo ""; cat "$r/stale.md"; echo ""; } >> "$stage"
           if [ -s "$r/triggers.md" ] && grep -q '^### Stage trigger reads that failed' "$r/triggers.md"; then
             sed -n '/^### Stage trigger reads that failed/,$p' "$r/triggers.md" >> "$stage"; echo "" >> "$stage"
           fi

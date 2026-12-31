@@ -48,6 +48,8 @@ import covers as CV
 import parts as PARTS
 import steps as STEPS
 import again as AGAIN
+from usage import WEEKLY
+from stale import LATE
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -2237,13 +2239,13 @@ def usage_of(c):
     if not x or x['count'] is None:  # 0 is a result where every transaction was read (Verona)
         return {'no': doc['none'][next((k for k in ('private', 'counting') if c['id'] in doc[k]), 'none')]}
     h = x['history']
-    return {'n': x['count'], 'd': x['as_of'], 'src': x['source'] if x.get('source_shows_count', True) else '', 'what': x['what'], 'how': x['how'], 'check': doc['checks'][x['check']], 'note': doc['note'], 'kind': x['kind'],
-            **{k: x[k] for k in ('pct', 'amount', 'active', 'txs', 'newest', 'tip') if x.get(k)}, **({'hist': h} if len(h) >= 14 else {})}
+    return {'n': x['count'], 'd': x['as_of'], 'src': x['source'] if x.get('source_shows_count', True) else '', 'what': x['what'], 'how': x['how'], 'check': doc['checks'][x['check']], 'note': doc['note'], 'kind': x['kind'], 'every': 'week' if c['id'] in WEEKLY else 'day',
+            **{k: x[k] for k in ('pct', 'amount', 'active', 'txs', 'newest', 'tip', 'method_from') if x.get(k)}, **({'hist': h} if len(h) >= 14 else {})}
 
 
 def usage_list(vs, nm):
     """The same numbers for the list page: two groups that count different things, each by its number; then the chains without one, by the reason."""
-    say = lambda v: {'id': v['id'], 'icon': v['icon'], 'name': nm(v), 'ticker': v['ticker'], **{k: x for k, x in v['use'].items() if k in ('n', 'd', 'pct', 'amount', 'txs', 'newest', 'kind', 'tip')}}
+    say = lambda v: {'id': v['id'], 'icon': v['icon'], 'name': nm(v), 'ticker': v['ticker'], **{k: x for k, x in v['use'].items() if k in ('n', 'd', 'pct', 'amount', 'txs', 'newest', 'kind', 'tip', 'every')}}
     no = {}
     for v in vs:
         if v['use'].get('no'):
@@ -2262,8 +2264,10 @@ def news_index(views, upto):
     for e, z in zip(a, b):
         s = [x for x in ref.get((e.get('id'), e['url']), []) if x not in e['t']]
         n.append({'i': e.get('ids') or e['id'], 'd': e['d'], 'en': e['t'], 'zh': z['t'], 'u': e['url'], 'k': e['k'],
-                  **({'x': 1, 'w': e['who']} if e.get('x') else {}), **({'s': ' '.join(s)} if s else {})})
-    return {'n': n, 'x': {v['id']: v['xc'] for v in views if (v.get('xc') or {}).get('q')}}
+                  **({'x': 1, 'w': e['who'], 'r': e['role'], **({'l': {'en': e['rel'], 'zh': z['rel']}} if e.get('rel') and e['role'] != 'official' else {})} if e.get('x') else {}), **({'s': ' '.join(s)} if s else {})})
+    en, zh = (stream_chains(views, a, lg) for lg in ('en', 'zh'))  # what a card says of its chain, as in the stream
+    steps = {k: {**{f: x for f, x in s.items() if f != 't'}, **({'en': s['t'], 'zh': zh[k]['t']} if 't' in s else {})} for k, s in en.items()}
+    return {'n': n, 's': steps, 'x': {v['id']: v['xc'] for v in views if (v.get('xc') or {}).get('q')}}
 
 
 def stream_inline(rows):
@@ -3478,6 +3482,12 @@ def say_date(d, lang):
     return d if lang == 'zh' else f'{dd} {MONTHS[m - 1]} {y}'
 
 
+def up_text(k, d, lang):
+    """How often a number is read and the day it is of, as the pages say it (upText in app.js)."""
+    say = {'day': ('Updated daily', '每天更新'), 'week': ('Updated weekly', '每周更新')}[k][lang == 'zh']
+    return f"{say} · {d[5:] if lang == 'zh' else say_date(d, 'en')[:-5]}"
+
+
 NOT_A_START = re.compile(r'not found|reported|seen live|readme|in the code|scheduled|about \d|target', re.I)
 
 
@@ -3732,7 +3742,7 @@ def topics_page(pages, views):
         'desc': {'en': 'Which coins are quantum resistant, what a quantum computer threatens and which chains use ML-DSA: one sentence each, with a page of sources behind it.',
                  'zh': '哪些币抗量子、量子计算机威胁什么、哪些链用 ML-DSA：每个问题一句话答案，点进去看名单、日期和出处。'},
         'sections': [{'id': 'all', 'body': [{'topics': [
-            {'href': f"{site}{p['slug']}/", 'k': kinds[p['topic'][0]], 'q': p['qa']['q'], 'a': p['topic'][1], 'd': {'en': f"Last checked {say_date(p['topic'][2], 'en')}", 'zh': f"最近核对 {p['topic'][2]}"},
+            {'href': f"{site}{p['slug']}/", 'k': kinds[p['topic'][0]], 'q': p['qa']['q'], 'a': p['topic'][1], 'd': {'en': f"Checked {say_date(p['topic'][2], 'en')}", 'zh': f"核对于 {p['topic'][2]}"},
              'cover': p['cover']} for p in got]}]}],
         'sf': {'n': len(got), 'u': sum(1 for v in views if v['stage'] >= 4)},
     }
@@ -3777,7 +3787,7 @@ def layer2_page(views):
     return {
         'slug': 'ethereum-layer-2', 'group': 'research', 'foot': 'data', 'menu': False,
         'topic': ('coins', case_rows([*([(can_l, ('Starknet', 'Starknet'))] if can else []), (old_l, ('Arbitrum, Base and four others', 'Arbitrum、Base 等六条')), (aim_l, base_aim)]), LAYER2_CHECKED),
-        'checked': {'en': f"Last checked {say_date(LAYER2_CHECKED, 'en')}", 'zh': f'最近核对 {LAYER2_CHECKED}'},
+        'checked': {'en': f"Checked {say_date(LAYER2_CHECKED, 'en')}", 'zh': f'核对于 {LAYER2_CHECKED}'},
         'checked_def': {'en': "Each network's own posts and documents, linked below.", 'zh': '下面链接的各项目自己的文章和文档。'},
         'nav': {'en': 'Ethereum layer 2s and quantum resistance', 'zh': '以太坊 layer 2 的抗量子进度'},
         'title': {'en': 'Ethereum layer 2 quantum resistance: Arbitrum, Base, Optimism and others',
@@ -3864,7 +3874,7 @@ def ai_page(views):
     return {
         'slug': 'did-ai-break-bitcoin', 'group': 'research', 'foot': 'data', 'menu': False,
         'topic': ('threat', {'en': 'No published method can break them.', 'zh': '目前没有公开的方法能破解。'}, AI_CHECKED),
-        'checked': {'en': f"Last checked {say_date(AI_CHECKED, 'en')}", 'zh': f'最近核对 {AI_CHECKED}'},
+        'checked': {'en': f"Checked {say_date(AI_CHECKED, 'en')}", 'zh': f'核对于 {AI_CHECKED}'},
         'checked_def': {'en': 'Each statement was read at the address linked beside it.', 'zh': '每条说法都在旁边链接的原文读过。'},
         'nav': {'en': "Did AI break Bitcoin's signatures?", 'zh': 'AI 攻破比特币的签名了吗？'},
         'title': {'en': "Did AI break Bitcoin's signatures? What was disclosed in December 2026", 'zh': 'AI 攻破比特币的签名了吗？2026 年 12 月公布了什么'},
@@ -3934,7 +3944,7 @@ def answer_pages(views, head, asof, gov=None):
     checked_def = {'en': 'The newest review in the data. Each chain page shows the day its own sources were last checked.',
                    'zh': '数据里最近一次核对。每条链的页面写着它自己的出处最近核对的日期。'}
     # 0.7.56: a page's day is the newest review among what it lists, not the day of the site's data
-    note_of = lambda d: {'en': f"Last checked {say_date(d, 'en')}", 'zh': f'最近核对 {d}'}
+    note_of = lambda d: {'en': f"Checked {say_date(d, 'en')}", 'zh': f'核对于 {d}'}
     day_of = lambda vs, *more: max([v['reviewed'] for v in vs if v.get('reviewed')] + [d for d in more if d])
     not_rating = {'en': 'A record of what is live and sourced; not a security rating, not investment advice.',
                   'zh': '这里只记录已上线、有出处的内容；不是安全评级，也不是投资建议。'}
@@ -4191,8 +4201,8 @@ def answer_pages(views, head, asof, gov=None):
         'lede': {'en': "Today's quantum computers cannot break Bitcoin's signatures: none is powerful enough (NIST, October 2026). A large enough one could work out a private key from its public key (BIP-360), so coins whose public key is already on chain would be reached first.",
                  'zh': '现在的量子计算机还破解不了比特币的签名：足够强的还没造出来（NIST，2026 年 10 月）。以后够强了，能从公钥推出私钥（BIP-360），所以公钥已经公开的币最先受影响。'},
         'nums': [{'n': {'en': 'None yet', 'zh': '目前没有'}, 't': {'en': 'can break the signatures in use', 'zh': '能破解现用签名的量子计算机'}, 's': {'en': 'NIST, October 2026', 'zh': 'NIST，2026 年 10 月'}, 'href': IR8547_URL},
-                 {'n': {'en': f'{no_use} of {total}', 'zh': f'{no_use} 条'}, 't': {'en': 'chains have no post-quantum signatures on mainnet', 'zh': '链的主网还不能用抗量子签名'}, 's': {'en': f"as of {say_date(asof, 'en')}", 'zh': f'本站收录 {total} 条，截至 {asof}'}, 'href': site + 'quantum-resistant-blockchains/'},
-                 *([{'n': {'en': btc_n[0], 'zh': btc_n[1]}, 't': {'en': 'BTC sit where the public key is already on chain', 'zh': 'BTC 的公钥已经公开'}, 's': {'en': f"{btc['expo']['publisher']}, {say_date(btc['expo']['date'], 'en')}", 'zh': f"{btc['expo'].get('publisher_zh') or btc['expo']['publisher']}，{btc['expo']['date']}"}, 'href': site + 'quantum-threat/#exposed'}] if btc_n else [])],
+                 {'n': {'en': f'{no_use} of {total}', 'zh': f'{no_use} 条'}, 't': {'en': 'chains have no post-quantum signatures on mainnet', 'zh': '链的主网还不能用抗量子签名'}, 's': {'en': up_text('day', asof, 'en'), 'zh': f"收录 {total} 条 · {up_text('day', asof, 'zh')}"}, 'href': site + 'quantum-resistant-blockchains/'},
+                 *([{'n': {'en': btc_n[0], 'zh': btc_n[1]}, 't': {'en': 'BTC sit where the public key is already on chain', 'zh': 'BTC 的公钥已经公开'}, 's': {'en': f"{btc['expo']['publisher']} · {up_text('week', btc['expo']['date'], 'en')}", 'zh': f"{btc['expo'].get('publisher_zh') or btc['expo']['publisher']} · {up_text('week', btc['expo']['date'], 'zh')}"}, 'href': site + 'quantum-threat/#exposed'}] if btc_n else [])],
         'sections': [
             {'id': 'bitcoin', 'h': {'en': "Can a quantum computer break Bitcoin's signatures?", 'zh': '量子计算机能破解比特币的签名吗？'},
              'body': [{'table': {'cols': [{'en': 'Question', 'zh': '问题'}, {'en': 'Answer', 'zh': '答案'}, {'en': 'Who says so', 'zh': '谁说的'}, {'en': 'Date', 'zh': '日期'}], 'rows': [
@@ -4256,8 +4266,8 @@ def answer_pages(views, head, asof, gov=None):
     pages.append({
         'slug': 'quantum-resistant-privacy-coins', 'group': 'research', 'foot': 'data', 'menu': False,
         'topic': ('coins', case_rows([(p_l[0], (f'{len(p_new)} small coins', f'{len(p_new)} 个小币')), *p_rest]), pc['reviewed']),
-        'checked': {'en': f"Last checked {say_date(pc['reviewed'], 'en')}",
-                    'zh': f"最近核对 {pc['reviewed']}"},
+        'checked': {'en': f"Checked {say_date(pc['reviewed'], 'en')}",
+                    'zh': f"核对于 {pc['reviewed']}"},
         'nav': {'en': 'Privacy coins and quantum computers', 'zh': '隐私币与量子计算机'},
         'tab_en': f"Quantum resistant privacy coins, checked one by one ({ANS.month(asof, 'en')})",
         'title': {'en': f"Quantum resistance in privacy coins ({ANS.month(asof, 'en')})", 'zh': f"隐私币的抗量子进度（{month['zh']}）"},
@@ -4511,7 +4521,7 @@ def main():
     pages = []  # (lang, rel path, window.PQ data, title, description, json-ld: one object, a list of them, or None)
     for lang in ('en', 'zh'):
         t = TEXT[lang]
-        common = {'lang': lang, 'base': base, 'repo': REPO, 'chips': {k: x for k, x in CHIPS.items() if k != 'broken'}, 'checked': checked, 'mcap_date': mcap_date,
+        common = {'lang': lang, 'base': base, 'repo': REPO, 'chips': {k: x for k, x in CHIPS.items() if k != 'broken'}, 'checked': checked, 'late': LATE, 'mcap_date': mcap_date,
                   'att_x': ((att or {}).get('last7') or {}).get('vs_52w_avg_x'),
                   'has_changes': bool(changes), 'newest': newest, 'data_url': REPO + '/tree/main/data', 'chain_count': len(views), 'top_n': TOP_N,
                   'release': release, 'examples': examples, 'site_url': ORIGIN + path_for(lang, ''), 'site_root': ORIGIN + path_for('en', ''), 'public_root': ORIGIN + PUBLIC_BASE,

@@ -1,0 +1,830 @@
+{
+ "about": "For each X account whose posts a chain page lists: `person`, a page that shows who is speaking and what ties them to the chain or the research; `account`, a page of the project, the employer or the person that names or links this account. An account without both is not listed. The profile text of the account itself and coin directories do not count.",
+ "checked": "2026-12-31",
+ "accounts": {
+  "bitcoin": {
+   "adam3us": {
+    "person": "https://blockstream.com/about#section-meet-the-team",
+    "account": "http://adam3.us/"
+   },
+   "Blockstream": {
+    "person": "https://blockstream.com/",
+    "account": "https://blockstream.com/"
+   },
+   "fanquake": {
+    "person": "https://github.com/bitcoin/bitcoin/commits/?author=fanquake",
+    "account": "https://brink.dev/programs"
+   },
+   "jamesob": {
+    "person": "https://jameso.be/",
+    "account": "https://jameso.be/"
+   },
+   "JeremyRubin": {
+    "person": "https://rubin.io/",
+    "account": "https://rubin.io/"
+   },
+   "lopp": {
+    "person": "https://www.lopp.net/",
+    "account": "https://www.lopp.net/"
+   }
+  },
+  "ethereum": {
+   "ethdotorg": {
+    "person": "https://ethereum.org/",
+    "account": "https://ethereum.org/"
+   },
+   "ethereum": {
+    "person": "https://blog.ethereum.org/",
+    "account": "https://blog.ethereum.org/"
+   },
+   "ethereumfndn": {
+    "person": "https://ethereum.org/foundation/",
+    "account": "https://ethereum.org/"
+   },
+   "terencechain": {
+    "person": "https://terencechain.com/",
+    "account": "https://api.devcon.org/speakers/terence-tsao"
+   },
+   "VitalikButerin": {
+    "person": "https://eips.ethereum.org/EIPS/eip-8141",
+    "account": "https://www.edcon.io/speaker/vitalik-buterin"
+   }
+  },
+  "bnb-chain": {
+   "BNBCHAIN": {
+    "person": "https://www.bnbchain.org/en",
+    "account": "https://www.bnbchain.org/en"
+   },
+   "BNBChainDevs": {
+    "person": "https://docs.bnbchain.org/",
+    "account": "https://github.com/bnb-chain/bnb-chain.github.io/blob/master/docs/faq/when-will-the-cas20-token-standard-be-enabled-on-bsc-mainnet.md"
+   }
+  },
+  "xrp-ledger": {
+   "angell_denis": {
+    "person": "https://api.github.com/users/dangell7",
+    "account": "https://github.com/XRPL-Labs/Xahau-Dev-Contest"
+   },
+   "XRPLF": {
+    "person": "https://github.com/XRPLF",
+    "account": "https://github.com/XRPLF"
+   }
+  },
+  "solana": {
+   "anza_xyz": {
+    "person": "https://www.anza.xyz/",
+    "account": "https://www.anza.xyz/"
+   },
+   "solana": {
+    "person": "https://solana.com/developers",
+    "account": "https://solana.com/developers"
+   },
+   "solana_devs": {
+    "person": "https://github.com/solana-developers",
+    "account": "https://github.com/solana-developers"
+   },
+   "toly": {
+    "person": "https://github.com/solana-labs/whitepaper/blob/master/solana-whitepaper-en.tex",
+    "account": "https://consensus2026.coindesk.com/agenda/speaker/-anatoly-yakovenko"
+   }
+  },
+  "tron": {
+   "justinsuntron": {
+    "person": "https://tron.network/about",
+    "account": "https://www.hejustinsun.com/"
+   },
+   "trondao": {
+    "person": "https://trondao.org/",
+    "account": "https://trondao.org/"
+   }
+  },
+  "hyperliquid": {
+   "HyperliquidX": {
+    "person": "https://hyperliquid.xyz/",
+    "account": "https://hyperliquid.xyz/"
+   }
+  },
+  "zcash": {
+   "jswihart": {
+    "person": "https://github.com/zcash/zips/blob/main/zips/zip-1016.md",
+    "account": "https://consensus2025.coindesk.com/agenda/speaker/-josh-swihart"
+   },
+   "ZakuraZcash": {
+    "person": "https://zakura.com/about",
+    "account": "https://zakura.com/about"
+   },
+   "Zcash": {
+    "person": "https://z.cash/",
+    "account": "https://z.cash/"
+   },
+   "zooko": {
+    "person": "https://shieldedlabs.net/team/",
+    "account": "https://shieldedlabs.net/team/"
+   }
+  },
+  "dogecoin": {
+   "EdTubbs": {
+    "person": "https://github.com/EdTubbs",
+    "account": "https://github.com/EdTubbs"
+   }
+  },
+  "monero": {
+   "monero": {
+    "person": "https://www.getmonero.org/community/hangouts/",
+    "account": "https://www.getmonero.org/community/hangouts/"
+   }
+  },
+  "nexus": {
+   "NexusOfficial": {
+    "person": "https://nexus.io/",
+    "account": "https://nexus.io/"
+   }
+  },
+  "starknet": {
+   "EliBenSasson": {
+    "person": "https://starkware.co/about-us/",
+    "account": "https://github.com/elibensasson"
+   },
+   "Starknet": {
+    "person": "https://www.starknet.io/",
+    "account": "https://www.starknet.io/"
+   },
+   "StarkWareLtd": {
+    "person": "https://starkware.co/",
+    "account": "https://starkware.co/"
+   }
+  },
+  "algorand": {
+   "Algorand": {
+    "person": "https://algorand.co/",
+    "account": "https://algorand.co/"
+   }
+  },
+  "nervos-ckb": {
+   "NervosNetwork": {
+    "person": "https://www.nervos.org/",
+    "account": "https://www.nervos.org/"
+   }
+  },
+  "mochimo": {
+   "mochimocrypto": {
+    "person": "https://mochimo.org/",
+    "account": "https://mochimo.org/"
+   }
+  },
+  "qrl": {
+   "QRLedger": {
+    "person": "https://www.theqrl.org/",
+    "account": "https://www.theqrl.org/"
+   }
+  },
+  "tidecoin": {
+   "tidecoin": {
+    "person": "https://tidecoin.org/",
+    "account": "https://tidecoin.org/"
+   }
+  },
+  "abelian": {
+   "PQabelian": {
+    "person": "https://pqabelian.io/en",
+    "account": "https://pqabelian.io/en"
+   }
+  },
+  "quantumcoin": {
+   "TheQuantumCoin": {
+    "person": "https://quantumcoin.org/",
+    "account": "https://quantumcoin.org/"
+   }
+  },
+  "neptune-cash": {
+   "NeptuneCash": {
+    "person": "https://neptune.cash/",
+    "account": "https://neptune.cash/"
+   }
+  },
+  "quantus": {
+   "QuantusNetwork": {
+    "person": "https://www.quantus.com/",
+    "account": "https://www.quantus.com/"
+   }
+  },
+  "soqucoin": {
+   "soqucoin": {
+    "person": "https://soqu.org/labs/",
+    "account": "https://soqu.org/labs/"
+   }
+  },
+  "qanplatform": {
+   "QANplatform": {
+    "person": "https://qanplatform.com/en",
+    "account": "https://qanplatform.com/en"
+   }
+  },
+  "litecoin": {
+   "litecoin": {
+    "person": "https://github.com/litecoin-project/litecoin",
+    "account": "https://github.com/litecoin-project/litecoin.org-ancient/blob/master/views/index.ejs"
+   }
+  },
+  "ethereum-classic": {
+   "classix_dev": {
+    "person": "https://classix.dev/",
+    "account": "https://classix.dev/"
+   },
+   "eth_classic": {
+    "person": "https://github.com/ethereumclassic",
+    "account": "https://github.com/ethereumclassic"
+   }
+  },
+  "dash": {
+   "Dashpay": {
+    "person": "https://www.dash.org/",
+    "account": "https://www.dash.org/"
+   }
+  },
+  "kaspa": {
+   "OriNewman": {
+    "person": "https://github.com/kaspanet/kaspad/commits/?author=someone235",
+    "account": "https://github.com/someone235"
+   }
+  },
+  "cardano": {
+   "Cardano": {
+    "person": "https://cardano.org/",
+    "account": "https://cardano.org/"
+   },
+   "IOGroup": {
+    "person": "https://www.iog.io/cardano",
+    "account": "https://www.iog.io/cardano"
+   }
+  },
+  "near": {
+   "NEARProtocol": {
+    "person": "https://near.org/",
+    "account": "https://near.org/"
+   }
+  },
+  "avalanche": {
+   "avax": {
+    "person": "https://www.avalanche.com/",
+    "account": "https://www.avalanche.com/"
+   }
+  },
+  "polkadot": {
+   "paritytech": {
+    "person": "https://www.parity.io/",
+    "account": "https://www.parity.io/"
+   },
+   "Web3foundation": {
+    "person": "https://web3.foundation/manifesto",
+    "account": "https://web3.foundation/manifesto"
+   }
+  },
+  "cosmos": {
+   "cosmos": {
+    "person": "https://github.com/cosmos/gaia",
+    "account": "https://cosmos.network/"
+   },
+   "cosmoshub": {
+    "person": "https://github.com/cosmos/gaia",
+    "account": "https://github.com/cosmos/gaia"
+   },
+   "cosmoslabs_io": {
+    "person": "https://cosmos.network/",
+    "account": "https://cosmos.network/"
+   }
+  },
+  "internet-computer": {
+   "dfinity": {
+    "person": "https://dfinity.org/",
+    "account": "https://dfinity.org/"
+   },
+   "dominic_w": {
+    "person": "https://api.github.com/users/dominicwilliams",
+    "account": "https://github.com/dominicwilliams/instant-dapp-ide"
+   }
+  },
+  "stellar": {
+   "StellarOrg": {
+    "person": "https://stellar.org/",
+    "account": "https://stellar.org/"
+   }
+  },
+  "sui": {
+   "EmanAbio": {
+    "person": "https://www.mystenlabs.com/about",
+    "account": "https://www.sui.io/author/adeniyi-abiodun"
+   },
+   "kostascrypto": {
+    "person": "https://www.mystenlabs.com/about",
+    "account": "https://github.com/MystenLabs/ed25519-unsafe-libs"
+   },
+   "SuiNetwork": {
+    "person": "https://www.sui.io/",
+    "account": "https://www.sui.io/"
+   }
+  },
+  "hedera": {
+   "hedera": {
+    "person": "https://hedera.com/",
+    "account": "https://hedera.com/"
+   }
+  },
+  "xdc-network": {
+   "XDCFoundation": {
+    "person": "https://xdc.org/",
+    "account": "https://xdc.org/"
+   }
+  },
+  "canton-network": {
+   "CantonNetwork": {
+    "person": "https://www.canton.network/",
+    "account": "https://www.canton.network/"
+   }
+  },
+  "bittensor": {
+   "opentensor": {
+    "person": "https://github.com/opentensor",
+    "account": "https://opentensor.ai/"
+   }
+  },
+  "cronos": {
+   "CronosNetwork": {
+    "person": "https://cronos.com/",
+    "account": "https://github.com/crypto-org-chain/cronos-docs/blob/main/for-dapp-developers/founder-faqs.md"
+   }
+  },
+  "mantle": {
+   "Mantle_Official": {
+    "person": "https://www.mantle.xyz/",
+    "account": "https://www.mantle.xyz/"
+   }
+  },
+  "polygon": {
+   "0xPolygon": {
+    "person": "https://polygon.technology/",
+    "account": "https://polygon.technology/"
+   }
+  },
+  "injective": {
+   "injective": {
+    "person": "https://injective.com/",
+    "account": "https://injective.com/"
+   }
+  },
+  "stacks": {
+   "Stacks": {
+    "person": "https://www.stacks.co/",
+    "account": "https://www.stacks.co/"
+   }
+  },
+  "x-layer": {
+   "star_okx": {
+    "person": "https://www.okx.com/en-us/learn/author/star",
+    "account": "https://www.okx.com/en-us/learn/author/star"
+   },
+   "wallet": {
+    "person": "https://web3.okx.com/wallet",
+    "account": "https://web3.okx.com/wallet"
+   },
+   "XLayerOfficial": {
+    "person": "https://web3.okx.com/xlayer",
+    "account": "https://www.okx.com/en-us/learn/x-layer-mainnet"
+   }
+  },
+  "bitway": {
+   "BitwayOfficial": {
+    "person": "https://github.com/bitwaylabs/bitway",
+    "account": "https://github.com/bitwaylabs"
+   }
+  },
+  "splendor-quantum": {
+   "SplendorLabs": {
+    "person": "https://splendor.org/",
+    "account": "https://splendor.org/"
+   }
+  },
+  "qbit": {
+   "QbitDotOrg": {
+    "person": "https://qbit.org/",
+    "account": "https://qbit.org/"
+   }
+  },
+  "discrete": {
+   "discretecoin": {
+    "person": "https://discrete.cash/",
+    "account": "https://discrete.cash/"
+   }
+  },
+  "parano1d": {
+   "ignotus_nemo": {
+    "person": "https://parano1d.org/",
+    "account": "https://parano1d.org/"
+   }
+  },
+  "aere-network": {
+   "Aerenetwork": {
+    "person": "https://aere.network/",
+    "account": "https://aere.network/"
+   }
+  },
+  "qorechain": {
+   "QoreChain": {
+    "person": "https://qorechain.io/",
+    "account": "https://qorechain.io/"
+   }
+  },
+  "minima": {
+   "Minima_Global": {
+    "person": "https://minima.global/",
+    "account": "https://minima.global/"
+   }
+  },
+  "quantaureum": {
+   "ldf1570073": {
+    "person": "https://quantaureum.com/",
+    "account": "https://quantaureum.com/"
+   }
+  },
+  "filecoin": {
+   "Filecoin": {
+    "person": "https://filecoin.io/",
+    "account": "https://filecoin.io/"
+   }
+  },
+  "flare": {
+   "FlareNetworks": {
+    "person": "https://flare.network/",
+    "account": "https://flare.network/"
+   }
+  },
+  "vechain": {
+   "vechainofficial": {
+    "person": "https://vechain.org/",
+    "account": "https://vechain.org/"
+   }
+  },
+  "aptos": {
+   "Aptos": {
+    "person": "https://aptosnetwork.com/",
+    "account": "https://aptosnetwork.com/"
+   },
+   "AptosLabs": {
+    "person": "https://aptoslabs.com/",
+    "account": "https://aptoslabs.com/"
+   },
+   "AveryChing": {
+    "person": "https://aptoslabs.com/team",
+    "account": "https://aptoslabs.com/team"
+   }
+  },
+  "provenance": {
+   "provenancefdn": {
+    "person": "https://provenance.io/",
+    "account": "https://provenance.io/"
+   }
+  },
+  "celestia": {
+   "celestia": {
+    "person": "https://celestia.org/",
+    "account": "https://celestia.org/"
+   },
+   "musalbas": {
+    "person": "https://github.com/celestiaorg/celestia-app/commits/?author=musalbas",
+    "account": "https://musalbas.com/"
+   }
+  },
+  "bitcoin-sv": {
+   "BSVAssociation": {
+    "person": "https://bsvassociation.org/",
+    "account": "https://bsvassociation.org/"
+   }
+  },
+  "terra-classic": {
+   "frag_dude": {
+    "person": "https://github.com/fragwuerdig",
+    "account": "https://github.com/fragwuerdig"
+   }
+  },
+  "tezos": {
+   "LabosNomades": {
+    "person": "https://www.nomadic-labs.com/",
+    "account": "https://www.nomadic-labs.com/"
+   },
+   "tezos": {
+    "person": "https://tezos.com/",
+    "account": "https://tezos.com/"
+   }
+  },
+  "sei": {
+   "SeiNetwork": {
+    "person": "https://www.sei.io/",
+    "account": "https://www.sei.io/"
+   }
+  },
+  "gnosis": {
+   "koeppelmann": {
+    "person": "https://www.gnosis.io/",
+    "account": "https://api.devcon.org/speakers/koeppelmann"
+   }
+  },
+  "monad": {
+   "monad": {
+    "person": "https://monad.xyz/",
+    "account": "https://monad.xyz/"
+   },
+   "monad_eco": {
+    "person": "https://docs.monad.xyz/official-links",
+    "account": "https://docs.monad.xyz/official-links"
+   }
+  },
+  "thorchain": {
+   "THORChain": {
+    "person": "https://thorchain.org/",
+    "account": "https://thorchain.org/"
+   }
+  },
+  "decred": {
+   "decredproject": {
+    "person": "https://decred.org/",
+    "account": "https://decred.org/"
+   }
+  },
+  "kaia": {
+   "KaiaChain": {
+    "person": "https://www.kaia.io/",
+    "account": "https://www.kaia.io/"
+   }
+  },
+  "conflux": {
+   "Conflux_Network": {
+    "person": "https://confluxnetwork.org/",
+    "account": "https://confluxnetwork.org/"
+   }
+  },
+  "adi": {
+   "ADIChain_": {
+    "person": "https://www.adi.foundation/",
+    "account": "https://www.adi.foundation/"
+   }
+  },
+  "iota": {
+   "iota": {
+    "person": "https://www.iota.org/",
+    "account": "https://www.iota.org/"
+   }
+  },
+  "arweave": {
+   "samecwilliams": {
+    "person": "https://api.github.com/users/samcamwilliams",
+    "account": "https://github.com/samcamwilliams"
+   }
+  },
+  "akash": {
+   "gregosuri": {
+    "person": "https://github.com/gosuri",
+    "account": "https://github.com/gosuri"
+   }
+  },
+  "theta": {
+   "Theta_Network": {
+    "person": "https://thetatoken.org/",
+    "account": "https://thetatoken.org/"
+   }
+  },
+  "neptune-privacy": {
+   "NeptunePrivacy": {
+    "person": "https://neptune.io/",
+    "account": "https://neptune.io/"
+   }
+  },
+  "fetch-ai": {
+   "ASI_Alliance": {
+    "person": "https://superintelligence.io/about/",
+    "account": "https://superintelligence.io/about/"
+   }
+  },
+  "kvanta5": {
+   "Kvanta5_QR": {
+    "person": "https://github.com/Kvanta-Organization",
+    "account": "https://github.com/Kvanta-Organization"
+   }
+  },
+  "mercatura": {
+   "MercaturaCore": {
+    "person": "https://github.com/Mercatura-Official/Mercatura-Core",
+    "account": "https://github.com/Mercatura-Official/Mercatura-Core"
+   }
+  },
+  "asentum": {
+   "Asentum": {
+    "person": "https://www.asentum.com/",
+    "account": "https://www.asentum.com/"
+   }
+  },
+  "retium": {
+   "RetiumChain": {
+    "person": "https://retium.org/",
+    "account": "https://retium.org/"
+   }
+  },
+  "q-bitx": {
+   "qbxprotocol": {
+    "person": "https://qbitx.org/",
+    "account": "https://qbitx.org/"
+   }
+  },
+  "pqch": {
+   "pqch_official": {
+    "person": "https://pqch.org/en/",
+    "account": "https://pqch.org/en/"
+   }
+  },
+  "aztec": {
+   "aztecnetwork": {
+    "person": "https://aztec.network/",
+    "account": "https://aztec.network/"
+   }
+  },
+  "nimiq": {
+   "nimiq": {
+    "person": "https://www.nimiq.com/",
+    "account": "https://www.nimiq.com/"
+   }
+  },
+  "rime-network": {
+   "rime_network": {
+    "person": "https://rime.network/",
+    "account": "https://rime.network/"
+   }
+  },
+  "neural-engine-byte": {
+   "silas_eigen": {
+    "person": "https://github.com/SilasEigen/neb",
+    "account": "https://neuralenginebyte.org/"
+   }
+  },
+  "sonic": {
+   "SonicLabs": {
+    "person": "https://www.soniclabs.com/",
+    "account": "https://www.soniclabs.com/"
+   }
+  },
+  "neo": {
+   "erikzhang": {
+    "person": "https://github.com/erikzhang",
+    "account": "https://github.com/erikzhang"
+   }
+  },
+  "mina": {
+   "MinaProtocol": {
+    "person": "https://minaprotocol.com/",
+    "account": "https://minaprotocol.com/"
+   }
+  },
+  "btx": {
+   "easybtx": {
+    "person": "https://btxscan.io/",
+    "account": "https://btxscan.io/"
+   }
+  },
+  "midstate": {
+   "cypherpunkgold": {
+    "person": "https://github.com/ciphernom/midstate",
+    "account": "https://github.com/ciphernom/midstate/blob/master/wasm-wallet/website/index.html"
+   }
+  },
+  "naoris": {
+   "NaoXprotocol": {
+    "person": "https://www.naox.org/",
+    "account": "https://www.naox.org/"
+   }
+  },
+  "blazar-bot-chain": {
+   "blazarbotchain": {
+    "person": "https://github.com/cannergtfo-commits/blazar-bot-chain",
+    "account": "https://bbc.blazarforce.net/"
+   }
+  },
+  "midnight": {
+   "MidnightNtwrk": {
+    "person": "https://docs.midnight.network/",
+    "account": "https://docs.midnight.network/"
+   }
+  },
+  "arc": {
+   "arc": {
+    "person": "https://www.arc.io/",
+    "account": "https://www.arc.io/"
+   }
+  },
+  "tempo": {
+   "tempo": {
+    "person": "https://tempo.com/",
+    "account": "https://tempo.com/"
+   }
+  },
+  "iceroot": {
+   "NayiemW": {
+    "person": "https://nayiem.com/",
+    "account": "https://nayiem.com/"
+   }
+  },
+  "iotex": {
+   "iotex_io": {
+    "person": "https://iotex.io/",
+    "account": "https://iotex.io/"
+   }
+  },
+  "casper": {
+   "Casper_Network": {
+    "person": "https://www.casper.network/",
+    "account": "https://www.casper.network/"
+   }
+  },
+  "syscoin": {
+   "syscoin": {
+    "person": "https://syscoin.org/",
+    "account": "https://syscoin.org/"
+   }
+  },
+  "firo": {
+   "firoorg": {
+    "person": "https://firo.org/",
+    "account": "https://firo.org/"
+   }
+  },
+  "core-dao": {
+   "Coredao_Org": {
+    "person": "https://github.com/coredao-org",
+    "account": "https://coredao.org/"
+   }
+  },
+  "qubic": {
+   "_Qubic_": {
+    "person": "https://qubic.org/",
+    "account": "https://qubic.org/"
+   }
+  },
+  "waves": {
+   "wavesprotocol": {
+    "person": "https://docs.waves.tech/en/",
+    "account": "https://docs.waves.tech/en/"
+   }
+  },
+  "digibyte": {
+   "jaredctate": {
+    "person": "https://api.github.com/users/jaredtate",
+    "account": "https://github.com/jaredtate"
+   }
+  },
+  "ergo": {
+   "ergo_platform": {
+    "person": "https://ergoplatform.org/en/community/",
+    "account": "https://ergoplatform.org/en/community/"
+   }
+  },
+  "secret-network": {
+   "SecretNetwork": {
+    "person": "https://github.com/Secret3dev/SecretNetwork",
+    "account": "https://github.com/Secret3dev/SecretNetwork"
+   }
+  },
+  "lmeow": {
+   "profimoto": {
+    "person": "https://github.com/legendarymath/lmeow",
+    "account": "https://api.github.com/users/legendarymath"
+   }
+  },
+  "jetsam": {
+   "jetsamchain": {
+    "person": "https://jetsamchain.com/",
+    "account": "https://jetsamchain.com/"
+   }
+  },
+  "multiversx": {
+   "MultiversX": {
+    "person": "https://multiversx.com/",
+    "account": "https://multiversx.com/"
+   }
+  },
+  "falcon-pl": {
+   "TheFalconLedger": {
+    "person": "https://falcon-fpl.com/whitepaper",
+    "account": "https://falcon-fpl.com/whitepaper"
+   }
+  },
+  "nostra": {
+   "NostraPQ": {
+    "person": "https://github.com/NostraPQ/nostra-chain",
+    "account": "https://github.com/NostraPQ"
+   }
+  },
+  "lataris": {
+   "latarisnetwork": {
+    "person": "https://github.com/lataris-network/lataris",
+    "account": "https://github.com/lataris-network/lataris/blob/main/apps/website/src/links.ts"
+   }
+  }
+ }
+}

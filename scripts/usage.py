@@ -432,10 +432,11 @@ CHECK = {
 }
 # A chain with no number: one word where the number stands on the others, then the reason. Three cases, fixed words.
 NONE = {
-    'private': {'word': {'en': 'Not public', 'zh': '不公开'}, 'en': 'A privacy chain: nobody outside can see how many addresses it has.', 'zh': '隐私链，看不到一共有多少地址。'},
+    'private': {'word': {'en': 'Not public', 'zh': '不公开'}, 'en': 'A privacy chain: no total can be seen', 'zh': '隐私链，看不到总数'},
     'counting': {'word': {'en': 'Being counted', 'zh': '还在数'}, 'en': 'Every transaction has to be read first. The number goes here when that is done.', 'zh': '每一笔都要读过才准，读完就放上来。'},
-    'none': {'word': {'en': 'Not available', 'zh': '暂无数据'}, 'en': 'No public total can be found, and we have not been able to count one yet.', 'zh': '没有查得到的公开总数，我们也还没数出来。'},
+    'none': {'word': {'en': 'Not available', 'zh': '暂无数据'}, 'en': 'No public total yet', 'zh': '暂无公开总数'},
 }
+WEEKLY = ('btx', 'quantumcoin', 'minima', 'sui', 'aptos', 'q-bitx')  # the rest are read every day
 COUNTING = ()  # leaves this list the day its number is in
 PRIVATE = ('abelian', 'neptune-cash', 'neptune-privacy', 'discrete')
 C = {  # id: (kind, reader, a page where a reader finds the same number, what is counted, how, how far checked)
@@ -543,6 +544,8 @@ def main():
                     ask.append(f'- {i}: {why}; the page keeps {c["count"]} of {last or "—"}')
                 continue
             day = r.get('day') or NOW().strftime('%Y-%m-%d')
+            if c.get('source') and (c['source'], c['what']) != (src, what) and c['history']:  # another source or another thing counted: the line of the chart breaks here
+                c['method_from'] = [d for d in c.get('method_from', []) if d != day] + [day]
             c.update(kind=kind, count=r['n'], as_of=day, height=r['height'], source=src, what=what, how=how, check=chk, **({'tip': TIP[i]} if i in TIP else {}))
             if r.get('second'):
                 c['second'] = {'source': r['second'][0], 'count': r['second'][1]}

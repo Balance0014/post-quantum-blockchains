@@ -104,6 +104,8 @@ def of_chain(doc, cid, end=None):
         n = (dt.date.fromisoformat(end) - dt.date.fromisoformat(first)).days + 1
         q['bars'] = [m.get((dt.date.fromisoformat(first) + dt.timedelta(days=i)).isoformat()) for i in range(n)]  # a day that was not counted is None, never 0
         q['first'] = first
+        if c.get('method_from'):  # days on which the way of counting changed, with the days before them still counted the old way: marked in the chart
+            q['method_from'] = [d for d in c['method_from'] if d > first]
         q.update(standing(doc, end).get(cid) or {})
     return dict(s, end=end, q=q)
 

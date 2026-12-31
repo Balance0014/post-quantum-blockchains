@@ -114,6 +114,26 @@ def text_pairs(x,path):
 def bilingual(obj,where):
     require(isinstance(obj,dict) and str(obj.get('en') or '').strip() and str(obj.get('zh') or '').strip(),f'Needs English and Chinese text: {where}')
 
+# 0.7.67 (two rules of 31 December, until then only written down): "Good to know" has at most three points, one sentence each; a post is listed only
+# when two pages stand behind its account: who is speaking, and that the account is theirs (data/x-accounts.json)
+def sentences(text,zh):
+    return [s for s in re.split(r'(?<=[。！？])' if zh else r'(?<=[.!?])["”)]?\s+(?=[A-Z0-9"“])',re.sub(r'\b(e\.g|i\.e|vs|No|St|Inc|U\.S)\.',r'\1',text.strip())) if s.strip()]
+
+def watch_long(cid,w):
+    return [f'four.watch has at most three sentences, this has {n} ({k}): {cid}' for k in ('en','zh') if (n:=len(sentences(w.get(k) or '',k=='zh')))>3]
+
+X_ACCOUNTS=read('x-accounts.json')['accounts']
+NOT_A_SOURCE=re.compile(r'(^|\.)(x|twitter|t|icoholder|coingecko|coinmarketcap|cryptorank|rootdata)\.(com|co)$')
+def account_gaps(cid,talk,accounts):
+    """Why a post may not be listed: its account has no page that shows who speaks, or none that names the account."""
+    have=accounts.get(cid) or {}; out=[]
+    for h in sorted({m[1] for t in talk if (m:=re.search(r'x\.com/([^/]+)/status/',t.get('url') or ''))}):
+        for k,what in (('person','who is speaking'),('account','that the account is theirs')):
+            u=urlsplit((have.get(h) or {}).get(k) or '')
+            if u.scheme not in ('https','http') or not u.hostname or NOT_A_SOURCE.search(u.hostname):
+                out.append(f'data/x-accounts.json has no page that shows {what} for @{h}; add it or take the posts off: {cid}')
+    return out
+
 def https(url,where):
     u=urlsplit(url or '')
     require(u.scheme=='https' and u.hostname and not u.username and not u.password,f'Invalid URL: {where}')
@@ -437,6 +457,7 @@ def validate_chains():
             bilingual(c['stage_basis_more']['label'],f'{cid}.stage_basis_more.label')
         # 0.7.32: a chain page shows four.watch; `note` was a second text no reader saw, and it grew its own facts (Zano's rollback stood only there)
         if (c.get('four') or {}).get('watch'):
+            for w in watch_long(cid,c['four']['watch']): require(False,w)
             require(c.get('note')==c['four']['watch'],f'note is a copy of four.watch, the text the page shows (write it there): {cid}')
         for k,v in (c.get('four') or {}).items():
             require(k in {'today','watch','can','next'},f'Unknown box {k}: {cid}')
@@ -672,6 +693,7 @@ def validate_chains():
         talk=c.get('x_talk') or []
         require(len({t['url'] for t in talk})==len(talk),f'each X post is listed once: {cid}')
         require([t['date'] for t in talk]==sorted((t['date'] for t in talk),reverse=True),f'x_talk is newest first: {cid}')
+        for w in account_gaps(cid,talk,X_ACCOUNTS): require(False,w)
         # how many ordinary users asked is an estimate that cannot be checked, and its links would name them: kept off the data
         require('x_asks' not in c,f'x_asks is not published: {cid}')
         # a chain with no company, foundation or publicly known developer. 0.7.64: its posts are taken by the same rule as every other chain's (until then
