@@ -6,7 +6,7 @@
    "why": "One sentence about the scheme. The page says it with the signature table and its rows; the sentence itself stands on lists and in search, and on the page of a chain without a table (0.7.63)."
   },
   "chains.algo_label": {
-   "missing": 11,
+   "missing": 12,
    "why": "A short form for charts and pictures; the page has the signature table and its line."
   },
   "chains.algo_note": {
@@ -14,7 +14,7 @@
    "why": "Our notes from reading the code. The page had them as \"Signing details\" on 33 chains, beside a table that says the same row by row (0.7.63)."
   },
   "chains.avail_note": {
-   "missing": 3,
+   "missing": 4,
    "why": "Where the network is a developer or test network only; the step a chain has reached names that network."
   },
   "chains.basis_cite.label": {
