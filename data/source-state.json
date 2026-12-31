@@ -1,6 +1,6 @@
 {
  "about": "One short line per source a milestone rests on (scripts/source_change.py); the daily patrol compares against it.",
- "checked_on": "2026-12-30",
+ "checked_on": "2026-12-31",
  "sources": {
   "https://eips.ethereum.org/EIPS/eip-8288": "Draft",
   "https://eips.ethereum.org/EIPS/eip-8425": "Draft",
@@ -416,14 +416,18 @@
   "https://explorer.solana.com/": "2026-12-17",
   "https://explorer.theqrl.org/": "2026-12-17",
   "https://flarescan.com/": "2026-12-29",
+  "https://gatechain.io/docs/GateLayer/Introduction/": "2026-12-31",
   "https://iotexscan.io/": "2026-12-24",
+  "https://leviathandev.neptune.io/docs/build/clients/rust-client/cli/": "2026-12-31",
   "https://monadscan.com/": "2026-12-17",
+  "https://noidexplorer.org/": "2026-12-31",
   "https://plasmascan.to/": "2026-12-17",
   "https://polygonscan.com/": "2026-12-17",
   "https://runescan.io/": "2026-12-30",
   "https://scan.cellframe.net/": "2026-12-25",
   "https://stablescan.xyz/": "2026-12-17",
   "https://tronscan.org/": "2026-12-17",
+  "https://voyager.online/": "2026-12-31",
   "https://www.oklink.com/x-layer": "2026-12-17"
  }
 }

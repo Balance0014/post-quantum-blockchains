@@ -11,15 +11,19 @@
  "chains": {
   "raqcoin": {
    "kind": "native",
-   "count": 137008,
+   "count": 137021,
    "history": [
     [
      "2026-12-30",
      137008
+    ],
+    [
+     "2026-12-31",
+     137021
     ]
    ],
-   "as_of": "2026-12-30",
-   "height": 514632,
+   "as_of": "2026-12-31",
+   "height": 514696,
    "source": "https://explorer.raqscan.top/holders",
    "what": {
     "en": "addresses with a balance",
@@ -32,21 +36,25 @@
    "check": "two",
    "second": {
     "source": "https://abcscan.io/",
-    "count": 137063
+    "count": 137073
    },
    "source_shows_count": true
   },
   "mochimo": {
    "kind": "native",
-   "count": 23430,
+   "count": 23431,
    "history": [
     [
      "2026-12-30",
      23430
+    ],
+    [
+     "2026-12-31",
+     23431
     ]
    ],
-   "as_of": "2026-12-30",
-   "height": 1221798,
+   "as_of": "2026-12-31",
+   "height": 1222084,
    "source": "https://mochiscan.org/richlist",
    "what": {
     "en": "addresses with a balance",
@@ -61,15 +69,19 @@
   },
   "dilithion": {
    "kind": "native",
-   "count": 8328,
+   "count": 8327,
    "history": [
     [
      "2026-12-30",
      8328
+    ],
+    [
+     "2026-12-31",
+     8327
     ]
    ],
-   "as_of": "2026-12-30",
-   "height": 135611,
+   "as_of": "2026-12-31",
+   "height": 135686,
    "source": "https://explorer.dilithion.org/#/holders",
    "what": {
     "en": "addresses with a balance",
@@ -84,15 +96,19 @@
   },
   "quantus": {
    "kind": "native",
-   "count": 12873,
+   "count": 12889,
    "history": [
     [
      "2026-12-30",
      12873
+    ],
+    [
+     "2026-12-31",
+     12889
     ]
    ],
-   "as_of": "2026-12-30",
-   "height": 682390,
+   "as_of": "2026-12-31",
+   "height": 683541,
    "source": "https://qtcscan.com/accounts/",
    "what": {
     "en": "addresses with a balance",
@@ -105,21 +121,25 @@
    "check": "two",
    "second": {
     "source": "https://sqm.quantus.com/v1/graphql",
-    "count": 12872
+    "count": 12888
    },
    "source_shows_count": true
   },
   "midstate": {
    "kind": "native",
-   "count": 149962,
+   "count": 150007,
    "history": [
     [
      "2026-12-30",
      149962
+    ],
+    [
+     "2026-12-31",
+     150007
     ]
    ],
-   "as_of": "2026-12-30",
-   "height": 444848,
+   "as_of": "2026-12-31",
+   "height": 445128,
    "source": "https://rpc.cypherpunk.gold/supply",
    "what": {
     "en": "addresses with a balance",
@@ -138,15 +158,19 @@
   },
   "parano1d": {
    "kind": "native",
-   "count": 3678,
+   "count": 3669,
    "history": [
     [
      "2026-12-30",
      3678
+    ],
+    [
+     "2026-12-31",
+     3669
     ]
    ],
-   "as_of": "2026-12-30",
-   "height": 442867,
+   "as_of": "2026-12-31",
+   "height": 443424,
    "source": "https://noidexplorer.org/api/v1/richlist?limit=10000",
    "what": {
     "en": "addresses with a balance",
@@ -159,21 +183,25 @@
    "check": "two",
    "second": {
     "source": "https://api.noidium.com/v1/holders?limit=1",
-    "count": 3679
+    "count": 3670
    },
    "source_shows_count": true
   },
   "qrl": {
    "kind": "native",
-   "count": 20478,
+   "count": 20479,
    "history": [
     [
      "2026-12-30",
      20478
+    ],
+    [
+     "2026-12-31",
+     20479
     ]
    ],
-   "as_of": "2026-12-30",
-   "height": 4490612,
+   "as_of": "2026-12-31",
+   "height": 4490908,
    "source": "https://explorer.theqrl.org/richlist",
    "what": {
     "en": "addresses with a balance",
@@ -193,10 +221,14 @@
     [
      "2026-12-30",
      216
+    ],
+    [
+     "2026-12-31",
+     216
     ]
    ],
-   "as_of": "2026-12-30",
-   "height": 28088,
+   "as_of": "2026-12-31",
+   "height": 28151,
    "source": "https://superknet.com/richlist",
    "what": {
     "en": "addresses with a balance",
@@ -211,15 +243,19 @@
   },
   "tidecoin": {
    "kind": "native",
-   "count": 8663,
+   "count": 8673,
    "history": [
     [
      "2026-12-30",
      8663
+    ],
+    [
+     "2026-12-31",
+     8673
     ]
    ],
-   "as_of": "2026-12-30",
-   "height": 2877916,
+   "as_of": "2026-12-31",
+   "height": 2878171,
    "source": "https://tidecoin.org/explorer/holders",
    "what": {
     "en": "addresses with a balance",
@@ -234,7 +270,7 @@
   },
   "qbit": {
    "kind": "native",
-   "count": 43358,
+   "count": 43356,
    "history": [
     [
      "2026-11-30",
@@ -359,10 +395,14 @@
     [
      "2026-12-30",
      43358
+    ],
+    [
+     "2026-12-31",
+     43356
     ]
    ],
-   "as_of": "2026-12-30",
-   "height": 242002,
+   "as_of": "2026-12-31",
+   "height": 242302,
    "source": "https://qbitinfo.org/api/summary",
    "what": {
     "en": "addresses with a balance",
@@ -446,15 +486,19 @@
   },
   "quantaureum": {
    "kind": "native",
-   "count": 33,
+   "count": 39,
    "history": [
     [
      "2026-12-30",
      33
+    ],
+    [
+     "2026-12-31",
+     39
     ]
    ],
-   "as_of": "2026-12-30",
-   "height": 613484,
+   "as_of": "2026-12-31",
+   "height": 614896,
    "source": "https://quantaureum.com/explorer/",
    "what": {
     "en": "addresses with a balance",
@@ -469,15 +513,19 @@
   },
   "zcash": {
    "kind": "optin",
-   "count": 198,
+   "count": 201,
    "history": [
     [
      "2026-12-30",
      198
+    ],
+    [
+     "2026-12-31",
+     201
     ]
    ],
-   "as_of": "2026-12-30",
-   "height": 3732702,
+   "as_of": "2026-12-31",
+   "height": 3733397,
    "source": "https://api.zecblock.com/v1/network/supply/transparent-breakdown",
    "what": {
     "en": "post-quantum addresses with a balance",
@@ -489,12 +537,12 @@
    },
    "check": "one",
    "pct": 0.06,
-   "amount": 7302.57,
+   "amount": 7309.13,
    "source_shows_count": true
   },
   "algorand": {
    "kind": "optin",
-   "count": 6261,
+   "count": 6278,
    "history": [
     [
      "2026-08-22",
@@ -1015,10 +1063,14 @@
     [
      "2026-12-29",
      6261
+    ],
+    [
+     "2026-12-30",
+     6278
     ]
    ],
-   "as_of": "2026-12-29",
-   "height": 68350483,
+   "as_of": "2026-12-30",
+   "height": 68381075,
    "source": "https://algotables.github.io/quantum/",
    "what": {
     "en": "accounts have signed with Falcon",
@@ -1028,9 +1080,9 @@
     "en": "Counted by ALGO Tables since 2026-08-22; its number for each day is checked against the chain.",
     "zh": "ALGO Tables 从 2026-08-22 起累计的数；每天的数我们回链上核一遍。"
    },
-   "pct": 0.755,
-   "txs": 8516,
-   "active": 155,
+   "pct": 0.74,
+   "txs": 8696,
+   "active": 190,
    "check": "two",
    "source_shows_count": true
   },
@@ -1041,10 +1093,14 @@
     [
      "2026-12-30",
      52
+    ],
+    [
+     "2026-12-31",
+     52
     ]
    ],
-   "as_of": "2026-12-30",
-   "height": 21396096,
+   "as_of": "2026-12-31",
+   "height": 21397601,
    "source": "https://explorer.ckbccc.com/mainnet/scripts",
    "what": {
     "en": "addresses hold CKB behind the quantum-resistant lock",
@@ -1065,10 +1121,14 @@
     [
      "2026-12-30",
      103
+    ],
+    [
+     "2026-12-31",
+     103
     ]
    ],
-   "as_of": "2026-12-30",
-   "height": 6996985,
+   "as_of": "2026-12-31",
+   "height": 6997123,
    "source": "https://explorer.nexus.io/api/v1/mainnet/register/list/crypto?limit=1000&where=results.auth%3D01%2A",
    "what": {
     "en": "accounts have registered a Falcon key",
@@ -1091,10 +1151,14 @@
     [
      "2026-12-30",
      1
+    ],
+    [
+     "2026-12-31",
+     1
     ]
    ],
-   "as_of": "2026-12-30",
-   "height": 33898016,
+   "as_of": "2026-12-31",
+   "height": 33925678,
    "source": "https://explorer.aere.network/block/19900028",
    "what": {
     "en": "addresses have signed with ML-DSA",
@@ -1114,10 +1178,14 @@
     [
      "2026-12-30",
      1
+    ],
+    [
+     "2026-12-31",
+     1
     ]
    ],
-   "as_of": "2026-12-30",
-   "height": 27734768,
+   "as_of": "2026-12-31",
+   "height": 27744674,
    "source": "https://api.xion-mainnet-1.burnt.com/cosmos/base/tendermint/v1beta1/blocks/latest",
    "what": {
     "en": "accounts have signed with ML-DSA-65",
@@ -1137,10 +1205,14 @@
     [
      "2026-12-30",
      40
+    ],
+    [
+     "2026-12-31",
+     40
     ]
    ],
-   "as_of": "2026-12-30",
-   "height": 20336537,
+   "as_of": "2026-12-31",
+   "height": 20346613,
    "source": "https://voyager.online/class/0xa60c75061c9650d7f15e11e1bb687917da5bddf23a36eeddee24b2611d6754",
    "what": {
     "en": "accounts run a post-quantum account contract",
@@ -1160,10 +1232,14 @@
     [
      "2026-12-30",
      13
+    ],
+    [
+     "2026-12-31",
+     13
     ]
    ],
-   "as_of": "2026-12-30",
-   "height": 164261,
+   "as_of": "2026-12-31",
+   "height": 164367,
    "source": "https://blockbook.pearlresearch.ai/block/56313",
    "what": {
     "en": "addresses have signed with XMSS",
@@ -1183,10 +1259,14 @@
     [
      "2026-12-30",
      4
+    ],
+    [
+     "2026-12-31",
+     4
     ]
    ],
-   "as_of": "2026-12-30",
-   "height": 9837732,
+   "as_of": "2026-12-31",
+   "height": 9839143,
    "source": "https://archive.chain.opentensor.ai",
    "what": {
     "en": "accounts have registered a post-quantum key",
@@ -1246,7 +1326,7 @@
    "source_shows_count": false
   }
  },
- "checked_at_utc": "2026-12-30T22:48:44Z",
+ "checked_at_utc": "2026-12-31T03:30:48Z",
  "checks": {
   "two": {
    "en": "Two sources agree.",
