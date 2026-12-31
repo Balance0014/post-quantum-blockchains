@@ -7,7 +7,10 @@ Each release opens with a short summary; the details follow.
 One source beside each sentence a reader would act on, the rest at the foot of the page. "On mainnet" and "usable on mainnet" are told apart.
 
 - Chain pages and the other pages: a key sentence is followed by the one source it rests on; the other sources stand together at the end. Three archived copies left out of the last version are back.
-- "Good to know" on 51 chains is at most three sentences; more values on consensus, issuance and supply have a source of their own.
+- "Good to know" on every chain is at most three sentences; more values on consensus, issuance and supply have a source of their own.
+- Updates: the four views open in place, posts on X among them. A search shows the same cards at the same width, with the views still over it.
+- A number that changes says how often it is updated and its day. After three days without a new reading the page says since when, and the daily run turns red. Where the way of counting changed, the chart breaks and names the day.
+- Posts on X: one per event, and only from accounts with a page that shows who speaks and one that ties the account to them (`data/x-accounts.json`).
 - A target for contracts only is no longer listed as a step to "usable on mainnet".
 - Posts on X: the chart says from which day a chain is counted; earlier posts were not counted.
 - Quantum address check on a phone: a closed row says how that chain is checked.
