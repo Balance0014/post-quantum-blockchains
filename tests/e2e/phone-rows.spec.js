@@ -6,7 +6,7 @@ const open = (page, url) => page.goto(url); // waits until the page says it is r
 const LONGEST = {
   'quantum-address-check/': 7, 'ml-dsa/': 9, 'quantum-threat/': 8, 'edge-cases/': 4, 'official/': 5, 'designers/': 8, 'questions/': 9.5,
   '': 8.5, 'x/': 14, 'attention/': 7, 'milestones/': 6, 'data/': 5.5, 'make/': 4.5, 'topics/': 6, 'quantum-resistant-blockchains/': 13.5, 'quantum-resistant-privacy-coins/': 8.5,
-  'ethereum-layer-2/': 9.5, 'did-ai-break-bitcoin/': 7.5, 'verify/': 4, 'method/': 9, 'listing/': 8, 'about/': 4, 'disclaimer/': 4, 'fix/': 3, 'chains/bitcoin/': 9.3 /* 0.7.63: moving old coins and exposed keys came out of a closed box */, 'chains/zcash/': 11, 'chains/qrl/': 9.5, 'chains/abelian/': 8.5,
+  'ethereum-layer-2/': 9.5, 'did-ai-break-bitcoin/': 7.5, 'verify/': 4, 'method/': 9, 'listing/': 8, 'about/': 4, 'disclaimer/': 4, 'fix/': 3, 'chains/bitcoin/': 9.5 /* 0.7.63: moving old coins and exposed keys came out of a closed box; 0.7.64: the row of days above the chart of posts */, 'chains/zcash/': 11, 'chains/qrl/': 9.5, 'chains/abelian/': 8.5,
 };
 const FOLDED = ['quantum-address-check/', 'ml-dsa/', 'quantum-threat/', 'edge-cases/'];
 
