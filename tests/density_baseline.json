@@ -6373,8 +6373,8 @@
  },
  "en /compare/dogecoin-vs-monero/": {
   "chips_card": 0,
-  "ext_links": 0,
-  "long": 0,
+  "ext_links": 5,
+  "long": 2,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -16903,8 +16903,8 @@
  },
  "zh /compare/dogecoin-vs-monero/": {
   "chips_card": 0,
-  "ext_links": 0,
-  "long": 0,
+  "ext_links": 5,
+  "long": 2,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
