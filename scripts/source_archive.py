@@ -68,6 +68,19 @@ def source_urls(chains):
     return sorted({u for u in out if isinstance(u, str) and u.startswith('https://') and not NEVER.match(u) and not NOT_PAGE.search(u)})
 
 
+def linked(root=None):
+    """Every address that stands anywhere in the data (and their pages), whatever the field. 0.7.67: the first patrol after copies of 747 more sources
+    had been added dropped 387 of them, for they stand in fields source_urls does not read."""
+    d = (root or ROOT) / 'data'
+    files = [f for f in [*d.glob('*.json'), *(d / 'pages').glob('*.json')] if not f.name.startswith('source-')]
+    return {u for f in files for u in re.findall(r'"(https://[^"\s]+)"', f.read_text(encoding='utf-8'))}
+
+
+def still_used(snaps, urls, everywhere):
+    """A copy goes only when no data file names its source any more, or when the source is one never to touch."""
+    return {u: s for u, s in snaps.items() if (u in urls or u in everywhere) and not NEVER.match(u)}
+
+
 def get(url, timeout=40):
     req = urllib.request.Request(url, headers={'User-Agent': UA})
     with urllib.request.urlopen(req, timeout=timeout, context=CTX) as r:
@@ -106,7 +119,7 @@ def main():
     snaps, tried = doc.get('snapshots', {}), doc.get('tried', {})
     today = datetime.now(timezone.utc).date()
     # sources no longer linked drop out; so does anything that matches the never-touch rules
-    snaps = {u: s for u, s in snaps.items() if u in urls}
+    snaps = still_used(snaps, urls, linked())
     tried = {u: d for u, d in tried.items() if u in urls and u not in snaps}
     due = [u for u in urls if u not in snaps and (u not in tried or (today - date.fromisoformat(tried[u])).days >= RETRY_DAYS)]
     looked = saved = failed = 0

@@ -33,6 +33,10 @@
    "snapshot": "https://web.archive.org/web/20261204115538/https://aere.network/audits.html",
    "date": "2026-12-04"
   },
+  "https://aere.network/blog-2026-in-six-blocks.html": {
+   "snapshot": "https://web.archive.org/web/20261231114455/https://aere.network/blog-2026-in-six-blocks.html",
+   "date": "2026-12-31"
+  },
   "https://aere.network/docs/network/forks": {
    "snapshot": "https://web.archive.org/web/20261207022851/https://aere.network/docs/network/forks",
    "date": "2026-12-07"
@@ -457,6 +461,10 @@
    "snapshot": "https://web.archive.org/web/20261029070433/https://blog.thetatoken.org/cto-jieyi-long-halving-bitcoin-quantum-attack-estimate/",
    "date": "2026-10-29"
   },
+  "https://blog.thetatoken.org/theta-2027-roadmap-overview/": {
+   "snapshot": "https://web.archive.org/web/20261231114557/https://blog.thetatoken.org/theta-2027-roadmap-overview/",
+   "date": "2026-12-31"
+  },
   "https://blog.thorchain.org/soda-labs-on-thorchains-real-crypto-risk-and-its-post-quantum-path": {
    "snapshot": "https://web.archive.org/web/20261223121434/https://blog.thorchain.org/soda-labs-on-thorchains-real-crypto-risk-and-its-post-quantum-path",
    "date": "2026-12-23"
@@ -758,8 +766,8 @@
    "date": "2026-12-29"
   },
   "https://delvingbitcoin.org/t/2158": {
-   "snapshot": "https://web.archive.org/web/20261229153755/https://delvingbitcoin.org/t/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/2158",
-   "date": "2026-12-29"
+   "snapshot": "https://web.archive.org/web/20261231114656/https://delvingbitcoin.org/t/2158",
+   "date": "2026-12-31"
   },
   "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338": {
    "snapshot": "https://web.archive.org/web/20261208195249/https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338",
@@ -4414,8 +4422,11 @@
   "https://discord.com/channels/799672011265015819/830075335084474390/1587718113036738571": "2026-12-30",
   "https://discord.com/channels/799672011265015819/830075335084474390/1587756142036131851": "2026-12-30",
   "https://docs.qanplatform.com/testnet/validation": "2026-12-31",
+  "https://drive.google.com/file/d/1LQCJA-3mhLGrU5jdB3poOyHGc7uaSeM6/view": "2026-12-31",
   "https://exchange.qbitx.org/base": "2026-12-29",
+  "https://explorer.lataris.com/block/75f5b57a0d93c2923dcaae0871db05f7d66de283978a38fb13a77ddd51df3278": "2026-12-31",
   "https://explorer.nexa.org/qc-resilience": "2026-12-28",
+  "https://explorer.nostra.sh/block/1": "2026-12-31",
   "https://explorer.pqabelian.io/block/300000": "2026-12-28",
   "https://explorer.qbitx.org/block/1": "2026-12-29",
   "https://explorer.qbitx.org/block/230000": "2026-12-11",

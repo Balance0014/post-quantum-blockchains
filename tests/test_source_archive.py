@@ -44,6 +44,20 @@ class SourceArchive(unittest.TestCase):
             S.main()
             self.assertEqual(json.loads(S.OUT.read_text())['snapshots'], kept)
 
+    def test_a_copy_stays_while_any_data_file_names_its_source(self):
+        """12-31: 387 copies of 1,099 went in one patrol: their sources stand in fields the list to look up does not read. The second time (12-29)."""
+        with tempfile.TemporaryDirectory() as t:
+            (Path(t) / 'data/pages').mkdir(parents=True)
+            (Path(t) / 'data/chains.json').write_text('{"chains": [{"any_new_field": {"deep": ["https://a.org/1"]}}]}', encoding='utf-8')
+            (Path(t) / 'data/pages/q.json').write_text('{"src": "https://b.org/2"}', encoding='utf-8')
+            (Path(t) / 'data/source-archive.json').write_text('{"snapshots": {"https://gone.org/": 1}}', encoding='utf-8')
+            kept = S.still_used(dict.fromkeys(['https://a.org/1', 'https://b.org/2', 'https://gone.org/', 'https://x.com/a/1'], 1), [], S.linked(Path(t)))
+        self.assertEqual(sorted(kept), ['https://a.org/1', 'https://b.org/2'])
+        snaps = json.loads(S.OUT.read_text(encoding='utf-8'))['snapshots']
+        chains = json.loads((ROOT / 'data/chains.json').read_text(encoding='utf-8'))['chains']
+        kept = S.still_used(snaps, {*S.source_urls(chains), *S.more_urls()}, S.linked())
+        self.assertLess(len(snaps) - len(kept), 20, 'the next patrol would drop this many copies')
+
     def test_capped_and_a_failure_is_skipped(self):
         urls = [f'https://example.org/{i}' for i in range(10)]
         calls = []
