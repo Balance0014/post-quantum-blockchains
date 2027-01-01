@@ -2,6 +2,16 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.67 — January 1, 2027
+
+Data only: what projects published on 30 and 31 December. No chain's stage changes.
+
+- Bitcoin: Waystone's authors published it as three draft BIPs on 30 December. Its new output now also allows today's secp256k1 alone, which they advise against.
+- Ethereum: the Ethereum Foundation tells validators without a withdrawal address to set one before the Izar upgrade. The second Hegotá developer network runs the larger leanSPHINCS set; the page had said that no network did.
+- Tezos: Vienna B went to the exploration vote, which ends on 14 January. Vienna A dropped out.
+- TRON: draft TIP-972 on wallet keys and draft TIP-971 on the block size.
+- Aere Network: a first outside mainnet node offers public reads. Quantaureum: the fix for shared wallets is released; we could not confirm that mainnet runs it. Neural Engine Byte: the desktop wallet can upgrade an address too.
+
 ## 0.7.66 — December 31, 2026
 
 NIST replaced its dates on 30 December. The site gives the new ones, and says which are plans. No chain's stage changes.

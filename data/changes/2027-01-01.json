@@ -1,7 +1,7 @@
 {
  "date": "2027-01-01",
  "kind": "corrections",
- "version": "0.7.66",
+ "version": "0.7.67",
  "title": {
   "en": "Ethereum tells validators to set a withdrawal address; its second Hegotá network is up",
   "zh": "以太坊提醒验证者先设提款地址；第二个 Hegotá 开发网络已在跑"
