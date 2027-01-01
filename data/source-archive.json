@@ -413,6 +413,10 @@
    "snapshot": "https://web.archive.org/web/20261229152535/https://crypto-economy.com/okxs-x-layer-brings-quantum-proof-signatures-to-mainnet/",
    "date": "2026-12-29"
   },
+  "https://csrc.nist.gov/projects/crypto-transitions": {
+   "snapshot": "https://web.archive.org/web/20261231224843/https://csrc.nist.gov/projects/crypto-transitions",
+   "date": "2026-12-31"
+  },
   "https://csrc.nist.gov/projects/post-quantum-cryptography/news": {
    "snapshot": "https://web.archive.org/web/20261201163038/https://csrc.nist.gov/projects/post-quantum-cryptography/news",
    "date": "2026-12-01"
@@ -1257,6 +1261,10 @@
    "snapshot": "https://web.archive.org/web/20261220112021/https://explorer.qbxchain.org/records",
    "date": "2026-12-20"
   },
+  "https://explorer.scruple.money/block/0": {
+   "snapshot": "https://web.archive.org/web/20270101032645/https://explorer.scruple.money/block/0",
+   "date": "2027-01-01"
+  },
   "https://explorer.soqu.org/block-height/1": {
    "snapshot": "https://web.archive.org/web/20261203154020/https://explorer.soqu.org/block-height/1",
    "date": "2026-12-03"
@@ -1268,6 +1276,10 @@
   "https://falcon-fpl.com/scan": {
    "snapshot": "https://web.archive.org/web/20261015122654/https://falcon-fpl.com/scan",
    "date": "2026-10-15"
+  },
+  "https://falcon-fpl.com/whitepaper": {
+   "snapshot": "https://web.archive.org/web/20270101032737/https://falcon-fpl.com/whitepaper",
+   "date": "2027-01-01"
   },
   "https://filecoin.io/blog/filecoins-plan-for-quantum-safety": {
    "snapshot": "https://web.archive.org/web/20261221183233/https://filecoin.io/blog/filecoins-plan-for-quantum-safety",
@@ -1340,6 +1352,10 @@
   "https://forum.soon.foundation": {
    "snapshot": "https://web.archive.org/web/20261010195908/https://forum.soon.foundation",
    "date": "2026-10-10"
+  },
+  "https://forum.stacks.org/t/19385": {
+   "snapshot": "https://web.archive.org/web/20270101032939/https://forum.stacks.org/t/19385",
+   "date": "2027-01-01"
   },
   "https://forum.stacks.org/t/future-proofing-stacks-toward-post-quantum-cryptography-readiness/18185": {
    "snapshot": "https://web.archive.org/web/20261223122826/https://forum.stacks.org/t/future-proofing-stacks-toward-post-quantum-cryptography-readiness/18185",
@@ -2884,7 +2900,11 @@
   "https://forum.gnosis.io/t/12894": "2026-12-28",
   "https://forum.polkadot.network/t/13232": "2026-12-29",
   "https://forum.polkadot.network/t/19829": "2026-12-29",
+  "https://forum.polkadot.network/t/19991": "2027-01-01",
   "https://forum.tezosagora.org/t/7287": "2026-12-17",
+  "https://forum.tezosagora.org/t/7301": "2027-01-01",
+  "https://forum.zcashcommunity.com/t/60479": "2027-01-01",
+  "https://frostbit.io/block/200000": "2027-01-01",
   "https://github.com/AztecProtocol/aztec-packages/blob/e999dfc7ded7591a8778c03c6b2dd10a165d28b9/docs/developer_versioned_docs/version-v6.1.0/docs/foundational-topics/accounts/index.md": "2026-12-19",
   "https://github.com/AztecProtocol/governance/blob/a52c43714b0d049a30ae6ff7ced7afcc948e65d9/AZIPs/azip-8.md": "2026-12-20",
   "https://github.com/Conflux-Chain/conflux-rust/commit/8d264dc6795fa26c43df087deb1524df1a21d153": "2026-12-17",

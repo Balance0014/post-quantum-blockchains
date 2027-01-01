@@ -1,7 +1,7 @@
 {
  "about": "Monthly page views (people only, all devices) of the Wikipedia articles on post-quantum cryptography, from the Wikimedia pageviews API. Complete months only.",
  "source": "https://wikimedia.org/api/rest_v1/ (metrics/pageviews/per-article, agent=user)",
- "through": "2026-11",
+ "through": "2026-12",
  "articles": [
   {
    "lang": "en",
@@ -555,6 +555,10 @@
     [
      "2026-11",
      21827
+    ],
+    [
+     "2026-12",
+     158550
     ]
    ]
   },
@@ -846,6 +850,10 @@
     [
      "2026-11",
      979
+    ],
+    [
+     "2026-12",
+     7994
     ]
    ]
   }
