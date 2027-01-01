@@ -1,0 +1,541 @@
+{
+ "date": "2027-01-01",
+ "kind": "corrections",
+ "version": "0.7.68",
+ "title": {
+  "en": "Earlier rows say what was true that day",
+  "zh": "旧日期的记录改回当天的样子"
+ },
+ "about": "We compared 346 timeline rows with the words they were first published with. Where a later event had been written into an earlier day, the row says again what was true that day and the later event has its own row. No stage changes. Not written by the patrol.",
+ "chains": [
+  {
+   "chain": "ethereum",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 28 Dec 2026: A draft to let existing Ethereum accounts take a quantum-resistant key without a new address joined the proposal repository.",
+     "zh": "新增 2026-12-28：让以太坊老账户不换地址就换上抗量子密钥的草案，并入了提案库。"
+    },
+    {
+     "field": "timeline",
+     "en": "8 Dec 2026, 24 Dec 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-12-08、2026-12-24：改回当天的样子，后来的事写在各自的日期下。"
+    },
+    {
+     "field": "data",
+     "en": "What holders can do now gives the Ethereum Foundation's warning about specialist setups; it stood in the row of 8 December.",
+     "zh": "以太坊基金会关于专门设置的提醒，从 12 月 8 日那行挪到「持币人现在能做什么」。"
+    }
+   ]
+  },
+  {
+   "chain": "bnb-chain",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 17 Dec 2026: BNB Chain's demo wallet moved to quantum-resistant ML-DSA-65, the version its next upgrade checks.",
+     "zh": "新增 2026-12-17：BNB Chain 的示例钱包改用抗量子的 ML-DSA-65，和下一次升级验的一致。"
+    },
+    {
+     "field": "timeline",
+     "en": "10 Dec 2026, 14 Dec 2026, 17 Dec 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-12-10、2026-12-14、2026-12-17：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  },
+  {
+   "chain": "solana",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "3 Dec 2026, 14 Dec 2026, 17 Dec 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-12-03、2026-12-14、2026-12-17：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  },
+  {
+   "chain": "tron",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "7 Dec 2026: the release of 17 December is no longer in this row. 2 Jul 2026: no longer gives what we read in December.",
+     "zh": "2026-12-07：不再夹带 12 月 17 日的版本；2026-07-02：不再写 12 月读到的状态。"
+    }
+   ]
+  },
+  {
+   "chain": "dogecoin",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 17 Dec 2026: A Dogecoin draft for checking quantum-resistant signatures added two more schemes, ML-DSA-87 and SHRINCS.",
+     "zh": "新增 2026-12-17：狗狗币验证抗量子签名的草案又加了两种签名：ML-DSA-87 和 SHRINCS。"
+    },
+    {
+     "field": "timeline",
+     "en": "6 Dec 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-12-06：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  },
+  {
+   "chain": "algorand",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 16 Nov 2021: Algorand's developers switched from Dilithium to Falcon, another quantum-resistant signature, in a development branch.",
+     "zh": "新增 2021-11-16：Algorand 的开发者在开发分支里把 Dilithium 换成另一种抗量子签名 Falcon。"
+    },
+    {
+     "field": "timeline",
+     "en": "2 Aug 2021: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2021-08-02：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  },
+  {
+   "chain": "qrl",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 9 Sep 2025: QRL 2.0's code moved to ML-DSA-87, the quantum-resistant signature NIST standardized.",
+     "zh": "新增 2025-09-09：QRL 2.0 的代码改用 NIST 定为标准的抗量子签名 ML-DSA-87。"
+    },
+    {
+     "field": "timeline",
+     "en": "2025 Q1, 23 Dec 2026, 25 Dec 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2025-Q1、2026-12-23、2026-12-25：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  },
+  {
+   "chain": "soqucoin",
+   "short": {
+    "en": "wording of an earlier row; stage unchanged",
+    "zh": "旧记录的说法更正；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "13 Oct 2026: the Chinese now says that the signature is needed to spend the output, as the English does.",
+     "zh": "2026-10-13：中文改成花费时才要签名，和英文一致。"
+    }
+   ]
+  },
+  {
+   "chain": "bitcoin-cash",
+   "short": {
+    "en": "wording of an earlier row; stage unchanged",
+    "zh": "旧记录的说法更正；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The plain-words line for 15 May 2026 no longer says that Quantumroot needs the upgrade: it already worked before, and the upgrade makes it cheaper.",
+     "zh": "2026-05-15 那句大白话不再说 Quantumroot 需要这次升级：以前就能用，升级让它更省。"
+    },
+    {
+     "field": "timeline",
+     "en": "16 Dec 2026: version 1.0.1 and the name of the key-migration CHIP, both of two days later, are no longer in this row.",
+     "zh": "2026-12-16：不再写两天后才有的版本号 1.0.1 和密钥迁移 CHIP 的新名字。"
+    }
+   ]
+  },
+  {
+   "chain": "ethereum-classic",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "3 Dec 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-12-03：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  },
+  {
+   "chain": "dash",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 17 Dec 2026: Dash's release candidate carries the switch for its quantum-resistant upgrade, off on mainnet and testnet.",
+     "zh": "新增 2026-12-17：达世币的候选版带上了抗量子升级的开关，主网和测试网都关着。"
+    },
+    {
+     "field": "timeline",
+     "en": "6 Dec 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-12-06：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  },
+  {
+   "chain": "kaspa",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 26 Dec 2026: Kaspa's quantum-resistant test network got a block explorer and a faucet for test coins.",
+     "zh": "新增 2026-12-26：Kaspa 的抗量子测试网有了区块浏览器和领测试币的水龙头。"
+    },
+    {
+     "field": "timeline",
+     "en": "25 Dec 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-12-25：改回当天的样子，后来的事写在各自的日期下。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 26 Dec 2026.",
+     "zh": "现为 2026-12-26。"
+    }
+   ]
+  },
+  {
+   "chain": "cardano",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 16 Dec 2026: A Cardano draft on quantum-resistant credentials now forces the change only on governance roles.",
+     "zh": "新增 2026-12-16：Cardano 一份抗量子凭证草案改成：只要求治理角色必须换。"
+    },
+    {
+     "field": "timeline",
+     "en": "7 Dec 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-12-07：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  },
+  {
+   "chain": "polkadot",
+   "short": {
+    "en": "wording of an earlier row; stage unchanged",
+    "zh": "旧记录的说法更正；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "15 Dec 2026: the master key is hash-based, as the meeting notes say.",
+     "zh": "2026-12-15：主密钥是基于哈希的，会议记录这么写。"
+    }
+   ]
+  },
+  {
+   "chain": "internet-computer",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "17 Dec 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-12-17：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  },
+  {
+   "chain": "sui",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "12 Dec 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-12-12：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  },
+  {
+   "chain": "hedera",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "10 Apr 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-04-10：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  },
+  {
+   "chain": "bittensor",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 24 Dec 2026: The first quantum-resistant ML-DSA-65 key was attached to an account on Bittensor mainnet.",
+     "zh": "新增 2026-12-24：Bittensor 主网上，第一个抗量子 ML-DSA-65 密钥挂到了账户上。"
+    },
+    {
+     "field": "timeline",
+     "en": "9 Dec 2026, 18 Dec 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-12-09、2026-12-18：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  },
+  {
+   "chain": "polygon",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 28 Dec 2026: Polygon's code for quantum-resistant SLH-DSA signature checks became its own proposal; neither part is merged.",
+     "zh": "新增 2026-12-28：Polygon 的抗量子 SLH-DSA 验签代码单独提成一份；两份都还没合并。"
+    },
+    {
+     "field": "timeline",
+     "en": "26 Oct 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-10-26：改回当天的样子，后来的事写在各自的日期下。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 28 Dec 2026.",
+     "zh": "现为 2026-12-28。"
+    }
+   ]
+  },
+  {
+   "chain": "x-layer",
+   "short": {
+    "en": "wording of an earlier row; stage unchanged",
+    "zh": "旧记录的说法更正；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "23 Dec 2026: put back the block at which both checks switched on, 79,229,500. We read it from the chain's settings again.",
+     "zh": "2026-12-23：补回两项验签打开的区块 79,229,500，已从链上的设置重新读过。"
+    }
+   ]
+  },
+  {
+   "chain": "qorechain",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "12 Dec 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-12-12：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  },
+  {
+   "chain": "aptos",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 16 Dec 2026: Aptos's official Go kit for developers added quantum-resistant SLH-DSA signatures.",
+     "zh": "新增 2026-12-16：Aptos 官方的 Go 开发包加入抗量子签名 SLH-DSA。"
+    },
+    {
+     "field": "timeline",
+     "en": "4 Dec 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-12-04：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  },
+  {
+   "chain": "thorchain",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 31 Dec 2026: THORChain added the commands node operators need to register quantum-resistant ML-DSA-65 keys; off by default.",
+     "zh": "新增 2026-12-31：THORChain 补上节点登记抗量子 ML-DSA-65 密钥的操作命令；默认关闭。"
+    },
+    {
+     "field": "timeline",
+     "en": "23 Dec 2026, 29 Dec 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-12-23、2026-12-29：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  },
+  {
+   "chain": "q-bitx",
+   "short": {
+    "en": "wording of an earlier row; stage unchanged",
+    "zh": "旧记录的说法更正；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "3 May 2026: the Chinese now says witness support, as the English does.",
+     "zh": "2026-05-03：中文改成「见证支持」，和英文一致。"
+    }
+   ]
+  },
+  {
+   "chain": "verona",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "22 Dec 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-12-22：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  },
+  {
+   "chain": "zetaphy",
+   "short": {
+    "en": "wording of an earlier row; stage unchanged",
+    "zh": "旧记录的说法更正；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "The transfer of 29 Nov 2026 is no longer called the first: we have not checked every earlier block.",
+     "zh": "2026-11-29 那笔转账不再写成「首笔」：更早的区块没有逐个查过。"
+    }
+   ]
+  },
+  {
+   "chain": "neural-engine-byte",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "11 Dec 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-12-11：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  },
+  {
+   "chain": "neo",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 31 Dec 2026: Neo's draft on quantum-resistant signatures was resubmitted; it lists Falcon, UOV and SQIsign, no longer ML-DSA-65.",
+     "zh": "新增 2026-12-31：Neo 的抗量子签名草案重新提交：列 Falcon、UOV、SQIsign，不再有 ML-DSA-65。"
+    },
+    {
+     "field": "timeline",
+     "en": "12 Dec 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-12-12：改回当天的样子，后来的事写在各自的日期下。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 31 Dec 2026.",
+     "zh": "现为 2026-12-31。"
+    }
+   ]
+  },
+  {
+   "chain": "midnight",
+   "short": {
+    "en": "wording of an earlier row; stage unchanged",
+    "zh": "旧记录的说法更正；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "18 Nov 2026: the document is a problem statement; the plain-words line no longer reads as if a rule had been adopted.",
+     "zh": "2026-11-18：这是一份问题说明，那句大白话不再像已经定了规则。"
+    }
+   ]
+  },
+  {
+   "chain": "casper",
+   "short": {
+    "en": "wording of an earlier row; stage unchanged",
+    "zh": "旧记录的说法更正；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "12 May 2026: put back the year of the plan, 2027.",
+     "zh": "2026-05-12：补回计划的年份 2027 年。"
+    }
+   ]
+  },
+  {
+   "chain": "waves",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 28 Dec 2026: Waves' JavaScript library for developers can now make quantum-resistant ML-DSA signatures.",
+     "zh": "新增 2026-12-28：Waves 给开发者用的 JavaScript 库能生成抗量子 ML-DSA 签名了。"
+    },
+    {
+     "field": "timeline",
+     "en": "10 Dec 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-12-10：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  }
+ ]
+}

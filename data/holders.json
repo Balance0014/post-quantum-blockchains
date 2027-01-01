@@ -79,8 +79,8 @@
    "zh": "关注 Bogotá 升级确定激活日期，先是 Sepolia 和 Hoodi。核心开发者的目标是 2027 年 Q1 末到 Q2 初，Ethlabs 把 2027 年 H1 定为基础层的目标，日期还没有定。"
   },
   "action": {
-   "en": "There is no post-quantum step to take now. ethereum.org says the aim is that you keep your account and switch how it is secured; the original key also has to be retired. Two changes that let an account retire that key are scheduled for the Bogotá upgrade (EIP-7851, EIP-8151).",
-   "zh": "目前不用做什么。ethereum.org 说，目标是账户不变、只换保护账户的办法，原来的旧密钥也必须停用。已排进 Bogotá 升级的两项改动（EIP-7851、EIP-8151）能让账户停用旧密钥。"
+   "en": "There is no post-quantum step to take now. ethereum.org says the aim is that you keep your account and switch how it is secured; the original key also has to be retired. Two changes that let an account retire that key are scheduled for the Bogotá upgrade (EIP-7851, EIP-8151). Specialist setups available today can lock you out of your account, the Ethereum Foundation warns.",
+   "zh": "目前不用做什么。ethereum.org 说，目标是账户不变、只换保护账户的办法，原来的旧密钥也必须停用。已排进 Bogotá 升级的两项改动（EIP-7851、EIP-8151）能让账户停用旧密钥。以太坊基金会提醒，现在那些专门的设置可能把自己锁在账户外面。"
   },
   "stage": 3,
   "answer": {

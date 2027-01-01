@@ -4,8 +4,8 @@
   "algorand": {
    "stage": 4,
    "newest": "2026-12-24",
-   "steps": 14,
-   "checked": "2026-12-26",
+   "steps": 15,
+   "checked": "2027-01-01",
    "rows": [
     {
      "said": {
@@ -45,8 +45,8 @@
   "bnb-chain": {
    "stage": 2,
    "newest": "2026-12-30",
-   "steps": 15,
-   "checked": "2026-12-31",
+   "steps": 16,
+   "checked": "2027-01-01",
    "rows": [
     {
      "said": {
@@ -119,7 +119,7 @@
   "ethereum": {
    "stage": 3,
    "newest": "2026-12-31",
-   "steps": 37,
+   "steps": 38,
    "checked": "2027-01-01",
    "rows": [
     {
@@ -334,8 +334,8 @@
   "aptos": {
    "stage": 4,
    "newest": "2026-12-29",
-   "steps": 15,
-   "checked": "2026-12-31",
+   "steps": 16,
+   "checked": "2027-01-01",
    "rows": [
     {
      "said": {
@@ -346,8 +346,8 @@
      },
      "found": {
       "k": "ok",
-      "zh": "12 月 21 日主网打开了；第一笔这样的交易，我们还没找到。",
-      "en": "On since 21 December. We have found no such transaction yet.",
+      "zh": "12 月 21 日主网打开；到 31 日有 4 个账户用过。",
+      "en": "On since 21 December; four accounts had signed with it by 31 December.",
       "url": "https://archive.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features?ledger_version=8596849777"
      }
     },
@@ -410,8 +410,8 @@
   "dash": {
    "stage": 1,
    "newest": "2026-12-28",
-   "steps": 15,
-   "checked": "2026-12-29",
+   "steps": 16,
+   "checked": "2027-01-01",
    "rows": [
     {
      "said": {
@@ -497,8 +497,8 @@
   },
   "polygon": {
    "stage": 1,
-   "newest": "2026-12-03",
-   "steps": 3,
+   "newest": "2026-12-28",
+   "steps": 4,
    "checked": "2027-01-01",
    "rows": [
     {
