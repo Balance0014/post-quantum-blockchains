@@ -67,7 +67,7 @@ test('The chart of first usable dates on /milestones/ names the chains it cannot
   // 0.7.38: names that found no room were left out with their marks: seven of the eleven chains before this year could not be told. Each mark is seen, on its own, inside the chart, over its own dot
   await page.locator('#fig-since .cum').scrollIntoViewIfNeeded();
   const m = () => page.locator('#fig-since .plot').evaluate((p) => {
-    const box = p.getBoundingClientRect(), y = String(new Date(window.PQ.checked).getUTCFullYear()), old = window.PQ.chains.filter((c) => c.stage >= 4 && c.since && c.since.date.slice(0, 4) < y).map((c) => c.id).sort();
+    const box = p.getBoundingClientRect(), y = window.PQ.chains.filter((c) => c.stage >= 4 && c.since).map((c) => c.since.date.slice(0, 4)).sort().pop(), old = window.PQ.chains.filter((c) => c.stage >= 4 && c.since && c.since.date.slice(0, 4) < y).map((c) => c.id).sort();
     const at = [...p.querySelectorAll('.sl')].map((e) => { const i = e.querySelector('.cic'), r = i.getBoundingClientRect(), n = e.getBoundingClientRect(), card = JSON.parse(e.dataset.card).ci, dot = p.querySelector(`.pt[href*="/chains/${card}/"]`).getBoundingClientRect();
       return { id: card, seen: r.width >= 12 && getComputedStyle(e).visibility === 'visible' && n.left >= box.left - 8 && n.right <= box.right + 1 && n.top >= box.top - 1, over: n.bottom <= dot.top + 6 && n.left <= dot.right && n.right >= dot.left, r: [r.left, r.top, r.right, r.bottom] }; });
     const hit = at.flatMap((a, i) => at.slice(i + 1).filter((b) => Math.min(a.r[2], b.r[2]) - Math.max(a.r[0], b.r[0]) > 1 && Math.min(a.r[3], b.r[3]) - Math.max(a.r[1], b.r[1]) > 1).map((b) => `${a.id}/${b.id}`));
@@ -75,7 +75,7 @@ test('The chart of first usable dates on /milestones/ names the chains it cannot
   });
   for (const w of phone ? [360, 390] : [1440, 1200]) {
     await page.setViewportSize({ width: w, height: 900 });
-    await expect.poll(async () => { const r = await m(); return [r.ids.join() === r.old.join() && r.old.length > 5, ...r.bad, ...r.hit]; }, `${w} px: a mark for every chain before this year`).toEqual([true]);
+    await expect.poll(async () => { const r = await m(); return [r.ids.join() === r.old.join() && r.old.length > 5, ...r.bad, ...r.hit]; }, `${w} px: a mark for every chain before the year of the newest launch`).toEqual([true]);
   }
   // both halves say what they are, in the page's own numbers, side by side at the same height with one ground line; under each other on a phone
   const h = page.locator('#fig-since .cum-h');

@@ -4959,7 +4959,7 @@ const METHOD = {
     charts: [
       "Every chart on the home page is drawn from the same data as the table, when the site is built. Nothing in them is typed by hand.",
       `Stages of the chains in the CoinGecko top ${D.top_n} that need upgrading: the coins in that list with a network of their own, counted by stage. The count for post-quantum native chains is shown separately below the chart.`,
-      "Post-quantum mainnet launches over time: a step line of the chains at stage 4 or 5 with a sourced start date, one step per chain on that day, from the start of the first year with a dated chain to the check date; the axis is not broken. Steps before the current year are named; the rest show their name on hover.",
+      "Post-quantum mainnet launches over time: a step line of the chains at stage 4 or 5 with a sourced start date, one step per chain on that day, from the start of the first year with a dated chain to the check date; the axis is not broken. Steps before the year of the newest launch are named; the rest show their name on hover.",
       "Algorithm map: every chain at stage 2 or higher that names a signature family, in the row of each family it uses or proposes, colored by its standard status.",
       "How long post-quantum signatures have run on mainnet: one bar per dated chain, from its start date to the check date, on the same time axis.",
       "Milestones over time: dated proposal, testnet and mainnet milestones (primary sources and projects' own claims), counted by year for all years, by month for the last two years, or by week for the last three months. Empty periods keep their place. Entries that record our own checks, and entries dated only to a quarter, are left out.",
@@ -5042,7 +5042,7 @@ const METHOD = {
     charts: [
       "首页的每张图和表格用同一份数据，在构建网站时生成，没有手写的数字。",
       `CoinGecko 前 ${D.top_n} 里需要升级的链阶段分布：其中有自己网络的币，按阶段计数；原生抗量子链在图下另计。`,
-      "抗量子主网上线时间线：阶段 4、5 中有带出处起始日期的链画成阶梯线，每条链在那一天上一级；横轴从第一条链所在年份的年初到核对日，不截断。今年以前的台阶标出链名，其余悬停可见。",
+      "抗量子主网上线时间线：阶段 4、5 中有带出处起始日期的链画成阶梯线，每条链在那一天上一级；横轴从第一条链所在年份的年初到核对日，不截断。最近有链上线的那一年，它以前的台阶标出链名，其余悬停可见。",
       "算法版图：阶段 2 及以上、写明了签名家族的每条链，放进它所用或提议的每个家族那一行，颜色表示标准状态。",
       "抗量子签名在主网上运行了多久：每条有日期的链一根条，从起始日期到核对日，和上一张图用同一条时间轴。",
       "里程碑数量：带日期的提案、测试网和主网进展（原始出处和项目自述），可按年看全部年份、按月看近两年，或按周看近三个月。没有进展的时段也留着位置。我们自己的核查记录和只精确到季度的条目不计入。",
