@@ -10,6 +10,7 @@ What projects published on 30 and 31 December. No chain's stage changes.
 - Ethereum: the Ethereum Foundation tells validators without a withdrawal address to set one before the Izar upgrade. The second Hegotá developer network runs the larger leanSPHINCS set; the page had said that no network did.
 - Tezos: Vienna B went to the exploration vote, which ends on 14 January. Vienna A dropped out.
 - TRON: draft TIP-972 on wallet keys and draft TIP-971 on the block size.
+- QRL: the development branch of the QRL 2.0 execution node no longer has secp256k1. THORChain: a vault contract that could ask for ML-DSA-65 signatures later is merged, not in use. Waves: the developer library can sign with ML-DSA; mainnet does not accept it yet.
 - The launch chart counts the year of the newest launch, so a new year with no launch yet does not read as zero.
 - Aere Network: a first outside mainnet node offers public reads. Quantaureum: the fix for shared wallets is released; we could not confirm that mainnet runs it. Neural Engine Byte: the desktop wallet can upgrade an address too.
 
