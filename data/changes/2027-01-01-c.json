@@ -1,0 +1,415 @@
+{
+ "date": "2027-01-01",
+ "kind": "corrections",
+ "version": "0.7.68",
+ "title": {
+  "en": "Earlier rows say what was true that day",
+  "zh": "旧日期的记录改回当天的样子"
+ },
+ "about": "We read the 42 timeline rows that name a later date. Where a later event had been written into an earlier day, the row says again what was true that day and the later event has its own row. No stage changes. Not written by the patrol.",
+ "chains": [
+  {
+   "chain": "ethereum",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 22 Dec 2026: Ethereum's go-ethereum client updated its quantum-resistant leanSPHINCS code to the draft's new parameters; it is not switched on.",
+     "zh": "新增 2026-12-22：以太坊客户端 go-ethereum 把抗量子 leanSPHINCS 代码改成草案的新参数；尚未启用。"
+    },
+    {
+     "field": "timeline",
+     "en": "14 Dec 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-12-14：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  },
+  {
+   "chain": "bnb-chain",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 14 Aug 2026: BNB Chain's developers proposed quantum-resistant key exchange for links between nodes; signatures there stay as they are.",
+     "zh": "新增 2026-08-14：BNB Chain 开发者提议给节点之间的连接加抗量子密钥交换；连接用的签名不变。"
+    },
+    {
+     "field": "timeline",
+     "en": "11 Aug 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-08-11：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  },
+  {
+   "chain": "solana",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 24 Dec 2026: Solana's two validator clients are adding quantum-resistant key exchange to validators' connections; holders' signatures do not change.",
+     "zh": "新增 2026-12-24：Solana 的两个验证者客户端正给验证者的连接加抗量子密钥交换；持币人的签名不变。"
+    },
+    {
+     "field": "timeline",
+     "en": "1 Feb 2026, 22 Dec 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-02-01、2026-12-22：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  },
+  {
+   "chain": "tron",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 21 Dec 2026: TRON got draft code for a switch that, if voted on, would stop ECDSA signatures once quantum-resistant ones are in use; not merged.",
+     "zh": "新增 2026-12-21：波场有了一份开关代码：抗量子签名用起来之后，投票通过就全网停用 ECDSA 签名；还没合并。"
+    },
+    {
+     "field": "timeline",
+     "en": "18 Dec 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-12-18：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  },
+  {
+   "chain": "monero",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "10 Dec 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-12-10：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  },
+  {
+   "chain": "starknet",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 8 Jul 2026: Starknet made the first change of its quantum-resistance roadmap on mainnet: a hash that rests on elliptic curves was replaced.",
+     "zh": "新增 2026-07-08：Starknet 抗量子路线图的第一项改动上了主网：换掉一处靠椭圆曲线的哈希。"
+    },
+    {
+     "field": "timeline",
+     "en": "30 Jun 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-06-30：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  },
+  {
+   "chain": "algorand",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 19 Aug 2026: Algorand's TestNet allowed native quantum-resistant Falcon accounts.",
+     "zh": "新增 2026-08-19：Algorand 的测试网 TestNet 开始支持原生抗量子 Falcon 账户。"
+    },
+    {
+     "field": "timeline",
+     "en": "25 Sep 2025, 8 Aug 2026, 12 Aug 2026, 20 Aug 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2025-09-25、2026-08-08、2026-08-12、2026-08-20：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  },
+  {
+   "chain": "qrl",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "14 Dec 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-12-14：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  },
+  {
+   "chain": "kaspa",
+   "short": {
+    "en": "wording of an earlier row; stage unchanged",
+    "zh": "旧记录的说法更正；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "26 Dec 2026: no longer says that the explorer and the faucet first appeared that day; we could not check the day.",
+     "zh": "2026-12-26：不再说浏览器和水龙头是当天才有的，这一天没核到。"
+    }
+   ]
+  },
+  {
+   "chain": "near",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 7 Dec 2026: NEAR's standard for quantum-resistant ML-DSA-65 transaction signatures became final (NEP-645).",
+     "zh": "新增 2026-12-07：NEAR 的抗量子 ML-DSA-65 交易签名标准（NEP-645）成为终稿。"
+    },
+    {
+     "field": "timeline",
+     "en": "21 Jul 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-07-21：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  },
+  {
+   "chain": "cosmos",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 13 Oct 2026: Cosmos submitted code for deriving quantum-resistant ML-DSA-65 keys from a seed phrase; not merged.",
+     "zh": "新增 2026-10-13：Cosmos 提交了从助记词推导抗量子 ML-DSA-65 密钥的代码；尚未合并。"
+    },
+    {
+     "field": "timeline",
+     "en": "10 Oct 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-10-10：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  },
+  {
+   "chain": "stellar",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 7 Oct 2026: Stellar accepted the standard for contracts to verify quantum-resistant ML-DSA signatures.",
+     "zh": "新增 2026-10-07：Stellar 采纳了让合约验证抗量子 ML-DSA 签名的标准。"
+    },
+    {
+     "field": "timeline",
+     "en": "24 Jul 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-07-24：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  },
+  {
+   "chain": "xdc-network",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 28 Jul 2025: XDC developers extended their unmerged prototype of quantum-resistant Falcon signatures from blocks to votes.",
+     "zh": "新增 2025-07-28：XDC 开发者把抗量子 Falcon 签名的原型从区块扩到投票；未合并。"
+    },
+    {
+     "field": "timeline",
+     "en": "5 Jul 2025: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2025-07-05：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  },
+  {
+   "chain": "aere-network",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 14 Aug 2026: Aere Network's anchor certificates now need at least 3 quantum-resistant Falcon-512 seals.",
+     "zh": "新增 2026-08-14：Aere Network 的锚定证书从此至少要 3 个抗量子 Falcon-512 封印。"
+    },
+    {
+     "field": "timeline",
+     "en": "9 Aug 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-08-09：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  },
+  {
+   "chain": "qorechain",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 20 Dec 2026: On QoreChain's testnet, a vault was recovered with its quantum-resistant backup key.",
+     "zh": "新增 2026-12-20：QoreChain 测试网上，有保险库用抗量子的备用密钥取回了币。"
+    },
+    {
+     "field": "timeline",
+     "en": "11 Dec 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-12-11：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  },
+  {
+   "chain": "celestia",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 21 Dec 2026: Celestia merged code that checks certificates signed with quantum-resistant ML-DSA-65 validator keys; not released.",
+     "zh": "新增 2026-12-21：Celestia 合并了代码：能验证用抗量子 ML-DSA-65 验证者密钥签的证书；尚未发布。"
+    },
+    {
+     "field": "timeline",
+     "en": "14 Dec 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-12-14：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  },
+  {
+   "chain": "bitcoin-sv",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 16 Dec 2026: The BSV Association merged a wallet vault that also needs a quantum-resistant signature; off by default.",
+     "zh": "新增 2026-12-16：BSV 协会的钱包代码合并了一个保险库，花费时还要一个抗量子签名；默认关闭。"
+    },
+    {
+     "field": "timeline",
+     "en": "15 Dec 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-12-15：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  },
+  {
+   "chain": "neo",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 22 Dec 2026: Neo released software that can verify quantum-resistant signatures for contracts; not switched on.",
+     "zh": "新增 2026-12-22：Neo 发布了能供合约验证抗量子签名的软件；尚未启用。"
+    },
+    {
+     "field": "timeline",
+     "en": "18 Dec 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-12-18：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  },
+  {
+   "chain": "zano",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 30 Dec 2026: Zano's testnet carried its first payment signed only with quantum-resistant SLH-DSA; mainnet cannot do this yet.",
+     "zh": "新增 2026-12-30：Zano 测试网有了第一笔只用抗量子 SLH-DSA 签名的付款；主网还不能。"
+    },
+    {
+     "field": "timeline",
+     "en": "29 Dec 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-12-29：改回当天的样子，后来的事写在各自的日期下。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 30 Dec 2026.",
+     "zh": "现为 2026-12-30。"
+    }
+   ]
+  },
+  {
+   "chain": "syscoin",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 17 Jun 2026: Syscoin's Pali wallet got quantum-resistant SLH-DSA approval for smart accounts; not on mainnet.",
+     "zh": "新增 2026-06-17：Syscoin 的 Pali 钱包能用抗量子的 SLH-DSA 批准智能账户的操作；主网没有。"
+    },
+    {
+     "field": "timeline",
+     "en": "15 Jun 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-06-15：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  },
+  {
+   "chain": "nexa",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 2 Feb 2023: Nexa added a Falcon quantum-resistant signature library to its node code.",
+     "zh": "新增 2023-02-02：Nexa 在节点代码中加入 Falcon 抗量子签名库。"
+    },
+    {
+     "field": "timeline",
+     "en": "2 Jan 2023: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2023-01-02：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  },
+  {
+   "chain": "waves",
+   "short": {
+    "en": "earlier rows say what was true that day; stage unchanged",
+    "zh": "旧记录改回当天的样子；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "28 Dec 2026: says again what was true that day; later steps are in rows of their own.",
+     "zh": "2026-12-28：改回当天的样子，后来的事写在各自的日期下。"
+    }
+   ]
+  }
+ ]
+}

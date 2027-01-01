@@ -984,7 +984,8 @@
    "now": {
     "date": "2026-07-24",
     "en": "CAP-0087, ML-DSA checks for contracts, was merged as a draft. Since protocol version 30, contracts on mainnet can use them.",
-    "zh": "供合约用的 ML-DSA 验签提案 CAP-0087 以草案合并。协议版本 30 实施后，主网合约可以验证 ML-DSA 签名。"
+    "zh": "供合约用的 ML-DSA 验签提案 CAP-0087 以草案合并。协议版本 30 实施后，主网合约可以验证 ML-DSA 签名。",
+    "url": "https://github.com/stellar/stellar-protocol/commit/f50302c9e67e0f51002742f900830f231d6c9f11"
    },
    "need": {
     "zh": "给普通账户（G 开头）加抗量子签名者的提案（CAP）",

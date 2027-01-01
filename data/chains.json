@@ -1524,15 +1524,14 @@
      "date": "2026-12-14",
      "type": "code",
      "grade": "primary",
-     "name": "go-ethereum merged leanSPHINCS key generation, signing and verification (pull request #36137), the scheme EIP-8141 uses; pull request #36489 moved it to the EIP's 160-bit parameters on 22 December.",
-     "zh": "go-ethereum 合入 leanSPHINCS 的密钥生成、签名和验签代码（PR #36137），即 EIP-8141 采用的算法；12 月 22 日的 PR #36489 改用该 EIP 的 160 位参数。",
+     "name": "go-ethereum merged leanSPHINCS key generation, signing and verification (pull request #36137), the scheme EIP-8141 uses.",
+     "zh": "go-ethereum 合入 leanSPHINCS 的密钥生成、签名和验签代码（PR #36137），即 EIP-8141 采用的算法。",
      "status": {
-      "en": "In release v1.17.12; not active on Sepolia, Hoodi or mainnet",
-      "zh": "已随 v1.17.12 发布；Sepolia、Hoodi 和主网都没有启用"
+      "en": "In release v1.17.12 since 23 December; not active on Sepolia, Hoodi or mainnet",
+      "zh": "12 月 23 日随 v1.17.12 发布；Sepolia、Hoodi 和主网都没有启用"
      },
      "source_url": "https://github.com/ethereum/go-ethereum/pull/36137",
      "extra_sources": [
-      "https://github.com/ethereum/go-ethereum/pull/36489",
       "https://github.com/ethereum/go-ethereum/releases/tag/v1.17.12"
      ],
      "news": {
@@ -1732,6 +1731,28 @@
       "en": "Aragon, a third party, made its quantum-resistant multisig available to teams on Ethereum; Ethereum itself is unchanged.",
       "zh": "第三方 Aragon 在以太坊上线供团队使用的抗量子多签；以太坊本身没有变。"
      }
+    },
+    {
+     "date": "2026-12-22",
+     "type": "code",
+     "grade": "primary",
+     "name": "go-ethereum moves its leanSPHINCS code to the 160-bit parameters that draft EIP-8141 now uses (pull request #36489).",
+     "zh": "go-ethereum 的 leanSPHINCS 代码改用 EIP-8141 草案现在采用的 160 位参数（PR #36489）。",
+     "status": {
+      "en": "In release v1.17.12 since 23 December; not active on Sepolia, Hoodi or mainnet",
+      "zh": "12 月 23 日随 v1.17.12 发布；Sepolia、Hoodi 和主网都没有启用"
+     },
+     "source_url": "https://github.com/ethereum/go-ethereum/pull/36489",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Ethereum's go-ethereum client updated its quantum-resistant leanSPHINCS code to the draft's new parameters; it is not switched on.",
+      "zh": "以太坊客户端 go-ethereum 把抗量子 leanSPHINCS 代码改成草案的新参数；尚未启用。"
+     },
+     "extra_sources": [
+      "https://github.com/ethereum/go-ethereum/releases/tag/v1.17.12"
+     ]
     },
     {
      "date": "2026-12-23",
@@ -2728,21 +2749,37 @@
      "date": "2026-08-11",
      "type": "proposal",
      "grade": "primary",
-     "name": "BEP-707, a migration roadmap for all of BNB Chain, opened as a pull request. BEP-708, a hybrid post-quantum key exchange for links between BSC nodes, followed on 14 August.",
-     "zh": "BEP-707（整个 BNB Chain 的迁移路线图）以 PR 形式提出；8 月 14 日又提出 BEP-708，为 BSC 节点之间的连接加入混合抗量子密钥交换。",
+     "name": "BEP-707, a migration roadmap for all of BNB Chain, opened as a pull request.",
+     "zh": "BEP-707（整个 BNB Chain 的迁移路线图）以 PR 形式提出。",
      "status": {
-      "en": "Open pull requests, not merged",
-      "zh": "PR 均未合并"
+      "en": "Open pull request, not merged",
+      "zh": "PR 未合并"
      },
      "source_url": "https://github.com/bnb-chain/BEPs/pull/707",
      "verified": true,
-     "extra_sources": [
-      "https://github.com/bnb-chain/BEPs/pull/708"
-     ],
      "pq": "core",
      "news": {
-      "en": "BNB Chain opened its first quantum-resistance roadmap and a proposal for quantum-resistant links between nodes.",
-      "zh": "BNB Chain 提出第一份抗量子路线图，以及让节点间连接抗量子的提案。"
+      "en": "BNB Chain proposed a roadmap for moving to quantum-resistant signatures.",
+      "zh": "BNB Chain 提出换用抗量子签名的路线图。"
+     }
+    },
+    {
+     "date": "2026-08-14",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "BEP-708, a hybrid post-quantum key exchange for the links between BSC nodes, is opened as a pull request.",
+     "zh": "BEP-708 以 PR 形式提出：为 BSC 节点之间的连接加入混合抗量子密钥交换。",
+     "status": {
+      "en": "Open pull request, not merged",
+      "zh": "PR 未合并"
+     },
+     "source_url": "https://github.com/bnb-chain/BEPs/pull/708",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "BNB Chain's developers proposed quantum-resistant key exchange for links between nodes; signatures there stay as they are.",
+      "zh": "BNB Chain 开发者提议给节点之间的连接加抗量子密钥交换；连接用的签名不变。"
      }
     },
     {
@@ -4166,19 +4203,19 @@
      "date": "2026-02-01",
      "type": "proposal",
      "grade": "primary",
-     "name": "SIMD-0461 is opened: a built-in function (syscall) with which Solana contracts could check Falcon-512 signatures; account signatures would stay Ed25519. On 17 June its author closed it, to be reopened when there is more demand: a contract can already do the check on its own.",
-     "zh": "SIMD-0461 提出：加一个内置函数（syscall），让 Solana 合约能验证 Falcon-512 签名；账户签名仍是 Ed25519。6 月 17 日作者把它关掉，说需求多了再开，因为合约自己已经能做这种验证。",
+     "name": "SIMD-0461 is opened: a precompile, a built-in check, with which Solana contracts could check Falcon-512 signatures; account signatures would stay Ed25519.",
+     "zh": "SIMD-0461 提出：加一个预编译（precompile），让 Solana 合约能验证 Falcon-512 签名；账户签名仍是 Ed25519。",
      "status": {
-      "en": "Proposal; its author closed it on 17 June 2026, not merged",
-      "zh": "提案；作者 2026-06-17 关闭，未合并"
+      "en": "Proposal; changed to a syscall on 6 February; its author closed it on 17 June 2026, not merged",
+      "zh": "提案；2 月 6 日改为 syscall；作者 2026-06-17 关闭，未合并"
      },
      "source_url": "https://github.com/solana-foundation/solana-improvement-documents/pull/461",
      "verified": true,
      "progress": false,
      "pq": "core",
      "news": {
-      "en": "A Solana proposal would let contracts check quantum-resistant Falcon-512 signatures more cheaply (SIMD-0461); its author later closed it.",
-      "zh": "Solana 提案 SIMD-0461：让合约能更省地验证抗量子签名 Falcon-512；作者后来把它关掉。"
+      "en": "A Solana proposal would let contracts check quantum-resistant Falcon-512 signatures more cheaply (SIMD-0461).",
+      "zh": "Solana 提案 SIMD-0461：让合约能更省地验证抗量子签名 Falcon-512。"
      }
     },
     {
@@ -4353,22 +4390,18 @@
      "date": "2026-12-22",
      "type": "code",
      "grade": "primary",
-     "name": "Firedancer merges X25519MLKEM768, a hybrid key exchange, for its HTTPS and failover connections. Solana's changelog of 24 December says Agave and Firedancer are adding it to the connections validators vote over; Agave's change is a draft. It does not change how holders sign.",
-     "zh": "Firedancer 合并混合密钥交换 X25519MLKEM768，先用在 HTTPS 和主备切换的连接上。Solana 12 月 24 日的更新日志说，Agave 和 Firedancer 正把它加到验证者投票用的连接里；Agave 的改动还是草稿。它不改变持币人的签名方式。",
+     "name": "Firedancer merges X25519MLKEM768, a hybrid key exchange, for its HTTPS and failover connections. It does not change how holders sign.",
+     "zh": "Firedancer 合并混合密钥交换 X25519MLKEM768，先用在 HTTPS 和主备切换的连接上。它不改变持币人的签名方式。",
      "status": {
-      "en": "Merged in Firedancer; draft in Agave",
-      "zh": "Firedancer 已合并；Agave 是草稿"
+      "en": "Merged in Firedancer",
+      "zh": "Firedancer 已合并"
      },
      "source_url": "https://github.com/firedancer-io/firedancer/pull/13189",
-     "extra_sources": [
-      "https://github.com/anza-xyz/agave/pull/17671",
-      "https://github.com/solana-foundation/solana-com/blob/main/apps/media/content/posts/solana-changelog-december-24-2026.mdx"
-     ],
      "verified": true,
      "pq": "core",
      "news": {
-      "en": "Solana's two validator clients are adding quantum-resistant key exchange to node connections; holders' signatures do not change.",
-      "zh": "Solana 的两个验证者客户端正给节点连接加抗量子密钥交换；持币人的签名不变。"
+      "en": "Solana's Firedancer client added quantum-resistant key exchange to some of its connections; holders' signatures do not change.",
+      "zh": "Solana 的 Firedancer 客户端给一部分连接加上抗量子密钥交换；持币人的签名不变。"
      }
     },
     {
@@ -4426,6 +4459,28 @@
       "en": "A draft proposal would let Solana transactions grow to 12 KiB, to make room for quantum-resistant signatures.",
       "zh": "一份草案提议把 Solana 的交易上限提到 12 KiB，给抗量子签名腾地方。"
      }
+    },
+    {
+     "date": "2026-12-24",
+     "type": "code",
+     "grade": "official",
+     "name": "Solana's changelog says Agave and Firedancer are adding the hybrid key exchange X25519MLKEM768 to the connections validators vote over. Agave's change is a draft.",
+     "zh": "Solana 的更新日志说，Agave 和 Firedancer 正把混合密钥交换 X25519MLKEM768 加到验证者投票用的连接里；Agave 的改动还是草稿。",
+     "status": {
+      "en": "In development; draft in Agave",
+      "zh": "开发中；Agave 是草稿"
+     },
+     "source_url": "https://github.com/solana-foundation/solana-com/blob/main/apps/media/content/posts/solana-changelog-december-24-2026.mdx",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Solana's two validator clients are adding quantum-resistant key exchange to validators' connections; holders' signatures do not change.",
+      "zh": "Solana 的两个验证者客户端正给验证者的连接加抗量子密钥交换；持币人的签名不变。"
+     },
+     "extra_sources": [
+      "https://github.com/anza-xyz/agave/pull/17671"
+     ]
     },
     {
      "date": "2026-12-24",
@@ -5043,22 +5098,38 @@
      "date": "2026-12-18",
      "type": "proposal",
      "grade": "primary",
-     "name": "A core developer opens TIP discussion #958 on limiting ECDSA checks inside contracts for accounts that have moved to post-quantum keys. On 21 December the TIP-899 author submits a governance switch, off unless voted on, that would forbid ECDSA signatures (nile-testnet #105).",
-     "zh": "一位核心开发者发起 TIP 讨论 #958：账户换成抗量子密钥之后，限制合约里的 ECDSA 验签。12 月 21 日，TIP-899 作者提交了禁用 ECDSA 签名的治理开关代码（nile-testnet #105），要投票才会打开。",
+     "name": "A core developer opens TIP discussion #958 on limiting ECDSA checks inside contracts for accounts that have moved to post-quantum keys.",
+     "zh": "一位核心开发者发起 TIP 讨论 #958：账户换成抗量子密钥之后，限制合约里的 ECDSA 验签。",
      "status": {
-      "en": "Discussion and open code; nothing merged",
-      "zh": "讨论和未合并的代码"
+      "en": "Discussion",
+      "zh": "讨论中"
      },
      "source_url": "https://github.com/tronprotocol/tips/issues/958",
      "verified": true,
      "pq": "core",
      "news": {
-      "en": "TRON developers are discussing how to retire ECDSA signatures once accounts use quantum-resistant keys; nothing is merged.",
-      "zh": "波场开发者在讨论账户换用抗量子密钥之后怎样停用 ECDSA 签名；还没有合并。"
+      "en": "TRON developers are discussing how to limit ECDSA in contracts once accounts use quantum-resistant keys.",
+      "zh": "波场开发者在讨论：账户换用抗量子密钥之后，怎样限制合约里的 ECDSA 验签。"
+     }
+    },
+    {
+     "date": "2026-12-21",
+     "type": "code",
+     "grade": "primary",
+     "name": "The author of TIP-899 submits code for a governance switch that would forbid ECDSA signatures (nile-testnet #105). It stays off unless voted on.",
+     "zh": "TIP-899 作者提交禁用 ECDSA 签名的治理开关代码（nile-testnet #105），要投票才会打开。",
+     "status": {
+      "en": "Open; not merged",
+      "zh": "未合并"
      },
-     "extra_sources": [
-      "https://github.com/tron-nile-testnet/nile-testnet/pull/105"
-     ]
+     "source_url": "https://github.com/tron-nile-testnet/nile-testnet/pull/105",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "TRON got draft code for a switch that, if voted on, would stop ECDSA signatures once quantum-resistant ones are in use; not merged.",
+      "zh": "波场有了一份开关代码：抗量子签名用起来之后，投票通过就全网停用 ECDSA 签名；还没合并。"
+     }
     },
     {
      "date": "2026-12-22",
@@ -7426,11 +7497,11 @@
      "date": "2026-12-10",
      "type": "proposal",
      "grade": "primary",
-     "name": "Pull request #11855 would stop creating legacy 25-word seeds and warn people who restore one. On 11 December the author moved it back to draft.",
-     "zh": "PR #11855 停止生成旧式 25 词助记词，有人恢复旧助记词时给出提醒。12 月 11 日作者把它退回草稿。",
+     "name": "Pull request #11855 would stop creating legacy 25-word seeds and warn people who restore one.",
+     "zh": "PR #11855 停止生成旧式 25 词助记词，有人恢复旧助记词时给出提醒。",
      "status": {
-      "en": "Draft pull request; not merged",
-      "zh": "草稿 PR；未合并"
+      "en": "Open; moved back to draft on 11 December; not merged",
+      "zh": "未合并；12 月 11 日退回草稿"
      },
      "source_url": "https://github.com/monero-project/monero/pull/11855",
      "verified": true,
@@ -8000,8 +8071,8 @@
      "date": "2026-06-30",
      "type": "research",
      "grade": "primary",
-     "name": "StarkWare publishes a post-quantum roadmap for Starknet in three phases: first new activity, by replacing the hash function that rests on elliptic curves; then older contracts; then the parts that wait for Ethereum. The first change went live on mainnet on 8 July (v0.14.3).",
-     "zh": "StarkWare 公布 Starknet 的抗量子路线图，分三步：先是新的活动，换掉靠椭圆曲线的哈希函数；再是旧合约；最后是要等以太坊的部分。第一项改动 7 月 8 日随 v0.14.3 上了主网。",
+     "name": "StarkWare publishes a post-quantum roadmap for Starknet in three phases: first new activity, by replacing the hash function that rests on elliptic curves; then older contracts; then the parts that wait for Ethereum.",
+     "zh": "StarkWare 公布 Starknet 的抗量子路线图，分三步：先是新的活动，换掉靠椭圆曲线的哈希函数；再是旧合约；最后是要等以太坊的部分。",
      "status": {
       "en": "Plan; dates are targets",
       "zh": "计划；日期只是目标"
@@ -8014,6 +8085,28 @@
       "en": "StarkWare published a three-phase roadmap for making Starknet quantum-resistant.",
       "zh": "StarkWare 公布 Starknet 的抗量子路线图，分三步走。"
      }
+    },
+    {
+     "date": "2026-07-08",
+     "type": "mainnet",
+     "grade": "primary",
+     "name": "Starknet v0.14.3 is live on mainnet from block 11,591,001 (08:47 UTC). The hashes of its OS program and configuration move from Pedersen, which rests on elliptic curves, to BLAKE2s. Accounts do not change.",
+     "zh": "Starknet v0.14.3 从第 11,591,001 个区块（08:47 UTC）起在主网运行：系统程序和配置的哈希，从靠椭圆曲线的 Pedersen 换成 BLAKE2s。账户不变。",
+     "status": {
+      "en": "Live on mainnet; not a signature change",
+      "zh": "主网已启用；不涉及签名"
+     },
+     "source_url": "https://voyager.online/block/11591001",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Starknet made the first change of its quantum-resistance roadmap on mainnet: a hash that rests on elliptic curves was replaced.",
+      "zh": "Starknet 抗量子路线图的第一项改动上了主网：换掉一处靠椭圆曲线的哈希。"
+     },
+     "extra_sources": [
+      "https://starkware.co/blog/is-starknet-post-quantum-secure/"
+     ]
     },
     {
      "date": "2026-07-22",
@@ -8861,11 +8954,11 @@
      "date": "2025-09-25",
      "type": "mainnet",
      "grade": "primary",
-     "name": "The Algorand Foundation's team makes the first Falcon-signed payment on mainnet, 0.1 ALGO in block 54,015,837, from a contract account that checks a Falcon-1024 signature. The Foundation announced it on 3 November 2025. Native Falcon accounts came in August 2026.",
-     "zh": "Algorand 基金会团队在主网做出第一笔用 Falcon 签名的付款：0.1 ALGO，第 54,015,837 个区块，从一个验证 Falcon-1024 签名的合约账户付出。基金会 2025-11-03 公布。原生的 Falcon 账户 2026 年 8 月才有。",
+     "name": "The Algorand Foundation's team makes the first Falcon-signed payment on mainnet, 0.1 ALGO in block 54,015,837, from a contract account that checks a Falcon-1024 signature. The Foundation announced it on 3 November 2025.",
+     "zh": "Algorand 基金会团队在主网做出第一笔用 Falcon 签名的付款：0.1 ALGO，第 54,015,837 个区块，从一个验证 Falcon-1024 签名的合约账户付出。基金会 2025-11-03 公布。",
      "status": {
-      "en": "Mainnet; a contract account, not yet the native account type",
-      "zh": "主网；用的是合约账户，还不是原生账户"
+      "en": "Mainnet; a contract account (native Falcon accounts since 22 August 2026)",
+      "zh": "主网；用的是合约账户（原生 Falcon 账户 2026-08-22 起才有）"
      },
      "source_url": "https://lora.algokit.io/mainnet/transaction/7LLFUXNQUPYVWLJK3AVFPUM3BBTF3IQ2URIHHXYM7KOZNSL2CDXQ",
      "extra_sources": [
@@ -8902,16 +8995,13 @@
      "date": "2026-08-08",
      "type": "testnet",
      "grade": "primary",
-     "name": "BetaNet, Algorand's public network for trying upgrades, moves to consensus version 42 at block 62,876,790, which allows native Falcon-1024 accounts. TestNet followed on 19 August at block 66,471,147.",
-     "zh": "Algorand 供试用升级的公开网络 BetaNet 在第 62,876,790 个区块切换到共识版本 42，可以用原生 Falcon-1024 账户；TestNet 8 月 19 日在第 66,471,147 个区块跟上。",
+     "name": "BetaNet, Algorand's public network for trying upgrades, moves to consensus version 42 at block 62,876,790, which allows native Falcon-1024 accounts.",
+     "zh": "Algorand 供试用升级的公开网络 BetaNet 在第 62,876,790 个区块切换到共识版本 42，可以用原生 Falcon-1024 账户。",
      "status": {
-      "en": "Live on public test networks",
-      "zh": "公开测试网已启用"
+      "en": "Live on BetaNet",
+      "zh": "BetaNet 已启用"
      },
      "source_url": "https://lora.algokit.io/betanet/block/62876790",
-     "extra_sources": [
-      "https://lora.algokit.io/testnet/block/66471147"
-     ],
      "verified": true,
      "progress": false,
      "pq": "core",
@@ -8927,8 +9017,8 @@
      "name": "go-algorand v5.0.0 released: a protocol upgrade that brings native Falcon-1024 account signatures (consensus version 42 in the code, EnablePQSchemeFalcon1024).",
      "zh": "go-algorand v5.0.0 发布：这次协议升级带来原生 Falcon-1024 账户签名（代码里的共识版本 42，EnablePQSchemeFalcon1024）。",
      "status": {
-      "en": "Live on mainnet; opt-in",
-      "zh": "主网已上线，可自选"
+      "en": "Released; live on mainnet since 22 August, opt-in",
+      "zh": "已发布；8 月 22 日起主网可选"
      },
      "source_url": "https://github.com/algorand/go-algorand/releases/tag/v5.0.0-stable",
      "verified": true,
@@ -8942,14 +9032,33 @@
      }
     },
     {
+     "date": "2026-08-19",
+     "type": "testnet",
+     "grade": "primary",
+     "name": "TestNet, Algorand's main public test network, moves to consensus version 42 at block 66,471,147, which allows native Falcon-1024 accounts.",
+     "zh": "Algorand 的公开测试网 TestNet 在第 66,471,147 个区块切换到共识版本 42，可以用原生 Falcon-1024 账户。",
+     "status": {
+      "en": "Live on TestNet",
+      "zh": "TestNet 已启用"
+     },
+     "source_url": "https://lora.algokit.io/testnet/block/66471147",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Algorand's TestNet allowed native quantum-resistant Falcon accounts.",
+      "zh": "Algorand 的测试网 TestNet 开始支持原生抗量子 Falcon 账户。"
+     }
+    },
+    {
      "date": "2026-08-20",
      "type": "wallet",
      "grade": "primary",
-     "name": "Pera Wallet 7.1.0 adds Quantum Accounts: holders can create a Falcon-1024 account in the app, or switch an existing account to a Falcon-1024 key and keep its address. Such accounts have worked on mainnet since 22 August.",
-     "zh": "Pera 钱包 7.1.0 加入量子账户（Quantum Account）：持币人可以在 App 里新建 Falcon-1024 账户，也可以把现有账户改由它签名，地址不变。这类账户 8 月 22 日起在主网可用。",
+     "name": "Pera Wallet 7.1.0 adds Quantum Accounts: holders can create a Falcon-1024 account in the app, or switch an existing account to a Falcon-1024 key and keep its address.",
+     "zh": "Pera 钱包 7.1.0 加入量子账户（Quantum Account）：持币人可以在 App 里新建 Falcon-1024 账户，也可以把现有账户改由它签名，地址不变。",
      "status": {
-      "en": "Released; optional",
-      "zh": "已发布，可选用"
+      "en": "Released; such accounts work on mainnet since 22 August",
+      "zh": "已发布；这类账户 8 月 22 日起在主网可用"
      },
      "source_url": "https://github.com/perawallet/pera-react-native/releases/tag/v7.1.0",
      "extra_sources": [
@@ -11241,8 +11350,8 @@
      "date": "2026-12-14",
      "type": "testnet",
      "grade": "official",
-     "name": "QRL's documentation opens Release Candidate 1 of QRL 2.0 to anyone: public first-contact nodes, a faucet and a block explorer. The weekly update of 18 December still calls RC1 a private network.",
-     "zh": "QRL 官方文档让任何人加入 QRL 2.0 候选版 RC1：给出公开的入网节点、水龙头和区块浏览器。12 月 18 日的周报仍称 RC1 是私有网络。",
+     "name": "QRL's documentation opens Release Candidate 1 of QRL 2.0 to anyone: public first-contact nodes, a faucet and a block explorer.",
+     "zh": "QRL 官方文档让任何人加入 QRL 2.0 候选版 RC1：给出公开的入网节点、水龙头和区块浏览器。",
      "status": {
       "en": "Open to anyone in the documentation; not announced yet",
       "zh": "文档已对所有人开放，尚未正式宣布"
@@ -17418,12 +17527,12 @@
    },
    "latest_step": {
     "date": "2026-12-26",
-    "text": "Testnet 14, the network for trying out post-quantum signatures, gets a block explorer and a faucet for test coins.",
-    "zh": "试验抗量子签名的 14 号测试网有了区块浏览器和领测试币的水龙头。",
+    "text": "Testnet 14, the network for trying out post-quantum signatures, has a block explorer and a faucet for test coins.",
+    "zh": "试验抗量子签名的 14 号测试网有区块浏览器和领测试币的水龙头。",
     "pq": "core",
     "news": {
-     "en": "Kaspa's quantum-resistant test network got a block explorer and a faucet for test coins.",
-     "zh": "Kaspa 的抗量子测试网有了区块浏览器和领测试币的水龙头。"
+     "en": "Kaspa's quantum-resistant test network has a block explorer and a faucet for test coins.",
+     "zh": "Kaspa 的抗量子测试网有区块浏览器和领测试币的水龙头可用。"
     }
    },
    "milestones": [
@@ -17639,8 +17748,8 @@
      "date": "2026-12-26",
      "type": "testnet",
      "grade": "official",
-     "name": "Testnet 14, the network for trying out post-quantum signatures, gets a block explorer and a faucet for test coins.",
-     "zh": "试验抗量子签名的 14 号测试网有了区块浏览器和领测试币的水龙头。",
+     "name": "Testnet 14, the network for trying out post-quantum signatures, has a block explorer and a faucet for test coins.",
+     "zh": "试验抗量子签名的 14 号测试网有区块浏览器和领测试币的水龙头。",
      "status": {
       "en": "Live testnet",
       "zh": "测试网已开放"
@@ -17650,8 +17759,8 @@
      "progress": false,
      "pq": "core",
      "news": {
-      "en": "Kaspa's quantum-resistant test network got a block explorer and a faucet for test coins.",
-      "zh": "Kaspa 的抗量子测试网有了区块浏览器和领测试币的水龙头。"
+      "en": "Kaspa's quantum-resistant test network has a block explorer and a faucet for test coins.",
+      "zh": "Kaspa 的抗量子测试网有区块浏览器和领测试币的水龙头可用。"
      },
      "extra_sources": [
       "https://x.com/supertypo_kas/status/2136783724327149978"
@@ -19048,23 +19157,19 @@
      "date": "2026-07-21",
      "type": "proposal",
      "grade": "primary",
-     "name": "NEP-645 \"ML-DSA-65 Post-Quantum Transaction Signatures\" merged as a Draft on 2026-07-21 and marked Final since 2026-12-07: opt-in, per key; validator keys are out of scope.",
-     "zh": "NEP-645「ML-DSA-65 Post-Quantum Transaction Signatures」2026-07-21 以草案状态合并，2026-12-07 起标为 Final：按密钥可选用；验证人密钥不在范围内。",
+     "name": "NEP-645 \"ML-DSA-65 Post-Quantum Transaction Signatures\" is merged as a Draft: opt-in, per key; validator keys are out of scope.",
+     "zh": "NEP-645「ML-DSA-65 Post-Quantum Transaction Signatures」以草案状态合并：按密钥可选用；验证人密钥不在范围内。",
      "status": {
-      "en": "Final since 2026-12-07 (merged as Draft)",
-      "zh": "2026-12-07 起为 Final（合并时为草案）"
+      "en": "Merged as Draft; Final since 2026-12-07",
+      "zh": "合并时为草案；2026-12-07 起为 Final"
      },
      "source_url": "https://github.com/near/NEPs/commit/d23a598ebbe82ff410e6d4f43b660378e4de89b0",
      "verified": true,
      "pq": "core",
      "news": {
-      "en": "NEAR merged a draft standard for opt-in quantum-resistant ML-DSA-65 transaction signatures (NEP-645); it became Final in December 2026.",
-      "zh": "NEAR 合并了可选用的抗量子 ML-DSA-65 交易签名标准草案（NEP-645），2026 年 12 月定为 Final。"
-     },
-     "extra_sources": [
-      "https://github.com/near/NEPs/blob/82c7bf5e1e21e7afc318e4e5796c5c25e6efe12f/neps/nep-0645.md",
-      "https://github.com/near/NEPs/commit/82c7bf5e1e21e7afc318e4e5796c5c25e6efe12f"
-     ]
+      "en": "NEAR merged a draft standard for opt-in quantum-resistant ML-DSA-65 transaction signatures (NEP-645).",
+      "zh": "NEAR 合并了可选用的抗量子 ML-DSA-65 交易签名标准草案（NEP-645）。"
+     }
     },
     {
      "date": "2026-08-24",
@@ -19126,6 +19231,28 @@
      },
      "extra_sources": [
       "https://github.com/near/NEPs/pull/655"
+     ]
+    },
+    {
+     "date": "2026-12-07",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "NEP-645, the standard for transactions signed with ML-DSA-65, is marked Final.",
+     "zh": "ML-DSA-65 交易签名的标准 NEP-645 标为 Final（终稿）。",
+     "status": {
+      "en": "Final",
+      "zh": "终稿"
+     },
+     "source_url": "https://github.com/near/NEPs/blob/82c7bf5e1e21e7afc318e4e5796c5c25e6efe12f/neps/nep-0645.md",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "NEAR's standard for quantum-resistant ML-DSA-65 transaction signatures became final (NEP-645).",
+      "zh": "NEAR 的抗量子 ML-DSA-65 交易签名标准（NEP-645）成为终稿。"
+     },
+     "extra_sources": [
+      "https://github.com/near/NEPs/commit/82c7bf5e1e21e7afc318e4e5796c5c25e6efe12f"
      ]
     },
     {
@@ -20427,10 +20554,10 @@
      "date": "2026-10-10",
      "type": "code",
      "grade": "primary",
-     "name": "Open cosmos-sdk PRs: #26865 (account rekeying via MsgChangePubKey, revised ADR-034) and, on 13 October, #26872 (derive ML-DSA-65 keys in their own PQHD/BIP85 namespace).",
-     "zh": "cosmos-sdk 未合并的 PR：#26865（通过 MsgChangePubKey 让账户换公钥，修订版 ADR-034）和 10 月 13 日的 #26872（ML-DSA-65 密钥改用独立的 PQHD/BIP85 派生路径）。",
+     "name": "cosmos-sdk pull request #26865 is opened: an account could change its key with MsgChangePubKey (revised ADR-034).",
+     "zh": "cosmos-sdk 提交 PR #26865：通过 MsgChangePubKey 让账户换公钥（修订版 ADR-034）。",
      "status": {
-      "en": "Open pull requests",
+      "en": "Open pull request",
       "zh": "PR 未合并"
      },
      "source_url": "https://github.com/cosmos/cosmos-sdk/pull/26865",
@@ -20440,10 +20567,26 @@
      "news": {
       "en": "Cosmos submitted code to switch accounts to quantum-resistant ML-DSA-65 keys; not merged.",
       "zh": "Cosmos 提交了把账户切换为抗量子 ML-DSA-65 密钥的代码；尚未合并。"
+     }
+    },
+    {
+     "date": "2026-10-13",
+     "type": "code",
+     "grade": "primary",
+     "name": "cosmos-sdk pull request #26872 is opened: wallets would derive ML-DSA-65 keys from a seed phrase in a namespace of their own (PQHD/BIP85).",
+     "zh": "cosmos-sdk 提交 PR #26872：从助记词推导 ML-DSA-65 密钥时，改用独立的 PQHD/BIP85 路径。",
+     "status": {
+      "en": "Open pull request",
+      "zh": "PR 未合并"
      },
-     "extra_sources": [
-      "https://github.com/cosmos/cosmos-sdk/pull/26872"
-     ]
+     "source_url": "https://github.com/cosmos/cosmos-sdk/pull/26872",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Cosmos submitted code for deriving quantum-resistant ML-DSA-65 keys from a seed phrase; not merged.",
+      "zh": "Cosmos 提交了从助记词推导抗量子 ML-DSA-65 密钥的代码；尚未合并。"
+     }
     },
     {
      "date": "2026-12-11",
@@ -21249,22 +21392,40 @@
      "date": "2026-07-24",
      "type": "proposal",
      "grade": "primary",
-     "name": "CAP-0087 \"Host functions for ML-DSA signature verification\" merged as a draft; moved to Accepted on 2026-10-07 and Implemented for Protocol 30.",
-     "zh": "CAP-0087「ML-DSA 签名验证宿主函数」以草案合并；2026-10-07 转为 Accepted，随后在协议版本 30 中标为 Implemented。",
+     "name": "CAP-0087 \"Host functions for ML-DSA signature verification\" is merged as a draft.",
+     "zh": "CAP-0087「ML-DSA 签名验证宿主函数」以草案合并。",
      "status": {
-      "en": "Implemented (Protocol 30)",
-      "zh": "已实现（协议版本 30）"
+      "en": "Merged as a draft; accepted on 7 October, marked Implemented on 22 October 2026 (Protocol 30)",
+      "zh": "合并时为草案；2026-10-07 采纳，10-22 标为 Implemented（协议版本 30）"
      },
      "source_url": "https://github.com/stellar/stellar-protocol/commit/f50302c9e67e0f51002742f900830f231d6c9f11",
      "verified": true,
      "pq": "core",
      "news": {
-      "en": "Stellar merged a draft standard for contracts to verify quantum-resistant ML-DSA signatures; it was later accepted and built into Protocol 30.",
-      "zh": "Stellar 合并了让合约验证抗量子 ML-DSA 签名的标准草案，之后获采纳并并入协议版本 30。"
+      "en": "Stellar merged a draft standard for contracts to verify quantum-resistant ML-DSA signatures.",
+      "zh": "Stellar 合并了让合约验证抗量子 ML-DSA 签名的标准草案。"
+     }
+    },
+    {
+     "date": "2026-10-07",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "CAP-0087, which lets contracts verify ML-DSA signatures, moves to Accepted.",
+     "zh": "让合约验证 ML-DSA 签名的 CAP-0087 转为 Accepted（已采纳）。",
+     "status": {
+      "en": "Accepted; marked Implemented on 22 October 2026 (Protocol 30)",
+      "zh": "已采纳；2026-10-22 标为 Implemented（协议版本 30）"
+     },
+     "source_url": "https://github.com/stellar/stellar-protocol/commit/710232834e0b20a09df0011a3fbe81f1ba9e75ff",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Stellar accepted the standard for contracts to verify quantum-resistant ML-DSA signatures.",
+      "zh": "Stellar 采纳了让合约验证抗量子 ML-DSA 签名的标准。"
      },
      "extra_sources": [
-      "https://github.com/stellar/stellar-protocol/blob/1ae39233055a0fb94bb737650a39ede8d77d924c/core/cap-0087.md",
-      "https://github.com/stellar/stellar-protocol/commit/710232834e0b20a09df0011a3fbe81f1ba9e75ff"
+      "https://github.com/stellar/stellar-protocol/blob/1ae39233055a0fb94bb737650a39ede8d77d924c/core/cap-0087.md"
      ]
     },
     {
@@ -23352,8 +23513,8 @@
      "date": "2025-07-05",
      "type": "code",
      "grade": "primary",
-     "name": "Branch poc_falcon in XinFinOrg/XDPoSChain signs and verifies blocks, votes, quorum certificates and timeouts with Falcon, with benchmarks. It has been public since 5 July 2025; the votes followed on 28 July.",
-     "zh": "XinFinOrg/XDPoSChain 的分支 poc_falcon：用 Falcon 签名和验证区块、投票、法定人数证书和超时消息，并附性能测试。分支 2025-07-05 公开，投票的部分 7 月 28 日加入。",
+     "name": "The branch poc_falcon of XinFinOrg/XDPoSChain becomes public. It brings in the Falcon signature library, for a prototype of validator signatures.",
+     "zh": "XinFinOrg/XDPoSChain 的分支 poc_falcon 公开：引入 Falcon 签名库，用来做验证者签名的原型。",
      "status": {
       "en": "Unmerged prototype (validator signatures only); last commit 9 Aug 2025",
       "zh": "未合并的原型（仅验证者签名）；最后一次提交 2025-08-09"
@@ -23363,11 +23524,33 @@
      "progress": false,
      "pq": "core",
      "news": {
-      "en": "XDC developers built an unmerged prototype using quantum-resistant Falcon signatures for validators.",
-      "zh": "XDC 开发者做了验证者使用抗量子 Falcon 签名的原型；未合并。"
+      "en": "XDC developers opened a prototype branch for quantum-resistant Falcon signatures of validators; unmerged.",
+      "zh": "XDC 开发者公开了验证者使用抗量子 Falcon 签名的原型分支；未合并。"
      },
      "extra_sources": [
       "https://github.com/XinFinOrg/XDPoSChain/tree/poc_falcon",
+      "https://github.com/XinFinOrg/XDPoSChain/commits/poc_falcon"
+     ]
+    },
+    {
+     "date": "2025-07-28",
+     "type": "code",
+     "grade": "primary",
+     "name": "The branch poc_falcon now signs and verifies blocks with Falcon, and verifies votes, quorum certificates and timeouts with it. It has benchmarks.",
+     "zh": "分支 poc_falcon 现在能用 Falcon 签名和验证区块，也能验证投票、法定人数证书和超时消息，并附性能测试。",
+     "status": {
+      "en": "Unmerged prototype (validator signatures only); last commit 9 Aug 2025",
+      "zh": "未合并的原型（仅验证者签名）；最后一次提交 2025-08-09"
+     },
+     "source_url": "https://github.com/XinFinOrg/XDPoSChain/commit/2b2525b3",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "XDC developers extended their unmerged prototype of quantum-resistant Falcon signatures from blocks to votes.",
+      "zh": "XDC 开发者把抗量子 Falcon 签名的原型从区块扩到投票；未合并。"
+     },
+     "extra_sources": [
       "https://github.com/XinFinOrg/XDPoSChain/commits/poc_falcon"
      ]
     },
@@ -30143,8 +30326,8 @@
      "date": "2026-08-09",
      "type": "mainnet",
      "grade": "official",
-     "name": "Anchor certificates with the validators' Falcon-512 seals start at block 13,014,000, with no minimum number of seals at first. From block 13,034,000 the schedule asks for at least 3 valid ones; an emergency ceiling kept the effective minimum at 1 until 14 August.",
-     "zh": "锚定证书从第 13,014,000 个区块开始，带验证者的 Falcon-512 封印，起初不设最少个数。从第 13,034,000 个区块起，计划要求至少 3 个有效封印；一项应急上限让实际要求停在 1 个，到 8 月 14 日为止。",
+     "name": "Anchor certificates with the validators' Falcon-512 seals start at block 13,014,000, with no minimum number of seals at first. The schedule asks for at least 3 from block 13,034,000.",
+     "zh": "锚定证书从第 13,014,000 个区块开始，带验证者的 Falcon-512 封印，起初不设最少个数。按计划从第 13,034,000 个区块起至少要 3 个。",
      "status": {
       "en": "Live (validator layer, not holder accounts)",
       "zh": "已上线（验证者层，非持币人账户）"
@@ -30156,6 +30339,25 @@
      "news": {
       "en": "Aere Network's validators began to seal anchor certificates with quantum-resistant Falcon-512.",
       "zh": "Aere Network 的验证者开始用抗量子 Falcon-512 给锚定证书封印。"
+     }
+    },
+    {
+     "date": "2026-08-14",
+     "type": "mainnet",
+     "grade": "official",
+     "name": "The emergency ceiling that held the minimum at 1 ends: an anchor certificate needs at least 3 valid Falcon-512 seals, as the schedule has asked since block 13,034,000.",
+     "zh": "把最低要求压在 1 个的应急上限结束：锚定证书至少要 3 个有效的 Falcon-512 封印，计划从第 13,034,000 个区块起就这么要求。",
+     "status": {
+      "en": "Live (validator layer, not holder accounts)",
+      "zh": "已上线（验证者层，非持币人账户）"
+     },
+     "source_url": "https://aere.network/docs/network/forks",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Aere Network's anchor certificates now need at least 3 quantum-resistant Falcon-512 seals.",
+      "zh": "Aere Network 的锚定证书从此至少要 3 个抗量子 Falcon-512 封印。"
      }
     },
     {
@@ -30789,8 +30991,8 @@
      "date": "2026-12-11",
      "type": "testnet",
      "grade": "primary",
-     "name": "Withdrawals wait for a delay, and an offline SLH-DSA-SHA2-128s key can move the coins to a fixed recovery address (proposal 75). We read such a recovery of 20 December in testnet block 12,213,369.",
-     "zh": "取款要等一段时间；离线保存的 SLH-DSA-SHA2-128s 密钥可以把币转到事先定好的地址（提案 75）。12 月 20 日的一次这种转移，我们在测试网第 12,213,369 个区块读到了。",
+     "name": "The testnet opens the quantum vault: withdrawals from it wait for a delay, and an offline SLH-DSA-SHA2-128s key can move the coins to a fixed recovery address (proposal 75).",
+     "zh": "测试网开放量子保险库：从里面取款要等一段时间；离线保存的 SLH-DSA-SHA2-128s 密钥可以把币转到事先定好的地址（提案 75）。",
      "status": {
       "en": "Open on the testnet; closed on mainnet",
       "zh": "测试网已开放；主网未开放"
@@ -30799,7 +31001,6 @@
      "verified": true,
      "extra_sources": [
       "https://api-testnet.qore.host/cosmos/gov/v1/proposals/75",
-      "https://api-testnet.qore.host/cosmos/tx/v1beta1/txs/B33E11A4E19F4A98A240734A8DD021BA46580B9BE6AD0491E059EA2A095FE6C9",
       "https://api.qore.host/qorechain/qvault/v1/params"
      ],
      "pq": "core",
@@ -30826,6 +31027,25 @@
      "news": {
       "en": "QoreChain published the source of a version with quantum-resistant ML-DSA-87 and ML-KEM-1024 support.",
       "zh": "QoreChain 公开了含抗量子 ML-DSA-87 和 ML-KEM-1024 支持的版本源码。"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "type": "testnet",
+     "grade": "primary",
+     "name": "A vault on the testnet is emptied to its recovery address with the offline SLH-DSA-SHA2-128s key, in block 12,213,369 (23:54 UTC).",
+     "zh": "测试网第 12,213,369 个区块（23:54 UTC）：有人用离线的 SLH-DSA-SHA2-128s 密钥，把保险库里的币转到事先定好的地址。",
+     "status": {
+      "en": "Testnet; closed on mainnet",
+      "zh": "测试网；主网未开放"
+     },
+     "source_url": "https://api-testnet.qore.host/cosmos/tx/v1beta1/txs/B33E11A4E19F4A98A240734A8DD021BA46580B9BE6AD0491E059EA2A095FE6C9",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "On QoreChain's testnet, a vault was recovered with its quantum-resistant backup key.",
+      "zh": "QoreChain 测试网上，有保险库用抗量子的备用密钥取回了币。"
      }
     },
     {
@@ -33971,16 +34191,15 @@
      "date": "2026-12-14",
      "type": "code",
      "grade": "primary",
-     "name": "Two changes: key rotation (#8917) and a setting through which governance can allow the ML-DSA-65 keys from v13 (#8918). On 21 December Fibre certificate checks learned to verify them (#8965).",
-     "zh": "改动有两处：密钥轮换（#8917），以及自 v13 起可经治理允许 ML-DSA-65 密钥的设置（#8918）。12 月 21 日 Fibre 证书验证也支持它（#8965）。",
+     "name": "Two changes: key rotation (#8917) and a setting through which governance can allow the ML-DSA-65 keys from v13 (#8918).",
+     "zh": "改动有两处：密钥轮换（#8917），以及自 v13 起可经治理允许 ML-DSA-65 密钥的设置（#8918）。",
      "status": {
       "en": "Merged into main; off by default, in no v13 release",
       "zh": "已合并进主分支；默认关闭，没有 v13 版本发布"
      },
      "source_url": "https://github.com/celestiaorg/celestia-app/pull/8918",
      "extra_sources": [
-      "https://github.com/celestiaorg/celestia-app/pull/8917",
-      "https://github.com/celestiaorg/celestia-app/pull/8965"
+      "https://github.com/celestiaorg/celestia-app/pull/8917"
      ],
      "verified": true,
      "progress": false,
@@ -34013,6 +34232,25 @@
      },
      "verified": true,
      "pq": "core"
+    },
+    {
+     "date": "2026-12-21",
+     "type": "code",
+     "grade": "primary",
+     "name": "Fibre certificate checks can verify validators' ML-DSA-65 keys (#8965).",
+     "zh": "Celestia 的 Fibre 证书验证支持验证者的 ML-DSA-65 密钥（#8965）。",
+     "status": {
+      "en": "Merged into main; in no v13 release",
+      "zh": "已合并进主分支；没有 v13 版本发布"
+     },
+     "source_url": "https://github.com/celestiaorg/celestia-app/pull/8965",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Celestia merged code that checks certificates signed with quantum-resistant ML-DSA-65 validator keys; not released.",
+      "zh": "Celestia 合并了代码：能验证用抗量子 ML-DSA-65 验证者密钥签的证书；尚未发布。"
+     }
     },
     {
      "date": "2026-12-26",
@@ -34484,23 +34722,41 @@
      "date": "2026-12-15",
      "type": "code",
      "grade": "primary",
-     "name": "The locking scripts need an ECDSA signature plus WOTS+ or SLH-DSA-SHA2-128s (@bsv/templates 2.4.0). The vault was merged into the association's wallet code on 16 December.",
-     "zh": "这些锁定脚本在 ECDSA 签名之上再加 WOTS+ 或 SLH-DSA-SHA2-128s 签名（@bsv/templates 2.4.0）。保险库 12 月 16 日合并进协会的钱包代码。",
+     "name": "The locking scripts need an ECDSA signature plus WOTS+ or SLH-DSA-SHA2-128s (@bsv/templates 2.4.0).",
+     "zh": "这些锁定脚本在 ECDSA 签名之上再加 WOTS+ 或 SLH-DSA-SHA2-128s 签名（@bsv/templates 2.4.0）。",
      "status": {
-      "en": "Released for developers; the wallet vault is off by default",
-      "zh": "已发布给开发者；钱包里的保险库默认关闭"
+      "en": "Released for developers",
+      "zh": "已发布给开发者"
      },
      "source_url": "https://github.com/bsv-blockchain/ts-stack/pull/1858",
      "verified": true,
      "progress": false,
      "extra_sources": [
-      "https://github.com/bsv-blockchain/bsv-wallet/pull/123",
       "https://registry.npmjs.org/@bsv/templates"
      ],
      "pq": "core",
      "news": {
-      "en": "The BSV Association's software kit adds scripts with quantum-resistant signatures; the wallet vault built on them is off by default.",
-      "zh": "BSV 协会的开发包加入带抗量子签名的脚本；用它们做的钱包保险库默认关闭。"
+      "en": "The BSV Association's software kit adds scripts with quantum-resistant signatures.",
+      "zh": "BSV 协会的开发包加入带抗量子签名的脚本。"
+     }
+    },
+    {
+     "date": "2026-12-16",
+     "type": "code",
+     "grade": "primary",
+     "name": "A vault that needs an ECDSA and a WOTS+ signature is merged into the association's wallet code (bsv-wallet #123).",
+     "zh": "要 ECDSA 和 WOTS+ 两个签名的保险库，合并进协会的钱包代码（bsv-wallet #123）。",
+     "status": {
+      "en": "Merged; off by default",
+      "zh": "已合并；默认关闭"
+     },
+     "source_url": "https://github.com/bsv-blockchain/bsv-wallet/pull/123",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "The BSV Association merged a wallet vault that also needs a quantum-resistant signature; off by default.",
+      "zh": "BSV 协会的钱包代码合并了一个保险库，花费时还要一个抗量子签名；默认关闭。"
      }
     },
     {
@@ -46731,11 +46987,11 @@
      "date": "2026-12-18",
      "type": "code",
      "grade": "primary",
-     "name": "neo-project/neo pull request #4929 merged into master-n3 (merge commit dec2749): CryptoLib methods verifyWithFalconPadded1024, verifyWithSQIsignI and verifyWithUovIsPkc from HF_Iara, with test vectors. Neo v3.11.5, released on December 22, includes CryptoLib’s post-quantum signature verification changes.",
-     "zh": "neo-project/neo 的 PR #4929 合并进 master-n3（合并提交 dec2749）：CryptoLib 自 HF_Iara 起新增 verifyWithFalconPadded1024、verifyWithSQIsignI、verifyWithUovIsPkc 三个方法，并带测试向量。12 月 22 日发布的 Neo v3.11.5 包含 CryptoLib 的抗量子验签改动。",
+     "name": "neo-project/neo pull request #4929 merged into master-n3 (merge commit dec2749): CryptoLib methods verifyWithFalconPadded1024, verifyWithSQIsignI and verifyWithUovIsPkc from HF_Iara, with test vectors.",
+     "zh": "neo-project/neo 的 PR #4929 合并进 master-n3（合并提交 dec2749）：CryptoLib 自 HF_Iara 起新增 verifyWithFalconPadded1024、verifyWithSQIsignI、verifyWithUovIsPkc 三个方法，并带测试向量。",
      "status": {
-      "en": "Merged; included in v3.11.5",
-      "zh": "已合并；收入 v3.11.5"
+      "en": "Merged; in release v3.11.5 since 22 December; not switched on",
+      "zh": "已合并；12 月 22 日收入 v3.11.5；尚未启用"
      },
      "source_url": "https://github.com/neo-project/neo/pull/4929",
      "verified": true,
@@ -46744,11 +47000,28 @@
      "news": {
       "en": "Neo merged post-quantum signature verification into its core code; not yet switched on.",
       "zh": "Neo 把抗量子签名验证合并进核心代码；尚未启用。"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "type": "code",
+     "grade": "primary",
+     "name": "Neo v3.11.5 is released with the CryptoLib methods that verify Falcon-1024, SQIsign and UOV signatures. They wait for the hard fork HF_Iara, which has no height set.",
+     "zh": "Neo v3.11.5 发布，带上 CryptoLib 里验证 Falcon-1024、SQIsign 和 UOV 签名的方法。要等 HF_Iara 硬分叉才生效，它还没定高度。",
+     "status": {
+      "en": "Released; not switched on",
+      "zh": "已发布；尚未启用"
+     },
+     "source_url": "https://github.com/neo-project/neo/releases/tag/v3.11.5",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Neo released software that can verify quantum-resistant signatures for contracts; not switched on.",
+      "zh": "Neo 发布了能供合约验证抗量子签名的软件；尚未启用。"
      },
      "extra_sources": [
-      "https://github.com/neo-project/neo/releases/tag/v3.11.5",
-      "https://github.com/neo-project/neo/blob/v3.11.5/src/Neo/ProtocolSettings.cs",
-      "https://api.github.com/repos/neo-project/neo/compare/dec2749edeaddf820315fbbe0451f1d7bd254b39...9741ec12a8ec348d014b317196e83e192030bd93"
+      "https://github.com/neo-project/neo/blob/v3.11.5/src/Neo/ProtocolSettings.cs"
      ]
     },
     {
@@ -47059,14 +47332,14 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-29",
-    "text": "Zano's testnet switched on hard fork 8 at block 4,251: Gateway addresses there can use an SLH-DSA-SHAKE-128s key. The first payment signed only with one is in block 4,400, 30 December.",
-    "zh": "Zano 测试网从第 4,251 块起启用第 8 号硬分叉：那里的 Gateway 地址可以用 SLH-DSA-SHAKE-128s 密钥。第一笔只用它签的付款在 12 月 30 日的第 4,400 块。",
+    "date": "2026-12-30",
+    "text": "The first payment signed only with an SLH-DSA-SHAKE-128s key is in block 4,400 of Zano's testnet, from a Gateway address.",
+    "zh": "Zano 测试网第 4,400 块里有第一笔只用 SLH-DSA-SHAKE-128s 密钥签的付款，从一个 Gateway 地址付出。",
     "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "On Zano's testnet, Gateway addresses can now sign with quantum-resistant SLH-DSA; mainnet cannot do this yet.",
-     "zh": "Zano 测试网的 Gateway 地址可以用抗量子 SLH-DSA 签名了；主网还不能。"
+     "en": "Zano's testnet carried its first payment signed only with quantum-resistant SLH-DSA; mainnet cannot do this yet.",
+     "zh": "Zano 测试网有了第一笔只用抗量子 SLH-DSA 签名的付款；主网还不能。"
     }
    },
    "milestones": [
@@ -47154,15 +47427,14 @@
      "date": "2026-12-29",
      "type": "testnet",
      "grade": "primary",
-     "name": "Zano's testnet switched on hard fork 8 at block 4,251: Gateway addresses there can use an SLH-DSA-SHAKE-128s key. The first payment signed only with one is in block 4,400, 30 December.",
-     "zh": "Zano 测试网从第 4,251 块起启用第 8 号硬分叉：那里的 Gateway 地址可以用 SLH-DSA-SHAKE-128s 密钥。第一笔只用它签的付款在 12 月 30 日的第 4,400 块。",
+     "name": "Zano's testnet switched on hard fork 8 at block 4,251: Gateway addresses there can use an SLH-DSA-SHAKE-128s key.",
+     "zh": "Zano 测试网从第 4,251 块起启用第 8 号硬分叉：那里的 Gateway 地址可以用 SLH-DSA-SHAKE-128s 密钥。",
      "status": {
       "en": "Testnet only; no release",
       "zh": "只在测试网；没有发布版"
      },
      "source_url": "https://testnet.explorer.zano.org/transaction/4627c5fe82ca0a9b68b334a04b0c637806f84ec55dffe219f20be6032377d154",
      "extra_sources": [
-      "https://testnet.explorer.zano.org/transaction/1fd4674088123606d1360478b63baf5eb1aed4ff96ec4fe11116f359c0becd4e",
       "https://github.com/hyle-team/zano/commit/de8ad4c54814b41702c0f960ad61b912a9acac85"
      ],
      "verified": true,
@@ -47173,6 +47445,29 @@
       "en": "On Zano's testnet, Gateway addresses can now sign with quantum-resistant SLH-DSA; mainnet cannot do this yet.",
       "zh": "Zano 测试网的 Gateway 地址可以用抗量子 SLH-DSA 签名了；主网还不能。"
      }
+    },
+    {
+     "date": "2026-12-30",
+     "type": "testnet",
+     "grade": "primary",
+     "name": "The first payment signed only with an SLH-DSA-SHAKE-128s key is in block 4,400 of Zano's testnet, from a Gateway address.",
+     "zh": "Zano 测试网第 4,400 块里有第一笔只用 SLH-DSA-SHAKE-128s 密钥签的付款，从一个 Gateway 地址付出。",
+     "status": {
+      "en": "Testnet only; no release",
+      "zh": "只在测试网；没有发布版"
+     },
+     "source_url": "https://testnet.explorer.zano.org/transaction/1fd4674088123606d1360478b63baf5eb1aed4ff96ec4fe11116f359c0becd4e",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Zano's testnet carried its first payment signed only with quantum-resistant SLH-DSA; mainnet cannot do this yet.",
+      "zh": "Zano 测试网有了第一笔只用抗量子 SLH-DSA 签名的付款；主网还不能。"
+     },
+     "extra_sources": [
+      "https://github.com/hyle-team/zano/commit/de8ad4c54814b41702c0f960ad61b912a9acac85"
+     ],
+     "checked": false
     }
    ],
    "unverified": [],
@@ -50951,23 +51246,42 @@
      "date": "2026-06-15",
      "type": "code",
      "grade": "primary",
-     "name": "Syscoin's lead developer opens an SLH-DSA validator contract for smart accounts (merged 17 June). Syscoin's Pali wallet added signing with it on 17 June. The contract is on Syscoin's test networks, not on mainnet.",
-     "zh": "Syscoin 首席开发者提交供智能账户用的 SLH-DSA 验签合约（6 月 17 日合并）。Syscoin 的 Pali 钱包 6 月 17 日加入了相应的签名功能。合约在 Syscoin 的测试网上，主网没有。",
+     "name": "Syscoin's lead developer opens an SLH-DSA validator contract for smart accounts (zksync-os-server #258).",
+     "zh": "Syscoin 首席开发者提交供智能账户用的 SLH-DSA 验签合约（zksync-os-server #258）。",
      "status": {
-      "en": "Merged; on test networks only",
-      "zh": "已合并；只在测试网"
+      "en": "Merged on 17 June; on test networks only",
+      "zh": "6 月 17 日合并；只在测试网"
      },
      "source_url": "https://github.com/syscoin/zksync-os-server/pull/258",
-     "extra_sources": [
-      "https://github.com/syscoin/pali-wallet/pull/798",
-      "https://github.com/syscoin/pali-wallet/blob/fed31e8e22962add1c8428233e52f5be413003f4/docs/portal/docs/users/smart-account-validators.md"
-     ],
      "verified": true,
      "pq": "usability",
      "news": {
-      "en": "Syscoin's Pali wallet got quantum-resistant SLH-DSA approval for smart accounts, on test networks only.",
-      "zh": "Syscoin 的 Pali 钱包能用抗量子的 SLH-DSA 批准智能账户的操作，只限测试网。"
+      "en": "Syscoin's lead developer submitted a contract that checks quantum-resistant SLH-DSA signatures for smart accounts.",
+      "zh": "Syscoin 首席开发者提交了给智能账户验证抗量子 SLH-DSA 签名的合约。"
      }
+    },
+    {
+     "date": "2026-06-17",
+     "type": "wallet",
+     "grade": "primary",
+     "name": "The SLH-DSA validator contract is merged, and Syscoin's Pali wallet adds signing with it.",
+     "zh": "SLH-DSA 验签合约合并，Syscoin 的 Pali 钱包同一天加入相应的签名功能。",
+     "status": {
+      "en": "Merged; not on mainnet",
+      "zh": "已合并；主网没有"
+     },
+     "source_url": "https://github.com/syscoin/pali-wallet/pull/798",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Syscoin's Pali wallet got quantum-resistant SLH-DSA approval for smart accounts; not on mainnet.",
+      "zh": "Syscoin 的 Pali 钱包能用抗量子的 SLH-DSA 批准智能账户的操作；主网没有。"
+     },
+     "extra_sources": [
+      "https://github.com/syscoin/zksync-os-server/pull/258",
+      "https://github.com/syscoin/pali-wallet/blob/fed31e8e22962add1c8428233e52f5be413003f4/docs/portal/docs/users/smart-account-validators.md"
+     ]
     },
     {
      "date": "2026-08-19",
@@ -51508,14 +51822,37 @@
      "date": "2023-01-02",
      "type": "code",
      "grade": "primary",
-     "name": "A Nexa core developer submits code that adds Falcon-512 library files and links them into the node; merged on 2 February 2023.",
-     "zh": "Nexa 核心开发者提交代码，加入 Falcon-512 库文件并接进节点；2023-02-02 合并。",
+     "name": "A Nexa core developer submits code that adds Falcon-512 library files and links them into the node (!172).",
+     "zh": "Nexa 核心开发者提交代码，加入 Falcon-512 库文件并接进节点（!172）。",
      "status": {
-      "en": "Merged, not used in transactions",
-      "zh": "已合并，交易中未使用"
+      "en": "Merged on 2 February 2023; not used in transactions",
+      "zh": "2023-02-02 合并；交易中未使用"
      },
      "source_url": "https://gitlab.com/nexa/nexa/-/merge_requests/172",
      "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "A Nexa developer submitted a library for quantum-resistant Falcon signatures for the node code.",
+      "zh": "Nexa 开发者提交代码，给节点加入 Falcon 抗量子签名库。"
+     },
+     "extra_sources": [
+      "https://gitlab.com/api/v4/projects/nexa%2Fnexa/merge_requests/172"
+     ],
+     "checked": false
+    },
+    {
+     "date": "2023-02-02",
+     "type": "code",
+     "grade": "primary",
+     "name": "The Falcon-512 library files are merged into the Nexa node (!172).",
+     "zh": "Falcon-512 库文件合并进 Nexa 节点（!172）。",
+     "status": {
+      "en": "Merged; not used in transactions",
+      "zh": "已合并；交易中未使用"
+     },
+     "source_url": "https://gitlab.com/nexa/nexa/-/merge_requests/172",
+     "verified": true,
+     "progress": false,
      "pq": "core",
      "news": {
       "en": "Nexa added a Falcon quantum-resistant signature library to its node code.",
@@ -51523,8 +51860,7 @@
      },
      "extra_sources": [
       "https://gitlab.com/api/v4/projects/nexa%2Fnexa/merge_requests/172"
-     ],
-     "checked": false
+     ]
     },
     {
      "date": "2023-07-17",
@@ -52267,8 +52603,8 @@
      "date": "2026-12-28",
      "type": "testnet",
      "grade": "primary",
-     "name": "Block producers on Testnet approve feature 27 at block 4,395,000 (03:27 UTC). It took effect at block 4,398,000 on 30 December.",
-     "zh": "Testnet 的出块节点在第 4,395,000 个区块（03:27 UTC）投票通过第 27 号功能，12 月 30 日到第 4,398,000 个区块时启用。",
+     "name": "Block producers on Testnet approve feature 27 at block 4,395,000 (03:27 UTC).",
+     "zh": "Testnet 的出块节点在第 4,395,000 个区块（03:27 UTC）投票通过第 27 号功能。",
      "status": {
       "en": "Approved; active since 30 December",
       "zh": "已通过，12 月 30 日启用"
