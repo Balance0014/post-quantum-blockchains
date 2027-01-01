@@ -85,14 +85,15 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-19",
-    "text": "James O'Beirne posts Hashstone, a rival to Waystone: P2MR outputs that can use hash-based SHRINCS, secp521r1 (a larger classical curve), or today's secp256k1 on its own. Waystone would not allow secp256k1 alone in the new outputs.",
-    "zh": "James O'Beirne 发布 Hashstone，与 Waystone 是两套并列的方案：P2MR 输出可以用哈希签名 SHRINCS、secp521r1（更大的传统曲线），也可以单用现在的 secp256k1。Waystone 不允许在新输出里单用 secp256k1。",
+    "date": "2026-12-30",
+    "text": "Waystone's authors publish it as three draft BIPs, meant to replace BIP-360. New outputs could now also use today's secp256k1 alone, beside secp521r1 and hash-based SHRINCS; the authors advise against that.",
+    "zh": "Waystone 的作者把它写成三份 BIP 草案，打算取代 BIP-360。新输出除了 secp521r1 和哈希签名 SHRINCS，现在也能单用 secp256k1；作者不建议单用。",
     "pq": "core",
     "news": {
-     "en": "A rival Bitcoin design would add quantum-resistant signatures and keep today's usable on their own. Forum draft only.",
-     "zh": "比特币又有一套方案：加入抗量子签名，现在的签名也能继续单独用；只是论坛上的草案。"
-    }
+     "en": "Waystone, a draft that adds optional quantum-resistant signatures to Bitcoin, would now let new outputs use today's alone.",
+     "zh": "比特币草案 Waystone 加入可选的抗量子签名，现在改成新输出也能单用现有签名。"
+    },
+    "is_check_date": false
    },
    "milestones": [
     {
@@ -447,8 +448,8 @@
      "name": "The ten developers' design is revised and renamed Waystone: a P2MR output that accepts secp521r1 (a larger classical curve), hash-based SHRINCS, or both. The rule that could switch the curve off (Tripwire) is dropped, so a SHRINCS branch becomes optional.",
      "zh": "十位开发者的设计改版为 Waystone，P2MR 输出可用 secp521r1（更大的传统曲线）、SHRINCS，或两者一起。能停用该曲线的规则（Tripwire）拿掉，SHRINCS 分支从必须变成可选。",
      "status": {
-      "en": "Proposal on a forum; no BIP yet",
-      "zh": "论坛上的提案；还没有 BIP"
+      "en": "Revised on 30 December",
+      "zh": "12-30 又改了"
      },
      "source_url": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
      "verified": true,
@@ -463,8 +464,8 @@
      "date": "2026-12-19",
      "type": "proposal",
      "grade": "primary",
-     "name": "James O'Beirne posts Hashstone, a rival to Waystone. Its P2MR outputs can use hash-based SHRINCS, secp521r1 (a larger classical curve), or today's secp256k1 alone, which Waystone would not allow in new outputs.",
-     "zh": "James O'Beirne 发布 Hashstone，与 Waystone 并列。P2MR 输出可以用哈希签名 SHRINCS、secp521r1（更大的传统曲线），也可以单用现在的 secp256k1；Waystone 不允许新输出单用它。",
+     "name": "James O'Beirne posts Hashstone, a rival to Waystone. Its P2MR outputs can use hash-based SHRINCS, secp521r1 (a larger classical curve), or today's secp256k1 alone, which Waystone did not allow until 30 December.",
+     "zh": "James O'Beirne 发布 Hashstone，与 Waystone 并列。P2MR 输出可以用哈希签名 SHRINCS、secp521r1（更大的传统曲线），也可以单用现在的 secp256k1；Waystone 到 12 月 30 日才允许单用它。",
      "status": {
       "en": "Proposal on a forum; no BIP yet",
       "zh": "论坛上的提案；还没有 BIP"
@@ -547,6 +548,30 @@
      "news": {
       "en": "Starknet Innovation says its own quantum-resistant vault takes bitcoin from supported wallets. It is a third-party product; Bitcoin itself is unchanged.",
       "zh": "Starknet Innovation 说它做的抗量子金库已向兼容钱包开放。这是第三方产品，比特币本身没有变。"
+     }
+    },
+    {
+     "date": "2026-12-30",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "Waystone's authors publish it as three draft BIPs, meant to replace BIP-360. New outputs could now also use today's secp256k1 alone, beside secp521r1 and hash-based SHRINCS; the authors advise against that.",
+     "zh": "Waystone 的作者把它写成三份 BIP 草案，打算取代 BIP-360。新输出除了 secp521r1 和哈希签名 SHRINCS，现在也能单用 secp256k1；作者不建议单用。",
+     "status": {
+      "en": "In the authors' own repository only",
+      "zh": "只在作者自己的仓库"
+     },
+     "source_url": "https://delvingbitcoin.org/t/waystone-updates/4108",
+     "verified": true,
+     "progress": false,
+     "extra_sources": [
+      "https://github.com/BitcoinWaystone/bips/pull/2",
+      "https://github.com/BitcoinWaystone/bips/pull/1",
+      "https://github.com/BitcoinWaystone/bips/pull/3"
+     ],
+     "pq": "core",
+     "news": {
+      "en": "Waystone, a draft that adds optional quantum-resistant signatures to Bitcoin, would now let new outputs use today's alone.",
+      "zh": "比特币草案 Waystone 加入可选的抗量子签名，现在改成新输出也能单用现有签名。"
      }
     }
    ],
@@ -895,7 +920,7 @@
    "code": {
     "repo": "bitcoin/bitcoin"
    },
-   "last_reviewed": "2026-12-27",
+   "last_reviewed": "2027-01-01",
    "watch": [
     {
      "type": "file",
@@ -4954,14 +4979,15 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-30",
-    "text": "TIP-899 now recommends ML-DSA-44 as the main scheme for a first, opt-in mainnet rollout. It adds ML-DSA-65 and sets how post-quantum addresses are made. Mainnet still needs test results, a security review and a vote.",
-    "zh": "TIP-899 改版：主网第一次开放、由用户自选时，建议以 ML-DSA-44 为主。草案还加入 ML-DSA-65，并定下抗量子地址怎么生成。上主网还要看测试结果、审查和投票。",
+    "date": "2026-12-31",
+    "text": "Draft TIP-972: wallets make post-quantum keys from the same recovery phrase, and an account can add one and keep its address. Draft TIP-971: a vote could change the 2 MB block limit.",
+    "zh": "草案 TIP-972：钱包用同一组助记词生成抗量子密钥，账户加上它，地址不变。草案 TIP-971：以后 2 MB 的区块上限能由投票调整。",
     "pq": "core",
     "news": {
-     "en": "TRON's quantum-resistant proposal now recommends ML-DSA-44 for a first mainnet rollout; it is a draft with no date.",
-     "zh": "波场的抗量子提案现在建议主网先用 ML-DSA-44；还是草案，没有日期。"
-    }
+     "en": "A TRON draft would let wallets make quantum-resistant keys from an existing recovery phrase; addresses stay the same.",
+     "zh": "波场有一份草案：钱包用现有的助记词就能生成抗量子密钥，账户地址不变。"
+    },
+    "is_check_date": false
    },
    "milestones": [
     {
@@ -5174,6 +5200,28 @@
       "en": "TRON's quantum-resistant proposal now recommends ML-DSA-44 for a first mainnet rollout; it is a draft with no date.",
       "zh": "波场的抗量子提案现在建议主网先用 ML-DSA-44；还是草案，没有日期。"
      }
+    },
+    {
+     "date": "2026-12-31",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "Draft TIP-972: wallets make post-quantum keys from the same recovery phrase, and an account can add one and keep its address. Draft TIP-971: a vote could change the 2 MB block limit.",
+     "zh": "草案 TIP-972：钱包用同一组助记词生成抗量子密钥，账户加上它，地址不变。草案 TIP-971：以后 2 MB 的区块上限能由投票调整。",
+     "status": {
+      "en": "Drafts; no date",
+      "zh": "草案；没有日期"
+     },
+     "source_url": "https://github.com/tronprotocol/tips/issues/972",
+     "verified": true,
+     "progress": false,
+     "extra_sources": [
+      "https://github.com/tronprotocol/tips/issues/971"
+     ],
+     "pq": "core",
+     "news": {
+      "en": "A TRON draft would let wallets make quantum-resistant keys from an existing recovery phrase; addresses stay the same.",
+      "zh": "波场有一份草案：钱包用现有的助记词就能生成抗量子密钥，账户地址不变。"
+     }
     }
    ],
    "unverified": [],
@@ -5302,7 +5350,7 @@
      "label": "TIP-899"
     }
    ],
-   "last_reviewed": "2026-12-27",
+   "last_reviewed": "2027-01-01",
    "migration": {
     "value": "testnet",
     "en": "On TRON's Nile testnet an account can add Falcon-512 signers and sign with them; mainnet has no post-quantum parameter switched on.",
@@ -46129,7 +46177,7 @@
      "date": "2026-12-30",
      "type": "code",
      "grade": "primary",
-     "name": "The Android wallet 0.2.0, and the desktop wallet 0.3.0 of 31 December, can upgrade an existing address, which then needs an ML-DSA-65 and an Ed25519 signature. It takes two steps, 100 blocks apart (about 1 hour 40 minutes), and cannot be undone.",
+     "name": "Android wallet 0.2.0 and, since 31 December, desktop wallet 0.3.0 can upgrade an existing address to need an ML-DSA-65 and an Ed25519 signature. Two steps, 100 blocks (about 1 hour 40 minutes) apart; it cannot be undone.",
      "zh": "安卓钱包 0.2.0 和 12 月 31 日的桌面钱包 0.3.0 能把现有地址升级，之后花币要 ML-DSA-65 和 Ed25519 两个签名。分两步做，中间等 100 个区块（约 1 小时 40 分钟），做了不能撤回。",
      "status": {
       "en": "Released; opt-in",
@@ -46149,7 +46197,7 @@
    ],
    "latest_step": {
     "date": "2026-12-30",
-    "text": "The Android wallet 0.2.0, and the desktop wallet 0.3.0 of 31 December, can upgrade an existing address, which then needs an ML-DSA-65 and an Ed25519 signature. It takes two steps, 100 blocks apart (about 1 hour 40 minutes), and cannot be undone.",
+    "text": "Android wallet 0.2.0 and, since 31 December, desktop wallet 0.3.0 can upgrade an existing address to need an ML-DSA-65 and an Ed25519 signature. Two steps, 100 blocks (about 1 hour 40 minutes) apart; it cannot be undone.",
     "zh": "安卓钱包 0.2.0 和 12 月 31 日的桌面钱包 0.3.0 能把现有地址升级，之后花币要 ML-DSA-65 和 Ed25519 两个签名。分两步做，中间等 100 个区块（约 1 小时 40 分钟），做了不能撤回。",
     "pq": "core",
     "news": {
@@ -46912,7 +46960,7 @@
     "view_url": "https://neotube.io/",
     "source_kind": "community"
    },
-   "last_reviewed": "2026-12-24",
+   "last_reviewed": "2027-01-01",
    "checks": [
     {
      "date": "2026-12-23",
