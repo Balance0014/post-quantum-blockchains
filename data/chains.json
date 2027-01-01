@@ -51822,8 +51822,8 @@
      "date": "2023-01-02",
      "type": "code",
      "grade": "primary",
-     "name": "A Nexa core developer submits code that adds Falcon-512 library files and links them into the node (!172).",
-     "zh": "Nexa 核心开发者提交代码，加入 Falcon-512 库文件并接进节点（!172）。",
+     "name": "A Nexa core developer submits code that adds Falcon-512 library files and links them into the node (merge request 172).",
+     "zh": "Nexa 核心开发者提交代码，加入 Falcon-512 库文件并接进节点（合并请求 172）。",
      "status": {
       "en": "Merged on 2 February 2023; not used in transactions",
       "zh": "2023-02-02 合并；交易中未使用"
@@ -51844,8 +51844,8 @@
      "date": "2023-02-02",
      "type": "code",
      "grade": "primary",
-     "name": "The Falcon-512 library files are merged into the Nexa node (!172).",
-     "zh": "Falcon-512 库文件合并进 Nexa 节点（!172）。",
+     "name": "The Falcon-512 library files are merged into the Nexa node (merge request 172).",
+     "zh": "Falcon-512 库文件合并进 Nexa 节点（合并请求 172）。",
      "status": {
       "en": "Merged; not used in transactions",
       "zh": "已合并；交易中未使用"
