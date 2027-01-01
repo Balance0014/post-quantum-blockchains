@@ -249,6 +249,7 @@
    "https://github.com/celestiaorg/celestia-app/pull/8984": "2026-12-23",
    "https://github.com/celestiaorg/celestia-app/pull/9016": "2026-12-23",
    "https://github.com/dashpay/dash/pull/8420": "2026-12-24",
+   "https://github.com/dashpay/dash/pull/8423": "2027-01-01",
    "https://github.com/dashpay/dash/pull/8555": "2026-12-27",
    "https://github.com/dashpay/dash/pull/8652": "2026-12-30",
    "https://github.com/dashpay/platform/pull/7141": "2026-12-24",
@@ -519,7 +520,7 @@
   "pull:dfinity/ic#12490": "merged:3949d73619b0cf87ae9662ac6a187588c1b947f2",
   "pull:dfinity/ic#12491": "merged:a26107c3d67a69378d4762a0754627cce3e3b582",
   "pull:discretecoin/discrete#69": "a13a85b458fcbbb3e0eb61c2a979b09e034e5626",
-  "pull:dogecoin/dips#12": "6e5a25c44bd6c20b84d602175ea5644b22ad76cd",
+  "pull:dogecoin/dips#12": "70c8dc78e6389f6ca6f3b04faec8eb4d1cb3eb2b",
   "pull:dogecoin/dips#13": "f3d2d556c92d2b8cddc97259d1fd0e7872eb8d8f",
   "pull:dogecoin/dips#14": "41288ccff8d0ce21667ca5ad62515fe4079c812f",
   "pull:dogecoin/dips#15": "a87f2ce890423d9f3b9cd842831fa567fd2353a3",
@@ -628,6 +629,7 @@
   "pull:tempoxyz/tempo#9866": "merged:dab7a2f73d7e31ec779430f4c8fc5a94a8b21c0a",
   "pull:theQRL/QRL#1824": "merged:e147fb421cee26ddb66f52b2dcd828187c19d477",
   "pull:theQRL/go-qrl#155": "merged:ac4f9a7f6b33ad9c75f01d87ff8c6f4d5da9e248",
+  "pull:theQRL/go-qrl#157": "merged:3b30dad005f5f2f38e418754733db62997bca281",
   "pull:ton-blockchain/TEPs#622": "merged:74dd4196ab5512f0ba48b919ca5092a9ff95d484",
   "pull:ton-blockchain/ton#2671": "698806f2886270c930ad431e96c223f866e5fd10",
   "pull:tronprotocol/java-tron#7149": "merged:5da5b05f8d26b1fc8e93d70f72c34296eaccca46",
@@ -664,6 +666,7 @@
   "https://eprint.iacr.org/2026/3637": "2026-12-27",
   "https://eprint.iacr.org/2026/3657": "2026-12-31",
   "https://eprint.iacr.org/2026/3686": "2026-12-31",
-  "https://eprint.iacr.org/2026/3703": "2026-12-31"
+  "https://eprint.iacr.org/2026/3703": "2026-12-31",
+  "https://eprint.iacr.org/2026/3721": "2027-01-01"
  }
 }

@@ -29,6 +29,10 @@
    "snapshot": "https://web.archive.org/web/20261231114455/https://aere.network/blog-2026-in-six-blocks.html",
    "date": "2026-12-31"
   },
+  "https://aere.network/blog-first-mainnet-endpoint-we-do-not-run.html": {
+   "snapshot": "https://web.archive.org/web/20270101115346/https://aere.network/blog-first-mainnet-endpoint-we-do-not-run.html",
+   "date": "2027-01-01"
+  },
   "https://aere.network/docs/network/forks": {
    "snapshot": "https://web.archive.org/web/20261207022851/https://aere.network/docs/network/forks",
    "date": "2026-12-07"
@@ -253,6 +257,10 @@
    "snapshot": "https://web.archive.org/web/20261216101858/https://blog.ethereum.org/en/2026/12/08/pqai-2",
    "date": "2026-12-16"
   },
+  "https://blog.ethereum.org/en/2026/12/31/disallow-new-0x00-validators": {
+   "snapshot": "https://web.archive.org/web/20270101115443/https://blog.ethereum.org/en/2026/12/31/disallow-new-0x00-validators",
+   "date": "2027-01-01"
+  },
   "https://blog.frostbit.io/posts/pq1-post-quantum-addresses-without-breaking-0x/": {
    "snapshot": "https://web.archive.org/web/20261229115708/https://blog.frostbit.io/posts/pq1-post-quantum-addresses-without-breaking-0x/",
    "date": "2026-12-29"
@@ -397,9 +405,9 @@
    "snapshot": "https://web.archive.org/web/20261229151500/https://community.starknet.io/t/starknet-l1-consensus-and-finality-discussion-and-governance-poll/116585",
    "date": "2026-12-29"
   },
-  "https://config.hegota-devnet-0.ethpandaops.io/cl/config.yaml": {
-   "snapshot": "https://web.archive.org/web/20261226034543/https://config.hegota-devnet-0.ethpandaops.io/cl/config.yaml",
-   "date": "2026-12-26"
+  "https://config.hegota-devnet-1.ethpandaops.io/cl/config.yaml": {
+   "snapshot": "https://web.archive.org/web/20270101115534/https://config.hegota-devnet-1.ethpandaops.io/cl/config.yaml",
+   "date": "2027-01-01"
   },
   "https://cosmos.network/blog/preparing-cosmos-stack-for-post-quantum-keys": {
    "snapshot": "https://web.archive.org/web/20261229152055/https://cosmos.network/blog/preparing-cosmos-stack-for-post-quantum-keys",
@@ -492,6 +500,10 @@
   "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789": {
    "snapshot": "https://web.archive.org/web/20261221202206/https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
    "date": "2026-12-21"
+  },
+  "https://delvingbitcoin.org/t/waystone-updates/4108": {
+   "snapshot": "https://web.archive.org/web/20270101115633/https://delvingbitcoin.org/t/waystone-updates/4108",
+   "date": "2027-01-01"
   },
   "https://dev.algorand.co/concepts/accounts/post-quantum/": {
    "snapshot": "https://web.archive.org/web/20261103203429/https://dev.algorand.co/concepts/accounts/post-quantum/",
@@ -1389,6 +1401,14 @@
    "snapshot": "https://web.archive.org/web/20261205115808/https://genoryn.io/v1/info",
    "date": "2026-12-05"
   },
+  "https://gist.github.com/reubenyap/361e60853ce997f87f9b9d7d7c76e4af": {
+   "snapshot": "https://web.archive.org/web/20260508104507/https://gist.github.com/reubenyap/361e60853ce997f87f9b9d7d7c76e4af",
+   "date": "2026-05-08"
+  },
+  "https://gist.github.com/tevador/8fc1e47ef9bce264a614fad71e335801": {
+   "snapshot": "https://web.archive.org/web/20261218052711/https://gist.github.com/tevador/8fc1e47ef9bce264a614fad71e335801",
+   "date": "2026-12-18"
+  },
   "https://git.aere.network/aere-network/aere-research/src/commit/521033258f9292fc7128b11ff42e662de253df00/aips/AIP-22.md": {
    "snapshot": "https://web.archive.org/web/20261219110058/https://git.aere.network/aere-network/aere-research/src/commit/521033258f9292fc7128b11ff42e662de253df00/aips/AIP-22.md",
    "date": "2026-12-19"
@@ -1404,6 +1424,14 @@
   "https://github.com/0xPolygon/bor/pull/2516": {
    "snapshot": "https://web.archive.org/web/20261207112737/https://github.com/0xPolygon/bor/pull/2516",
    "date": "2026-12-07"
+  },
+  "https://github.com/0xsoniclabs/sonic": {
+   "snapshot": "https://web.archive.org/web/20261222070707/https://github.com/0xsoniclabs/sonic",
+   "date": "2026-12-22"
+  },
+  "https://github.com/0xsoniclabs/sonic/pull/1404": {
+   "snapshot": "https://web.archive.org/web/20261223070541/https://github.com/0xsoniclabs/sonic/pull/1404",
+   "date": "2026-12-23"
   },
   "https://github.com/ADI-Foundation-Labs": {
    "snapshot": "https://web.archive.org/web/20261211110411/https://github.com/ADI-Foundation-Labs",
@@ -1432,6 +1460,14 @@
   "https://github.com/Conflux-Chain/conflux-rust": {
    "snapshot": "https://web.archive.org/web/20260310075008/https://github.com/Conflux-Chain/conflux-rust",
    "date": "2026-03-10"
+  },
+  "https://github.com/DigiByte-Core/digibyte/issues/97": {
+   "snapshot": "https://web.archive.org/web/20250327175130/https://github.com/DigiByte-Core/digibyte/issues/97",
+   "date": "2025-03-27"
+  },
+  "https://github.com/JaredTate": {
+   "snapshot": "https://web.archive.org/web/20261108175707/https://github.com/JaredTate",
+   "date": "2026-11-08"
   },
   "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/consensus/kvanta5p2qr.cpp#L192": {
    "snapshot": "https://web.archive.org/web/20261204115636/https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/consensus/kvanta5p2qr.cpp#L192",
@@ -2905,9 +2941,39 @@
   "https://forum.tezosagora.org/t/7301": "2027-01-01",
   "https://forum.zcashcommunity.com/t/60479": "2027-01-01",
   "https://frostbit.io/block/200000": "2027-01-01",
+  "https://frostbit.io/docs/economic-model/": "2027-01-01",
+  "https://frostbit.io/docs/token-allocation/": "2027-01-01",
+  "https://gateway.multiversx.com/network/economics": "2027-01-01",
+  "https://genoryn.io/audits": "2027-01-01",
+  "https://gist.github.com/DavidBurkett/51db30d6cfc614cc29ce24a87c7ef3de": "2027-01-01",
+  "https://git.aere.network/aere-network/aere-research/src/commit/521033258f9292fc7128b11ff42e662de253df00/aips/AIP-20.md": "2027-01-01",
+  "https://git.aere.network/aere-network/aere-research/src/commit/6cb0140faec34ec223eacdb515c7e46b946aaa0b/aips/AIP-7.md": "2027-01-01",
+  "https://git.aere.network/aere-network/aere-research/src/commit/c94b3f5c06ee8cc42025deb438bdc8910e90a009/aips/AIP-20.md": "2027-01-01",
+  "https://git.parano1d.org/ignotusnemo/parano1dx": "2027-01-01",
+  "https://github.com/0xPolygon/bor/pull/2724": "2027-01-01",
   "https://github.com/AztecProtocol/aztec-packages/blob/e999dfc7ded7591a8778c03c6b2dd10a165d28b9/docs/developer_versioned_docs/version-v6.1.0/docs/foundational-topics/accounts/index.md": "2026-12-19",
   "https://github.com/AztecProtocol/governance/blob/a52c43714b0d049a30ae6ff7ced7afcc948e65d9/AZIPs/azip-8.md": "2026-12-20",
+  "https://github.com/AztecProtocol/governance/pull/19": "2027-01-01",
+  "https://github.com/Beldex-Coin/beldex/blob/0ec0fb2b07bd16b5a9331960a262edaadfa1b54e/src/ringct/rctSigs.cpp#L222": "2027-01-01",
+  "https://github.com/BermudaBay/safu/blob/669c26862495df100a50c8bef10641b9570fe82a/README.md": "2027-01-01",
   "https://github.com/Conflux-Chain/conflux-rust/commit/8d264dc6795fa26c43df087deb1524df1a21d153": "2026-12-17",
+  "https://github.com/Conflux-Chain/conflux-rust/commit/bcce570": "2027-01-01",
+  "https://github.com/Conflux-Chain/conflux-wallet": "2027-01-01",
+  "https://github.com/DigiByte-Core/digibyte/blob/52e046350d126071d2a06fd8bc3e89ae61c398a9/digiswarm/DIGIBYTE_POST_QUANTUM_COMPLETE_RESEARCH.md": "2027-01-01",
+  "https://github.com/DigiByte-Core/digibyte/blob/c5449487c59e09171847255213d2d7b90122207b/doc/DGB_PQC_PLAN.md": "2027-01-01",
+  "https://github.com/DigiByte-Core/digibyte/blob/c5449487c59e09171847255213d2d7b90122207b/doc/DIGIDOLLAR_OPRETURN_PQC_MINT_PLAN.md": "2027-01-01",
+  "https://github.com/DigiByte-Core/digibyte/blob/d7265fb05e26e1e799876bcd526225e4826c3ba8/src/script/interpreter.cpp#L1817-L1868": "2027-01-01",
+  "https://github.com/DigiByte-Core/digibyte/commit/02925dd251cd57edca0ba4e2202cbe1143ee0505": "2027-01-01",
+  "https://github.com/DigiByte-Core/digibyte/commit/52e046350d126071d2a06fd8bc3e89ae61c398a9": "2027-01-01",
+  "https://github.com/DigiByte-Core/digibyte/commit/eec83c39c02b8d440d87abdedd3ffcccf8bfb1ac": "2027-01-01",
+  "https://github.com/InjectiveFoundation/injective-core/releases": "2027-01-01",
+  "https://github.com/InjectiveFoundation/injective-core/releases/tag/v1.21.1-1796733962": "2027-01-01",
+  "https://github.com/Kvanta-Organization/Kvanta5-Core/blob/0cb9d548b8d8573623845eb4fd79855680256efc/src/consensus/devfund.h": "2027-01-01",
+  "https://github.com/Kvanta-Organization/Kvanta5-Core/releases/tag/1.0.4": "2027-01-01",
+  "https://github.com/MANTRA-Chain/mantrachain/blob/9e9d0f4b91c7003ed0fa0e54b0fb945610d6247b/CHANGELOG.md": "2027-01-01",
+  "https://github.com/MANTRA-Chain/mantrachain/blob/9e9d0f4b91c7003ed0fa0e54b0fb945610d6247b/app/ante/sigverify.go": "2027-01-01",
+  "https://github.com/MANTRA-Chain/mantrachain/commit/9e9d0f4b91c7003ed0fa0e54b0fb945610d6247b": "2027-01-01",
+  "https://github.com/MANTRA-Chain/mantrachain/pull/719": "2027-01-01",
   "https://github.com/Mercatura-Official/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/src/script/interpreter.cpp#L1776-L1803": "2026-12-11",
   "https://github.com/Mercatura-Official/Mercatura-Core/releases/tag/v1.0.4": "2026-12-20",
   "https://github.com/MystenLabs/sui/blob/835949e722e1b478caad84e38974cbd5c70d0cb5/crates/sui-protocol-config/src/lib.rs#L5216-L5218": "2026-12-12",
