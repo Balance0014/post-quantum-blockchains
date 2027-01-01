@@ -4817,7 +4817,7 @@
  "en /chains/xcoin/": {
   "chips_card": 0,
   "ext_links": 24,
-  "long": 6,
+  "long": 5,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -5687,6 +5687,15 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /compare/avalanche-vs-hedera/": {
+  "chips_card": 0,
+  "ext_links": 6,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /compare/avalanche-vs-sui/": {
   "chips_card": 0,
   "ext_links": 6,
@@ -5698,8 +5707,8 @@
  },
  "en /compare/avalanche-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -5741,6 +5750,15 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /compare/bitcoin-cash-vs-hedera/": {
+  "chips_card": 0,
+  "ext_links": 6,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /compare/bitcoin-cash-vs-litecoin/": {
   "chips_card": 0,
   "ext_links": 6,
@@ -5770,8 +5788,8 @@
  },
  "en /compare/bitcoin-cash-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -5858,6 +5876,15 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /compare/bitcoin-vs-hedera/": {
+  "chips_card": 0,
+  "ext_links": 7,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /compare/bitcoin-vs-hyperliquid/": {
   "chips_card": 0,
   "ext_links": 8,
@@ -5923,8 +5950,8 @@
  },
  "en /compare/bitcoin-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 6,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -6065,6 +6092,15 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /compare/bnb-chain-vs-hedera/": {
+  "chips_card": 0,
+  "ext_links": 6,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /compare/bnb-chain-vs-hyperliquid/": {
   "chips_card": 0,
   "ext_links": 7,
@@ -6130,8 +6166,8 @@
  },
  "en /compare/bnb-chain-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -6209,6 +6245,15 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /compare/canton-network-vs-hedera/": {
+  "chips_card": 0,
+  "ext_links": 6,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /compare/canton-network-vs-litecoin/": {
   "chips_card": 0,
   "ext_links": 6,
@@ -6247,8 +6292,8 @@
  },
  "en /compare/canton-network-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -6299,6 +6344,15 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /compare/cardano-vs-hedera/": {
+  "chips_card": 0,
+  "ext_links": 6,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /compare/cardano-vs-litecoin/": {
   "chips_card": 0,
   "ext_links": 6,
@@ -6337,8 +6391,8 @@
  },
  "en /compare/cardano-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -6398,6 +6452,15 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /compare/dogecoin-vs-hedera/": {
+  "chips_card": 0,
+  "ext_links": 6,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /compare/dogecoin-vs-litecoin/": {
   "chips_card": 0,
   "ext_links": 6,
@@ -6409,8 +6472,8 @@
  },
  "en /compare/dogecoin-vs-monero/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -6445,8 +6508,8 @@
  },
  "en /compare/dogecoin-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -6533,6 +6596,15 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /compare/ethereum-vs-hedera/": {
+  "chips_card": 0,
+  "ext_links": 7,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /compare/ethereum-vs-hyperliquid/": {
   "chips_card": 0,
   "ext_links": 8,
@@ -6598,8 +6670,8 @@
  },
  "en /compare/ethereum-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 6,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -6704,6 +6776,15 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /compare/hyperliquid-vs-hedera/": {
+  "chips_card": 0,
+  "ext_links": 7,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /compare/hyperliquid-vs-litecoin/": {
   "chips_card": 0,
   "ext_links": 7,
@@ -6751,8 +6832,8 @@
  },
  "en /compare/hyperliquid-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 6,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -6812,6 +6893,15 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /compare/litecoin-vs-hedera/": {
+  "chips_card": 0,
+  "ext_links": 6,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /compare/litecoin-vs-near/": {
   "chips_card": 0,
   "ext_links": 0,
@@ -6832,8 +6922,8 @@
  },
  "en /compare/litecoin-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -6895,8 +6985,17 @@
  },
  "en /compare/monero-vs-dogecoin/": {
   "chips_card": 0,
-  "ext_links": 0,
-  "long": 0,
+  "ext_links": 5,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /compare/monero-vs-hedera/": {
+  "chips_card": 0,
+  "ext_links": 5,
+  "long": 2,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -6940,8 +7039,8 @@
  },
  "en /compare/monero-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 4,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -6992,6 +7091,15 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /compare/near-vs-hedera/": {
+  "chips_card": 0,
+  "ext_links": 5,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /compare/near-vs-litecoin/": {
   "chips_card": 0,
   "ext_links": 5,
@@ -7012,8 +7120,8 @@
  },
  "en /compare/near-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 4,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -7082,6 +7190,15 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /compare/solana-vs-hedera/": {
+  "chips_card": 0,
+  "ext_links": 6,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /compare/solana-vs-hyperliquid/": {
   "chips_card": 0,
   "ext_links": 7,
@@ -7138,8 +7255,8 @@
  },
  "en /compare/solana-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -7217,6 +7334,15 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /compare/stellar-vs-hedera/": {
+  "chips_card": 0,
+  "ext_links": 6,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /compare/stellar-vs-litecoin/": {
   "chips_card": 0,
   "ext_links": 6,
@@ -7246,8 +7372,8 @@
  },
  "en /compare/stellar-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -7271,10 +7397,19 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /compare/sui-vs-hedera/": {
+  "chips_card": 0,
+  "ext_links": 6,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /compare/sui-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -7343,6 +7478,15 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /compare/tron-vs-hedera/": {
+  "chips_card": 0,
+  "ext_links": 7,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /compare/tron-vs-hyperliquid/": {
   "chips_card": 0,
   "ext_links": 8,
@@ -7399,8 +7543,8 @@
  },
  "en /compare/tron-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 6,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -7478,6 +7622,15 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /compare/whitechain-vs-hedera/": {
+  "chips_card": 0,
+  "ext_links": 5,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /compare/whitechain-vs-litecoin/": {
   "chips_card": 0,
   "ext_links": 5,
@@ -7516,8 +7669,8 @@
  },
  "en /compare/whitechain-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 4,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -7578,6 +7731,15 @@
   "src_alone": 0
  },
  "en /compare/xrp-ledger-vs-dogecoin/": {
+  "chips_card": 0,
+  "ext_links": 7,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "en /compare/xrp-ledger-vs-hedera/": {
   "chips_card": 0,
   "ext_links": 7,
   "long": 2,
@@ -7651,8 +7813,8 @@
  },
  "en /compare/xrp-ledger-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 6,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -7748,6 +7910,15 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "en /compare/zcash-vs-hedera/": {
+  "chips_card": 0,
+  "ext_links": 6,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "en /compare/zcash-vs-hyperliquid/": {
   "chips_card": 0,
   "ext_links": 7,
@@ -7804,8 +7975,8 @@
  },
  "en /compare/zcash-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -15547,7 +15718,7 @@
   "ext_links": 2,
   "long": 4,
   "over": 1,
-  "phrases": 11,
+  "phrases": 12,
   "repeated": 0,
   "src_alone": 0
  },
@@ -16253,6 +16424,15 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /compare/avalanche-vs-hedera/": {
+  "chips_card": 0,
+  "ext_links": 6,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /compare/avalanche-vs-sui/": {
   "chips_card": 0,
   "ext_links": 6,
@@ -16264,8 +16444,8 @@
  },
  "zh /compare/avalanche-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -16307,6 +16487,15 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /compare/bitcoin-cash-vs-hedera/": {
+  "chips_card": 0,
+  "ext_links": 6,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /compare/bitcoin-cash-vs-litecoin/": {
   "chips_card": 0,
   "ext_links": 6,
@@ -16336,8 +16525,8 @@
  },
  "zh /compare/bitcoin-cash-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -16424,6 +16613,15 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /compare/bitcoin-vs-hedera/": {
+  "chips_card": 0,
+  "ext_links": 7,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /compare/bitcoin-vs-hyperliquid/": {
   "chips_card": 0,
   "ext_links": 8,
@@ -16489,8 +16687,8 @@
  },
  "zh /compare/bitcoin-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 6,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -16631,6 +16829,15 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /compare/bnb-chain-vs-hedera/": {
+  "chips_card": 0,
+  "ext_links": 6,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /compare/bnb-chain-vs-hyperliquid/": {
   "chips_card": 0,
   "ext_links": 7,
@@ -16696,8 +16903,8 @@
  },
  "zh /compare/bnb-chain-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -16775,6 +16982,15 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /compare/canton-network-vs-hedera/": {
+  "chips_card": 0,
+  "ext_links": 6,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /compare/canton-network-vs-litecoin/": {
   "chips_card": 0,
   "ext_links": 6,
@@ -16813,8 +17029,8 @@
  },
  "zh /compare/canton-network-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -16865,6 +17081,15 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /compare/cardano-vs-hedera/": {
+  "chips_card": 0,
+  "ext_links": 6,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /compare/cardano-vs-litecoin/": {
   "chips_card": 0,
   "ext_links": 6,
@@ -16903,8 +17128,8 @@
  },
  "zh /compare/cardano-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -16964,6 +17189,15 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /compare/dogecoin-vs-hedera/": {
+  "chips_card": 0,
+  "ext_links": 6,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /compare/dogecoin-vs-litecoin/": {
   "chips_card": 0,
   "ext_links": 6,
@@ -16975,8 +17209,8 @@
  },
  "zh /compare/dogecoin-vs-monero/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -17011,8 +17245,8 @@
  },
  "zh /compare/dogecoin-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -17099,6 +17333,15 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /compare/ethereum-vs-hedera/": {
+  "chips_card": 0,
+  "ext_links": 7,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /compare/ethereum-vs-hyperliquid/": {
   "chips_card": 0,
   "ext_links": 8,
@@ -17164,8 +17407,8 @@
  },
  "zh /compare/ethereum-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 6,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -17270,6 +17513,15 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /compare/hyperliquid-vs-hedera/": {
+  "chips_card": 0,
+  "ext_links": 7,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /compare/hyperliquid-vs-litecoin/": {
   "chips_card": 0,
   "ext_links": 7,
@@ -17317,8 +17569,8 @@
  },
  "zh /compare/hyperliquid-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 6,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -17378,6 +17630,15 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /compare/litecoin-vs-hedera/": {
+  "chips_card": 0,
+  "ext_links": 6,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /compare/litecoin-vs-near/": {
   "chips_card": 0,
   "ext_links": 0,
@@ -17398,8 +17659,8 @@
  },
  "zh /compare/litecoin-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -17461,8 +17722,17 @@
  },
  "zh /compare/monero-vs-dogecoin/": {
   "chips_card": 0,
-  "ext_links": 0,
-  "long": 0,
+  "ext_links": 5,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /compare/monero-vs-hedera/": {
+  "chips_card": 0,
+  "ext_links": 5,
+  "long": 2,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -17506,8 +17776,8 @@
  },
  "zh /compare/monero-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 4,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -17558,6 +17828,15 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /compare/near-vs-hedera/": {
+  "chips_card": 0,
+  "ext_links": 5,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /compare/near-vs-litecoin/": {
   "chips_card": 0,
   "ext_links": 5,
@@ -17578,8 +17857,8 @@
  },
  "zh /compare/near-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 4,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -17648,6 +17927,15 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /compare/solana-vs-hedera/": {
+  "chips_card": 0,
+  "ext_links": 6,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /compare/solana-vs-hyperliquid/": {
   "chips_card": 0,
   "ext_links": 7,
@@ -17704,8 +17992,8 @@
  },
  "zh /compare/solana-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -17783,6 +18071,15 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /compare/stellar-vs-hedera/": {
+  "chips_card": 0,
+  "ext_links": 6,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /compare/stellar-vs-litecoin/": {
   "chips_card": 0,
   "ext_links": 6,
@@ -17812,8 +18109,8 @@
  },
  "zh /compare/stellar-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -17837,10 +18134,19 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /compare/sui-vs-hedera/": {
+  "chips_card": 0,
+  "ext_links": 6,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /compare/sui-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -17909,6 +18215,15 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /compare/tron-vs-hedera/": {
+  "chips_card": 0,
+  "ext_links": 7,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /compare/tron-vs-hyperliquid/": {
   "chips_card": 0,
   "ext_links": 8,
@@ -17965,8 +18280,8 @@
  },
  "zh /compare/tron-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 6,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -18044,6 +18359,15 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /compare/whitechain-vs-hedera/": {
+  "chips_card": 0,
+  "ext_links": 5,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /compare/whitechain-vs-litecoin/": {
   "chips_card": 0,
   "ext_links": 5,
@@ -18082,8 +18406,8 @@
  },
  "zh /compare/whitechain-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 4,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -18144,6 +18468,15 @@
   "src_alone": 0
  },
  "zh /compare/xrp-ledger-vs-dogecoin/": {
+  "chips_card": 0,
+  "ext_links": 7,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
+ "zh /compare/xrp-ledger-vs-hedera/": {
   "chips_card": 0,
   "ext_links": 7,
   "long": 2,
@@ -18217,8 +18550,8 @@
  },
  "zh /compare/xrp-ledger-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 6,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -18314,6 +18647,15 @@
   "repeated": 0,
   "src_alone": 0
  },
+ "zh /compare/zcash-vs-hedera/": {
+  "chips_card": 0,
+  "ext_links": 6,
+  "long": 2,
+  "over": 0,
+  "phrases": 0,
+  "repeated": 0,
+  "src_alone": 0
+ },
  "zh /compare/zcash-vs-hyperliquid/": {
   "chips_card": 0,
   "ext_links": 7,
@@ -18370,8 +18712,8 @@
  },
  "zh /compare/zcash-vs-ton/": {
   "chips_card": 0,
-  "ext_links": 5,
-  "long": 2,
+  "ext_links": 0,
+  "long": 0,
   "over": 0,
   "phrases": 0,
   "repeated": 0,
@@ -21757,7 +22099,7 @@
   "ext_links": 16,
   "long": 46,
   "over": 22,
-  "phrases": 9,
+  "phrases": 10,
   "repeated": 0,
   "src_alone": 0
  },
