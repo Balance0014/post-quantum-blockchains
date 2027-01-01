@@ -35913,8 +35913,8 @@
    "exposure": {
     "figure": "88.4% of XTZ (993.38 million)",
     "figure_zh": "88.4% 的 XTZ（9.9338 亿枚）",
-    "en": "Castle Labs read every account at one block and counts an account as exposed once its key has signed.",
-    "zh": "Castle Labs 在同一个区块上读了全部账户，签过名的账户算已暴露。",
+    "en": "Castle Labs read every account at one block and counts an account as exposed once its key has signed. We have not repeated the count.",
+    "zh": "Castle Labs 在同一个区块上读了全部账户，签过名的账户算已暴露。我们没有重算。",
     "publisher": "Castle Labs",
     "publisher_zh": "Castle Labs",
     "date": "2026-12-19",
