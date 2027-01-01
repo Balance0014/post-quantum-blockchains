@@ -149,6 +149,10 @@ test.describe('Chart watermark', () => {
       for (const job of [{ kind: 'scatter', path: 'designers/share/sizes/', f: { t: 'scatter', n: 2, pts: [pt('ml-dsa-44', 'lattice', 1312, 2420), pt('xmss', 'hash', 64, 2500)] } },
         { kind: 'page', path: 'charts/years/', f: { t: 'yrs', y0: 2024, y: 2026, k: 17, years: [[2024, 0], [2025, 2], [2026, 17]] } }]) { await PQCards.draw({ size: 'og', ...job }); out.push(PQCards.handle); }
       return out; })).toEqual([true, true]);
+    // 0.7.67: a new year has no launch yet, then one. Both are drawn, and the bar of the busiest year stays inside the picture (1 January 2027: 17 / 0 stopped the whole deploy)
+    expect(await page.evaluate(async () => { const top = [];
+      for (const k of [0, 1]) { const cv = await PQCards.draw({ kind: 'page', size: 'og', path: 'charts/years/', f: { t: 'yrs', y0: 2024, y: 2026, k: 17, years: [[2024, 0], [2025, 2], [2026, 17], [2027, k]] } }); top.push([...cv.getContext('2d').getImageData(0, 0, cv.width, 12).data].join()); }
+      return top[0] === top[1]; }), 'nothing is drawn over the top edge').toBe(true);
   });
 });
 

@@ -464,8 +464,8 @@
     },
     /* how many chains there were at the end of each year */
     years(x, B, f, tone, fl) {
-      const v = f.v, n = v.length, gap = Math.round(B.W * 0.014), w = (B.W - gap * (n - 1)) / n, lp = 28, base = B.Y + B.H - lp * 1.75, H = base - B.Y, m = v[n - 1][1]; handle(x, B.X, B.Y, B.W, H);
-      v.forEach(([y, k], i) => { const h = Math.max(16, k / m * H), X = B.X + i * (w + gap), on = i === n - 1; step(x, X, base - h, w, h, on ? TONE[tone] : C.lit); label(x, String(y), X + w / 2, base + lp * 1.4, w + gap - 4, on ? TONE[tone][0] : C.label, lp, fl); });
+      const v = f.v, n = v.length, gap = Math.round(B.W * 0.014), w = (B.W - gap * (n - 1)) / n, lp = 28, base = B.Y + B.H - lp * 1.75, H = base - B.Y, m = Math.max(1, ...v.map((r) => r[1])), best = v.reduce((b, r, i) => (r[1] >= v[b][1] ? i : b), 0); /* the scale and the accent go by the highest year: on 1 January 2027 the newest had none, and no picture of the site could be drawn */ handle(x, B.X, B.Y, B.W, H);
+      v.forEach(([y, k], i) => { const h = Math.max(16, k / m * H), X = B.X + i * (w + gap), on = i === best; if (k) step(x, X, base - h, w, h, on ? TONE[tone] : C.lit); /* a year with none has no bar: it stood as high as a year with one */ label(x, String(y), X + w / 2, base + lp * 1.4, w + gap - 4, on ? TONE[tone][0] : C.label, lp, fl); });
       return true;
     },
     /* our mark in a tile, as an app's icon is drawn; a sign in a circle sits on its corner where the page asks or offers something. Without the
