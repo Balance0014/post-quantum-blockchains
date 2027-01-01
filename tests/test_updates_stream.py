@@ -48,6 +48,11 @@ class Stream(unittest.TestCase):
             while f'{y}-{m:02d}' <= self.upto[:7]:
                 months.append(f'{y}-{m:02d}')
                 y, m = (y, m + 1) if m < 12 else (y + 1, 1)
+            # 1 January 2027: a month that has just begun has no page until something happened in it; a page that is missing with entries on file is a fault
+            now = months[-1]
+            if now not in pages and not any(str(t.get('date') or '').startswith(now) and t['date'] <= self.upto and (k == 'x_talk' or t.get('verified', True) and t.get('pq') != 'none')
+                                            for c in doc if c['id'] in listed for k in ('milestones', 'x_talk') for t in c.get(k) or []):
+                months.pop()
             self.assertEqual(sorted(pages), months, f'{pre}changes/: a page for every month since September 2026')
             for month, h in pages.items():
                 rows = [t for c in doc if c['id'] in listed for t in c.get('milestones') or [] if re.fullmatch(month + r'(-\d\d)?', t.get('date') or '') and t['date'] <= self.upto and t.get('verified', True) and t.get('pq') != 'none']
