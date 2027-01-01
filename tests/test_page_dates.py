@@ -77,6 +77,8 @@ class Signature(unittest.TestCase):
 MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
 
 
+LAST30 = re.compile(r'^(?:\d+ · )?(?:\d+ chains? moved up a stage in the last 30 days|近 30 天有 \d+ 条链升了阶段)$')
+
 def calendar(w):
     """A piece of text with each day written one way, without its year, and without the month a title names."""
     w = re.sub(r'[(（](?:[A-Z][a-z]{2} \d{4}|\d{4} 年 \d{1,2} 月)[)）]', '', w)
@@ -193,8 +195,9 @@ class Sitemap(unittest.TestCase):
         # ends on a day of its own. Those pages do say something else that day; any other difference is still an error
         def differs(p):
             was, now = ({calendar(w) for w in PD.words((x / p / 'index.html').read_text(encoding='utf-8'))} for x in (self.site, b))
-            return sorted((was ^ now) - {'New', '新收录'})
-        turn = {x + p for x in ('', 'zh/') for p in ('milestones/', 'official/')} if nxt[:4] != max(day, recorded)[:4] else set()  # years as columns, "this year", years left
+            # the count of the last 30 days rolls with the day: it may be lower tomorrow with no new data
+            return sorted(w for w in (was ^ now) - {'New', '新收录'} if not LAST30.search(w))
+        turn = {x + p for x in ('', 'zh/') for p in ('milestones/', 'official/')} if nxt[:4] != min(oldest, recorded)[:4] else set()  # years as columns, "this year", years left; the site still says the day of its oldest reading (1 January 2027: read on 31 December, released on the 1st)
         self.assertEqual({p: differs(p)[:6] for p in a if moved.get(p) != a[p] and p not in {'', 'zh/', 'changes/', 'zh/changes/'} | due | turn and (p not in moved or differs(p))}, {})
         # one chain's sentence changes: only pages that show it move
         h = root / 'data/holders.json'

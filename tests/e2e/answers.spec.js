@@ -85,7 +85,7 @@ test.describe('Search answers', () => {
   test('Status list: every chain once, by what a holder can do, dated in its intro; filters still give the table', async ({ page, u, lang }) => {
     await page.goto(u('view/'));
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
-    await expect(page.locator('p.vw-d')).toContainText(/2026/);
+    await expect(page.locator('p.vw-d')).toContainText(await page.evaluate(() => (window.PQ.asof || window.PQ.checked).slice(0, 4))); // the year of the data, whatever year it is
     const groups = page.locator('.vw-g');
     expect(await groups.count()).toBeGreaterThanOrEqual(4);
     const n = await page.locator('.vw-g .vw-list li, .vw-g .early tbody tr').count();

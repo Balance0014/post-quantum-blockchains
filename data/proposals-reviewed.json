@@ -235,6 +235,14 @@
   "https://github.com/ethereum/eth-xmss-vrf/pull/102": "2026-12-31: merged 30 December; the saved cache follows the level ERC-8519 sets; same scheme, same parameters.",
   "https://github.com/ethereum/eth-xmss-vrf/pull/103": "2026-12-31: merged 31 December; faster signing from a cache in memory; no scheme change.",
   "https://github.com/ethereum/eth-xmss-vrf/pull/105": "2026-12-31: merged 31 December; faster signing from a cache in memory; no scheme change.",
-  "https://github.com/ethereum/eth-xmss-vrf/pull/107": "2026-12-31: merged 31 December; faster signing from a cache in memory; no scheme change."
+  "https://github.com/ethereum/eth-xmss-vrf/pull/107": "2026-12-31: merged 31 December; faster signing from a cache in memory; no scheme change.",
+  "https://github.com/ethereum/EIPs/pull/13079": "2027-01-01: merged; draft EIP-8483 names two more requests it ignores (duplicate keys, a target that is exiting); no scheme change.",
+  "https://github.com/ethereum/EIPs/pull/13081": "2027-01-01: open; a clarification in draft EIP-8585; its pseudocode does not change.",
+  "https://github.com/ethereum/ERCs/pull/2460": "2027-01-01: open; draft ERC-8519 would count a tool that signs a registration as a signer; no scheme change.",
+  "https://github.com/anza-xyz/solana-sdk/pull/1150": "2027-01-01: open; an ML-DSA-44 key pair for developers, after SIMD-0759. Look again when it merges.",
+  "https://github.com/aptos-labs/aptos-ts-sdk/pull/1034": "2027-01-01: open; accounts that need an Ed25519 and an SLH-DSA key, in the developer kit. Look again when it merges.",
+  "https://github.com/dogecoinfoundation/libdogecoin/pull/468": "2027-01-01: open; builds liboqs without a faulty ML-DSA verifier for AVX2 processors (liboqs issue 2721); a library, not the network.",
+  "https://github.com/dashpay/platform/pull/8286": "2027-01-01: merged 31 December; a restored wallet finds post-quantum credits at all three key types; no new scheme (the row of 24 December describes the addresses).",
+  "https://github.com/ScottDog-dev/Falcon-PL/pull/104": "2027-01-01: merged; a testnet bridge to Ethereum Sepolia; account signatures stay Falcon-512 and there is no mainnet."
  }
 }

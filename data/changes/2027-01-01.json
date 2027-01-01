@@ -1,0 +1,207 @@
+{
+ "date": "2027-01-01",
+ "kind": "corrections",
+ "version": "0.7.67",
+ "title": {
+  "en": "Ethereum tells validators to set a withdrawal address; its second Hegotá network is up",
+  "zh": "以太坊提醒验证者先设提款地址；第二个 Hegotá 开发网络已在跑"
+ },
+ "about": "hegota-devnet-1 has run since 29 December 2026 with the leanSPHINCS set of the draft of 21 December (40-byte keys, 6,772-byte signatures). The Ethereum page still said that no network ran it. We read a transfer signed this way from the network. No stage changes. Not written by the patrol. The Ethereum Foundation warned validators without a withdrawal address on 31 December. Aere Network has its first outside mainnet node with public reads. The Neural Engine Byte desktop wallet can upgrade an address.",
+ "chains": [
+  {
+   "chain": "ethereum",
+   "short": {
+    "en": "notice to validators; stage unchanged",
+    "zh": "提醒验证者；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 31 Dec 2026: the Ethereum Foundation tells validators without a withdrawal address to set one before the Izar upgrade.",
+     "zh": "新增 2026-12-31：以太坊基金会提醒没设提款地址的验证者，在 Izar 升级前设好。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 31 Dec 2026.",
+     "zh": "现为 2026-12-31。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 29 Dec 2026: hegota-devnet-1, the second Hegotá developer network, where accounts can sign with leanSPHINCS.",
+     "zh": "新增 2026-12-29：第二个 Hegotá 开发网络 hegota-devnet-1，账户能用 leanSPHINCS 签名。"
+    },
+    {
+     "field": "data",
+     "en": "Corrected: the page said that no network ran the larger leanSPHINCS set (40-byte keys, 6,772-byte signatures). hegota-devnet-1 has run it since 29 December.",
+     "zh": "更正：页面原来写，更大的那组 leanSPHINCS（公钥 40 字节、签名 6,772 字节）还没有网络在跑。hegota-devnet-1 从 12 月 29 日起就在跑。"
+    }
+   ]
+  },
+  {
+   "chain": "aere-network",
+   "short": {
+    "en": "first outside node with public reads; stage unchanged",
+    "zh": "有了第一个外部节点可公开读取；阶段不变"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "Updated: an outside operator, ANODE.TEAM, has offered public mainnet reads on its own domain since 31 December. We read a block from it and from the project: the hashes match.",
+     "zh": "更新：外部运营方 ANODE.TEAM 从 12 月 31 日起在自己的域名上开放主网读取。我们从它和项目方各读了同一个区块，哈希一致。"
+    }
+   ]
+  },
+  {
+   "chain": "neural-engine-byte",
+   "short": {
+    "en": "desktop wallet upgrades an address too; stage unchanged",
+    "zh": "桌面钱包也能升级地址；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "New: the desktop wallet 0.3.0 of 31 December can upgrade an address too.",
+     "zh": "新增 2026-12-31：桌面钱包 0.3.0 也能升级地址。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 31 Dec 2026.",
+     "zh": "现为 2026-12-31。"
+    },
+    {
+     "field": "data",
+     "en": "Updated: what a holder can do now, and how, name the desktop wallet 0.3.0.",
+     "zh": "更新：现在能不能用、怎么做，写上了桌面钱包 0.3.0。"
+    }
+   ]
+  },
+  {
+   "chain": "quantaureum",
+   "short": {
+    "en": "multisig fix released; stage unchanged",
+    "zh": "多签的修复已发布；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "New: the release of 31 December with the fix for shared wallets. We could not confirm that mainnet runs it.",
+     "zh": "新增 2026-12-31：带多签钱包修复的版本发布。主网换没换上，还没核实到。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 31 Dec 2026.",
+     "zh": "现为 2026-12-31。"
+    }
+   ]
+  },
+  {
+   "chain": "tezos",
+   "short": {
+    "en": "Vienna B went to the vote; stage unchanged",
+    "zh": "Vienna B 进入投票；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "New: Vienna B went to the exploration vote on 31 December, which ends on 14 January 2027; Vienna A dropped out.",
+     "zh": "新增 2026-12-31：Vienna B 进入探索投票，到 2027-01-14 结束；Vienna A 出局。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 31 Dec 2026.",
+     "zh": "现为 2026-12-31。"
+    }
+   ]
+  },
+  {
+   "chain": "bitcoin",
+   "short": {
+    "en": "Waystone revised; stage unchanged",
+    "zh": "Waystone 改版；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "New: on 30 December Waystone's authors published it as three draft BIPs; it now allows today's secp256k1 alone.",
+     "zh": "新增 2026-12-30：Waystone 的作者把它写成三份 BIP 草案，现在允许单用 secp256k1。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 30 Dec 2026.",
+     "zh": "现为 2026-12-30。"
+    }
+   ]
+  },
+  {
+   "chain": "tron",
+   "short": {
+    "en": "two drafts added; stage unchanged",
+    "zh": "补上两份草案；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "New: draft TIP-972 (wallet keys) and draft TIP-971 (block size limit), 31 December.",
+     "zh": "新增 2026-12-31：草案 TIP-972（钱包密钥）和 TIP-971（区块上限）。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 31 Dec 2026.",
+     "zh": "现为 2026-12-31。"
+    }
+   ]
+  },
+  {
+   "chain": "thorchain",
+   "short": {
+    "en": "vault contract merged, not in use",
+    "zh": "金库合约已合并，还没用上"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "New: on 31 December the vault contract for Ethereum-type chains (!5545) was merged into the develop branch; nothing uses it yet.",
+     "zh": "新增 2026-12-31：给以太坊类链用的金库合约（第 5545 号）合并进开发分支，还没用上。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 31 Dec 2026.",
+     "zh": "现为 2026-12-31。"
+    }
+   ]
+  },
+  {
+   "chain": "waves",
+   "short": {
+    "en": "developer library can sign with ML-DSA",
+    "zh": "开发包能加 ML-DSA 签名"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "New: on 29 December the developer library waves-transactions 5.1 added ML-DSA signing; mainnet does not accept it yet.",
+     "zh": "新增 2026-12-29：开发包 waves-transactions 5.1 版能加 ML-DSA 签名，主网还不接受。"
+    }
+   ]
+  },
+  {
+   "chain": "qrl",
+   "short": {
+    "en": "QRL 2.0 node code drops secp256k1",
+    "zh": "QRL 2.0 节点代码删掉 secp256k1"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "New: on 29 December go-qrl PR #157 removed secp256k1 from the QRL 2.0 execution node.",
+     "zh": "新增 2026-12-29：go-qrl PR #157 把 secp256k1 从 QRL 2.0 执行层节点里删掉。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 29 Dec 2026.",
+     "zh": "现为 2026-12-29。"
+    }
+   ]
+  }
+ ]
+}

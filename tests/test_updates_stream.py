@@ -16,6 +16,16 @@ import built  # noqa: E402
 import build_site as B  # noqa: E402
 
 
+def months_due(upto, dated):
+    """The months that must have a page: every one since September 2026. The month that is running has none until something happened in it
+    (1 January 2027: the first day of the year had no entry yet, and the day's data could not go out)."""
+    out, y, m = [], 2026, 9
+    while f'{y}-{m:02d}' <= upto[:7]:
+        out.append(f'{y}-{m:02d}')
+        y, m = (y, m + 1) if m < 12 else (y + 1, 1)
+    return out if any(d.startswith(out[-1]) for d in dated) else out[:-1]
+
+
 class Stream(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -37,6 +47,12 @@ class Stream(unittest.TestCase):
             self.assertEqual([e['d'] for e in rows], sorted((e['d'] for e in rows), reverse=True), 'newest first')
         self.assertEqual([e['k'] for e in self.rows['en']], [e['k'] for e in self.rows['zh']], 'both languages show the same entries in the same order')
 
+    def test_the_first_day_of_a_month(self):
+        had = ['2026-09-02', '2026-10-05', '2026-11-30', '2026-12-31']
+        self.assertEqual(months_due('2027-01-01', had), ['2026-09', '2026-10', '2026-11', '2026-12'])
+        self.assertEqual(months_due('2027-01-01', had + ['2027-01-01'])[-1], '2027-01')  # an entry, and the page is due
+        self.assertEqual(months_due('2027-02-01', ['2026-09-02', '2027-02-01'])[-3:], ['2026-12', '2027-01', '2027-02'])  # a month that is over keeps its page
+
     def test_a_month_page_holds_its_whole_month(self):
         """0.7.41: "Every post-quantum update recorded in September 2026" stood over 2 entries of 36: the 90 days cut the month. Every built month
         page is counted against data/chains.json itself, and no published month goes: its address was given to search engines."""
@@ -44,10 +60,9 @@ class Stream(unittest.TestCase):
         at, listed = built.site(), {v['id'] for v in self.views}
         for pre in ('', 'zh/'):
             pages = {p.parent.name: p.read_text(encoding='utf-8') for p in (at / f'{pre}changes').glob('*/index.html') if re.fullmatch(r'\d{4}-\d\d', p.parent.name)}
-            months, y, m = [], 2026, 9
-            while f'{y}-{m:02d}' <= self.upto[:7]:
-                months.append(f'{y}-{m:02d}')
-                y, m = (y, m + 1) if m < 12 else (y + 1, 1)
+            dated = [t['date'] for c in doc if c['id'] in listed for k in ('milestones', 'x_talk') for t in c.get(k) or []
+                     if t.get('date') and t['date'] <= self.upto and (k == 'x_talk' or t.get('verified', True) and t.get('pq') != 'none')]
+            months = months_due(self.upto, dated)
             self.assertEqual(sorted(pages), months, f'{pre}changes/: a page for every month since September 2026')
             for month, h in pages.items():
                 rows = [t for c in doc if c['id'] in listed for t in c.get('milestones') or [] if re.fullmatch(month + r'(-\d\d)?', t.get('date') or '') and t['date'] <= self.upto and t.get('verified', True) and t.get('pq') != 'none']
