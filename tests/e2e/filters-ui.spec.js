@@ -147,6 +147,7 @@ test.describe('Titles and contents', () => {
   test('desktop: a title becomes the site\'s own tip on hover (no grey system bubble); the element keeps its name', async ({ page, u, phone }) => {
     test.skip(phone, 'a pointer that hovers');
     await page.goto(u('chains/bitcoin/'));
+    await page.locator('.tl-more button[data-fold]').first().click(); // the newest steps may have no archive copy yet (1 January 2027: none of the six shown had one)
     const a = page.locator('a.arc:visible').first(); // 0.7.44: a link with words has none; the archive's date is one that stays
     const [t, name] = [await a.getAttribute('title'), (await a.innerText()).trim()];
     expect(t).toBeTruthy();
