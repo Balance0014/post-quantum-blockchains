@@ -60,8 +60,13 @@
    "items": [
     {
      "field": "timeline",
-     "en": "Updated 30 Dec 2026: the desktop wallet 0.3.0 of 31 December can upgrade an address too.",
-     "zh": "更新 2026-12-30：12 月 31 日的桌面钱包 0.3.0 也能升级地址。"
+     "en": "New: the desktop wallet 0.3.0 of 31 December can upgrade an address too.",
+     "zh": "新增 2026-12-31：桌面钱包 0.3.0 也能升级地址。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 31 Dec 2026.",
+     "zh": "现为 2026-12-31。"
     },
     {
      "field": "data",
@@ -79,8 +84,13 @@
    "items": [
     {
      "field": "timeline",
-     "en": "Updated 25 Dec 2026: the fix for shared wallets came out in the release of 31 December. We could not confirm that mainnet runs it.",
-     "zh": "更新 2026-12-25：多签钱包的修复已随 12 月 31 日的版本发布。主网换没换上，还没核实到。"
+     "en": "New: the release of 31 December with the fix for shared wallets. We could not confirm that mainnet runs it.",
+     "zh": "新增 2026-12-31：带多签钱包修复的版本发布。主网换没换上，还没核实到。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 31 Dec 2026.",
+     "zh": "现为 2026-12-31。"
     }
    ]
   },
@@ -112,8 +122,8 @@
    "items": [
     {
      "field": "timeline",
-     "en": "New: on 30 December Waystone's authors published it as three draft BIPs; it now allows today's secp256k1 alone. The 17 December row is marked as revised; the 19 December row says what changed.",
-     "zh": "新增 2026-12-30：Waystone 的作者把它写成三份 BIP 草案，现在允许单用 secp256k1。12-17 一行标明已改版，12-19 一行写明改了什么。"
+     "en": "New: on 30 December Waystone's authors published it as three draft BIPs; it now allows today's secp256k1 alone.",
+     "zh": "新增 2026-12-30：Waystone 的作者把它写成三份 BIP 草案，现在允许单用 secp256k1。"
     },
     {
      "field": "latest",
