@@ -215,20 +215,6 @@
    ]
   },
   {
-   "chain": "bittensor",
-   "short": {
-    "en": "The newest entry names only what its source shows",
-    "zh": "最新一条只写出处里看得到的"
-   },
-   "items": [
-    {
-     "field": "timeline",
-     "en": "30 December: the headline now says that six invalid key attachments were undone; the return of blocks is in the text, with its own source.",
-     "zh": "12-30：标题只写撤销了六次无效的密钥登记；恢复出块写在正文里，另有出处。"
-    }
-   ]
-  },
-  {
    "chain": "verona",
    "short": {
     "en": "Source replaced",

@@ -83,8 +83,8 @@
     }
    },
    "now": {
-    "zh": "账户能用 leanSPHINCS 签名授权转账（EIP-8141 草案），只限 hegota-devnet-0，那是为 Hegotá 升级搭的开发网络（开发者用的测试网）。",
-    "en": "Accounts can authorize transfers with leanSPHINCS signatures (draft EIP-8141), only on hegota-devnet-0, a test network for developers working on the Hegotá upgrade."
+    "zh": "账户能用 leanSPHINCS 签名授权转账（EIP-8141 草案），只限 hegota-devnet-0 和 hegota-devnet-1，两个给开发者用的测试网。",
+    "en": "Accounts can authorize transfers with leanSPHINCS signatures (draft EIP-8141), only on hegota-devnet-0 and hegota-devnet-1, two test networks for developers."
    },
    "need": {
     "zh": "Bogotá 升级定下激活日期，先测试网、后主网",

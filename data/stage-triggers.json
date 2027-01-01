@@ -696,9 +696,9 @@
      "method": "GET",
      "path": "voting_period.kind",
      "op": "not_equals",
-     "value": "proposal",
-     "label": "mainnet governance left the proposal period: a protocol proposal is being voted (exploration, cooldown, promotion or adoption)",
-     "next": "a protocol upgrade is on its way; re-read whether it turns tz5_account_enable on (stage 4 path)"
+     "value": "exploration",
+     "label": "mainnet governance left the exploration vote on Vienna B that opened on 31 December 2026 (ends 14 January 2027)",
+     "next": "passed: cooldown, then the promotion vote; failed: back to a proposal period. Re-read whether the protocol turns tz5_account_enable on (stage 4 path)"
     }
    ],
    "holds": {

@@ -638,6 +638,7 @@ test.describe('Reference pages (built once their data file is in data/)', () => 
     const out = await page.locator('#fig-since .goal-p').evaluate((p) => { const nist = p.querySelector('.goal-n').getBoundingClientRect(); return [...p.querySelectorAll('.goal-c')].flatMap((c) => { const b = c.querySelector('.goal-s').getBoundingClientRect();
       return [...c.querySelectorAll('.goal-d')].filter((d) => { const r = d.getBoundingClientRect(); return Math.abs(r.width - r.height) > 1 || r.left < b.left - 1 || r.right > b.right + 1 || r.top < b.top - 1 || (r.right > nist.left && r.left < nist.right && r.top < nist.bottom && r.bottom > nist.top); }).map((d) => c.innerText.trim()); }); });
     expect(out, 'every ring round and inside its own quarter or year, none under the NIST line\'s label').toEqual([]);
+    await expect(page.locator('#fig-since .goal-c.nist'), 'one line, at the end of the year (0.7.66: next year has four columns, and each drew its own)').toHaveCount(1);
     const rows = page.locator('#goal-rows > li'), n = await rows.count();
     await expect(page.locator('#goal-rows > li:visible')).toHaveCount(Math.min(n, 8));
     if (n > 8) { await page.locator('[data-run]').click(); await expect(page.locator('#goal-rows > li:visible')).toHaveCount(n); }

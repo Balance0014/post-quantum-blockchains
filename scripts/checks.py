@@ -6,7 +6,7 @@ lists had been kept by hand, and eight versions went back because one of them wa
   python3 -B scripts/checks.py code                 the scripts and the workflow files
   python3 -B scripts/checks.py data                 the data, the pictures, the archive, the generated files
   python3 -B scripts/checks.py site --site DIR      the built website (built into DIR first when it is not there)
-  python3 -B scripts/checks.py tests [--part 1/2]   every unit test
+  python3 -B scripts/checks.py tests [--part 1/4]   every unit test
   python3 -B scripts/checks.py                      all of them (the site goes to _site, unless --site says otherwise)
 
 Every check runs even when an earlier one fails, and the end names each that failed: exit status 1. A check that writes says so by its place:

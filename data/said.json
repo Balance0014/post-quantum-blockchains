@@ -82,8 +82,8 @@
   "solana": {
    "stage": 3,
    "newest": "2026-12-24",
-   "steps": 17,
-   "checked": "2026-12-31",
+   "steps": 18,
+   "checked": "2027-01-01",
    "rows": [
     {
      "said": {
@@ -118,9 +118,9 @@
   },
   "ethereum": {
    "stage": 3,
-   "newest": "2026-12-30",
-   "steps": 34,
-   "checked": "2026-12-31",
+   "newest": "2026-12-31",
+   "steps": 37,
+   "checked": "2027-01-01",
    "rows": [
     {
      "said": {
@@ -498,8 +498,8 @@
   "polygon": {
    "stage": 1,
    "newest": "2026-12-03",
-   "steps": 2,
-   "checked": "2026-12-31",
+   "steps": 3,
+   "checked": "2027-01-01",
    "rows": [
     {
      "said": {

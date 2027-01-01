@@ -376,7 +376,7 @@ const UI = {
     of_day: { day: (d) => d, month: (d, y, m) => `${d} (the document says from ${MONTHS_EN[m - 1]} ${y})`, end: (d, y) => `${d} (the end of ${y})`, year: (d, y) => `${d} (the document says only ${y}; drawn at the end of it)` },
     of_lg_doc: "A circle is the day a document came out:", of_lg_mixed: "Several kinds that day", of_lg_n: "Number: how many came out within two weeks", of_lg_y: "A year that documents set a deadline in; choose it to see which",
     of_mean_h: "What it means for your coins", of_mean_a: "These deadlines are for governments, systems that follow NIST standards and, in some countries, banks and other key sectors. None of them applies to a blockchain or asks anything of you.", of_mean_kr: ["South Korea’s draft plan is for exchanges", "regulator, 28 Dec 2026"],
-    of_mean_k1: ["NIST’s timetable does not name Bitcoin’s and Ethereum’s secp256k1. Other allowed curves take the status of their strength (", "timetable", "); NIST allows secp256k1 for blockchain uses, at 128 bits like P-256 (", "SP 800-186", "). Read together: the same group. That is our reading."], of_mean_two: ["Chains that sign with two algorithms: after 2027 the old one may still be half of a dual signature, if the other half is approved (", "timetable", ")."],
+    of_mean_k1: ["NIST’s timetable does not name secp256k1, the curve Bitcoin and Ethereum use. It says other allowed curves take the status of their strength (", "timetable", "). NIST allows secp256k1 for blockchain uses and puts it at 128 bits, the same as P-256 (", "SP 800-186", ")."], of_mean_two: ["Chains that sign with two algorithms: after 2027 the old one may still be half of a dual signature, if the other half is approved (", "timetable", ")."],
     of_mean_link: "See every chain, sorted by stage", of_all_h: "All sources", of_all_n: (n) => `${n} government documents, the full timeline and what comes next`,
     of_tbl: "Where each chain stands now: the tracker table",
     of_std: "The current standards and the people who designed them are on the designers page", of_dl2: "Download the deadlines (JSON)",
@@ -791,13 +791,13 @@ const UI = {
     of_open: "看原文", of_dl: "下载时间线（JSON）",
     of_hero: "NIST 的新日期：P-256、Ed25519 这类小于 384 位的曲线现在起弃用（还能用，但不鼓励），2027 年后不许再签新的。所有易受量子攻击的签名，计划 2032 年后普遍禁用。",
     of_hero_src: (d) => `出处：NIST 密码算法停用时间表，${d}`,
-    of_lad_h: "各国的期限", of_chk: (d, more) => `引文核对：${[...new Set(more.map((m) => m[1]))].map((x) => `${more.filter((m) => m[1] === x).map((m) => m[0]).join("、")} ${x}，`).join("")}${more.length ? "其他 " : ""}${d}`,
+    of_lad_h: "各国的期限", of_chk: (d, more) => `引文核对：${[...new Set(more.map((m) => m[1]))].map((x) => `${more.filter((m) => m[1] === x).map((m) => m[0]).join("、")} ${x}，`.replace("） ", "）")).join("")}${more.length ? "其他 " : ""}${d}`,
     of_done: (p, w) => `${p} · ${w}前换完`, of_kind: { start: "开始迁移", plan: "定好计划", deprecated: "弃用", complete: "换完", disallow: "禁用" }, of_circle: "开始迁移或定好计划", of_solid: "实心：规定", of_hollow: "空心：官方指南、建议或预期", of_for: "对象", of_basis: "依据", of_this_year: "今年",
     of_cap: (y, m, end) => end ? `${y} 年底` : `${y} 年 ${m} 月`,
     of_day: { day: (d) => d, month: (d, y, m) => `${d}（文件写的是 ${y} 年 ${m} 月起）`, end: (d, y) => `${d}（${y} 年底）`, year: (d, y) => `${d}（文件只写了 ${y} 年，按年底画）` },
     of_lg_doc: "圆圈 = 文件发布的那天：", of_lg_mixed: "同一天有几类", of_lg_n: "圈里的数字 = 两周内发布了几份", of_lg_y: "有文件把期限定在那一年，点年份看是哪几份",
     of_mean_h: "和你的币有什么关系", of_mean_a: "这些期限管的是政府和照 NIST 标准做的系统，有的国家还包括银行等关键行业；没有一条管区块链，也不要求你做什么。", of_mean_kr: ["韩国的草案管的是交易所", "金融委员会 12-28"],
-    of_mean_k1: ["NIST 时间表没点名比特币、以太坊用的 secp256k1，但别的获准曲线按强度定（", "时间表", "）；NIST 允许它用于区块链，强度 128 位，同 P-256（", "SP 800-186", "）。连起来读是同一类，这是我们的读法。"], of_mean_two: ["用两种算法一起签的链：2027 年后，旧算法仍可当双重签名的一半，只要另一半是获准的算法（", "时间表", "）。"],
+    of_mean_k1: ["NIST 时间表没点名比特币、以太坊用的 secp256k1，写的是允许用的其他曲线按强度算同一状态（", "时间表", "）。NIST 允许 secp256k1 用在区块链上，强度 128 位，和 P-256 一样（", "SP 800-186", "）。"], of_mean_two: ["用两种算法一起签的链：2027 年后，旧算法仍可当双重签名的一半，只要另一半是获准的算法（", "时间表", "）。"],
     of_mean_link: "按阶段看每条链走到哪一步", of_all_h: "全部原文", of_all_n: (n) => `${n} 份政府文件、完整时间线和接下来的节点`,
     of_tbl: "每条链现在到哪个阶段：看主表",
     of_std: "现行标准和它们的设计者，见设计者页", of_dl2: "下载各国期限（JSON）",
@@ -3032,7 +3032,7 @@ function goalsChart() {
     const card = cardAttr({ ci: g.id, t: name(c), d: when, evh: L("gz_evh"), ev: [{ t: T(g), w: T(g.by), url: g.url }] });
     return `<a class="goal-d${g.due === "mainnet" ? "" : " pre"}" href="${chainURL(c.id)}" aria-label="${esc(label)}"${card}>${chainIcon(c, 16)}</a>`;
   };
-  return `<div class="goal"><div class="goal-p">${cols.map((c, i) => `<div class="goal-c${c.y === D.ahead.nist ? " nist" : c.q === "" ? " past" : ""}" style="flex-grow:${nOf(c)}"><div class="goal-s" style="--n:${nOf(c)}">${c.g.map(mark).join("")}</div><span class="goal-x">${c.q ? `Q${c.q}` : c.y}${c.q && (c.q === 1 || i === cols.findIndex((x) => x.q)) ? `<small>${c.y}</small>` : ""}</span></div>`).join("")}<span class="goal-n">${esc(L("gz_nist")(D.ahead.nist))}</span></div></div>`;
+  return `<div class="goal"><div class="goal-p">${cols.map((c, i) => `<div class="goal-c${c.y === D.ahead.nist && (cols[i + 1] || {}).y !== c.y /* the year after this one has four columns: the line stands at its end */ ? " nist" : c.q === "" ? " past" : ""}" style="flex-grow:${nOf(c)}"><div class="goal-s" style="--n:${nOf(c)}">${c.g.map(mark).join("")}</div><span class="goal-x">${c.q ? `Q${c.q}` : c.y}${c.q && (c.q === 1 || i === cols.findIndex((x) => x.q)) ? `<small>${c.y}</small>` : ""}</span></div>`).join("")}<span class="goal-n">${esc(L("gz_nist")(D.ahead.nist))}</span></div></div>`;
 }
 const GOAL_N = 8;
 function goalsList() {
@@ -6428,7 +6428,7 @@ function renderOfficial() {
     const doneBy = (n) => L("of_done")(T(n.part), lang === "zh" ? cap(n) : cap(n).replace(/^End /, "the end of "));
     const what = (n) => n.part ? doneBy(n) : `${KD[n.kind]}${said(n) ? ` · ${said(n)}` : ""}`;
     const item = (n) => `${n === first ? nowLine : ""}<details class="dsc ld-it" data-at="${n.at}" data-g="${esc(n.row.group)}"><summary>${mk(n.kind, n.force)}<span class="ld-it-h"><b>${esc(T(n.row.name))}</b> ${tag(n)}${n.fw ? " " : "· "}${esc(what(n))}</span><span class="ld-it-w">${esc(T(n.what))}${n.who ? `<small>${esc(L("of_for"))}${CO()}${esc(T(n.who))}</small>` : ""}</span>${ICON_CHEV}</summary>${quoteHTML(n, false)}</details>`;
-    ladder = `<h2 id="deadlines">${esc(L("of_lad_h"))}</h2>${LD.checked ? `<p class="note-small of-chk">${esc(L("of_chk")(fmtDate(LD.checked), LD.rows.filter((r) => r.checked).map((r) => [T(r.name), fmtDate(r.checked)])))}</p>` : ""}
+    ladder = `<h2 id="deadlines">${esc(L("of_lad_h"))}</h2>${LD.checked ? `<p class="note-small of-chk">${esc(L("of_chk")(fmtDate(LD.checked), LD.rows.filter((r) => r.checked).map((r, i, all) => [all.some((o) => o !== r && T(o.name) === T(r.name)) ? (T(r.name) + (lang === "zh" ? `（${T(r.sub)}）` : ` (${T(r.sub)})`)) : T(r.name), fmtDate(r.checked)])))}</p>` : ""}
     <figure class="card of-lad"><div class="ld-legend">${Object.keys(KD).filter((k) => k !== "plan").map((k) => `<span>${mk(k)}${esc(k === "start" ? L("of_circle") : KD[k])}</span>`).join("")}<span><i class="ld-mk k-complete f-rule" aria-hidden="true"></i>${esc(L("of_solid"))}</span><span><i class="ld-mk k-complete" aria-hidden="true"></i>${esc(L("of_hollow"))}</span><span class="ld-lt"><i aria-hidden="true"></i>${esc(L("of_today"))}</span></div>
       <div class="ld-filter" role="group" aria-label="${esc(L("of_lad_h"))}">${["", ...groups].map((g) => `<button type="button" class="fbtn" data-ldg="${esc(g)}" aria-pressed="${!g}">${esc(g ? gname(g) : L("of_all"))}</button>`).join("")}</div>
       <div class="ld-grid" style="--tx:${tx(today)}">${WM_BOX}
