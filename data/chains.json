@@ -11174,15 +11174,15 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-25",
-    "text": "QRL’s December 25 update says Qrysm moved its node discovery to Falcon-1024 node keys. On December 28 that code was in a developer’s own copy; the project’s repository still created secp256k1 node keys.",
-    "zh": "QRL 12 月 25 日周报称，Qrysm 已把节点发现使用的节点密钥改为 Falcon-1024。12 月 28 日读代码：改动在一位开发者自己的副本里，还没进项目的代码库，那里生成节点密钥仍用 secp256k1。",
+    "date": "2026-12-29",
+    "text": "go-qrl PR #157 removes secp256k1 from the QRL 2.0 execution node. Remote RPC connections to a node now need TLS, with ML-KEM-1024 key exchange and ML-DSA-87 certificates.",
+    "zh": "go-qrl PR #157：QRL 2.0 执行层节点删掉了 secp256k1；远程调用节点接口（RPC）必须加密：用 ML-KEM-1024 交换密钥，证书用 ML-DSA-87 签名。",
+    "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "QRL says Qrysm moved its node discovery to Falcon-1024 node keys; as of December 28 the code was not merged into the project.",
-     "zh": "QRL 称 Qrysm 用来互相发现节点的密钥已改用抗量子的 Falcon-1024；截至 12 月 28 日，代码还没合并进项目。"
-    },
-    "is_check_date": false
+     "en": "QRL 2.0 execution nodes now identify themselves only with quantum-resistant keys, in the development branch; not on mainnet yet.",
+     "zh": "QRL 2.0 的开发分支里，执行层节点的身份密钥只剩抗量子的了；主网未上线。"
+    }
    },
    "milestones": [
     {
@@ -11476,6 +11476,25 @@
      "extra_sources": [
       "https://github.com/theQRL/qrysm/blob/main/beacon-chain/p2p/utils.go"
      ]
+    },
+    {
+     "date": "2026-12-29",
+     "type": "code",
+     "grade": "primary",
+     "name": "go-qrl PR #157 removes secp256k1 from the QRL 2.0 execution node. Remote RPC connections to a node now need TLS, with ML-KEM-1024 key exchange and ML-DSA-87 certificates.",
+     "zh": "go-qrl PR #157：QRL 2.0 执行层节点删掉了 secp256k1；远程调用节点接口（RPC）必须加密：用 ML-KEM-1024 交换密钥，证书用 ML-DSA-87 签名。",
+     "status": {
+      "en": "Merged into dev; QRL 2.0 is not on mainnet",
+      "zh": "已合并进 dev 分支；QRL 2.0 尚未上主网"
+     },
+     "source_url": "https://github.com/theQRL/go-qrl/pull/157",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "QRL 2.0 execution nodes now identify themselves only with quantum-resistant keys, in the development branch; not on mainnet yet.",
+      "zh": "QRL 2.0 的开发分支里，执行层节点的身份密钥只剩抗量子的了；主网未上线。"
+     }
     }
    ],
    "unverified": [],
@@ -11685,7 +11704,7 @@
      "theQRL/go-qrllib"
     ]
    },
-   "last_reviewed": "2026-12-27",
+   "last_reviewed": "2027-01-01",
    "migration": {
     "value": "native",
     "en": "QRL 1.x accounts have signed with XMSS since the June 2018 launch, so there are no classical-key coins to move. Moving to QRL 2.0 is a separate step, planned through a smart contract.",
@@ -37836,15 +37855,15 @@
     "zh": "持币人现在用不上抗量子签名：已合入的代码只管节点，还没有版本包含。难点在金库：约 19 个节点共同签名，合作方 Soda Labs 说它见过的抗量子版本最多约 6 方（2026-12-10 的文章）。文中列的办法目前都只是设想；THORChain 还要看比特币等链采用什么。节点自己的 ML-DSA-65 密钥已合入（第 5515、5517 号）；登记上链（第 5518 号）默认关着，要三分之二节点投票才打开。已合入、未发版的代码让节点连接优先用混合 ML-KEM 密钥交换（第 5443 号），它保护通信，不是签名。12 月 3 日的七个合并请求里，有两个已关闭（第 5444、5445 号）。这七个请求的作者，六年多来有 500 多个合并请求被合入。主网从 2026-12-11 起跑 3.22 版，源码没有公开，发布说明写的是以后会公开。"
    },
    "latest_step": {
-    "date": "2026-12-30",
-    "text": "Merge request !5545: a contract to hold a vault's coins on Ethereum-type chains, paying only when two thirds of the nodes sign. Their ML-DSA-65 signatures could be required too once such a chain can check them; its author says none can yet.",
-    "zh": "第 5545 号合并请求：用合约保管金库在以太坊类链上的币，三分之二的节点签名才付款。等这类链能验 ML-DSA-65，才能要求再加这种签名；提交者说现在都还不能。",
+    "date": "2026-12-31",
+    "text": "The vault contract for Ethereum-type chains (!5545) is merged into the develop branch. It pays out when two thirds of a vault's nodes sign, at first with ordinary, not quantum-resistant, signatures. Nothing uses it yet.",
+    "zh": "给以太坊类链用的金库合约（第 5545 号）合并进开发分支：三分之二的节点签名才付款，起步时是普通签名，还不抗量子。还没有地方用它。",
+    "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "THORChain opened code for vaults that could ask nodes for quantum-resistant ML-DSA-65 signatures; not merged.",
-     "zh": "THORChain 提交了金库合约代码，以后可要求节点加上抗量子的 ML-DSA-65 签名；尚未合并。"
-    },
-    "is_check_date": false
+     "en": "THORChain merged a vault contract that can add quantum-resistant signatures once a chain can check them; nothing uses it yet.",
+     "zh": "THORChain 合并了金库合约，等链能验签后可以加抗量子签名；现在还没用上。"
+    }
    },
    "milestones": [
     {
@@ -37952,6 +37971,25 @@
       "zh": "THORChain 提交了金库合约代码，以后可要求节点加上抗量子的 ML-DSA-65 签名；尚未合并。"
      },
      "checked": false
+    },
+    {
+     "date": "2026-12-31",
+     "type": "code",
+     "grade": "primary",
+     "name": "The vault contract for Ethereum-type chains (!5545) is merged into the develop branch. It pays out when two thirds of a vault's nodes sign, at first with ordinary, not quantum-resistant, signatures. Nothing uses it yet.",
+     "zh": "给以太坊类链用的金库合约（第 5545 号）合并进开发分支：三分之二的节点签名才付款，起步时是普通签名，还不抗量子。还没有地方用它。",
+     "status": {
+      "en": "Merged into the develop branch; not in use",
+      "zh": "已合入开发分支；还没用上"
+     },
+     "source_url": "https://gitlab.com/thorchain/thornode/-/merge_requests/5545",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "THORChain merged a vault contract that can add quantum-resistant signatures once a chain can check them; nothing uses it yet.",
+      "zh": "THORChain 合并了金库合约，等链能验签后可以加抗量子签名；现在还没用上。"
+     }
     }
    ],
    "unverified": [],
@@ -38005,7 +38043,7 @@
      "https://github.com/thorchain/thornode"
     ]
    },
-   "last_reviewed": "2026-12-30",
+   "last_reviewed": "2027-01-01",
    "checks": [
     {
      "date": "2026-12-02",
@@ -52307,6 +52345,29 @@
      ]
     },
     {
+     "date": "2026-12-29",
+     "type": "code",
+     "grade": "primary",
+     "name": "The Waves developer library waves-transactions 5.1 can add an ML-DSA-44, 65 or 87 signature to a transaction. It works only where Feature 27 is active, for accounts whose script checks that signature.",
+     "zh": "Waves 给开发者用的 waves-transactions 5.1 版能给交易加 ML-DSA-44、65 或 87 签名。只在第 27 号功能已启用的网络上有用，账户的脚本还要会验这个签名。",
+     "status": {
+      "en": "Released; not usable on mainnet yet",
+      "zh": "已发布；主网还用不上"
+     },
+     "source_url": "https://github.com/wavesplatform/waves-transactions/releases/tag/v5.1.0",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "extra_sources": [
+      "https://github.com/wavesplatform/waves-transactions/pull/127",
+      "https://github.com/wavesplatform/Waves/releases/tag/v1.7.0"
+     ],
+     "news": {
+      "en": "The Waves developer library can now sign transactions with ML-DSA for accounts whose script checks it; mainnet does not support this yet.",
+      "zh": "Waves 开发包能给交易加 ML-DSA 签名了（账户脚本要会验）；主网还不支持。"
+     }
+    },
+    {
      "date": "2026-12-30",
      "type": "testnet",
      "grade": "primary",
@@ -52480,7 +52541,7 @@
     "probe_source": "Public node run by the Waves team.",
     "view_url": "https://wavesexplorer.com/"
    },
-   "last_reviewed": "2026-12-30",
+   "last_reviewed": "2027-01-01",
    "test_network": {
     "name": "Waves Testnet",
     "kind": {
