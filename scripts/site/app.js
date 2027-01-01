@@ -2896,7 +2896,7 @@ function cumHTML() {
   const pts = live.filter((c) => c.since).sort((a, b) => a.since.date.localeCompare(b.since.date) || a.name.localeCompare(b.name));
   const N = pts.length;
   if (!N) return "";
-  const y0 = +pts[0].since.date.slice(0, 4), yc = +D.checked.slice(0, 4);
+  const y0 = +pts[0].since.date.slice(0, 4), yc = +pts[N - 1].since.date.slice(0, 4); /* the year of the newest launch: on 1 January the running year has none, and the text would say "0 of them since the start of 2027" */
   const T0 = Date.UTC(y0, 0, 1), T1 = msUTC(D.checked), TY = Date.UTC(yc, 0, 1);
   /* 欠账总表 §6.1: when most launches are this year, this year gets ZOOM % of the width and the earlier years share the
      rest (an uneven scale, said on the axis) */

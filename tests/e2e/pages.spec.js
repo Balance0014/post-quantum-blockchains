@@ -424,8 +424,8 @@ test.describe('Data page', () => {
   test('a developer network is said to be a test network where the page first names it', async ({ page, u, lang }) => {
     for (const id of ['ethereum', 'conflux']) {
       await page.goto(u(`chains/${id}/`));
-      const first = (await page.locator('main').innerText()).split('\n').find((l) => (lang === 'zh' ? /开发网络/ : /devnet|net8888/i).test(l));
-      expect(first, id).toContain(lang === 'zh' ? '（开发者用的测试网）' : 'a test network for developers');
+      const first = (await page.locator('main').innerText()).split('\n').find((l) => (lang === 'zh' ? /开发网络|devnet/ : /devnet|net8888/i).test(l));
+      expect(first, id).toMatch(lang === 'zh' ? /开发者用的测试网/ : /(?:a test network|two test networks) for developers/); // since 29 December Ethereum has two of them
     }
   });
 
