@@ -3212,6 +3212,8 @@ html:not([data-app="ready"]) .dens{visibility:hidden}
 .wk-s{display:inline-flex;align-items:center;gap:8px}.wk-s i{font-style:normal;color:var(--ink-3)}
 /* fit: the day beside a row */.wk-d{font-size:var(--t-xs);color:var(--ink-3);text-align:right;white-space:nowrap}/* end fit */
 .week-c li{position:relative}.week-c li a::after{content:"";position:absolute;inset:-10px 0;left:0;right:0}html.bt .week-c li{grid-template-columns:minmax(0,1fr)}html.bt :is(.wk-s,.wk-c .cl){flex-wrap:wrap;white-space:normal}html.bt .wk-d{white-space:normal}
+@media (max-width:340px){.wk-c .wk-d{padding-left:0}} /* in a new year the day of a step carries its year: on the narrowest phone it starts under the mark, in one line */
+html.bt .news-a{grid-template-columns:minmax(0,1fr)}html.bt .news-a time{text-align:left} /* large text: the day goes under the name, a long name ran into it */
 .week-c p{margin:0}
 @media (max-width:359px){#chains .h2row .anchor{display:none}#chains .h2row h2{flex:none}} /* the narrowest phones: the heading keeps its word whole beside Filter and Share */
 /* 0.7.39: every chain the heading counts is listed, on a phone too (it said six and showed five) */
