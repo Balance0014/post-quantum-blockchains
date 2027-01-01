@@ -102,6 +102,44 @@
      "zh": "现为 2026-12-31。"
     }
    ]
+  },
+  {
+   "chain": "bitcoin",
+   "short": {
+    "en": "Waystone revised; stage unchanged",
+    "zh": "Waystone 改版；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "New: on 30 December Waystone's authors published it as three draft BIPs; it now allows today's secp256k1 alone. The 17 December row is marked as revised; the 19 December row says what changed.",
+     "zh": "新增 2026-12-30：Waystone 的作者把它写成三份 BIP 草案，现在允许单用 secp256k1。12-17 一行标明已改版，12-19 一行写明改了什么。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 30 Dec 2026.",
+     "zh": "现为 2026-12-30。"
+    }
+   ]
+  },
+  {
+   "chain": "tron",
+   "short": {
+    "en": "two drafts added; stage unchanged",
+    "zh": "补上两份草案；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "New: draft TIP-972 (wallet keys) and draft TIP-971 (block size limit), 31 December.",
+     "zh": "新增 2026-12-31：草案 TIP-972（钱包密钥）和 TIP-971（区块上限）。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 31 Dec 2026.",
+     "zh": "现为 2026-12-31。"
+    }
+   ]
   }
  ]
 }
