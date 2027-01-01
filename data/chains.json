@@ -448,8 +448,8 @@
      "name": "The ten developers' design is revised and renamed Waystone: a P2MR output that accepts secp521r1 (a larger classical curve), hash-based SHRINCS, or both. The rule that could switch the curve off (Tripwire) is dropped, so a SHRINCS branch becomes optional.",
      "zh": "十位开发者的设计改版为 Waystone，P2MR 输出可用 secp521r1（更大的传统曲线）、SHRINCS，或两者一起。能停用该曲线的规则（Tripwire）拿掉，SHRINCS 分支从必须变成可选。",
      "status": {
-      "en": "Revised on 30 December",
-      "zh": "12-30 又改了"
+      "en": "Proposal on a forum; no BIP yet",
+      "zh": "论坛上的提案；还没有 BIP"
      },
      "source_url": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
      "verified": true,
@@ -464,8 +464,8 @@
      "date": "2026-12-19",
      "type": "proposal",
      "grade": "primary",
-     "name": "James O'Beirne posts Hashstone, a rival to Waystone. Its P2MR outputs can use hash-based SHRINCS, secp521r1 (a larger classical curve), or today's secp256k1 alone, which Waystone did not allow until 30 December.",
-     "zh": "James O'Beirne 发布 Hashstone，与 Waystone 并列。P2MR 输出可以用哈希签名 SHRINCS、secp521r1（更大的传统曲线），也可以单用现在的 secp256k1；Waystone 到 12 月 30 日才允许单用它。",
+     "name": "James O'Beirne posts Hashstone, a rival to Waystone. Its P2MR outputs can use hash-based SHRINCS, secp521r1 (a larger classical curve), or today's secp256k1 alone, which Waystone would not allow in new outputs.",
+     "zh": "James O'Beirne 发布 Hashstone，与 Waystone 并列。P2MR 输出可以用哈希签名 SHRINCS、secp521r1（更大的传统曲线），也可以单用现在的 secp256k1；Waystone 不允许新输出单用它。",
      "status": {
       "en": "Proposal on a forum; no BIP yet",
       "zh": "论坛上的提案；还没有 BIP"
@@ -31766,14 +31766,14 @@
     "zh": "主网（链 ID 1668）上有一笔转移 1,000 QAU 的交易用 Dilithium3 签名。项目白皮书写明，不接受别的签名类型。"
    },
    "latest_step": {
-    "date": "2026-12-25",
-    "text": "Another series of security fixes was merged. One closes a hole in shared wallets (multisig): when the node checked a block, it trusted the number of signatures the transaction itself asked for. In the developers' test, one signature passed for a wallet that needs three of five.",
-    "zh": "又合并一批漏洞修复，其中一处在多签钱包：节点检查区块时，信的是交易自己写的「需要几个签名」。开发者的测试里，一个 5 人中要 3 人签的钱包，只有 1 个签名也能过。",
+    "date": "2026-12-31",
+    "text": "The release brings together the fixes merged since 23 December, the one for shared wallets (multisig) among them. We could not confirm that mainnet runs it.",
+    "zh": "这一版合并了 12 月 23 日以来的修复，多签钱包那处也在里面。主网换没换上，还没核实到。",
     "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "Quantaureum, a quantum-resistant chain, merged more security fixes, one for wallets shared by several signers.",
-     "zh": "抗量子链 Quantaureum 又合并一批漏洞修复，其中一处涉及多签钱包。"
+     "en": "Quantaureum, a quantum-resistant chain, released the security fixes of late December, one of them for shared wallets.",
+     "zh": "抗量子链 Quantaureum 发布 12 月下旬的一批漏洞修复，包括多签钱包那处。"
     }
    },
    "milestones": [
@@ -31926,8 +31926,8 @@
      "name": "Before the fix, a node checking a block trusted the number of signatures the transaction itself asked for. In the developers' test, one signature passed for a wallet that needs three of five.",
      "zh": "修之前，节点检查区块时信的是交易自己写的「需要几个签名」。开发者的测试里，一个 5 人中要 3 人签的钱包，只有 1 个签名也能过。",
      "status": {
-      "en": "Released 31 December; not confirmed on mainnet",
-      "zh": "12-31 已发布；主网换没换上未核实"
+      "en": "Merged; not in a release yet",
+      "zh": "已合并；还没随版本发布"
      },
      "source_url": "https://github.com/Quantaureum/qau/commit/0cc35ee77bf75b0291aa67fc8dbba062ee04d45e",
      "verified": true,
@@ -31937,10 +31937,27 @@
      "news": {
       "en": "Quantaureum, a quantum-resistant chain, merged more security fixes, one for wallets shared by several signers.",
       "zh": "抗量子链 Quantaureum 又合并一批漏洞修复，其中一处涉及多签钱包。"
+     }
+    },
+    {
+     "date": "2026-12-31",
+     "type": "code",
+     "grade": "primary",
+     "name": "The release brings together the fixes merged since 23 December, the one for shared wallets (multisig) among them. We could not confirm that mainnet runs it.",
+     "zh": "这一版合并了 12 月 23 日以来的修复，多签钱包那处也在里面。主网换没换上，还没核实到。",
+     "status": {
+      "en": "Released; mainnet not confirmed",
+      "zh": "已发布；主网未核实"
      },
-     "extra_sources": [
-      "https://github.com/Quantaureum/qau/releases/tag/ghsa-security-fixes-2026-12-31"
-     ]
+     "source_url": "https://github.com/Quantaureum/qau/releases/tag/ghsa-security-fixes-2026-12-31",
+     "verified": true,
+     "checked": false,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Quantaureum, a quantum-resistant chain, released the security fixes of late December, one of them for shared wallets.",
+      "zh": "抗量子链 Quantaureum 发布 12 月下旬的一批漏洞修复，包括多签钱包那处。"
+     }
     }
    ],
    "unverified": [
@@ -35443,11 +35460,11 @@
      "date": "2026-12-18",
      "type": "proposal",
      "grade": "official",
-     "name": "Accounts could add ML-DSA-44 (tz5) or SLH-DSA-SHA2-128s (tz6) keys. Stateful accounts must register a tz6 rescue key, unusable until a later upgrade. If adopted, mainnet: around 25 February 2027.",
-     "zh": "账户可加入 ML-DSA-44（tz5）或 SLH-DSA-SHA2-128s（tz6）密钥。stateful 账户都要登记一把 tz6 救援密钥，要等以后的升级才能用。若通过，约 2027-02-25 在主网激活。",
+     "name": "The two are Vienna A and Vienna B. Accounts could add ML-DSA-44 (tz5) or SLH-DSA-SHA2-128s (tz6) keys. Every stateful account must register a tz6 rescue key, unusable until a later protocol upgrade. If adopted, mainnet activation is around 25 February 2027.",
+     "zh": "两个版本是 Vienna A 和 Vienna B：账户可加入 ML-DSA-44（tz5）或 SLH-DSA-SHA2-128s（tz6）密钥。stateful 账户都要登记一把 tz6 救援密钥，但要等以后的协议升级才能用。若通过其中一个，约 2027-02-25 在主网激活。",
      "status": {
-      "en": "Vienna B went on to the next round on 31 December; Vienna A dropped out",
-      "zh": "12 月 31 日 Vienna B 进入下一轮，Vienna A 出局"
+      "en": "Submitted; governance decides",
+      "zh": "已提交；由治理决定"
      },
      "source_url": "https://research-development.nomadic-labs.com/vienna-announcement.html",
      "verified": true,
@@ -46177,8 +46194,8 @@
      "date": "2026-12-30",
      "type": "code",
      "grade": "primary",
-     "name": "Android wallet 0.2.0 and, since 31 December, desktop wallet 0.3.0 can upgrade an existing address to need an ML-DSA-65 and an Ed25519 signature. Two steps, 100 blocks (about 1 hour 40 minutes) apart; it cannot be undone.",
-     "zh": "安卓钱包 0.2.0 和 12 月 31 日的桌面钱包 0.3.0 能把现有地址升级，之后花币要 ML-DSA-65 和 Ed25519 两个签名。分两步做，中间等 100 个区块（约 1 小时 40 分钟），做了不能撤回。",
+     "name": "The Android wallet 0.2.0 can upgrade an existing address, which then needs an ML-DSA-65 and an Ed25519 signature. It takes two steps, 100 blocks apart (about 1 hour 40 minutes), and cannot be undone.",
+     "zh": "安卓钱包 0.2.0 能把现有地址升级，之后花币要 ML-DSA-65 和 Ed25519 两个签名。分两步做，中间等 100 个区块（约 1 小时 40 分钟），做了不能撤回。",
      "status": {
       "en": "Released; opt-in",
       "zh": "已发布；自选"
@@ -46189,20 +46206,36 @@
      "news": {
       "en": "Neural Engine Byte's Android wallet can now make an existing address quantum-resistant without changing it.",
       "zh": "Neural Engine Byte 的安卓钱包现在能把现有地址升级成抗量子，地址不变。"
+     }
+    },
+    {
+     "date": "2026-12-31",
+     "type": "code",
+     "grade": "primary",
+     "name": "Desktop wallet 0.3.0 adds the two-step upgrade that the Android wallet has. Payments then take two signatures, one of them post-quantum.",
+     "zh": "桌面钱包 0.3.0 加上了和安卓钱包一样的两步升级；之后付款要两个签名，其中一个抗量子。",
+     "status": {
+      "en": "Released; opt-in",
+      "zh": "已发布；自选"
      },
-     "extra_sources": [
-      "https://github.com/SilasEigen/neb-wallet-desktop/releases/tag/v0.3.0"
-     ]
+     "source_url": "https://github.com/SilasEigen/neb-wallet-desktop/releases/tag/v0.3.0",
+     "verified": true,
+     "pq": "core",
+     "news": {
+      "en": "Neural Engine Byte's desktop wallet can now make an existing address quantum-resistant without changing it.",
+      "zh": "Neural Engine Byte 的桌面钱包也能把现有地址升级成抗量子，地址不变。"
+     }
     }
    ],
    "latest_step": {
-    "date": "2026-12-30",
-    "text": "Android wallet 0.2.0 and, since 31 December, desktop wallet 0.3.0 can upgrade an existing address to need an ML-DSA-65 and an Ed25519 signature. Two steps, 100 blocks (about 1 hour 40 minutes) apart; it cannot be undone.",
-    "zh": "安卓钱包 0.2.0 和 12 月 31 日的桌面钱包 0.3.0 能把现有地址升级，之后花币要 ML-DSA-65 和 Ed25519 两个签名。分两步做，中间等 100 个区块（约 1 小时 40 分钟），做了不能撤回。",
+    "date": "2026-12-31",
+    "text": "Desktop wallet 0.3.0 adds the two-step upgrade that the Android wallet has. Payments then take two signatures, one of them post-quantum.",
+    "zh": "桌面钱包 0.3.0 加上了和安卓钱包一样的两步升级；之后付款要两个签名，其中一个抗量子。",
+    "is_check_date": false,
     "pq": "core",
     "news": {
-     "en": "Neural Engine Byte's Android wallet can now make an existing address quantum-resistant without changing it.",
-     "zh": "Neural Engine Byte 的安卓钱包现在能把现有地址升级成抗量子，地址不变。"
+     "en": "Neural Engine Byte's desktop wallet can now make an existing address quantum-resistant without changing it.",
+     "zh": "Neural Engine Byte 的桌面钱包也能把现有地址升级成抗量子，地址不变。"
     }
    },
    "checks": [
