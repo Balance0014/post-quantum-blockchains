@@ -1,6 +1,6 @@
 {
  "about": "One short line per source a milestone rests on (scripts/source_change.py); the daily patrol compares against it.",
- "checked_on": "2026-12-31",
+ "checked_on": "2027-01-01",
  "sources": {
   "https://eips.ethereum.org/EIPS/eip-8288": "Draft",
   "https://eips.ethereum.org/EIPS/eip-8425": "Draft",
@@ -291,6 +291,7 @@
   "https://github.com/neo-project/neo/pull/4950": "merged|ready|Widen script and storage limits for post-quantum keys and signatures",
   "https://github.com/neo-project/neo/pull/5000": "open|ready|Add native SmartAccount with two-script verification at Iara",
   "https://github.com/neo-project/proposals/pull/251": "closed|ready|Draft NEP: Post-Quantum Signature Algorithms for Neo N3",
+  "https://github.com/neo-project/proposals/pull/264": "open|draft|Draft NEP: Post-Quantum Signature Algorithms for Neo N3",
   "https://github.com/neptuneprivacy/xnt-core/releases/tag/v0.2.0": "2026-01-21T18:53:34Z|published|release|xnt-core-cli 0.2.0 - Security hotfix and Triton upgrade",
   "https://github.com/neptuneprivacy/xnt-core/releases/tag/v0.3.0": "2026-10-23T21:13:27Z|published|release|v0.3.0 - Mandatory upgrade prior to block 97000",
   "https://github.com/nervosnetwork/ckb-cli/pull/699": "open|ready|feat: add quantum resistant lock script",
