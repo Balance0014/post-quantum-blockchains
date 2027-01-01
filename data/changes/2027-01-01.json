@@ -1,7 +1,7 @@
 {
  "date": "2027-01-01",
  "kind": "corrections",
- "version": "0.7.66",
+ "version": "0.7.67",
  "title": {
   "en": "Ethereum tells validators to set a withdrawal address; its second Hegotá network is up",
   "zh": "以太坊提醒验证者先设提款地址；第二个 Hegotá 开发网络已在跑"
@@ -148,6 +148,58 @@
      "field": "latest",
      "en": "Now 31 Dec 2026.",
      "zh": "现为 2026-12-31。"
+    }
+   ]
+  },
+  {
+   "chain": "thorchain",
+   "short": {
+    "en": "vault contract merged, not in use",
+    "zh": "金库合约已合并，还没用上"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "New: on 31 December the vault contract for Ethereum-type chains (!5545) was merged into the develop branch; nothing uses it yet.",
+     "zh": "新增 2026-12-31：给以太坊类链用的金库合约（第 5545 号）合并进开发分支，还没用上。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 31 Dec 2026.",
+     "zh": "现为 2026-12-31。"
+    }
+   ]
+  },
+  {
+   "chain": "waves",
+   "short": {
+    "en": "developer library can sign with ML-DSA",
+    "zh": "开发包能加 ML-DSA 签名"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "New: on 29 December the developer library waves-transactions 5.1 added ML-DSA signing; mainnet does not accept it yet.",
+     "zh": "新增 2026-12-29：开发包 waves-transactions 5.1 版能加 ML-DSA 签名，主网还不接受。"
+    }
+   ]
+  },
+  {
+   "chain": "qrl",
+   "short": {
+    "en": "QRL 2.0 node code drops secp256k1",
+    "zh": "QRL 2.0 节点代码删掉 secp256k1"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "New: on 29 December go-qrl PR #157 removed secp256k1 from the QRL 2.0 execution node.",
+     "zh": "新增 2026-12-29：go-qrl PR #157 把 secp256k1 从 QRL 2.0 执行层节点里删掉。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 29 Dec 2026.",
+     "zh": "现为 2026-12-29。"
     }
    ]
   }
