@@ -71,8 +71,8 @@
  },
  "ethereum": {
   "today": {
-   "en": "Nothing post-quantum at the protocol level on mainnet: standard externally owned accounts (EOAs) still sign with secp256k1 (smart contract accounts can define custom verification). leanSPHINCS signatures work only on hegota-devnet-0, a developer network for the Hegotá upgrade, not on Sepolia or Hoodi.",
-   "zh": "主网协议层暂无抗量子签名：普通外部账户（EOA）仍用 secp256k1 签名（智能合约账户可自行定义验签逻辑）。leanSPHINCS 签名目前只能在 hegota-devnet-0 上用，那是为 Hegotá 升级搭的开发网，不在 Sepolia 或 Hoodi 测试网上。"
+   "en": "Nothing post-quantum at the protocol level on mainnet: standard externally owned accounts (EOAs) still sign with secp256k1 (smart contract accounts can define custom verification). leanSPHINCS signatures work only on two developer networks, hegota-devnet-0 and hegota-devnet-1, not on Sepolia or Hoodi.",
+   "zh": "主网协议层暂无抗量子签名：普通外部账户（EOA）仍用 secp256k1 签名（智能合约账户可自行定义验签逻辑）。leanSPHINCS 签名目前只能在 hegota-devnet-0 和 hegota-devnet-1 两个开发网络上用，不在 Sepolia 或 Hoodi 测试网上。"
   },
   "signal": {
    "en": "Watch for an activation date for the Bogotá upgrade, first on Sepolia and Hoodi. Core developers aim for the end of Q1 or early Q2 2027, Ethlabs set H1 2027 as its target for the base layer, and no date has been set.",
@@ -2950,8 +2950,8 @@
    "zh": "在公开测试网上，账户可以用 ML-DSA-44（tz5）签名：Quantumnet，以及 12 月 18 日起的 Vnet 和 Viennanet，后两个还支持 SLH-DSA（tz6）密钥。主网的 tz5_account_enable 开关是关闭的。"
   },
   "signal": {
-   "en": "Watch the governance vote on Vienna A and Vienna B, the two upgrade proposals of 18 December 2026. The proposal period ends on 31 December 2026.",
-   "zh": "关注治理对 Vienna A 和 Vienna B 的投票，这是 2026-12-18 提交的两个升级提案。提案期到 2026-12-31 结束。"
+   "en": "Watch the governance vote on Vienna B, the upgrade that would bring post-quantum keys to mainnet. This round ends on 14 January 2027.",
+   "zh": "关注治理对 Vienna B 的投票，通过并激活后，主网账户才能用抗量子密钥。这一轮到 2027-01-14 结束。"
   },
   "action": {
    "en": "There is no post-quantum step to take on mainnet now; accounts with post-quantum keys work only on test networks.",
@@ -4021,8 +4021,8 @@
  },
  "neural-engine-byte": {
   "today": {
-   "en": "Opt-in only. The Android wallet can upgrade your address in place; the desktop wallet can show a second address. Both then need an ML-DSA-65 and an Ed25519 signature. Ordinary addresses still spend with Ed25519 alone.",
-   "zh": "需自己启用。安卓钱包能把现有地址直接升级，桌面钱包能显示第二个收款地址；两种都要 ML-DSA-65 和 Ed25519 两个签名。普通地址仍只用 Ed25519 花费。"
+   "en": "Opt-in only. The Android wallet (v0.2.0) and the desktop wallet (v0.3.0) can upgrade your address in place, which then needs an ML-DSA-65 and an Ed25519 signature. Ordinary addresses still spend with Ed25519 alone.",
+   "zh": "需自己启用。安卓钱包（v0.2.0）和桌面钱包（v0.3.0）都能把现有地址直接升级，之后花币要 ML-DSA-65 和 Ed25519 两个签名。普通地址仍只用 Ed25519 花费。"
   },
   "signs": {
    "en": "Ed25519 by default; SLH-DSA or ML-DSA-65 locks by choice",
@@ -4033,8 +4033,8 @@
    "zh": "关注是否出现外部审计、第三方浏览器，以及 Ed25519 是否定下停用高度。"
   },
   "action": {
-   "en": "On Android, press \"Upgrade my address\", wait about 1 hour 40 minutes, then finish; you cannot send in between, and it cannot be undone. On a computer, move coins to the second address (neb1q). The code is unaudited. Keep the wallet file and password: nobody can recover them. Don't upgrade a key you also use elsewhere: the last step publishes the old Ed25519 key.",
-   "zh": "安卓：点「Upgrade my address」，等约 1 小时 40 分钟再回来完成；中间不能转出，做了不能撤回。电脑：把币转到第二个地址（neb1q 开头）。代码未经审计。钱包文件和密码要留好，丢了没人能找回。别处也在用的密钥不要升级：最后一步会公开旧的 Ed25519 密钥。"
+   "en": "In the Android or desktop wallet (v0.3.0), press \"Upgrade my address\", wait about 1 hour 40 minutes, then finish; you cannot send in between, and it cannot be undone. The code is unaudited. For a large amount, use your own node: the wallet trusts the node on whether the address is closed. Keep the wallet file and password: nobody can recover them. Don't upgrade a key you also use elsewhere: the last step publishes the old Ed25519 key.",
+   "zh": "在安卓或桌面钱包（v0.3.0）里点「Upgrade my address」，等约 1 小时 40 分钟再回来完成；中间不能转出，做了不能撤回。代码未经审计。金额大的请用自己的节点：地址关没关，钱包是听节点说的。钱包文件和密码要留好，丢了没人能找回。别处也在用的密钥不要升级：最后一步会公开旧的 Ed25519 密钥。"
   },
   "stage": 4,
   "answer": {
@@ -4048,8 +4048,8 @@
    }
   },
   "where": {
-   "en": "The project's Android wallet, v0.2.0, and desktop wallet, v0.2.0",
-   "zh": "项目的 v0.2.0 安卓钱包和 v0.2.0 桌面钱包",
+   "en": "The project's Android wallet, v0.2.0, and desktop wallet, v0.3.0",
+   "zh": "项目的 v0.2.0 安卓钱包和 v0.3.0 桌面钱包",
    "src": [
     {
      "n": "",
@@ -4057,7 +4057,7 @@
     },
     {
      "n": "",
-     "url": "https://github.com/SilasEigen/neb-wallet-desktop/releases/tag/v0.2.0"
+     "url": "https://github.com/SilasEigen/neb-wallet-desktop/releases/tag/v0.3.0"
     }
    ]
   }

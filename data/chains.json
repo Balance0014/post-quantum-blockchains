@@ -1097,8 +1097,8 @@
     "zh": "权益证明（PoS）"
    },
    "holder_can_use_today": {
-    "en": "Nothing post-quantum at the protocol level on mainnet: standard externally owned accounts (EOAs) still sign with secp256k1 (smart contract accounts can define custom verification). leanSPHINCS signatures work only on hegota-devnet-0, a developer network for the Hegotá upgrade, not on Sepolia or Hoodi.",
-    "zh": "主网协议层暂无抗量子签名：普通外部账户（EOA）仍用 secp256k1 签名（智能合约账户可自行定义验签逻辑）。leanSPHINCS 签名目前只能在 hegota-devnet-0 上用，那是为 Hegotá 升级搭的开发网，不在 Sepolia 或 Hoodi 测试网上。"
+    "en": "Nothing post-quantum at the protocol level on mainnet: standard externally owned accounts (EOAs) still sign with secp256k1 (smart contract accounts can define custom verification). leanSPHINCS signatures work only on two developer networks, hegota-devnet-0 and hegota-devnet-1, not on Sepolia or Hoodi.",
+    "zh": "主网协议层暂无抗量子签名：普通外部账户（EOA）仍用 secp256k1 签名（智能合约账户可自行定义验签逻辑）。leanSPHINCS 签名目前只能在 hegota-devnet-0 和 hegota-devnet-1 两个开发网络上用，不在 Sepolia 或 Hoodi 测试网上。"
    },
    "agility": "yes",
    "agility_note": {
@@ -1111,8 +1111,8 @@
    },
    "four": {
     "today": {
-     "en": "Nothing post-quantum at the protocol level on mainnet: standard externally owned accounts (EOAs) still sign with secp256k1 (smart contract accounts can define custom verification). leanSPHINCS signatures work only on hegota-devnet-0, a developer network for the Hegotá upgrade, not on Sepolia or Hoodi.",
-     "zh": "主网协议层暂无抗量子签名：普通外部账户（EOA）仍用 secp256k1 签名（智能合约账户可自行定义验签逻辑）。leanSPHINCS 签名目前只能在 hegota-devnet-0 上用，那是为 Hegotá 升级搭的开发网，不在 Sepolia 或 Hoodi 测试网上。"
+     "en": "Nothing post-quantum at the protocol level on mainnet: standard externally owned accounts (EOAs) still sign with secp256k1 (smart contract accounts can define custom verification). leanSPHINCS signatures work only on two developer networks, hegota-devnet-0 and hegota-devnet-1, not on Sepolia or Hoodi.",
+     "zh": "主网协议层暂无抗量子签名：普通外部账户（EOA）仍用 secp256k1 签名（智能合约账户可自行定义验签逻辑）。leanSPHINCS 签名目前只能在 hegota-devnet-0 和 hegota-devnet-1 两个开发网络上用，不在 Sepolia 或 Hoodi 测试网上。"
     },
     "watch": {
      "en": "Bogotá, part of Hegotá until 29 December, is meant to let accounts use post-quantum signatures. Core developers target late Q1 or early Q2 2027; Ethlabs targets H1 2027 for the base layer. Neither is an activation date. Heze and Izar, planned earlier, cover only validators.",
@@ -1128,13 +1128,13 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-30",
-    "text": "Two contracts that check post-quantum signatures are on mainnet, one for ML-DSA-65 and one for SLH-DSA-SHA2-128s. Smart contract wallets could call them; ordinary accounts still sign with ECDSA.",
-    "zh": "主网上有两个查验抗量子签名的合约：ML-DSA-65 和 SLH-DSA-SHA2-128s 各一个。合约钱包可以调用；普通账户仍用 ECDSA 签名。",
+    "date": "2026-12-31",
+    "text": "The Ethereum Foundation tells validators with no withdrawal address (0x00) to set one now. Izar, which brings post-quantum keys, is expected to remove the rest and lock their ETH. From Heze, new 0x00 deposits, even queued ones, are lost.",
+    "zh": "以太坊基金会提醒：没设提款地址（0x00）的验证者尽快设好；换用抗量子密钥的 Izar 预计会移出没设的，ETH 取不出来。Heze 起新的 0x00 存款会丢，排队中的也算。",
     "pq": "core",
     "news": {
-     "en": "Ethereum mainnet now has two contracts that check quantum-resistant signatures; they are experimental and ordinary accounts do not use them.",
-     "zh": "以太坊主网上有了两个检查抗量子签名的合约；还是实验性的，普通账户用不上。"
+     "en": "Ethereum validators without a withdrawal address may have their ETH locked when the network moves to quantum-resistant keys. This concerns only people who run validators.",
+     "zh": "以太坊换用抗量子密钥时，没设提款地址的验证者，ETH 可能被锁住。只关系到自己跑验证者的人。"
     },
     "is_check_date": false
    },
@@ -1838,6 +1838,29 @@
     },
     {
      "date": "2026-12-29",
+     "type": "testnet",
+     "grade": "primary",
+     "name": "hegota-devnet-1 starts: the second Hegotá developer network, where accounts can sign with leanSPHINCS (draft EIP-8141). It runs the larger parameter set: 40-byte keys, 6,772-byte signatures.",
+     "zh": "hegota-devnet-1 启动：第二个 Hegotá 开发网络，账户能用 leanSPHINCS 签名（EIP-8141 草案）。它跑的是更大的那组参数：公钥 40 字节，签名 6,772 字节。",
+     "status": {
+      "en": "Running; developer network",
+      "zh": "运行中；开发网络"
+     },
+     "source_url": "https://hegota-devnet-1.ethpandaops.io/",
+     "extra_sources": [
+      "https://config.hegota-devnet-1.ethpandaops.io/cl/config.yaml",
+      "https://github.com/ethereum/forkcast/blob/main/src/data/devnets/hegota-devnet-1.json"
+     ],
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Ethereum developers started a second network where accounts can sign with quantum-resistant leanSPHINCS, now with larger signatures; mainnet is unchanged.",
+      "zh": "以太坊开发者启动第二个开发网络，账户能用抗量子的 leanSPHINCS 签名，签名比上一个网络的大；主网没有变。"
+     }
+    },
+    {
+     "date": "2026-12-29",
      "type": "proposal",
      "grade": "primary",
      "name": "Hegotá is split (call ACDE #252): Heze lets validators register post-quantum keys (EIP-8483), and Izar then moves them to post-quantum signatures. The frame transactions meant for accounts (EIP-8141) stay in Bogotá, with the target unchanged: end of Q1 or early Q2 2027.",
@@ -1882,6 +1905,25 @@
       "zh": "以太坊主网上有了两个检查抗量子签名的合约；还是实验性的，普通账户用不上。"
      },
      "checked": false
+    },
+    {
+     "date": "2026-12-31",
+     "type": "proposal",
+     "grade": "official",
+     "name": "The Ethereum Foundation tells validators with no withdrawal address (0x00) to set one now. Izar, which brings post-quantum keys, is expected to remove the rest and lock their ETH. From Heze, new 0x00 deposits, even queued ones, are lost.",
+     "zh": "以太坊基金会提醒：没设提款地址（0x00）的验证者尽快设好；换用抗量子密钥的 Izar 预计会移出没设的，ETH 取不出来。Heze 起新的 0x00 存款会丢，排队中的也算。",
+     "status": {
+      "en": "No activation date",
+      "zh": "没有激活日期"
+     },
+     "source_url": "https://blog.ethereum.org/en/2026/12/31/disallow-new-0x00-validators",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Ethereum validators without a withdrawal address may have their ETH locked when the network moves to quantum-resistant keys. This concerns only people who run validators.",
+      "zh": "以太坊换用抗量子密钥时，没设提款地址的验证者，ETH 可能被锁住。只关系到自己跑验证者的人。"
+     }
     }
    ],
    "unverified": [],
@@ -2261,7 +2303,7 @@
      "label": "EIP-8141"
     }
    ],
-   "last_reviewed": "2026-12-30",
+   "last_reviewed": "2027-01-01",
    "migration": {
     "value": "testnet",
     "en": "On hegota-devnet-0, a developer network, accounts already authorize transfers with leanSPHINCS. For mainnet the plan is to keep the account and switch how it is secured, with the original key retired. The mainnet date is not set.",
@@ -2368,6 +2410,19 @@
       "zh": "在开发网络上运行"
      },
      "source_url": "https://dora.hegota-devnet-0.ethpandaops.io/"
+    },
+    {
+     "date": "2027-01-01",
+     "type": "testnet",
+     "grade": "primary",
+     "nothing_found": false,
+     "name": "We read hegota-devnet-1 through its public RPC: in block 17,501 (01:32 UTC) a successful transfer authorized by a leanSPHINCS signature (40-byte key, 6,772-byte signature) with no secp256k1 signature. hegota-devnet-0 was still producing blocks.",
+     "zh": "我们通过公开 RPC 读了 hegota-devnet-1：第 17,501 个区块（01:32 UTC）里有一笔成功的转账，由 leanSPHINCS 签名授权（公钥 40 字节，签名 6,772 字节），没有 secp256k1 签名。hegota-devnet-0 当时还在出块。",
+     "status": {
+      "en": "Runs on a developer network",
+      "zh": "在开发网络上运行"
+     },
+     "source_url": "https://dora.hegota-devnet-1.ethpandaops.io/"
     }
    ],
    "searched": [
@@ -2375,7 +2430,8 @@
     "2026-12-17: ethereum/EIPs commit c4f09a4 (EIP-8081, 2026-12-11 10:12 UTC) adds EIP-8483 to Scheduled for Inclusion; EIP-8081 on the default branch lists no EIP-8051 or EIP-8052; EIP-8483 at commit f34250b is Draft (created 2026-11-02).",
     "2026-12-22: ethereum/go-ethereum pull requests #36137 (merged 2026-12-14), #36363 (EIP-8483 registration requests, merged 2026-12-13) and #36489 (merged 2026-12-22) read",
     "2026-12-29: hegota-devnet-0 answers through its public RPC, explorer and faucet page. The transfer of block 61,218 read frame by frame: a leanSPHINCS check, the approval by the account, the payment; r, s and v are empty, and the account pays its own fee. The code of that account (48 bytes) checks one leanSPHINCS key and nothing else",
-    "2026-12-30: ACDE #252 (29 December) key decisions, summary and transcript read; Forkcast lists EIP-8483 under Heze, EIP-8558 under Izar and EIP-8141, EIP-7851 and EIP-8151 under Bogotá; EIP-8081 unchanged since 11 December"
+    "2026-12-30: ACDE #252 (29 December) key decisions, summary and transcript read; Forkcast lists EIP-8483 under Heze, EIP-8558 under Izar and EIP-8141, EIP-7851 and EIP-8151 under Bogotá; EIP-8081 unchanged since 11 December",
+    "2027-01-01: hegota-devnet-1 read through its public RPC (genesis 2026-12-29 15:00 UTC): block 17,501, transaction 0xb0770f7e333c872e61e1efdcd1eb6935bbf9fc257893196b4555534a0a39a90c; the proof frame is 6,854 bytes: two length bytes, a 40-byte key, a 40-byte message and a 6,772-byte signature"
    ],
    "sig_sets": [
     {
@@ -2474,21 +2530,21 @@
     {
      "scheme": "leanSPHINCS",
      "family": "hash",
-     "params": "k=16, a=10, h=18+5+5, w=16",
+     "params": "k=17, a=10, h=20+5+5, w=16",
      "param_std": false,
      "track": "var",
      "role": "dedicated_testnet",
      "since": {
-      "en": "hegota-devnet-0, a developer network, 2026-12-14",
-      "zh": "开发网络 hegota-devnet-0，2026-12-14"
+      "en": "hegota-devnet-1, a developer network, 2026-12-29",
+      "zh": "开发网络 hegota-devnet-1，2026-12-29"
      },
-     "source": "https://github.com/ethereum/lean-sphincs/blob/a6d1db60a25539857124079b45ddc0c08d9fca65/README.md",
+     "source": "https://github.com/ethereum/lean-sphincs/blob/4731335eb2ecc97029a8efbe852cedef3b25624c/README.md",
      "note": {
-      "en": "Runs only on the developer network hegota-devnet-0, for the Frame Transaction (EIP-8141, Draft), which EIP-8081 lists as Scheduled for Inclusion in Hegotá. At most 340,000 signing requests per standard key or 32,610,000 per automated key; not enforced by the protocol. The running set has 36-byte keys and 5,646-byte signatures; the draft of 21 December moved to k=17, h=20+5+5 (40-byte keys, 6,772-byte signatures), which no network runs yet and whose repository says it is under audit and may change.",
-      "zh": "只在开发网络 hegota-devnet-0 上跑，用于框架交易（EIP-8141，草案）；EIP-8081 把它列为 Hegotá 的「计划纳入」。标准密钥最多 340,000 次签名请求，自动化密钥最多 32,610,000 次，协议不强制。在跑的参数公钥 36 字节、签名 5,646 字节；12 月 21 日的草案改为 k=17、h=20+5+5（公钥 40 字节，签名 6,772 字节），还没有网络在跑；代码仓说仍在审计，可能修改。"
+      "en": "Accounts only, for the Frame Transaction (EIP-8141, Draft). On hegota-devnet-1: 40-byte keys, 6,772-byte signatures. The older network hegota-devnet-0 (since 14 December) still runs the earlier set (k=16, h=18+5+5). At most 130,687 signing requests per standard key or 33,981,680 per automated key; not enforced. Its repository says it is under audit and may change.",
+      "zh": "只用于账户，配合框架交易（EIP-8141，草案）。hegota-devnet-1 上公钥 40 字节、签名 6,772 字节；较早的 hegota-devnet-0（12 月 14 日起）还在跑旧的一组（k=16、h=18+5+5）。标准密钥最多 130,687 次签名请求，自动化密钥最多 33,981,680 次，不强制。代码仓说仍在审计，可能修改。"
      },
-     "since_date": "2026-12-14",
-     "since_source": "https://config.hegota-devnet-0.ethpandaops.io/cl/config.yaml",
+     "since_date": "2026-12-29",
+     "since_source": "https://config.hegota-devnet-1.ethpandaops.io/cl/config.yaml",
      "level": null,
      "signed_by": {
       "kind": "one",
@@ -2496,7 +2552,7 @@
        "leanSPHINCS"
       ],
       "optional": true,
-      "source": "https://dora.hegota-devnet-0.ethpandaops.io/tx/0xc139f7726972e3db0be8be24ab35a01446d900f30b86e439c9b0e861705176ec",
+      "source": "https://dora.hegota-devnet-1.ethpandaops.io/tx/0xb0770f7e333c872e61e1efdcd1eb6935bbf9fc257893196b4555534a0a39a90c",
       "optional_with": [
        "ECDSA (secp256k1)",
        "leanSPHINCS"
@@ -30128,18 +30184,6 @@
    "layer": "L1",
    "coingecko_id": null,
    "mcap_rank": null,
-   "listing": {
-    "status": "watch",
-    "since": "2026-12-17",
-    "missing": [
-     "independent"
-    ],
-    "source": "https://aere.network/",
-    "note": {
-     "en": "The 10 validators are run by the Aere Foundation, and no proof from outside the project (a third-party explorer, an independently run node or an audit) is published yet.",
-     "zh": "10 个验证节点都由 Aere 基金会运行，尚无项目以外的证明（第三方区块浏览器、独立运行的节点或审计）。"
-    }
-   },
    "stage": 4,
    "stage_label": "Mainnet opt-in",
    "algo": {
@@ -30161,8 +30205,8 @@
    },
    "agility": "yes",
    "note": {
-    "en": "Aere's passkey wallet still makes classical accounts. All 10 validators are run by the Aere Foundation, and no third-party audit is complete. No third-party block explorer or independently run node was found. Node-to-node connections on mainnet still use secp256k1; the project says post-quantum ones have run on its public testnet since 26 December 2026.",
-    "zh": "Aere 的通行密钥钱包建的仍是传统账户。10 个验证者全部由 Aere 基金会运营，还没有完成的第三方审计。没有找到第三方区块浏览器，也没有找到独立运行的节点。主网节点之间的连接仍用 secp256k1；项目称抗量子的连接 2026-12-26 起在公开测试网运行。"
+    "en": "Aere's passkey wallet still makes classical accounts. All 10 validators are run by the Aere Foundation, and no third-party audit is complete. No third-party block explorer was found; an outside operator, ANODE.TEAM, has offered public mainnet reads on its own domain since 31 December 2026, from its own node by the project’s account. Node-to-node connections on mainnet still use secp256k1; the project says post-quantum ones have run on its public testnet since 26 December 2026.",
+    "zh": "Aere 的通行密钥钱包建的仍是传统账户。10 个验证者全部由 Aere 基金会运营，还没有完成的第三方审计。没有找到第三方区块浏览器；外部运营方 ANODE.TEAM 2026-12-31 起在自己的域名上开放主网读取，项目说用的是它自己跑的节点。主网节点之间的连接仍用 secp256k1；项目称抗量子的连接 2026-12-26 起在公开测试网运行。"
    },
    "four": {
     "today": {
@@ -30170,8 +30214,8 @@
      "zh": "主网上抗量子签名需自行选择开启：持币人可用 ML-DSA 账户发 0x50 类型交易，默认仍是 secp256k1 账户。"
     },
     "watch": {
-     "en": "Aere's passkey wallet still makes classical accounts. All 10 validators are run by the Aere Foundation, and no third-party audit is complete. No third-party block explorer or independently run node was found. Node-to-node connections on mainnet still use secp256k1; the project says post-quantum ones have run on its public testnet since 26 December 2026.",
-     "zh": "Aere 的通行密钥钱包建的仍是传统账户。10 个验证者全部由 Aere 基金会运营，还没有完成的第三方审计。没有找到第三方区块浏览器，也没有找到独立运行的节点。主网节点之间的连接仍用 secp256k1；项目称抗量子的连接 2026-12-26 起在公开测试网运行。"
+     "en": "Aere's passkey wallet still makes classical accounts. All 10 validators are run by the Aere Foundation, and no third-party audit is complete. No third-party block explorer was found; an outside operator, ANODE.TEAM, has offered public mainnet reads on its own domain since 31 December 2026, from its own node by the project’s account. Node-to-node connections on mainnet still use secp256k1; the project says post-quantum ones have run on its public testnet since 26 December 2026.",
+     "zh": "Aere 的通行密钥钱包建的仍是传统账户。10 个验证者全部由 Aere 基金会运营，还没有完成的第三方审计。没有找到第三方区块浏览器；外部运营方 ANODE.TEAM 2026-12-31 起在自己的域名上开放主网读取，项目说用的是它自己跑的节点。主网节点之间的连接仍用 secp256k1；项目称抗量子的连接 2026-12-26 起在公开测试网运行。"
     },
     "can": {
      "en": "Create an ML-DSA account in the Aere Quantum Wallet and move funds to it. That account has a seed of its own, which your old wallet's phrase cannot restore: keep its backup file and passphrase. Ordinary secp256k1 accounts stay exposed until then. An address in use cannot change its key yet (AIP-27 is being tested).",
@@ -30506,14 +30550,16 @@
     "git.aere.network/aere-network: repo list (aere-node, aere-client2, aere-research, aere-docs), AIP-20",
     "rpc.aere.network: eth_chainId (0xaf0 = 2800), latest block, block 19,900,028 full transactions (type 0x50 present)",
     "CoinGecko search 'aere': no listing; GitHub: no repos (code is on Gitea)",
-    "2026-12-30: block headers decoded from rpc.aere.network with our own reader. Blocks 24,300,000, 25,079,990, 25,079,998 and 25,079,999: 7 signatures of 65 bytes, no proposer seal. Blocks 25,080,000 to 25,080,002, 28,000,000, 31,992,199 to 31,992,201 and 33,720,229: no 65-byte signature, one proposer seal of 652 to 658 bytes starting with 0x39, the header byte of a Falcon-512 signature. Node code (PqHeaderSealRule.java at 17c109b6): from the header block on, a header with an ECDSA seal is refused and the proposer seal is checked with Falcon-512. A second reader who had not written the entry decoded 12,700 consecutive blocks up to 33,720,398 and 82 others: no exception. We did not verify the signatures ourselves. The messages of the 17 December stage are not stored on chain"
+    "2026-12-30: block headers decoded from rpc.aere.network with our own reader. Blocks 24,300,000, 25,079,990, 25,079,998 and 25,079,999: 7 signatures of 65 bytes, no proposer seal. Blocks 25,080,000 to 25,080,002, 28,000,000, 31,992,199 to 31,992,201 and 33,720,229: no 65-byte signature, one proposer seal of 652 to 658 bytes starting with 0x39, the header byte of a Falcon-512 signature. Node code (PqHeaderSealRule.java at 17c109b6): from the header block on, a header with an ECDSA seal is refused and the proposer seal is checked with Falcon-512. A second reader who had not written the entry decoded 12,700 consecutive blocks up to 33,720,398 and 82 others: no exception. We did not verify the signatures ourselves. The messages of the 17 December stage are not stored on chain",
+    "2027-01-01: block 33,989,824 read from the outside endpoint https://aere.rpc.m.anode.team and from the project's own; the hashes are the same"
    ],
    "sources": [
     "https://aere.network/press-release-post-quantum-identity.html",
     "https://git.aere.network/aere-network/aere-research/src/commit/6e0f7d6363bfde59f4703c371648aa1bbcd58949/aips/AIP-20.md",
     "https://explorer.aere.network/block/19900028",
     "https://aere.network/docs/network/forks",
-    "https://aere.network/blog-2026-in-six-blocks.html"
+    "https://aere.network/blog-2026-in-six-blocks.html",
+    "https://aere.network/blog-first-mainnet-endpoint-we-do-not-run.html"
    ],
    "network": {
     "probe": {
@@ -30534,7 +30580,7 @@
      "aere-network/aere-research"
     ]
    },
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2027-01-01",
    "projects_id": "aere-network",
    "migration": {
     "value": "available",
@@ -30742,7 +30788,8 @@
    "intro_sources": [
     "https://aere.network/llms.txt",
     "https://aere.network/"
-   ]
+   ],
+   "extra_sources": []
   },
   {
    "id": "qorechain",
@@ -31831,8 +31878,8 @@
      "name": "Before the fix, a node checking a block trusted the number of signatures the transaction itself asked for. In the developers' test, one signature passed for a wallet that needs three of five.",
      "zh": "修之前，节点检查区块时信的是交易自己写的「需要几个签名」。开发者的测试里，一个 5 人中要 3 人签的钱包，只有 1 个签名也能过。",
      "status": {
-      "en": "Merged; not in a release yet",
-      "zh": "已合并；还没随版本发布"
+      "en": "Released 31 December; not confirmed on mainnet",
+      "zh": "12-31 已发布；主网换没换上未核实"
      },
      "source_url": "https://github.com/Quantaureum/qau/commit/0cc35ee77bf75b0291aa67fc8dbba062ee04d45e",
      "verified": true,
@@ -31842,7 +31889,10 @@
      "news": {
       "en": "Quantaureum, a quantum-resistant chain, merged more security fixes, one for wallets shared by several signers.",
       "zh": "抗量子链 Quantaureum 又合并一批漏洞修复，其中一处涉及多签钱包。"
-     }
+     },
+     "extra_sources": [
+      "https://github.com/Quantaureum/qau/releases/tag/ghsa-security-fixes-2026-12-31"
+     ]
     }
    ],
    "unverified": [
@@ -31886,7 +31936,7 @@
      "zh": "主网链 ID 1668 和创世时间与 README 网络表一致；未把节点构建与运行中的程序对应起来。"
     }
    },
-   "last_reviewed": "2026-12-27",
+   "last_reviewed": "2027-01-01",
    "migration": {
     "value": "native",
     "en": "Native chain: the node's transaction type has only Dilithium3 key and signature fields, so there are no classical-key coins to move. The first transaction, in block 33, six minutes after genesis, is signed with Dilithium3; blocks 1 to 32 are empty.",
@@ -35106,8 +35156,8 @@
    },
    "agility": "fork",
    "note": {
-    "en": "Mainnet does not have post-quantum signatures yet; if governance adopts the Vienna upgrade, it would activate around 25 February 2027. Two versions, Vienna A and Vienna B, were submitted to governance on 18 December 2026; the proposal period ends on 31 December 2026. Both would let an account keep its address and add ML-DSA-44 (tz5) or SLH-DSA (tz6) keys. Post-quantum consensus is being tested on Quantumnet and is planned for the upgrade after Vienna.",
-    "zh": "主网还用不上抗量子签名；Vienna 升级若由治理通过，约 2027-02-25 激活。Vienna A 和 Vienna B 两个版本 2026-12-18 提交治理，提案期到 2026-12-31 结束。两者都让账户保留地址，并加入 ML-DSA-44（tz5）或 SLH-DSA（tz6）密钥。抗量子共识正在 Quantumnet 上测试，计划放进 Vienna 之后的下一次升级。"
+    "zh": "主网还用不上抗量子签名，Vienna 升级若由治理通过，约 2027-02-25 激活。抗量子共识不在这次升级里，计划放进 Vienna 之后的下一次。",
+    "en": "Mainnet does not have post-quantum signatures yet; if governance adopts the Vienna upgrade, it would activate around 25 February 2027. Post-quantum consensus is not part of it and is planned for the upgrade after Vienna."
    },
    "four": {
     "today": {
@@ -35115,8 +35165,8 @@
      "zh": "在公开测试网上，账户可以用 ML-DSA-44（tz5）签名：Quantumnet，以及 12 月 18 日起的 Vnet 和 Viennanet，后两个还支持 SLH-DSA（tz6）密钥。主网的 tz5_account_enable 开关是关闭的。"
     },
     "watch": {
-     "en": "Mainnet does not have post-quantum signatures yet; if governance adopts the Vienna upgrade, it would activate around 25 February 2027. Two versions, Vienna A and Vienna B, were submitted to governance on 18 December 2026; the proposal period ends on 31 December 2026. Both would let an account keep its address and add ML-DSA-44 (tz5) or SLH-DSA (tz6) keys. Post-quantum consensus is being tested on Quantumnet and is planned for the upgrade after Vienna.",
-     "zh": "主网还用不上抗量子签名；Vienna 升级若由治理通过，约 2027-02-25 激活。Vienna A 和 Vienna B 两个版本 2026-12-18 提交治理，提案期到 2026-12-31 结束。两者都让账户保留地址，并加入 ML-DSA-44（tz5）或 SLH-DSA（tz6）密钥。抗量子共识正在 Quantumnet 上测试，计划放进 Vienna 之后的下一次升级。"
+     "zh": "主网还用不上抗量子签名，Vienna 升级若由治理通过，约 2027-02-25 激活。抗量子共识不在这次升级里，计划放进 Vienna 之后的下一次。",
+     "en": "Mainnet does not have post-quantum signatures yet; if governance adopts the Vienna upgrade, it would activate around 25 February 2027. Post-quantum consensus is not part of it and is planned for the upgrade after Vienna."
     },
     "can": {
      "en": "There is no post-quantum step to take on mainnet now; accounts with post-quantum keys work only on test networks.",
@@ -35128,14 +35178,15 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-18",
-    "text": "Two public test networks for the proposed Vienna upgrade open, Vnet and Viennanet, both running Vienna B. Accounts can add ML-DSA-44 (tz5) and SLH-DSA-SHA2-128s (tz6) keys; both networks have public endpoints and faucets.",
-    "zh": "提议中的 Vienna 升级开放两个公开测试网：Vnet 和 Viennanet，跑的都是 Vienna B。账户可以加 ML-DSA-44（tz5）和 SLH-DSA-SHA2-128s（tz6）密钥；两个网络都有公开接口和水龙头。",
+    "date": "2026-12-31",
+    "text": "Vienna B, backed by 44 of 187 validators, goes to the exploration vote, which ends on 14 January 2027. Vienna A, backed by 38, drops out. If this round passes, a second vote decides.",
+    "zh": "Vienna B 得到 187 个验证者里 44 个支持，进入探索投票，2027-01-14 结束；Vienna A 有 38 个，出局。这轮通过后还要再投一轮。",
     "pq": "core",
     "news": {
-     "en": "Two public Tezos testnets accept quantum-resistant ML-DSA-44 and SLH-DSA account keys.",
-     "zh": "Tezos 开放两个公开测试网，账户可用抗量子的 ML-DSA-44 和 SLH-DSA 密钥。"
-    }
+     "en": "Tezos validators are voting on Vienna B, the upgrade that would let accounts use quantum-resistant keys, until 14 January 2027.",
+     "zh": "Tezos 验证者开始对 Vienna B 投票，到 2027-01-14；通过后账户才能用抗量子密钥。"
+    },
+    "is_check_date": false
    },
    "milestones": [
     {
@@ -35344,11 +35395,11 @@
      "date": "2026-12-18",
      "type": "proposal",
      "grade": "official",
-     "name": "The two are Vienna A and Vienna B. Accounts could add ML-DSA-44 (tz5) or SLH-DSA-SHA2-128s (tz6) keys. Every stateful account must register a tz6 rescue key, unusable until a later protocol upgrade. If adopted, mainnet activation is around 25 February 2027.",
-     "zh": "两个版本是 Vienna A 和 Vienna B：账户可加入 ML-DSA-44（tz5）或 SLH-DSA-SHA2-128s（tz6）密钥。stateful 账户都要登记一把 tz6 救援密钥，但要等以后的协议升级才能用。若通过其中一个，约 2027-02-25 在主网激活。",
+     "name": "Accounts could add ML-DSA-44 (tz5) or SLH-DSA-SHA2-128s (tz6) keys. Stateful accounts must register a tz6 rescue key, unusable until a later upgrade. If adopted, mainnet: around 25 February 2027.",
+     "zh": "账户可加入 ML-DSA-44（tz5）或 SLH-DSA-SHA2-128s（tz6）密钥。stateful 账户都要登记一把 tz6 救援密钥，要等以后的升级才能用。若通过，约 2027-02-25 在主网激活。",
      "status": {
-      "en": "Submitted; governance decides",
-      "zh": "已提交；由治理决定"
+      "en": "Vienna B went on to the next round on 31 December; Vienna A dropped out",
+      "zh": "12 月 31 日 Vienna B 进入下一轮，Vienna A 出局"
      },
      "source_url": "https://research-development.nomadic-labs.com/vienna-announcement.html",
      "verified": true,
@@ -35384,6 +35435,29 @@
       "en": "Two public Tezos testnets accept quantum-resistant ML-DSA-44 and SLH-DSA account keys.",
       "zh": "Tezos 开放两个公开测试网，账户可用抗量子的 ML-DSA-44 和 SLH-DSA 密钥。"
      }
+    },
+    {
+     "date": "2026-12-31",
+     "type": "proposal",
+     "grade": "primary",
+     "name": "Vienna B, backed by 44 of 187 validators, goes to the exploration vote, which ends on 14 January 2027. Vienna A, backed by 38, drops out. If this round passes, a second vote decides.",
+     "zh": "Vienna B 得到 187 个验证者里 44 个支持，进入探索投票，2027-01-14 结束；Vienna A 有 38 个，出局。这轮通过后还要再投一轮。",
+     "status": {
+      "en": "Vote open; mainnet unchanged",
+      "zh": "投票中；主网不变"
+     },
+     "source_url": "https://api.tzkt.io/v1/voting/epochs/103",
+     "verified": true,
+     "progress": false,
+     "extra_sources": [
+      "https://rpc.tzkt.io/mainnet/chains/main/blocks/head/votes/current_period"
+     ],
+     "pq": "core",
+     "news": {
+      "en": "Tezos validators are voting on Vienna B, the upgrade that would let accounts use quantum-resistant keys, until 14 January 2027.",
+      "zh": "Tezos 验证者开始对 Vienna B 投票，到 2027-01-14；通过后账户才能用抗量子密钥。"
+     },
+     "checked": false
     }
    ],
    "unverified": [],
@@ -35443,7 +35517,7 @@
      "https://github.com/tezos/tezos"
     ]
    },
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2027-01-01",
    "migration": {
     "value": "testnet",
     "en": "On Quantumnet a tz5 account can sign with ML-DSA-44, so a post-quantum key can control test coins; mainnet has the flag off.",
@@ -35774,8 +35848,8 @@
    "exposure": {
     "figure": "88.4% of XTZ (993.38 million)",
     "figure_zh": "88.4% 的 XTZ（9.9338 亿枚）",
-    "en": "Castle Labs read every account at one block and counts an account as exposed once its key has signed. We have not repeated the count.",
-    "zh": "Castle Labs 在同一个区块上读了全部账户，签过名的账户算已暴露。我们没有重算。",
+    "en": "Castle Labs read every account at one block and counts an account as exposed once its key has signed.",
+    "zh": "Castle Labs 在同一个区块上读了全部账户，签过名的账户算已暴露。",
     "publisher": "Castle Labs",
     "publisher_zh": "Castle Labs",
     "date": "2026-12-19",
@@ -45943,8 +46017,8 @@
     "zh": "工作量证明（PoW）"
    },
    "holder_can_use_today": {
-    "en": "Opt-in only. The Android wallet can upgrade your address in place; the desktop wallet can show a second address. Both then need an ML-DSA-65 and an Ed25519 signature. Ordinary addresses still spend with Ed25519 alone.",
-    "zh": "需自己启用。安卓钱包能把现有地址直接升级，桌面钱包能显示第二个收款地址；两种都要 ML-DSA-65 和 Ed25519 两个签名。普通地址仍只用 Ed25519 花费。"
+    "en": "Opt-in only. The Android wallet (v0.2.0) and the desktop wallet (v0.3.0) can upgrade your address in place, which then needs an ML-DSA-65 and an Ed25519 signature. Ordinary addresses still spend with Ed25519 alone.",
+    "zh": "需自己启用。安卓钱包（v0.2.0）和桌面钱包（v0.3.0）都能把现有地址直接升级，之后花币要 ML-DSA-65 和 Ed25519 两个签名。普通地址仍只用 Ed25519 花费。"
    },
    "agility": "yes",
    "agility_note": {
@@ -46055,8 +46129,8 @@
      "date": "2026-12-30",
      "type": "code",
      "grade": "primary",
-     "name": "The Android wallet 0.2.0 can upgrade an existing address, which then needs an ML-DSA-65 and an Ed25519 signature. It takes two steps, 100 blocks apart (about 1 hour 40 minutes), and cannot be undone.",
-     "zh": "安卓钱包 0.2.0 能把现有地址升级，之后花币要 ML-DSA-65 和 Ed25519 两个签名。分两步做，中间等 100 个区块（约 1 小时 40 分钟），做了不能撤回。",
+     "name": "The Android wallet 0.2.0, and the desktop wallet 0.3.0 of 31 December, can upgrade an existing address, which then needs an ML-DSA-65 and an Ed25519 signature. It takes two steps, 100 blocks apart (about 1 hour 40 minutes), and cannot be undone.",
+     "zh": "安卓钱包 0.2.0 和 12 月 31 日的桌面钱包 0.3.0 能把现有地址升级，之后花币要 ML-DSA-65 和 Ed25519 两个签名。分两步做，中间等 100 个区块（约 1 小时 40 分钟），做了不能撤回。",
      "status": {
       "en": "Released; opt-in",
       "zh": "已发布；自选"
@@ -46067,13 +46141,16 @@
      "news": {
       "en": "Neural Engine Byte's Android wallet can now make an existing address quantum-resistant without changing it.",
       "zh": "Neural Engine Byte 的安卓钱包现在能把现有地址升级成抗量子，地址不变。"
-     }
+     },
+     "extra_sources": [
+      "https://github.com/SilasEigen/neb-wallet-desktop/releases/tag/v0.3.0"
+     ]
     }
    ],
    "latest_step": {
     "date": "2026-12-30",
-    "text": "The Android wallet 0.2.0 can upgrade an existing address, which then needs an ML-DSA-65 and an Ed25519 signature. It takes two steps, 100 blocks apart (about 1 hour 40 minutes), and cannot be undone.",
-    "zh": "安卓钱包 0.2.0 能把现有地址升级，之后花币要 ML-DSA-65 和 Ed25519 两个签名。分两步做，中间等 100 个区块（约 1 小时 40 分钟），做了不能撤回。",
+    "text": "The Android wallet 0.2.0, and the desktop wallet 0.3.0 of 31 December, can upgrade an existing address, which then needs an ML-DSA-65 and an Ed25519 signature. It takes two steps, 100 blocks apart (about 1 hour 40 minutes), and cannot be undone.",
+    "zh": "安卓钱包 0.2.0 和 12 月 31 日的桌面钱包 0.3.0 能把现有地址升级，之后花币要 ML-DSA-65 和 Ed25519 两个签名。分两步做，中间等 100 个区块（约 1 小时 40 分钟），做了不能撤回。",
     "pq": "core",
     "news": {
      "en": "Neural Engine Byte's Android wallet can now make an existing address quantum-resistant without changing it.",
@@ -46251,12 +46328,12 @@
     "https://github.com/SilasEigen/neb/blob/9ee2cdc19d1665cdfcb6b55f4e2ec24766d75c63/README.md",
     "https://github.com/SilasEigen/neb/blob/9ee2cdc19d1665cdfcb6b55f4e2ec24766d75c63/spec/pq-locks.md"
    ],
-   "last_reviewed": "2026-12-31",
+   "last_reviewed": "2027-01-01",
    "pq_tool": {
-    "name": "the project's desktop wallet (v0.2.0)",
+    "name": "the project's desktop wallet (v0.3.0)",
     "use": "command",
-    "zh": "项目的桌面钱包（v0.2.0）",
-    "url": "https://github.com/SilasEigen/neb-wallet-desktop/releases/tag/v0.2.0"
+    "zh": "项目的桌面钱包（v0.3.0）",
+    "url": "https://github.com/SilasEigen/neb-wallet-desktop/releases/tag/v0.3.0"
    }
   },
   {

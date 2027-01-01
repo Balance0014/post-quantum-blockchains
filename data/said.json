@@ -118,9 +118,9 @@
   },
   "ethereum": {
    "stage": 3,
-   "newest": "2026-12-30",
-   "steps": 35,
-   "checked": "2026-12-31",
+   "newest": "2026-12-31",
+   "steps": 37,
+   "checked": "2027-01-01",
    "rows": [
     {
      "said": {
