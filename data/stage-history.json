@@ -888,6 +888,17 @@
     "zh": "由 0 升为 1：Theta Labs 公布 2027 年路线图，上半年写抗量子迁移计划，下半年分阶段推进。计划还没公布，也没说用哪种算法。",
     "source_url": "https://blog.thetatoken.org/theta-2027-roadmap-overview/"
    }
+  ],
+  "adi": [
+   {
+    "date": "2027-01-02",
+    "from": 0,
+    "to": 1,
+    "chain_step": true,
+    "en": "Raised from 0 to 1: on 5 December 2026 ADI Chain's official X account published its plan for post-quantum signatures at the protocol level. We found the post on 31 December. No scheme, date or code is named.",
+    "zh": "由 0 升为 1：ADI Chain 官方 X 账号 2026-12-05 公布了协议层抗量子签名的计划，我们 12-31 才找到这条帖。没有说用哪种方案、哪天上线，也没有代码。",
+    "source_url": "https://x.com/ADIChain_/status/2129213909190299861"
+   }
   ]
  }
 }

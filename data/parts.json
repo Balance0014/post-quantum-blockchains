@@ -2447,11 +2447,11 @@
   "adi": [
    {
     "part": "transfer",
-    "state": "none",
-    "en": "No plan for its own accounts; joint research covers custody wallets only.",
-    "zh": "链上账户没有计划；合作研究只针对托管钱包。",
-    "url": "https://thevault.inc/company/newsroom/adi-foundation-vault-custody-post-quantum/",
-    "checked": "2026-12-30"
+    "state": "planned",
+    "en": "ADI Chain says it is developing them at the protocol level; no scheme or date.",
+    "zh": "ADI Chain 称正在协议层开发，没有方案名和日期。",
+    "url": "https://x.com/ADIChain_/status/2129213909190299861",
+    "checked": "2026-12-31"
    },
    {
     "part": "block",
