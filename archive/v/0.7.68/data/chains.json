@@ -33723,9 +33723,9 @@
     "value": "available",
     "en": "New accounts can use SLH-DSA keys directly. Existing accounts can switch too, and one has done so on mainnet. Aptos's official command-line tool cannot do it yet; the route that account used does not check the new key, so a wrong key locks the account for good.",
     "zh": "新开的抗量子账户可以直接用。现有账户也能换过去，主网上已有成功的例子；官方命令行工具目前还换不了，换成功的那个账户走的另一条路不核对新密钥，填错就再也动不了这个账户。",
-    "source_url": "https://api.mainnet.aptoslabs.com/v1/transactions/by_version/8597560553",
+    "source_url": "https://archive.mainnet.aptoslabs.com/v1/transactions/by_version/8597560553",
     "grade": "primary",
-    "date": "2026-12-31"
+    "date": "2026-12-21"
    },
    "x_talk": [
     {
