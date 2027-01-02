@@ -325,5 +325,11 @@
    "en": "CELL on Cellframe's own chain has quantum-resistant signatures by default; CELL on Ethereum and BNB Chain does not.",
    "zh": "Cellframe 自己链上的 CELL 默认用抗量子签名；以太坊和 BNB Chain 上的 CELL 不是。"
   }
+ },
+ "midnight": {
+  "stage": 2,
+  "en": "Mainnet has nothing quantum-resistant to use yet. A plan to encrypt private transfers that way is accepted, not built.",
+  "zh": "主网还没有能用的抗量子功能；给隐私转账加抗量子加密的方案已收下，还没做出来。",
+  "src": "hold.today"
  }
 }

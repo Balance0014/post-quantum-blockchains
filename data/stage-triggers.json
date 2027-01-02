@@ -807,12 +807,14 @@
      "next": "regression if gone: ML-DSA-65 account keys may be off; a changed cost needs only a value update"
     },
     {
-     "type": "github_release",
-     "repo": "burnt-labs/xion",
-     "pattern": "(?m)\\Av36\\.\\d+\\.\\d+\\s*$",
-     "since": "2026-12-22",
-     "label": "final v36 release (the release candidate v36.0.0-rc2 has the chain-wide signature policy, pull request #782)",
-     "next": "stage 5 path: a switch that can refuse classical signatures is released; read whether mainnet runs v36 and how the switch is set"
+     "type": "json",
+     "url": "https://api.xion-mainnet-1.burnt.com/cosmos/upgrade/v1beta1/applied_plan/v36",
+     "method": "GET",
+     "path": "height",
+     "op": "not_equals",
+     "value": "0",
+     "label": "mainnet has applied the v36 upgrade (chain-wide signature policy, pull request #782)",
+     "next": "stage 5 path: a switch that can refuse classical signatures is on mainnet; read how it is set"
     }
    ]
   },
@@ -1493,12 +1495,12 @@
     "probes": [
      {
       "type": "json",
-      "url": "https://api-tn14.kaspa.stream/blocks/fe6e8ac33e85a50d8f400a6a6d61e06120027efbb23d303bedef8a3c36473ed9?includeTransactions=false",
+      "url": "https://api-tn14.kaspa.stream/info/health",
       "method": "GET",
-      "path": "header.version",
-      "op": "equals",
-      "value": 3,
-      "label": "the testnet 14 block with version 3 (post-quantum switch on) is still served"
+      "path": "kaspadServers.0.serverVersion",
+      "op": "contains",
+      "value": "-tn14",
+      "label": "the testnet 14 node still runs the tn14 software, which has the post-quantum switch on from the first block"
      },
      {
       "type": "block_age",

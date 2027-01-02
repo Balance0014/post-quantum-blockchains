@@ -2718,16 +2718,16 @@
  },
  "aptos": {
   "today": {
-   "en": "Since 2026-12-21, Aptos mainnet has let accounts rotate to an SLH-DSA key (feature 107), and the official Aptos TypeScript SDK supports this from version 8.0. The Petra Mobile wallet's help pages describe post-quantum accounts; from which version, we did not find.",
-   "zh": "自 2026-12-21 起主网协议已支持：账户可把密钥轮换为 SLH-DSA 密钥（功能 107），Aptos 官方 TypeScript SDK 从 8.0 版起支持。Petra 手机钱包的帮助页写明有抗量子账户；从哪个版本起，我们没有查到。"
+   "en": "New accounts can use SLH-DSA keys directly. Existing accounts can switch too, and one has done so on mainnet. Aptos's official command-line tool cannot do it yet; the route that account used does not check the new key, so a wrong key locks the account for good.",
+   "zh": "新开的抗量子账户可以直接用。现有账户也能换过去，主网上已有成功的例子；官方命令行工具目前还换不了，换成功的那个账户走的另一条路不核对新密钥，填错就再也动不了这个账户。"
   },
   "signal": {
    "en": "Watch for wallets that switch an existing account to SLH-DSA, and for ML-DSA-44 (flag 133) being switched on.",
    "zh": "关注有没有钱包能把现有账户换成 SLH-DSA，以及 ML-DSA-44（133 号开关）是否打开。"
   },
   "action": {
-   "en": "Switching is optional. Before changing the key of an existing account, verify that your wallet can still sign afterwards. Petra Mobile may offer a post-quantum signing key option (SLH-DSA) when creating an account. Restore such an account only in a Petra Mobile version that supports it: entering the same recovery phrase in the browser extension, an older version, or another wallet can open a different account.",
-   "zh": "换不换自己决定。给现有账户换新密钥前，先确认钱包换完还能签名。在 Petra 手机钱包里新建账户时，可能可以选抗量子签名密钥（SLH-DSA）。这样的账户只能用支持它的 Petra 手机版恢复：同一组助记词放进浏览器扩展、旧版或别的钱包，打开的可能是另一个账户。"
+   "en": "Switching is optional. Aptos's official command-line tool cannot switch an existing account yet. The route one account used does not check the new key, so a wrong key locks the account for good. Petra Mobile may offer a post-quantum signing key option (SLH-DSA) when creating an account. Restore such an account only in a Petra Mobile version that supports it: entering the same recovery phrase in the browser extension, an older version, or another wallet can open a different account.",
+   "zh": "换不换自己决定。现有账户能换，但官方命令行工具还换不了；已经换成的那个账户走的路不核对新密钥，填错就再也动不了这个账户。在 Petra 手机钱包里新建账户时，可能可以选抗量子签名密钥（SLH-DSA）。这样的账户只能用支持它的 Petra 手机版恢复：同一组助记词放进浏览器扩展、旧版或别的钱包，打开的可能是另一个账户。"
   },
   "stage": 4,
   "answer": {
