@@ -79,10 +79,11 @@ test.describe('Controls and chart labels', () => {
       await expect(box).toHaveAttribute('data-gran', 'w');
       await expect(box.locator('.att-l7')).toHaveCount(1);
       await expect(box.locator('.att-run')).toHaveCount(0);
-      await page.goto(u(`attention/#v?win=${A.end.slice(0, 4)}-09-01_${A.end}`));
+      const from = new Date(Date.parse(A.end) - 121 * 864e5).toISOString().slice(0, 10); // 122 days, in any part of the year (0.7.69: it was 1 September of the last day's year)
+      await page.goto(u(`attention/#v?win=${from}_${A.end}`));
       await expect(box).toHaveAttribute('data-gran', 'd'); // the day by day counts arrive on demand
       const n = await box.getAttribute('data-n');
-      expect(+n, 'one point per day').toBe(Math.round((Date.parse(A.end) - Date.parse(`${A.end.slice(0, 4)}-09-01`)) / 864e5) + 1);
+      expect(+n, 'one point per day').toBe(122);
       await expect(box.locator('.att-l7')).toHaveCount(0);
       await expect(box.locator('.att-ax')).toHaveText(/day|天/);
     });
