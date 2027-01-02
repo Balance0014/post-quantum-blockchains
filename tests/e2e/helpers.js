@@ -40,6 +40,9 @@ const test = base.test.extend({
   secondLanguage: async ({}, use, info) => use(process.env.E2E_ALL !== '1' && ['en-phone', 'zh-desktop', 'webkit-zh-iphone', 'firefox-en-desktop'].includes(info.project.name)),
   page: async ({ page, context, browserName }, use, info) => {
     const errors = [];
+    // an outside service that is down answers without the cross-origin header: Chromium says so in the console (Firefox: "did not succeed").
+    // The page has its own words for it, and the tests read those; our own addresses still count
+    const theirsDown = (s) => { const x = /^Access to \S+ at '([^']+)' from origin/.exec(s); return !!x && / has been blocked by CORS policy: /.test(s) && new URL(x[1]).origin !== new URL(ORIGIN).origin; };
     // WebKit cannot scroll an element inside a section drawn lazily (content-visibility: auto) into view for a click, so the lazy
     // drawing is switched off there; the same pages are tested with lazy drawing in Chromium and Firefox
     if (browserName === 'webkit') await page.addInitScript(() => { document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = '*{content-visibility:visible !important}'; document.head.appendChild(s); }); });
@@ -62,7 +65,7 @@ const test = base.test.extend({
     // (0.7.45: WebKit answers a request to the page's own store with "Context is stopped" when the reader is already leaving; nobody can catch it, and the page it speaks of is gone)
     page.on('pageerror', (e) => { if (browserName === 'webkit' && /^(InvalidStateError: )?Context is stopped\.?$/.test(e.message)) return; if (!page.ownFonts && browserName === 'webkit' && /\/assets\/fonts\/[^/]+\.woff2 due to access control checks/.test(e.message)) return; if (!(leaving && browserName === 'webkit' && / due to access control checks/.test(e.message) && e.message.includes(new URL(ORIGIN).host))) errors.push(`script error: ${e.message}`); });
     // (Firefox reports a stand-in font download it abandons when a test moves on, and each of the site's font files kept from it above)
-    page.on('console', (m) => { if (m.type() === 'error' && !/status of 404|Failed to load resource|CORS request did not succeed/.test(m.text()) && !(!page.ownFonts && /downloadable font: download failed[^]*\/assets\/fonts\//.test(m.text())) && !(FB && m.text().includes(`${FB_HOST}${FB_DIR}`))) errors.push(`console: ${m.text()}`); });
+    page.on('console', (m) => { if (m.type() === 'error' && !/status of 404|Failed to load resource|CORS request did not succeed/.test(m.text()) && !theirsDown(m.text()) && !(!page.ownFonts && /downloadable font: download failed[^]*\/assets\/fonts\//.test(m.text())) && !(FB && m.text().includes(`${FB_HOST}${FB_DIR}`))) errors.push(`console: ${m.text()}`); });
     page.on('response', (r) => {
       const t = r.request().resourceType();
       if (process.env.E2E_NO_IMAGES && /\/(og|charts|flash|board)\/.*\.(png|svg)$/.test(r.url())) return; // a local build without the images that only the cloud draws
