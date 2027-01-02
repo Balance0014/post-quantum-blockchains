@@ -203,10 +203,10 @@ test.describe('List order: the rules', () => {
         expect(got.map((g) => g.ids.slice().sort()), `${s}${f}: who is in each part`).toEqual(want);
         for (const g of got) expect(+g.h.match(/· (\d+)(?!.*\d)/)[1], `${s}${f}: "${g.h}" says how many it holds`).toBe(g.ids.length);
         for (const g of got) expect(g.o.length, `${s}${f}: "${g.h}" says its order`).toBeGreaterThan(3);
-        // inside a stage usable on mainnet, the chain usable the longest comes first, whichever way the stages run
+        // inside a stage usable on mainnet, the chain usable the longest comes first under ↓; under ↑ the newest does
         if (/^stage/.test(s)) for (const g of got) {
           const ds = await page.evaluate((ids) => ids.map((id) => D.chains.find((c) => c.id === id)).filter((c) => c.stage >= 4 && c.since).map((c) => c.since.date), g.ids);
-          expect(ds, `${s}${f}: "${g.h}", the longest usable first`).toEqual(ds.slice().sort());
+          expect(ds, `${s}${f}: "${g.h}", ${s === 'stage_d' ? 'the longest usable' : 'the newest'} first`).toEqual(s === 'stage_d' ? ds.slice().sort() : ds.slice().sort().reverse());
         }
         // a part without a date of its own: the largest market cap first, chains without a rank last
         const cap = got.filter((g) => /市值|market cap/.test(g.o));

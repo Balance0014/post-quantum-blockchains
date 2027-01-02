@@ -6,7 +6,7 @@ Each release opens with a short summary; the details follow.
 
 The order of the list and two lines of text. No chain's data changes.
 
-- Home: with the list sorted by stage, the chains usable the longest come first within a stage, whichever way the stages run.
+- Home: with the list sorted by stage, highest first, the chains usable the longest come first within a stage; the reverse sort puts the newest first.
 - Home, signature families: the line under the proof-based row names the schemes, as in every other row, not the chains.
 - Ethereum layer 2: the day we looked for a statement from Scroll now stands with its sources.
 

@@ -2,7 +2,7 @@
 // the dates under the badges ran against the arrow). The expected order and counts are computed here from the data, not
 // taken from the page's own sort code:
 //  - every order in the Sort menu and every column header in both directions: the rows follow the stated keys, ties on the
-//    stage are broken by the day post-quantum signatures were first usable ("since", oldest first both ways), chains without that date or without a milestone come last
+//    stage are broken by the day post-quantum signatures were first usable ("since", oldest first under ↓, newest first under ↑), chains without that date or without a milestone come last
 //    in both directions, and the arrow and the menu always name the order on screen;
 //  - every filter chip and menu option alone and combined with one other filter: the chip's count, the "N of 106" count and
 //    the rows agree with the data; the remove × and "Clear all" put the counts back;
@@ -28,8 +28,8 @@ const CHECK = (sort) => {
   const und = (c) => (c.since ? 0 : c.stage >= 4 ? 1 : 2), sd = (c) => (c.since ? c.since.date : '');
   const pd = (c) => (c.prog.last ? sk(c.prog.last.date) : '');
   const cmp = {
-    stage_d: (a, b) => b.stage - a.stage || und(a) - und(b) || sd(a).localeCompare(sd(b)), // boss 01-02: the longest usable first, both ways
-    stage_a: (a, b) => a.stage - b.stage || und(a) - und(b) || sd(a).localeCompare(sd(b)),
+    stage_d: (a, b) => b.stage - a.stage || und(a) - und(b) || sd(a).localeCompare(sd(b)), // boss 01-02: under ↓ the longest usable first; under ↑ the newest
+    stage_a: (a, b) => a.stage - b.stage || und(a) - und(b) || sd(b).localeCompare(sd(a)),
     since_d: (a, b) => und(a) - und(b) || sd(b).localeCompare(sd(a)),
     since: (a, b) => und(a) - und(b) || sd(a).localeCompare(sd(b)),
     prog: (a, b) => !pd(a) - !pd(b) || pd(b).localeCompare(pd(a)),
@@ -115,7 +115,7 @@ test.describe('Chains table: sorting', () => {
     }
   });
 
-  test('Stage 5 and PoW sorted by stage: ties fall back to the launch date, oldest first', async ({ page, u }) => {
+  test('Stage 5 and PoW sorted by stage: ties fall back to the launch date, oldest first under ↓', async ({ page, u }) => {
     const cons = await page.goto(u('')).then(() => page.locator('.fbtn[data-k="cons"][data-v="PoW"]').count());
     test.skip(!cons, 'no consensus filter in this build');
     await go(page, u, 'stage=5&cons=PoW&sort=stage_d');
