@@ -6665,6 +6665,22 @@
      },
      "url": "https://x.com/zooko/status/1983544768039899487",
      "checked": "2026-12-02"
+    },
+    {
+     "date": "2024-09-26",
+     "who": "Zooko Wilcox",
+     "relation": {
+      "zh": "Zcash 创始人",
+      "en": "Founder of Zcash"
+     },
+     "role": "founder_core",
+     "type": "plan",
+     "summary": {
+      "en": "Zooko Wilcox says Zcash should plan to complete a post-quantum upgrade within the next decade and links to a GitHub issue.",
+      "zh": "Zooko Wilcox 建议 Zcash 制定计划，在未来十年内完成抗量子升级，并附上 GitHub 议题。"
+     },
+     "url": "https://x.com/zooko/status/1839364007171641385",
+     "checked": "2027-01-02"
     }
    ],
    "sources": [
@@ -8026,6 +8042,38 @@
      },
      "url": "https://x.com/NexusOfficial/status/2135522272756588977",
      "checked": "2026-12-26"
+    },
+    {
+     "date": "2025-06-13",
+     "who": "Nexus",
+     "relation": {
+      "en": "Official Nexus account",
+      "zh": "Nexus 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Nexus says its protocol supports Dilithium as well as Falcon.",
+      "zh": "Nexus 称，协议同时支持 Falcon 和 Dilithium。"
+     },
+     "url": "https://x.com/NexusOfficial/status/1933423958248075572",
+     "checked": "2027-01-02"
+    },
+    {
+     "date": "2019-03-21",
+     "who": "Nexus",
+     "relation": {
+      "en": "Official Nexus account",
+      "zh": "Nexus 官方号"
+     },
+     "role": "official",
+     "type": "research",
+     "summary": {
+      "en": "Nexus says it is testing Falcon for Signature Chains to improve signature verification throughput and prepare for quantum computers.",
+      "zh": "Nexus 称，正在为签名链试验 Falcon，希望提高验签吞吐量并应对量子计算。"
+     },
+     "url": "https://x.com/NexusOfficial/status/1108869894295056384",
+     "checked": "2027-01-02"
     }
    ]
   },
@@ -8631,6 +8679,38 @@
      },
      "url": "https://x.com/Starknet/status/2108113391525204034",
      "checked": "2026-11-28"
+    },
+    {
+     "date": "2026-10-05",
+     "who": "StarkWare",
+     "relation": {
+      "en": "Official account of StarkWare, which develops Starknet",
+      "zh": "StarkWare 官方账号，Starknet 的开发公司"
+     },
+     "role": "official",
+     "type": "research",
+     "summary": {
+      "en": "StarkWare says it sent a Starknet testnet transaction signed with an ML-DSA key generated and kept in the phone's hardware.",
+      "zh": "StarkWare 称，已用手机硬件内生成和保存的 ML-DSA 密钥签名，在 Starknet 测试网发出一笔交易。"
+     },
+     "url": "https://x.com/StarkWareLtd/status/2107139847613972590",
+     "checked": "2027-01-02"
+    },
+    {
+     "date": "2026-09-29",
+     "who": "StarkWare",
+     "relation": {
+      "en": "Official account of StarkWare, which develops Starknet",
+      "zh": "StarkWare 官方账号，Starknet 的开发公司"
+     },
+     "role": "official",
+     "type": "research",
+     "summary": {
+      "en": "StarkWare says a July mainnet demo sent 0.01 STRK from an account using OpenZeppelin's experimental, unaudited Falcon-512 implementation.",
+      "zh": "StarkWare 称，7 月主网演示用 OpenZeppelin 未审计的 Falcon-512 实验实现转出 0.01 STRK。"
+     },
+     "url": "https://x.com/StarkWareLtd/status/2104969418241716354",
+     "checked": "2027-01-02"
     }
    ],
    "extra_sources": [
@@ -9940,6 +10020,22 @@
      },
      "url": "https://x.com/Nervos_India/status/2121972423641969087",
      "checked": "2026-11-28"
+    },
+    {
+     "date": "2023-09-05",
+     "who": "Nervos Network",
+     "relation": {
+      "en": "Official Nervos Network account",
+      "zh": "Nervos Network 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Nervos Network says CKB can add post-quantum algorithms without a hard fork because cryptographic routines are stored as cell scripts.",
+      "zh": "Nervos Network 称，CKB 把密码算法放在链上的脚本里，因此可不经硬分叉加入抗量子算法。"
+     },
+     "url": "https://x.com/NervosNetwork/status/1699046057525575704",
+     "checked": "2027-01-02"
     }
    ],
    "network": {
@@ -11065,6 +11161,38 @@
      },
      "url": "https://x.com/mochimocrypto/status/2127563366608896006",
      "checked": "2026-12-02"
+    },
+    {
+     "date": "2026-12-01",
+     "who": "Mochimo",
+     "relation": {
+      "en": "Official Mochimo account",
+      "zh": "Mochimo 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Mochimo says its WOTS+ validation block is 2,208 bytes, including the 2,144-byte signature and the data needed to verify it.",
+      "zh": "Mochimo 称，WOTS+ 验证块共 2,208 字节，内含 2,144 字节的签名和验签所需数据。"
+     },
+     "url": "https://x.com/mochimocrypto/status/2127749558616932435",
+     "checked": "2027-01-02"
+    },
+    {
+     "date": "2026-11-19",
+     "who": "Mochimo",
+     "relation": {
+      "en": "Official Mochimo account",
+      "zh": "Mochimo 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Mochimo says transactions kept using WOTS+ through its 2.0 and 3.0 releases and its October 2026 switch to proof of stake.",
+      "zh": "Mochimo 称，2.0、3.0 版升级和 2026 年 10 月转向权益证明后，交易仍用 WOTS+ 签名。"
+     },
+     "url": "https://x.com/mochimocrypto/status/2123400918003540111",
+     "checked": "2027-01-02"
     }
    ],
    "extra_sources": [
@@ -12137,6 +12265,38 @@
      },
      "url": "https://x.com/tidecoin/status/2106029891997012423",
      "checked": "2026-11-28"
+    },
+    {
+     "date": "2023-10-18",
+     "who": "Tidecoin",
+     "relation": {
+      "zh": "Tidecoin 官方号",
+      "en": "Official Tidecoin account"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "Tidecoin says it is working on aggregate signatures based on Falcon and STARKs.",
+      "zh": "Tidecoin 称，正在研究基于 Falcon 和 STARK 的聚合签名。"
+     },
+     "url": "https://x.com/tidecoin/status/1714582597043388869",
+     "checked": "2027-01-02"
+    },
+    {
+     "date": "2021-05-25",
+     "who": "Tidecoin",
+     "relation": {
+      "zh": "Tidecoin 官方号",
+      "en": "Official Tidecoin account"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Tidecoin says its design replaces Bitcoin's elliptic-curve signatures with Falcon-512, then a candidate in NIST's post-quantum program.",
+      "zh": "Tidecoin 称，自身用 Falcon-512 取代比特币设计中的椭圆曲线签名。该方案当时是 NIST 候选。"
+     },
+     "url": "https://x.com/tidecoin/status/1397303715455913984",
+     "checked": "2027-01-02"
     }
    ],
    "network": {
@@ -12634,6 +12794,54 @@
      },
      "url": "https://x.com/PQabelian/status/2113601623704662083",
      "checked": "2026-11-28"
+    },
+    {
+     "date": "2024-07-28",
+     "who": "Abelian",
+     "relation": {
+      "zh": "Abelian 官方号",
+      "en": "Official Abelian account"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Abelian says it implemented lattice cryptography inspired by Dilithium and Kyber in C and Go, and is building a PQZK bridge for migration.",
+      "zh": "Abelian 称，受 Dilithium 和 Kyber 启发的格密码已用 C 和 Go 实现，正开发用于迁移的 PQZK 桥。"
+     },
+     "url": "https://x.com/PQabelian/status/1817578479828775176",
+     "checked": "2027-01-02"
+    },
+    {
+     "date": "2024-04-07",
+     "who": "Abelian",
+     "relation": {
+      "zh": "Abelian 官方号",
+      "en": "Official Abelian account"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "Abelian says it is implementing its lattice-based cryptography suite in C to support more devices, including hardware wallets.",
+      "zh": "Abelian 称，正在用 C 实现格密码工具套件，以支持更多设备，包括硬件钱包。"
+     },
+     "url": "https://x.com/PQabelian/status/1776995136892985467",
+     "checked": "2027-01-02"
+    },
+    {
+     "date": "2022-08-08",
+     "who": "Abelian",
+     "relation": {
+      "zh": "Abelian 官方号",
+      "en": "Official Abelian account"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Abelian says it uses post-quantum, lattice-based linkable ring signatures that hide a wallet address among other addresses. It says transaction amounts are also hidden.",
+      "zh": "Abelian 称，它用基于格的抗量子可链接环签名把钱包地址混在一组地址中，交易金额也会隐藏。"
+     },
+     "url": "https://x.com/PQabelian/status/1556460436228149248",
+     "checked": "2027-01-02"
     }
    ],
    "network": {
@@ -13226,7 +13434,25 @@
     "en": "Node update fixes two startup crashes on 32-bit ARM devices.",
     "zh": "节点更新修复了 32 位 ARM 设备上的两处启动崩溃。",
     "url": "https://github.com/demlabs-cellframe/cellframe-node/commit/0afe9fbcca225c01c7c046218395e93f8fbf714b"
-   }
+   },
+   "x_talk": [
+    {
+     "date": "2024-12-13",
+     "who": "Cellframe Network",
+     "relation": {
+      "en": "Official Cellframe account",
+      "zh": "Cellframe 官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "Cellframe says it is exploring Chipmunk, a post-quantum aggregate signature, and plans to integrate it into its codebase for ESBOCS consensus.",
+      "zh": "Cellframe 称，正在研究抗量子聚合签名 Chipmunk，计划把它接入代码库，用于 ESBOCS 共识。"
+     },
+     "url": "https://x.com/cellframenet/status/1867533749086212225",
+     "checked": "2027-01-02"
+    }
+   ]
   },
   {
    "id": "quantumcoin",
@@ -13390,6 +13616,38 @@
      },
      "url": "https://x.com/TheQuantumCoin/status/2103497564310130765",
      "checked": "2026-11-28"
+    },
+    {
+     "date": "2024-12-18",
+     "who": "QuantumCoin",
+     "relation": {
+      "zh": "QuantumCoin 官方号",
+      "en": "Official QuantumCoin account"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "QuantumCoin says its nodes use Kyber to communicate with one another.",
+      "zh": "QuantumCoin 称，节点之间的通信使用 Kyber。"
+     },
+     "url": "https://x.com/TheQuantumCoin/status/1869430060517863496",
+     "checked": "2027-01-02"
+    },
+    {
+     "date": "2024-06-24",
+     "who": "QuantumCoin (Doge Protocol)",
+     "relation": {
+      "en": "Former official Doge Protocol account",
+      "zh": "Doge Protocol 旧官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "The Doge Protocol account says block 425,984 was signed with SPHINCS+ alongside Dilithium and Ed25519.",
+      "zh": "Doge Protocol 旧官方号称，第 425,984 个区块使用 SPHINCS+、Dilithium 和 Ed25519 签名。"
+     },
+     "url": "https://x.com/dogeprotocol1/status/1805065856315015295",
+     "checked": "2027-01-02"
     }
    ],
    "network": {
@@ -13994,6 +14252,22 @@
      },
      "url": "https://x.com/NeptuneCash/status/2138422007553274147",
      "checked": "2026-12-31"
+    },
+    {
+     "date": "2026-11-17",
+     "who": "Neptune Cash",
+     "relation": {
+      "en": "Official Neptune Cash account",
+      "zh": "Neptune Cash 官方账号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Neptune Cash says it has implemented ML-DSA (Dilithium) signatures in Triton VM assembly and is still reviewing the interface.",
+      "zh": "Neptune Cash 称，已在 Triton 虚拟机的汇编语言中实现 ML-DSA（Dilithium）签名，接口仍在审查。"
+     },
+     "url": "https://x.com/NeptuneCash/status/2122686758613606656",
+     "checked": "2027-01-02"
     }
    ]
   },
@@ -16761,6 +17035,22 @@
      },
      "url": "https://x.com/classix_dev/status/2125612978288689233",
      "checked": "2026-11-28"
+    },
+    {
+     "date": "2026-11-25",
+     "who": "Classix",
+     "relation": {
+      "en": "Open-source team that builds and maintains core Ethereum Classic infrastructure",
+      "zh": "构建并维护 Ethereum Classic 核心基础设施的开源团队"
+     },
+     "role": "founder_core",
+     "type": "research",
+     "summary": {
+      "en": "Classix says about 132 million ETC, 83% of the supply, sat at addresses with public keys already onchain on October 8; a large enough quantum computer could one day work back to the private keys.",
+      "zh": "Classix 称，10 月 8 日统计，约 1.32 亿枚 ETC（占总量 83%）所在地址的公钥已在链上公开；足够大的量子计算机以后可能由此反推私钥。"
+     },
+     "url": "https://x.com/classix_dev/status/2125688474879844511",
+     "checked": "2027-01-02"
     }
    ],
    "searched": [
@@ -17532,6 +17822,22 @@
      },
      "url": "https://x.com/Dashpay/status/2135831893878927756",
      "checked": "2026-12-24"
+    },
+    {
+     "date": "2026-12-08",
+     "who": "Dash",
+     "relation": {
+      "zh": "Dash 官方号",
+      "en": "Official Dash account"
+     },
+     "role": "official",
+     "type": "release",
+     "summary": {
+      "en": "Dash says Dash Platform added eight key types, including ML-DSA, SLH-DSA master keys, and ML-KEM for encryption.",
+      "zh": "Dash 称，Dash Platform 新增 8 类密钥，包括 ML-DSA、SLH-DSA 主密钥和用于加密的 ML-KEM。"
+     },
+     "url": "https://x.com/Dashpay/status/2130437393823957225",
+     "checked": "2027-01-02"
     }
    ],
    "basis_cite": {
@@ -18836,6 +19142,22 @@
      },
      "url": "https://x.com/Cardano/status/2096639360959402152",
      "checked": "2026-11-28"
+    },
+    {
+     "date": "2026-08-23",
+     "who": "Cardano",
+     "relation": {
+      "en": "Official Cardano account",
+      "zh": "Cardano 官方号"
+     },
+     "role": "official",
+     "type": "proposal",
+     "summary": {
+      "en": "Cardano says draft CIP-0197 would add zero-knowledge proofs of wallet seed phrases alongside existing signatures in HD wallets.",
+      "zh": "Cardano 称，CIP-0197 候选提案拟给分层确定性钱包加入助记词的零知识证明，与现有签名配合使用。"
+     },
+     "url": "https://x.com/Cardano/status/2091495205019009201",
+     "checked": "2027-01-02"
     }
    ],
    "searched": [
@@ -20518,6 +20840,22 @@
      },
      "url": "https://x.com/Web3foundation/status/2130241434489893110",
      "checked": "2026-12-26"
+    },
+    {
+     "date": "2026-12-04",
+     "who": "Parity Technologies",
+     "relation": {
+      "en": "Parity, the company that develops Polkadot",
+      "zh": "开发 Polkadot 的公司 Parity"
+     },
+     "role": "official",
+     "type": "proposal",
+     "summary": {
+      "en": "Parity Technologies says researchers have proposed combining Sr25519 and FN-DSA (Falcon) for Polkadot accounts and are exploring hash-based alternatives.",
+      "zh": "Parity Technologies 称，研究人员拟为 Polkadot 账户合用 Sr25519 与 FN-DSA，并探索哈希方案。"
+     },
+     "url": "https://x.com/paritytech/status/2128790235366535190",
+     "checked": "2027-01-02"
     }
    ]
   },
@@ -22956,6 +23294,54 @@
      },
      "url": "https://x.com/EmanAbio/status/2108622958348444001",
      "checked": "2026-11-28"
+    },
+    {
+     "date": "2026-08-15",
+     "who": "Kostas Chalkias",
+     "relation": {
+      "en": "Co-founder and chief cryptographer of Mysten Labs",
+      "zh": "Mysten Labs 联合创始人兼首席密码学家"
+     },
+     "role": "founder_core",
+     "type": "release",
+     "summary": {
+      "en": "Kostas Chalkias says Sui has started adding post-quantum code to its fastcrypto library.",
+      "zh": "Kostas Chalkias 称，Sui 已开始把抗量子代码加入 fastcrypto 库。"
+     },
+     "url": "https://x.com/kostascrypto/status/2088548427697135941",
+     "checked": "2027-01-02"
+    },
+    {
+     "date": "2026-07-28",
+     "who": "Kostas Chalkias",
+     "relation": {
+      "en": "Co-founder and chief cryptographer of Mysten Labs",
+      "zh": "Mysten Labs 联合创始人兼首席密码学家"
+     },
+     "role": "founder_core",
+     "type": "plan",
+     "summary": {
+      "en": "Kostas Chalkias says cryptographers agreed on lattice-based signatures for Sui's native authenticator and hash-based signatures for its smart-contract vault.",
+      "zh": "Kostas Chalkias 称，密码学家一致选定 Sui 原生账户验证用格签名，智能合约金库用哈希签名。"
+     },
+     "url": "https://x.com/kostascrypto/status/2082116505160896672",
+     "checked": "2027-01-02"
+    },
+    {
+     "date": "2025-09-26",
+     "who": "Kostas Chalkias",
+     "relation": {
+      "en": "Co-founder and chief cryptographer of Mysten Labs",
+      "zh": "Mysten Labs 联合创始人兼首席密码学家"
+     },
+     "role": "founder_core",
+     "type": "research",
+     "summary": {
+      "en": "Kostas Chalkias says a researcher released Falcon-512 code for Sui smart contracts. He plans to test it and discuss whether to use it as a native wallet authenticator.",
+      "zh": "Kostas Chalkias 称，有研究员开源了 Sui 合约的 Falcon-512 代码，他计划测试并讨论能否用于原生钱包验证。"
+     },
+     "url": "https://x.com/kostascrypto/status/1971448541600977040",
+     "checked": "2027-01-02"
     }
    ],
    "searched": [
@@ -23444,6 +23830,22 @@
      },
      "url": "https://x.com/hedera/status/2123466679279567214",
      "checked": "2026-11-28"
+    },
+    {
+     "date": "2026-04-13",
+     "who": "Hedera",
+     "relation": {
+      "zh": "Hedera 官方账号",
+      "en": "Official Hedera account"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Hedera says it uses SHA-384 for hashing and AES-256 for encryption and that post-quantum signatures are the next step.",
+      "zh": "Hedera 称，哈希用 SHA-384，加密用 AES-256，下一步是改用抗量子签名。"
+     },
+     "url": "https://x.com/hedera/status/2043678645454098654",
+     "checked": "2027-01-02"
     }
    ],
    "searched": [
@@ -24313,6 +24715,22 @@
      },
      "url": "https://x.com/CantonNetwork/status/2132920628433047966",
      "checked": "2026-12-16"
+    },
+    {
+     "date": "2026-12-09",
+     "who": "Canton Network",
+     "relation": {
+      "zh": "Canton Network 官方账号",
+      "en": "Official Canton Network account"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "zh": "Canton Network 称 ML-DSA 已写好，12 月 14 日上开发网、15 日上测试网、19 日上主网；签名、加密和哈希全部支持排在 2027 年 7 月前。",
+      "en": "Canton Network says ML-DSA signatures are implemented and scheduled for DevNet on December 14, TestNet on December 15 and MainNet on December 19. Full support across signing, encryption and hashing is scheduled by July 2027."
+     },
+     "url": "https://x.com/CantonNetwork/status/2130685475929411990",
+     "checked": "2027-01-02"
     }
    ],
    "sig_sets": [
@@ -29335,6 +29753,38 @@
      },
      "url": "https://x.com/QbitDotOrg/status/2115127518562832473",
      "checked": "2026-11-28"
+    },
+    {
+     "date": "2026-07-03",
+     "who": "Qbit",
+     "relation": {
+      "zh": "Qbit 官方号",
+      "en": "Official Qbit account"
+     },
+     "role": "official",
+     "type": "release",
+     "summary": {
+      "en": "Qbit says v0.1.2-testnet4, on its public testnet, can sign messages with post-quantum (P2MR/PQC) keys.",
+      "zh": "Qbit 称，公开测试网的 v0.1.2-testnet4 版能用抗量子密钥（P2MR/PQC）签消息。"
+     },
+     "url": "https://x.com/QbitDotOrg/status/2073077053125988815",
+     "checked": "2027-01-02"
+    },
+    {
+     "date": "2026-06-25",
+     "who": "Qbit",
+     "relation": {
+      "zh": "Qbit 官方号",
+      "en": "Official Qbit account"
+     },
+     "role": "official",
+     "type": "release",
+     "summary": {
+      "en": "Qbit says v0.1.1-testnet4 makes transaction signing up to 10 times faster and adds RPCs for post-quantum (P2MR/PQC) data hash proofs.",
+      "zh": "Qbit 称，v0.1.1-testnet4 的交易签名速度最高达原来的 10 倍，并新增抗量子（P2MR/PQC）数据哈希证明接口。"
+     },
+     "url": "https://x.com/QbitDotOrg/status/2070196377792000286",
+     "checked": "2027-01-02"
     }
    ],
    "searched": [
@@ -30849,6 +31299,22 @@
      },
      "url": "https://x.com/Aerenetwork/status/2133696259911274612",
      "checked": "2026-12-18"
+    },
+    {
+     "date": "2026-12-04",
+     "who": "Aere Network",
+     "relation": {
+      "en": "Official Aere Network account",
+      "zh": "Aere Network 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Aere Network says every 128th block also carries hash-based SLH-DSA signatures.",
+      "zh": "Aere Network 称，每隔 128 个区块还会附上基于哈希的 SLH-DSA 签名。"
+     },
+     "url": "https://x.com/Aerenetwork/status/2128910163402752342",
+     "checked": "2027-01-02"
     }
    ],
    "sig_sets": [
@@ -31304,6 +31770,38 @@
      },
      "url": "https://x.com/QoreChain/status/2112997852515328446",
      "checked": "2026-11-28"
+    },
+    {
+     "date": "2026-09-29",
+     "who": "QoreChain",
+     "relation": {
+      "en": "Official QoreChain account",
+      "zh": "QoreChain 官方号"
+     },
+     "role": "official",
+     "type": "release",
+     "summary": {
+      "en": "QoreChain says mainnet v3.2.0 requires ML-DSA-87 authorization for a limited window in which users can submit standard ECDSA-signed EVM transactions.",
+      "zh": "QoreChain 称，主网 3.2.0 版要求先用 ML-DSA-87 开启授权窗口，窗口内 EVM 交易仍用 ECDSA 签名。"
+     },
+     "url": "https://x.com/QoreChain/status/2104875035659739139",
+     "checked": "2027-01-02"
+    },
+    {
+     "date": "2026-08-17",
+     "who": "QoreChain",
+     "relation": {
+      "en": "Official QoreChain account",
+      "zh": "QoreChain 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "QoreChain says its live Layer 1 uses ML-DSA-87, ML-KEM-1024 and SHAKE-256, and that blocks cannot finalize without the post-quantum field.",
+      "zh": "QoreChain 称，运行中的一层链使用 ML-DSA-87、ML-KEM-1024 和 SHAKE-256，区块终局需要抗量子字段。"
+     },
+     "url": "https://x.com/QoreChain/status/2089302480450359740",
+     "checked": "2027-01-02"
     }
    ],
    "searched": [
@@ -31854,6 +32352,22 @@
      },
      "url": "https://x.com/Minima_Global/status/2130960302879764895",
      "checked": "2026-12-26"
+    },
+    {
+     "date": "2025-01-07",
+     "who": "Minima",
+     "relation": {
+      "en": "Official Minima account",
+      "zh": "Minima 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Minima says Winternitz one-time signatures have been built into the chain since day one.",
+      "zh": "Minima 称，这条链从一开始就内置了 Winternitz 一次性签名。"
+     },
+     "url": "https://x.com/Minima_Global/status/1876564885712080951",
+     "checked": "2027-01-02"
     }
    ]
   },
@@ -32301,6 +32815,22 @@
      },
      "url": "https://x.com/ldf1570073/status/2129175745931145564",
      "checked": "2026-12-26"
+    },
+    {
+     "date": "2026-11-09",
+     "who": "ldf1570073",
+     "relation": {
+      "en": "Developer of Quantaureum; the project website links this account",
+      "zh": "Quantaureum 开发者，官网给出的就是这个账号"
+     },
+     "role": "founder_core",
+     "type": "statement",
+     "summary": {
+      "en": "ldf1570073 says Quantaureum takes the last 20 bytes of the BLAKE2b-256 hash of a Dilithium3 public key to make an address. Each signature carries the full public key.",
+      "zh": "ldf1570073 称，Quantaureum 取 Dilithium3 公钥 BLAKE2b-256 哈希的末 20 字节作地址，每个签名都附完整公钥。"
+     },
+     "url": "https://x.com/ldf1570073/status/2119933290010628316",
+     "checked": "2027-01-02"
     }
    ]
   },
@@ -32814,6 +33344,22 @@
      },
      "url": "https://x.com/FlareNetworks/status/2132545715960459575",
      "checked": "2026-12-16"
+    },
+    {
+     "date": "2022-07-06",
+     "who": "Flare",
+     "relation": {
+      "en": "Official Flare account",
+      "zh": "Flare 官方号"
+     },
+     "role": "official",
+     "type": "proposal",
+     "summary": {
+      "en": "Flare shares a proposal for a new EVM transaction type that would use a hybrid post-quantum signature.",
+      "zh": "Flare 分享一项提案，拟为 EVM 增加一种使用混合抗量子签名的交易类型。"
+     },
+     "url": "https://x.com/FlareNetworks/status/1544643102899568640",
+     "checked": "2027-01-02"
     }
    ],
    "extra_sources": [
@@ -35339,6 +35885,22 @@
      },
      "url": "https://x.com/frag_dude/status/2132020300812361893",
      "checked": "2026-12-31"
+    },
+    {
+     "date": "2026-05-06",
+     "who": "frag",
+     "relation": {
+      "en": "Terra Classic developer",
+      "zh": "Terra Classic 开发者"
+     },
+     "role": "founder_core",
+     "type": "proposal",
+     "summary": {
+      "en": "frag argues that Terra Classic should seek formal stakeholder feedback on how to migrate to ML-DSA.",
+      "zh": "frag 建议 Terra Classic 就如何迁移到 ML-DSA，按正式流程征求相关各方意见。"
+     },
+     "url": "https://x.com/frag_dude/status/2051995215339098213",
+     "checked": "2027-01-02"
     }
    ]
   },
@@ -35896,6 +36458,22 @@
      },
      "url": "https://x.com/tezos/status/2097973371896209466",
      "checked": "2026-12-02"
+    },
+    {
+     "date": "2026-07-16",
+     "who": "Tezos",
+     "relation": {
+      "en": "Official Tezos account",
+      "zh": "Tezos 官方号"
+     },
+     "role": "official",
+     "type": "research",
+     "summary": {
+      "en": "Tezos describes TzEL, an experimental Smart Rollup for private post-quantum payments that uses hashes, ML-KEM and STARK proofs.",
+      "zh": "Tezos 介绍实验性智能 Rollup TzEL，用哈希、ML-KEM 和 STARK 证明探索抗量子隐私支付。"
+     },
+     "url": "https://x.com/tezos/status/2077829590781992998",
+     "checked": "2027-01-02"
     }
    ],
    "checks": [
@@ -37826,7 +38404,25 @@
      "zh": "Ozone Chain 路线图"
     },
     "supports": "Roadmap page, read on 2026-12-24: \"Exploring new post quantum signature schemes\" and \"Increasing quantum resistant network communication protocols\" (Q4 2026), \"Setup Quantum Tunnels between the Nodes\" (Q1 2027)."
-   }
+   },
+   "x_talk": [
+    {
+     "date": "2024-02-23",
+     "who": "Ozone Chain",
+     "relation": {
+      "en": "Official Ozone Chain account",
+      "zh": "Ozone Chain 官方号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Ozone Chain says its communication tunnels use Kyber for key establishment.",
+      "zh": "Ozone Chain 称，其通信隧道使用 Kyber 建立密钥。"
+     },
+     "url": "https://x.com/Ozone_chain/status/1760928285721231755",
+     "checked": "2027-01-02"
+    }
+   ]
   },
   {
    "id": "beam",
@@ -38624,6 +39220,22 @@
      },
      "url": "https://x.com/decredproject/status/2128620071320785122",
      "checked": "2026-12-26"
+    },
+    {
+     "date": "2022-01-24",
+     "who": "Decred",
+     "relation": {
+      "en": "Official Decred account",
+      "zh": "Decred 官方号"
+     },
+     "role": "official",
+     "type": "release",
+     "summary": {
+      "en": "Decred says post-quantum StakeShuffle mixing is available to Decrediton and command-line users.",
+      "zh": "Decred 称，Decrediton 钱包和命令行客户端已可使用抗量子的 StakeShuffle 混币功能。"
+     },
+     "url": "https://x.com/decredproject/status/1485643868263661571",
+     "checked": "2027-01-02"
     }
    ],
    "agility_note": {
@@ -45340,6 +45952,22 @@
      },
      "url": "https://x.com/aztecnetwork/status/2135848358065668455",
      "checked": "2026-12-24"
+    },
+    {
+     "date": "2026-12-07",
+     "who": "Aztec",
+     "relation": {
+      "zh": "Aztec 官方号",
+      "en": "Official Aztec account"
+     },
+     "role": "official",
+     "type": "research",
+     "summary": {
+      "en": "Aztec says its post-quantum design is running on an internal testnet. It plans to release it in 2027.",
+      "zh": "Aztec 称，抗量子设计已在内部测试网运行，计划于 2027 年推出。"
+     },
+     "url": "https://x.com/aztecnetwork/status/2130001898908590362",
+     "checked": "2027-01-02"
     }
    ],
    "intro": {
@@ -48481,6 +49109,22 @@
      },
      "url": "https://x.com/easybtx/status/2136479405408993555",
      "checked": "2026-12-26"
+    },
+    {
+     "date": "2026-09-12",
+     "who": "easyBTX",
+     "relation": {
+      "en": "Wallet and node software for BTX by another team",
+      "zh": "别的团队做的 BTX 钱包和节点软件"
+     },
+     "role": "community",
+     "type": "research",
+     "summary": {
+      "en": "easyBTX shares its review of BTX's post-quantum design and says BTX has used ML-DSA and SLH-DSA in place of ECDSA since block zero.",
+      "zh": "easyBTX 发布对 BTX 抗量子设计的审查，称该链自第 0 个区块起就用 ML-DSA 和 SLH-DSA 取代 ECDSA。"
+     },
+     "url": "https://x.com/easybtx/status/2098915238959857841",
+     "checked": "2027-01-02"
     }
    ]
   },
@@ -48775,6 +49419,22 @@
      },
      "url": "https://x.com/cypherpunkgold/status/2130074692220494323",
      "checked": "2026-12-26"
+    },
+    {
+     "date": "2026-11-27",
+     "who": "Midstate",
+     "relation": {
+      "en": "Account named on Midstate's wallet page",
+      "zh": "Midstate 钱包网页上写的账号"
+     },
+     "role": "official",
+     "type": "release",
+     "summary": {
+      "en": "Midstate says v6.7.0 uses ML-KEM to encrypt requests for fresh one-time addresses when paying a .mds name.",
+      "zh": "Midstate 称，6.7.0 版在向 .mds 名称付款时，会用 ML-KEM 加密请求，取得新的一次性地址。"
+     },
+     "url": "https://x.com/cypherpunkgold/status/2126426178450080010",
+     "checked": "2027-01-02"
     }
    ],
    "agility_note": {
@@ -49106,6 +49766,22 @@
      },
      "url": "https://x.com/NaoXprotocol/status/2137967859699441858",
      "checked": "2026-12-31"
+    },
+    {
+     "date": "2026-12-27",
+     "who": "NaoX",
+     "relation": {
+      "en": "Official Naoris account",
+      "zh": "Naoris 官方账号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "NaoX says validators must register an ML-DSA-87 key and a hash-based backup key. It puts native signature verification at about 38.5 microseconds.",
+      "zh": "NaoX 称，验证者须登记 ML-DSA-87 和一把基于哈希的备用密钥，协议原生验签约需 38.5 微秒。"
+     },
+     "url": "https://x.com/NaoXprotocol/status/2137289283539181920",
+     "checked": "2027-01-02"
     }
    ]
   },
@@ -50103,6 +50779,22 @@
      },
      "url": "https://x.com/arc/status/2133638767093354874",
      "checked": "2026-12-26"
+    },
+    {
+     "date": "2026-12-03",
+     "who": "Arc",
+     "relation": {
+      "en": "Official Arc account",
+      "zh": "Arc 官方号"
+     },
+     "role": "official",
+     "type": "release",
+     "summary": {
+      "en": "Arc says its mainnet can verify SLH-DSA-SHA2-128s signatures onchain and that apps can use them alongside standard signatures.",
+      "zh": "Arc 称，主网支持在链上验证 SLH-DSA-SHA2-128s 签名，应用可以搭配传统签名使用。"
+     },
+     "url": "https://x.com/arc/status/2128601979169726528",
+     "checked": "2027-01-02"
     }
    ]
   },
@@ -51122,6 +51814,38 @@
      },
      "url": "https://x.com/iotex_io/status/2134145850255483377",
      "checked": "2026-12-26"
+    },
+    {
+     "date": "2026-12-17",
+     "who": "IoTeX",
+     "relation": {
+      "en": "Official IoTeX account",
+      "zh": "IoTeX 官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "IoTeX says IIP-63 through IIP-67 have been merged. It targets early January 2027 for mainnet block endorsements using both ECDSA and XMSS.",
+      "zh": "IoTeX 称，IIP-63 至 IIP-67 已合并，目标是 2027 年 1 月初在主网用 ECDSA 和 XMSS 为区块背书。"
+     },
+     "url": "https://x.com/iotex_io/status/2133405148081005037",
+     "checked": "2027-01-02"
+    },
+    {
+     "date": "2026-10-12",
+     "who": "IoTeX",
+     "relation": {
+      "en": "Official IoTeX account",
+      "zh": "IoTeX 官方号"
+     },
+     "role": "official",
+     "type": "proposal",
+     "summary": {
+      "en": "IoTeX says the open IIP-64 proposal calls for STARKs to aggregate post-quantum signatures as the validator set grows.",
+      "zh": "IoTeX 称，征求意见中的 IIP-64 提议用 STARK 聚合抗量子签名，以应对验证者增加。"
+     },
+     "url": "https://x.com/iotex_io/status/2109683234867167568",
+     "checked": "2027-01-02"
     }
    ]
   },
@@ -51640,6 +52364,22 @@
      },
      "url": "https://x.com/syscoin/status/2108262651411509340",
      "checked": "2026-12-26"
+    },
+    {
+     "date": "2026-08-15",
+     "who": "Syscoin",
+     "relation": {
+      "en": "Official Syscoin account",
+      "zh": "Syscoin 官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "Syscoin says its proposed Sentry Node design would collect 801 signatures from several independent groups. It estimates a 3.6 MB proof and about one millisecond for parallel verification.",
+      "zh": "Syscoin 称，拟议方案将从多个独立组收集 801 份哨兵节点签名，估计证明约 3.6 MB，并行验证约需 1 毫秒。"
+     },
+     "url": "https://x.com/syscoin/status/2088506283867721743",
+     "checked": "2027-01-02"
     }
    ]
   },
@@ -52177,6 +52917,22 @@
      },
      "url": "https://x.com/NexaMoney/status/2133653541969690800",
      "checked": "2026-12-26"
+    },
+    {
+     "date": "2026-01-15",
+     "who": "Nexa",
+     "relation": {
+      "en": "Official Nexa account",
+      "zh": "Nexa 官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "Nexa says it plans to adopt Falcon after NIST finalizes the standard and give users time to move funds to addresses that support post-quantum signatures.",
+      "zh": "Nexa 称，计划等 NIST 定稿后采用 Falcon，并给用户留出时间，把资金转到支持抗量子签名的地址。"
+     },
+     "url": "https://x.com/NexaMoney/status/2011870186094068018",
+     "checked": "2027-01-02"
     }
    ],
    "exposure": {
@@ -54620,6 +55376,22 @@
      },
      "url": "https://x.com/jetsamchain/status/2129601352695509474",
      "checked": "2026-12-31"
+    },
+    {
+     "date": "2026-12-05",
+     "who": "Jetsam",
+     "relation": {
+      "en": "Official Jetsam account",
+      "zh": "Jetsam 官方账号"
+     },
+     "role": "official",
+     "type": "statement",
+     "summary": {
+      "en": "Jetsam says its bridge still relies on a BLS12-381 key for the fast lane, Base validator signatures and a pairing-based proof verifier on Base.",
+      "zh": "Jetsam 称，跨链桥仍依赖快速通道的 BLS12-381 密钥、Base 验证者签名和 Base 上基于配对的证明验证器。"
+     },
+     "url": "https://x.com/jetsamchain/status/2129351517820063881",
+     "checked": "2027-01-02"
     }
    ]
   },

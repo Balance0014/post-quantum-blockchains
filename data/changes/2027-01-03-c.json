@@ -65,8 +65,8 @@
    "items": [
     {
      "field": "data",
-     "en": "1 earlier post on X added.",
-     "zh": "补上 1 条以前的 X 帖。"
+     "en": "2 earlier posts on X added.",
+     "zh": "补上 2 条以前的 X 帖。"
     }
    ]
   },
@@ -79,8 +79,8 @@
    "items": [
     {
      "field": "data",
-     "en": "1 earlier post on X added.",
-     "zh": "补上 1 条以前的 X 帖。"
+     "en": "2 earlier posts on X added.",
+     "zh": "补上 2 条以前的 X 帖。"
     }
    ]
   },
@@ -149,8 +149,8 @@
    "items": [
     {
      "field": "data",
-     "en": "1 earlier post on X added.",
-     "zh": "补上 1 条以前的 X 帖。"
+     "en": "2 earlier posts on X added.",
+     "zh": "补上 2 条以前的 X 帖。"
     }
    ]
   },
@@ -275,8 +275,8 @@
    "items": [
     {
      "field": "data",
-     "en": "1 earlier post on X added.",
-     "zh": "补上 1 条以前的 X 帖。"
+     "en": "2 earlier posts on X added.",
+     "zh": "补上 2 条以前的 X 帖。"
     }
    ]
   },
@@ -310,6 +310,454 @@
   },
   {
    "chain": "lataris",
+   "short": {
+    "en": "earlier posts added",
+    "zh": "补上以前的帖"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "1 earlier post on X added.",
+     "zh": "补上 1 条以前的 X 帖。"
+    }
+   ]
+  },
+  {
+   "chain": "mochimo",
+   "short": {
+    "en": "earlier posts added",
+    "zh": "补上以前的帖"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "2 earlier posts on X added.",
+     "zh": "补上 2 条以前的 X 帖。"
+    }
+   ]
+  },
+  {
+   "chain": "tidecoin",
+   "short": {
+    "en": "earlier posts added",
+    "zh": "补上以前的帖"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "2 earlier posts on X added.",
+     "zh": "补上 2 条以前的 X 帖。"
+    }
+   ]
+  },
+  {
+   "chain": "abelian",
+   "short": {
+    "en": "earlier posts added",
+    "zh": "补上以前的帖"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "3 earlier posts on X added.",
+     "zh": "补上 3 条以前的 X 帖。"
+    }
+   ]
+  },
+  {
+   "chain": "minima",
+   "short": {
+    "en": "earlier posts added",
+    "zh": "补上以前的帖"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "1 earlier post on X added.",
+     "zh": "补上 1 条以前的 X 帖。"
+    }
+   ]
+  },
+  {
+   "chain": "cellframe",
+   "short": {
+    "en": "earlier posts added",
+    "zh": "补上以前的帖"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "1 earlier post on X added.",
+     "zh": "补上 1 条以前的 X 帖。"
+    }
+   ]
+  },
+  {
+   "chain": "quantumcoin",
+   "short": {
+    "en": "earlier posts added",
+    "zh": "补上以前的帖"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "2 earlier posts on X added.",
+     "zh": "补上 2 条以前的 X 帖。"
+    }
+   ]
+  },
+  {
+   "chain": "btx",
+   "short": {
+    "en": "earlier posts added",
+    "zh": "补上以前的帖"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "1 earlier post on X added.",
+     "zh": "补上 1 条以前的 X 帖。"
+    }
+   ]
+  },
+  {
+   "chain": "midstate",
+   "short": {
+    "en": "earlier posts added",
+    "zh": "补上以前的帖"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "1 earlier post on X added.",
+     "zh": "补上 1 条以前的 X 帖。"
+    }
+   ]
+  },
+  {
+   "chain": "qbit",
+   "short": {
+    "en": "earlier posts added",
+    "zh": "补上以前的帖"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "2 earlier posts on X added.",
+     "zh": "补上 2 条以前的 X 帖。"
+    }
+   ]
+  },
+  {
+   "chain": "qorechain",
+   "short": {
+    "en": "earlier posts added",
+    "zh": "补上以前的帖"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "2 earlier posts on X added.",
+     "zh": "补上 2 条以前的 X 帖。"
+    }
+   ]
+  },
+  {
+   "chain": "quantaureum",
+   "short": {
+    "en": "earlier posts added",
+    "zh": "补上以前的帖"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "1 earlier post on X added.",
+     "zh": "补上 1 条以前的 X 帖。"
+    }
+   ]
+  },
+  {
+   "chain": "zcash",
+   "short": {
+    "en": "earlier posts added",
+    "zh": "补上以前的帖"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "1 earlier post on X added.",
+     "zh": "补上 1 条以前的 X 帖。"
+    }
+   ]
+  },
+  {
+   "chain": "cardano",
+   "short": {
+    "en": "earlier posts added",
+    "zh": "补上以前的帖"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "1 earlier post on X added.",
+     "zh": "补上 1 条以前的 X 帖。"
+    }
+   ]
+  },
+  {
+   "chain": "nexus",
+   "short": {
+    "en": "earlier posts added",
+    "zh": "补上以前的帖"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "2 earlier posts on X added.",
+     "zh": "补上 2 条以前的 X 帖。"
+    }
+   ]
+  },
+  {
+   "chain": "decred",
+   "short": {
+    "en": "earlier posts added",
+    "zh": "补上以前的帖"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "1 earlier post on X added.",
+     "zh": "补上 1 条以前的 X 帖。"
+    }
+   ]
+  },
+  {
+   "chain": "flare",
+   "short": {
+    "en": "earlier posts added",
+    "zh": "补上以前的帖"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "1 earlier post on X added.",
+     "zh": "补上 1 条以前的 X 帖。"
+    }
+   ]
+  },
+  {
+   "chain": "nexa",
+   "short": {
+    "en": "earlier posts added",
+    "zh": "补上以前的帖"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "1 earlier post on X added.",
+     "zh": "补上 1 条以前的 X 帖。"
+    }
+   ]
+  },
+  {
+   "chain": "nervos-ckb",
+   "short": {
+    "en": "earlier posts added",
+    "zh": "补上以前的帖"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "1 earlier post on X added.",
+     "zh": "补上 1 条以前的 X 帖。"
+    }
+   ]
+  },
+  {
+   "chain": "polkadot",
+   "short": {
+    "en": "earlier posts added",
+    "zh": "补上以前的帖"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "1 earlier post on X added.",
+     "zh": "补上 1 条以前的 X 帖。"
+    }
+   ]
+  },
+  {
+   "chain": "ozone-chain",
+   "short": {
+    "en": "earlier posts added",
+    "zh": "补上以前的帖"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "1 earlier post on X added.",
+     "zh": "补上 1 条以前的 X 帖。"
+    }
+   ]
+  },
+  {
+   "chain": "iotex",
+   "short": {
+    "en": "earlier posts added",
+    "zh": "补上以前的帖"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "2 earlier posts on X added.",
+     "zh": "补上 2 条以前的 X 帖。"
+    }
+   ]
+  },
+  {
+   "chain": "starknet",
+   "short": {
+    "en": "earlier posts added",
+    "zh": "补上以前的帖"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "2 earlier posts on X added.",
+     "zh": "补上 2 条以前的 X 帖。"
+    }
+   ]
+  },
+  {
+   "chain": "canton-network",
+   "short": {
+    "en": "earlier posts added",
+    "zh": "补上以前的帖"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "1 earlier post on X added.",
+     "zh": "补上 1 条以前的 X 帖。"
+    }
+   ]
+  },
+  {
+   "chain": "sui",
+   "short": {
+    "en": "earlier posts added",
+    "zh": "补上以前的帖"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "3 earlier posts on X added.",
+     "zh": "补上 3 条以前的 X 帖。"
+    }
+   ]
+  },
+  {
+   "chain": "aztec",
+   "short": {
+    "en": "earlier posts added",
+    "zh": "补上以前的帖"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "1 earlier post on X added.",
+     "zh": "补上 1 条以前的 X 帖。"
+    }
+   ]
+  },
+  {
+   "chain": "arc",
+   "short": {
+    "en": "earlier posts added",
+    "zh": "补上以前的帖"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "1 earlier post on X added.",
+     "zh": "补上 1 条以前的 X 帖。"
+    }
+   ]
+  },
+  {
+   "chain": "tezos",
+   "short": {
+    "en": "earlier posts added",
+    "zh": "补上以前的帖"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "1 earlier post on X added.",
+     "zh": "补上 1 条以前的 X 帖。"
+    }
+   ]
+  },
+  {
+   "chain": "ethereum-classic",
+   "short": {
+    "en": "earlier posts added",
+    "zh": "补上以前的帖"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "1 earlier post on X added.",
+     "zh": "补上 1 条以前的 X 帖。"
+    }
+   ]
+  },
+  {
+   "chain": "dash",
+   "short": {
+    "en": "earlier posts added",
+    "zh": "补上以前的帖"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "1 earlier post on X added.",
+     "zh": "补上 1 条以前的 X 帖。"
+    }
+   ]
+  },
+  {
+   "chain": "hedera",
+   "short": {
+    "en": "earlier posts added",
+    "zh": "补上以前的帖"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "1 earlier post on X added.",
+     "zh": "补上 1 条以前的 X 帖。"
+    }
+   ]
+  },
+  {
+   "chain": "aere-network",
+   "short": {
+    "en": "earlier posts added",
+    "zh": "补上以前的帖"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "1 earlier post on X added.",
+     "zh": "补上 1 条以前的 X 帖。"
+    }
+   ]
+  },
+  {
+   "chain": "syscoin",
    "short": {
     "en": "earlier posts added",
     "zh": "补上以前的帖"
