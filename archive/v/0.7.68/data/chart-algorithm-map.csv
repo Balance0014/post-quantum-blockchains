@@ -1,0 +1,19 @@
+family,stage,chains,chain_ids
+lattice,1,22,avalanche canton-network casper celestia cosmos dash digibyte dogecoin flare hedera internet-computer kaia mantle multiversx neo nexa polkadot polygon provenance sonic stacks thorchain
+lattice,2,10,akash bnb-chain cardano iotex monad sei stellar tempo ton x-layer
+lattice,3,9,conflux cronos ethereum injective solana tezos tron waves xrp-ledger
+lattice,4,9,aere-network algorand aptos bittensor near nexus starknet sui verona
+lattice,5,12,abelian btx cellframe dilithion discrete q-bitx qrl quantaureum quantumcoin quantus tidecoin xcoin
+hash,1,17,bitcoin-cash bitcoin-sv casper dash digibyte dogecoin ergo flare kaia kusama mantle polkadot polygon sonic stacks syscoin xdc-network
+hash,2,11,arc bitcoin bnb-chain cardano ethereum-classic iotex monad sei tempo ton x-layer
+hash,3,8,conflux ethereum hyperliquid kaspa tezos tron xrp-ledger zano
+hash,4,9,aere-network aptos bittensor nervos-ckb pearl starknet sui verona zcash
+hash,5,9,btx cellframe midstate minima mochimo qbit qrl quantus xcoin
+multivariate,1,1,neo
+multivariate,3,1,xrp-ledger
+multivariate,5,1,raqcoin
+isogeny,1,1,neo
+proof_instead_of_signature,5,4,jetsam neptune-cash neptune-privacy parano1d
+not_chosen_yet,0,17,adi beam bittorrent-chain bitway fetch-ai gate-layer gnosis kcc kite-2 memecore pi-network plasma ritual soon stable vechain whitechain
+not_chosen_yet,1,15,arweave beldex core-dao decred filecoin firo iota litecoin mina monero nimiq ozone-chain qubic terra-classic theta
+not_chosen_yet,2,2,aztec midnight
