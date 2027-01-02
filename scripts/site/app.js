@@ -207,7 +207,7 @@ const UI = {
     /* the headings of a sorted list: [heading, the order inside it (under "newest or highest first", under the reverse)] */
     sg_n: (h, n) => `${h} · ${plural(n, "chain", "chains")}`, sg_cap: "largest market cap first",
     sg_since: [["Usable on mainnet", "by the day post-quantum signatures first became usable, newest first", "by the day post-quantum signatures first became usable, oldest first"], ["Usable on mainnet, first day not sourced yet", "the date is added once a primary source is found"], ["Not usable on mainnet yet"]],
-    sg_stage: (n, nm) => `Stage ${n} · ${nm}`, sg_stage_o: ["by the day it became usable, newest first", "by the day it became usable, oldest first"],
+    sg_stage: (n, nm) => `Stage ${n} · ${nm}`, sg_stage_o: "by the day it became usable, oldest first",
     sg_prog: [["With a milestone", "by the date of the latest one, newest first", "by the date of the latest one, oldest first"], ["No milestone yet"]],
     shown: (n, t) => n < t ? `${n} of ${t}` : `${t}`, empty: "No chains match.",
     th_chain: "Chain", th_stage: "Stage", th_algo: "Scheme and standard", th_net: "Network status", th_latest: "Latest milestone", th_open: "Open",
@@ -630,7 +630,7 @@ const UI = {
     sort_default: "按类别分组（默认）", ord_mcap: "市值大的在前", ord_gen: "创世最早在前", ord_name: "按名称排", sort_stage_d: "阶段：高的在前", sort_stage_a: "阶段：低的在前", sort_since_d: "抗量子首次可用：新的在前", sort_prog_a: "最新里程碑：早的在前", sort_name_d: "名称：Z 到 A", sort_name: "名称：A 到 Z",
     sg_n: (h, n) => `${h} · ${n} 条`, sg_cap: "市值大的在前",
     sg_since: [["主网上已经能用", "按抗量子签名首次可用的日期，新的在前", "按抗量子签名首次可用的日期，早的在前"], ["主网上已经能用，日期没找到出处", "找到原始出处就补上日期"], ["主网上还不能用"]],
-    sg_stage: (n, nm) => `阶段 ${n} · ${nm}`, sg_stage_o: ["按首次可用的日期，新的在前", "按首次可用的日期，早的在前"],
+    sg_stage: (n, nm) => `阶段 ${n} · ${nm}`, sg_stage_o: "按首次可用的日期，早的在前",
     sg_prog: [["有里程碑", "按最新一条的日期，新的在前", "按最新一条的日期，早的在前"], ["还没有里程碑"]],
     shown: (n, t) => n < t ? `${n} / ${t}` : `${t}`, empty: "没有符合条件的链。",
     th_chain: "链", th_stage: "阶段", th_algo: "算法与标准", th_net: "网络状态", th_latest: "最新里程碑", th_open: "打开",
@@ -1818,7 +1818,7 @@ const ratedNone = (k, v) => { if (v == null) return false; const key = k + "=" +
    group's heading and the order inside it (rev: the reverse sort). The groups come in the order the sort puts them */
 const SGRP = {
   since: { of: (c) => (c.since ? 0 : c.stage >= 4 ? 1 : 2), head: (g, rev) => { const x = L("sg_since")[g]; return [x[0], x[rev ? 2 : 1] || x[1] || L("sg_cap")]; } },
-  stage: { of: (c) => c.stage, head: (g, rev) => [L("sg_stage")(g, stageName(g)), g >= 4 ? L("sg_stage_o")[rev ? 1 : 0] : L("sg_cap")] },
+  stage: { of: (c) => c.stage, head: (g) => [L("sg_stage")(g, stageName(g)), g >= 4 ? L("sg_stage_o") : L("sg_cap")] },
   prog: { of: (c) => (c.prog.last ? 0 : 1), head: (g, rev) => { const x = L("sg_prog")[g]; return [x[0], x[rev ? 2 : 1] || L("sg_cap")]; } },
 };
 const SGRP_OF = { stage_d: ["stage"], stage_a: ["stage", 1], since_d: ["since"], since: ["since", 1], prog: ["prog"], prog_a: ["prog", 1] };
@@ -1833,8 +1833,8 @@ function filtered() {
   /* a search puts its best matches first, as the box lists them (改单 0.7.4: the first row is the chain the box opens) */
   if (s === "default" && norm(state.q)) { const pos = find(state.q).pos; rows.sort((a, b) => pos.get(a.id) - pos.get(b.id)); }
   else if (s === "default") rows.sort(state.view === "move" ? (a, b) => progKey(b).localeCompare(progKey(a)) || defaultOrder(a, b) : defaultOrder); /* a filter keeps the groups and the order inside them */
-  /* stage, then within a stage the first usable date (newest first under ↓, oldest first under ↑), undated last */
-  else if (s === "stage_d") rows.sort((a, b) => b.stage - a.stage || und(a) - und(b) || sd(b, a) || cap(a, b));
+  /* stage, then within a stage the first usable date, oldest first whichever way the stages run (the rule of 17 December: equals keep the default order), undated last */
+  else if (s === "stage_d") rows.sort((a, b) => b.stage - a.stage || und(a) - und(b) || sd(a, b) || cap(a, b));
   else if (s === "stage_a") rows.sort((a, b) => a.stage - b.stage || und(a) - und(b) || sd(a, b) || cap(a, b));
   else if (s === "since_d") rows.sort((a, b) => und(a) - und(b) || sd(b, a) || cap(a, b));
   else if (s === "since") rows.sort((a, b) => und(a) - und(b) || sd(a, b) || cap(a, b));
@@ -3066,7 +3066,7 @@ function algoMapHTML() {
   const J = lang === "zh" ? "、" : ", ", N = D.chains.length, zero = NFAMS.filter((f) => !amCell(f, "all").length), rows = [...NFAMS.filter((f) => !zero.includes(f)), "notsig", "none"].filter((f) => amCell(f, "all").length);
   const num = (f, k, cls) => { const n = amCell(f, k).length;
     return `<td role="cell"${k === "all" ? ' class="am-t"' : ""}>${n ? `<button type="button" class="am-n${cls}" data-am="${f}-${k}" aria-expanded="false" aria-controls="am-list" aria-label="${esc(k === "all" ? L("am_tot")(L("nfam")[f], n) : L("am_cell")(n, L("nfam")[f], amCol(k)))}">${n}</button>` : `<span class="am-0"><span aria-hidden="true">·</span><span class="sr">0</span></span>`}</td>`; };
-  const under = (f) => f === "none" ? esc(L("am_none")) : f === "notsig" ? amCell(f, "all").map((c) => chainLab(c, 14)).join("") : esc(((s) => s.includes("more") ? L("am_more")(s.slice(0, -1).join(J)) : s.join(J))(D.famn[f] || []));
+  const under = (f) => f === "none" ? esc(L("am_none")) : esc(((s) => s.includes("more") ? L("am_more")(s.slice(0, -1).join(J)) : s.join(J))(D.famn[f] || []));
   const head = `<tr role="row"><th scope="col" role="columnheader">${esc(L("am_fam"))}</th>${AM_COLS.map(([k, ss]) => `<th scope="col" role="columnheader"><span class="badge s${ss[ss.length - 1]}" title="${esc(amCol(k))}"><b${k === "01" ? ' class="w"' : ""}>${k === "01" ? "0–1" : k}</b><span class="hn">${esc(k === "01" ? L("am_c01") : stageName(+k)).replace("或更早", "或<wbr>更早")}</span></span></th>`).join("")}<th scope="col" role="columnheader">${esc(L("am_all"))}</th></tr>`;
   const body = rows.map((f) => `<tr role="row" data-fam="${f}"><th scope="row" role="rowheader"><span class="am-fn">${esc(L("nfam")[f])}</span>${f === "none" ? info(DF.sfam.none, L("nfam").none) : ""}<small>${under(f)}</small></th>${AM_COLS.map(([k, ss]) => num(f, k, ` s${ss[ss.length - 1]}`)).join("")}${num(f, "all", " all")}</tr>`).join("")
     + (zero.length ? `<tr role="row" class="am-rest"><th scope="row" role="rowheader"><span class="am-fn">${esc(L("am_rest"))}</span><small>${esc(zero.map((f) => L("nfam")[f]).join(J))}</small></th><td role="cell" colspan="${AM_COLS.length}">${esc(L("am_rest_n"))}</td><td class="am-t" role="cell">0</td></tr>` : "");

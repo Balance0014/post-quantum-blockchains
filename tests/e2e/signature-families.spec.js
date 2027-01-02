@@ -31,6 +31,8 @@ test('Every listed chain is in the table; each number opens exactly its chains, 
   const num = async (q) => (await fig.locator(q).textContent()).match(/\d+/g).map(Number);
   expect((await num('.fig-h h3'))[0]).toBe(want.length);
   expect(await num('.fig-h > p')).toEqual([Object.values(seen).filter((r) => r.length > 1).length]);
+  // the small line under a family names schemes, in every row: never chains (01-02: the proof row listed its four coins)
+  await expect(fig.locator('tbody th .cic')).toHaveCount(0);
   // the families on NIST's list that no chain chose are one row with a 0
   const rest = fig.locator('.am-rest');
   await expect(rest).toContainText(lang === 'zh' ? 'NIST 名单上有' : 'On NIST\'s list');
