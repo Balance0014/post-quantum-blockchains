@@ -3180,7 +3180,9 @@ html:not([data-app="ready"]) .dens{visibility:hidden}
 }
 @media (min-width:981px){ /* one line, one height: the last button sat 5 px low */
   #chains .fs-b>.filters,#chains .fs-b>.filters>.frow{align-items:center}
-  #chains .fs-b>.filters>.moref>summary{margin:-5px 0} /* 34 px in the line, 44 px to click, as every fold */
+  /* fit: 34 px in the line, 44 px to click, as every fold: half the difference on each side */
+  #chains .fs-b>.filters>.moref>summary{margin:-5px 0}
+  /* end fit */
 }
 @media (min-width:1181px){ /* the stage buttons share out the line: since their numbers went (0.7.62) a fifth of it stood empty before "More filters" */
   #chains .fs-b>.filters{column-gap:var(--sp-3)}
