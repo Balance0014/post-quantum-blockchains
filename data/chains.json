@@ -21274,7 +21274,7 @@
      "cometbft/cometbft"
     ]
    },
-   "last_reviewed": "2026-12-25",
+   "last_reviewed": "2027-01-02",
    "sig_sets": [
     {
      "scheme": "ML-DSA",
@@ -33090,7 +33090,7 @@
    "code": {
     "repo": "filecoin-project/lotus"
    },
-   "last_reviewed": "2026-12-25",
+   "last_reviewed": "2027-01-02",
    "checks": [
     {
      "date": "2026-12-02",
@@ -42176,7 +42176,7 @@
    "code": {
     "repo": "fetchai/fetchd"
    },
-   "last_reviewed": "2026-12-26",
+   "last_reviewed": "2027-01-02",
    "checks": [
     {
      "date": "2026-12-02",
