@@ -2,6 +2,10 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.69 — January 2, 2027
+
+Data only: the number of posts on X about quantum computers and crypto, through 1 January. No chain's data changes.
+
 ## 0.7.68 — January 2, 2027
 
 What projects published up to 1 January. No chain's stage changes.
