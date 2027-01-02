@@ -2,6 +2,14 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.70 — January 2, 2027
+
+The order of the list and two lines of text. No chain's data changes.
+
+- Home: with the list sorted by stage, highest first, the chains usable the longest come first within a stage; the reverse sort puts the newest first.
+- Home, signature families: the line under the proof-based row names the schemes, as in every other row, not the chains.
+- Ethereum layer 2: the day we looked for a statement from Scroll now stands with its sources.
+
 ## 0.7.69 — January 2, 2027
 
 Data only: the number of posts on X about quantum computers and crypto, through 1 January. No chain's data changes.
