@@ -1517,6 +1517,14 @@
    "snapshot": "https://web.archive.org/web/20270102035840/https://github.com/Mercatura-Official/Mercatura-Core/releases/tag/v1.0.5",
    "date": "2027-01-02"
   },
+  "https://github.com/MinaProtocol/MIPs/tree/main/MIPS": {
+   "snapshot": "https://web.archive.org/web/20250819174203/https://github.com/MinaProtocol/MIPs/tree/main/MIPS",
+   "date": "2025-08-19"
+  },
+  "https://github.com/MinaProtocol/mina/blob/master/docs/specs/signatures/description.md": {
+   "snapshot": "https://web.archive.org/web/20270102111436/https://github.com/MinaProtocol/mina/blob/master/docs/specs/signatures/description.md",
+   "date": "2027-01-02"
+  },
   "https://github.com/MystenLabs/fastcrypto/pull/1001": {
    "snapshot": "https://web.archive.org/web/20261205154539/https://github.com/MystenLabs/fastcrypto/pull/1001",
    "date": "2026-12-05"
@@ -2994,7 +3002,12 @@
   "https://github.com/Mercatura-Official/Mercatura-Core/blob/d4e3eb02ba8af967316b988fa8024e516b593997/src/script/interpreter.cpp#L1776-L1803": "2026-12-11",
   "https://github.com/Mercatura-Official/Mercatura-Core/blob/master/doc/mercaweave-backup-recovery.md": "2027-01-02",
   "https://github.com/Mercatura-Official/Mercatura-Core/releases/tag/v1.0.4": "2026-12-20",
+  "https://github.com/Mercatura-Official/Mercatura-SDK/releases/tag/v1.0.0": "2027-01-02",
+  "https://github.com/MinaProtocol/mina/pull/20216": "2027-01-02",
+  "https://github.com/MinaProtocol/mina/pull/20218": "2027-01-02",
   "https://github.com/MystenLabs/sui/blob/835949e722e1b478caad84e38974cbd5c70d0cb5/crates/sui-protocol-config/src/lib.rs#L5216-L5218": "2026-12-12",
+  "https://github.com/MystenLabs/sui/blob/d2d28392eed1deddadf4a2c8c756b0ac5558ff51/crates/sui/src/sui_commands.rs#L1740-L1741": "2027-01-02",
+  "https://github.com/MystenLabs/sui/pull/28900": "2027-01-02",
   "https://github.com/MystenLabs/ts-sdks/tree/9aaaf7e1801b4160bf1231f127785de495895851/packages/sui/src/keypairs/mldsa65": "2026-12-12",
   "https://github.com/Neptune-Crypto/neptune-core/commit/8b155690e8a1d4e29b29e073f6dc6726ed565f1e": "2026-12-12",
   "https://github.com/Nexusoft/LLL-TAO/commit/bb66d7997ca6c005060a0d15ce2102de5d892b84": "2026-12-12",

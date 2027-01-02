@@ -202,27 +202,7 @@
    "xrplf/xrpld": "2027-01-02",
    "zcashfoundation/zebra": "2027-01-02"
   },
-  "claims": {
-   "https://github.com/bsv-blockchain/bsv-wallet/pull/137": {
-    "chain": "bitcoin-sv",
-    "first": "2027-01-01",
-    "pr": {
-     "author_association": "COLLABORATOR",
-     "base": "master",
-     "created_at": "2026-12-31T22:43:17Z",
-     "default_branch": "master",
-     "draft": false,
-     "html_url": "https://github.com/bsv-blockchain/bsv-wallet/pull/137",
-     "number": 137,
-     "pull_request": {
-      "merged_at": "2026-12-31T23:02:26Z"
-     },
-     "state": "closed",
-     "title": "fix(vault): an empty post-quantum vault makes a payment request again; release 2.4.1"
-    },
-    "why": "merged into the main line"
-   }
-  },
+  "claims": {},
   "seen": {
    "https://github.com/MystenLabs/sui/pull/28975": "2026-12-23",
    "https://github.com/MystenLabs/sui/pull/28977": "2026-12-23",
@@ -232,6 +212,7 @@
    "https://github.com/MystenLabs/sui/pull/28993": "2026-12-23",
    "https://github.com/MystenLabs/sui/pull/28999": "2026-12-23",
    "https://github.com/ScottDog-dev/Falcon-PL/pull/104": "2026-12-31",
+   "https://github.com/ScottDog-dev/Falcon-PL/pull/115": "2027-01-02",
    "https://github.com/ScottDog-dev/Falcon-faucet-wallet/pull/230": "2026-12-31",
    "https://github.com/ZcashFoundation/zebra/pull/12954": "2026-12-23",
    "https://github.com/aptos-labs/aptos-core/pull/21279": "2026-12-24",
@@ -394,6 +375,7 @@
   "pull:MystenLabs/sui#28911": "merged:de754cd072595486f6883424b2ad4c5149b45616",
   "pull:MystenLabs/sui#28975": "merged:629d3b4ff39410e7d492d170604ef357ac903ef3",
   "pull:MystenLabs/sui#28980": "merged:076fb19ae4955f64f81a96345cd480e9e228e812",
+  "pull:MystenLabs/sui#28985": "merged:b9e266942c2af7d0fc864fe3cb086c49715c09c0",
   "pull:MystenLabs/sui#28993": "merged:edee2c3b9111208a1c626d6001f2f42b41dd9c4b",
   "pull:Quantaureum/qau#62": "merged:07f175f9ec38af278da850d67121852a77b40023",
   "pull:Quantus-Network/chain#746": "merged:9507c7626f365888ec9d10439f98675ef9822f32",
@@ -433,7 +415,7 @@
   "pull:bitcoin/bips#1670": "merged:407d032a1bbaaa09c9e74d8060898310e4e25705",
   "pull:bitcoin/bips#1895": "merged:ac52ed0d0997a665e1c96f5a81a37a5cb7b35f0d",
   "pull:bitcoin/bips#2294": "368072350c18c441693c096ec2b9e94089262413",
-  "pull:bitcoin/bips#2407": "19e39029f73ff8a1b096ec67798d8d9675955406",
+  "pull:bitcoin/bips#2407": "517d69d9f2d4eca1d636aa6e11b8ddbe213cf154",
   "pull:bitcoin/bips#2409": "77f685607b256fc78f72171b8c6b4782374deeed",
   "pull:bitcoin/bips#2410": "fb5d723726aa0aa30a1119d1d36617259c4126bc",
   "pull:bitcoin/bitcoin#33163": "e8eac40cc063f1e49561c7c92626179a0f673105",
@@ -503,6 +485,7 @@
   "pull:dashpay/dash#8420": "merged:28348ae79458f77d87885c836654c311e4ae5a76",
   "pull:dashpay/dash#8421": "merged:8b1563ec459d3a9e58b06c070c37f8c76126e32c",
   "pull:dashpay/dash#8422": "merged:140151c8c8483a541fda56d11752b06cdf8aff81",
+  "pull:dashpay/dash#8423": "merged:ebde944f5bf012baf99ebe6784c6785fefd16fda",
   "pull:dashpay/dash#8555": "merged:20ecc0b0e2d1a7832a4cb5a1c702d8db7abab14a",
   "pull:dashpay/dips#200": "feed49b68329e03eb059b0701c66db0c3ec1b65e",
   "pull:dashpay/dips#202": "ea5098e5acc0d5711b5277d2ce0b0df72304d9fc",
@@ -522,10 +505,10 @@
   "pull:dfinity/ic#12490": "merged:3949d73619b0cf87ae9662ac6a187588c1b947f2",
   "pull:dfinity/ic#12491": "merged:a26107c3d67a69378d4762a0754627cce3e3b582",
   "pull:discretecoin/discrete#69": "a13a85b458fcbbb3e0eb61c2a979b09e034e5626",
-  "pull:dogecoin/dips#12": "17fddc44c326c9cfa4d1083dee7d8b0bcf74527b",
+  "pull:dogecoin/dips#12": "7ea665cab97fd01048edbea5d91152d25dce3814",
   "pull:dogecoin/dips#13": "f3d2d556c92d2b8cddc97259d1fd0e7872eb8d8f",
-  "pull:dogecoin/dips#14": "41288ccff8d0ce21667ca5ad62515fe4079c812f",
-  "pull:dogecoin/dips#15": "a87f2ce890423d9f3b9cd842831fa567fd2353a3",
+  "pull:dogecoin/dips#14": "de85fa4e0709f8a1e5b0aa445e73ea7e58cae638",
+  "pull:dogecoin/dips#15": "7d1bd36e60d252c96eddd9f4d811c0c343d13f41",
   "pull:dogecoinfoundation/libdogecoin#288": "merged:519826d9c8c8e4e16729cd3828537dbf14faecda",
   "pull:dogecoinfoundation/libdogecoin#294": "merged:b416f5547162c7d96d5f5aa0d3b54f94ec6db811",
   "pull:dogecoinfoundation/libdogecoin#465": "07a5a3549e7322c8422818657b8c97c2d7189f1d",
@@ -535,6 +518,7 @@
   "pull:ethereum/EIPs#12902": "543dab7c0abff484353fc687e207602aa89a59ac",
   "pull:ethereum/EIPs#12904": "merged:626faf576cb72bc6be21303e43e8088806bbe9a2",
   "pull:ethereum/EIPs#12945": "ea99442667b658338af46ef95037f893c0723430",
+  "pull:ethereum/EIPs#12968": "merged:11d2020f241763dc72cb8656f13ca9f06ae61d92",
   "pull:ethereum/EIPs#13011": "88202d4bfc8ada4e2d15c327cc3f873d81351020",
   "pull:ethereum/EIPs#13013": "9a9272c715a975bf6253ca023c9b703aa493f935",
   "pull:ethereum/EIPs#13015": "merged:5cd9763091d4159f2a9a80a897fdd5cd3fbc8743",
@@ -586,7 +570,7 @@
   "pull:neo-project/neo#4929": "merged:b13ce37ba5c8688a1309e39a9c01ae1f5cfb19f7",
   "pull:neo-project/neo#4944": "0e49e4fed392d44fa9032a0a1070186748cac871",
   "pull:neo-project/neo#4950": "merged:a6d148255538c08b5b810261cda3abff34ba7d29",
-  "pull:neo-project/neo#5000": "6b1f51b958f8654c983ebe0eb6b5c7cc26a588f0",
+  "pull:neo-project/neo#5000": "b7fcb158b7870f608192c426685544f90402cbb4",
   "pull:nervosnetwork/rfcs#448": "fb238472852f12e16221900b38297183e614083a",
   "pull:pearl-research-labs/pearl#111": "2d27c8b759670d3f8f04d73fa79e7da8e07d4e4a",
   "pull:pearl-research-labs/pearl#137": "merged:f5832be155450d3a4134fc8b15e53a0341e2c6dc",
@@ -669,6 +653,8 @@
   "https://eprint.iacr.org/2026/3657": "2026-12-31",
   "https://eprint.iacr.org/2026/3686": "2026-12-31",
   "https://eprint.iacr.org/2026/3703": "2026-12-31",
-  "https://eprint.iacr.org/2026/3721": "2027-01-01"
+  "https://eprint.iacr.org/2026/3721": "2027-01-01",
+  "https://eprint.iacr.org/2026/3724": "2027-01-02",
+  "https://eprint.iacr.org/2026/3725": "2027-01-02"
  }
 }
