@@ -1,0 +1,275 @@
+{
+ "date": "2027-01-02",
+ "kind": "corrections",
+ "version": "0.7.68",
+ "title": {
+  "en": "An existing Aptos account has moved to a post-quantum key; Verona v36 is final",
+  "zh": "Aptos 已有现有账户换成抗量子密钥；Verona v36 正式版发布"
+ },
+ "about": "Read at the source on 2 January 2027. No stage changes. Not written by the patrol. Kaspa testnet 14 is still running: its explorer dropped the old block we cited, so the daily check now reads the node version instead.",
+ "chains": [
+  {
+   "chain": "aptos",
+   "short": {
+    "en": "existing accounts can switch",
+    "zh": "现有账户能换"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "An existing account has switched to SLH-DSA on mainnet; the official command-line tool cannot do it yet.",
+     "zh": "主网上已有现有账户换成 SLH-DSA 密钥；官方命令行工具还换不了。"
+    }
+   ]
+  },
+  {
+   "chain": "verona",
+   "short": {
+    "en": "v36 released; stage unchanged",
+    "zh": "v36 正式版；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 1 Jan 2027: v36.0.0 final release; the mainnet vote ends on 5 January.",
+     "zh": "新增 2027-01-01：v36.0.0 正式版；主网投票 1 月 5 日截止。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 1 Jan 2027.",
+     "zh": "现为 2027-01-01。"
+    }
+   ]
+  },
+  {
+   "chain": "ethereum",
+   "short": {
+    "en": "deposit draft; stage unchanged",
+    "zh": "存款草案；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 31 Dec 2026: EIP-8394, deposits with post-quantum validator keys, was updated.",
+     "zh": "新增 2026-12-31：EIP-8394（用抗量子密钥的验证者怎么存款）更新。"
+    }
+   ]
+  },
+  {
+   "chain": "sui",
+   "short": {
+    "en": "validator identity keys, off",
+    "zh": "验证者互认身份，未打开"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 31 Dec 2026: validators can identify each other with ML-DSA-44 keys; off on every chain.",
+     "zh": "新增 2026-12-31：验证者可用 ML-DSA-44 密钥互认身份，各网络都关着。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 31 Dec 2026.",
+     "zh": "现为 2026-12-31。"
+    }
+   ]
+  },
+  {
+   "chain": "dash",
+   "short": {
+    "en": "relay rules merged",
+    "zh": "转发规则已合并"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 1 Jan 2027: nodes will relay payments to post-quantum outputs once pqai is active.",
+     "zh": "新增 2027-01-01：pqai 启用后，节点会转发付给抗量子输出的款。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 1 Jan 2027.",
+     "zh": "现为 2027-01-01。"
+    }
+   ]
+  },
+  {
+   "chain": "quantus",
+   "short": {
+    "en": "second signature planned",
+    "zh": "计划加第二种签名"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 31 Dec 2026: the Crossbeam upgrade is planned for Q1 2027.",
+     "zh": "新增 2026-12-31：Crossbeam 升级计划在 2027 年第一季度。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 31 Dec 2026.",
+     "zh": "现为 2026-12-31。"
+    }
+   ]
+  },
+  {
+   "chain": "bitcoin-sv",
+   "short": {
+    "en": "code is merged",
+    "zh": "代码已合并"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "The code is merged in the Association's library, not only a demo.",
+     "zh": "代码已合并进协会的代码库，不只是演示。"
+    }
+   ]
+  },
+  {
+   "chain": "conflux",
+   "short": {
+    "en": "testnet expected around January",
+    "zh": "测试网预计 1 月前后"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Conflux expects public access to its post-quantum testnet around January 2027.",
+     "zh": "Conflux 预计 2027 年 1 月前后开放抗量子测试网。"
+    }
+   ]
+  },
+  {
+   "chain": "iotex",
+   "short": {
+    "en": "two dates for mainnet",
+    "zh": "主网有两个日期"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "IoTeX gives two dates: end of January (X) and March 2027 (blog).",
+     "zh": "IoTeX 给了两个日期：1 月底（X）和 2027 年 3 月（博客）。"
+    }
+   ]
+  },
+  {
+   "chain": "near",
+   "short": {
+    "en": "checkpoints in January",
+    "zh": "检查点 1 月推出"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "NEAR now says its checkpoints ship in January 2027.",
+     "zh": "NEAR 现在说检查点 2027 年 1 月推出。"
+    }
+   ]
+  },
+  {
+   "chain": "flare",
+   "short": {
+    "en": "detail corrected",
+    "zh": "细节更正"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "The testnet date of end 2026 has passed; no code found.",
+     "zh": "2026 年底上测试网的日期已过，没有找到代码。"
+    }
+   ]
+  },
+  {
+   "chain": "solana",
+   "short": {
+    "en": "detail corrected",
+    "zh": "细节更正"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "Edgenet was restarted, not created, on 23 December.",
+     "zh": "Edgenet 12 月 23 日是重启，不是创建。"
+    }
+   ]
+  },
+  {
+   "chain": "qrl",
+   "short": {
+    "en": "detail corrected",
+    "zh": "细节更正"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "Only the consensus node still uses secp256k1 node keys.",
+     "zh": "仍用 secp256k1 节点密钥的只有共识节点。"
+    }
+   ]
+  },
+  {
+   "chain": "quantaureum",
+   "short": {
+    "en": "detail corrected",
+    "zh": "细节更正"
+   },
+   "items": [
+    {
+     "field": "note",
+     "en": "The README now says outside operators can become validators.",
+     "zh": "README 现在写明外部可以成为验证节点。"
+    },
+    {
+     "field": "data",
+     "en": "77 addresses hold a balance; on 31 December and 1 January one address sent QAU to 43 new addresses.",
+     "zh": "有余额的地址 77 个；12 月 31 日和 1 月 1 日，一个地址给 43 个新地址打了币。"
+    }
+   ]
+  },
+  {
+   "chain": "tezos",
+   "short": {
+    "en": "detail corrected",
+    "zh": "细节更正"
+   },
+   "items": [
+    {
+     "field": "since",
+     "en": "Viennanet started on 17 December; ML-DSA-44 is listed there too.",
+     "zh": "Viennanet 12 月 17 日开始；ML-DSA-44 也写上了它。"
+    }
+   ]
+  },
+  {
+   "chain": "tidecoin",
+   "short": {
+    "en": "detail corrected",
+    "zh": "细节更正"
+   },
+   "items": [
+    {
+     "field": "since",
+     "en": "The testnet restarted with rc2; its new signatures switch on at height 1,000.",
+     "zh": "测试网随 rc2 重开，新签名从高度 1,000 起启用。"
+    }
+   ]
+  },
+  {
+   "chain": "nexus",
+   "short": {
+    "en": "detail corrected",
+    "zh": "细节更正"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "Falcon-512 signature length varies; 809 bytes removed.",
+     "zh": "Falcon-512 签名长度不固定，去掉 809 字节。"
+    }
+   ]
+  }
+ ]
+}

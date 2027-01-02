@@ -1796,8 +1796,8 @@
    },
    "now": {
     "date": "2026-09-24",
-    "zh": "账户能在公开测试网上用 ML-DSA-44 授权转账：Quantumnet，以及 12 月 18 日起的 Vnet 和 Viennanet。主网上关闭。",
-    "en": "Accounts can authorize transfers with ML-DSA-44 on Quantumnet and, since 18 December, on Vnet and Viennanet, all public test networks. Switched off on mainnet."
+    "zh": "账户能在公开测试网上用 ML-DSA-44 授权转账：Quantumnet，以及 12 月中起的 Vnet 和 Viennanet。主网上关闭。",
+    "en": "Accounts can authorize transfers with ML-DSA-44 on Quantumnet and, since mid-December, on Vnet and Viennanet, all public test networks. Switched off on mainnet."
    },
    "need": {
     "zh": "Vienna B 升级提案经治理通过，并在主网激活",
@@ -2022,6 +2022,19 @@
     "date": "2026-12-07"
    },
    "targets": [
+    {
+     "date": "2027-01",
+     "due": "testnet",
+     "zh": "测试网向社区开放",
+     "en": "Testnet opens to the community",
+     "set_by": "team",
+     "url": "https://x.com/Conflux_Network/status/2138297531763245134",
+     "checked": true,
+     "say": {
+      "zh": "2027 年 1 月前后",
+      "en": "Around January 2027"
+     }
+    },
     {
      "date": "2027-07",
      "due": "mainnet",

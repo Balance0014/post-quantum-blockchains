@@ -2,6 +2,18 @@
 
 Each release opens with a short summary; the details follow.
 
+## 0.7.68 — January 2, 2027
+
+What projects published up to 1 January. No chain's stage changes.
+
+- Aptos: an existing mainnet account has switched to an SLH-DSA key; the official command-line tool cannot do it yet.
+- Verona: v36.0.0 is final, and the mainnet vote on it ends on 5 January.
+- Ethereum: draft EIP-8394, on deposits with post-quantum validator keys, was updated. Sui: validators can identify each other with ML-DSA-44 keys; this is off on every chain.
+- Dash: nodes will relay payments to post-quantum outputs once the upgrade that carries them is active. Quantus: the Crossbeam upgrade is planned for the first quarter of 2027.
+- Dates that projects gave or moved: Conflux, IoTeX and NEAR. Flare's testnet date of the end of 2026 has passed, and we found no code.
+- Corrected: Bitcoin SV, Nexus, QRL, Quantaureum, Solana, Tezos and Tidecoin, on details that had changed or were not exact.
+- Home: on a wide screen the stage buttons fill their line.
+
 ## 0.7.67 — January 1, 2027
 
 What projects published on 30 and 31 December. No chain's stage changes.

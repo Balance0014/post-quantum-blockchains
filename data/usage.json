@@ -566,7 +566,7 @@
   },
   "quantaureum": {
    "kind": "native",
-   "count": 39,
+   "count": 77,
    "history": [
     [
      "2026-12-30",
@@ -575,10 +575,14 @@
     [
      "2026-12-31",
      39
+    ],
+    [
+     "2027-01-02",
+     77
     ]
    ],
-   "as_of": "2026-12-31",
-   "height": 614896,
+   "as_of": "2027-01-02",
+   "height": 628824,
    "source": "https://quantaureum.com/explorer/",
    "what": {
     "en": "addresses with a balance",

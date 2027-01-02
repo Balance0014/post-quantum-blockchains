@@ -22,7 +22,7 @@ const CASES = [
   { p: '', at: '#charts' },
   { p: '', at: '#tbody tr.row:nth-child(6)', q: '#chains?stage=5&sort=since_d' },
   { p: 'chains/ethereum/', at: '.timeline' },
-  { p: 'x/', at: '#xlist .xmon:nth-of-type(2)', pick: true },
+  { p: 'x/', pick: true },
   { p: 'attention/', frac: 0.5 },
   // on a phone the charts start folded and the page is short: the reader opens them all first, and the open charts come back too
   { p: 'milestones/', frac: 0.7, unfold: true },
@@ -40,6 +40,10 @@ async function goMid(page, u, c) {
     await page.locator(`.xbar [data-xc="${o}"]`).click();
     if (phone) await page.locator('#xdone').click();
     c.picked = o;
+    // the first month of this chain's posts that starts a screen down (0.7.68: in a new month the list opens with a month this chain has nothing in)
+    const i = await page.locator('#xlist .xmon').evaluateAll((l) => l.findIndex((e) => e.offsetHeight && e.getBoundingClientRect().top + window.scrollY > 900));
+    expect(i, 'a month a screen down').toBeGreaterThan(0);
+    c.at = `#xlist .xmon:nth-of-type(${i + 1})`;
   }
   if (c.frac) await page.evaluate((f) => window.scrollTo(0, (document.documentElement.scrollHeight - innerHeight) * f), c.frac);
   else { await page.locator(c.at).first().scrollIntoViewIfNeeded(); await page.evaluate((s) => { const e = document.querySelector(s); window.scrollBy(0, e.getBoundingClientRect().top - 120); }, c.at); }
