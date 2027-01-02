@@ -254,6 +254,14 @@
   "https://github.com/aptos-labs/petra-vault/pull/38": "2027-01-02: a dependency bump for ML-DSA-44, which mainnet has not switched on (flag 133).",
   "https://github.com/aptos-labs/create-aptos-dapp/pull/355": "2027-01-02: a dependency bump for ML-DSA-44, which mainnet has not switched on (flag 133).",
   "https://github.com/aptos-labs/aptos-wallet-adapter-vue/pull/10": "2027-01-02: a dependency bump for ML-DSA-44, which mainnet has not switched on (flag 133).",
-  "https://github.com/near/near-sdk-rs/pull/1759": "2027-01-02: an example contract; ML-DSA-65 is already on the page."
+  "https://github.com/near/near-sdk-rs/pull/1759": "2027-01-02: an example contract; ML-DSA-65 is already on the page.",
+  "https://github.com/ethereum/EIPs/pull/13088": "2027-01-02: open; would add an ML-DSA-65 verifier to draft EIP-8141. Add a dated row if it merges.",
+  "https://github.com/ethereum/ERCs/pull/2463": "2027-01-02: open; limits the devnet rule on pruned keys to the leanXMSS scheme. A clarification.",
+  "https://github.com/ethereum/ERCs/pull/2462": "2027-01-02: open; rewords ERC-8519 so that it does not name registrations. No scheme changes.",
+  "https://github.com/leanEthereum/leanVM/pull/1312": "2027-01-02: closed without merge; a cache format for leanXMSS keys.",
+  "https://github.com/ethereum/EthLib/pull/7866": "2027-01-02: open; a proof about SLH-DSA verification on a side branch. No network change.",
+  "https://github.com/aptos-labs/aptos-docs/pull/558": "2027-01-02: open; corrects SDK version numbers for ML-DSA-44, which mainnet has not switched on.",
+  "https://github.com/aptos-labs/governance/pull/66": "2027-01-02: a dependency bump for ML-DSA-44 in the governance app; mainnet has not switched it on.",
+  "https://github.com/dashpay/platform/pull/8407": "2027-01-02: a fix in the example apps; no signature scheme is added."
  }
 }

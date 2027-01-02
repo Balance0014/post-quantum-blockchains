@@ -118,8 +118,8 @@
   },
   "ethereum": {
    "stage": 3,
-   "newest": "2026-12-31",
-   "steps": 38,
+   "newest": "2027-01-01",
+   "steps": 39,
    "checked": "2027-01-02",
    "rows": [
     {
@@ -410,7 +410,7 @@
   "dash": {
    "stage": 1,
    "newest": "2027-01-01",
-   "steps": 16,
+   "steps": 17,
    "checked": "2027-01-02",
    "rows": [
     {

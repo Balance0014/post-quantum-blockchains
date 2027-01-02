@@ -43,6 +43,44 @@
    ]
   },
   {
+   "chain": "ethereum",
+   "short": {
+    "en": "third consensus devnet; stage unchanged",
+    "zh": "第三个共识开发网络；阶段不变"
+   },
+   "items": [
+    {
+     "field": "timeline",
+     "en": "Added 1 Jan 2027: orb-devnet-2 started; orb-devnet-1 was taken down the same day.",
+     "zh": "新增 2027-01-01：orb-devnet-2 启动，orb-devnet-1 当天撤下。"
+    },
+    {
+     "field": "latest",
+     "en": "Now 1 Jan 2027.",
+     "zh": "现为 2027-01-01。"
+    },
+    {
+     "field": "data",
+     "en": "1 post on X of 1 January added.",
+     "zh": "补上 1 月 1 日的 1 条 X 帖。"
+    }
+   ]
+  },
+  {
+   "chain": "verona",
+   "short": {
+    "en": "post of 1 January added",
+    "zh": "补上 1 月 1 日的帖"
+   },
+   "items": [
+    {
+     "field": "data",
+     "en": "1 post on X of 1 January added.",
+     "zh": "补上 1 月 1 日的 1 条 X 帖。"
+    }
+   ]
+  },
+  {
    "chain": "dogecoin",
    "short": {
     "en": "earlier posts added",
@@ -717,14 +755,24 @@
   {
    "chain": "dash",
    "short": {
-    "en": "earlier posts added",
-    "zh": "补上以前的帖"
+    "en": "masternode key format merged",
+    "zh": "主节点密钥格式已合并"
    },
    "items": [
     {
      "field": "data",
      "en": "1 earlier post on X added.",
      "zh": "补上 1 条以前的 X 帖。"
+    },
+    {
+     "field": "timeline",
+     "en": "Added 1 Jan 2027: a format for post-quantum masternode keys was merged; nothing uses it yet.",
+     "zh": "新增 2027-01-01：主节点抗量子密钥的格式已合并，还没有启用。"
+    },
+    {
+     "field": "latest",
+     "en": "Still 1 Jan 2027.",
+     "zh": "仍为 2027-01-01。"
     }
    ]
   },

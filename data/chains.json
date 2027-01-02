@@ -1153,15 +1153,14 @@
     }
    },
    "latest_step": {
-    "date": "2026-12-31",
-    "text": "The Ethereum Foundation tells validators with no withdrawal address (0x00) to set one now. Izar, which brings post-quantum keys, is expected to remove the rest and lock their ETH. From Heze, new 0x00 deposits, even queued ones, are lost.",
-    "zh": "以太坊基金会提醒：没设提款地址（0x00）的验证者尽快设好；换用抗量子密钥的 Izar 预计会移出没设的，ETH 取不出来。Heze 起新的 0x00 存款会丢，排队中的也算。",
+    "date": "2027-01-01",
+    "text": "orb-devnet-2 starts, the third developer network for post-quantum consensus (draft EIP-8558). Its 45,216 validators sign with leanXMSS, and it tests 160 to 640 votes per slot on 200 nodes. It is not Sepolia, Hoodi or mainnet.",
+    "zh": "开发网络 orb-devnet-2 启动，是第三个测试抗量子共识（EIP-8558 草案）的开发网络：45,216 个验证者用 leanXMSS 签名，200 个节点，每个时隙试 160 到 640 票。它不是 Sepolia、Hoodi 或主网。",
     "pq": "core",
     "news": {
-     "en": "Ethereum validators without a withdrawal address may have their ETH locked when the network moves to quantum-resistant keys. This concerns only people who run validators.",
-     "zh": "以太坊换用抗量子密钥时，没设提款地址的验证者，ETH 可能被锁住。只关系到自己跑验证者的人。"
-    },
-    "is_check_date": false
+     "en": "Ethereum developers started a third, larger network whose validators sign with quantum-resistant leanXMSS; holder accounts are not part of it.",
+     "zh": "以太坊开发者启动第三个、更大的开发网络，验证者用抗量子的 leanXMSS 签名，不涉及持币人账户。"
+    }
    },
    "milestones": [
     {
@@ -1845,13 +1844,13 @@
      "name": "orb-devnet-1 is the second public developer network for post-quantum consensus (draft EIP-8558) and runs the Izar upgrade's rules from its first block, with leanXMSS for validators. It is not Sepolia, Hoodi or mainnet.",
      "zh": "开发网络 orb-devnet-1 是第二个测试抗量子共识（EIP-8558 草案）的公开开发网络，从第一个区块起就按 Izar 升级的规则运行，验证者用 leanXMSS。它不是 Sepolia、Hoodi 或主网。",
      "status": {
-      "en": "Running; developer network",
-      "zh": "运行中；开发网络"
+      "en": "Taken down on 1 January 2027; developer network",
+      "zh": "2027-01-01 已撤下；开发网络"
      },
      "source_url": "https://notes.ethereum.org/@ethpandaops/orb-devnet-1",
      "extra_sources": [
-      "https://orb-devnet-1.ethpandaops.io/",
-      "https://config.orb-devnet-1.ethpandaops.io/cl/config.yaml"
+      "https://github.com/ethpandaops/ethereum-devnets/tree/e6e9b85df258ad1d7903bd76199bbf8cf2eba274/networks/orb/devnet-1",
+      "https://github.com/ethpandaops/ethereum-devnets/commit/c4b8fbed9e2424cdedce95b4752ace9058d67b91"
      ],
      "pq": "core",
      "news": {
@@ -1968,10 +1967,48 @@
       "en": "Ethereum validators without a withdrawal address may have their ETH locked when the network moves to quantum-resistant keys. This concerns only people who run validators.",
       "zh": "以太坊换用抗量子密钥时，没设提款地址的验证者，ETH 可能被锁住。只关系到自己跑验证者的人。"
      }
+    },
+    {
+     "date": "2027-01-01",
+     "type": "testnet",
+     "grade": "official",
+     "name": "orb-devnet-2 starts, the third developer network for post-quantum consensus (draft EIP-8558). Its 45,216 validators sign with leanXMSS, and it tests 160 to 640 votes per slot on 200 nodes. It is not Sepolia, Hoodi or mainnet.",
+     "zh": "开发网络 orb-devnet-2 启动，是第三个测试抗量子共识（EIP-8558 草案）的开发网络：45,216 个验证者用 leanXMSS 签名，200 个节点，每个时隙试 160 到 640 票。它不是 Sepolia、Hoodi 或主网。",
+     "status": {
+      "en": "Running; developer network",
+      "zh": "运行中；开发网络"
+     },
+     "source_url": "https://notes.ethereum.org/@ethpandaops/orb-devnet-2",
+     "extra_sources": [
+      "https://github.com/ethpandaops/ethereum-devnets/commit/a6ad49e7f814831d4f5dbe6db3aa2ac8c26b13c6"
+     ],
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Ethereum developers started a third, larger network whose validators sign with quantum-resistant leanXMSS; holder accounts are not part of it.",
+      "zh": "以太坊开发者启动第三个、更大的开发网络，验证者用抗量子的 leanXMSS 签名，不涉及持币人账户。"
+     }
     }
    ],
    "unverified": [],
    "x_talk": [
+    {
+     "date": "2027-01-01",
+     "who": "terence (terencechain)",
+     "relation": {
+      "en": "Ethereum core developer",
+      "zh": "以太坊核心开发者"
+     },
+     "role": "founder_core",
+     "type": "release",
+     "summary": {
+      "en": "An Ethereum core developer says orb-devnet-2, a test of post-quantum consensus, is live and finalizing with 200 nodes and 45,216 validators.",
+      "zh": "以太坊核心开发者称，测试抗量子共识的 orb-devnet-2 已运行并能最终确认区块，有 200 个节点、45,216 个验证者。"
+     },
+     "url": "https://x.com/terencechain/status/2139026680320819482",
+     "checked": "2027-01-02"
+    },
     {
      "date": "2026-12-30",
      "who": "ethereum.org",
@@ -2611,8 +2648,8 @@
      "track": "var",
      "role": "dedicated_testnet",
      "since": {
-      "en": "EIP-8483 created 2026-11-02; on developer networks since 2026-12-17, now orb-devnet-1",
-      "zh": "EIP-8483 提出于 2026-11-02；2026-12-17 起用在开发网络上，现在是 orb-devnet-1"
+      "en": "EIP-8483 created 2026-11-02; on developer networks since 2026-12-17, now orb-devnet-2",
+      "zh": "EIP-8483 提出于 2026-11-02；2026-12-17 起用在开发网络上，现在是 orb-devnet-2"
      },
      "source": "https://github.com/ethereum/lean-xmss/blob/e3885cfd669b0dc6fbd6f219c026932e815cfc18/README.md?plain=1#L12",
      "note": {
@@ -17287,12 +17324,12 @@
    },
    "latest_step": {
     "date": "2027-01-01",
-    "text": "Once the pqai upgrade is active, Dash nodes will pass on payments to post-quantum outputs and spends of them (pull request #8423). The wallet still neither pays to these outputs nor spends them.",
-    "zh": "pqai 升级启用后，Dash 节点会转发付给抗量子输出的款，也会转发花费它们的交易（PR #8423）。钱包还不能向它们付款，也不能花。",
+    "text": "A new masternode transaction format has room for ML-DSA-65 owner, voting and operator keys (pull request #8682). Nothing creates or accepts it yet; the rules come in later pull requests.",
+    "zh": "主节点交易的新格式可以放 ML-DSA-65 的所有者、投票和运营密钥（PR #8682）。现在还没有代码会生成或接受它，规则要等后面的 PR。",
     "pq": "core",
     "news": {
-     "en": "Dash's code will relay quantum-resistant payments once an upgrade is active; no release has it yet.",
-     "zh": "达世币的代码会在升级启用后转发抗量子付款，还没有进入发布版。"
+     "en": "Dash merged a format for quantum-resistant masternode keys; nothing uses it yet.",
+     "zh": "达世币合并了主节点抗量子密钥的格式，还没有启用。"
     }
    },
    "milestones": [
@@ -17616,6 +17653,25 @@
      "news": {
       "en": "Dash's code will relay quantum-resistant payments once an upgrade is active; no release has it yet.",
       "zh": "达世币的代码会在升级启用后转发抗量子付款，还没有进入发布版。"
+     }
+    },
+    {
+     "date": "2027-01-01",
+     "type": "code",
+     "grade": "primary",
+     "name": "A new masternode transaction format has room for ML-DSA-65 owner, voting and operator keys (pull request #8682). Nothing creates or accepts it yet; the rules come in later pull requests.",
+     "zh": "主节点交易的新格式可以放 ML-DSA-65 的所有者、投票和运营密钥（PR #8682）。现在还没有代码会生成或接受它，规则要等后面的 PR。",
+     "status": {
+      "en": "Merged; not in use yet",
+      "zh": "已合并；还没有启用"
+     },
+     "source_url": "https://github.com/dashpay/dash/pull/8682",
+     "verified": true,
+     "progress": false,
+     "pq": "core",
+     "news": {
+      "en": "Dash merged a format for quantum-resistant masternode keys; nothing uses it yet.",
+      "zh": "达世币合并了主节点抗量子密钥的格式，还没有启用。"
      }
     }
    ],
@@ -45020,6 +45076,22 @@
    ],
    "x_talk": [
     {
+     "date": "2027-01-01",
+     "who": "Verona developers",
+     "relation": {
+      "en": "Official Verona developer account",
+      "zh": "Verona 开发者官方号"
+     },
+     "role": "official",
+     "type": "plan",
+     "summary": {
+      "en": "Verona says it will complete its move to post-quantum signatures in 2027 and that the next mainnet upgrade is days away.",
+      "zh": "Verona 称 2027 年完成向抗量子签名的迁移，下一次主网升级就在几天后。"
+     },
+     "url": "https://x.com/verona_dev/status/2139006254886551991",
+     "checked": "2027-01-02"
+    },
+    {
      "date": "2026-12-17",
      "who": "Verona developers",
      "relation": {
@@ -57902,6 +57974,18 @@
    "coingecko_id": "fidelity-digital-interest-token",
    "name": "Fidelity Digital Interest Token",
    "symbol": "FDIT",
+   "reason": "fund"
+  },
+  {
+   "coingecko_id": "comedian",
+   "name": "Comedian",
+   "symbol": "BAN",
+   "reason": "meme"
+  },
+  {
+   "coingecko_id": "tradable-singapore-fintech-ssl-2",
+   "name": "Tradable Singapore Fintech SSL",
+   "symbol": "PC0000023",
    "reason": "fund"
   }
  ]
